@@ -1,0 +1,176 @@
+{
+  "fetchedAt": "2026-11-30T18:38:34Z",
+  "schemaVersion": 1,
+  "source": "cloudflare-rum",
+  "week": "2026-W48",
+  "window": {
+    "from": "2026-11-23",
+    "to": "2026-11-29"
+  },
+  "data": [
+    {
+      "clsP75": 0,
+      "count": 230,
+      "inpP75Ms": 112,
+      "lcpP75Ms": 748,
+      "path": "/calculadoras/conversor-utm/"
+    },
+    {
+      "clsP75": 0,
+      "count": 110,
+      "inpP75Ms": 104,
+      "lcpP75Ms": 1141,
+      "path": "/calculadoras/operacion-renta/"
+    },
+    {
+      "clsP75": 0,
+      "count": 80,
+      "inpP75Ms": 80,
+      "lcpP75Ms": 740,
+      "path": "/calculadoras/impuesto-segunda-categoria/"
+    },
+    {
+      "clsP75": 0,
+      "count": 70,
+      "inpP75Ms": 96,
+      "lcpP75Ms": 1104,
+      "path": "/calculadoras/seguro-cesantia/"
+    },
+    {
+      "clsP75": 0,
+      "count": 50,
+      "inpP75Ms": 48,
+      "lcpP75Ms": 1036,
+      "path": "/calculadoras/conversor-uf/"
+    },
+    {
+      "clsP75": 0,
+      "count": 50,
+      "inpP75Ms": 64,
+      "lcpP75Ms": 1188,
+      "path": "/calculadoras/deposito-a-plazo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 40,
+      "inpP75Ms": 8,
+      "lcpP75Ms": 876,
+      "path": "/"
+    },
+    {
+      "clsP75": 0,
+      "count": 40,
+      "inpP75Ms": 160,
+      "lcpP75Ms": 1380,
+      "path": "/calculadoras/prepago-credito/"
+    },
+    {
+      "clsP75": 0,
+      "count": 40,
+      "inpP75Ms": 72,
+      "lcpP75Ms": 796,
+      "path": "/calculadoras/credito-consumo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 30,
+      "inpP75Ms": 48,
+      "lcpP75Ms": 1124,
+      "path": "/calculadoras/actualizador-inflacion/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 8,
+      "lcpP75Ms": 1104,
+      "path": "/posts/informe-deudas-cmf-vs-dicom/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": null,
+      "lcpP75Ms": 1464,
+      "path": "/posts/fraude-tarjeta-que-hacer/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 24,
+      "lcpP75Ms": 176,
+      "path": "/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": null,
+      "path": "/posts/el-poder-del-interes-compuesto/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": 144,
+      "lcpP75Ms": 555,
+      "path": "/calculadoras/simulador-renegociacion/"
+    },
+    {
+      "clsP75": 0.003,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 3220,
+      "path": "/posts/reajuste-arriendo-uf-ipc-chile/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 1896,
+      "path": "/posts/que-es-la-cuenta-2-afp/"
+    },
+    {
+      "clsP75": 0.003,
+      "count": 10,
+      "inpP75Ms": 8,
+      "lcpP75Ms": 704,
+      "path": "/calculadoras/sueldo-liquido/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 0,
+      "lcpP75Ms": 648,
+      "path": "/posts/fondos-mutuos-comisiones-rescate-impuestos/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 564,
+      "path": "/calculadoras/reajuste-arriendo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 0,
+      "lcpP75Ms": 2952,
+      "path": "/calculadoras/"
+    }
+  ],
+  "_meta": {
+    "totalRawRoutes": 23,
+    "keptRoutes": 21,
+    "discardedRoutes": 2,
+    "discarded": [
+      {
+        "path": "/leyes/ley-21561-reduccion-jornada/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/afp/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      }
+    ]
+  }
+}
