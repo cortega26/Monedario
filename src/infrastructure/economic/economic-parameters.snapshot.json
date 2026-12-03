@@ -1,10 +1,10 @@
 {
-  "uf": 41453.67,
+  "uf": 41460.56,
   "utm": 72802,
   "uta": 834504,
   "ipc": 0.5,
   "tmc": 3.49,
-  "dolar": 1031.93,
+  "dolar": 1024.61,
   "imm": 553553,
   "immEffectiveDate": "2026-05-01",
   "afcTopes": {
@@ -14,21 +14,21 @@
     "pensionAndHealthMonthlyTaxableCapUf": 90
   },
   "indicatorUpdatedAt": {
-    "uf": "2026-12-02",
+    "uf": "2026-12-03",
     "utm": "2026-12-01",
     "uta": "2025-12-01",
     "ipc": "2026-10-01",
-    "dolar": "2026-12-02"
+    "dolar": "2026-12-03"
   },
-  "lastUpdated": "2026-12-02",
-  "capturedAt": "2026-12-02T14:15:16.084Z",
-  "source": "snapshot.carry-forward",
+  "lastUpdated": "2026-12-03",
+  "capturedAt": "2026-12-03T10:15:29.012Z",
+  "source": "mindicador.cl/api",
   "provenance": {
     "utm": {
       "primarySource": "SII",
       "sourceUrl": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
       "status": "primary",
-      "verifiedAt": "2026-12-02T14:15:16.084Z"
+      "verifiedAt": "2026-12-03T10:15:29.012Z"
     },
     "uta": {
       "status": "primary",
@@ -38,16 +38,16 @@
   },
   "prev": {
     "uf": {
-      "valor": 41446.78,
-      "fecha": "2026-12-01"
+      "valor": 41453.67,
+      "fecha": "2026-12-02"
     },
     "utm": {
       "valor": 72440,
       "fecha": "2026-11-01"
     },
     "dolar": {
-      "valor": 1034.97,
-      "fecha": "2026-12-01"
+      "valor": 1031.93,
+      "fecha": "2026-12-02"
     }
   }
 }
