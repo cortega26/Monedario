@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T18:17:36Z",
+  "fetchedAt": "2026-12-04T06:37:43Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W48",
@@ -9,25 +9,25 @@
   },
   "data": [
     {
-      "clicks": 253,
-      "ctr": 0.0015,
-      "impressions": 166508,
+      "clicks": 293,
+      "ctr": 0.0016,
+      "impressions": 179285,
       "key": "MOBILE",
-      "position": 8.89
+      "position": 8.93
     },
     {
-      "clicks": 186,
-      "ctr": 0.0018,
-      "impressions": 100552,
+      "clicks": 196,
+      "ctr": 0.0019,
+      "impressions": 103641,
       "key": "DESKTOP",
-      "position": 9.4
+      "position": 9.47
     },
     {
       "clicks": 4,
-      "ctr": 0.0066,
-      "impressions": 608,
+      "ctr": 0.006,
+      "impressions": 671,
       "key": "TABLET",
-      "position": 8.89
+      "position": 8.82
     }
   ]
 }

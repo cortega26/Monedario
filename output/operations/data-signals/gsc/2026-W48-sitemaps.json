@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T18:17:36Z",
+  "fetchedAt": "2026-12-04T06:37:43Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W48",
@@ -19,7 +19,7 @@
       "errors": "0",
       "isPending": false,
       "isSitemapsIndex": true,
-      "lastDownloaded": "2026-11-22",
+      "lastDownloaded": "2026-12-04",
       "lastSubmitted": "2026-03-08",
       "path": "https://monedario.cl/sitemap-index.xml",
       "warnings": "0"
