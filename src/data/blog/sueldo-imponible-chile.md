@@ -54,7 +54,7 @@ reviewPolicy:
     - registry:categoryPolicies.empleo-ingresos
     - template:utm
   computedAt: "2026-10-19"
-updatedDate: 2026-11-08T00:00:00Z
+updatedDate: 2026-12-06T00:00:00Z
 ---
 
 <!-- markdownlint-disable MD013 -->
