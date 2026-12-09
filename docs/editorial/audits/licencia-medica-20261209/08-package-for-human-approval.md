@@ -1,0 +1,30 @@
+# Paquete final para aprobación humana — licencia-medica-desde-que-dia-pagan
+
+Fecha: 2026-12-09 · PR: #857 (borrador) · Estado: **PENDIENTE DE FIRMA HUMANA** (nadie ha firmado; ningún gate `[X]`).
+
+## Historial de rondas
+| Ronda | Auditor | Commit auditado | Veredicto | Resultado |
+|---|---|---|---|---|
+| 1 | `claude-opus-5-5`, sesión fresca | `2912ab9d` | FAIL | 14 defectos de producto (6 altos) + 3 del paquete |
+| Remediación 1 (redactor, otra sesión) | — | `be4adc9e` | — | D1–D14 aplicados |
+| 2 (delta) | `claude-opus-5-5`, otra sesión fresca | `b9ec8c39` | CONDITIONAL | D3–D11, D13 resueltos; D1/D2 parciales (la remediación restó el seguro de cesantía de la base: N1), D12/D14 parciales; N2–N7 nuevos; N4 preexistente |
+| Remediación 2 (redactor) | — | ver HEAD del PR | — | N1–N3, N5–N7 aplicados; N4 queda fuera (ver abajo) |
+
+La independencia de ambas auditorías es **de sesión**, misma familia de modelo (Anthropic) que el redactor. Quedan registradas en `03-report.md` y `07-delta-reaudit.md`, con extractos literales verificados por código en `evidence/`.
+
+## Qué se corrigió (resumen para quien firma)
+- Base de cálculo: remuneración **neta** (imponible menos cotizaciones de pensión y salud e impuesto único); el seguro de cesantía **no** se resta de la base, se descuenta después del subsidio (SUSESO Compendio LM SIL §7.2). Ejemplo: $23.386/día (antes $28.333).
+- Licencias continuadas (continuidad inmediata + mismo diagnóstico), plazos de pronunciamiento (COMPIN 7, Isapre 3 días hábiles), vías y plazos de reclamo (Fonasa 5, Isapre 15 días hábiles ante la COMPIN; prescripción 6 meses), tope (no es de SUSESO), independientes, requisitos y plazos de presentación, FAQ del empleador (acotada al sector privado), wizard (textos y enlaces), `updatedDate`.
+- Registro: `src/data/correcciones.json` → `licencia-medica-base-neta-y-plazos`. Guarda: `tests/static-analysis/licencia-medica-claims-guard.test.ts`.
+
+## Lo que NO está resuelto (decide el humano)
+1. **Sin re-auditoría final sobre el HEAD actual.** La ronda 2 auditó `b9ec8c39`; los cambios posteriores (N1–N3, N5–N7) los aplicó el redactor y no han pasado por una tercera sesión fresca. Recomendado: una tercera pasada breve (idealmente otra familia de modelo) o revisión humana directa de ese diff.
+2. **N4 (preexistente, fuera de alcance):** `ArticleJsonLd.astro` omite la primera pregunta de la FAQ en el JSON-LD de todos los posts. Requiere un cambio separado con test.
+3. **UNVERIFIED de la ronda 1:** C16 (días de una licencia rechazada), C17 (reducción de días; retirado del texto), C21 (30 días corridos; retirado del wizard).
+4. Divulgación pública de las auditorías: solo con la plantilla de `AI_AUDIT_PROTOCOL` §4 y tras la firma.
+
+## Verificación técnica (rama + main)
+`pnpm run check:ci` completo; gates editoriales (`check:editorial` con `EDITORIAL_ENFORCE=1`, `check:risk-tiers` waivers=0, timeliness, hero-prompts, image-curation/delivery); suite de tests. Ver comentario del PR para SHA y resultados.
+
+## Para firmar
+Rellenar `humanSignoff` en `02-result.json` (fecha + responsable) solo tras tu revisión. Este paquete no lo hace.

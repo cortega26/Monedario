@@ -1,0 +1,51 @@
+### 6 días hábiles
+src/data/correcciones.json:19:        "Decía que la entidad tiene 6 días hábiles para pronunciarse y que las licencias continuadas se unen con una interrupción de hasta 15 días.",
+### 15 días hábiles para apelar
+### 12528
+### 28\.333
+src/data/correcciones.json:18:        "El artículo y el asistente calculaban el subsidio sobre el promedio de remuneraciones imponibles; el ejemplo daba $28.333 por día.",
+### tope mensual establecido por SUSESO
+### tope SUSESO
+### establecido por SUSESO
+### promedio imponible
+### remuneraciones imponibles de los últimos
+### interrupción mayor a 15
+### 30 días corridos
+src/data/blog/fraude-tarjeta-que-hacer.md:109:### Paso 3 — Haz la denuncia y entrega el comprobante (tienes 30 días corridos)
+src/data/blog/fraude-tarjeta-que-hacer.md:120:Una vez que tengas el comprobante de la denuncia, entrégaselo a tu banco dentro de los **30 días corridos** desde que diste el aviso o presentaste la declaración jurada. Si no lo entregas en ese plazo, se entiende que desististe del reclamo.
+src/data/blog/fraude-tarjeta-que-hacer.md:208:LO ANTES POSIBLE (y dentro de 30 días corridos)
+src/data/blog/bancos-y-fintech-chile.md:81:La cuenta de ahorro está pensada para acumular, no para el gasto diario. Tiene una regla importante: en las cuentas con giro diferido, según la CMF, "el ahorrante sólo puede girar los dineros depositados previo aviso a la entidad bancaria con una anticipación mínima de 30 días corridos".
+scripts/hero-images/manifest.json:968:        "Paso 3 — Haz la denuncia y entrega el comprobante (tienes 30 días corridos)",
+### apelaes
+### usualmente 2 días hábiles
+### subsidio/licencia + imponible (contexto licencia)
+src/config/decisionWizards.ts
+src/data/blog/como-leer-cartola-afp-chile.md
+src/data/blog/finiquito-e-indemnizaciones-en-chile.md
+src/data/blog/licencia-medica-desde-que-dia-pagan.md
+src/data/blog/seguro-de-cesantia.md
+src/data/correcciones.json
+src/pages/guias/empleo-ingresos/index.astro
+src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro
+src/pages/guias/sueldo-remuneraciones/index.astro
+### src/data/blog/como-leer-cartola-afp-chile.md
+107:- Estuviste con licencia médica y el pago quedó en nombre de CCAF o Isapre.
+### src/data/blog/finiquito-e-indemnizaciones-en-chile.md
+158:Si en paralelo tienes una incapacidad laboral en curso, revisa la guía de [licencia médica y plazos de pago](/posts/licencia-medica-desde-que-dia-pagan/).
+### src/data/blog/seguro-de-cesantia.md
+244:Si quieres estimar cobertura con tus datos, usa la calculadora para [simular tu seguro de cesantía](/calculadoras/seguro-cesantia/). Si tu caso incluye licencia activa o rechazo de pago, revisa [licencia médica: desde qué día pagan](/posts/licencia-medica-desde-que-dia-pagan/). Y si estás cerrando contrato, valida montos con [finiquito e indemnizaciones en Chile](/posts/finiquito-e-indemn
+### src/pages/guias/empleo-ingresos/index.astro
+22:    "Herramientas y guías para cesantía, licencia médica y finiquito en Chile.",
+35:      name: "Wizard: ¿desde qué día pagan la licencia médica?",
+41:      name: "Licencia médica en Chile: desde qué día te pagan y cómo reclamar",
+63:    titulo: "🧭 Wizard: ¿desde qué día pagan la licencia médica?",
+70:    titulo: "Licencia médica en Chile: desde qué día te pagan y cómo reclamar",
+180:            title: "Licencia médica: ¿desde qué día pagan?",
+237:          Licencia médica es un flujo de subsidio y rechazo administrativo, no
+### src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro
+15:  title="¿Desde qué día pagan la licencia médica? — Encuentra tu respuesta | Monedario"
+16:  description="Responde 2–3 preguntas y sabe exactamente desde qué día te pagan la licencia médica en Chile: regla SUSESO para licencias cortas, largas y continuaciones."
+27:        ¿Desde qué día pagan la licencia médica?
+66:          guía completa de licencia médica
+### src/pages/guias/sueldo-remuneraciones/index.astro
+90:      "Úsalo cuando el problema ya no es la liquidación mensual sino cesantía, licencia médica o finiquito.",

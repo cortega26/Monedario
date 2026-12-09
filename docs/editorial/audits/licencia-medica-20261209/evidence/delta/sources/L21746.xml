@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?><Norma xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.leychile.cl/esquemas" xsi:schemaLocation="http://www.leychile.cl/esquemas http://www.leychile.cl/esquemas/EsquemaIntercambioNorma-v1-0.xsd" normaId="1213603" esTratado="no tratado" fechaVersion="2025-05-24" SchemaVersion="1.0" derogado="no derogado">
+  <Identificador fechaPromulgacion="2025-05-14" fechaPublicacion="2025-05-24">
+    <TiposNumeros>
+      <TipoNumero>
+        <Tipo>Ley</Tipo>
+        <Numero>21746</Numero>
+      </TipoNumero>
+    </TiposNumeros>
+    <Organismos>
+      <Organismo>MINISTERIO DE SALUD</Organismo>
+    </Organismos>
+  </Identificador>
+  <Metadatos>
+    <TituloNorma>MODIFICA LA LEY N&#186; 20.585, SOBRE OTORGAMIENTO Y USO DE LICENCIAS M&#201;DICAS, CON EL OBJETO DE FORTALECER LAS FACULTADES DE LOS ORGANISMOS REGULADORES Y FISCALIZADORES Y ESTABLECER LAS SANCIONES ADMINISTRATIVAS Y PENALES QUE INDICA</TituloNorma>
+    <Materias>
+      <Materia>Licencias M&#233;dicas</Materia>
+      <Materia>Licencia M&#233;dica Electr&#243;nica</Materia>
+      <Materia>Licencias M&#233;dicas Rechazadas</Materia>
+      <Materia>Isapres</Materia>
+      <Materia>Superintendencia de Seguridad Social</Materia>
+      <Materia>M&#233;dicos</Materia>
+      <Materia>Telemedicina</Materia>
+      <Materia>Comisiones de Medicina Preventiva e Invalidez</Materia>
+      <Materia>Registro Nacional de Prestadores Individuales de Salud</Materia>
+      <Materia>Multas por Licencias M&#233;dicas</Materia>
+      <Materia>Examen &#218;nico Nacional de Conocimientos de Medicina (Eunacom)</Materia>
+    </Materias>
+    
+    
+    <IdentificacionFuente>Diario Oficial</IdentificacionFuente>
+    <NumeroFuente>44156</NumeroFuente>
+  </Metadatos>
+  <Encabezado fechaVersion="2025-05-24" derogado="no derogado">
+    <Texto>LEY N&#218;M. 21.746
+     
+MODIFICA LA LEY N&#186; 20.585, SOBRE OTORGAMIENTO Y USO DE LICENCIAS M&#201;DICAS, CON EL OBJETO DE FORTALECER LAS FACULTADES DE LOS ORGANISMOS REGULADORES Y FISCALIZADORES Y ESTABLECER LAS SANCIONES ADMINISTRATIVAS Y PENALES QUE INDICA
+     
+     Teniendo presente que el H. Congreso Nacional ha dado su aprobaci&#243;n al siguiente
+     
+     Proyecto de ley:</Texto>
+  </Encabezado>
+  <EstructurasFuncionales>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549427">
+      <Texto>     "Art&#237;culo 1&#186;.- Modif&#237;case la ley N&#186; 20.585, sobre otorgamiento y uso de licencias m&#233;dicas, del siguiente modo:
+     
+     1.- Incorp&#243;rase, en el art&#237;culo 1&#186;, el siguiente inciso segundo:
+     
+     "S&#243;lo podr&#225;n emitir licencias m&#233;dicas los m&#233;dicos cirujanos, cirujano dentistas o matronas, que se encuentren debidamente inscritos y legalmente habilitados en el Registro Nacional de Prestadores Individuales de Salud que dispone la Superintendencia de Salud. En el caso de los m&#233;dicos cirujanos que hayan obtenido o revalidado su t&#237;tulo de m&#233;dico cirujano a partir del 19 de abril de 2009, les ser&#225; exigible adem&#225;s haber aprobado el examen &#250;nico nacional de conocimientos de medicina.".
+     
+     2.- Incorp&#243;ranse los siguientes art&#237;culos 1&#186; bis y 1&#186; ter:
+     
+     "Art&#237;culo 1&#186; bis.- La licencia m&#233;dica electr&#243;nica se materializar&#225; en un formulario especial electr&#243;nico, que registrar&#225; todas las certificaciones, resoluciones y autorizaciones que procedan. Excepcionalmente, cuando existan circunstancias referidas a la falta de medios tecnol&#243;gicos o a la falta de conectividad, que haga imposible el uso de estos medios, o bien se trate de un profesional autorizado previamente por la respectiva Comisi&#243;n de Medicina Preventiva e Invalidez, las licencias m&#233;dicas podr&#225;n emitirse en formulario de papel.
+     El texto de la licencia m&#233;dica electr&#243;nica ser&#225; el mismo que el de la licencia m&#233;dica en formulario de papel, y deber&#225; contener todas las secciones y datos exigidos en &#233;ste, conforme a la normativa del Ministerio de Salud.
+     Se entender&#225; por licencia m&#233;dica electr&#243;nica aquella otorgada y tramitada a trav&#233;s de un documento electr&#243;nico, en los t&#233;rminos se&#241;alados en la ley N&#186; 19.799, sobre documentos electr&#243;nicos, firma electr&#243;nica y servicios de certificaci&#243;n de dicha firma, y su normativa complementaria, y se tendr&#225; en cuenta el decreto con fuerza de ley N&#186; 1, promulgado en 2005 y publicado en 2006, del Ministerio de Salud, que fija texto refundido, coordinado y sistematizado del decreto ley N&#186; 2.763, de 1979 y de las leyes N&#186; 18.933 y N&#186; 18.469, y sus respectivos reglamentos.
+     Para el otorgamiento y tramitaci&#243;n de la licencia m&#233;dica electr&#243;nica deber&#225; existir un sistema de informaci&#243;n, el que podr&#225; ser operado por entidades p&#250;blicas o privadas.
+     La Superintendencia de Seguridad Social fiscalizar&#225; y supervigilar&#225;, conforme a la normativa legal y reglamentaria aplicable al efecto, el sistema de informaci&#243;n que permite el otorgamiento y tramitaci&#243;n electr&#243;nica de las licencias m&#233;dicas. Los operadores de dicho sistema de informaci&#243;n, y las dem&#225;s entidades que participen en el proceso de tramitaci&#243;n de las licencias m&#233;dicas a trav&#233;s de &#233;l, ser&#225;n fiscalizadas y reguladas por la Superintendencia de Seguridad Social, en lo que diga relaci&#243;n con dicha funci&#243;n.
+     La Superintendencia de Seguridad Social estar&#225; facultada para dictar una o m&#225;s normas de car&#225;cter general que regulen las condiciones de funcionamiento del referido sistema de informaci&#243;n. En su rol de fiscalizaci&#243;n y supervigilancia, la Superintendencia de Seguridad Social velar&#225;, especialmente, por el cumplimiento de las normas en materia de protecci&#243;n de datos.
+     Para la aplicaci&#243;n de las sanciones contempladas en esta ley, la Superintendencia y las Comisiones de Medicina Preventiva e Invalidez podr&#225;n instruir a la o las entidades que operen el sistema que suspendan la facultad de emisi&#243;n de licencias m&#233;dicas a los profesionales que sean sancionados en conformidad a los procedimientos establecidos en ella, con indicaci&#243;n del per&#237;odo por el cual se deber&#225; mantener la suspensi&#243;n.
+     
+     Art&#237;culo 1&#186; ter.- Con ocasi&#243;n de una atenci&#243;n de salud realizada a distancia o por telemedicina apoyada en tecnolog&#237;as de la informaci&#243;n y las comunicaciones, los profesionales habilitados para la emisi&#243;n de licencias m&#233;dicas, adem&#225;s de los requisitos se&#241;alados en el art&#237;culo anterior, deber&#225;n estar habilitados para realizar atenciones de salud a distancia o por telemedicina, en especial, para utilizar una plataforma tecnol&#243;gica de conformidad al art&#237;culo 10 bis de la ley N&#186; 20.584, que regula los derechos y deberes que tienen las personas en relaci&#243;n con acciones vinculadas a su atenci&#243;n en salud. Esta plataforma deber&#225; contemplar un registro de atenciones.".
+     
+     3.- Reempl&#225;zase el art&#237;culo 2&#186; por el siguiente:
+     
+     "Art&#237;culo 2&#186;.- Las Comisiones de Medicina Preventiva e Invalidez podr&#225;n solicitar a los profesionales habilitados para emitir licencias m&#233;dicas que se encuentren sometidas a su conocimiento, la entrega o remisi&#243;n de los antecedentes o informes complementarios que las respalden dentro del plazo de diez d&#237;as h&#225;biles, bajo apercibimiento de aplicar las multas y suspensiones se&#241;aladas en el inciso siguiente. En casos excepcionales, y por razones fundadas, las Comisiones podr&#225;n citar a los profesionales a una audiencia para aclarar aspectos del otorgamiento de la o las licencias, y podr&#225;n ampliar el plazo para entregar los antecedentes o informes complementarios, si corresponde, hasta el m&#225;ximo de siete d&#237;as h&#225;biles adicionales.
+     Si el profesional no entrega los antecedentes o informes solicitados dentro del plazo se&#241;alado o aquellos fueren insuficientes, o no asista injustificadamente a las citaciones, la Comisi&#243;n mediante resoluci&#243;n fundada aplicar&#225; la sanci&#243;n de multa a beneficio fiscal de entre diez y cincuenta unidades tributarias mensuales. En casos calificados, la Comisi&#243;n podr&#225;, adem&#225;s, suspender la venta de formularios de licencias m&#233;dicas y la facultad de emisi&#243;n de licencias m&#233;dicas electr&#243;nicas o de papel, seg&#250;n corresponda, por el plazo de hasta treinta d&#237;as h&#225;biles, medida que se renovar&#225; autom&#225;ticamente mientras persista la conducta del profesional.
+     Para efectos de determinar la sanci&#243;n espec&#237;fica, la Comisi&#243;n tendr&#225; en especial consideraci&#243;n el n&#250;mero de licencias m&#233;dicas respecto de las cuales se solicitaron los antecedentes, el grado de incumplimiento, las conductas anteriores del profesional requerido o citado, y cualquier otro criterio que a su juicio sea relevante.
+     Recibida o no la informaci&#243;n solicitada, o por inasistencia injustificada del profesional a la citaci&#243;n, en caso de que existan antecedentes que hagan suponer, fundadamente, que una o m&#225;s licencias m&#233;dicas fueron emitidas sin fundamento m&#233;dico en los t&#233;rminos se&#241;alados en esta ley, las Comisiones solicitar&#225;n a la Superintendencia de Seguridad Social el inicio del procedimiento regulado en el art&#237;culo 5&#186;, y acompa&#241;ar&#225;n todos los antecedentes que tuviere en su poder. En el evento de existir antecedentes que acrediten que el profesional ha incurrido en falsedad en el otorgamiento de licencias m&#233;dicas, las Comisiones deber&#225;n remitir, sin m&#225;s tr&#225;mite, los antecedentes al Ministerio P&#250;blico.
+     En contra de la resoluci&#243;n que imponga la sanci&#243;n podr&#225; reclamarse ante la Superintendencia de Seguridad Social, dentro del plazo de cinco d&#237;as h&#225;biles contado desde su notificaci&#243;n. Al d&#237;a siguiente h&#225;bil de la interposici&#243;n de la reclamaci&#243;n, la Superintendencia de Seguridad Social deber&#225; informar a las Comisiones de Medicina Preventiva e Invalidez de su interposici&#243;n. La Superintendencia de Seguridad Social deber&#225; resolver la reclamaci&#243;n dentro del plazo de veinte d&#237;as h&#225;biles. La resoluci&#243;n que ponga t&#233;rmino a dicho procedimiento deber&#225; ser informada por la Superintendencia de Seguridad Social a las Comisiones de Medicina Preventiva e Invalidez.
+     Vigente la suspensi&#243;n, las Comisiones, de oficio o a petici&#243;n de parte, podr&#225;n ponerle t&#233;rmino, si el profesional proporciona los antecedentes o informes requeridos, o acude a la citaci&#243;n. En caso de que el reclamo se&#241;alado en el inciso anterior sea resuelto a favor del profesional, se dejar&#225;n sin efecto las multas cursadas y cesar&#225; la suspensi&#243;n aplicada.
+     Las multas deber&#225;n ser pagadas en la Tesorer&#237;a General de la Rep&#250;blica dentro del plazo de diez d&#237;as h&#225;biles, contado desde la fecha en que la resoluci&#243;n que las impuso quede firme o ejecutoriada. Para tales efectos, las copias de las resoluciones de las Comisiones tendr&#225;n m&#233;rito ejecutivo.".
+     
+     4.- En el art&#237;culo 3&#186;:
+     
+     a) Incorp&#243;rase, en el inciso primero, a continuaci&#243;n del vocablo "profesionales", la palabra "habilitados".
+     b) Incorp&#243;rase, en el inciso segundo, a continuaci&#243;n del vocablo "profesionales", la palabra "habilitados".
+     
+     5.- Reempl&#225;zase el art&#237;culo 5&#186; por el siguiente:
+     
+     "Art&#237;culo 5&#186;.- En caso de que el profesional habilitado para otorgar licencias m&#233;dicas emita una o m&#225;s licencias con ausencia de fundamento m&#233;dico, es decir, con ausencia de una patolog&#237;a que produzca incapacidad laboral temporal por el per&#237;odo y la extensi&#243;n del reposo prescrito o sin una atenci&#243;n de salud asociada a su emisi&#243;n, la Superintendencia de Seguridad Social, de oficio o a petici&#243;n de la Secretar&#237;a Regional Ministerial de Salud, de la Comisi&#243;n de Medicina Preventiva e Invalidez, del Fondo Nacional de Salud, de una Instituci&#243;n de Salud Previsional o de cualquier particular, podr&#225;, si existe m&#233;rito para ello, iniciar un procedimiento de investigaci&#243;n.
+     La Superintendencia de Seguridad Social notificar&#225; del inicio del procedimiento al profesional que haya emitido la o las licencias m&#233;dicas investigadas, quien tendr&#225; el plazo de diez d&#237;as h&#225;biles, contado desde la notificaci&#243;n, para evacuar traslado, y acompa&#241;ar las partes de la ficha cl&#237;nica del o de los pacientes beneficiarios de la o las licencias que se circunscriban a la condici&#243;n o patolog&#237;a que les dio origen, y otros documentos que acrediten la atenci&#243;n m&#233;dica, bajo apercibimiento de continuar el procedimiento sin dichos antecedentes.
+     El profesional podr&#225; solicitar al prestador institucional de salud donde se produjo la atenci&#243;n que origin&#243; la o las licencias m&#233;dicas investigadas copia de los antecedentes se&#241;alados en el inciso anterior. El prestador institucional deber&#225; hacer entrega de dicha informaci&#243;n dentro del plazo de cinco d&#237;as h&#225;biles contado desde la respectiva solicitud. Si el profesional efect&#250;a esta solicitud de informaci&#243;n, la Superintendencia podr&#225; ampliar el plazo se&#241;alado en el inciso anterior en cinco d&#237;as h&#225;biles. Si el prestador institucional de salud se niega por cualquier causa a la entrega de la documentaci&#243;n, deber&#225; emitir un certificado con los fundamentos de dicha negativa, el que deber&#225; ser entregado al profesional investigado dentro del mismo plazo. Si el prestador institucional de salud no entrega el certificado dentro de plazo, su representante legal ser&#225; solidariamente responsable del pago de la eventual multa que se imponga al profesional investigado. Lo dispuesto en este inciso no ser&#225; aplicable a las sociedades en las que el profesional investigado tenga la administraci&#243;n o participe directa o indirectamente de, al menos, el diez por ciento de su propiedad, en cuyo caso estar&#225; obligado a hacer entrega de la ficha cl&#237;nica en las condiciones indicadas en el inciso anterior.
+     Sin perjuicio de lo anterior, durante el procedimiento de investigaci&#243;n la Superintendencia podr&#225; solicitar informe a los prestadores de salud donde se produjeron las atenciones y a las personas cotizantes o beneficiarias de la o las licencias m&#233;dicas, quienes tendr&#225;n el plazo de diez d&#237;as h&#225;biles para informar.
+     Excepcionalmente, si por causa que le sea imputable, el profesional investigado no acompa&#241;a los antecedentes dentro del plazo se&#241;alado en el inciso segundo, y &#233;stos sean necesarios para resolver la investigaci&#243;n, la Superintendencia de Seguridad Social podr&#225; aplicar como medida de apremio la suspensi&#243;n por quince d&#237;as de la facultad para otorgar licencias m&#233;dicas, la que podr&#225; ser prorrogada hasta por tres veces en caso de mantenerse el incumplimiento. En todo caso, la medida de suspensi&#243;n ser&#225; alzada en cuanto el profesional investigado entregue los antecedentes.
+     Transcurrido el plazo para evacuar traslado, recibidos los antecedentes o vencidos los plazos se&#241;alados en el inciso anterior, la Superintendencia resolver&#225; fundadamente. Si de conformidad al procedimiento establecido en este art&#237;culo, se acredita la emisi&#243;n de una o m&#225;s licencias sin fundamento m&#233;dico, en los t&#233;rminos se&#241;alados en el inciso primero de este art&#237;culo, la Superintendencia aplicar&#225; las siguientes sanciones:
+     
+     1) Suspensi&#243;n hasta por ciento ochenta d&#237;as de la facultad para otorgar licencias m&#233;dicas del Registro Nacional de Prestadores Individuales de Salud, y una multa a beneficio fiscal de hasta ciento cuarenta unidades tributarias mensuales. La multa podr&#225; elevarse al doble en caso de constatarse que la emisi&#243;n de licencias sin fundamento m&#233;dico o sin una atenci&#243;n profesional asociada a su emisi&#243;n ha sido reiterada.
+     2) Suspensi&#243;n hasta por un a&#241;o de la facultad para otorgar licencias m&#233;dicas del Registro Nacional de Prestadores Individuales de Salud y una multa a beneficio fiscal de hasta doscientas unidades tributarias mensuales, en caso de reincidencia dentro del per&#237;odo de cinco a&#241;os contado desde la fecha de la notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     3) Suspensi&#243;n hasta por tres a&#241;os de la facultad para otorgar licencias m&#233;dicas del Registro Nacional de Prestadores Individuales de Salud, y una multa a beneficio fiscal de hasta trescientas cincuenta unidades tributarias mensuales, en caso de segunda reincidencia dentro del per&#237;odo de cinco a&#241;os contado desde la fecha de la notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     4) Suspensi&#243;n perpetua de la facultad para otorgar licencias m&#233;dicas, cancelaci&#243;n del Registro Nacional de Prestadores Individuales de Salud, y una multa a beneficio fiscal de hasta seiscientas unidades tributarias mensuales, en caso de tercera reincidencia dentro del per&#237;odo de siete a&#241;os contado desde la fecha de la notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     
+     Para la determinaci&#243;n de las sanciones espec&#237;ficas que en cada caso corresponda aplicar, la Superintendencia de Seguridad Social considerar&#225; el n&#250;mero de licencias m&#233;dicas emitidas sin fundamento m&#233;dico o sin mediar una atenci&#243;n de salud, el reconocimiento de los hechos por parte del profesional investigado, y cualquier otro criterio que, a su juicio, sea relevante. Asimismo, acreditada la emisi&#243;n de una o m&#225;s licencias sin fundamento m&#233;dico, se deber&#225; notificar a los empleadores respecto de los beneficiarios involucrados.
+     En el evento de existir antecedentes que acrediten que el profesional ha incurrido en falsedad en el otorgamiento de licencias m&#233;dicas, la Superintendencia deber&#225; remitir los antecedentes al Ministerio P&#250;blico, sin m&#225;s tr&#225;mite.
+     En contra de la resoluci&#243;n que imponga la sanci&#243;n podr&#225; deducirse recurso de reposici&#243;n ante la Superintendencia de Seguridad Social en el plazo de cinco d&#237;as contado desde su notificaci&#243;n. En contra de la resoluci&#243;n que rechace la reposici&#243;n se podr&#225; reclamar ante la Corte de Apelaciones correspondiente al territorio jurisdiccional del domicilio del sancionado, en los t&#233;rminos se&#241;alados en el art&#237;culo 58 de la ley N&#186; 16.395, que fija el texto refundido de la ley de organizaci&#243;n y atribuciones de la Superintendencia de Seguridad Social.".
+     
+     6.- Der&#243;gase el art&#237;culo 6&#186;.
+     7.- Reempl&#225;zase el art&#237;culo 8&#186; por el siguiente:
+     
+     "Art&#237;culo 8&#186;.- El contralor m&#233;dico de una Instituci&#243;n de Salud Previsional, cuya funci&#243;n sea la autorizaci&#243;n, modificaci&#243;n o rechazo de las licencias m&#233;dicas, que ordene bajo su firma rechazar o modificar una licencia m&#233;dica sin una justificaci&#243;n que respalde su resoluci&#243;n, o sin expresi&#243;n de causa, podr&#225; ser denunciado por el afiliado afectado por la medida o por su representante ante la Superintendencia de Seguridad Social. &#201;sta deber&#225; iniciar una investigaci&#243;n por los hechos denunciados, teniendo a la vista los antecedentes, ex&#225;menes y, pudiendo solicitar, si as&#237; lo requiriese una evaluaci&#243;n presencial del paciente.
+     Al efecto, la Superintendencia de Seguridad Social aplicar&#225;, en lo pertinente, el procedimiento contemplado en el art&#237;culo 5&#186;.
+     Si de conformidad al procedimiento establecido en ese art&#237;culo se acreditan los hechos se&#241;alados en el inciso primero, la Superintendencia aplicar&#225; las siguientes sanciones, teniendo a la vista el m&#233;rito de la investigaci&#243;n, en especial, la cantidad de licencias m&#233;dicas rechazadas o modificadas sin justificaci&#243;n que respalde su resoluci&#243;n, o sin expresi&#243;n de causa:
+     
+     1) Multa a beneficio fiscal de hasta 7,5 unidades tributarias mensuales. La multa podr&#225; elevarse al doble en caso de constatarse que la postergaci&#243;n de la resoluci&#243;n, el rechazo o la modificaci&#243;n de la licencia m&#233;dica sin fundamento m&#233;dico han sido reiterados.
+     2) Suspensi&#243;n por treinta d&#237;as de la facultad para visar el otorgamiento de licencias m&#233;dicas en Instituciones de Salud Previsional, y una multa a beneficio fiscal de hasta 15 unidades tributarias mensuales, en caso de reincidencia dentro del per&#237;odo de tres a&#241;os contado desde la fecha de notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     En los casos en que la reincidencia se refiera a licencias m&#233;dicas rechazadas o modificadas de manera reiterada, ya sea sin una justificaci&#243;n que respalde dicha resoluci&#243;n o sin expresi&#243;n de causa, la multa podr&#225; ser de hasta 30 unidades tributarias mensuales.
+     3) Suspensi&#243;n por noventa d&#237;as de la facultad para visar el otorgamiento de licencias m&#233;dicas en Instituciones de Salud Previsional, y una multa a beneficio fiscal de hasta 30 unidades tributarias mensuales, en caso de segunda reincidencia dentro del per&#237;odo de tres a&#241;os contado desde la fecha de la notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     En los casos en que la reincidencia se refiera a licencias m&#233;dicas rechazadas o modificadas de manera reiterada, ya sea sin una justificaci&#243;n que respalde dicha resoluci&#243;n o sin expresi&#243;n de causa, la multa podr&#225; ser de hasta 60 unidades tributarias mensuales.
+     4) Suspensi&#243;n por un a&#241;o de la facultad para visar el otorgamiento de licencias m&#233;dicas en Instituciones de Salud Previsional, y una multa a beneficio fiscal de hasta 60 unidades tributarias mensuales, en caso de tercera reincidencia dentro del per&#237;odo de tres a&#241;os contado desde la fecha de la notificaci&#243;n de la resoluci&#243;n que impuso la primera sanci&#243;n.
+     En los casos en que la reincidencia se refiera a licencias m&#233;dicas rechazadas o modificadas de manera reiterada, ya sea sin una justificaci&#243;n que respalde dicha resoluci&#243;n o sin expresi&#243;n de causa, la multa podr&#225; ser de hasta 90 unidades tributarias mensuales.
+     La resoluci&#243;n que aplique alguna de las sanciones se&#241;aladas deber&#225; ser fundada y dictada previo traslado al profesional involucrado. Adem&#225;s, una vez ejecutoriada, la Instituci&#243;n de Salud Previsional respectiva, si procede, pagar&#225; el subsidio por incapacidad correspondiente, en el evento que no hubiese sido enterado con anterioridad.
+     Del mismo modo, la Instituci&#243;n de Salud Previsional a la que represente el profesional sancionado ser&#225; solidariamente responsable del pago de la multa que se le imponga como sanci&#243;n.
+     El contralor m&#233;dico de una Comisi&#243;n de Medicina Preventiva e Invalidez o de la unidad de licencias m&#233;dicas que incurra en la conducta descrita en el inciso primero tambi&#233;n podr&#225; ser denunciado por el afiliado ante la Superintendencia de Seguridad Social. En estos casos, la Superintendencia deber&#225; remitir la denuncia a la Secretar&#237;a Regional Ministerial de Salud de la cual dependa el respectivo contralor. La o el Secretario Regional Ministerial de Salud respectivo deber&#225; instruir el correspondiente proceso disciplinario, conforme a lo establecido en el decreto con fuerza de ley N&#186; 29, promulgado en 2004 y publicado en 2005, del Ministerio de Hacienda, que fija texto refundido, coordinado y sistematizado de la ley N&#186; 18.834, sobre Estatuto Administrativo, en cuya virtud podr&#225; ser destituido de su cargo, de conformidad a las reglas estatutarias respectivas.".
+     
+     8.- Incorp&#243;rase, a continuaci&#243;n del art&#237;culo 8&#186;, el siguiente art&#237;culo 8&#186; bis:
+     
+     "Art&#237;culo 8&#186; bis.- El monto de las multas impuestas por la Superintendencia de Seguridad Social, de conformidad con el art&#237;culo 5&#186;, deber&#225; ser pagado en la Tesorer&#237;a General de la Rep&#250;blica dentro del plazo de quince d&#237;as h&#225;biles contado desde que la resoluci&#243;n se encuentre firme. La persona sancionada deber&#225; ingresar los comprobantes de pago respectivos en las oficinas de la Superintendencia de Seguridad Social dentro del quinto d&#237;a de efectuado el pago.
+     Para efectos de lo dispuesto en el inciso anterior, se entender&#225; que la resoluci&#243;n de la Superintendencia de Seguridad Social se encuentra firme una vez que se hayan agotado las instancias de recursos y reclamaciones establecidas en esta ley, o se encuentren vencidos los plazos sin que el interesado haya hecho valer los se&#241;alados recursos y reclamaciones.
+     Las multas que se impongan por infracci&#243;n a las disposiciones de esta ley ser&#225;n a beneficio fiscal.
+     Las resoluciones que establezcan las infracciones y determinen las multas tendr&#225;n m&#233;rito ejecutivo y se har&#225;n exigibles por la Tesorer&#237;a General de la Rep&#250;blica en los t&#233;rminos previstos en el inciso segundo del art&#237;culo 35 del decreto ley N&#186; 1.263, de 1975, del Ministerio de Hacienda, org&#225;nico de Administraci&#243;n Financiera del Estado. Para los efectos anteriores, se aplicar&#225; lo establecido en el art&#237;culo 53 del C&#243;digo Tributario.".
+     
+     9.- En el art&#237;culo 9&#186;:
+     
+     a) Reempl&#225;zase, en el inciso primero, la frase "los art&#237;culos 5&#186; y 8&#186; de esta ley" por "los art&#237;culos 5&#186; y 9&#186; ter".
+     b) Interc&#225;lase, en el inciso tercero, entre la locuci&#243;n "las Instituciones de Salud Previsional" y el punto y seguido, la siguiente frase: "y de las Comisiones de Medicina Preventiva e Invalidez".
+     
+     10.- Incorp&#243;ranse, a continuaci&#243;n del art&#237;culo 9&#186;, los siguientes art&#237;culos 9&#186; bis, 9&#186; ter, 9&#186; qu&#225;ter, 9&#186; quinquies, 9&#186; sexies y 9&#186; septies:
+     
+     "Art&#237;culo 9&#186; bis.- La Superintendencia de Seguridad Social mantendr&#225; en su sitio web un sistema de denuncia an&#243;nima de mal uso de licencias m&#233;dicas y un registro p&#250;blico de las sanciones aplicadas conforme al procedimiento establecido en esta ley, las que se incluir&#225;n desde que la resoluci&#243;n que las haya cursado se encuentre notificada.
+     Los prestadores de salud deber&#225;n publicar el registro a que se refiere el inciso anterior en sus sitios web y en alg&#250;n lugar f&#237;sico del establecimiento de salud.
+     Adem&#225;s, la Superintendencia de Seguridad Social deber&#225; mantener publicado permanentemente en su sitio web un registro con el promedio de emisiones de licencias m&#233;dicas de cada prestador individual desglosado por d&#237;a, mes y a&#241;o, y especialidad. Este registro deber&#225; ser actualizado cada tres meses.
+     
+     Art&#237;culo 9&#186; ter.- Si las Comisiones de Medicina Preventiva e Invalidez o la Superintendencia de Seguridad Social toman conocimiento que un profesional ha otorgado una o m&#225;s licencias m&#233;dicas durante el per&#237;odo en que su facultad para emitir licencias se encuentra suspendida por aplicaci&#243;n de lo dispuesto en los art&#237;culos 2&#186; o 5&#186;, la entidad respectiva podr&#225; aplicar una multa de cincuenta unidades tributarias mensuales. Este monto se incrementar&#225; en diez unidades tributarias mensuales por cada licencia adicional otorgada, hasta el m&#225;ximo de trescientas unidades tributarias mensuales.
+     
+     Art&#237;culo 9&#186; qu&#225;ter.- Las sanciones aplicadas conforme a los procedimientos regulados en esta ley se anotar&#225;n en el Registro Nacional de Prestadores Individuales de Salud. Las Comisiones de Medicina Preventiva e Invalidez y la Superintendencia de Seguridad Social deber&#225;n informar a la Superintendencia de Salud las sanciones que impongan dentro del plazo de tres d&#237;as h&#225;biles desde que &#233;stas se encuentran firmes.
+     La informaci&#243;n deber&#225; ser claramente visible para quienes consulten dicho registro, en especial, lo que dice relaci&#243;n con las suspensiones vigentes. Con todo, la falta de inscripci&#243;n en el Registro Nacional de Prestadores Individuales de Salud de las resoluciones que imponen sanciones no afectar&#225; su validez y eficacia.
+     Si se dispone la suspensi&#243;n del prestador habilitado para emitir licencias del Registro Nacional de Prestadores Individuales de Salud, &#233;ste podr&#225; continuar con la prestaci&#243;n de las garant&#237;as en salud de conformidad a lo dispuesto en la ley N&#186; 19.966, que establece un r&#233;gimen de garant&#237;as en salud, s&#243;lo para efectos del cumplimiento de la garant&#237;a de oportunidad, siempre que previamente se informe de esta suspensi&#243;n a la persona beneficiaria y &#233;sta consienta expresamente en ello.
+     De la misma manera, los prestadores de salud deber&#225;n informar al paciente de la alternativa de continuar su tratamiento con otro profesional, si ello fuera factible. Si lo anterior no es posible, o si la persona beneficiaria no quiere continuar su tratamiento con el prestador suspendido, la Instituci&#243;n de Salud Previsional o el Fondo Nacional de Salud deber&#225;n designar un nuevo prestador dentro de los plazos contemplados en la respectiva garant&#237;a.
+     
+     Art&#237;culo 9&#186; quinquies.- La Superintendencia de Seguridad Social y las Comisiones de Medicina Preventiva e Invalidez podr&#225;n requerir los antecedentes cl&#237;nicos, y otros que sean necesarios para cumplir las funciones que esta ley les encomienda, a los prestadores de salud, sean &#233;stos p&#250;blicos o privados, y a los profesionales investigados que hayan intervenido en la emisi&#243;n de una licencia m&#233;dica, los que estar&#225;n obligados a remitirlos.
+     La Superintendencia de Seguridad Social y la Comisi&#243;n de Medicina Preventiva e Invalidez podr&#225;n requerir informaci&#243;n a la Tesorer&#237;a General de la Rep&#250;blica respecto del pago de las sanciones impuestas conforme a esta ley; al Servicio de Impuestos Internos respecto de la emisi&#243;n de la respectiva boleta de honorarios, facturas y, en general, de los documentos tributarios por la prestaci&#243;n profesional que dieron origen a la licencia, y a la Polic&#237;a de Investigaciones de Chile respecto de ingresos y egresos del pa&#237;s de los investigados por la Superintendencia. Adem&#225;s, podr&#225;n requerir antecedentes a cualquier otro organismo s&#243;lo respecto de las investigaciones que realicen en conformidad con los art&#237;culos 2&#186; y 5&#186;.
+     Sin perjuicio de lo se&#241;alado en el inciso anterior, las Cajas de Compensaci&#243;n y de Asignaci&#243;n Familiar deber&#225;n informar a la Superintendencia tan pronto tomen conocimiento de cualquier conducta sospechosa que afecte a las empresas afiliadas y a sus trabajadoras y trabajadores, respecto de la tramitaci&#243;n y pago de subsidios por incapacidad laboral derivados de una licencia m&#233;dica.
+     
+     Art&#237;culo 9&#186; sexies.- La Superintendencia de Seguridad Social y las Comisiones de Medicina Preventiva e Invalidez no podr&#225;n investigar, solicitar antecedentes m&#233;dicos complementarios o citar a profesionales emisores por licencias m&#233;dicas emitidas con una antig&#252;edad superior a cinco a&#241;os.
+     Tampoco se podr&#225; aplicar ninguna de las sanciones establecidas en esta ley luego de transcurridos cinco a&#241;os contados desde la fecha en que se notific&#243; el inicio del respectivo procedimiento administrativo sancionatorio o se efectu&#243; la solicitud de antecedentes m&#233;dicos complementarios.
+     
+     Art&#237;culo 9&#186; septies.- Salvo que se disponga expresamente otra modalidad, los plazos de esta ley ser&#225;n de d&#237;as corridos. En todo lo dem&#225;s, se aplicar&#225; lo dispuesto en el art&#237;culo 25 de la ley N&#186; 19.880, que establece bases de los procedimientos administrativos que rigen los actos de los &#243;rganos de la Administraci&#243;n del Estado.
+     Las notificaciones a las que se refiere esta ley se practicar&#225;n por medios electr&#243;nicos en base a la &#250;ltima informaci&#243;n que mantengan las Comisiones de Medicina Preventiva e Invalidez y la Superintendencia de Seguridad Social, salvo que el prestador informe su voluntad de ser notificado en un domicilio digital distinto. En todo lo dem&#225;s, se aplicar&#225; lo dispuesto en el P&#225;rrafo 1&#186; del Cap&#237;tulo III de la ley N&#186; 19.880.
+     En todo caso, a los procedimientos regulados en esta ley les ser&#225; aplicables supletoriamente las normas de la ley N&#186; 19.880.".
+     </Texto>
+      <Metadatos>
+        <NombreParte presente="si">1 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549428">
+      <Texto>     Art&#237;culo 2&#186;.- Agr&#233;gase, en el inciso quinto del art&#237;culo 13 de la ley N&#186; 20.584, que regula los derechos y deberes que tienen las personas en relaci&#243;n con acciones vinculadas a su atenci&#243;n en salud, la siguiente letra h), nueva:
+     
+     "h) A la Superintendencia de Seguridad Social, a trav&#233;s del personal responsable de la investigaci&#243;n respectiva; a los contralores m&#233;dicos de las Comisiones de Medicina Preventiva e Invalidez; y a los profesionales habilitados para emitir licencias m&#233;dicas, todos los anteriores, en el ejercicio de las facultades que les concede la ley N&#186; 20.585, sobre otorgamiento y uso de licencias m&#233;dicas, en lo que diga relaci&#243;n con la condici&#243;n o patolog&#237;a que dio origen a la respectiva licencia.".
+     </Texto>
+      <Metadatos>
+        <NombreParte presente="si">2 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549429">
+      <Texto>     Art&#237;culo 3&#186;.- Introd&#250;cense, en el art&#237;culo 1&#186; de la ley N&#186; 20.261, que crea Examen &#218;nico Nacional de Conocimientos de Medicina, incorpora cargos que indica al Sistema de Alta Direcci&#243;n P&#250;blica y modifica la ley N&#186; 19.664, las siguientes modificaciones:
+     
+     1.- Incorp&#243;rase el siguiente inciso segundo, nuevo:
+     
+     "Tambi&#233;n el examen &#250;nico nacional de conocimientos de medicina ser&#225; requisito para otorgar licencias m&#233;dicas, de conformidad con la ley N&#186; 20.585, sobre otorgamiento y uso de licencias m&#233;dicas.".
+     
+     2.- Incorp&#243;rase, a continuaci&#243;n del actual inciso cuarto, que ha pasado a ser inciso quinto, el siguiente inciso sexto, nuevo:
+     
+     "Sin perjuicio de lo expuesto, el examen deber&#225; evaluar contenidos relativos al marco normativo vigente sobre sanciones administrativas y penales, por emisi&#243;n injustificada o fraudulenta de licencias m&#233;dicas.".
+     </Texto>
+      <Metadatos>
+        <NombreParte presente="si">3 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549430">
+      <Texto>     Art&#237;culo 4&#186;.- Introd&#250;cense, en el art&#237;culo 202 del C&#243;digo Penal, las siguientes modificaciones:
+     
+     1.- En el inciso tercero:
+     
+     a) Reempl&#225;zase la frase "con las mismas penas y una multa de cincuenta a quinientas unidades tributarias mensuales" por "con presidio menor en su grado medio a m&#225;ximo y una multa de trescientas a mil unidades tributarias mensuales".
+     b) Sustit&#250;yese la frase "inhabilitaci&#243;n especial temporal para emitir licencias m&#233;dicas" por "inhabilitaci&#243;n especial temporal para ejercer la profesi&#243;n de m&#233;dico cirujano, matrona o cirujano dentista".
+     
+     2.- Incorp&#243;rase el siguiente inciso final, nuevo:
+     
+     "Al que maliciosamente use los documentos falsos, cualquiera sea la forma en que los haya obtenido, se impondr&#225; la pena de reclusi&#243;n menor en sus grados m&#237;nimo a medio y multa de veinticinco a doscientas cincuenta unidades tributarias mensuales. En caso de reincidencia, la sanci&#243;n aumentar&#225; en un grado.".
+     </Texto>
+      <Metadatos>
+        <NombreParte presente="si">4 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="transitorio" tipoParte="T&#237;tulo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549431">
+      <Texto>     DISPOSICIONES TRANSITORIAS
+     </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">DISPOSICIONES TRANSITORIAS</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549432">
+          <Texto>     Art&#237;culo primero.- La presente ley entrar&#225; en vigencia desde su publicaci&#243;n. El registro p&#250;blico del art&#237;culo 9&#186; bis, contenido en el numeral 10 del art&#237;culo 1&#186;, regir&#225; desde el primer d&#237;a del segundo mes de publicada la ley. La Superintendencia de Seguridad Social deber&#225; incluir en el registro a profesionales habilitados para emitir licencias m&#233;dicas a los que se les haya aplicado sanci&#243;n de conformidad a la ley N&#186; 20.585 con anterioridad a la entrada en vigencia del registro, si la sanci&#243;n siguiere vigente.
+     Dentro del plazo de sesenta d&#237;as contado desde la publicaci&#243;n de esta ley, la Superintendencia de Seguridad Social deber&#225; dictar los actos administrativos generales necesarios para su correcta aplicaci&#243;n.
+     </Texto>
+          <Metadatos>
+            <NombreParte presente="si">primero</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549433">
+          <Texto>     Art&#237;culo segundo.- El mayor gasto fiscal que irrogue la aplicaci&#243;n de esta ley, durante el primer a&#241;o presupuestario de su entrada en vigencia, se financiar&#225; con cargo a las partidas presupuestarias del Ministerio del Trabajo y Previsi&#243;n Social y del Ministerio de Salud, seg&#250;n corresponda, y en lo que faltare se financiar&#225; con cargo a los recursos de la partida presupuestaria del Tesoro P&#250;blico. En los a&#241;os siguientes, se financiar&#225; con cargo a los recursos que anualmente contemple la Ley de Presupuestos del Sector P&#250;blico correspondiente.
+     </Texto>
+          <Metadatos>
+            <NombreParte presente="si">segundo</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549434">
+          <Texto>     Art&#237;culo tercero.- Los m&#233;dicos cirujanos, cirujanos dentistas o matronas que emitan licencias m&#233;dicas, tendr&#225;n el plazo de noventa d&#237;as corridos, desde la publicaci&#243;n de la presente ley, para solicitar su inscripci&#243;n en el Registro Nacional de Prestadores Individuales de Salud de la Superintendencia de Salud, o bien, para modificar, enmendar o complementar los antecedentes vigentes, en el caso de encontrarse incorporados en el referido Registro.
+     Una vez transcurrido el plazo se&#241;alado en el inciso anterior, la Superintendencia de Salud remitir&#225; a la Superintendencia de Seguridad Social la n&#243;mina de profesionales que consten en el Registro Nacional de Prestadores Individuales de Salud que se encuentren habilitados para emitir licencias m&#233;dicas.
+     El requisito de aprobaci&#243;n del examen &#250;nico nacional de conocimientos de medicina para emitir licencias m&#233;dicas ser&#225; exigible a partir de un a&#241;o de publicada esta ley. Si no se cumple con este requisito en el plazo se&#241;alado, la habilitaci&#243;n caducar&#225; de pleno derecho, y los antecedentes respectivos deber&#225;n ser remitidos a la Superintendencia de Salud para actualizar el Registro Nacional de Prestadores Individuales de Salud.
+     </Texto>
+          <Metadatos>
+            <NombreParte presente="si">tercero</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="transitorio" tipoParte="Art&#237;culo" fechaVersion="2025-05-24" derogado="no derogado" idParte="10549435">
+          <Texto>     Art&#237;culo cuarto.- Para efectos del requisito exigido en el art&#237;culo 1&#186; ter, contenido en el numeral 2 del art&#237;culo 1&#186;, los prestadores de salud podr&#225;n continuar realizando atenciones de salud a distancia o por telemedicina apoyadas en tecnolog&#237;as de la informaci&#243;n y las comunicaciones, hasta por seis meses luego de publicados todos los reglamentos y normas t&#233;cnicas se&#241;aladas en la ley N&#186; 21.541, que modifica la normativa que indica para autorizar a los prestadores de salud a efectuar atenciones mediante telemedicina.
+     Si no se cumple con este requisito en el plazo se&#241;alado, la habilitaci&#243;n caducar&#225; de pleno derecho, y los antecedentes respectivos deber&#225;n ser remitidos a la Superintendencia de Salud para actualizar el Registro Nacional de Prestadores Individuales de Salud.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">cuarto</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+  </EstructurasFuncionales>
+  <Promulgacion fechaVersion="2025-05-24" derogado="no derogado">
+    <Texto>     Habi&#233;ndose cumplido con lo establecido en el N&#186; 1 del Art&#237;culo 93 de la Constituci&#243;n Pol&#237;tica de la Rep&#250;blica y por cuanto he tenido a bien aprobarlo y sancionarlo; por tanto prom&#250;lguese y ll&#233;vese a efecto como Ley de la Rep&#250;blica.
+     
+     Santiago, 14 de mayo de 2025.- &#193;LVARO ELIZALDE SOTO, Vicepresidente de la Rep&#250;blica.- Ximena Aguilera Sanhueza, Ministra de Salud.- Jaime Gajardo Falc&#243;n, Ministro de Justicia  y Derechos Humanos.- Giorgio Boccardo Bosoni, Ministro del Trabajo y Previsi&#243;n Social.
+     Transcribo para su conocimiento ley N&#186; 21.746, 14 de mayo 2025.- Por orden de la Subsecretar&#237;a de Salud P&#250;blica.- Saluda atentamente a Ud., Yasmina Viera Bernal, Jefa de la Divisi&#243;n Jur&#237;dica, Ministerio de Salud.</Texto>
+  </Promulgacion>
+  <Anexos>
+    <Anexo fechaVersion="2025-05-24" derogado="no derogado" idParte="10549437" transitorio="no transitorio">
+      <Metadatos>
+        <Titulo>Proyecto de ley que modifica la ley N&#186; 20.585, sobre otorgamiento y uso de licencias m&#233;dicas, con el objeto de fortalecer las facultades de los organismos reguladores y fiscalizadores y establecer las sanciones administrativas y penales que indica, correspondiente al Bolet&#237;n N&#186; 14.845-11</Titulo>
+        
+      </Metadatos>
+      <Texto>     
+     Tribunal Constitucional
+     
+     Proyecto de ley que modifica la ley N&#186; 20.585, sobre otorgamiento y uso de licencias m&#233;dicas, con el objeto de fortalecer las facultades de los organismos reguladores y fiscalizadores y establecer las sanciones administrativas y penales que indica, correspondiente al Bolet&#237;n N&#186; 14.845-11
+     
+     La secretaria del Tribunal Constitucional, quien suscribe, certifica que el H. Senado, envi&#243; el proyecto de ley enunciado en el rubro, aprobado por el Congreso Nacional, a fin de que este Tribunal, ejerciera el control de constitucionalidad respecto del inciso final del art&#237;culo 5&#186;, contenido en el n&#250;mero 5, y del n&#250;mero 6, ambos del art&#237;culo 1&#186; del proyecto de ley; y por sentencia de 30 de abril de 2025, en los autos Rol N&#186; 16.310-25-CPR.
+     
+     Se resuelve:
+     
+     Que la frase contenida en el inciso final del art&#237;culo 5&#186; que se agrega por el n&#250;mero 5 del art&#237;culo 1&#186; que dispone "En contra de la resoluci&#243;n que rechace la reposici&#243;n se podr&#225; reclamar ante la Corte de Apelaciones correspondiente al territorio jurisdiccional del domicilio del sancionado", y el n&#250;mero 6, ambos numerales del art&#237;culo 1&#186; del proyecto de ley sometido a control preventivo de constitucionalidad, son propias de Ley Org&#225;nica Constitucional y se encuentran ajustadas a la Constituci&#243;n Pol&#237;tica de la Rep&#250;blica.
+     
+     Santiago, 5 de mayo de 2025.- Mar&#237;a Ang&#233;lica Barriga Meza, Secretaria Abogada, Tribunal Constitucional.
+ </Texto>
+    </Anexo>
+  </Anexos>
+</Norma>

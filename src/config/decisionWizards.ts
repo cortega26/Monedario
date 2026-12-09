@@ -53,7 +53,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             links: [
               {
                 label: "SUSESO: información sobre licencias médicas",
-                href: "https://www.suseso.gob.cl/601/w3-channel.html",
+                href: "https://www.suseso.gob.cl/606/w3-article-19938.html",
               },
               {
                 label: "ChileAtiende: licencia médica",
@@ -106,7 +106,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             links: [
               {
                 label: "SUSESO: apelaciones de licencias",
-                href: "https://www.suseso.gob.cl/601/w3-channel.html",
+                href: "https://www.suseso.gob.cl/606/w3-article-19938.html",
               },
               {
                 label: "ChileAtiende: licencia médica",
@@ -187,7 +187,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             links: [
               {
                 label: "SUSESO: información sobre licencias médicas",
-                href: "https://www.suseso.gob.cl/601/w3-channel.html",
+                href: "https://www.suseso.gob.cl/606/w3-article-19938.html",
               },
             ],
             nota: "Esta información es educativa.",

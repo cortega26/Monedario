@@ -17,16 +17,18 @@ const wizard = readFileSync("src/config/decisionWizards.ts", "utf8").replace(
 
 describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () => {
   it("el ejemplo numérico usa la base neta y es aritméticamente consistente", () => {
-    const keep = (gross: number) => Math.round(gross * (1 - 0.1806)); // 10,46 + 7 + 0,6 %
+    const keep = (gross: number) => Math.round(gross * (1 - 0.1746)); // 10,46 + 7 % (el seguro de cesantía no se resta de la base)
     const nets = [800_000, 850_000, 900_000].map(keep);
-    expect(nets).toEqual([655_520, 696_490, 737_460]);
+    expect(nets).toEqual([660_320, 701_590, 742_860]);
     const avg = nets.reduce((a, b) => a + b, 0) / 3;
-    expect(avg).toBe(696_490);
-    expect(Math.round(avg / 30)).toBe(23_216);
-    for (const text of ["$655.520", "$696.490", "$737.460", "$23.216"]) {
+    expect(avg).toBe(701_590);
+    expect(Math.round(avg / 30)).toBe(23_386);
+    for (const text of ["$660.320", "$701.590", "$742.860", "$23.386"]) {
       expect(article).toContain(text);
     }
     expect(article).not.toContain("$28.333");
+    expect(article).not.toContain("$23.216");
+    expect(article).not.toMatch(/\(AFP, salud y seguro de cesantía\)/);
   });
 
   it("la base es la remuneración neta de los 3 meses calendario anteriores, no la imponible", () => {
@@ -62,6 +64,7 @@ describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () 
 
   it("no hay enlaces conocidos como rotos en el wizard", () => {
     expect(wizard).not.toContain("fichas/12528-licencia-medica");
+    expect(wizard).not.toContain("601/w3-channel.html");
     expect(wizard).toContain("chileatiende.gob.cl/fichas/53052");
     expect(wizard).toContain("chileatiende.gob.cl/fichas/682");
   });

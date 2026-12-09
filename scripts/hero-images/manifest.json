@@ -1144,7 +1144,7 @@
     },
     {
       "slug": "licencia-medica-desde-que-dia-pagan",
-      "sourceContentHash": "6261bbff7584a70ead1f064ee58c682bf72622402ecd8c7b4815bb85965828d4",
+      "sourceContentHash": "084a18afc9df95efdb1b0a7461b737fc17c871a4f092bc9ab50e263ffaca2760",
       "title": "Licencia médica en Chile: desde qué día te pagan y cómo reclamar",
       "tags": [
         "empleo-ingresos",
@@ -1174,7 +1174,7 @@
         "Errores comunes"
       ],
       "bodyExcerpt": "Enfermarse siempre trae preocupaciones, pero cuando la licencia dura varios días, la pregunta aparece rápido: ¿desde cuándo me pagan y cuánto me llega? En Chile eso depende de cuántos días dura la licencia, de dónde cotizas y de quién paga el subsidio. Entenderlo bien puede ser la diferencia entre recibir el pago completo o terminar apelando un rechazo. Esta guía responde las preguntas principales y te explica qué hacer si algo sale mal. ## La regla fundamental: qué determina desde cuándo pagan La duración total de la licencia autorizada es la variable crítica: - Si la licencia autorizada dura **1 a 10 días**: el subsidio se paga **desde el día 4**. Los días 1, 2 y 3 no generan subsidio. - Si la licencia autorizada dura **11 días o más**: se paga **desde el día 1**, sin días de espera. Esto aplica a los trabajadores dependientes del sector privado y a los independientes, estén en Fonasa o en Isapre. En el sector público (funcionarios con estatutos propios), la regla es distinta: en general mantienen remuneración íntegra durante la licencia médica y no operan con esta lógica de subsidio por tramos de días. **¿Y si la resolución reduce días?** Revisa la resolución: el subsidio se pag",
-      "wordCount": 1894,
+      "wordCount": 1938,
       "sourceFile": "licencia-medica-desde-que-dia-pagan.md"
     },
     {

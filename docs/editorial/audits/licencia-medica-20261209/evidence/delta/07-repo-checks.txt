@@ -1,0 +1,17 @@
+== check:legal-citations
+[check-legal-citations] OK. laws=23 blog=54 pages=65 registry=21
+== check:frontmatter
+[check-frontmatter] Quality warnings (Level 2):
+[check-frontmatter] OK (no blocking errors).
+== check:editorial-timeliness
+[check-editorial-timeliness] OK.
+== check:risk-tiers
+[check-risk-tiers] OK. posts=54 calculators=22 R1=0 R2=7 R3=19 R4=50 waivers=0 warnings=0
+== check:official-host-registry
+[check-official-host-registry] OK. hosts=40 suffixes=.gob.cl,.gov.cl (analytics + urlcheck derive from the canonical registry).
+== check:audit-artifacts
+[check-audit-artifacts] OK docs/editorial/audits/causa2-phase4-20261028/02-result.json (verdict=PASS)
+[check-audit-artifacts] OK docs/editorial/audits/descuentos-de-sueldo-20261020/02-result.json (verdict=CONDITIONAL)
+[check-audit-artifacts] OK docs/editorial/audits/licencia-medica-20261209/02-result.json (verdict=FAIL)
+[check-audit-artifacts] OK docs/editorial/audits/plan-115-correctitud/02-result.json (verdict=PASS)
+[check-audit-artifacts] OK docs/editorial/audits/visual-interest-compound-20260929/02-result.json (verdict=null)

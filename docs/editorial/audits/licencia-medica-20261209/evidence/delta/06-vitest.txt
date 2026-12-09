@@ -1,0 +1,16 @@
+
+ RUN  v4.1.11 /tmp/monedario-fix-hosts
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  16:44:11
+   Duration  169ms (transform 41ms, setup 0ms, import 77ms, tests 80ms, environment 0ms)
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:44:16
+   Duration  205ms (transform 19ms, setup 0ms, import 31ms, tests 86ms, environment 0ms)
+
+[check-correcciones] OK. 35 entradas válidas en el registro.

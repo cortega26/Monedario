@@ -1,0 +1,18 @@
+[
+  {
+    "question": "¿Dónde veo el estado real de mi licencia?",
+    "answer": "En el canal oficial de tu entidad pagadora: la página web de tu Isapre si estás en el sistema privado, o el portal de COMPIN si estás en Fonasa. Siempre usa el número de folio de la licencia como referencia de seguimiento."
+  },
+  {
+    "question": "¿Qué hago si mi ingreso mensual quedó muy afectado?",
+    "answer": "Si la licencia se suma a un término de contrato, revisa en paralelo la guía de [finiquito e indemnizaciones](/posts/finiquito-e-indemnizaciones-en-chile/) y evalúa el acceso al [seguro de cesantía](/posts/seguro-de-cesantia/) si corresponde. Son trámites distintos que se pueden activar al mismo tiempo."
+  },
+  {
+    "question": "¿Mi empleador me paga los días de licencia?",
+    "answer": "No. Durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, esos días no dan derecho a subsidio: revisa los plazos para reclamar."
+  },
+  {
+    "question": "¿Qué pasa si cambié de trabajo hace poco?",
+    "answer": "Como trabajador dependiente necesitas al menos 6 meses de afiliación previsional antes del mes en que empieza la licencia, 3 meses de cotizaciones (90 días) dentro de los 6 meses anteriores al inicio de la licencia y un contrato de trabajo vigente. Si trabajas por día, por turnos o por jornadas, basta 1 mes de cotizaciones dentro de los 180 días anteriores (D.F.L. N° 44 de 1978, art. 4; SUSESO)."
+  }
+]

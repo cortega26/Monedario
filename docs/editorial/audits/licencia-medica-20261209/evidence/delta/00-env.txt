@@ -1,0 +1,4 @@
+node v24.19.0
+Python 3.13.12
+HEAD b9ec8c39abecdfb3c0a757ce68d4f14ef51932f9
+2026-12-09T19:50:16Z

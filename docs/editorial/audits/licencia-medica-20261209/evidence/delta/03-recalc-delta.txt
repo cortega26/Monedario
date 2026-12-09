@@ -1,0 +1,51 @@
+== Ejemplo del articulo: AFP Uno, Fonasa, indefinido
+descuento total = 18.0600 %
+sep imponible 800000 -> neto 655520.0000 | 13,5 UTM = 968233.5 | exento
+oct imponible 850000 -> neto 696490.0000 | 13,5 UTM = 974038.5 | exento
+nov imponible 900000 -> neto 737460.0000 | 13,5 UTM = 977940.0 | exento
+promedio neto = 696490.0000 | diario = 23216.33333333333333333333333 -> redondeo 23216
+
+== Rango 7 AFP x 2 contratos
+Capital    indefinido diario=22938.67
+Capital    plazo fijo diario=23108.67
+Cuprum     indefinido diario=22938.67
+Cuprum     plazo fijo diario=23108.67
+Habitat    indefinido diario=22986.83
+Habitat    plazo fijo diario=23156.83
+Modelo     indefinido diario=23182.33
+Modelo     plazo fijo diario=23352.33
+Planvital  indefinido diario=23018.00
+Planvital  plazo fijo diario=23188.00
+Provida    indefinido diario=22935.83
+Provida    plazo fijo diario=23105.83
+Uno        indefinido diario=23216.33
+Uno        plazo fijo diario=23386.33
+min 22935.83 ('Provida', 'indefinido') | max 23386.33 ('Uno', 'plazo fijo')
+
+== Ejemplo antiguo (base imponible) vs corregido
+antiguo diario = 28333.33 | corregido = 23216.33
+sobreestimacion relativa al valor correcto (old/new - 1) = 22.04 %
+diferencia relativa al valor antiguo (1 - new/old) = 18.06 %
+  vs Provida indefinido: old/new-1 = 23.53 % ; 1-new/old = 19.05 %
+  vs Uno plazo fijo: old/new-1 = 21.15 % ; 1-new/old = 17.46 %
+
+== Licencias continuadas (art. 14 DFL 44; SUSESO FAQ 19931/19932)
+7 + 5 contiguas, mismo diagnostico -> 12 dias con subsidio
+7 y 5 separadas -> 6 dias con subsidio
+
+== CRITERIO SUSESO (Compendio LM SIL 7.2, v18 vigente 2026-11-05; Circular 2133/2004):
+   cotizacion personal del art. 7 DFL 44 EXCLUYE la AFC (Ley 19.728); la AFC del trabajador se descuenta DEL SUBSIDIO.
+   Para el impuesto teorico SI se descuenta el 0,6% antes de aplicar la tabla.
+Capital    subsidio diario (cualquier contrato) = 23108.67
+Cuprum     subsidio diario (cualquier contrato) = 23108.67
+Habitat    subsidio diario (cualquier contrato) = 23156.83
+Modelo     subsidio diario (cualquier contrato) = 23352.33
+Planvital  subsidio diario (cualquier contrato) = 23188.00
+Provida    subsidio diario (cualquier contrato) = 23105.83
+Uno        subsidio diario (cualquier contrato) = 23386.33
+AFP Uno netos mensuales = ['660320', '701590', '742860'] promedio = 701590
+AFP Uno diario = 23386.33 | AFC 0,6% s/ imponible mes anterior (nov) por dia = 180.00 | liquido indefinido por dia = 23206.33
+rango por AFP: min 23105.83 max 23386.33
+diferencia articulo ($23.216,33) vs criterio SUSESO Uno: 170.00 = 0.73 %
+sobreestimacion del ejemplo antiguo vs criterio SUSESO (old/new-1) = 21.15 % ; (1-new/old) = 17.46 %
+diferencia en pesos por dia, ejemplo antiguo vs criterio SUSESO = 4947.00

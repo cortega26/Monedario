@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Desde qué día se paga una licencia médica en Chile, cuánto es el subsidio, quién paga según el caso y cómo apelar si te lo rechazan."
 slug: licencia-medica-desde-que-dia-pagan
 pubDate: 2026-03-02T18:30:00Z
-updatedDate: 2026-05-11T00:00:00Z
+updatedDate: 2026-12-09T00:00:00Z
 tags:
   - empleo-ingresos
   - licencia-medica
@@ -74,7 +74,7 @@ Si emites boletas de honorarios y cotizas a través de la declaración anual de 
 
 ## Cuánto es el subsidio: cómo se calcula
 
-El subsidio no equivale a tu sueldo bruto. Se calcula sobre tu remuneración **neta**: la remuneración imponible menos tus cotizaciones previsionales (AFP, salud y seguro de cesantía) y el impuesto único (D.F.L. N° 44 de 1978, arts. 7 y 8).
+El subsidio no equivale a tu sueldo bruto. Se calcula sobre tu remuneración **neta**: la remuneración imponible menos tus cotizaciones de pensión y salud y el impuesto único (D.F.L. N° 44 de 1978, arts. 7 y 8). La cotización del seguro de cesantía no se resta de la base: se descuenta después, del subsidio.
 
 La fórmula general (para dependientes):
 
@@ -82,15 +82,15 @@ La fórmula general (para dependientes):
 
 No se consideran las remuneraciones ocasionales o que correspondan a períodos mayores a un mes, como gratificaciones, bonificaciones o aguinaldos (art. 10).
 
-**Ejemplo** (licencia que empieza en diciembre de 2026; AFP Uno, Fonasa, contrato indefinido: descuentos de 10,46% + 7% + 0,6% = 18,06%; con estos sueldos no corresponde impuesto único):
+**Ejemplo** (licencia que empieza en diciembre de 2026; AFP Uno y Fonasa: descuentos de 10,46% + 7% = 17,46%; con estos sueldos no corresponde impuesto único):
 
-- Septiembre: $800.000 imponible → $655.520 neto
-- Octubre: $850.000 imponible → $696.490 neto
-- Noviembre: $900.000 imponible → $737.460 neto
-- Promedio neto: ($655.520 + $696.490 + $737.460) ÷ 3 = $696.490
-- Subsidio diario: $696.490 ÷ 30 = **$23.216 por día** (aproximado)
+- Septiembre: $800.000 imponible → $660.320 neto
+- Octubre: $850.000 imponible → $701.590 neto
+- Noviembre: $900.000 imponible → $742.860 neto
+- Promedio neto: ($660.320 + $701.590 + $742.860) ÷ 3 = $701.590
+- Subsidio diario: $701.590 ÷ 30 = **$23.386 por día** (aproximado)
 
-Con otra AFP u otro tipo de contrato el resultado cambia: con estos mismos sueldos va de unos $22.936 a $23.386 por día. Durante la licencia, la entidad pagadora entera tus cotizaciones de pensión y salud, y descuenta del subsidio tu cotización del seguro de cesantía.
+Con otra AFP el resultado cambia: con estos mismos sueldos va de unos $23.106 a $23.386 por día. Durante la licencia, la entidad pagadora entera tus cotizaciones de pensión y salud. Si tienes contrato indefinido, además descuenta del subsidio tu cotización del seguro de cesantía (0,6% de tu remuneración imponible del mes anterior a la licencia; en el ejemplo, unos $180 por día).
 
 **Tope:** no existe un tope propio fijado por SUSESO para el subsidio por enfermedad común. Como la base de cálculo parte de tu remuneración imponible, el límite que opera es el tope imponible que fija cada año la Superintendencia de Pensiones (D.L. N° 3.500, art. 16): lo que ganes por sobre ese tope no se considera. Si tu sueldo supera el tope imponible, el subsidio será menor que tu sueldo líquido habitual.
 
@@ -160,7 +160,7 @@ Si la licencia se suma a un término de contrato, revisa en paralelo la guía de
 
 ### ¿Mi empleador me paga los días de licencia?
 
-No. Durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, esos días no dan derecho a subsidio: revisa los plazos para reclamar.
+Si eres dependiente del sector privado, no: durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, esos días no dan derecho a subsidio: revisa los plazos para reclamar. En el sector público, en general se mantiene la remuneración.
 
 ### ¿Qué pasa si cambié de trabajo hace poco?
 
