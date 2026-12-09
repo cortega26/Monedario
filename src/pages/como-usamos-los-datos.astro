@@ -254,6 +254,158 @@ const webPageSchema = {
       </div>
     </section>
 
+    <!-- API pública de solo lectura (RFC 9727 / OpenAPI) -->
+    <section id="api-indicadores-hoy" class="border-b border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">
+        API pública de indicadores (solo lectura)
+      </h2>
+      <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-secondary">
+        <p>
+          Los mismos indicadores que muestra el sitio están disponibles como
+          JSON, sin autenticación y sin parámetros:
+        </p>
+        <p>
+          <code class="text-accent">
+            GET https://monedario.cl/api/indicadores-hoy.json
+          </code>
+        </p>
+        <p>Para clientes automatizados:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            Catálogo de APIs (RFC 9727):
+            <code class="text-accent">
+              https://monedario.cl/.well-known/api-catalog
+            </code>
+          </li>
+          <li>
+            Descripción OpenAPI 3.1:
+            <code class="text-accent">
+              https://monedario.cl/api/indicadores-hoy.openapi.json
+            </code>
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Estructura de la respuesta
+        </h3>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            <code class="text-accent">generatedAt</code>: instante UTC en que se
+            generó el archivo, es decir, al construir el sitio. No es la fecha
+            de observación de los valores ni el momento de tu solicitud.
+          </li>
+          <li>
+            <code class="text-accent">source</code>:
+            <code class="text-accent">snapshot</code> (snapshot económico del
+            sitio, caso habitual), <code class="text-accent">live</code>
+            (consulta directa durante la construcción) o
+            <code class="text-accent">fallback</code> (valores de referencia
+            internos y aproximados; los títulos pasan a decir «Valor de
+            referencia aproximado»).
+          </li>
+          <li>
+            <code class="text-accent">indicators.uf</code>,
+            <code class="text-accent">indicators.utm</code> y, solo si el
+            snapshot lo incluye,{" "}
+            <code class="text-accent">indicators.dolar</code>. Cada indicador
+            trae <code class="text-accent">label</code>,
+            <code class="text-accent">value</code>,
+            <code class="text-accent">title</code> y
+            <code class="text-accent">delta</code>.
+          </li>
+          <li>
+            <code class="text-accent">value</code> es texto de presentación en
+            formato es-CL (por ejemplo, separador de miles «.» y decimal «,»),
+            no un número. La UF y el dólar llevan 2 decimales; la UTM se
+            redondea a pesos enteros.
+          </li>
+          <li>
+            <code class="text-accent">label</code> y
+            <code class="text-accent">title</code> están en español. La fecha de
+            referencia del <code class="text-accent">label</code> va abreviada y
+            sin año; la API no entrega una fecha de observación procesable por
+            máquina.
+          </li>
+          <li>
+            <code class="text-accent">delta</code> es
+            <code class="text-accent">null</code> cuando el snapshot no tiene un
+            valor previo; si existe, trae
+            <code class="text-accent">text</code> y
+            <code class="text-accent">direction</code>(
+            <code class="text-accent">up</code> si el valor actual es mayor o
+            igual que el previo, <code class="text-accent">down</code> si es
+            menor).
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Ejemplo ilustrativo
+        </h3>
+        <p>
+          Los valores de este ejemplo son inventados y solo muestran la forma de
+          la respuesta; no son valores vigentes.
+        </p>
+        <pre
+          class="overflow-x-auto rounded-xl border border-border p-4 text-xs"
+          tabindex="0"
+        ><code>{`{
+  "generatedAt": "2026-01-15T12:00:00.000Z",
+  "source": "snapshot",
+  "indicators": {
+    "uf": {
+      "label": "UF · 15 ENE",
+      "value": "$12.345,67",
+      "title": "Banco Central de Chile — UF al 15/01/2026",
+      "delta": { "text": "▲ 0,02% vs. 14 ENE", "direction": "up" }
+    },
+    "utm": {
+      "label": "UTM · ENE",
+      "value": "$12.345",
+      "title": "SII — UTM ENE",
+      "delta": null
+    }
+  }
+}`}</code></pre>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Fuentes, vigencia y límites
+        </h3>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            Los títulos de cada indicador nombran el organismo oficial que
+            publica el dato (Banco Central de Chile para la UF y el dólar
+            observado; SII para la UTM).
+          </li>
+          <li>
+            El archivo se regenera al publicar el sitio. Entre una publicación y
+            otra puede quedar por detrás de la fuente oficial, y
+            <code class="text-accent">generatedAt</code> no prueba que los
+            valores estén al día. Contrasta siempre con la fuente oficial antes
+            de usarlos en un cálculo que importe.
+          </li>
+          <li>
+            No ofrecemos garantía de disponibilidad ni declaramos un límite de
+            solicitudes. El endpoint no emite cabeceras CORS, por lo que no está
+            pensado para leerse desde el navegador de otros sitios.
+          </li>
+          <li>
+            La información es referencial y educativa; no constituye asesoría
+            financiera, tributaria ni legal personalizada. El texto editorial
+            del sitio se publica bajo CC BY-NC 4.0, pero eso no otorga una
+            licencia sobre los datos de los organismos oficiales: su uso se rige
+            por las condiciones de cada organismo (ver
+            <a
+              href={getPath("/terminos/")}
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              Términos de uso
+            </a>
+            ).
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Links -->
     <section class="py-8">
       <h2 class="mb-4 text-lg font-bold">Recursos relacionados</h2>

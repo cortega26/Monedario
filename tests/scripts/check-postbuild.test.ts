@@ -7,6 +7,7 @@ import {
   collectSitemapLocs,
   countTags,
   extractJsonLdBlocks,
+  findApiCatalogIssues,
   findAuthorProfileSchemaIssues,
   findBreadcrumbIssues,
   findCspConnectSrcViolations,
@@ -54,6 +55,131 @@ function run(distDir: string) {
 
 afterEach(() => {
   for (const root of tempRoots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
+
+const CATALOG_ANCHOR = "https://monedario.cl/api/indicadores-hoy.json";
+
+function writeApiCatalogFiles(root: string, catalog?: unknown) {
+  writePage(
+    root,
+    ".well-known/api-catalog",
+    JSON.stringify(
+      catalog ?? {
+        linkset: [
+          {
+            anchor: CATALOG_ANCHOR,
+            "service-desc": [
+              {
+                href: "https://monedario.cl/api/indicadores-hoy.openapi.json",
+                type: "application/json",
+              },
+            ],
+            "service-doc": [
+              {
+                href: "https://monedario.cl/como-usamos-los-datos/#api-indicadores-hoy",
+                type: "text/html",
+              },
+            ],
+          },
+        ],
+      }
+    )
+  );
+  writePage(root, "api/indicadores-hoy.json", "{}");
+  writePage(root, "api/indicadores-hoy.openapi.json", "{}");
+  writePage(
+    root,
+    "como-usamos-los-datos/index.html",
+    "<html><head><title>Cómo usamos los datos | Monedario</title></head><body><p>ok</p></body></html>"
+  );
+}
+
+describe("findApiCatalogIssues", () => {
+  it("accepts a catalog whose targets all exist in dist", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root);
+    expect(findApiCatalogIssues(root)).toEqual([]);
+  });
+
+  it("reports a missing catalog", () => {
+    expect(findApiCatalogIssues(buildDist())).toEqual([
+      expect.stringContaining("missing file"),
+    ]);
+  });
+
+  it("reports invalid JSON and an empty linkset", () => {
+    const root = buildDist();
+    writePage(root, ".well-known/api-catalog", "<html>not json</html>");
+    expect(findApiCatalogIssues(root)).toEqual([
+      expect.stringContaining("invalid JSON"),
+    ]);
+    writeApiCatalogFiles(root, { linkset: [] });
+    expect(findApiCatalogIssues(root)).toEqual([
+      expect.stringContaining("non-empty array"),
+    ]);
+  });
+
+  it("reports same-origin targets that are not in dist", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root, {
+      linkset: [
+        {
+          anchor: CATALOG_ANCHOR,
+          "service-desc": [
+            { href: "https://monedario.cl/api/ausente.json", type: "application/json" },
+          ],
+        },
+      ],
+    });
+    expect(findApiCatalogIssues(root)).toEqual([
+      expect.stringContaining("service-desc href has no file in dist"),
+    ]);
+  });
+
+  it("reports non-https and non-absolute URLs", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root, {
+      linkset: [
+        {
+          anchor: "http://monedario.cl/api/indicadores-hoy.json",
+          "service-doc": [{ href: "/relativo/", type: "text/html" }],
+        },
+      ],
+    });
+    const issues = findApiCatalogIssues(root).join("\n");
+    expect(issues).toContain("anchor must be https");
+    expect(issues).toContain("service-doc href is not an absolute URL");
+  });
+
+  it("only format-checks off-origin targets (no file expected in dist)", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root, {
+      linkset: [
+        {
+          anchor: CATALOG_ANCHOR,
+          "service-doc": [
+            { href: "https://docs.example.org/indicadores/", type: "text/html" },
+          ],
+        },
+      ],
+    });
+    expect(findApiCatalogIssues(root)).toEqual([]);
+  });
+
+  it("reports technical resources leaking into the sitemap", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root);
+    writeFileSync(
+      path.join(root, "sitemap-0.xml"),
+      "<urlset><url><loc>https://monedario.cl/como-usamos-los-datos/</loc></url>" +
+        "<url><loc>https://monedario.cl/.well-known/api-catalog</loc></url>" +
+        "<url><loc>https://monedario.cl/api/indicadores-hoy.json</loc></url></urlset>",
+      "utf8"
+    );
+    const issues = findApiCatalogIssues(root);
+    expect(issues).toHaveLength(2);
+    expect(issues.join("\n")).toContain("technical resource listed in sitemap");
+  });
 });
 
 describe("collectSitemapLocs + sitemapUrlToDistPath", () => {
@@ -668,6 +794,8 @@ describe("check-postbuild runner over a full mini-dist", () => {
       '<html><head><title>Centro Operación Renta | Monedario</title></head>' +
         "<body><p>ok</p></body></html>"
     );
+
+    writeApiCatalogFiles(root);
 
     writeFileSync(
       path.join(root, "llms-full.txt"),

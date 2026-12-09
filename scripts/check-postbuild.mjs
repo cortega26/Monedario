@@ -535,6 +535,87 @@ export function findRawEconomicInterpolations(text) {
   return matches;
 }
 
+/**
+ * RFC 9727 API catalog artifacts (ADR-20261209). Pure over `distDir`: returns
+ * "rule message" strings. Strict by design — a missing catalog is a violation,
+ * because the whole point is that it ships with every build.
+ *
+ * - dist/.well-known/api-catalog must parse as a Linkset with ≥1 context;
+ * - every `anchor`/`href` must be an absolute https URL, and those on the
+ *   same origin as their context `anchor` must resolve to a file in dist
+ *   (a trailing "/" maps to index.html; fragments are ignored; off-origin
+ *   targets are only format-checked);
+ * - non-HTML technical resources must never appear in the sitemap.
+ */
+export function findApiCatalogIssues(distDir) {
+  const catalogPath = path.join(distDir, ".well-known", "api-catalog");
+  if (!statSync(catalogPath, { throwIfNoEntry: false })) {
+    return ["dist/.well-known/api-catalog:api-catalog-artifacts missing file"];
+  }
+  let catalog;
+  try {
+    catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  } catch (error) {
+    return [
+      `dist/.well-known/api-catalog:api-catalog-artifacts invalid JSON (${error.message})`,
+    ];
+  }
+  if (!Array.isArray(catalog?.linkset) || catalog.linkset.length === 0) {
+    return [
+      "dist/.well-known/api-catalog:api-catalog-artifacts linkset must be a non-empty array",
+    ];
+  }
+
+  const errors = [];
+  const toDistFile = url => {
+    const { pathname } = new URL(url);
+    const rel = pathname.replace(/^\//, "");
+    return path.join(distDir, pathname.endsWith("/") ? `${rel}index.html` : rel);
+  };
+  const checkTarget = (url, label, anchorOrigin) => {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      errors.push(`dist/.well-known/api-catalog:api-catalog-artifacts ${label} is not an absolute URL: ${url}`);
+      return;
+    }
+    if (parsed.protocol !== "https:") {
+      errors.push(`dist/.well-known/api-catalog:api-catalog-artifacts ${label} must be https: ${url}`);
+    }
+    const sameOrigin = anchorOrigin === undefined || parsed.origin === anchorOrigin;
+    if (sameOrigin && !statSync(toDistFile(url), { throwIfNoEntry: false })) {
+      errors.push(`dist/.well-known/api-catalog:api-catalog-artifacts ${label} has no file in dist: ${url}`);
+    }
+  };
+  for (const context of catalog.linkset) {
+    checkTarget(context?.anchor, "anchor");
+    let anchorOrigin;
+    try {
+      anchorOrigin = new URL(context?.anchor).origin;
+    } catch {
+      anchorOrigin = undefined;
+    }
+    for (const [relation, targets] of Object.entries(context ?? {})) {
+      if (relation === "anchor" || !Array.isArray(targets)) continue;
+      for (const target of targets) {
+        checkTarget(target?.href, `${relation} href`, anchorOrigin);
+      }
+    }
+  }
+
+  const sitemapPath = path.join(distDir, "sitemap-0.xml");
+  if (statSync(sitemapPath, { throwIfNoEntry: false })) {
+    for (const loc of collectSitemapLocs(readFileSync(sitemapPath, "utf8"))) {
+      const { pathname } = new URL(loc);
+      if (pathname.startsWith("/.well-known/") || /\.json$/.test(pathname)) {
+        errors.push(`sitemap-0.xml:api-catalog-artifacts technical resource listed in sitemap: ${loc}`);
+      }
+    }
+  }
+  return errors;
+}
+
 const CHECKS = [
   {
     id: "csp-hashes-injected",
@@ -994,6 +1075,14 @@ const CHECKS = [
         }
       }
       return errors;
+    },
+  },
+  {
+    id: "api-catalog-artifacts",
+    message:
+      "RFC 9727 API catalog and its linked resources must ship in dist and stay out of the sitemap (ADR-20261209).",
+    run(distDir) {
+      return findApiCatalogIssues(distDir);
     },
   },
 ];
