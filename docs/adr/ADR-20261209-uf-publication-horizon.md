@@ -33,11 +33,15 @@ Evidencia (runs de `refresh-uf-history.yml`, log del job 147165242328):
    (`scripts/lib/uf-publication-horizon.mjs`): a partir del día 13 el IPC del
    mes ya debió publicarse (mismo margen que `refresh-ipc-history.yml`, días
    8-12), por lo que la serie debe llegar al **día 9 del mes siguiente**; hasta
-   el día 12 solo puede exigirse el **día 9 del mes en curso**.
+   el día 12 se exige el **día 9 del mes en curso**. **Piso:** en todo caso la
+   serie debe contener al menos el valor de la fecha corriente (horizonte =
+   `max(regla de calendario, hoy)`). Sin el piso, entre los días 10 y 12 el
+   «día 9 del mes en curso» ya pasó y una serie que termina el 9, sin la UF de
+   hoy, se daría por válida. Con el piso, el rojo llega desde el día 10.
 2. Mantener intactas las demás exigencias del heartbeat: serie sin última fecha
    → rojo; **retroceso** respecto de `HEAD` → rojo; final por detrás del horizonte
    → rojo. Una ingesta rota o un BCCh que no publica tras el IPC sigue poniendo el
-   run en rojo, ahora desde el día 13 en vez de falsear rojo del ~30 al 8.
+   run en rojo, ahora desde el día 10 (valor de hoy ausente) o el 13 (sin extender tras el IPC), en vez de falsear rojo del ~30 al 8.
 3. El workflow invoca `scripts/check-uf-series-horizon.mjs` (mismo contrato de
    salida que el bash anterior, con anotaciones `::error::`). Se elimina la
    variable `UF_MIN_HORIZON_DAYS` (no estaba definida en el repositorio; regía
@@ -51,7 +55,7 @@ Evidencia (runs de `refresh-uf-history.yml`, log del job 147165242328):
   reescribe `actualizadoEl`), con lo que el heartbeat de frescura se mantiene
   verde mientras el PR se revise.
 - Ventana de detección de una ingesta rota: en el peor caso ~13 días tras el IPC
-  (hasta el día 13), comparable a la anterior.
+  (el rojo llega desde el día 10 si falta el valor de hoy y desde el 13 si no se extendió tras el IPC), comparable a la anterior.
 - Riesgo: si el INE publicara el IPC después del día 12, el run rojo del día 13
   sería un verdadero aviso (retraso de una fuente oficial), no un falso positivo.
 

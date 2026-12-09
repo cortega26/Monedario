@@ -12,7 +12,10 @@ describe("ufPublicationHorizon", () => {
   it.each([
     ["2026-12-01", "2026-12-09"],
     ["2026-12-08", "2026-12-09"],
-    ["2026-12-12", "2026-12-09"],
+    ["2026-12-09", "2026-12-09"],
+    ["2026-12-10", "2026-12-10"],
+    ["2026-12-11", "2026-12-11"],
+    ["2026-12-12", "2026-12-12"],
     ["2026-12-13", "2027-01-09"],
     ["2026-12-31", "2027-01-09"],
     ["2027-01-03", "2027-01-09"],
@@ -40,6 +43,31 @@ describe("evaluateUfSeriesEnd — incidentes reales y bordes", () => {
       evaluateUfSeriesEnd({ before: "2026-12-09", after: "2026-12-09", today: "2026-12-08" })
     ).toEqual([]);
   });
+
+  it.each(["2026-12-10", "2026-12-11", "2026-12-12"])(
+    "%s con la serie terminando el 12-09 (sin la UF de hoy): rojo, el margen del día 9 no la valida",
+    today => {
+      const errors = evaluateUfSeriesEnd({
+        before: "2026-12-09",
+        after: "2026-12-09",
+        today,
+      });
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain(today);
+    }
+  );
+
+  it.each(["2026-12-10", "2026-12-11", "2026-12-12"])(
+    "%s con la serie que ya incluye el valor de hoy (extendida tras el IPC): verde",
+    today => {
+      expect(
+        evaluateUfSeriesEnd({ before: "2026-12-09", after: "2027-01-09", today })
+      ).toEqual([]);
+      expect(
+        evaluateUfSeriesEnd({ before: "2026-12-09", after: today, today })
+      ).toEqual([]);
+    }
+  );
 
   it("2026-11-16 con la serie en 12-09: verde (caso del ADR-20261026)", () => {
     expect(

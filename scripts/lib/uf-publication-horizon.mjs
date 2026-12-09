@@ -10,8 +10,11 @@
 //
 // Regla: a partir del día IPC_RELEASE_GRACE_DAY el IPC del mes ya debió
 // publicarse, así que la serie debe llegar al día 9 del mes siguiente; antes de
-// ese día solo puede exigirse el día 9 del mes en curso. Una ingesta rota o un
-// BCCh sin publicar siguen detectándose, solo que a partir del día 13.
+// ese día se exige el día 9 del mes en curso. En TODO caso la serie debe
+// contener al menos el valor de la fecha corriente: entre los días 10 y 12 el
+// "día 9 del mes en curso" ya pasó y, sin este piso, una serie que termina el 9
+// (sin la UF de hoy) se daría por válida. Una ingesta rota o un BCCh sin publicar
+// siguen detectándose, a más tardar desde el día 10.
 
 export const UF_PUBLICATION_DAY = 9;
 // Mismo margen que `refresh-ipc-history.yml` (cron días 8-12): el IPC se
@@ -30,10 +33,13 @@ function assertIsoDate(value, label) {
 export function ufPublicationHorizon(todayIso) {
   assertIsoDate(todayIso, "today");
   const [year, month, day] = todayIso.split("-").map(Number);
-  const target = new Date(
+  const calendarHorizon = new Date(
     Date.UTC(year, month - 1 + (day > IPC_RELEASE_GRACE_DAY ? 1 : 0), UF_PUBLICATION_DAY)
-  );
-  return target.toISOString().slice(0, 10);
+  )
+    .toISOString()
+    .slice(0, 10);
+  // Piso: la serie debe incluir el valor de hoy.
+  return calendarHorizon < todayIso ? todayIso : calendarHorizon;
 }
 
 /**
@@ -54,9 +60,10 @@ export function evaluateUfSeriesEnd({ before, after, today }) {
   const horizon = ufPublicationHorizon(today);
   if (after < horizon) {
     errors.push(
-      `La serie UF termina en ${after}, por detrás del horizonte de publicación ${horizon} ` +
-        `(el BCCh publica hasta el día ${UF_PUBLICATION_DAY} del mes siguiente tras el IPC; ` +
-        `exigible desde el día ${IPC_RELEASE_GRACE_DAY + 1}). El emisor no publicó o la ingesta está rota.`
+      `La serie UF termina en ${after}, por detrás del horizonte de publicación ${horizon}. ` +
+        `Se exige al menos el valor de hoy y, desde el día ${IPC_RELEASE_GRACE_DAY + 1}, ` +
+        `el día ${UF_PUBLICATION_DAY} del mes siguiente (el BCCh lo publica tras el IPC). ` +
+        `El emisor no publicó o la ingesta está rota.`
     );
   }
   return errors;
