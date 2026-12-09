@@ -58,6 +58,66 @@ describe("fetchHistoricalUf", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("uses the date map served by a prerendered static endpoint", async () => {
+    const { fetchFn, calls } = stubFetch(() => ({
+      status: 200,
+      row: {
+        lookup: { "2020-01-01": 28_310.86 },
+        first: "2020-01-01",
+        last: LAST,
+      },
+    }));
+    // SII, tabla UF de enero de 2020.
+    await expect(
+      fetchHistoricalUf(fetchFn, ENDPOINT, "2020-01-01", "2020-01-01", LAST)
+    ).resolves.toEqual({
+      found: true,
+      date: "2020-01-01",
+      resolvedDate: "2020-01-01",
+      value: 28_310.86,
+      isExactMatch: true,
+    });
+    expect(calls).toHaveLength(1);
+  });
+
+  it("does not use malformed values or go beyond the lookup window", async () => {
+    const { fetchFn, calls } = stubFetch(() => ({
+      status: 200,
+      row: {
+        lookup: { "2026-01-02": 40_002, "2026-01-09": "unknown" },
+        first: FIRST,
+        last: LAST,
+      },
+    }));
+    await expect(
+      fetchHistoricalUf(fetchFn, ENDPOINT, "2026-01-09", FIRST, LAST)
+    ).resolves.toMatchObject({
+      found: true,
+      resolvedDate: "2026-01-02",
+      value: 40_002,
+      isExactMatch: false,
+    });
+    await expect(
+      fetchHistoricalUf(fetchFn, ENDPOINT, "2026-01-10", FIRST, LAST)
+    ).resolves.toEqual({ found: false, reason: "no_data" });
+    await expect(
+      fetchHistoricalUf(fetchFn, ENDPOINT, "2026-01-09", FIRST, LAST, 2)
+    ).resolves.toEqual({ found: false, reason: "no_data" });
+    expect(calls).toHaveLength(3);
+  });
+
+  it("reports no_data for an undecodable successful response", async () => {
+    const fetchFn: UfHistoryFetch = async () => ({
+      status: 200,
+      json: async () => {
+        throw new SyntaxError("invalid JSON");
+      },
+    });
+    await expect(
+      fetchHistoricalUf(fetchFn, ENDPOINT, "2026-01-05", FIRST, LAST)
+    ).resolves.toEqual({ found: false, reason: "no_data" });
+  });
+
   it("retrocede al día previo disponible (fallback 7 días)", async () => {
     const { fetchFn, calls } = stubFetch(isoDate =>
       isoDate === "2026-01-04"

@@ -23,9 +23,8 @@ import ufRango from "@/data/economic-history/uf-rango.json";
 
 const { parameters: economicParameters } = await getEconomicParameters();
 
-// Solo los extremos del rango para el atributo min/max del input; el lookup
-// se resuelve por fecha vía /api/uf-historico-lookup.json?date= (sin descargar
-// el mapa completo de ~212 KB)
+// Solo importa el rango para el input. El cliente solicita el historial al
+// elegir una fecha. El hosting estático entrega el mapa prerenderizado.
 const ufFirstDate = ufRango.first;
 const ufLastDate = ufRango.last;
 if (!ufFirstDate || !ufLastDate) {
@@ -151,9 +150,10 @@ const ufFaqs = [
         <CalculatorField
           id="uf-input"
           label="Unidades de Fomento (UF)"
-          placeholder="Ej: 1000"
-          min="0"
-          step="0.01"
+          placeholder="Ej: 2,5"
+          type="text"
+          hint="Usa coma o punto decimal, sin separador de miles."
+          inputAttrs={{ inputmode: "decimal" }}
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
@@ -173,7 +173,9 @@ const ufFaqs = [
           id="pesos-input"
           label="Pesos chilenos ($)"
           placeholder="Ej: 39.773.620"
-          min="0"
+          type="text"
+          hint="Puedes escribir 100000 o 100.000. Para decimales, usa coma."
+          inputAttrs={{ inputmode: "decimal" }}
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
@@ -432,6 +434,10 @@ const ufFaqs = [
   import { fetchHistoricalUf } from "@/application/use-cases/FetchHistoricalUf";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
+  import {
+    parseCalculatorDecimal,
+    parseCalculatorPesos,
+  } from "@/utils/parseCLNumber";
 
   declare global {
     interface Window {
@@ -485,8 +491,8 @@ const ufFaqs = [
   }
 
   ufInput.addEventListener("input", () => {
-    const uf = parseFloat(ufInput.value);
-    if (!isNaN(uf) && uf > 0) {
+    const uf = parseCalculatorDecimal(ufInput.value);
+    if (uf !== undefined && uf > 0) {
       const conversion = convertUf({
         amount: uf,
         ufValue: economicContext.uf,
@@ -504,14 +510,14 @@ const ufFaqs = [
   });
 
   pesosInput.addEventListener("input", () => {
-    const pesos = parseFloat(pesosInput.value);
-    if (!isNaN(pesos) && pesos > 0) {
+    const pesos = parseCalculatorPesos(pesosInput.value);
+    if (pesos !== undefined && pesos > 0) {
       const conversion = convertUf({
         amount: pesos,
         ufValue: economicContext.uf,
         direction: "clp_to_uf",
       });
-      ufInput.value = conversion.ufAmount.toFixed(4);
+      ufInput.value = conversion.ufAmount.toFixed(4).replace(".", ",");
       mostrarResultado(
         fmtUF(conversion.ufAmount),
         `${fmt(conversion.clpAmount)} = ${fmtUF(conversion.ufAmount)} al ${economicContext.lastUpdated}`
@@ -523,19 +529,18 @@ const ufFaqs = [
   });
 
   document.getElementById("swap-btn")?.addEventListener("click", () => {
-    const ufVal = ufInput.value;
-    const pesosVal = pesosInput.value;
-    ufInput.value = pesosVal
-      ? String(parseFloat(pesosVal) / economicContext.uf)
-      : "";
-    pesosInput.value = ufVal
-      ? String(Math.round(parseFloat(ufVal) * economicContext.uf))
-      : "";
+    const uf = parseCalculatorDecimal(ufInput.value);
+    const pesos = parseCalculatorPesos(pesosInput.value);
+    ufInput.value =
+      pesos === undefined
+        ? ""
+        : String(pesos / economicContext.uf).replace(".", ",");
+    pesosInput.value =
+      uf === undefined ? "" : String(Math.round(uf * economicContext.uf));
     ufInput.dispatchEvent(new Event("input"));
   });
 
-  // Rango del dataset (inyectado en SSR vía min/max del input); el valor
-  // por fecha se resuelve contra el endpoint de rango, un fetch por candidata.
+  // El historial se consulta al elegir una fecha.
   const fechaInput = document.getElementById(
     "fecha-historica"
   ) as HTMLInputElement | null;
@@ -553,6 +558,7 @@ const ufFaqs = [
   const historicoEndpoint = fechaInput?.dataset.historicoEndpoint ?? "";
   const historicoFirst = fechaInput?.min ?? "";
   const historicoLast = fechaInput?.max ?? "";
+  let ultimaConsulta = 0;
 
   function fmtDate(iso: string): string {
     const [y, m, d] = iso.split("-");
@@ -566,8 +572,10 @@ const ufFaqs = [
   }
 
   async function buscarUfHistorica(date: string): Promise<void> {
+    const consulta = ++ultimaConsulta;
     resHistoricoError.classList.add("hidden");
     resHistorico.classList.add("hidden");
+    if (!date) return;
 
     if (!historicoEndpoint || !historicoFirst || !historicoLast) {
       mostrarErrorHistorico(
@@ -583,6 +591,7 @@ const ufFaqs = [
       historicoFirst,
       historicoLast
     );
+    if (consulta !== ultimaConsulta) return;
 
     if (!resultado.found) {
       if (resultado.reason === "before_range") {
@@ -621,7 +630,6 @@ const ufFaqs = [
   }
 
   fechaInput?.addEventListener("change", () => {
-    if (!fechaInput.value) return;
     void buscarUfHistorica(fechaInput.value);
   });
 </script>

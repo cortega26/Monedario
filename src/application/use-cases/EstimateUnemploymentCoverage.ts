@@ -81,6 +81,12 @@ function assertInput(input: UnemploymentCoverageInput): void {
     throw new Error("monthsContributed must be a finite number >= 0.");
   }
   if (
+    input.currentCicBalance !== undefined &&
+    (!Number.isFinite(input.currentCicBalance) || input.currentCicBalance < 0)
+  ) {
+    throw new Error("currentCicBalance must be a finite number >= 0.");
+  }
+  if (
     !Number.isFinite(input.economicParameters.uf) ||
     input.economicParameters.uf <= 0
   ) {
@@ -105,15 +111,10 @@ export function estimateUnemploymentCoverage(
   const monthlySolidarityContribution =
     taxableSalaryClp * SOLIDARITY_FUND_CONTRIBUTION_RATES[input.contractType];
   const balanceSource: UnemploymentBalanceSource =
-    input.currentCicBalance && input.currentCicBalance > 0
-      ? "provided"
-      : "estimated";
-  const providedCicBalance = input.currentCicBalance ?? 0;
+    input.currentCicBalance === undefined ? "estimated" : "provided";
 
   const estimatedCicBalance =
-    balanceSource === "provided"
-      ? providedCicBalance
-      : monthlyCicContribution * input.monthsContributed;
+    input.currentCicBalance ?? monthlyCicContribution * input.monthsContributed;
 
   const minimumContributionsRequired =
     CIC_MINIMUM_CONTRIBUTIONS[input.contractType];

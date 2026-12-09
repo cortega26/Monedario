@@ -2681,3 +2681,26 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
 - **Estado:** Abierto
 - **Fecha de creación:** 2026-11-18
 - **Última actualización:** 2026-11-18
+
+## TD-0115 — Revisión humana del ingreso mínimo mensual vencida
+
+- **Descripción:** El guard de `EconomicParameterProvider.test.ts` exige
+  revalidar el IMM a partir del 2026-12-01.
+- **Evidencia:** `pnpm run test` y `pnpm run check:ci` fallan en el mismo
+  test sobre `abd035654f2333bab20306f4ffadbeb0d83f93bf`. La suite tuvo
+  2.196 aprobados y uno omitido.
+- **Impacto:** Los gates globales se detienen antes de validar la rama.
+- **Severidad (1-5):** 3
+- **Urgencia:** P2
+- **Propuesta:** El owner confirma el monto y registra el próximo control
+  legal. La Ley 21.830, art. 1, y el Dictamen DT 307/28 confirman $553.553
+  desde el 2026-05-01 y un reajuste efectivo el 2027-01-01. La cifra nueva
+  depende del IPC de mayo a diciembre y del decreto que fija el monto.
+- **Fuentes:** [Ley 21.830](https://www.bcn.cl/leychile/navegar?idLey=21830)
+  y [DT 307/28](https://dt.gob.cl/legislacion/1624/w3-article-129410.html).
+- **Owner:** Owner del repositorio
+- **Estado:** Cerrado. El owner confirmó la revisión de la fuente oficial el
+  2026-12-09. Se registró el siguiente control para el 2027-01-01, fecha
+  de vigencia del próximo reajuste.
+- **Fecha de creación:** 2026-12-08
+- **Última actualización:** 2026-12-09
