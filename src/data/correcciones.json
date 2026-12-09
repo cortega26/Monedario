@@ -54,7 +54,7 @@
         "El actualizador por inflación decía que el IPC del INE se obtenía a través de mindicador.cl, sin mencionar la serie oficial del Banco Central que completa los meses faltantes."
       ],
       "fixed": [
-        "La UF, el dólar observado y la UTM provienen del Banco Central de Chile; mindicador.cl solo actúa como respaldo de la UF y el dólar (no de la UTM).",
+        "La UF, el dólar observado y la UTM provienen del Banco Central de Chile; mindicador.cl solo actúa como respaldo del IPC (no de la UF, el dólar ni la UTM).",
         "El actualizador por inflación explica que la serie histórica del IPC (variación mensual del INE) se ingiere desde mindicador.cl y se completa con la serie oficial del Banco Central."
       ],
       "affected": "Personas que consultaron esas páginas para saber de dónde provienen los valores. Los valores mostrados no cambian.",
