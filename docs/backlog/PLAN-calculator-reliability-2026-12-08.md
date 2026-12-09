@@ -1,8 +1,9 @@
 # Confiabilidad de las calculadoras · 2026-12-08
 
 Estado · Correcciones verificadas localmente el 2026-12-09 y listas para
-revisión. El cierre formal con CI verde sigue pendiente de los gates
-preexistentes detallados al final.
+revisión en [PR #850](https://github.com/cortega26/Monedario/pull/850).
+El owner confirmó la revisión del IMM el 2026-12-09. La rama queda sujeta
+a los checks del PR.
 
 ## Decisión y alcance
 
@@ -341,15 +342,23 @@ servidor `pnpm exec astro preview --host 127.0.0.1 --port 4388 --ignore-lock`.
 - El protocolo de prevención de regresiones, regla 5.5, permite revisar un PR
   con fallas de base registradas. En la protección de `main`, GitHub exige
   `Docs standards` y `Secret scan (Gitleaks, PR diff)`. El flujo de
-  `Code standards & tests` ejecuta la suite que falla por el IMM.
+  `Code standards & tests` ejecuta la suite que detectó el plazo
+  vencido del IMM.
   La frescura histórica se ejecuta en el CI programado y los otros hallazgos
   se reprodujeron en los checks locales. La revisión local puede avanzar.
 - Pasaron localmente los cuatro comandos de `Docs standards` y el escaneo
   de archivos modificados con Gitleaks 8.30.1, la versión del workflow.
-- `check:ci` y guard del IMM. El dueño debe cerrar la revisión humana
-  vencida. La DT y la Ley 21.830 corroboran $553.553 desde el 1 de mayo
-  de 2026 y el siguiente reajuste efectivo el 1 de enero de 2027.
-  Se registró TD-0115.
+- Seguimiento TD-0115. El 2026-12-09 el owner confirmó haber revisado la
+  fuente oficial y verificado el IMM de $553.553, vigente desde el 1 de mayo
+  de 2026. El próximo control coincide con el reajuste efectivo el 1 de
+  enero de 2027. Este seguimiento abarca solo el plazo del test en
+  `tests/infrastructure/EconomicParameterProvider.test.ts`, TD-0115 y
+  este plan. Se conserva el monto, su fecha de vigencia y el guard.
+  [Ley 21.830, art. 1](https://www.bcn.cl/leychile/navegar?idLey=21830)
+  · [Dictamen DT 307/28](https://dt.gob.cl/legislacion/1624/w3-article-129410.html).
+  `pnpm exec vitest run tests/infrastructure/EconomicParameterProvider.test.ts`
+  aprobó 13 casos. `pnpm run test:coverage` aprobó 2.227, omitió uno
+  y midió 91,43% de cobertura de líneas.
 - `check:risk-tiers`. Waiver de `licencia-medica-desde-que-dia-pagan`
   vencido el 1 de diciembre, con `articleLead.officialSources` y
   `articleLead.validAsOf` requeridos.
@@ -360,5 +369,5 @@ servidor `pnpm exec astro preview --host 127.0.0.1 --port 4388 --ignore-lock`.
   y serie IPC con octubre frente a un snapshot con noviembre. El
   mapa histórico UF llega al 9 de diciembre. El arreglo de consulta
   conserva ese horizonte. IPC de noviembre sigue en PR #848.
-- Un segundo agente revisó el diff. La entrega es local y queda
-  abierta para revisión humana y resolución de los gates de base.
+- Un segundo agente revisó el diff de las calculadoras. El PR está abierto
+  y debe completar sus checks antes del merge.

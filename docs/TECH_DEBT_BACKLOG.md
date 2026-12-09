@@ -2699,6 +2699,8 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
 - **Fuentes:** [Ley 21.830](https://www.bcn.cl/leychile/navegar?idLey=21830)
   y [DT 307/28](https://dt.gob.cl/legislacion/1624/w3-article-129410.html).
 - **Owner:** Owner del repositorio
-- **Estado:** Abierto
+- **Estado:** Cerrado. El owner confirmó la revisión de la fuente oficial el
+  2026-12-09. Se registró el siguiente control para el 2027-01-01, fecha
+  de vigencia del próximo reajuste.
 - **Fecha de creación:** 2026-12-08
-- **Última actualización:** 2026-12-08
+- **Última actualización:** 2026-12-09
