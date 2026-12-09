@@ -20,6 +20,22 @@ lang: es-CL
 featured: false
 draft: false
 heroImage: /images/hero/licencia-medica-desde-que-dia-pagan.avif
+articleLead:
+  answer: "Si la licencia médica autorizada dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Cuando una licencia se otorga a continuación de otra por el mismo diagnóstico, ambas cuentan como una sola para determinar los días de subsidio."
+  validAsOf: 2026-12-09
+  officialSources:
+    - label: "SUSESO — Subsidios por incapacidad laboral de origen común"
+      href: "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html"
+    - label: "Dirección del Trabajo — Subsidio y tres primeros días de licencia médica"
+      href: "https://www.dt.gob.cl/portal/1628/w3-article-95277.html"
+    - label: "SUSESO — Dictamen 11882-1992 (art. 14, D.F.L. N° 44 de 1978)"
+      href: "https://www.suseso.gob.cl/612/w3-article-28803.html"
+  covers:
+    - "Desde qué día se paga el subsidio según la duración de la licencia."
+    - "Cómo se trata una licencia continuada por el mismo diagnóstico."
+  limits:
+    - "No determina si tu licencia será autorizada ni el monto exacto del subsidio."
+    - "La resolución de tu COMPIN o Isapre es la que fija los días y el monto que te corresponden."
 reviewPolicy:
   cadenceLabel: semiannual
   maxDays: 180
