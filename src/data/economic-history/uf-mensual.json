@@ -2,8 +2,8 @@
   "fuente": "mindicador.cl",
   "indicador": "uf",
   "granularidad": "mensual",
-  "actualizadoEl": "2026-11-24",
-  "count": 324,
+  "actualizadoEl": "2026-12-09",
+  "count": 325,
   "puntos": [
     {
       "fecha": "2000-01-01",
@@ -1300,6 +1300,10 @@
     {
       "fecha": "2026-12-01",
       "valor": 41446.78
+    },
+    {
+      "fecha": "2027-01-01",
+      "valor": 41686.55
     }
   ]
 }

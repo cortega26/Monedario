@@ -79,9 +79,18 @@ export interface EconomicSnapshot {
   source: SnapshotSource;
   provenance?: {
     utm: {
-      primarySource: "SII";
+      /** Official provider of the published UTM value. BCCh since ADR-20261209-utm-bcch-primary; "SII" in older snapshots. */
+      primarySource: UtmPrimarySource;
+      /** Credential-free URL identifying the exact series/page the value came from. */
       sourceUrl: string;
-      status: "primary" | "fallback";
+      /**
+       * `primary`: read from the official provider this run.
+       * `fallback`: legacy aggregator value (only when there is no previous snapshot to carry).
+       * `carry-forward`: provider unavailable; the previous published value is kept with its
+       * original observation date instead of republishing a value from a provider whose
+       * redistribution terms are not accredited.
+       */
+      status: "primary" | "fallback" | "carry-forward";
       verifiedAt: string;
     };
     uta: {
@@ -93,6 +102,8 @@ export interface EconomicSnapshot {
 }
 
 /** Generic shape for a single-indicator authoritative override. */
+export type UtmPrimarySource = "BCCh" | "SII";
+
 export interface IndicatorOverride {
   value: number;
   /** ISO date for the observation. For IPC, this is the first day of the
@@ -113,8 +124,20 @@ export interface BuildSnapshotDeps {
   fetchUfOverride?: () => Promise<IndicatorOverride | null>;
   /** Optional authoritative USD observado source (BCCh). Overrides mindicador.cl when present. */
   fetchUsdOverride?: () => Promise<IndicatorOverride | null>;
-  /** Optional official UTM source (SII). Overrides the aggregator when present. */
-  fetchUtmOverride?: () => Promise<(IndicatorOverride & { sourceUrl?: string }) | null>;
+  /** Optional official UTM source (BCCh series F073.UTR.PRE.Z.M). Overrides the aggregator when present. */
+  fetchUtmOverride?: () => Promise<
+    (IndicatorOverride & { sourceUrl?: string; primarySource?: UtmPrimarySource }) | null
+  >;
+  /**
+   * Last published UTM (from the committed snapshot). When the official provider is
+   * unavailable it is carried forward instead of falling back to the aggregator.
+   */
+  previousUtm?: {
+    value: number;
+    dateIso?: string;
+    sourceUrl?: string;
+    primarySource?: UtmPrimarySource;
+  } | null;
 }
 
 // Fecha real observada del upstream; undefined si falta o es inválida.
@@ -171,7 +194,8 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
   let utm = Number(payload?.utm?.valor);
   let utmOverrideDate: string | undefined;
   let utmSourceUrl = "https://mindicador.cl/api/utm";
-  let utmProvenanceStatus: "primary" | "fallback" = "fallback";
+  let utmPrimarySource: UtmPrimarySource = "SII";
+  let utmProvenanceStatus: "primary" | "fallback" | "carry-forward" = "fallback";
   if (deps.fetchUtmOverride) {
     try {
       const override = await deps.fetchUtmOverride();
@@ -179,11 +203,26 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
         utm = override.value;
         utmOverrideDate = override.dateIso;
         utmSourceUrl = override.sourceUrl ?? utmSourceUrl;
+        utmPrimarySource = override.primarySource ?? utmPrimarySource;
         utmProvenanceStatus = "primary";
       }
     } catch {
-      // Keep the explicit mindicador fallback; provenance records the downgrade.
+      // Provider failed; handled below (carry-forward) and recorded in provenance.
     }
+  }
+  if (
+    utmProvenanceStatus !== "primary" &&
+    deps.previousUtm &&
+    Number.isFinite(deps.previousUtm.value) &&
+    deps.previousUtm.value > 0
+  ) {
+    // Do not republish an aggregator/SII value: keep the last published one with
+    // its original observation date so freshness gates still see the real age.
+    utm = deps.previousUtm.value;
+    utmOverrideDate = deps.previousUtm.dateIso;
+    utmSourceUrl = deps.previousUtm.sourceUrl ?? utmSourceUrl;
+    utmPrimarySource = deps.previousUtm.primarySource ?? utmPrimarySource;
+    utmProvenanceStatus = "carry-forward";
   }
 
   const utaRefYear = getUtaReferenceYear(now);
@@ -303,7 +342,7 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
     source: "mindicador.cl/api",
     provenance: {
       utm: {
-        primarySource: "SII",
+        primarySource: utmPrimarySource,
         sourceUrl: utmSourceUrl,
         status: utmProvenanceStatus,
         verifiedAt: now.toISOString(),

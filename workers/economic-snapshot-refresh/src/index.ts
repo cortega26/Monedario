@@ -9,8 +9,13 @@ import {
 } from "./buildSnapshot";
 import { getCurrentFile, putFile, type GitHubContentsConfig } from "./githubClient";
 import { createIneIpcFetcher } from "./sources/ineIpc";
-import { BCCH_SERIES, fetchBcchLatest } from "./sources/bcchSiete";
-import { createSiiUtmFetcher } from "./sources/siiUtm";
+import {
+  BCCH_SERIES,
+  BCCH_UTM_LOOKBACK_DAYS,
+  bcchSeriesProvenanceUrl,
+  fetchBcchLatest,
+  fetchBcchMonthValue,
+} from "./sources/bcchSiete";
 
 export interface Env {
   GITHUB_TOKEN: string;
@@ -146,6 +151,46 @@ function jsonResponse(body: unknown, status: number): Response {
   });
 }
 
+function readPreviousUtm(currentJson: string): {
+  value: number;
+  dateIso?: string;
+  sourceUrl?: string;
+  primarySource?: "BCCh" | "SII";
+} | null {
+  try {
+    const snap = JSON.parse(currentJson) as {
+      utm?: number;
+      indicatorUpdatedAt?: { utm?: string };
+      provenance?: { utm?: { sourceUrl?: string; primarySource?: string } };
+    };
+    if (typeof snap.utm !== "number" || !(snap.utm > 0)) return null;
+    const ps = snap.provenance?.utm?.primarySource;
+    return {
+      value: snap.utm,
+      ...(snap.indicatorUpdatedAt?.utm ? { dateIso: snap.indicatorUpdatedAt.utm } : {}),
+      ...(snap.provenance?.utm?.sourceUrl ? { sourceUrl: snap.provenance.utm.sourceUrl } : {}),
+      ...(ps === "BCCh" || ps === "SII" ? { primarySource: ps } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** UTM of December `year` implied by an already-published primary UTA (UTA = December UTM × 12). */
+function readPreviousUtaMonthly(currentJson: string, year: number): number | null {
+  try {
+    const snap = JSON.parse(currentJson) as {
+      uta?: number;
+      provenance?: { uta?: { status?: string; referenceYear?: number } };
+    };
+    const uta = snap.provenance?.uta;
+    if (uta?.status !== "primary" || uta.referenceYear !== year) return null;
+    return typeof snap.uta === "number" && snap.uta > 0 ? snap.uta / 12 : null;
+  } catch {
+    return null;
+  }
+}
+
 async function runRefresh(env: Env): Promise<void> {
   const config = assertEnv(env);
   const timeoutMs = env.MINDICADOR_TIMEOUT_MS
@@ -153,7 +198,6 @@ async function runRefresh(env: Env): Promise<void> {
     : undefined;
 
   const fetchers = createMindicadorFetchers({ timeoutMs });
-  const siiUtm = createSiiUtmFetcher({ timeoutMs });
 
   const ineIpc = createIneIpcFetcher();
   const fetchIpcOverride = async (): Promise<IndicatorOverride | null> => {
@@ -244,35 +288,63 @@ async function runRefresh(env: Env): Promise<void> {
 
   const rawSnapshot = await buildSnapshot({
     fetchApi: fetchApiForBuild,
-    fetchDecemberUtm: fetchers.fetchDecemberUtm,
+    fetchDecemberUtm: async (year: number) => {
+      // BCCh first (same provider as the UTM); then the UTA already published for that
+      // reference year; the legacy aggregator/SII chain is the last resort.
+      if (bcchCredentials) {
+        try {
+          const reading = await fetchBcchMonthValue(bcchCredentials, BCCH_SERIES.UTM, year, 12);
+          if (reading) return reading.value;
+        } catch {
+          // fall through
+        }
+      }
+      const previousUta = readPreviousUtaMonthly(current.content, year);
+      if (previousUta !== null) return previousUta;
+      return fetchers.fetchDecemberUtm(year);
+    },
     fetchIpcOverride,
     fetchUfOverride: makeBcchOverride("uf", BCCH_SERIES.UF),
     fetchUsdOverride: makeBcchOverride("usd", BCCH_SERIES.USD_OBSERVED),
+    // UTM: BCCh (F073.UTR.PRE.Z.M) is the primary provider (ADR-20261209-utm-bcch-primary). There is no
+    // SII/aggregator republication: on failure the last published value is carried
+    // forward (`previousUtm`) with its original observation date.
     fetchUtmOverride: async () => {
+      if (!bcchCredentials) return null;
       try {
-        const reading = await siiUtm();
+        const reading = await fetchBcchLatest(bcchCredentials, BCCH_SERIES.UTM, {
+          lookbackDays: BCCH_UTM_LOOKBACK_DAYS,
+        });
         if (!reading) {
           log("warn", "utm.override.empty", {
-            source: "SII",
-            fallback: "mindicador.cl",
+            source: "BCCh",
+            seriesId: BCCH_SERIES.UTM,
+            fallback: "carry-forward of the last published UTM",
           });
           return null;
         }
         log("info", "utm.override.applied", {
-          source: "SII",
+          source: "BCCh",
+          seriesId: BCCH_SERIES.UTM,
           value: reading.value,
           dateIso: reading.dateIso,
         });
-        return reading;
+        return {
+          ...reading,
+          sourceUrl: bcchSeriesProvenanceUrl(BCCH_SERIES.UTM),
+          primarySource: "BCCh" as const,
+        };
       } catch (err) {
         log("warn", "utm.override.failed", {
-          source: "SII",
+          source: "BCCh",
+          seriesId: BCCH_SERIES.UTM,
           message: err instanceof Error ? err.message : String(err),
-          fallback: "mindicador.cl",
+          fallback: "carry-forward of the last published UTM",
         });
         return null;
       }
     },
+    previousUtm: readPreviousUtm(current.content),
     now: () => new Date(),
   });
 
