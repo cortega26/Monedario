@@ -71,6 +71,17 @@ export async function getIndicadoresWith(
 /** @deprecated Usa `formatCLP` en su lugar. */
 export const fmt = formatCLP;
 
+/**
+ * Organismo al que se atribuye la UTM publicada, según la procedencia registrada en el
+ * snapshot. Un valor aún obtenido del SII (transición) no se atribuye al BCCh; sin
+ * procedencia registrada no se nombra un organismo (ADR-20261209-utm-bcch-primary).
+ */
+export function utmSourceLabel(provider?: "BCCh" | "SII"): string {
+  if (provider === "BCCh") return "Banco Central de Chile";
+  if (provider === "SII") return "SII";
+  return "Fuente oficial";
+}
+
 export function fmtFecha(fecha: string): string {
   const [y, m, d] = fecha.split("-");
   return `${d}/${m}/${y}`;

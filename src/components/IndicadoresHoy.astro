@@ -5,6 +5,7 @@ import {
   fmtFecha,
   fmtMesCorto,
   getIndicadores,
+  utmSourceLabel,
 } from "@/utils/indicadores";
 import { getPath } from "@/utils/getPath";
 
@@ -99,7 +100,7 @@ const indicadoresEndpoint = getPath("/api/indicadores-hoy.json");
       </span>
       <span
         class="indicador-value"
-        title={`Fuente: Banco Central de Chile — UTM al ${fmtFecha(utmFecha)}`}
+        title={`Fuente: ${utmSourceLabel(indicadores.utmProvider)} — UTM al ${fmtFecha(utmFecha)}`}
         data-field="value"
       >
         ${utmValue}
