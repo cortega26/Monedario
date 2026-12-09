@@ -139,15 +139,18 @@ const webPageSchema = {
         <div class="rounded-xl border border-border p-5">
           <p class="mb-2 font-semibold">UTM (Unidad Tributaria Mensual)</p>
           <p class="text-sm leading-relaxed text-secondary">
-            <strong class="text-foreground">Origen:</strong> SII — Servicio de
-            Impuestos Internos. La UTM se reajusta mensualmente por inflación.
+            <strong class="text-foreground">Origen:</strong> la UTM la fija el
+            SII y se reajusta mensualmente por inflación; la publicamos desde la
+            serie oficial del Banco Central de Chile.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> leyendo
-            la tabla de UTM del año publicada por el SII (
-            <code class="text-accent">sii.cl/valores_y_fechas/utm/</code>).
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la BDE del BCCh, serie
+            <code class="text-accent">F073.UTR.PRE.Z.M</code>.
             <br />
-            <strong class="text-foreground">Respaldo:</strong> mindicador.cl. El
-            snapshot registra si el valor de la UTM vino del SII o del respaldo.
+            <strong class="text-foreground">Respaldo:</strong> no usamos otra
+            fuente: si el BCCh no responde se mantiene el último valor
+            publicado, con su fecha original. El snapshot registra el proveedor
+            y si el valor es nuevo o arrastrado.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual (primer
             día de cada mes).
@@ -218,8 +221,8 @@ const webPageSchema = {
               UTA (Unidad Tributaria Anual):
             </strong>{" "}
             se calcula como la UTM de diciembre del año anterior multiplicada
-            por 12 (UTM del SII, con respaldo en mindicador.cl); si esa UTM no
-            está disponible, se aproxima con la UTM vigente.
+            por 12 (UTM del BCCh; si no está, el UTA ya publicado para ese año);
+            si no hay dato, se aproxima con la UTM vigente.
           </p>
         </div>
       </div>
@@ -239,15 +242,16 @@ const webPageSchema = {
 
         <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-secondary">
           <li>
-            <strong class="text-foreground">Banco Central, SII e INE</strong>{" "}
-            publican los valores oficiales (UF y dólar observado, UTM e IPC,
-            respectivamente).
+            <strong class="text-foreground">Banco Central e INE</strong>{" "}
+            publican los valores oficiales (UF, dólar observado y UTM el
+            primero; IPC el segundo).
           </li>
           <li>
             <strong class="text-foreground">Worker de Cloudflare</strong>{" "}
-            consulta directamente esas fuentes oficiales. Solo recurre a
-            mindicador.cl como respaldo de un indicador que su fuente oficial no
-            entregó, y como única fuente de la TMC.
+            consulta directamente esas fuentes oficiales. Para la UF, el dólar y
+            el IPC recurre a mindicador.cl como respaldo; para la UTM no usa
+            respaldo externo (mantiene el último valor publicado). mindicador.cl
+            es además la única fuente de la TMC.
           </li>
           <li>
             <strong class="text-foreground">Validación:</strong> si la UF, la
@@ -269,11 +273,13 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Qué pasa cuando la fuente falla</h2>
       <div class="max-w-2xl space-y-3 text-sm leading-relaxed text-secondary">
         <p>
-          Si una fuente oficial no responde, el Worker usa mindicador.cl solo
-          para ese indicador. Si mindicador.cl tampoco responde, mantiene los
-          valores que sí obtuvo de las fuentes oficiales y arrastra del último
-          snapshot los demás, junto con su fecha original: así el usuario sabe
-          exactamente cuán reciente es cada dato.
+          Si la fuente oficial de la UF, el dólar o el IPC no responde, el
+          Worker usa mindicador.cl solo para ese indicador. Para la UTM no hay
+          respaldo externo: se mantiene el último valor publicado con su fecha
+          original. Si mindicador.cl tampoco responde, mantiene los valores que
+          sí obtuvo de las fuentes oficiales y arrastra del último snapshot los
+          demás, junto con su fecha original: así el usuario sabe exactamente
+          cuán reciente es cada dato.
         </p>
         <p>
           Si el valor nuevo es implausible, no se publica y el snapshot anterior
@@ -302,7 +308,7 @@ const webPageSchema = {
         <ul class="list-disc space-y-3 pl-5">
           <li>
             <strong class="text-foreground">
-              Banco Central de Chile (UF y dólar observado).
+              Banco Central de Chile (UF, dólar observado y UTM).
             </strong>{" "}
             Los
             <a
@@ -322,7 +328,10 @@ const webPageSchema = {
             es el único responsable de esa presentación.
           </li>
           <li>
-            <strong class="text-foreground">SII (UTM).</strong> Las
+            <strong class="text-foreground">
+              SII (fija la UTM; no es nuestra fuente).
+            </strong>{" "}
+            Las
             <a
               href="https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html"
               target="_blank"
@@ -331,11 +340,10 @@ const webPageSchema = {
             >
               condiciones de uso del sitio del SII
             </a>
-            autorizan la reproducción citando la fuente, limitan el uso a fines
-            personales y no comerciales y prohíben ceder, circular, retransmitir
-            o distribuir la información. Citamos al SII como fuente de la UTM;
-            quien reutilice ese valor debe respetar esas condiciones
-            directamente con el SII.
+            limitan el uso a fines personales y no comerciales y prohíben ceder,
+            circular, retransmitir o distribuir la información. Por eso no
+            tomamos ni republicamos datos de su sitio: la UTM se publica desde
+            el Banco Central.
           </li>
           <li>
             <strong class="text-foreground">INE (IPC).</strong> El INE publica
@@ -511,7 +519,8 @@ const webPageSchema = {
           <li>
             Los títulos de cada indicador nombran el organismo oficial que
             publica el dato (Banco Central de Chile para la UF y el dólar
-            observado; SII para la UTM).
+            observado). Por compatibilidad, el título de la UTM todavía dice
+            «SII» aunque el valor se publica desde la serie del Banco Central.
           </li>
           <li>
             El archivo se regenera al publicar el sitio. Entre una publicación y

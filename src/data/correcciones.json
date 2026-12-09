@@ -16,12 +16,12 @@
         "No indicaba la fuente de la TMC ni de la UTA, ni las condiciones de uso y atribución de cada fuente."
       ],
       "fixed": [
-        "La UF y el dólar observado se consultan directamente al Banco Central de Chile, la UTM al SII y el IPC al INE; mindicador.cl solo es respaldo de cada indicador y única fuente de la TMC.",
-        "Si una fuente oficial falla se usa el respaldo para ese indicador; si ambos fallan, se arrastra el último valor del snapshot con su fecha original.",
+        "La UF, el dólar observado y la UTM se consultan directamente al Banco Central de Chile y el IPC al INE; mindicador.cl es respaldo de la UF, el dólar y el IPC (no de la UTM) y única fuente de la TMC.",
+        "Si falla la fuente oficial de la UF, el dólar o el IPC se usa el respaldo para ese indicador; para la UTM se mantiene el último valor publicado; si todo falla, se arrastra el último valor del snapshot con su fecha original.",
         "La página resume las condiciones de uso y la atribución exigida por el Banco Central, el SII y el INE, y declara que no se verificó ninguna licencia para mindicador.cl."
       ],
       "affected": "Personas que consultaron la página para saber de dónde provienen los indicadores y cómo se actualizan. Los valores mostrados en el sitio no cambian.",
-      "sources": "Código del Worker de actualización (workers/economic-snapshot-refresh: bcchSiete.ts, siiUtm.ts, ineIpc.ts, buildSnapshot.ts, index.ts); términos de la API de la BDE del Banco Central de Chile (https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html); condiciones de uso del SII (https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html); términos y licencia de datos abiertos del INE (https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos).",
+      "sources": "Código del Worker de actualización (workers/economic-snapshot-refresh: bcchSiete.ts, ineIpc.ts, buildSnapshot.ts, index.ts), ADR-20261209-utm-bcch-primary; términos de la API de la BDE del Banco Central de Chile (https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html); condiciones de uso del SII (https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html), que impiden republicar su información; términos y licencia de datos abiertos del INE (https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos).",
       "prevention": "Una prueba compara la página con las series, URLs y respaldos definidos en el código del Worker y falla si dejan de coincidir."
     },
     {
