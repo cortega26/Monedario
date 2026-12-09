@@ -565,7 +565,7 @@ describe("documentación para personas", () => {
   it("aclara que generatedAt no prueba vigencia y que la información es referencial", () => {
     expect(docPageText).toMatch(/no prueba que los\s+valores estén al día/);
     expect(docPageText).toContain("no constituye asesoría");
-    expect(docPageText).toMatch(/no otorga una\s+licencia sobre los datos/);
+    expect(docPageText).toMatch(/no otorga una\s+licencia sobre esos datos/);
   });
 });
 

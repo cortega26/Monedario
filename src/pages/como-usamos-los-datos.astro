@@ -108,6 +108,12 @@ const webPageSchema = {
     <!-- Cadena de datos -->
     <section class="border-b border-border py-8">
       <h2 class="mb-4 text-xl font-bold">De dónde vienen los datos</h2>
+      <p class="mb-5 max-w-2xl text-sm leading-relaxed text-secondary">
+        Cada indicador tiene una fuente oficial primaria que el proceso
+        automático consulta directamente y, cuando esa fuente falla, un
+        respaldo: <strong class="text-foreground">mindicador.cl</strong>, un
+        agregador público independiente que no es un organismo oficial.
+      </p>
 
       <div class="max-w-2xl space-y-6">
         <div class="rounded-xl border border-border p-5">
@@ -117,18 +123,13 @@ const webPageSchema = {
             Chile. La UF se recalcula diariamente a partir del IPC del mes
             anterior y la publica el BCCh.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de
-            <a
-              href="https://mindicador.cl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-accent underline underline-offset-2 hover:opacity-80"
-            >
-              mindicador.cl
-            </a>
-            (agregador público de indicadores del BCCh y el SII), vía un proceso
-            automático que corre diariamente.
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la Base de Datos Estadísticos (BDE) del
+            BCCh, serie
+            <code class="text-accent">F073.UFF.PRE.Z.D</code>.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> mindicador.cl, si
+            el BCCh no responde o no entrega dato.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria (el
             valor cambia cada día hábil).
@@ -141,8 +142,12 @@ const webPageSchema = {
             <strong class="text-foreground">Origen:</strong> SII — Servicio de
             Impuestos Internos. La UTM se reajusta mensualmente por inflación.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong> leyendo
+            la tabla de UTM del año publicada por el SII (
+            <code class="text-accent">sii.cl/valores_y_fechas/utm/</code>).
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> mindicador.cl. El
+            snapshot registra si el valor de la UTM vino del SII o del respaldo.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual (primer
             día de cada mes).
@@ -157,8 +162,11 @@ const webPageSchema = {
             <strong class="text-foreground">Origen:</strong> INE — Instituto
             Nacional de Estadísticas de Chile.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong> leyendo
+            la cifra de variación mensual que el INE publica en su página del
+            Índice de Precios al Consumidor.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> mindicador.cl.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual. El IPC
             que mostramos es la
@@ -173,8 +181,11 @@ const webPageSchema = {
             Chile (tipo de cambio representativo de las transacciones del día
             anterior).
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la BDE del BCCh, serie
+            <code class="text-accent">F073.TCO.PRE.Z.D</code>.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> mindicador.cl.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria.
           </p>
@@ -193,6 +204,24 @@ const webPageSchema = {
             valor manualmente junto con la fecha de vigencia.
           </p>
         </div>
+
+        <div class="rounded-xl border border-border p-5">
+          <p class="mb-2 font-semibold">TMC y UTA</p>
+          <p class="text-sm leading-relaxed text-secondary">
+            <strong class="text-foreground">
+              TMC (Tasa Máxima Convencional):
+            </strong>{" "}
+            la obtenemos solo desde mindicador.cl, sin respaldo oficial
+            automatizado; si falta, el sitio usa un valor de referencia interno.
+            <br />
+            <strong class="text-foreground">
+              UTA (Unidad Tributaria Anual):
+            </strong>{" "}
+            se calcula como la UTM de diciembre del año anterior multiplicada
+            por 12 (UTM del SII, con respaldo en mindicador.cl); si esa UTM no
+            está disponible, se aproxima con la UTM vigente.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -200,27 +229,31 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Cómo circulan los datos</h2>
       <div class="max-w-2xl space-y-4">
         <p class="text-sm leading-relaxed text-secondary">
-          Usamos un proceso automático (Worker de Cloudflare) que consulta
-          mindicador.cl diariamente y guarda los valores en un archivo de
-          snapshot. Las calculadoras y conversores del sitio leen ese snapshot
-          al generarse, de modo que siempre muestran el valor vigente al momento
-          de la última actualización del snapshot — no hay una llamada externa
-          en cada visita.
+          Usamos un proceso automático (Worker de Cloudflare) que se ejecuta
+          tres veces al día, consulta las fuentes y guarda los valores en un
+          archivo de snapshot. Las calculadoras y conversores del sitio leen ese
+          snapshot al generarse, de modo que siempre muestran el valor vigente
+          al momento de la última actualización del snapshot — no hay una
+          llamada externa en cada visita.
         </p>
 
         <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-secondary">
           <li>
-            <strong class="text-foreground">Banco Central / INE / SII</strong>{" "}
-            publican los valores oficiales.
-          </li>
-          <li>
-            <strong class="text-foreground">mindicador.cl</strong> los agrega y
-            los expone vía API pública.
+            <strong class="text-foreground">Banco Central, SII e INE</strong>{" "}
+            publican los valores oficiales (UF y dólar observado, UTM e IPC,
+            respectivamente).
           </li>
           <li>
             <strong class="text-foreground">Worker de Cloudflare</strong>{" "}
-            consulta la API diariamente, valida los valores (rechaza cambios
-            implausibles), y actualiza el snapshot.
+            consulta directamente esas fuentes oficiales. Solo recurre a
+            mindicador.cl como respaldo de un indicador que su fuente oficial no
+            entregó, y como única fuente de la TMC.
+          </li>
+          <li>
+            <strong class="text-foreground">Validación:</strong> si la UF, la
+            UTM o el dólar cambian de forma implausible respecto del snapshot
+            anterior, el Worker se niega a publicar el valor nuevo para
+            protegerse de errores de lectura de la fuente.
           </li>
           <li>
             <strong class="text-foreground">Calculadoras y páginas</strong> de
@@ -236,20 +269,124 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Qué pasa cuando la fuente falla</h2>
       <div class="max-w-2xl space-y-3 text-sm leading-relaxed text-secondary">
         <p>
-          Si mindicador.cl no responde, el Worker no actualiza el snapshot pero
-          tampoco lo borra. Las páginas siguen mostrando el último valor
-          verificado junto con su fecha: así el usuario sabe exactamente cuán
-          reciente es el dato.
+          Si una fuente oficial no responde, el Worker usa mindicador.cl solo
+          para ese indicador. Si mindicador.cl tampoco responde, mantiene los
+          valores que sí obtuvo de las fuentes oficiales y arrastra del último
+          snapshot los demás, junto con su fecha original: así el usuario sabe
+          exactamente cuán reciente es cada dato.
+        </p>
+        <p>
+          Si el valor nuevo es implausible, no se publica y el snapshot anterior
+          sigue vigente con su fecha. El Worker nunca borra el snapshot.
         </p>
         <p>
           Si el snapshot tampoco está disponible, el sitio usa valores de
           referencia internos (fallback) e indica explícitamente que son
           aproximados. No inventamos valores actuales.
         </p>
+      </div>
+    </section>
+
+    <!-- Condiciones de uso y atribución de las fuentes (verificadas 2026-12-09) -->
+    <section id="fuentes-condiciones" class="border-b border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">
+        Condiciones de uso y atribución de las fuentes
+      </h2>
+      <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-secondary">
         <p>
-          Los cambios implausibles (una UF que sube 5% en un día, por ejemplo)
-          son rechazados automáticamente para protegerse de errores de parseo
-          upstream.
+          Revisamos las condiciones publicadas por cada fuente el 9 de diciembre
+          de 2026. Este resumen no reemplaza los textos originales ni constituye
+          asesoría legal: si vas a reutilizar estos datos, consulta las
+          condiciones de cada fuente.
+        </p>
+        <ul class="list-disc space-y-3 pl-5">
+          <li>
+            <strong class="text-foreground">
+              Banco Central de Chile (UF y dólar observado).
+            </strong>{" "}
+            Los
+            <a
+              href="https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              términos de la API de la BDE
+            </a>
+            permiten consultar, reproducir, difundir, publicar o adaptar la
+            información mencionando siempre que es propiedad del Banco; en una
+            adaptación debe señalarse que la información de origen pertenece al
+            Banco y que la adaptación es propiedad y responsabilidad exclusiva
+            de quien la realiza. Fuente: Banco Central de Chile (propiedad del
+            Banco). Monedario formatea los valores y calcula las variaciones, y
+            es el único responsable de esa presentación.
+          </li>
+          <li>
+            <strong class="text-foreground">SII (UTM).</strong> Las
+            <a
+              href="https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              condiciones de uso del sitio del SII
+            </a>
+            autorizan la reproducción citando la fuente, limitan el uso a fines
+            personales y no comerciales y prohíben ceder, circular, retransmitir
+            o distribuir la información. Citamos al SII como fuente de la UTM;
+            quien reutilice ese valor debe respetar esas condiciones
+            directamente con el SII.
+          </li>
+          <li>
+            <strong class="text-foreground">INE (IPC).</strong> El INE publica
+            su contenido bajo la licencia
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              Creative Commons Reconocimiento-CompartirIgual 4.0
+            </a>
+            (
+            <a
+              href="https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              términos del INE
+            </a>
+            ): exige reconocer la autoría, enlazar la licencia e indicar los
+            cambios, y difundir las adaptaciones bajo la misma licencia. Fuente:
+            INE, Índice de Precios al Consumidor.
+          </li>
+          <li>
+            <strong class="text-foreground">
+              mindicador.cl (respaldo y TMC).
+            </strong>{" "}
+            No encontramos condiciones de uso publicadas y el sitio no estuvo
+            accesible durante la revisión, por lo que no afirmamos ninguna
+            licencia sobre sus datos. Los valores originales provienen de los
+            organismos oficiales indicados arriba.
+          </li>
+          <li>
+            <strong class="text-foreground">IMM.</strong> Es un valor
+            establecido por ley; se cita la norma que lo fija.
+          </li>
+        </ul>
+        <p>
+          El texto editorial de Monedario se publica bajo
+          <a
+            href="https://creativecommons.org/licenses/by-nc/4.0/deed.es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline underline-offset-2 hover:opacity-80"
+          >
+            CC BY-NC 4.0
+          </a>
+          ; esa licencia no se extiende a los datos de las fuentes oficiales,
+          que se rigen por sus propias condiciones.
         </p>
       </div>
     </section>
@@ -390,17 +527,18 @@ const webPageSchema = {
           </li>
           <li>
             La información es referencial y educativa; no constituye asesoría
-            financiera, tributaria ni legal personalizada. El texto editorial
-            del sitio se publica bajo CC BY-NC 4.0, pero eso no otorga una
-            licencia sobre los datos de los organismos oficiales: su uso se rige
-            por las condiciones de cada organismo (ver
+            financiera, tributaria ni legal personalizada. Los datos pertenecen
+            a los organismos oficiales de origen y su reutilización se rige por
+            las condiciones de cada uno (ver
             <a
-              href={getPath("/terminos/")}
+              href="#fuentes-condiciones"
               class="text-accent underline underline-offset-2 hover:opacity-80"
             >
-              Términos de uso
+              Condiciones de uso y atribución de las fuentes
             </a>
-            ).
+            ); la licencia CC BY-NC 4.0 del texto editorial no otorga una
+            licencia sobre esos datos. Si reutilizas valores de esta API, cita
+            la fuente que indica cada <code class="text-accent">title</code>.
           </li>
         </ul>
       </div>
