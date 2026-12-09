@@ -39,6 +39,13 @@ export interface EconomicParameters {
     utm?: EconomicPrevEntry;
     dolar?: EconomicPrevEntry;
   };
+  /**
+   * Effective provider of published values, as recorded by the refresh Worker
+   * (ADR-20261209-utm-bcch-primary). Used to attribute a value to the provider
+   * it actually came from: during the transition the snapshot may still hold a
+   * UTM obtained from the SII, which must not be attributed to the BCCh.
+   */
+  provenance?: { utm?: { primarySource: "BCCh" | "SII" } };
   lastUpdated: string;
   source: "live" | "snapshot" | "fallback";
 }

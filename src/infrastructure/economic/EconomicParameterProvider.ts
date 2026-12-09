@@ -49,6 +49,7 @@ export interface EconomicSnapshotPayload {
     utm?: { valor: number; fecha: string };
     dolar?: { valor: number; fecha: string };
   };
+  provenance?: { utm?: { primarySource?: string } };
   lastUpdated: string;
 }
 
@@ -222,6 +223,14 @@ export function parseSnapshotEconomicParameters(
       payload.uta !== undefined
     ),
     ...(payload.prev ? { prev: payload.prev } : {}),
+    ...(payload.provenance?.utm?.primarySource === "BCCh" ||
+    payload.provenance?.utm?.primarySource === "SII"
+      ? {
+          provenance: {
+            utm: { primarySource: payload.provenance.utm.primarySource },
+          },
+        }
+      : {}),
     lastUpdated: String(payload.lastUpdated),
     source: "snapshot",
   };
