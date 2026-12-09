@@ -3,6 +3,38 @@ import { simulateCreditPrepayment } from "@/application/use-cases/SimulateCredit
 import { creditPrepaymentWorkedExample } from "@/application/use-cases/SimulateCreditPrepayment.methodology";
 
 describe("simulateCreditPrepayment", () => {
+  const partialPrepayment = {
+    currentBalance: 100_000,
+    monthlyPayment: 60_000,
+    monthlyRatePercent: 1,
+    remainingMonths: 2,
+    prepaymentCost: 2_000,
+    effect: "reducir-plazo",
+    alternativeAnnualReturnPercent: 0,
+  } as const;
+
+  it.each([100_000, 100_001])(
+    "rejects a principal payment of %s even with a separate commission",
+    prepaymentAmount => {
+      expect(() =>
+        simulateCreditPrepayment({ ...partialPrepayment, prepaymentAmount })
+      ).toThrow(/liquidación total/i);
+    }
+  );
+
+  it("keeps the commission separate when one peso of principal remains", () => {
+    const result = simulateCreditPrepayment({
+      ...partialPrepayment,
+      prepaymentAmount: 99_999,
+    });
+
+    expect(result.balanceAfterPrepayment).toBe(1);
+    expect(result.withPrepayment.months).toBe(1);
+    expect(result.withPrepayment.totalInterest).toBeCloseTo(0.01);
+    // Before prepayment: first month's $1,000 interest plus $410 on $41,000.
+    expect(result.netSavingsAfterPrepaymentCost).toBeCloseTo(-590.01);
+  });
+
   it("discounts the prepayment cost from the net benefit comparison", () => {
     const result = simulateCreditPrepayment({
       currentBalance: 10000000,

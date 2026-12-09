@@ -2,7 +2,7 @@ export interface HistoricalUfInput {
   /** Fecha en formato YYYY-MM-DD */
   date: string;
   /** Mapa fecha → valor UF construido a partir del dataset histórico */
-  lookup: Record<string, number>;
+  lookup: Record<string, unknown>;
   /** Última fecha disponible en el dataset (YYYY-MM-DD) */
   lastAvailableDate: string;
   /** Primera fecha disponible en el dataset (YYYY-MM-DD) */
@@ -20,6 +20,11 @@ export type HistoricalUfResult =
   | { found: false; reason: "before_range" | "after_range" | "no_data" };
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+export const UF_HISTORY_LOOKBACK_DAYS = 7;
+
+export function isHistoricalUfValue(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
 
 function isIsoDate(value: string): boolean {
   if (!ISO_DATE_PATTERN.test(value)) return false;
@@ -36,7 +41,8 @@ function isIsoDate(value: string): boolean {
  * La UF tiene cobertura diaria casi completa (≥ 9 600 entradas) con sólo 2 huecos conocidos.
  */
 export function lookupHistoricalUf(
-  input: HistoricalUfInput
+  input: HistoricalUfInput,
+  lookbackDays = UF_HISTORY_LOOKBACK_DAYS
 ): HistoricalUfResult {
   const { date, lookup, lastAvailableDate, firstAvailableDate } = input;
 
@@ -48,32 +54,21 @@ export function lookupHistoricalUf(
     return { found: false, reason: "before_range" };
   if (date > lastAvailableDate) return { found: false, reason: "after_range" };
 
-  // Exact match
-  if (lookup[date] !== undefined) {
-    return {
-      found: true,
-      date,
-      resolvedDate: date,
-      value: lookup[date],
-      isExactMatch: true,
-    };
-  }
-
-  // Retrocede hasta 7 días para cubrir huecos y fines de semana sin dato
   const d = new Date(date + "T12:00:00Z");
-  for (let i = 1; i <= 7; i++) {
-    d.setUTCDate(d.getUTCDate() - 1);
+  for (let i = 0; i <= lookbackDays; i++) {
     const candidate = d.toISOString().slice(0, 10);
     if (candidate < firstAvailableDate) break;
-    if (lookup[candidate] !== undefined) {
+    const value = lookup[candidate];
+    if (isHistoricalUfValue(value)) {
       return {
         found: true,
         date,
         resolvedDate: candidate,
-        value: lookup[candidate],
-        isExactMatch: false,
+        value,
+        isExactMatch: i === 0,
       };
     }
+    d.setUTCDate(d.getUTCDate() - 1);
   }
 
   return { found: false, reason: "no_data" };

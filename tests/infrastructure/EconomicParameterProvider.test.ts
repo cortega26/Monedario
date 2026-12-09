@@ -149,7 +149,9 @@ describe("EconomicParameterProvider", () => {
   //     and, if it changed, bump DEFAULT_IMM, the floor, the effective date and
   //     this date. Same forcing-function pattern as check-editorial-timeliness.mjs.
   const IMM_LEGAL_FLOOR = 553_553;
-  const IMM_REVIEW_BY = "2026-12-01";
+  // Owner reverified on 2026-12-09. The next legal adjustment starts on
+  // 2027-01-01 (Ley 21.830, art. 1): https://www.bcn.cl/leychile/navegar?idLey=21830
+  const IMM_REVIEW_BY = "2027-01-01";
 
   it("always exposes the managed IMM (>= legal floor) with its effective date in snapshot mode", async () => {
     const { getEconomicParameterBundle } = await loadProviderModule();

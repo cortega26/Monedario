@@ -187,9 +187,10 @@ const conversorUtmFaqs = [
         <CalculatorField
           id="utm-input"
           label="Unidades Tributarias Mensuales (UTM)"
-          placeholder="Ej: 10"
-          min="0"
-          step="0.01"
+          placeholder="Ej: 2,5"
+          type="text"
+          hint="Usa coma o punto decimal, sin separador de miles."
+          inputAttrs={{ inputmode: "decimal" }}
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
@@ -452,6 +453,7 @@ const conversorUtmFaqs = [
   import { convertUtm } from "@/application/use-cases/ConvertUtm";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
+  import { parseCalculatorDecimal } from "@/utils/parseCLNumber";
 
   declare global {
     interface Window {
@@ -514,8 +516,8 @@ const conversorUtmFaqs = [
   }
 
   utmInput.addEventListener("input", () => {
-    const utm = parseFloat(utmInput.value);
-    if (!isNaN(utm) && utm > 0) {
+    const utm = parseCalculatorDecimal(utmInput.value);
+    if (utm !== undefined && utm > 0) {
       const conversion = convertUtm({
         amount: utm,
         utmValue: economicContext.utm,
@@ -541,7 +543,7 @@ const conversorUtmFaqs = [
         utmValue: economicContext.utm,
         direction: "clp_to_utm",
       });
-      utmInput.value = conversion.utmAmount.toFixed(4);
+      utmInput.value = conversion.utmAmount.toFixed(4).replace(".", ",");
       mostrarResultado(
         fmtUtm(conversion.utmAmount),
         `${fmt(conversion.clpAmount)} = ${fmtUtm(conversion.utmAmount)} al ${economicContext.lastUpdated}`
@@ -553,16 +555,18 @@ const conversorUtmFaqs = [
   });
 
   document.getElementById("swap-btn")?.addEventListener("click", () => {
-    const utmValue = parseFloat(utmInput.value);
+    const utmValue = parseCalculatorDecimal(utmInput.value);
     const pesosValue = parseClpInput(pesosInput.value);
 
     if (!isNaN(pesosValue) && pesosValue > 0) {
-      utmInput.value = (pesosValue / economicContext.utm).toFixed(4);
+      utmInput.value = (pesosValue / economicContext.utm)
+        .toFixed(4)
+        .replace(".", ",");
       utmInput.dispatchEvent(new Event("input"));
       return;
     }
 
-    if (!isNaN(utmValue) && utmValue > 0) {
+    if (utmValue !== undefined && utmValue > 0) {
       pesosInput.value = formatClpInput(utmValue * economicContext.utm);
       pesosInput.dispatchEvent(new Event("input"));
       return;

@@ -154,6 +154,174 @@ const CALCULATORS: CalculatorStateConfig[] = [
 const exampleLocator = (page: Page) =>
   page.locator("[data-is-example='true']").first();
 
+test("seguro-cesantia: accepts a real zero balance and distinguishes it from missing data", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/calculadoras/seguro-cesantia/");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByLabel("Sueldo bruto mensual").fill("1000000");
+  await page.getByLabel("Saldo actual en CIC").fill("0");
+  await page.getByLabel("¿Tus 3 últimas cotizaciones").selectOption("si");
+
+  const calculate = page.getByRole("button", { name: "Calcular cesantía" });
+  const result = page.locator("#resultado-contenido");
+  const alert = page.locator("#cesantia-error");
+  await calculate.focus();
+  await page.keyboard.press("Enter");
+  await expect(result).toHaveAttribute("data-result-state", "result");
+  await expect(result).toContainText("Saldo CIC informado");
+  await expect(
+    result.getByText("Total cobertura CIC", { exact: true }).locator("..")
+  ).toContainText("$0 · 0 meses");
+  await expect(result).toContainText("Cumple mínimo");
+  await expect(alert).toBeHidden();
+
+  await page.getByLabel("Saldo actual en CIC").fill("");
+  await calculate.click();
+  await expect(alert).toBeVisible();
+  await expect(result).toHaveAttribute("data-result-state", "invalid");
+  await expect(result).not.toContainText("Total cobertura CIC");
+
+  await page.getByText("Estimaré mi CIC por cotizaciones", { exact: true }).click();
+  await calculate.click();
+  await expect(result).toHaveAttribute("data-result-state", "result");
+  await expect(result).toContainText("Saldo CIC estimado");
+  await expect(result).toContainText("$528.000");
+});
+
+test("prepago-credito: a commission does not turn a full payoff into partial prepayment", async ({
+  page,
+}) => {
+  await page.goto("/calculadoras/prepago-credito/");
+  await page.waitForLoadState("networkidle");
+
+  await page.locator("#saldo").fill("100000");
+  await page.locator("#cuota").fill("60000");
+  await page.locator("#tasa-credito").fill("1");
+  await page.locator("#meses-restantes").fill("2");
+  await page.locator("#costo-prepago").fill("2000");
+  await page.locator("#monto-prepago").fill("99999");
+
+  const calculate = page.locator("#calcBtn");
+  const result = page.locator("#resultado-contenido");
+  await calculate.click();
+  await expect(result).toHaveAttribute("data-result-state", "result");
+
+  await page.locator("#monto-prepago").fill("100000");
+  await calculate.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alert")).toContainText("liquidación total");
+  await expect(result).toHaveAttribute("data-result-state", "invalid");
+});
+
+test.describe("Chilean converter inputs", () => {
+  test.use({ locale: "es-CL" });
+
+  for (const unit of ["uf", "utm"] as const) {
+    test(`conversor-${unit}: accepts comma and dot decimals from the keyboard`, async ({
+      page,
+    }) => {
+      await page.goto(`/calculadoras/conversor-${unit}/`);
+      await page.waitForLoadState("networkidle");
+
+      const rate = Number(
+        await page.locator("#economic-parameters").getAttribute(`data-${unit}`)
+      );
+      const expected = new Intl.NumberFormat("es-CL", {
+        currency: "CLP",
+        style: "currency",
+      }).format(Math.round(2.5 * rate));
+      const amount = page.locator(`#${unit}-input`);
+      const result = page.locator("#resultado-texto");
+      for (const value of ["2,5", "2.5"]) {
+        await amount.clear();
+        await amount.pressSequentially(value);
+        await expect(result).toHaveText(expected);
+        await expect(amount).toBeFocused();
+      }
+      await page.locator("#swap-btn").click();
+      await expect(result).toHaveText(expected);
+      await amount.fill("2,5.5");
+      await expect(page.locator("#resultado")).toBeHidden();
+      await expect(page.locator("#pesos-input")).toHaveValue("");
+    });
+  }
+
+  test("conversor-uf: accepts grouped pesos and plain pesos with the same value", async ({
+    page,
+  }) => {
+    await page.goto("/calculadoras/conversor-uf/");
+    await page.waitForLoadState("networkidle");
+
+    const rate = Number(
+      await page.locator("#economic-parameters").getAttribute("data-uf")
+    );
+    const expected = (100_000 / rate).toLocaleString("es-CL", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4,
+    });
+    const pesos = page.locator("#pesos-input");
+    for (const value of ["100000", "100.000", "$100.000"]) {
+      await pesos.fill(value);
+      await expect(page.locator("#resultado-texto")).toHaveText(`${expected} UF`);
+    }
+    await pesos.fill("1.00.000");
+    await expect(page.locator("#resultado")).toBeHidden();
+    await expect(page.locator("#uf-input")).toHaveValue("");
+  });
+
+  test("conversor-uf: reads a historical value from the static build", async ({
+    page,
+  }) => {
+    await page.goto("/calculadoras/conversor-uf/");
+    await page.waitForLoadState("networkidle");
+
+    const date = page.locator("#fecha-historica");
+    const result = page.locator("#resultado-historico");
+    await date.fill("2020-01-01");
+    await expect(result).toContainText("UF el 01/01/2020: $28.310,86");
+    await expect(result).toBeVisible();
+    await date.clear();
+    await expect(result).toBeHidden();
+  });
+
+  test("conversor-uf: an older failed request cannot replace the same date selected again", async ({
+    page,
+  }) => {
+    const historicalDate = "2020-01-01";
+    const olderRequest = `**/api/uf-historico-lookup.json?date=${historicalDate}`;
+    const release = Promise.withResolvers<void>();
+    await page.route(olderRequest, async route => {
+      await release.promise;
+      await route.abort();
+    }, { times: 1 });
+    await page.goto("/calculadoras/conversor-uf/");
+    await page.waitForLoadState("networkidle");
+
+    const date = page.locator("#fecha-historica");
+    const result = page.locator("#resultado-historico");
+    const pending = page.waitForRequest(olderRequest);
+    await date.fill(historicalDate);
+    await pending;
+    const olderFailure = page.waitForEvent("requestfailed", request =>
+      request.url().endsWith(`?date=${historicalDate}`)
+    );
+    try {
+      await date.clear();
+      await date.fill(historicalDate);
+      await expect(result).toContainText("UF el 01/01/2020: $28.310,86");
+    } finally {
+      release.resolve();
+    }
+    await olderFailure;
+    await page.waitForLoadState("networkidle");
+    await expect(result).toBeVisible();
+    await expect(page.locator("#resultado-historico-error")).toBeHidden();
+  });
+});
+
 test.describe("Calculator result states (Plan 114)", () => {
   for (const cfg of CALCULATORS) {
     test(`${cfg.slug}: invalid attempt replaces the example with a corrective state`, async ({

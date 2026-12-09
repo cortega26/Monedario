@@ -82,9 +82,9 @@ export function simulateCreditPrepayment(
 
   const monthlyRateDecimal = input.monthlyRatePercent / 100;
   const initialMonthlyInterest = input.currentBalance * monthlyRateDecimal;
-  if (input.prepaymentAmount >= input.currentBalance + input.prepaymentCost) {
+  if (input.prepaymentAmount >= input.currentBalance) {
     throw new Error(
-      "El monto de prepago no puede ser igual o mayor al saldo total más el costo informado. En ese caso evalúa liquidación total, no prepago parcial."
+      "El abono al capital debe ser menor que el saldo pendiente. Para pagar todo el saldo, solicita una liquidación total a tu entidad."
     );
   }
   if (input.monthlyPayment <= initialMonthlyInterest) {
@@ -106,10 +106,7 @@ export function simulateCreditPrepayment(
     );
   }
 
-  const balanceAfterPrepayment = Math.max(
-    0,
-    input.currentBalance - input.prepaymentAmount
-  );
+  const balanceAfterPrepayment = input.currentBalance - input.prepaymentAmount;
 
   const newMonthlyPaymentIfReducePayment =
     input.effect === "reducir-cuota" && balanceAfterPrepayment > 0
