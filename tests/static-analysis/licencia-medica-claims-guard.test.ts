@@ -55,11 +55,18 @@ describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () 
     expect(wizard).toContain("5 días hábiles");
   });
 
+  it("C16/C17/C21: sin afirmaciones sin fuente sobre reducción de días ni plazo de 30 días corridos", () => {
+    expect(article).not.toContain("no la solicitada");
+    expect(wizard).not.toContain("30 días corridos");
+  });
+
   it("no atribuye un tope a SUSESO ni afirma que el empleador no puede 'descontar' días; sin erratas", () => {
     expect(article).not.toMatch(/tope mensual establecido por SUSESO/);
     expect(article).not.toMatch(/Existe un tope/);
     expect(article).not.toContain("apelaes");
     expect(article).toContain("¿Mi empleador me paga los días de licencia?");
+    expect(article).toContain("mientras no se revierta la resolución");
+    expect(article).not.toContain("no se paga subsidio por esos días mientras no se apele");
   });
 
   it("no hay enlaces conocidos como rotos en el wizard", () => {

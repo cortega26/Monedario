@@ -20,7 +20,10 @@ La independencia de ambas auditorías es **de sesión**, misma familia de modelo
 ## Lo que NO está resuelto (decide el humano)
 1. **Sin re-auditoría final sobre el HEAD actual.** La ronda 2 auditó `b9ec8c39`; los cambios posteriores (N1–N3, N5–N7) los aplicó el redactor y no han pasado por una tercera sesión fresca. Recomendado: una tercera pasada breve (idealmente otra familia de modelo) o revisión humana directa de ese diff.
 2. **N4 (preexistente, fuera de alcance):** `ArticleJsonLd.astro` omite la primera pregunta de la FAQ en el JSON-LD de todos los posts. Requiere un cambio separado con test.
-3. **UNVERIFIED de la ronda 1:** C16 (días de una licencia rechazada), C17 (reducción de días; retirado del texto), C21 (30 días corridos; retirado del wizard).
+3. **UNVERIFIED de la ronda 1 — cerrados/justificados:**
+   - **C16** (días de una licencia rechazada): reformulado a lo que respaldan las fuentes — «no se paga subsidio por esos días mientras no se revierta la resolución mediante un recurso o reclamo» (ChileAtiende ficha 53052: una licencia «rechazada, reducida o autorizada sin derecho a subsidio» se impugna con recurso de reposición). Ya no afirma tratamientos distintos sin fuente.
+   - **C17** (reducción de días; «no la solicitada»): afirmación **retirada** del artículo y de la página del wizard (0 ocurrencias verificadas con grep); el texto actual solo dice que la resolución fija los días y el monto.
+   - **C21** («30 días corridos» de pago en el wizard): **retirada**; sustituida por la regla del D.F.L. 44 art. 20 (pago con la misma periodicidad que la remuneración y nunca superior a un mes).
 4. Divulgación pública de las auditorías: solo con la plantilla de `AI_AUDIT_PROTOCOL` §4 y tras la firma.
 
 ## Verificación técnica (rama + main)

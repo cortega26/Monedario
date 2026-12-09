@@ -160,7 +160,7 @@ Si la licencia se suma a un término de contrato, revisa en paralelo la guía de
 
 ### ¿Mi empleador me paga los días de licencia?
 
-Si eres dependiente del sector privado, no: durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, esos días no dan derecho a subsidio: revisa los plazos para reclamar. En el sector público, en general se mantiene la remuneración.
+Si eres dependiente del sector privado, no: durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, no se paga subsidio por esos días mientras no se revierta la resolución mediante un recurso o reclamo: revisa los plazos para reclamar. En el sector público, en general se mantiene la remuneración.
 
 ### ¿Qué pasa si cambié de trabajo hace poco?
 
