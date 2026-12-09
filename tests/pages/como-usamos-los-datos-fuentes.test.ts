@@ -35,6 +35,7 @@ describe("página «Cómo usamos los datos» vs. Worker de actualización", () =
     expect(workerBuild).toContain("fetchUfOverride");
     expect(workerBuild).toContain("fetchUsdOverride");
     expect(workerBuild).toContain("carry-forward");
+    expect(workerBuild).toContain("UnaccreditedPublicationError");
   });
 
   it("la página cita las series del BCCh (UF, dólar, UTM) y no presenta al SII como fuente", () => {
@@ -54,7 +55,7 @@ describe("página «Cómo usamos los datos» vs. Worker de actualización", () =
     expect(normalized).not.toContain("a través de mindicador.cl");
     expect(normalized).not.toContain("agregador público de indicadores del BCCh y el SII");
     expect(normalized).not.toContain("el Worker no actualiza el snapshot");
-    expect(normalized).toContain("Respaldo:");
+    expect(normalized).toContain("Solo el IPC tiene un respaldo");
   });
 
   it("la TMC sigue sin respaldo oficial y con valor de referencia interno", () => {

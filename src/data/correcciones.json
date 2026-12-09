@@ -16,8 +16,8 @@
         "No indicaba la fuente de la TMC ni de la UTA, ni las condiciones de uso y atribución de cada fuente."
       ],
       "fixed": [
-        "La UF, el dólar observado y la UTM se consultan directamente al Banco Central de Chile y el IPC al INE; mindicador.cl es respaldo de la UF, el dólar y el IPC (no de la UTM) y única fuente de la TMC.",
-        "Si falla la fuente oficial de la UF, el dólar o el IPC se usa el respaldo para ese indicador; para la UTM se mantiene el último valor publicado; si todo falla, se arrastra el último valor del snapshot con su fecha original.",
+        "La UF, el dólar observado y la UTM se consultan directamente al Banco Central de Chile y el IPC al INE; mindicador.cl es solo respaldo del IPC y única fuente de la TMC (no de la UF, el dólar ni la UTM).",
+        "Si falla el Banco Central se mantiene el último valor publicado de la UF, el dólar o la UTM con su fecha original (o no se publica); solo el IPC usa respaldo.",
         "La página resume las condiciones de uso y la atribución exigida por el Banco Central, el SII y el INE, y declara que no se verificó ninguna licencia para mindicador.cl."
       ],
       "affected": "Personas que consultaron la página para saber de dónde provienen los indicadores y cómo se actualizan. Los valores mostrados en el sitio no cambian.",

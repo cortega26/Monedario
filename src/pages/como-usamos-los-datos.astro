@@ -109,10 +109,13 @@ const webPageSchema = {
     <section class="border-b border-border py-8">
       <h2 class="mb-4 text-xl font-bold">De dónde vienen los datos</h2>
       <p class="mb-5 max-w-2xl text-sm leading-relaxed text-secondary">
-        Cada indicador tiene una fuente oficial primaria que el proceso
-        automático consulta directamente y, cuando esa fuente falla, un
-        respaldo: <strong class="text-foreground">mindicador.cl</strong>, un
-        agregador público independiente que no es un organismo oficial.
+        La UF, el dólar observado y la UTM se publican solo desde el Banco
+        Central de Chile, y el IPC desde el INE. Solo el IPC tiene un respaldo:
+        <strong class="text-foreground">mindicador.cl</strong>, un agregador
+        público independiente que no es un organismo oficial (y la única fuente
+        de la TMC). Si el Banco Central falla, no se recurre a otra fuente: se
+        mantiene el último valor publicado de origen Banco Central o no se
+        publica.
       </p>
 
       <div class="max-w-2xl space-y-6">
@@ -128,8 +131,9 @@ const webPageSchema = {
             BCCh, serie
             <code class="text-accent">F073.UFF.PRE.Z.D</code>.
             <br />
-            <strong class="text-foreground">Respaldo:</strong> mindicador.cl, si
-            el BCCh no responde o no entrega dato.
+            <strong class="text-foreground">Respaldo:</strong> ninguna otra
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh) con su fecha original.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria (el
             valor cambia cada día hábil).
@@ -148,9 +152,10 @@ const webPageSchema = {
             <code class="text-accent">F073.UTR.PRE.Z.M</code>.
             <br />
             <strong class="text-foreground">Respaldo:</strong> no usamos otra
-            fuente: si el BCCh no responde se mantiene el último valor
-            publicado, con su fecha original. El snapshot registra el proveedor
-            y si el valor es nuevo o arrastrado.
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh), con su fecha original. El snapshot registra el
+            proveedor y si el valor es nuevo o arrastrado; una observación de un
+            mes anterior nunca se presenta como vigente.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual (primer
             día de cada mes).
@@ -188,7 +193,9 @@ const webPageSchema = {
             directamente desde la API de la BDE del BCCh, serie
             <code class="text-accent">F073.TCO.PRE.Z.D</code>.
             <br />
-            <strong class="text-foreground">Respaldo:</strong> mindicador.cl.
+            <strong class="text-foreground">Respaldo:</strong> ninguna otra
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh) con su fecha original.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria.
           </p>
@@ -248,10 +255,10 @@ const webPageSchema = {
           </li>
           <li>
             <strong class="text-foreground">Worker de Cloudflare</strong>{" "}
-            consulta directamente esas fuentes oficiales. Para la UF, el dólar y
-            el IPC recurre a mindicador.cl como respaldo; para la UTM no usa
-            respaldo externo (mantiene el último valor publicado). mindicador.cl
-            es además la única fuente de la TMC.
+            consulta directamente esas fuentes oficiales. Solo para el IPC
+            recurre a mindicador.cl como respaldo; para la UF, el dólar y la UTM
+            no usa respaldo externo (mantiene el último valor de origen BCCh o
+            no publica). mindicador.cl es además la única fuente de la TMC.
           </li>
           <li>
             <strong class="text-foreground">Validación:</strong> si la UF, la
@@ -273,13 +280,15 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Qué pasa cuando la fuente falla</h2>
       <div class="max-w-2xl space-y-3 text-sm leading-relaxed text-secondary">
         <p>
-          Si la fuente oficial de la UF, el dólar o el IPC no responde, el
-          Worker usa mindicador.cl solo para ese indicador. Para la UTM no hay
-          respaldo externo: se mantiene el último valor publicado con su fecha
-          original. Si mindicador.cl tampoco responde, mantiene los valores que
-          sí obtuvo de las fuentes oficiales y arrastra del último snapshot los
-          demás, junto con su fecha original: así el usuario sabe exactamente
-          cuán reciente es cada dato.
+          Si el Banco Central no responde, el Worker mantiene el último valor
+          publicado de la UF, el dólar o la UTM con su fecha original; si no
+          existe un valor previo de origen Banco Central (por ejemplo, durante
+          la transición desde la fuente anterior), rechaza la actualización y
+          deja intacto lo ya publicado, en lugar de recurrir a otra fuente. Para
+          el IPC usa mindicador.cl solo para ese indicador. Si mindicador.cl
+          tampoco responde, arrastra del último snapshot los valores restantes,
+          junto con su fecha original: así el usuario sabe exactamente cuán
+          reciente es cada dato.
         </p>
         <p>
           Si el valor nuevo es implausible, no se publica y el snapshot anterior
@@ -371,7 +380,7 @@ const webPageSchema = {
           </li>
           <li>
             <strong class="text-foreground">
-              mindicador.cl (respaldo y TMC).
+              mindicador.cl (respaldo del IPC y TMC).
             </strong>{" "}
             No encontramos condiciones de uso publicadas y el sitio no estuvo
             accesible durante la revisión, por lo que no afirmamos ninguna
@@ -506,7 +515,7 @@ const webPageSchema = {
     "utm": {
       "label": "UTM · ENE",
       "value": "$12.345",
-      "title": "SII — UTM ENE",
+      "title": "Banco Central de Chile — UTM ENE",
       "delta": null
     }
   }
@@ -518,9 +527,8 @@ const webPageSchema = {
         <ul class="list-disc space-y-2 pl-5">
           <li>
             Los títulos de cada indicador nombran el organismo oficial que
-            publica el dato (Banco Central de Chile para la UF y el dólar
-            observado). Por compatibilidad, el título de la UTM todavía dice
-            «SII» aunque el valor se publica desde la serie del Banco Central.
+            publica el dato (Banco Central de Chile para la UF, el dólar
+            observado y la UTM).
           </li>
           <li>
             El archivo se regenera al publicar el sitio. Entre una publicación y
