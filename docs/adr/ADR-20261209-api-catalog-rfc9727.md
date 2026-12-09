@@ -66,6 +66,17 @@ Hechos verificados que condicionan el diseño:
    check `api-catalog-artifacts` en `scripts/check-postbuild.mjs` (los recursos
    enlazados existen en `dist` y ningún recurso técnico entra al sitemap).
 
+6. `X-Robots-Tag: noindex` **solo** en el catálogo y en el OpenAPI. Evaluación:
+   `noindex` controla la indexación, no el acceso: no impide que agentes o
+   clientes de API los descarguen (el control de rastreo es `robots.txt`, sin
+   cambios) y RFC 9727 no lo prohíbe. Beneficio: ningún documento técnico entra
+   al índice de búsqueda como página delgada ni suma ruido de cobertura en GSC,
+   coherente con el precedente de `/og-image` y con el congelamiento de URLs.
+   Riesgo residual: algún cliente podría interpretar `noindex` como «no usar»;
+   no hay evidencia de que el chequeo de Agent Readiness lo haga y se verifica
+   tras el despliegue (el escaneo debe seguir en `pass`). Reversión: quitar la
+   línea. `/api/indicadores-hoy.json` no se modifica.
+
 Fuera de alcance: nuevas APIs de calculadoras, MCP/WebMCP, OAuth, Link headers
 de otros recursos, cambios de contrato del endpoint, de `robots.txt` o de
 políticas de privacidad.
@@ -103,9 +114,8 @@ políticas de privacidad.
   de URLs indexables.
 - **`application/vnd.oai.openapi+json` como tipo del OpenAPI**: descartado; se
   anuncia el mismo tipo que se sirve (`application/json`).
-- **`X-Robots-Tag: noindex` en los recursos técnicos**: no añadido; no están en
-  el sitemap ni enlazados como páginas, y evita señales mixtas en un recurso de
-  descubrimiento.
+- **Sin `X-Robots-Tag` en los recursos técnicos**: evaluado y descartado a favor
+  de aplicar `noindex` (ver Decisión 6).
 
 ## Verification
 

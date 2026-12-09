@@ -31,16 +31,21 @@
 # media type: pin the RFC 9264 Linkset type with the RFC 9727 profile. The Link
 # header is required on HEAD (RFC 9727 §2); static rules apply to GET and HEAD.
 # Nothing else may set Content-Type or Cache-Control for this exact path.
+# X-Robots-Tag: noindex keeps these technical documents out of search indexes
+# only; it does not restrict fetching by agents or API clients (robots.txt is
+# the crawl control and is unchanged). Scoped to the two new documents.
 /.well-known/api-catalog
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
   Link: <https://monedario.cl/.well-known/api-catalog>; rel="api-catalog"
   Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
 
 # OpenAPI description referenced by the catalog (service-desc). Must stay in
 # sync with /api/indicadores-hoy.json (tests/pages/api-catalog.test.ts).
 /api/indicadores-hoy.openapi.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
 
 # The Ko-fi cup image is served locally by the support-page button.
 /apoyar/*

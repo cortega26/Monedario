@@ -361,6 +361,25 @@ describe("reglas _headers del catálogo", () => {
     ).toBe(false);
   });
 
+  it("marca noindex solo los dos documentos técnicos nuevos, sin bloquear su acceso", () => {
+    for (const pathname of [CATALOG_PATH, OPENAPI_PATH]) {
+      const exact = headerBlocksFor(pathname).find(
+        block => block.pattern === pathname
+      );
+      expect(exact!.headers.get("x-robots-tag")).toBe("noindex");
+    }
+    // El endpoint de datos y el resto del sitio no cambian su política.
+    expect(
+      headerBlocksFor(API_PATH).some(block => block.headers.has("x-robots-tag"))
+    ).toBe(false);
+    const robotsBlocks = parseHeaders(headersText).filter(block =>
+      block.headers.has("x-robots-tag")
+    );
+    expect(robotsBlocks.map(block => block.pattern).sort()).toEqual(
+      ["/.well-known/api-catalog", "/api/indicadores-hoy.openapi.json", "/og-image"].sort()
+    );
+  });
+
   it("conserva los encabezados de seguridad globales y sin CORS", () => {
     const global = headerBlocksFor(CATALOG_PATH).find(block => block.pattern === "/*");
     expect(global).toBeDefined();
