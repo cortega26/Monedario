@@ -1,0 +1,79 @@
+========================================================================
+V1 — Días con subsidio según duración (D.F.L. 44 art. 14)
+========================================================================
+duración= 1 días -> días con subsidio= 0 (primer día pagado=ninguno)
+duración= 2 días -> días con subsidio= 0 (primer día pagado=ninguno)
+duración= 3 días -> días con subsidio= 0 (primer día pagado=ninguno)
+duración= 4 días -> días con subsidio= 1 (primer día pagado=4)
+duración= 7 días -> días con subsidio= 4 (primer día pagado=4)
+duración= 9 días -> días con subsidio= 6 (primer día pagado=4)
+duración=10 días -> días con subsidio= 7 (primer día pagado=4)
+duración=11 días -> días con subsidio=11 (primer día pagado=1)
+duración=12 días -> días con subsidio=12 (primer día pagado=1)
+duración=15 días -> días con subsidio=15 (primer día pagado=1)
+duración=30 días -> días con subsidio=30 (primer día pagado=1)
+
+Borde 10/11: '11 días o más' (artículo) == 'superior a diez días' (ley) para duraciones enteras: True
+
+========================================================================
+V4 — Licencias continuadas (SUSESO FAQ 19931/19932; Dictamen 11882-1992)
+========================================================================
+- ejemplo del artículo: 7 + 5, sin brecha, mismo diagnóstico: SUSESO -> una sola licencia (se reliquida la primera), días con subsidio=12; regla del artículo -> días=12; diverge=no
+- 7 + 5 con 1 día de brecha (artículo lo trataría como continuada: brecha <= 15): SUSESO -> dos licencias independientes, días con subsidio=6; regla del artículo -> días=12; diverge=SÍ
+- 7 + 5 con 10 días de brecha (artículo: continuada; SUSESO: no): SUSESO -> dos licencias independientes, días con subsidio=6; regla del artículo -> días=12; diverge=SÍ
+- 7 + 5 con 15 días de brecha (artículo: continuada; SUSESO: no): SUSESO -> dos licencias independientes, días con subsidio=6; regla del artículo -> días=12; diverge=SÍ
+- 7 + 5 sin brecha pero distinto diagnóstico: SUSESO -> dos licencias independientes, días con subsidio=6; regla del artículo -> días=6; diverge=no
+- 5 + 5 = 10 días: no supera 10 aunque sea continuada: SUSESO -> una sola licencia (se reliquida la primera), días con subsidio=7; regla del artículo -> días=7; diverge=no
+- 5 + 6 = 11 días continuada: SUSESO -> una sola licencia (se reliquida la primera), días con subsidio=11; regla del artículo -> días=11; diverge=no
+
+========================================================================
+V2 — Base de cálculo: imponible (artículo) vs neta (D.F.L. 44 arts. 7, 8 y 16)
+========================================================================
+Artículo (imponible): promedio=850000.00 ; diario=28333.33 ; publicado=$28.333 -> coincide aritméticamente: True
+
+Variantes con base NETA (imponible - cotización personal - impuesto):
+AFP       AFC              neto prom   diario neto   dif vs 28.333    dif %  impuesto 3 meses
+Uno       indefinido       696490.00      23216.33        -5116.67  -18.06%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Uno       plazo fijo       701590.00      23386.33        -4946.67  -17.46%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Modelo    indefinido       695470.00      23182.33        -5150.67  -18.18%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Modelo    plazo fijo       700570.00      23352.33        -4980.67  -17.58%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+PlanVital indefinido       690540.00      23018.00        -5315.00  -18.76%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+PlanVital plazo fijo       695640.00      23188.00        -5145.00  -18.16%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Habitat   indefinido       689605.00      22986.83        -5346.17  -18.87%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Habitat   plazo fijo       694705.00      23156.83        -5176.17  -18.27%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Capital   indefinido       688160.00      22938.67        -5394.33  -19.04%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Capital   plazo fijo       693260.00      23108.67        -5224.33  -18.44%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Cuprum    indefinido       688160.00      22938.67        -5394.33  -19.04%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+Cuprum    plazo fijo       693260.00      23108.67        -5224.33  -18.44%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+ProVida   indefinido       688075.00      22935.83        -5397.17  -19.05%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+ProVida   plazo fijo       693175.00      23105.83        -5227.17  -18.45%  ['0', '0', '0'] (RLI <= 13,5 UTM del mes: exento)
+
+Rango diario neto: 22936 (ProVida, indefinido) a 23386 (Uno, plazo fijo)
+Sobreestimación del artículo: 4947 a 5397 pesos/día
+Caso propuesto en la corrección (AFP Uno, Fonasa 7%, indefinido): diario=23216.33 -> 23216
+Caso alterno (AFP ProVida, Fonasa 7%, indefinido): diario=22935.83 -> 22936
+Promedio neto AFP Uno indefinido=696490.00 -> 696490
+  imponible 800000 -> neto (AFP Uno 10,46% + salud 7% + AFC 0,6% = 18,06%) = 655520.00 -> 655520
+  imponible 850000 -> neto (AFP Uno 10,46% + salud 7% + AFC 0,6% = 18,06%) = 696490.00 -> 696490
+  imponible 900000 -> neto (AFP Uno 10,46% + salud 7% + AFC 0,6% = 18,06%) = 737460.00 -> 737460
+
+Licencia de 12 días (desde día 1) con el ejemplo: 
+  artículo: 12 x 28.333 = 339996
+  neta AFP Uno indefinido: 12 x 23216 = 278592
+Licencia de 7 días (desde día 4 -> 4 días pagados):
+  artículo: 4 x 28.333 = 113332
+  neta AFP Uno indefinido: 4 x 23216 = 92864
+Nota: además, la entidad pagadora descuenta del subsidio la cotización AFC de cargo del trabajador (SUSESO S1), por lo que el monto líquido depositado puede ser algo menor; el detalle depende de la entidad.
+
+========================================================================
+Subsidio diario mínimo (D.F.L. 44 art. 17; SUSESO: 'ingreso mínimo para fines no remuneracionales')
+========================================================================
+356815 x 50% / 30 = 5946.92 pesos/día (valor con fuente secundaria; la redacción propuesta no lo publica)
+
+========================================================================
+V3 — Tope: el subsidio no tiene un 'tope mensual SUSESO'; queda acotado porque la base neta
+se calcula sobre remuneración imponible, que tiene tope legal (90 UF afiliados AFP, Previred).
+========================================================================
+90 UF x 41439.89 = 3729590 (Previred publica $ 3.729.590 -> coincide: True)
+Imponible en el tope 3729590: cotizaciones (18,06%)=673563.95 RLI=3056026.05 impuesto (tabla dic-2026, factor 0.08, rebaja 126675.48)=117806.60 neto=2938219.44 diario=97940.65
+Ilustrativo: depende de AFP, plan de salud y tabla del mes; NO se propone publicar esta cifra.

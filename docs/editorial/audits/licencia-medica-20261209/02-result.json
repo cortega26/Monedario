@@ -1,0 +1,596 @@
+{
+  "auditId": "licencia-medica-20261209",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "2912ab9d264c0e6bcc10a047d3e3db9bc9c52509",
+    "auditedAtHead": "5b73cd9a9bbbcd2ad28be4677abcdea04a705387",
+    "branch": "fix/risk-tiers-licencia-medica",
+    "files": [
+      "src/data/blog/licencia-medica-desde-que-dia-pagan.md",
+      "src/config/editorial-risk-registry.json",
+      "src/config/editorial-timeliness-policy.json",
+      "src/data/correcciones.json",
+      "src/config/decisionWizards.ts",
+      "src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro",
+      "src/pages/guias/empleo-ingresos/index.astro",
+      "src/pages/llms-full.txt.ts",
+      "src/components/ArticleJsonLd.astro"
+    ],
+    "vectors": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10"
+    ]
+  },
+  "auditor": {
+    "role": "MathAuditAgent (adversarial) + revisión de exactitud normativa",
+    "model": "claude-opus-5-5",
+    "session": "sesión fresca de Claude Code en worktree /tmp/monedario-fix-hosts, sin historial de la sesión de redacción",
+    "date": "2026-12-09"
+  },
+  "method": {
+    "commands": [
+      "git diff --stat 2912ab9d HEAD -- src/   # vacío: src/ y el artículo idénticos al commit auditado (evidence/01-env.txt)",
+      "curl -sSL -A 'Mozilla/5.0 ...' <url> -o <raw>; python3 -I evidence/02-h2t.py <raw> > <txt>   # fuentes web (evidence/02-sources-manifest.txt)",
+      "curl -sSL -A 'Mozilla/5.0' 'https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252'   # D.F.L. 44 (texto legal XML)",
+      "curl -sSL -A 'Mozilla/5.0' 'https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281'   # D.S. 3/1984 Salud",
+      "curl -sSL -A 'Mozilla/5.0' 'https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=210676' # Ley 19.880 art. 59",
+      "python3 -I docs/editorial/audits/licencia-medica-20261209/evidence/03-recalc.py > docs/editorial/audits/licencia-medica-20261209/evidence/03-recalc.txt",
+      "grep -rniIl -E 'licencia m[eé]dica|subsidio por incapacidad|incapacidad laboral|\\bSIL\\b|COMPIN|carencia|cuarto d[ií]a|licencias? continuad' src public scripts tests   # evidence/04-surface-sweep.txt",
+      "pnpm run check:audit-artifacts"
+    ],
+    "environment": "Linux 7.0.0-43-generic; node v24.19.0; Python 3.13.12; pnpm 11.7.0",
+    "edgeCases": [
+      "Duración 1-3, 4, 7, 9, 10, 11, 12, 15 y 30 días (borde 10/11 de art. 14)",
+      "Continuación 7+5 sin brecha / con brecha de 1, 10 y 15 días / con distinto diagnóstico; 5+5 (=10) y 5+6 (=11)",
+      "Base imponible vs neta para las 7 AFP y contrato indefinido (AFC 0,6%) vs plazo fijo (0%)",
+      "Impuesto único evaluado contra el límite exento de 13,5 UTM de cada mes (sep, oct, nov 2026)",
+      "Subsidio diario mínimo (art. 17) e imponible en el tope (90 UF, ilustrativo)",
+      "Plazos: COMPIN vs Isapre (hábiles), reposición Fonasa vs reclamo Isapre, prescripción 6 meses",
+      "Independientes con boleta (Ley 21.133) vs otros independientes (art. 149 D.F.L. 1)",
+      "Sector público: plazo de presentación (3 días hábiles) y mantención de remuneración",
+      "Enlaces oficiales del artículo y del wizard (estado HTTP)"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "V1: licencia autorizada de 10 días o menos se paga desde el día 4; de 11 o más días, desde el día 1 (cuerpo, FAQ, articleLead, wizard).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "Artículo 14°.- Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días o desde el cuarto día, si ella fuere igual o inferior a dicho plazo.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/03-recalc.txt; evidence/sources/L4252-dfl44-1978.txt; evidence/sources/S1-suseso-sil-comun.txt; evidence/sources/S2-dt-tres-primeros-dias.txt",
+      "independentValue": "duración 10 -> 7 días con subsidio (desde día 4); duración 11 -> 11 días (desde día 1); '11 días o más' equivale a 'superior a diez días' para enteros: True",
+      "engineValue": "Artículo: '1 a 10 días: desde el día 4'; '11 días o más: desde el día 1'",
+      "status": "OK"
+    },
+    {
+      "id": "C2",
+      "claim": "articleLead: una licencia otorgada a continuación de otra por el mismo diagnóstico cuenta como una sola para determinar los días de subsidio.",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+        "quote": "Cuando una licencia es otorgada inmediatamente a continuación de otra licencia y por el mismo diagnóstico, se consideran como una sola licencia, para efectos de determinar el número de días de subsidio a pagar, así como para el cálculo del monto del subsidio.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/S1-suseso-sil-comun.txt; evidence/03-recalc.txt (V4)",
+      "independentValue": "7+5 continua y mismo diagnóstico -> 12 días con subsidio",
+      "engineValue": "articleLead.answer: 'ambas cuentan como una sola para determinar los días de subsidio'",
+      "status": "OK"
+    },
+    {
+      "id": "C3",
+      "claim": "V4 (cuerpo l. 96): la continuación cuenta 'sin interrupción mayor a 15 días' (fuente: SUSESO).",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-article-19932.html",
+        "quote": "Una licencia médica es continuación de otra otorgada con anterioridad, cuando ha sido extendida sin solución de continuidad, esto es, inmediatamente a continuación de la anterior, y por el mismo diagnóstico.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/F19932-suseso-faq-continuacion.txt; evidence/sources/F19931-suseso-faq-desde-que-dia.txt; evidence/sources/S3-suseso-dictamen-11882-1992.txt; evidence/03-recalc.txt",
+      "independentValue": "7+5 con brecha de 1 a 15 días: dos licencias -> 6 días con subsidio",
+      "engineValue": "Regla del artículo: continuada si brecha <= 15 días -> 12 días con subsidio",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C4",
+      "claim": "V2: 'Subsidio diario = Promedio de remuneraciones imponibles de los últimos 3 meses ÷ 30' (cuerpo l. 80; wizard l. 46 y 181).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "Artículo 7°.- Remuneración neta, para la determinación de las bases de cálculo, es la remuneración imponible con deducción de la cotización personal y de los impuestos correspondientes a dicha remuneración. Artículo 8°.- La base del cálculo para la determinación del monto de los subsidios considerará los datos existentes a la fecha de iniciación de la licencia médica y será una cantidad equivalente al promedio de la remuneración mensual neta, del subsidio, o de ambos, que se hayan devengado en los tres meses calendario más próximos al mes en que se inicia la licencia.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/L4252-dfl44-1978.txt; evidence/sources/S1-suseso-sil-comun.txt (\"promedio de la remuneración mensual neta (remuneración imponible menos las cotizaciones previsionales e impuestos personales)\")",
+      "independentValue": "Base = promedio de remuneración mensual NETA (y/o subsidios) de los 3 meses calendario anteriores al mes de inicio, excluyendo remuneraciones ocasionales (art. 10)",
+      "engineValue": "Base = promedio de remuneraciones IMPONIBLES de los 'últimos 3 meses'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C5",
+      "claim": "V2: ejemplo $800.000 / $850.000 / $900.000 -> $28.333 por día.",
+      "source": {
+        "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2810.html",
+        "quote": "Desde el 1 de octubre de 2025, AFP Uno tiene la comisión más baja, de 0,46% de la remuneración o renta imponible de la persona.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/03-recalc.txt; evidence/sources/SP-comisiones-afp.txt; evidence/sources/SII-utm-2026.txt; evidence/sources/SII-impuesto-unico-2026.txt; evidence/sources/PREVIRED-indicadores-SECUNDARIA.txt",
+      "independentValue": "Base neta (AFP Uno, Fonasa 7%, indefinido 0,6%; impuesto 0 en los 3 meses): promedio $696.490 -> $23.216/día; rango 7 AFP x 2 contratos: $22.936 a $23.386/día (sobreestimación del artículo: $4.947 a $5.397/día, 17,46%-19,05%)",
+      "engineValue": "$28.333/día (aritmética interna correcta sobre base imponible: 850.000/30 = 28.333,33)",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C6",
+      "claim": "Monto diario = base ÷ 30.",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "Artículo 16°.- El monto diario de los subsidios será una cantidad equivalente a la trigésima parte de su base de cálculo.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/L4252-dfl44-1978.txt",
+      "independentValue": "÷ 30",
+      "engineValue": "÷ 30",
+      "status": "OK"
+    },
+    {
+      "id": "C7",
+      "claim": "V3: 'Existe un tope mensual establecido por SUSESO que limita el subsidio máximo' (l. 90) y 'el tope de SUSESO' (l. 132).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "En todo caso, el monto diario de los subsidios del inciso primero del articulo 195, del inciso segundo del artículo 196 y del artículo 197 bis, todos del Código del Trabajo, y del artículo 2° de la ley N° 18.867, no podrá exceder [...]",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/L4252-dfl44-1978.txt (el único límite del art. 8 aplica a subsidios maternales/postnatal); evidence/sources/S1-suseso-sil-comun.txt (sección MONTO sin tope); evidence/sources/PREVIRED-indicadores-SECUNDARIA.txt ('Para afiliados a una AFP (90 UF): $ 3.729.590'); evidence/sources/L7147-dl3500-art16.txt ('La remuneración y renta mensual tendrán un límite máximo imponible [...] será determinado mediante resolución de la Superintendencia de Pensiones')",
+      "independentValue": "No hay un tope mensual del SIL común fijado por SUSESO. La base parte de la remuneración imponible (D.F.L. 44 art. 7), que tiene un límite máximo imponible fijado por resolución de la Superintendencia de Pensiones (D.L. 3.500 art. 16); 90 UF para afiliados AFP según Previred (fuente secundaria)",
+      "engineValue": "Tope mensual 'establecido por SUSESO'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C8",
+      "claim": "V5: la entidad (COMPIN o Isapre) tiene 6 días hábiles para pronunciarse (l. 102).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281",
+        "quote": "Artículo 24.- La Compin y la Unidad de Licencias Médicas, en su caso, tendrán un plazo de siete días hábiles para pronunciarse sobre las licencias, el que se contará desde la fecha en que el respectivo formulario se reciba en su oficina. Este plazo podrá ampliarse por otros siete días hábiles [...] el que no podrá exceder de 60 días [...] Las ISAPRE, en su caso, [...] deberán pronunciarse sobre las licencias médicas que les corresponda autorizar, dentro del plazo fatal de tres días hábiles, contados desde la fecha de presentación y recepción conforme en sus oficinas, de la respectiva licencia.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "curl -sSL -A 'Mozilla/5.0' 'https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281'",
+        "output": "evidence/sources/L7281-ds3-1984-salud.txt"
+      },
+      "evidenceRef": "evidence/sources/L7281-ds3-1984-salud.txt (versión 2020-03-19)",
+      "independentValue": "COMPIN/ULM: 7 días hábiles (+7, hasta 60 días por exámenes); Isapre: 3 días hábiles (plazo fatal)",
+      "engineValue": "6 días hábiles para COMPIN o Isapre",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C9",
+      "claim": "V5: sin pronunciamiento en plazo, la licencia se entiende autorizada.",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281",
+        "quote": "Artículo 25°.- Transcurridos los términos indicados en el artículo precedente, sin que la entidad competente emita el pronunciamiento respectivo sobre la licencia, ésta se entenderá autorizada y se procederá a los trámites para su pago y demás efectos legales, si correspondiere.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de texto legal)",
+        "output": "evidence/sources/L7281-ds3-1984-salud.txt"
+      },
+      "evidenceRef": "evidence/sources/L7281-ds3-1984-salud.txt",
+      "independentValue": "Autorizada por silencio",
+      "engineValue": "Autorizada por omisión",
+      "status": "OK"
+    },
+    {
+      "id": "C10",
+      "claim": "V6: dependiente Fonasa -> COMPIN o Caja de Compensación; Isapre -> la Isapre; sector público mantiene remuneración.",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+        "quote": "Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF. [...] Las Cajas de Compensación de Asignación Familiar (CCAF) respecto de sus personas afiliadas no afiliadas a ISAPRE [...] Las Instituciones de Salud Previsional (ISAPRE) respecto de sus personas afiliadas. / Personas trabajadoras del sector público [...] Durante los períodos de incapacidad laboral, tienen derecho a la mantención de sus remuneraciones.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuente)",
+        "output": "evidence/sources/S1-suseso-sil-comun.txt"
+      },
+      "evidenceRef": "evidence/sources/S1-suseso-sil-comun.txt; evidence/sources/S7-suseso-dictamen-671-2022.txt",
+      "independentValue": "Coincide para dependientes y sector público",
+      "engineValue": "Tabla 'Quién paga' filas 1-3",
+      "status": "OK"
+    },
+    {
+      "id": "C11",
+      "claim": "V6/V7: independiente con cotizaciones al día -> paga 'Fonasa o Isapre según afiliación de salud' (tabla l. 70).",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+        "quote": "Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF. En este caso, la Subsecretaría de Salud Pública centraliza el pago de los subsidios otorgados a estas personas afiliadas.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuente)",
+        "output": "evidence/sources/S1-suseso-sil-comun.txt"
+      },
+      "evidenceRef": "evidence/sources/S1-suseso-sil-comun.txt",
+      "independentValue": "Afiliado a Fonasa: paga COMPIN (pago centralizado por la Subsecretaría de Salud Pública) o la CCAF si está afiliado a una; no 'Fonasa'",
+      "engineValue": "'Fonasa o Isapre'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C12",
+      "claim": "V7: independientes con boleta: cobertura solo con 'meses cotizados al día hasta el cierre de la última Operación Renta' (l. 72).",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+        "quote": "conforme a la Ley N°21.133, se entenderán cumplidos los requisitos señalados en los numerales 2.-, 3.- y 4.- precedentes, a partir del día 1 de julio del año en que se pagaron las cotizaciones y hasta el día 30 de junio del año siguiente a dicho pago.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuente)",
+        "output": "evidence/sources/S1-suseso-sil-comun.txt"
+      },
+      "evidenceRef": "evidence/sources/S1-suseso-sil-comun.txt (requisitos art. 149 D.F.L. 1: 12 meses de afiliación a salud, 6 meses de cotizaciones en 12, al día)",
+      "independentValue": "Ventana de cobertura 1 de julio -> 30 de junio siguiente al pago en la declaración anual; otros independientes: 12 meses afiliación, 6 meses cotizados en 12, al día",
+      "engineValue": "'meses cotizados al día hasta el cierre de la última Operación Renta'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C13",
+      "claim": "V8: 'Presenta reclamación formal ante la entidad (COMPIN o Isapre)' (paso 3) y 'Plazo para apelar [...] tienes días contados' (l. 104).",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-article-19938.html",
+        "quote": "Se reclama ante la Superintendencia de Seguridad Social si el organismo involucrado es la COMPIN o C.C.A.F. El reclamo debe efectuarse antes de que transcurran 6 meses desde el término de la licencia médica [...] En cambio, si es una ISAPRE quien rechaza el derecho al subsidio por incapacidad laboral o determina un monto que se estima no está correcto, se debe reclamar ante la COMPIN que corresponda al domicilio señalado por la persona afiliada en el contrato de salud, dentro del plazo de 15 días hábiles contados desde la fecha en que se notificó el rechazo del beneficio",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuentes)",
+        "output": "evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt"
+      },
+      "evidenceRef": "evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt; evidence/sources/L7281-ds3-1984-salud.txt (arts. 40-41); evidence/sources/S4-chileatiende-53052-fonasa.txt ('El plazo para apelar es de cinco días hábiles contados desde que recibiste la resolución.'); evidence/sources/L210676-ley19880-art59.txt; evidence/sources/S5-chileatiende-682-isapre.txt",
+      "independentValue": "Isapre: reclamo ante la COMPIN del domicilio, 15 días hábiles; Fonasa: reposición ante COMPIN en 5 días hábiles o reclamo ante SUSESO (antes de 6 meses); luego apelación ante SUSESO",
+      "engineValue": "Reclamación 'ante la entidad (COMPIN o Isapre)'; plazo no informado ('días contados')",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C14",
+      "claim": "V8: si la reclamación no prospera, se apela ante SUSESO.",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-article-19938.html",
+        "quote": "En todo caso, en contra de la resolución de la COMPIN se puede apelar ante la Superintendencia de Seguridad Social, debiendo tenerse presente que el derecho al subsidio prescribe dentro del plazo de seis meses contados desde el término de la licencia.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuente)",
+        "output": "evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt"
+      },
+      "evidenceRef": "evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt; evidence/sources/F19935-suseso-faq-prescripcion.txt",
+      "independentValue": "Apelación ante SUSESO; prescripción 6 meses desde término de la licencia (omitida en el artículo)",
+      "engineValue": "'apela ante SUSESO o el organismo competente según correspondencia'",
+      "status": "OK"
+    },
+    {
+      "id": "C15",
+      "claim": "V9: 'Durante una licencia médica autorizada, el empleador no puede descontarte los días' (FAQ l. 150, también en FAQPage JSON-LD).",
+      "source": {
+        "url": "https://www.dt.gob.cl/portal/1628/w3-article-95277.html",
+        "quote": "De esta forma, los tres primeros días de una licencia médica que dura 10 días o menos, no dan derecho al subsidio ni el empleador se encuentra obligado a pagar remuneración por tales días.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de fuentes)",
+        "output": "evidence/sources/S2-dt-tres-primeros-dias.txt"
+      },
+      "evidenceRef": "evidence/sources/S2-dt-tres-primeros-dias.txt; evidence/sources/F19933-suseso-faq-tres-primeros-dias.txt ('La entidad empleadora no tiene la obligación de pagar estos tres días, salvo que se haya obligado por contrato individual o colectivo del trabajo, por un convenio colectivo o fallo arbitral.'); evidence/sources/S1-suseso-sil-comun.txt ('reemplaza a la remuneración')",
+      "independentValue": "El subsidio reemplaza la remuneración; el empleador no paga los días de licencia ni los 3 días de carencia (salvo pacto)",
+      "engineValue": "'el empleador no puede descontarte los días' (sugiere sueldo íntegro del empleador); errata 'apelaes'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C16",
+      "claim": "V9: si la licencia fue rechazada y no se apela, 'esos días sí pueden tratarse de forma distinta'.",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+        "quote": "Contar con una licencia médica debidamente autorizada.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(sin fuente primaria específica sobre el tratamiento laboral de días con licencia rechazada)",
+        "output": "evidence/04-surface-sweep.txt"
+      },
+      "evidenceRef": "evidence/sources/S1-suseso-sil-comun.txt",
+      "independentValue": "Solo verificable: sin licencia autorizada no hay subsidio. El tratamiento laboral de esos días no se verificó con fuente primaria",
+      "engineValue": "'pueden tratarse de forma distinta' (vago)",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "C17",
+      "claim": "Si la resolución reduce días (15 -> 8), cuenta la duración autorizada para la regla de pago (l. 61).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281",
+        "quote": "Artículo 16.- La Compin, la Unidad de Licencias Médicas o la Isapre, en su caso, podrán rechazar o aprobar las licencias médicas; reducir o ampliar el período de reposo solicitado o cambiarlo de total a parcial y viceversa.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(no se encontró extracto que fije que el art. 14 se aplica sobre la duración autorizada)",
+        "output": "evidence/sources/L7281-ds3-1984-salud.txt"
+      },
+      "evidenceRef": "evidence/sources/L7281-ds3-1984-salud.txt",
+      "independentValue": "Plausible pero sin extracto literal",
+      "engineValue": "'cuenta la duración autorizada'",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "C18",
+      "claim": "V10: requisitos de meses cotizados (FAQ l. 152-154: solo 'pueden afectar'; sin requisitos concretos).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "Artículo 4°.- Para tener derecho a los subsidios se requiere un mínimo de seis meses de afiliación y de tres meses de cotización dentro de los seis meses anteriores a la fecha inicial de la licencia médica correspondiente.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de texto legal)",
+        "output": "evidence/sources/L4252-dfl44-1978.txt"
+      },
+      "evidenceRef": "evidence/sources/L4252-dfl44-1978.txt; evidence/sources/S1-suseso-sil-comun.txt ('Tener un contrato de trabajo vigente.'; '1 mes (equivalente a 30 días)' para contratados por día/turnos)",
+      "independentValue": "6 meses de afiliación; 3 meses (90 días) cotizados en los 6 anteriores; contrato vigente; 1 mes para trabajo por día/turnos",
+      "engineValue": "Omitido",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C19",
+      "claim": "Plazos de presentación de la licencia (omitidos en el artículo; wizard: 'usualmente 2 días hábiles' para el sector público).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281",
+        "quote": "Artículo 11°.- Tratándose de trabajadores dependientes, el formulario de licencia [...] deberá ser presentado al empleador dentro del plazo de dos días hábiles, en el caso de trabajadores del sector privado y tres días hábiles, respecto de trabajadores del sector público, en ambos casos, contados desde el día hábil siguiente al de la fecha de inicio del reposo médico.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "(lectura de texto legal)",
+        "output": "evidence/sources/L7281-ds3-1984-salud.txt"
+      },
+      "evidenceRef": "evidence/sources/L7281-ds3-1984-salud.txt (arts. 11, 13, 54); evidence/sources/S4-chileatiende-53052-fonasa.txt",
+      "independentValue": "Privado: 2 días hábiles; público: 3 días hábiles; empleador: 3 días hábiles; fuera de plazo habilita el rechazo (art. 54)",
+      "engineValue": "Artículo: omitido. Wizard (sector público): 'usualmente 2 días hábiles'",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C20",
+      "claim": "Wizard: 'tienes 15 días hábiles para apelar' ante 'la COMPIN o tu Isapre' (decisionWizards.ts l. 50, 104, 200-206).",
+      "source": {
+        "url": "https://www.chileatiende.gob.cl/fichas/53052",
+        "quote": "Si tu licencia médica fue rechazada, reducida o autorizada sin derecho a subsidio, ingresa un recurso de reposición en el sitio web de la Comisión de Medicina Preventiva e Invalidez (COMPIN) [...] El plazo para apelar es de cinco días hábiles contados desde que recibiste la resolución.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "grep -n '15 días hábiles' src/config/decisionWizards.ts",
+        "output": "evidence/04-surface-sweep.txt"
+      },
+      "evidenceRef": "evidence/sources/S4-chileatiende-53052-fonasa.txt; evidence/sources/L210676-ley19880-art59.txt; evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt; evidence/04-surface-sweep.txt",
+      "independentValue": "Fonasa: 5 días hábiles (reposición COMPIN); Isapre: 15 días hábiles ante la COMPIN (no ante la Isapre)",
+      "engineValue": "15 días hábiles ante 'la COMPIN o tu Isapre' para todos",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C21",
+      "claim": "Wizard: 'El plazo habitual de pago es dentro de 30 días corridos' (l. 185).",
+      "source": {
+        "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252",
+        "quote": "Artículo 20°.- Los subsidios se pagarán, por lo menos, con la misma periodicidad que la remuneración, sin que pueda ser, en caso alguno, superior a un mes.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "grep -n '30 días corridos' src/config/decisionWizards.ts",
+        "output": "evidence/04-surface-sweep.txt"
+      },
+      "evidenceRef": "evidence/sources/L4252-dfl44-1978.txt",
+      "independentValue": "La ley fija periodicidad, no un plazo de 30 días corridos para el primer pago; la cifra no tiene fuente",
+      "engineValue": "30 días corridos",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "C22",
+      "claim": "Enlaces oficiales del artículo y del wizard resuelven.",
+      "source": {
+        "url": "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+        "quote": "HTTP 404 (curl -sSL -o /dev/null -w '%{http_code}')",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "curl -sSL -A 'Mozilla/5.0' -o /dev/null -w '%{http_code}' <url>",
+        "output": "evidence/01-env.txt"
+      },
+      "evidenceRef": "evidence/01-env.txt",
+      "independentValue": "Artículo y articleLead: 200. Wizard: ChileAtiende 12528 -> 404 (6 usos); 'SUSESO: apelaciones de licencias' -> portada de SUSESO",
+      "engineValue": "Enlaces declarados como fuentes",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "C23",
+      "claim": "Subsidio diario mínimo (omitido en el artículo).",
+      "source": {
+        "url": "https://www.suseso.gob.cl/606/w3-article-19939.html",
+        "quote": "Para el personal trabajador dependiente, el monto diario de los subsidios no puede ser inferior a la trigésima parte del cincuenta por ciento del ingreso mínimo que rija para el sector privado.",
+        "retrievedAt": "2026-12-09"
+      },
+      "reproduction": {
+        "command": "python3 -I evidence/03-recalc.py",
+        "output": "evidence/03-recalc.txt"
+      },
+      "evidenceRef": "evidence/sources/F19939-suseso-faq-subsidio-minimo.txt; evidence/sources/L4252-dfl44-1978.txt (art. 17); evidence/03-recalc.txt",
+      "independentValue": "Existe mínimo legal (ilustrativo con fuente secundaria: $5.946,92/día)",
+      "engineValue": "Omitido",
+      "status": "DIVERGENT"
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Base de cálculo incorrecta: el artículo (l. 76-80) y el wizard (decisionWizards.ts l. 46 y 181) usan el promedio de remuneraciones IMPONIBLES de los 'últimos 3 meses'. La ley usa la remuneración mensual NETA (imponible menos cotización personal e impuestos), de los tres meses calendario anteriores al mes de inicio, excluyendo remuneraciones ocasionales (D.F.L. 44 arts. 7, 8 y 10; SUSESO). Se replica en llms-full.txt.",
+      "evidence": "evidence/sources/L4252-dfl44-1978.txt; evidence/sources/S1-suseso-sil-comun.txt; evidence/04-surface-sweep.txt",
+      "status": "open"
+    },
+    {
+      "id": "D2",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Ejemplo numérico sobreestima el subsidio: $28.333/día vs $23.216/día con base neta (AFP Uno, Fonasa 7%, indefinido); rango $22.936-$23.386 según AFP/contrato; error de 17,46%-19,05%. En una licencia de 12 días: $339.996 publicado vs $278.592 recalculado.",
+      "evidence": "evidence/03-recalc.txt",
+      "status": "open"
+    },
+    {
+      "id": "D3",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Regla de licencias continuadas inventada: 'sin interrupción mayor a 15 días' (l. 96, atribuida a 'SUSESO' sin URL). SUSESO exige que la continuación sea 'inmediatamente a continuación de la anterior, y por el mismo diagnóstico'. Con una brecha de 1 a 15 días, el artículo promete 12 días pagados donde corresponden 6.",
+      "evidence": "evidence/sources/F19932-suseso-faq-continuacion.txt; evidence/sources/S3-suseso-dictamen-11882-1992.txt; evidence/03-recalc.txt",
+      "status": "open"
+    },
+    {
+      "id": "D4",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Plazo de pronunciamiento incorrecto: '6 días hábiles' para COMPIN o Isapre (l. 102). D.S. 3/1984 art. 24: COMPIN/ULM 7 días hábiles (prorrogables por 7 y hasta 60 días por exámenes); Isapre 3 días hábiles (plazo fatal). El lector calcularía mal el silencio positivo.",
+      "evidence": "evidence/sources/L7281-ds3-1984-salud.txt",
+      "status": "open"
+    },
+    {
+      "id": "D5",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Vía y plazos de reclamo incorrectos u omitidos en el artículo: paso 3 indica reclamar 'ante la entidad (COMPIN o Isapre)', pero el reclamo contra una Isapre se presenta ante la COMPIN del domicilio en 15 días hábiles (D.S. 3 arts. 40-41); en Fonasa procede reposición ante la COMPIN en 5 días hábiles o reclamo ante SUSESO. El texto 'tienes días contados' (l. 104) omite todos los plazos y la prescripción de 6 meses; el paso 4 contiene 'según correspondencia'.",
+      "evidence": "evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt; evidence/sources/S4-chileatiende-53052-fonasa.txt; evidence/sources/S5-chileatiende-682-isapre.txt; evidence/sources/L210676-ley19880-art59.txt; evidence/sources/F19935-suseso-faq-prescripcion.txt",
+      "status": "open"
+    },
+    {
+      "id": "D6",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Wizard (decisionWizards.ts l. 50, 104, 200, 202, 206): 'tienes 15 días hábiles para apelar' ante 'la COMPIN o tu Isapre'. Para Fonasa el plazo de reposición es de 5 días hábiles; para Isapre el reclamo es ante la COMPIN, no ante la Isapre. Un afiliado a Fonasa que siga el wizard pierde el plazo de reposición.",
+      "evidence": "evidence/sources/S4-chileatiende-53052-fonasa.txt; evidence/sources/F19938-suseso-faq-ante-quien-reclamar.txt; evidence/04-surface-sweep.txt",
+      "status": "open"
+    },
+    {
+      "id": "D7",
+      "severity": "media",
+      "surface": "product",
+      "description": "FAQ '¿Puede mi empleador descontarme…?' (l. 148-150, también publicada como FAQPage JSON-LD): 'el empleador no puede descontarte los días' sugiere que se mantiene el sueldo; el subsidio reemplaza la remuneración y el empleador no está obligado a pagar los 3 días de carencia (DT; SUSESO). La frase sobre licencias rechazadas es vaga y sin fuente (C16 UNVERIFIED) y contiene la errata 'apelaes'.",
+      "evidence": "evidence/sources/S2-dt-tres-primeros-dias.txt; evidence/sources/F19933-suseso-faq-tres-primeros-dias.txt",
+      "status": "open"
+    },
+    {
+      "id": "D8",
+      "severity": "media",
+      "surface": "product",
+      "description": "Tope atribuido a SUSESO: 'tope mensual establecido por SUSESO' (l. 90), 'tope de SUSESO' (l. 132) y 'topes vigentes' (l. 158). El D.F.L. 44 no fija tope para el SIL común (el límite del art. 8 inc. 2 es para subsidios maternales); el límite efectivo proviene del límite máximo imponible (D.L. 3.500 art. 16), fijado por resolución de la Superintendencia de Pensiones, no por SUSESO.",
+      "evidence": "evidence/sources/L4252-dfl44-1978.txt; evidence/sources/S1-suseso-sil-comun.txt; evidence/03-recalc.txt; evidence/sources/L7147-dl3500-art16.txt",
+      "status": "open"
+    },
+    {
+      "id": "D9",
+      "severity": "media",
+      "surface": "product",
+      "description": "Independientes mal descritos: la tabla (l. 70) dice que paga 'Fonasa' (paga la COMPIN, centralizada por la Subsecretaría de Salud Pública, o la CCAF); l. 72 dice 'meses cotizados al día hasta el cierre de la última Operación Renta' en vez de la ventana 1 de julio-30 de junio (Ley 21.133) y omite los requisitos del art. 149 D.F.L. 1 para otros independientes.",
+      "evidence": "evidence/sources/S1-suseso-sil-comun.txt",
+      "status": "open"
+    },
+    {
+      "id": "D10",
+      "severity": "media",
+      "surface": "product",
+      "description": "Omisiones materiales en un artículo de 'cómo reclamar': no informa los requisitos de acceso (6 meses de afiliación, 3 meses cotizados en 6, contrato vigente; D.F.L. 44 art. 4) ni el plazo de presentación de la licencia (2 días hábiles privado / 3 público; empleador 3 días hábiles), cuya inobservancia habilita el rechazo (D.S. 3 arts. 11, 13, 54).",
+      "evidence": "evidence/sources/L4252-dfl44-1978.txt; evidence/sources/L7281-ds3-1984-salud.txt; evidence/sources/S1-suseso-sil-comun.txt",
+      "status": "open"
+    },
+    {
+      "id": "D11",
+      "severity": "media",
+      "surface": "product",
+      "description": "Wizard: sector público 'usualmente 2 días hábiles' (l. 74) contradice el art. 11 del D.S. 3 (3 días hábiles); 'El plazo habitual de pago es dentro de 30 días corridos' (l. 185) no tiene fuente (C21); la continuación 'puede aplicar desde el día 1 de ese período extendido' (l. 100) no dice que se reliquida la primera licencia desde su primer día.",
+      "evidence": "evidence/sources/L7281-ds3-1984-salud.txt; evidence/sources/L4252-dfl44-1978.txt; evidence/sources/F19931-suseso-faq-desde-que-dia.txt",
+      "status": "open"
+    },
+    {
+      "id": "D12",
+      "severity": "media",
+      "surface": "product",
+      "description": "Wizard: el enlace oficial 'ChileAtiende: licencia médica' (https://www.chileatiende.gob.cl/fichas/12528-licencia-medica) devuelve 404 en 6 resultados; 'SUSESO: apelaciones de licencias' apunta a la portada de SUSESO.",
+      "evidence": "evidence/01-env.txt; evidence/04-surface-sweep.txt",
+      "status": "open"
+    },
+    {
+      "id": "D13",
+      "severity": "baja",
+      "surface": "product",
+      "description": "Omite el subsidio diario mínimo (D.F.L. 44 art. 17) y la exclusión de gratificaciones/aguinaldos de la base (art. 10).",
+      "evidence": "evidence/sources/F19939-suseso-faq-subsidio-minimo.txt; evidence/sources/L4252-dfl44-1978.txt",
+      "status": "open"
+    },
+    {
+      "id": "D14",
+      "severity": "baja",
+      "surface": "product",
+      "description": "Redacción y alcance: 'COMPIN (Comisión de Medicina Preventiva)' omite 'e Invalidez'; l. 59 limita la regla al sector privado y omite a independientes; l. 61 (duración autorizada en reducción de días) sin fuente literal (C17 UNVERIFIED).",
+      "evidence": "evidence/sources/S1-suseso-sil-comun.txt",
+      "status": "open"
+    },
+    {
+      "id": "D15",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "00-scope.json S6 apunta a https://www.bcn.cl/leychile/navegar?idNorma=6903, que corresponde al D.L. 2.394 de 1978 (Defensa, planta de Investigaciones), no al D.F.L. 44. El idNorma correcto es 4252.",
+      "evidence": "evidence/sources/S6-WRONG-idNorma6903.txt; evidence/02-sources-manifest.txt",
+      "status": "open"
+    },
+    {
+      "id": "D16",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "00-scope.json S7 se rotula 'Normativa y jurisprudencia (compendio de licencias y SIL)', pero la URL es el Dictamen 671-2022 (funciones de las CCAF).",
+      "evidence": "evidence/sources/S7-suseso-dictamen-671-2022.txt",
+      "status": "open"
+    },
+    {
+      "id": "D17",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "00-scope.json.files omite src/config/decisionWizards.ts (que repite base, plazos y enlaces con defectos), src/pages/llms-full.txt.ts y src/components/ArticleJsonLd.astro (FAQPage autoextraída); V10 atribuye al artículo cifras ('6 meses en los últimos 12 / 3 meses continuos') que el artículo no contiene.",
+      "evidence": "evidence/04-surface-sweep.txt",
+      "status": "open"
+    }
+  ],
+  "verdict": "FAIL",
+  "notes": "Independencia: de SESIÓN, no de familia de modelo. Los commits del redactor (2912ab9d, 5b73cd9a) llevan 'Co-Authored-By: Claude Sonnet 5.5' y este auditor es claude-opus-5-5: misma familia Anthropic, sesión fresca sin historial del borrador. El paquete de auditoría ya planteaba la hipótesis de base neta; se verificó de forma independiente contra el texto legal (D.F.L. 44 arts. 7-8) y SUSESO. WebSearch no estuvo disponible (límite de uso); todas las fuentes se leyeron con curl y se guardaron en evidence/sources/ con sha256 del archivo crudo. Previred se usa solo como fuente secundaria (tope 90 UF, 7% salud, AFC, ingreso mínimo no remuneracional) y no se propone publicar cifras basadas solo en ella. No se observaron instrucciones inyectadas en el contenido web. R8: no se modificó nada fuera de docs/editorial/audits/licencia-medica-20261209/. Remediación: debe barrer las seis superficies (cuerpo, FAQ/JSON-LD, metadatos, llms-full, wizard, tests) y agregar una guarda de regresión (protocolo §5 b); requiere re-auditoría en sesión fresca y firma humana. Este artefacto no declara la pieza publicable.",
+  "humanSignoff": null
+}

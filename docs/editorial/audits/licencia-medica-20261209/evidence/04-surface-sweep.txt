@@ -1,0 +1,65 @@
+# Barrido de superficies (protocolo §5) — 2026-12-09, commit 5b73cd9a
+## Comando 1: archivos que mencionan el tema
+grep -rniIl -E 'licencia m[eé]dica|subsidio por incapacidad|incapacidad laboral|\bSIL\b|COMPIN|carencia|cuarto d[ií]a|licencias? continuad' src public scripts tests
+scripts/hero-images/briefs.json
+scripts/hero-images/manifest.json
+scripts/hero-images/prompts.json
+src/config/decisionWizards.ts
+src/config/editorial-topic-policy.mjs
+src/data/blog/como-leer-cartola-afp-chile.md
+src/data/blog/finiquito-e-indemnizaciones-en-chile.md
+src/data/blog/licencia-medica-desde-que-dia-pagan.md
+src/data/blog/seguro-de-cesantia.md
+src/data/laws/ley-18469-fonasa.md
+src/pages/guias/empleo-ingresos/index.astro
+src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro
+src/pages/guias/sueldo-remuneraciones/index.astro
+tests/bcn-cite.golden.json
+
+## Comando 2: variantes de los hechos con defecto
+### 'imponible'
+src/config/decisionWizards.ts:46:              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en tu promedio imponible de los últimos 3 meses.",
+src/config/decisionWizards.ts:181:              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto se calcula sobre el promedio de tus remuneraciones imponibles de los últimos 3 meses div
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:80:> Subsidio diario = Promedio de remuneraciones imponibles de los últimos 3 meses ÷ 30
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:84:- Mes 1: $800.000 imponible
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:85:- Mes 2: $850.000 imponible
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:86:- Mes 3: $900.000 imponible
+### '15 días hábiles'
+src/config/decisionWizards.ts:50:              "Si rechazan la licencia, tienes 15 días hábiles para apelar.",
+src/config/decisionWizards.ts:104:              "Si hay discrepancia en el cálculo, apela dentro de 15 días hábiles.",
+src/config/decisionWizards.ts:200:            titulo: "Tienes 15 días hábiles para apelar",
+src/config/decisionWizards.ts:202:              "Si tu licencia fue rechazada o reducida, puedes apelar ante la COMPIN o tu Isapre dentro de 15 días hábiles desde la notificación de la resolución. Reúne los antecedentes médicos que respalden tu caso.",
+src/config/decisionWizards.ts:206:              "Presenta la apelación ante la COMPIN o Isapre dentro de 15 días hábiles.",
+### '6 días hábiles'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:102:**Plazo de la entidad para resolver:** La entidad pagadora (COMPIN o Isapre) tiene **6 días hábiles** desde la recepción de la licencia para pronunciarse. Si no hay resolución dentro de ese plazo, la
+### 'seis días hábiles'
+### 'interrupción mayor'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:96:Si tienes una primera licencia de **10 días o menos**, y la extiendes por continuación de la misma patología sin interrupción mayor a 15 días, y la continuación lleva el total acumulado a **más de 
+### 'tope mensual'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:90:**Tope del subsidio:** Existe un tope mensual establecido por SUSESO que limita el subsidio máximo independientemente de tu remuneración. Si tu sueldo supera ese tope, el subsidio se paga hasta el lími
+### 'tope de SUSESO'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:132:- **Asumir que el subsidio cubre el 100% del sueldo.** Si tu remuneración varía o supera el tope de SUSESO, el resultado puede ser menor de lo esperado.
+### '2 días hábiles'
+src/config/decisionWizards.ts:74:              "Informa a tu empleador dentro del plazo exigido (usualmente 2 días hábiles).",
+### '30 días corridos'
+src/config/decisionWizards.ts:185:              "El plazo habitual de pago es dentro de 30 días corridos.",
+### '12528-licencia-medica'
+src/config/decisionWizards.ts:60:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+src/config/decisionWizards.ts:81:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+src/config/decisionWizards.ts:113:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+src/config/decisionWizards.ts:133:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+src/config/decisionWizards.ts:163:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+src/config/decisionWizards.ts:216:                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+### 'apelaes'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:150:No. Durante una licencia médica autorizada, el empleador no puede descontarte los días. El subsidio corre a cargo de la entidad pagadora (COMPIN o Isapre), no del empleador. Sin embargo, si la licencia
+### 'Operación Renta'
+src/data/blog/licencia-medica-desde-que-dia-pagan.md:72:Para los trabajadores independientes que emiten boletas, la cobertura existe solo si cumplen los requisitos de cotización (meses cotizados al día hasta el cierre de la última Operación Renta). Si tien
+
+## Superficies revisadas y resultado
+- Cuerpo/FAQ/ejemplo: src/data/blog/licencia-medica-desde-que-dia-pagan.md (auditado línea por línea).
+- Metadatos: title, seoTitle, description del mismo archivo (sin cifras; "cuánto es el subsidio" remite al cálculo defectuoso).
+- articleLead: answer/covers/limits/officialSources/validAsOf (contenido correcto; ver claims C1, C2).
+- Datos estructurados: src/components/ArticleJsonLd.astro (línea 8: 'FAQPage — auto-extracted when the post contains a ## Preguntas frecuentes section') extrae la sección de FAQ del cuerpo => la FAQ '¿Puede mi empleador descontarme…' (D6, errata 'apelaes') y '¿Si mi licencia es corta…' se publican también como FAQPage JSON-LD. La guía src/pages/guias/empleo-ingresos/index.astro emite ItemList con título/URL, sin hechos numéricos.
+- Catálogo/LLM: src/pages/llms-full.txt.ts concatena bodyToPlainMarkdown(post.body) de todos los posts publicados => replica TODO el cuerpo del artículo (hereda D1-D9). No hay entrada en calculatorPortfolio.ts.
+- Contenido relacionado: src/config/decisionWizards.ts (LICENCIA_MEDICA_WIZARD_CONFIG) y src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro repiten base imponible, plazo de 15 días hábiles ante COMPIN/Isapre, 2 días hábiles sector público, 30 días corridos, y enlazan ChileAtiende 12528 (404). finiquito-e-indemnizaciones-en-chile.md, seguro-de-cesantia.md y como-leer-cartola-afp-chile.md solo enlazan/mencionan, sin hechos verificables en conflicto. src/data/laws/ley-18469-fonasa.md: solo índice de artículo. Glosario: sin coincidencias.
+- Motor y tests: no hay motor de cálculo del subsidio; tests/integration/decisionWizards.test.ts valida estructura del wizard, no contenido; no hay guarda de regresión de estos hechos.

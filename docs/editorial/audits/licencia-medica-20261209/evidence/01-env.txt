@@ -1,0 +1,28 @@
+# Entorno y reproducibilidad (R7) — 2026-12-09
+worktree: /tmp/monedario-fix-hosts
+branch: fix/risk-tiers-licencia-medica
+HEAD: 5b73cd9a9bbbcd2ad28be4677abcdea04a705387
+commit auditado (scope): 2912ab9d264c0e6bcc10a047d3e3db9bc9c52509
+git diff --stat 2912ab9d HEAD -- src/ (vacío = artículo y src idénticos al commit auditado):
+[fin diff]
+sha256 artículo: ffb84a46ce8982dcc914b5123fec32bba4cf771ba3be6c39ddbe4eb474786d5c  src/data/blog/licencia-medica-desde-que-dia-pagan.md
+sha256 wizard: 34fb222000b5445464eac27e0a482790fcf7190c9392d1fcaf104e24748ac322  src/config/decisionWizards.ts
+node v24.19.0; Python 3.13.12; pnpm 11.7.0; Linux 7.0.0-43-generic
+Autoría del commit 2912ab9d y 5b73cd9a (trailer): Co-Authored-By: Claude Sonnet 5.5
+5b73cd9a docs(editorial): audit package for licencia-medica-desde-que-dia-pagan (ready for independent audit) | Claude Sonnet 5.5 <noreply@anthropic.com>
+
+2912ab9d fix(editorial): backfill articleLead for licencia-medica-desde-que-dia-pagan and retire its expired risk waiver | Claude Sonnet 5.5 <noreply@anthropic.com>
+
+Auditor: claude-opus-5-5 (sesión fresca, sin historial del borrador)
+
+# Estado HTTP de enlaces oficiales usados en artículo y wizard (curl -sSL -o /dev/null -w '%{http_code}')
+200 -> https://www.suseso.gob.cl/606/w3-propertyvalue-568.html  <= https://www.suseso.gob.cl/606/w3-propertyvalue-568.html
+200 -> https://www.dt.gob.cl/portal/1628/w3-article-95277.html  <= https://www.dt.gob.cl/portal/1628/w3-article-95277.html
+200 -> https://www.suseso.gob.cl/612/w3-article-28803.html  <= https://www.suseso.gob.cl/612/w3-article-28803.html
+200 -> https://www.suseso.gob.cl/601/w3-channel.html  <= https://www.suseso.gob.cl
+200 -> https://www.chileatiende.gob.cl/  <= https://www.chileatiende.gob.cl/
+404 -> https://www.chileatiende.gob.cl/fichas/12528-licencia-medica  <= https://www.chileatiende.gob.cl/fichas/12528-licencia-medica
+200 -> https://www.suseso.gob.cl/601/w3-channel.html  <= https://www.suseso.gob.cl/601/w3-channel.html
+
+# Herramientas web: WebSearch no disponible (límite de uso alcanzado); todas las fuentes se leyeron con curl.
+# Inyección de instrucciones: no se observó texto con instrucciones dirigidas a agentes en las páginas descargadas (revisión manual de los extractos).
