@@ -1,0 +1,46 @@
+{
+  "auditId": "licencia-medica-20261209",
+  "protocolVersion": "v1",
+  "createdAt": "2026-12-09",
+  "status": "READY_FOR_AUDIT",
+  "scope": {
+    "description": "Auditoría adversarial COMPLETA del artículo licencia-medica-desde-que-dia-pagan (cuerpo, FAQ, metadatos, articleLead) y de las superficies que repiten sus hechos. Atención especial: base de cálculo del subsidio (neta vs imponible), ejemplo numérico, tope, plazos de resolución/apelación, quién paga, requisitos de independientes y licencias continuadas. No cubre compliance normativo final ni firma humana.",
+    "commit": "2912ab9d",
+    "branch": "fix/risk-tiers-licencia-medica",
+    "files": [
+      "src/data/blog/licencia-medica-desde-que-dia-pagan.md",
+      "src/config/editorial-risk-registry.json",
+      "src/config/editorial-timeliness-policy.json",
+      "src/data/correcciones.json"
+    ],
+    "surfaces": [
+      "cuerpo y ejemplos numéricos del artículo",
+      "FAQ del frontmatter y sección de preguntas frecuentes",
+      "title, seoTitle, description, articleLead (answer, officialSources, validAsOf, covers, limits)",
+      "otros posts, guías, leyes y glosario que citen el subsidio o la licencia médica (buscar con grep: licencia médica, subsidio por incapacidad, SIL, COMPIN, carencia, cuarto día)",
+      "src/data/laws/*, llms-full.txt (src/pages/llms-full.txt.ts), calculadoras que mencionen licencia o subsidio"
+    ],
+    "vectors": [
+      { "id": "V1", "claim": "Pago desde el día 4 si la licencia autorizada dura 10 días o menos; desde el día 1 si dura más de 10 (D.F.L. 44/1978 art. 14)", "test": "Contrastar con texto de ley/SUSESO/DT; revisar la redacción '11 días o más' y los bordes 10/11." },
+      { "id": "V2", "claim": "Fórmula: 'Subsidio diario = promedio de remuneraciones imponibles de los últimos 3 meses ÷ 30'. Ejemplo $800.000/$850.000/$900.000 → $28.333/día", "test": "Determinar la base legal exacta (remuneración neta, imponible menos cotizaciones previsionales e impuestos personales, de los 3 meses calendario anteriores al mes de inicio de la licencia; D.F.L. 44 art. 8) y qué cambia en el ejemplo; recalcular con código. Revisar tratamiento de la división por 30 y del subsidio mínimo (art. 17)." },
+      { "id": "V3", "claim": "Tope mensual del subsidio fijado por SUSESO (el artículo remite a suseso.gob.cl sin valor)", "test": "Determinar si existe tope, quién lo fija, su valor vigente y si la afirmación es exacta." },
+      { "id": "V4", "claim": "Licencias continuadas: licencia de ≤10 días + continuación por la misma patología 'sin interrupción mayor a 15 días' que supera 10 días acumulados se recalcula desde el día 1", "test": "Contrastar con dictámenes SUSESO (11882-1992 y vigentes); verificar el umbral de 15 días y la condición de mismo diagnóstico/continuidad inmediata." },
+      { "id": "V5", "claim": "La entidad (COMPIN o Isapre) tiene 6 días hábiles para pronunciarse; sin resolución se entiende autorizada por omisión", "test": "Contrastar con D.S. 3/1984 Salud y ley vigente; verificar plazo, tipo de días y excepciones." },
+      { "id": "V6", "claim": "Quién paga: Fonasa → COMPIN o Caja de Compensación; Isapre → la Isapre; funcionarios públicos mantienen remuneración", "test": "Contrastar con SUSESO/ChileAtiende; revisar rol de CCAF/mutuales y sector público." },
+      { "id": "V7", "claim": "Independientes: cobertura solo con cotizaciones al día hasta el cierre de la última Operación Renta", "test": "Contrastar requisitos vigentes para independientes (Ley 21.133 y modificaciones) y exactitud de la frase." },
+      { "id": "V8", "claim": "Plazos de presentación y apelación: 'tienes días contados', reclamación ante COMPIN/Isapre y apelación ante SUSESO", "test": "Contrastar plazos y vías (15 días hábiles en reclamos a Isapre, etc.); detectar omisiones que induzcan a error." },
+      { "id": "V9", "claim": "El empleador no puede descontar días de una licencia autorizada; si fue rechazada y no se apela, los días 'pueden tratarse de forma distinta'", "test": "Contrastar con DT/Código del Trabajo; revisar el texto 'no apelaes' y la ambigüedad." },
+      { "id": "V10", "claim": "Requisito de meses cotizados (p. ej. 6 meses en los últimos 12 / 3 meses continuos), contrato vigente y afiliación al sistema previsional", "test": "Verificar cada requisito para dependientes e independientes frente a SUSESO/DT." }
+    ],
+    "sources": [
+      { "id": "S1", "label": "SUSESO — Subsidios por incapacidad laboral de origen común", "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html" },
+      { "id": "S2", "label": "DT — Subsidio y tres primeros días de licencia médica", "url": "https://www.dt.gob.cl/portal/1628/w3-article-95277.html" },
+      { "id": "S3", "label": "SUSESO — Dictamen 11882-1992 (art. 8, 14, 17 D.F.L. 44)", "url": "https://www.suseso.gob.cl/612/w3-article-28803.html" },
+      { "id": "S4", "label": "ChileAtiende — Licencia médica (afiliados a Fonasa)", "url": "https://www.chileatiende.gob.cl/fichas/53052" },
+      { "id": "S5", "label": "ChileAtiende — Reclamo contra una ISAPRE por licencia rechazada o reducida", "url": "https://www.chileatiende.gob.cl/fichas/682" },
+      { "id": "S6", "label": "BCN — D.F.L. 44 de 1978 (Min. Trabajo)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=6903" },
+      { "id": "S7", "label": "SUSESO — Normativa y jurisprudencia (compendio de licencias y SIL)", "url": "https://www.suseso.gob.cl/612/w3-article-692303.html" }
+    ],
+    "notes": "Las fuentes S1-S7 son punto de partida, no límite: el auditor debe buscar y citar la fuente primaria más precisa para cada claim. La página BCN es dinámica; si no se puede leer el texto legal, buscar el texto vía SUSESO/DT/leychile y declarar la limitación (claim UNVERIFIED)."
+  }
+}
