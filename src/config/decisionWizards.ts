@@ -43,11 +43,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-corta-privado-dia-4",
             titulo: "Pagan desde el día 4",
             descripcion:
-              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en tu promedio imponible de los últimos 3 meses.",
+              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en el promedio de tu remuneración neta (imponible menos cotizaciones e impuesto) de los tres meses calendario anteriores al inicio de la licencia.",
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "Espera la resolución de tu COMPIN o Isapre.",
-              "Si rechazan la licencia, tienes 15 días hábiles para apelar.",
+              "Si rechazan o reducen la licencia: en Fonasa puedes pedir reposición ante la COMPIN dentro de 5 días hábiles; en Isapre, reclamar ante la COMPIN dentro de 15 días hábiles.",
               "Si reducen los días, el pago aplica sobre los días autorizados.",
             ],
             links: [
@@ -57,7 +57,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
               },
               {
                 label: "ChileAtiende: licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
               },
             ],
             nota: "Esta información es educativa. Para situaciones específicas, consulta directamente con SUSESO o la COMPIN de tu región.",
@@ -71,14 +71,14 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             descripcion:
               "Los funcionarios públicos con estatuto propio generalmente mantienen su remuneración íntegra durante la licencia médica. No aplica la regla de subsidio con días de espera del sector privado. Consulta las normas de tu institución.",
             pasos: [
-              "Informa a tu empleador dentro del plazo exigido (usualmente 2 días hábiles).",
+              "Entrega la licencia a tu empleador dentro de 3 días hábiles, contados desde el día hábil siguiente al inicio del reposo, si es en papel.",
               "El departamento de RRHH tramitará la licencia.",
               "Verifica que el trámite fue ingresado al sistema.",
             ],
             links: [
               {
                 label: "ChileAtiende: licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
               },
             ],
             nota: "Esta información es educativa. Cada institución puede tener normas específicas.",
@@ -97,11 +97,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             titulo:
               "Si la suma total supera 10 días, puede aplicar desde el día 1",
             descripcion:
-              "Cuando una licencia continúa a otra de la misma enfermedad sin intervalo, las jornadas se suman para determinar la duración total. Si la suma supera 10 días, el subsidio de la continuación puede aplicar desde el día 1 de ese período extendido.",
+              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo diagnóstico, ambas se consideran una sola. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
             pasos: [
               "Verifica que ambas licencias tienen el mismo diagnóstico.",
               "Confirma con tu COMPIN o Isapre la suma de días y la regla de pago aplicada.",
-              "Si hay discrepancia en el cálculo, apela dentro de 15 días hábiles.",
+              "Si hay discrepancia en el cálculo, reclama ante la SUSESO (si te paga la COMPIN o una Caja de Compensación) o ante la COMPIN dentro de 15 días hábiles (si te paga la Isapre).",
             ],
             links: [
               {
@@ -110,7 +110,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
               },
               {
                 label: "ChileAtiende: licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
               },
             ],
             nota: "Esta información es educativa. La regla de continuidad tiene matices; consulta tu caso directamente con SUSESO.",
@@ -130,7 +130,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             links: [
               {
                 label: "ChileAtiende: licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
               },
             ],
             nota: "Esta información es educativa.",
@@ -160,7 +160,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             links: [
               {
                 label: "ChileAtiende: licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
               },
             ],
             nota: "Esta información es educativa.",
@@ -178,11 +178,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-larga-privado-dia-1",
             titulo: "Pagan desde el día 1",
             descripcion:
-              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto se calcula sobre el promedio de tus remuneraciones imponibles de los últimos 3 meses dividido en 30.",
+              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto diario es el promedio de tu remuneración neta (imponible menos cotizaciones e impuesto) de los tres meses calendario anteriores al inicio de la licencia, dividido por 30.",
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "El pago lo gestiona tu COMPIN (si es Fonasa) o tu Isapre.",
-              "El plazo habitual de pago es dentro de 30 días corridos.",
+              "El subsidio se paga al menos con la misma periodicidad que tu remuneración y nunca con un intervalo superior a un mes.",
             ],
             links: [
               {
@@ -197,23 +197,28 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
           label: "La rechazaron o redujeron días",
           resultado: {
             resultKey: "licencia-apelar",
-            titulo: "Tienes 15 días hábiles para apelar",
+            titulo:
+              "Plazos para reclamar: 5 días hábiles (Fonasa) o 15 días hábiles (Isapre)",
             descripcion:
-              "Si tu licencia fue rechazada o reducida, puedes apelar ante la COMPIN o tu Isapre dentro de 15 días hábiles desde la notificación de la resolución. Reúne los antecedentes médicos que respalden tu caso.",
+              "Si tu licencia fue rechazada o reducida: en Fonasa puedes presentar un recurso de reposición ante la COMPIN dentro de 5 días hábiles desde que recibiste la resolución; en Isapre, el reclamo se presenta ante la COMPIN de tu domicilio dentro de 15 días hábiles. Reúne los antecedentes médicos que respalden tu caso.",
             pasos: [
               "Pide la resolución de rechazo o reducción por escrito.",
               "Reúne los antecedentes médicos: historial, exámenes, informe del médico.",
-              "Presenta la apelación ante la COMPIN o Isapre dentro de 15 días hábiles.",
+              "Presenta la reposición ante la COMPIN (Fonasa, 5 días hábiles) o el reclamo ante la COMPIN (Isapre, 15 días hábiles).",
               "Si la apelación es rechazada, puedes recurrir a SUSESO.",
             ],
             links: [
               {
                 label: "SUSESO: apelaciones de licencias",
-                href: "https://www.suseso.gob.cl/601/w3-channel.html",
+                href: "https://www.suseso.gob.cl/606/w3-article-19938.html",
               },
               {
-                label: "ChileAtiende: reclamar licencia médica",
-                href: "https://www.chileatiende.gob.cl/fichas/12528-licencia-medica",
+                label: "ChileAtiende: licencia médica (Fonasa)",
+                href: "https://www.chileatiende.gob.cl/fichas/53052",
+              },
+              {
+                label: "ChileAtiende: reclamo contra una Isapre",
+                href: "https://www.chileatiende.gob.cl/fichas/682",
               },
             ],
             nota: "Esta información es educativa. Para situaciones complejas, considera asistencia legal.",

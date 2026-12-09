@@ -21,7 +21,7 @@ featured: false
 draft: false
 heroImage: /images/hero/licencia-medica-desde-que-dia-pagan.avif
 articleLead:
-  answer: "Si la licencia médica autorizada dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Cuando una licencia se otorga a continuación de otra por el mismo diagnóstico, ambas cuentan como una sola para determinar los días de subsidio."
+  answer: "Si la licencia médica autorizada dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo diagnóstico, ambas cuentan como una sola. El monto se calcula sobre tu remuneración neta, no sobre el sueldo bruto."
   validAsOf: 2026-12-09
   officialSources:
     - label: "SUSESO — Subsidios por incapacidad laboral de origen común"
@@ -33,8 +33,9 @@ articleLead:
   covers:
     - "Desde qué día se paga el subsidio según la duración de la licencia."
     - "Cómo se trata una licencia continuada por el mismo diagnóstico."
+    - "Cómo se calcula el subsidio diario y qué plazos y vías de reclamo aplican."
   limits:
-    - "No determina si tu licencia será autorizada ni el monto exacto del subsidio."
+    - "No determina si tu licencia será autorizada ni tu monto exacto, que depende de tus descuentos reales."
     - "La resolución de tu COMPIN o Isapre es la que fija los días y el monto que te corresponden."
 reviewPolicy:
   cadenceLabel: semiannual
@@ -56,52 +57,64 @@ La duración total de la licencia autorizada es la variable crítica:
 - Si la licencia autorizada dura **1 a 10 días**: el subsidio se paga **desde el día 4**. Los días 1, 2 y 3 no generan subsidio.
 - Si la licencia autorizada dura **11 días o más**: se paga **desde el día 1**, sin días de espera.
 
-Esto aplica al sector privado afiliado a Fonasa o Isapre. En el sector público (funcionarios con estatutos propios), la regla es distinta: en general mantienen remuneración íntegra durante la licencia médica y no operan con esta lógica de subsidio por tramos de días.
+Esto aplica a los trabajadores dependientes del sector privado y a los independientes, estén en Fonasa o en Isapre. En el sector público (funcionarios con estatutos propios), la regla es distinta: en general mantienen remuneración íntegra durante la licencia médica y no operan con esta lógica de subsidio por tramos de días.
 
-**¿Y si la resolución reduce días?** Si tu médico emite una licencia de 15 días pero la COMPIN o tu Isapre la reduce a 8, cuenta la duración autorizada para determinar la regla de pago, no la solicitada. Por eso conviene conocer la resolución final antes de calcular cuánto recibirás.
+**¿Y si la resolución reduce días?** Revisa la resolución: el subsidio se paga solo por los días que la COMPIN o tu Isapre autorizó, y esa resolución es la que fija tus días y tu monto.
 
 ## Quién paga según tu situación
 
-| Situación                                          | Entidad pagadora                                                |
-| -------------------------------------------------- | --------------------------------------------------------------- |
-| Dependiente privado afiliado a **Fonasa**          | COMPIN (Comisión de Medicina Preventiva) o Caja de Compensación |
-| Dependiente privado afiliado a **Isapre**          | La Isapre del trabajador                                        |
-| Funcionario público con estatuto propio            | El servicio público mantiene remuneración                       |
-| Trabajador independiente (con cotizaciones al día) | Fonasa o Isapre según afiliación de salud                       |
+| Situación                                                         | Entidad pagadora                                                            |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Dependiente privado afiliado a **Fonasa**                         | COMPIN (Comisión de Medicina Preventiva e Invalidez) o Caja de Compensación |
+| Dependiente privado afiliado a **Isapre**                         | La Isapre del trabajador                                                    |
+| Funcionario público con estatuto propio                           | El servicio público mantiene remuneración                                   |
+| Trabajador independiente (con requisitos de cotización cumplidos) | COMPIN o Caja de Compensación (si estás en Fonasa) o tu Isapre              |
 
-Para los trabajadores independientes que emiten boletas, la cobertura existe solo si cumplen los requisitos de cotización (meses cotizados al día hasta el cierre de la última Operación Renta). Si tienes dudas sobre tu situación como independiente, revisa la guía de [boletas de honorarios 2026](/posts/boleta-honorarios-2026-retencion-cobertura/).
+Si emites boletas de honorarios y cotizas a través de la declaración anual de renta, los requisitos de cotización se entienden cumplidos desde el 1 de julio del año en que pagaste las cotizaciones hasta el 30 de junio del año siguiente (Ley N° 21.133). Para los demás independientes se exige, entre otros, tener 12 meses de afiliación a salud, al menos 6 meses de cotizaciones dentro de esos 12 meses y estar al día en el pago (art. 149 del D.F.L. N° 1 de 2005, de Salud). Si tienes dudas sobre tu situación como independiente, revisa la guía de [boletas de honorarios 2026](/posts/boleta-honorarios-2026-retencion-cobertura/).
 
 ## Cuánto es el subsidio: cómo se calcula
 
-El subsidio no es tu sueldo completo por defecto. Es un cálculo basado en tus remuneraciones previas.
+El subsidio no equivale a tu sueldo bruto. Se calcula sobre tu remuneración **neta**: la remuneración imponible menos tus cotizaciones previsionales (AFP, salud y seguro de cesantía) y el impuesto único (D.F.L. N° 44 de 1978, arts. 7 y 8).
 
 La fórmula general (para dependientes):
 
-> Subsidio diario = Promedio de remuneraciones imponibles de los últimos 3 meses ÷ 30
+> Subsidio diario = Promedio de la remuneración mensual neta (y de los subsidios, si los hubo) de los tres meses calendario anteriores al mes en que empieza la licencia ÷ 30
 
-**Ejemplo:**
+No se consideran las remuneraciones ocasionales o que correspondan a períodos mayores a un mes, como gratificaciones, bonificaciones o aguinaldos (art. 10).
 
-- Mes 1: $800.000 imponible
-- Mes 2: $850.000 imponible
-- Mes 3: $900.000 imponible
-- Promedio: ($800.000 + $850.000 + $900.000) ÷ 3 = $850.000
-- Subsidio diario: $850.000 ÷ 30 = **$28.333 por día**
+**Ejemplo** (licencia que empieza en diciembre de 2026; AFP Uno, Fonasa, contrato indefinido: descuentos de 10,46% + 7% + 0,6% = 18,06%; con estos sueldos no corresponde impuesto único):
 
-**Tope del subsidio:** Existe un tope mensual establecido por SUSESO que limita el subsidio máximo independientemente de tu remuneración. Si tu sueldo supera ese tope, el subsidio se paga hasta el límite fijado. Consulta el valor vigente en [suseso.gob.cl](https://www.suseso.gob.cl), ya que se actualiza periódicamente.
+- Septiembre: $800.000 imponible → $655.520 neto
+- Octubre: $850.000 imponible → $696.490 neto
+- Noviembre: $900.000 imponible → $737.460 neto
+- Promedio neto: ($655.520 + $696.490 + $737.460) ÷ 3 = $696.490
+- Subsidio diario: $696.490 ÷ 30 = **$23.216 por día** (aproximado)
+
+Con otra AFP u otro tipo de contrato el resultado cambia: con estos mismos sueldos va de unos $22.936 a $23.386 por día. Durante la licencia, la entidad pagadora entera tus cotizaciones de pensión y salud, y descuenta del subsidio tu cotización del seguro de cesantía.
+
+**Tope:** no existe un tope propio fijado por SUSESO para el subsidio por enfermedad común. Como la base de cálculo parte de tu remuneración imponible, el límite que opera es el tope imponible que fija cada año la Superintendencia de Pensiones (D.L. N° 3.500, art. 16): lo que ganes por sobre ese tope no se considera. Si tu sueldo supera el tope imponible, el subsidio será menor que tu sueldo líquido habitual.
+
+El subsidio diario no puede ser inferior a la trigésima parte del 50% del ingreso mínimo que fija la ley para estos efectos (D.F.L. N° 44 de 1978, art. 17).
 
 ## Regla especial: licencias continuadas
 
 Esto es relevante si tu recuperación toma más tiempo del estimado inicialmente:
 
-Si tienes una primera licencia de **10 días o menos**, y la extiendes por continuación de la misma patología sin interrupción mayor a 15 días, y la continuación lleva el total acumulado a **más de 10 días**, el pago se **recalcula desde el día 1** de la licencia original (fuente: SUSESO).
+Si tu primera licencia es de **10 días o menos** y se otorga otra **inmediatamente a continuación** (sin días intermedios) y **por el mismo diagnóstico**, ambas se consideran una sola licencia. Si juntas suman **más de 10 días**, la entidad debe reliquidar el primer subsidio y pagarlo desde el primer día de incapacidad ([SUSESO](https://www.suseso.gob.cl/606/w3-article-19931.html); Dictamen 11882-1992).
 
-En términos prácticos: si tienes una licencia de 7 días y la continúas con 5 días más (total = 12 días), podrías tener derecho a que se recalcule el subsidio desde el primer día. Verifica con tu entidad pagadora, porque la resolución formal lo determina.
+En términos prácticos: una licencia de 7 días seguida, sin interrupción, de otra de 5 días por el mismo diagnóstico suma 12 días y se paga desde el día 1 (12 días con subsidio en vez de 6). Si entre ambas hay aunque sea un día sin licencia, o el diagnóstico es distinto, se tratan como licencias separadas y cada una de 10 días o menos tiene sus 3 primeros días sin subsidio.
 
 ## Plazos que debes conocer
 
-**Plazo de la entidad para resolver:** La entidad pagadora (COMPIN o Isapre) tiene **6 días hábiles** desde la recepción de la licencia para pronunciarse. Si no hay resolución dentro de ese plazo, la licencia se entiende **autorizada por omisión**, salvo excepciones legales. Guarda la fecha exacta de presentación.
+**Plazo para presentar la licencia:** si tu licencia es en papel y eres dependiente del sector privado, tienes **2 días hábiles**, contados desde el día hábil siguiente al inicio del reposo, para entregarla a tu empleador (3 días hábiles en el sector público). Luego, tu empleador tiene 3 días hábiles desde que la recibe para enviarla a la COMPIN, la Caja de Compensación o la Isapre. Si eres independiente, debes presentarla tú en la COMPIN o la Isapre dentro de 2 días hábiles. Si la licencia es electrónica, tu empleador la recibe directamente. Presentarla fuera de plazo permite que la rechacen (D.S. N° 3 de 1984, arts. 11, 13 y 54).
 
-**Plazo para apelar un rechazo:** Varía según la entidad y la causal. En la práctica, tienes días contados desde la notificación de la resolución. Actúa de inmediato al recibir una resolución desfavorable.
+**Plazo de la entidad para resolver:** la COMPIN o la Unidad de Licencias Médicas tiene **7 días hábiles** desde que recibe la licencia para pronunciarse. Ese plazo puede ampliarse por otros 7 días hábiles si el caso requiere estudio especial, o hasta 60 días si se piden nuevos exámenes o informes. La Isapre tiene un plazo fatal de **3 días hábiles** desde la recepción. Si vence el plazo sin pronunciamiento, la licencia se entiende autorizada (D.S. N° 3 de 1984, del Ministerio de Salud, arts. 24 y 25). Guarda la fecha exacta de presentación.
+
+**Plazos para reclamar un rechazo o una reducción:**
+
+- **Fonasa (COMPIN):** puedes presentar un recurso de reposición ante la COMPIN dentro de **5 días hábiles** desde que recibiste la resolución. Si lo rechazan, puedes reclamar ante la Superintendencia de Seguridad Social (SUSESO).
+- **Isapre:** el reclamo se presenta ante la **COMPIN** que corresponda al domicilio que fijaste en tu contrato de salud (no ante la Isapre), dentro de **15 días hábiles** desde que recibiste el pronunciamiento. Contra lo que resuelva la COMPIN puedes apelar ante la SUSESO.
+- En todo caso, el derecho a cobrar el subsidio prescribe a los **6 meses** desde el término de la licencia (si son licencias continuadas, desde el término de la última).
 
 ## Qué hacer si no te pagan o te rechazan
 
@@ -109,8 +122,8 @@ Recibir un rechazo no es el fin del proceso: es el inicio de la etapa de reclama
 
 1. **Lee la resolución completa.** La causal exacta del rechazo determina qué puedes impugnar y con qué documentos.
 2. **Reúne antecedentes clínicos y administrativos.** Informes médicos, exámenes, historial de consultas, certificados del médico tratante.
-3. **Presenta reclamación formal** ante la entidad (COMPIN o Isapre) dentro del plazo indicado en la resolución. Pide acuse de recibo con folio y fecha.
-4. **Si la reclamación no prospera, apela** ante SUSESO o el organismo competente según correspondencia.
+3. **Presenta el reclamo ante el organismo que corresponde y dentro del plazo:** si estás en Fonasa, recurso de reposición ante la COMPIN (5 días hábiles) o reclamo ante la SUSESO; si estás en Isapre, reclamo ante la COMPIN de tu domicilio (15 días hábiles). Pide un comprobante con folio y fecha.
+4. **Si no prospera, apela ante la SUSESO**, con antecedentes nuevos que justifiquen el reposo.
 
 Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la apelación si el caso sube de nivel. Un expediente bien documentado es tu mejor argumento.
 
@@ -129,7 +142,7 @@ Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la ape
 - **Enviar solo parte de los respaldos médicos.** Una apelación incompleta suele resolverse negativamente.
 - **Confundir "observación" con "rechazo definitivo".** Una observación puede resolverse con documentación adicional sin llegar a rechazo.
 - **No verificar continuidad de cotizaciones** cuando el caso involucra trabajadores independientes.
-- **Asumir que el subsidio cubre el 100% del sueldo.** Si tu remuneración varía o supera el tope de SUSESO, el resultado puede ser menor de lo esperado.
+- **Asumir que el subsidio equivale a tu sueldo bruto.** Se calcula sobre la remuneración neta y, si tu sueldo supera el tope imponible, el resultado será menor de lo esperado.
 
 ## Preguntas frecuentes
 
@@ -145,15 +158,15 @@ En el canal oficial de tu entidad pagadora: la página web de tu Isapre si está
 
 Si la licencia se suma a un término de contrato, revisa en paralelo la guía de [finiquito e indemnizaciones](/posts/finiquito-e-indemnizaciones-en-chile/) y evalúa el acceso al [seguro de cesantía](/posts/seguro-de-cesantia/) si corresponde. Son trámites distintos que se pueden activar al mismo tiempo.
 
-### ¿Puede mi empleador descontarme por los días de licencia?
+### ¿Mi empleador me paga los días de licencia?
 
-No. Durante una licencia médica autorizada, el empleador no puede descontarte los días. El subsidio corre a cargo de la entidad pagadora (COMPIN o Isapre), no del empleador. Sin embargo, si la licencia fue rechazada y no apelaes, esos días sí pueden tratarse de forma distinta.
+No. Durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, esos días no dan derecho a subsidio: revisa los plazos para reclamar.
 
 ### ¿Qué pasa si cambié de trabajo hace poco?
 
-Los requisitos de meses cotizados pueden afectar tu derecho al subsidio si el cambio fue reciente. Consulta con tu entidad pagadora el cálculo que aplica a tu caso específico.
+Como trabajador dependiente necesitas al menos 6 meses de afiliación previsional antes del mes en que empieza la licencia, 3 meses de cotizaciones (90 días) dentro de los 6 meses anteriores al inicio de la licencia y un contrato de trabajo vigente. Si trabajas por día, por turnos o por jornadas, basta 1 mes de cotizaciones dentro de los 180 días anteriores (D.F.L. N° 44 de 1978, art. 4; SUSESO).
 
 ## Fuentes oficiales recomendadas
 
-- SUSESO — subsidio por incapacidad laboral, criterios de pago y topes vigentes: https://www.suseso.gob.cl
+- SUSESO — subsidio por incapacidad laboral, requisitos y cálculo: https://www.suseso.gob.cl/606/w3-propertyvalue-568.html
 - ChileAtiende — orientación sobre licencias médicas y trámites asociados: https://www.chileatiende.gob.cl/

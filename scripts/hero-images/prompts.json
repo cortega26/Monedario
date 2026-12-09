@@ -1661,13 +1661,13 @@
       "targetImagePath": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "d56298aec8833e3deaca62aa03cf02d99a14af25a1feb232bcb1e0170078a449",
-      "briefHash": "76c2e9950c3ad2c8949dc71fbb896b0e5b448411fd1b1715801107956a535e4e",
+      "sourceContentHash": "6261bbff7584a70ead1f064ee58c682bf72622402ecd8c7b4815bb85965828d4",
+      "briefHash": "5f7573cf375bdb75d02183cc1d18b229828de6cbb5e06ee107e81b39439b767b",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-09",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-09 (backfill de articleLead, TD-0108): se relee el artículo completo y el nuevo articleLead; agrega la regla de pago desde el cuarto día (licencia de 10 días o menos) o el primer día (más de 10), coherente con avoidInterpretations. El mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-09 tras la remediación de la auditoría licencia-medica-20261209: se relee el artículo completo corregido (base neta, plazos de reclamo, licencias continuadas) y el articleLead. El mensaje visual de la portada no cambia (sigue sin prometer pago universal ni cifras) y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       },
       "template": "A",
       "promptTrack": "A",

@@ -1,6 +1,36 @@
 {
   "corrections": [
     {
+      "id": "licencia-medica-base-neta-y-plazos",
+      "date": "2026-12-09",
+      "title": "Licencia médica: el subsidio se calcula sobre la remuneración neta y los plazos de reclamo eran incorrectos",
+      "pages": [
+        {
+          "href": "/posts/licencia-medica-desde-que-dia-pagan/",
+          "label": "Licencia médica en Chile: desde qué día te pagan y cómo reclamar"
+        },
+        {
+          "href": "/guias/empleo-ingresos/licencia-medica-wizard/",
+          "label": "Asistente de licencia médica"
+        }
+      ],
+      "wrong": [
+        "El artículo y el asistente calculaban el subsidio sobre el promedio de remuneraciones imponibles; el ejemplo daba $28.333 por día.",
+        "Decía que la entidad tiene 6 días hábiles para pronunciarse y que las licencias continuadas se unen con una interrupción de hasta 15 días.",
+        "Indicaba que se podía apelar ante la COMPIN o la Isapre en 15 días hábiles, sin distinguir Fonasa (5 días hábiles, reposición ante la COMPIN) e Isapre (15 días hábiles, reclamo ante la COMPIN).",
+        "Atribuía a SUSESO un tope del subsidio, describía mal la cobertura de independientes y omitía requisitos y plazos de presentación."
+      ],
+      "fixed": [
+        "El subsidio se calcula sobre la remuneración neta (imponible menos cotizaciones previsionales e impuesto) de los tres meses calendario anteriores al inicio de la licencia, dividida por 30. El ejemplo corregido da unos $23.216 por día (AFP Uno, Fonasa, contrato indefinido).",
+        "La COMPIN tiene 7 días hábiles y la Isapre 3 días hábiles para pronunciarse; las licencias solo se unen si se otorgan inmediatamente a continuación y por el mismo diagnóstico.",
+        "Se distinguen las vías y plazos de reclamo por Fonasa e Isapre, el plazo de prescripción de 6 meses, los requisitos de acceso y los plazos para presentar la licencia.",
+        "Se retira el tope atribuido a SUSESO (opera el tope imponible de la Superintendencia de Pensiones) y se corrigen los enlaces rotos del asistente."
+      ],
+      "affected": "Personas que usaron el artículo o el asistente para estimar su subsidio, los plazos para presentar la licencia o para reclamar un rechazo. El monto del ejemplo estaba sobreestimado cerca de un 18 %.",
+      "sources": "D.F.L. N° 44 de 1978 (arts. 4, 7, 8, 10, 14 y 17), SUSESO (https://www.suseso.gob.cl/606/w3-propertyvalue-568.html y preguntas frecuentes 19931, 19933, 19938), D.S. N° 3 de 1984 de Salud (arts. 11, 13, 24, 25, 40, 41 y 54), ChileAtiende (fichas 53052 y 682) y auditoría independiente por IA docs/editorial/audits/licencia-medica-20261209 (protocolo AI_AUDIT_PROTOCOL v1, revisión humana pendiente).",
+      "prevention": "Una prueba fija la base neta, el ejemplo numérico, los plazos y los enlaces corregidos en el artículo y el asistente."
+    },
+    {
       "id": "conversor-uf-consulta-historica",
       "date": "2026-12-09",
       "title": "El conversor UF muestra valores históricos disponibles",

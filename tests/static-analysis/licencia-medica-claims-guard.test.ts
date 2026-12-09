@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+// Guarda de regresión de la corrección `licencia-medica-base-neta-y-plazos`
+// (auditoría licencia-medica-20261209, D1-D14). Fija los hechos corregidos en el
+// artículo, el wizard y el ejemplo numérico, para que no reaparezcan las
+// afirmaciones erróneas (base imponible, 6 días hábiles, umbral de 15 días, etc.).
+
+const article = readFileSync(
+  "src/data/blog/licencia-medica-desde-que-dia-pagan.md",
+  "utf8"
+).replace(/\s+/g, " ");
+const wizard = readFileSync("src/config/decisionWizards.ts", "utf8").replace(
+  /\s+/g,
+  " "
+);
+
+describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () => {
+  it("el ejemplo numérico usa la base neta y es aritméticamente consistente", () => {
+    const keep = (gross: number) => Math.round(gross * (1 - 0.1806)); // 10,46 + 7 + 0,6 %
+    const nets = [800_000, 850_000, 900_000].map(keep);
+    expect(nets).toEqual([655_520, 696_490, 737_460]);
+    const avg = nets.reduce((a, b) => a + b, 0) / 3;
+    expect(avg).toBe(696_490);
+    expect(Math.round(avg / 30)).toBe(23_216);
+    for (const text of ["$655.520", "$696.490", "$737.460", "$23.216"]) {
+      expect(article).toContain(text);
+    }
+    expect(article).not.toContain("$28.333");
+  });
+
+  it("la base es la remuneración neta de los 3 meses calendario anteriores, no la imponible", () => {
+    expect(article).toContain("remuneración **neta**");
+    expect(article).toContain("tres meses calendario anteriores");
+    expect(article).not.toMatch(/promedio de remuneraciones imponibles/i);
+    expect(wizard).not.toMatch(/promedio imponible|remuneraciones imponibles de los últimos/i);
+    expect(wizard).toContain("remuneración neta");
+  });
+
+  it("licencias continuadas exigen continuidad inmediata y mismo diagnóstico (sin umbral de 15 días)", () => {
+    expect(article).toContain("inmediatamente a continuación");
+    expect(article).not.toMatch(/interrupción mayor a 15 días/);
+    expect(wizard).not.toMatch(/sin intervalo, las jornadas se suman/);
+  });
+
+  it("plazos: 7 días hábiles COMPIN, 3 Isapre; reclamo 5 (Fonasa) y 15 (Isapre) ante la COMPIN", () => {
+    expect(article).toContain("**7 días hábiles**");
+    expect(article).toContain("**3 días hábiles**");
+    expect(article).not.toContain("**6 días hábiles**");
+    expect(article).toContain("**5 días hábiles**");
+    expect(article).toContain("**15 días hábiles**");
+    expect(wizard).not.toMatch(/15 días hábiles para apelar/);
+    expect(wizard).toContain("5 días hábiles");
+  });
+
+  it("no atribuye un tope a SUSESO ni afirma que el empleador no puede 'descontar' días; sin erratas", () => {
+    expect(article).not.toMatch(/tope mensual establecido por SUSESO/);
+    expect(article).not.toMatch(/Existe un tope/);
+    expect(article).not.toContain("apelaes");
+    expect(article).toContain("¿Mi empleador me paga los días de licencia?");
+  });
+
+  it("no hay enlaces conocidos como rotos en el wizard", () => {
+    expect(wizard).not.toContain("fichas/12528-licencia-medica");
+    expect(wizard).toContain("chileatiende.gob.cl/fichas/53052");
+    expect(wizard).toContain("chileatiende.gob.cl/fichas/682");
+  });
+
+  it("la corrección está registrada", () => {
+    const registry = JSON.parse(readFileSync("src/data/correcciones.json", "utf8")) as {
+      corrections: { id: string }[];
+    };
+    expect(registry.corrections.map(c => c.id)).toContain(
+      "licencia-medica-base-neta-y-plazos"
+    );
+  });
+});
