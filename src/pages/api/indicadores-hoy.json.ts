@@ -32,7 +32,7 @@ export function buildDelta(
 
 export const OFFICIAL_SOURCES: Record<string, string> = {
   uf: "Banco Central de Chile",
-  utm: "SII",
+  utm: "Banco Central de Chile",
   dolar: "Banco Central de Chile",
 };
 
