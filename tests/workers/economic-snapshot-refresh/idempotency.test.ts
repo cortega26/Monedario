@@ -51,7 +51,10 @@ vi.mock(
 vi.mock(
   "../../../workers/economic-snapshot-refresh/src/sources/bcchSiete",
   () => ({
-    BCCH_SERIES: { UF: "uf-series", USD_OBSERVED: "usd-series" },
+    BCCH_SERIES: { UF: "uf-series", USD_OBSERVED: "usd-series", UTM: "utm-series" },
+    BCCH_UTM_LOOKBACK_DAYS: 35,
+    bcchSeriesProvenanceUrl: (id: string) => `https://bcch.example/${id}`,
+    fetchBcchMonthValue: async () => null,
     fetchBcchLatest: async () => null,
   })
 );
@@ -73,8 +76,7 @@ import {
 
 const buildSnapshotMock = vi.mocked(buildSnapshot);
 
-const SII_UTM_URL = "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm";
-const MINDICADOR_UTM_URL = "https://mindicador.cl/api/utm";
+const BCCH_UTM_URL = "https://bcch.example/utm-series";
 
 const BASE_API: MindicadorApiResponse = {
   fecha: "2026-05-16T03:00:00.000Z",
@@ -88,6 +90,7 @@ const BASE_API: MindicadorApiResponse = {
 interface FixtureOptions {
   api?: MindicadorApiResponse;
   utmOverride?: (IndicatorOverride & { sourceUrl?: string }) | null;
+  previousSnapshot?: Partial<EconomicSnapshot> | null;
   nowIso?: string;
 }
 
@@ -100,9 +103,18 @@ async function realisticSnapshot(
   return real.buildSnapshot({
     fetchApi: async () => structuredClone(options.api ?? BASE_API),
     fetchDecemberUtm: async () => 69542,
+    fetchUfOverride: async () => {
+      const uf = (options.api ?? BASE_API).uf!;
+      return { value: Number(uf.valor), dateIso: uf.fecha!.slice(0, 10) };
+    },
+    fetchUsdOverride: async () => {
+      const dolar = (options.api ?? BASE_API).dolar!;
+      return { value: Number(dolar.valor), dateIso: dolar.fecha!.slice(0, 10) };
+    },
+    previousSnapshot: options.previousSnapshot ?? null,
     fetchUtmOverride: async () =>
       options.utmOverride === undefined
-        ? { value: 70588, dateIso: "2026-05-01", sourceUrl: SII_UTM_URL }
+        ? { value: 70588, dateIso: "2026-05-01", sourceUrl: BCCH_UTM_URL }
         : options.utmOverride,
     now: () => new Date(options.nowIso ?? "2026-05-19T10:15:00.000Z"),
   });
@@ -237,24 +249,26 @@ describe("economic snapshot idempotency (plan 091)", () => {
     expect(githubState.puts[0]?.sha).toBe("seed-sha");
   });
 
-  it("primary→fallback with the same value still produces one PUT", async () => {
+  it("primary→carry-forward with the same value still produces one PUT and keeps the original date and provenance", async () => {
     const seed = await realisticSnapshot();
     githubState.content = await committedFile(seed);
     const fresh = await realisticSnapshot({
       utmOverride: null,
+      previousSnapshot: seed,
       nowIso: "2026-05-19T14:15:00.000Z",
     });
     expect(fresh.utm).toBe(seed.utm);
     expect(fresh.indicatorUpdatedAt.utm).toBe(seed.indicatorUpdatedAt.utm);
-    expect(fresh.provenance?.utm.status).toBe("fallback");
+    expect(fresh.provenance?.utm.status).toBe("carry-forward");
     buildSnapshotMock.mockResolvedValue(fresh);
 
     const res = await triggerRefresh();
     expect(res.status).toBe(200);
     expect(githubState.puts).toHaveLength(1);
     const stored = storedSnapshot();
-    expect(stored.provenance?.utm.status).toBe("fallback");
-    expect(stored.provenance?.utm.sourceUrl).toBe(MINDICADOR_UTM_URL);
+    expect(stored.provenance?.utm.status).toBe("carry-forward");
+    expect(stored.provenance?.utm.sourceUrl).toBe(BCCH_UTM_URL);
+    expect(stored.provenance?.utm.primarySource).toBe("BCCh");
   });
 
   it("a provenance sourceUrl change with the same value produces one PUT", async () => {
@@ -264,7 +278,7 @@ describe("economic snapshot idempotency (plan 091)", () => {
       utmOverride: {
         value: 70588,
         dateIso: "2026-05-01",
-        sourceUrl: `${SII_UTM_URL}?v=2`,
+        sourceUrl: `${BCCH_UTM_URL}?v=2`,
       },
       nowIso: "2026-05-19T14:15:00.000Z",
     });

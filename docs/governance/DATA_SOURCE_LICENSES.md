@@ -14,9 +14,9 @@ terceros de la sección 2 y **no se modifica** por este documento.
 | Fuente | Datos | Condiciones (verificadas 2026-12-09) | Atribución exigida | Estado de redistribución | ¿En la API pública? |
 |---|---|---|---|---|---|
 | Banco Central de Chile (BDE/SiETE) | UF, dólar observado, **UTM** (serie `F073.UTR.PRE.Z.M`), IPC (empalme) | [Términos API BDE](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html): consultar, reproducir, difundir, publicar o adaptar mencionando que es propiedad del Banco; la adaptación es responsabilidad de quien la realiza; límite 5 series/s por cuenta | «Fuente: Banco Central de Chile (propiedad del Banco)»; indicar que Monedario formatea y calcula variaciones | **Acreditada** (con atribución) | Sí (UF, dólar, UTM) |
-| SII | UTM (ya no es fuente primaria), tabla UF para verificación | [Condiciones del sitio](https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html): reproducción citando la fuente; uso personal y no comercial; prohíbe ceder, circular, retransmitir o distribuir | Mencionar al SII | **No acreditada** para retransmisión | No como fuente publicada (solo respaldo heredado de la UTA, que no se expone) |
+| SII | Ninguno publicado (UTM ya no se toma de su sitio; la tabla UF solo se usa para verificación manual) | [Condiciones del sitio](https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html): reproducción citando la fuente; uso personal y no comercial; prohíbe ceder, circular, retransmitir o distribuir | Mencionar al SII | **No acreditada** para retransmisión | No |
 | INE | IPC (variación mensual) | [Términos y licencia de datos abiertos](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos): CC BY-SA 4.0 | Reconocer autoría, enlazar la licencia, indicar cambios; CompartirIgual para adaptaciones de material protegido | Acreditada bajo CC BY-SA (alcance sobre cifras estadísticas: ver nota) | No |
-| mindicador.cl | Respaldo de UF, dólar, IPC; única fuente de la TMC | No se encontraron términos publicados; sitio inaccesible durante la revisión | — | **No acreditada** | Solo como respaldo de UF/dólar |
+| mindicador.cl | Respaldo de UF, dólar, IPC; única fuente de la TMC | No se encontraron términos publicados; sitio inaccesible durante la revisión | — | **No acreditada** | **No** (UF, UTM y dólar ya no usan mindicador.cl); solo respaldo de IPC y fuente de la TMC, que no se exponen en la API |
 | Ley / Diario Oficial | IMM (constante gestionada) | Normas legales | Citar la norma | Pública | No |
 
 **Nota INE (CC BY-SA):** la licencia cubre derechos sobre material protegido. Una
@@ -27,6 +27,6 @@ material del INE. Revisión jurídica puntual pendiente.
 
 ## 3. Reglas operativas
 
-1. No se republica (API, snapshot, páginas) un dato de un proveedor con redistribución **no acreditada** cuando existe una alternativa acreditada o el último valor publicado (carry-forward). Ver `ADR-20261209-utm-bcch-primary`.
+1. No se publica (API, snapshot, páginas) un dato de un proveedor con redistribución **no acreditada**. Si el proveedor acreditado falla se conserva el último valor de procedencia acreditada (carry-forward) o se rechaza la publicación (fail-closed). Aplica a UTM, UF y dólar. Ver `ADR-20261209-utm-bcch-primary`.
 2. Todo nuevo proveedor se registra aquí con URL de términos, atribución y estado antes de usarse.
 3. La procedencia de cada valor es trazable en `economic-parameters.snapshot.json` (`provenance`), sin credenciales.

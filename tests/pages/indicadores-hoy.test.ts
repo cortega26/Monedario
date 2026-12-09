@@ -41,7 +41,9 @@ describe("indicadores-hoy formateadores", () => {
     expect(buildTitle("uf", "primary", "desc")).toBe(
       "Banco Central de Chile — desc"
     );
-    expect(buildTitle("utm", "primary", "desc")).toBe("SII — desc");
+    expect(buildTitle("utm", "primary", "desc")).toBe(
+      "Banco Central de Chile — desc"
+    );
     expect(buildTitle("uf", "fallback", "desc")).toBe(
       "Valor de referencia aproximado"
     );

@@ -5,6 +5,7 @@ import {
   mergePrev,
   serializeSnapshot,
   withMindicadorFallback,
+  type EconomicSnapshot,
   type IndicatorOverride,
 } from "./buildSnapshot";
 import { getCurrentFile, putFile, type GitHubContentsConfig } from "./githubClient";
@@ -151,41 +152,10 @@ function jsonResponse(body: unknown, status: number): Response {
   });
 }
 
-function readPreviousUtm(currentJson: string): {
-  value: number;
-  dateIso?: string;
-  sourceUrl?: string;
-  primarySource?: "BCCh" | "SII";
-} | null {
+function parsePreviousSnapshot(currentJson: string): Partial<EconomicSnapshot> | null {
   try {
-    const snap = JSON.parse(currentJson) as {
-      utm?: number;
-      indicatorUpdatedAt?: { utm?: string };
-      provenance?: { utm?: { sourceUrl?: string; primarySource?: string } };
-    };
-    if (typeof snap.utm !== "number" || !(snap.utm > 0)) return null;
-    const ps = snap.provenance?.utm?.primarySource;
-    return {
-      value: snap.utm,
-      ...(snap.indicatorUpdatedAt?.utm ? { dateIso: snap.indicatorUpdatedAt.utm } : {}),
-      ...(snap.provenance?.utm?.sourceUrl ? { sourceUrl: snap.provenance.utm.sourceUrl } : {}),
-      ...(ps === "BCCh" || ps === "SII" ? { primarySource: ps } : {}),
-    };
-  } catch {
-    return null;
-  }
-}
-
-/** UTM of December `year` implied by an already-published primary UTA (UTA = December UTM × 12). */
-function readPreviousUtaMonthly(currentJson: string, year: number): number | null {
-  try {
-    const snap = JSON.parse(currentJson) as {
-      uta?: number;
-      provenance?: { uta?: { status?: string; referenceYear?: number } };
-    };
-    const uta = snap.provenance?.uta;
-    if (uta?.status !== "primary" || uta.referenceYear !== year) return null;
-    return typeof snap.uta === "number" && snap.uta > 0 ? snap.uta / 12 : null;
+    const parsed: unknown = JSON.parse(currentJson);
+    return parsed && typeof parsed === "object" ? (parsed as Partial<EconomicSnapshot>) : null;
   } catch {
     return null;
   }
@@ -230,14 +200,14 @@ async function runRefresh(env: Env): Promise<void> {
       : null;
   if (!bcchCredentials) {
     log("warn", "bcch.disabled", {
-      reason: "BCCH_USER or BCCH_PASSWORD secret missing; UF/USD will use mindicador.cl",
+      reason: "BCCH_USER or BCCH_PASSWORD secret missing; UF/USD/UTM keep the last BCCh-sourced value or the run is refused",
     });
   }
 
   const makeBcchOverride = (
     indicator: "uf" | "usd",
     seriesId: string
-  ): (() => Promise<IndicatorOverride | null>) => {
+  ): (() => Promise<(IndicatorOverride & { sourceUrl: string }) | null>) => {
     return async () => {
       if (!bcchCredentials) return null;
       try {
@@ -256,13 +226,13 @@ async function runRefresh(env: Env): Promise<void> {
           value: reading.value,
           dateIso: reading.dateIso,
         });
-        return reading;
+        return { ...reading, sourceUrl: bcchSeriesProvenanceUrl(seriesId) };
       } catch (err) {
         log("warn", `${indicator}.override.failed`, {
           source: "BCCh",
           seriesId,
           message: err instanceof Error ? err.message : String(err),
-          fallback: "mindicador.cl (may be stale)",
+          fallback: "carry-forward of the last published BCCh value (never an unaccredited provider)",
         });
         return null;
       }
@@ -289,19 +259,15 @@ async function runRefresh(env: Env): Promise<void> {
   const rawSnapshot = await buildSnapshot({
     fetchApi: fetchApiForBuild,
     fetchDecemberUtm: async (year: number) => {
-      // BCCh first (same provider as the UTM); then the UTA already published for that
-      // reference year; the legacy aggregator/SII chain is the last resort.
-      if (bcchCredentials) {
-        try {
-          const reading = await fetchBcchMonthValue(bcchCredentials, BCCH_SERIES.UTM, year, 12);
-          if (reading) return reading.value;
-        } catch {
-          // fall through
-        }
+      // BCCh only. buildSnapshot keeps the UTA already published for the year when this
+      // returns null; the aggregator/SII chain is no longer used for publication.
+      if (!bcchCredentials) return null;
+      try {
+        const reading = await fetchBcchMonthValue(bcchCredentials, BCCH_SERIES.UTM, year, 12);
+        return reading ? reading.value : null;
+      } catch {
+        return null;
       }
-      const previousUta = readPreviousUtaMonthly(current.content, year);
-      if (previousUta !== null) return previousUta;
-      return fetchers.fetchDecemberUtm(year);
     },
     fetchIpcOverride,
     fetchUfOverride: makeBcchOverride("uf", BCCH_SERIES.UF),
@@ -344,7 +310,7 @@ async function runRefresh(env: Env): Promise<void> {
         return null;
       }
     },
-    previousUtm: readPreviousUtm(current.content),
+    previousSnapshot: parsePreviousSnapshot(current.content),
     now: () => new Date(),
   });
 
