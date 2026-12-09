@@ -32,17 +32,31 @@ export function buildDelta(
 
 export const OFFICIAL_SOURCES: Record<string, string> = {
   uf: "Banco Central de Chile",
-  utm: "Banco Central de Chile",
   dolar: "Banco Central de Chile",
+};
+
+/**
+ * La UTM se atribuye al proveedor registrado en el snapshot: durante la transición
+ * (ADR-20261209-utm-bcch-primary) puede conservar un valor obtenido del SII, que no
+ * debe atribuirse al BCCh. Sin registro de procedencia no se nombra un organismo.
+ */
+export const UTM_PROVIDER_LABELS: Record<string, string> = {
+  BCCh: "Banco Central de Chile",
+  SII: "SII",
 };
 
 export function buildTitle(
   indicator: string,
   source: string,
-  description: string
+  description: string,
+  provider?: string
 ): string {
   if (source === "fallback") return "Valor de referencia aproximado";
-  return `${OFFICIAL_SOURCES[indicator] ?? "Fuente oficial"} — ${description}`;
+  const organism =
+    indicator === "utm"
+      ? (UTM_PROVIDER_LABELS[provider ?? ""] ?? "Fuente oficial")
+      : (OFFICIAL_SOURCES[indicator] ?? "Fuente oficial");
+  return `${organism} — ${description}`;
 }
 
 export const GET: APIRoute = async () => {
@@ -65,7 +79,12 @@ export const GET: APIRoute = async () => {
       utm: {
         label: `UTM · ${fmtMesCorto(utmFecha)}`,
         value: fmtClp(Math.round(indicadores.utm)),
-        title: buildTitle("utm", src, `UTM ${fmtMesCorto(utmFecha)}`),
+        title: buildTitle(
+          "utm",
+          src,
+          `UTM ${fmtMesCorto(utmFecha)}`,
+          indicadores.utmProvider
+        ),
         delta: buildDelta(indicadores.utm, indicadores.prev?.utm, fmtMesCorto),
       },
       ...(indicadores.dolar !== undefined

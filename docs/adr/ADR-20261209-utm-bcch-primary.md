@@ -62,9 +62,12 @@ mindicador.cl y el SII dejan de ser vías de publicación.
 6. **UTA:** UTM de diciembre del BCCh; si falta, el UTA ya publicado para ese año
    de referencia; si tampoco, aproximación UTM × 12 (`fallback`). Sin cadena
    SII/mindicador.
-7. **API:** campos y tipos intactos; el **texto** de `title` de la UTM pasa de «SII — …»
-   a «Banco Central de Chile — …» (autorizado por el owner) para reflejar la
-   procedencia efectiva.
+7. **API y atribución por procedencia efectiva:** campos y tipos intactos; el
+   **texto** de `title` de la UTM se deriva de `provenance.utm.primarySource` del
+   snapshot: «Banco Central de Chile — …» si el valor es del BCCh, «SII — …» si el
+   snapshot aún conserva un valor obtenido del SII (transición, estado actual) y
+   «Fuente oficial — …» si no hay procedencia registrada. Así un valor del SII
+   nunca se atribuye al BCCh. UF y dólar siguen atribuidos al BCCh.
 8. Licencias de terceros documentadas por separado en
    `docs/governance/DATA_SOURCE_LICENSES.md`; la licencia general de Monedario
    no cambia.
