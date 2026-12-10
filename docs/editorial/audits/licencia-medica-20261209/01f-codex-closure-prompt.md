@@ -27,7 +27,15 @@ Repositorio: copia aislada del HEAD de la rama `fix/risk-tiers-licencia-medica` 
    - C7-04: la base distingue el subsidio por incapacidad laboral y excluye expresamente el subsidio de cesantía (D.F.L. 44 art. 8); la FAQ no generaliza «subsidios».
    - C7-05: la guarda valida el campo `fixed` del registro por separado, exige la fuente primaria en la fila de la matriz y fija los archivos primarios esperados por claim; no basta con validar el JSON completo.
    - C7-06: el verificador de firma lee el informe de cierre, exige que mencione la SHA auditada y que su veredicto sea `PASS`; un informe `CONDITIONAL` con JSON `PASS` debe ser rechazado.
-8. **Independencia y cadena de custodia.** Confirma el SHA con `git rev-parse HEAD`. La implementación de esta ronda está atribuida en Git a Carlos Ortega González con `Co-Authored-By: DeepSeek V4.1 Flash`, una familia distinta de Codex/OpenAI; verifica esa atribución y no la alteres. No alteres `15-codex-reaudit.md` ni los informes de rondas anteriores. Busca defectos nuevos dentro del mismo alcance; si encuentras uno, repórtalo con severidad, superficie (`product`/`audit-package`), evidencia y archivo/línea.
+8. **C8-01–C8-07 (segunda verificación de cierre).** Verifica que esta ronda corrigió los siete defectos residuales de la segunda verificación:
+   - C8-01: CC-05 incluye dependientes e independientes afiliados a Fonasa.
+   - C8-02: una discrepancia de cálculo no exige agotar la COMPIN; en Fonasa se reclama primero ante la entidad pagadora (COMPIN o CCAF) y en Isapre ante la COMPIN en 15 días hábiles.
+   - C8-03: la FAQ del empleador distingue licencia corta aislada de continuación y la reliquidación exige que la primera se haya pagado con carencia.
+   - C8-04: lead, FAQ y registro delimitan la fórmula a dependientes, incluyen el SIL previo y remiten a las reglas de independientes.
+   - C8-05: la guarda detecta tope AFC en el registro, inicio de la reposición, exclusiones del lead, cesantía en la FAQ, fuente de la matriz fuera de su columna y divisor 60.
+   - C8-06: trazabilidad completa con extractos del art. 8 y del §8 de la Circular 3.917, plazo de CC-12 y resumen de P5 corregido.
+   - C8-07: el verificador exige un único veredicto `PASS` y rechaza múltiples líneas, `CONDITIONAL`, `FAIL` y negaciones de `PASS`.
+9. **Independencia y cadena de custodia.** Confirma el SHA con `git rev-parse HEAD`. La implementación de esta ronda está atribuida en Git a Carlos Ortega González con `Co-Authored-By: DeepSeek V4.1 Flash`, una familia distinta de Codex/OpenAI; verifica esa atribución y no la alteres. No alteres `15-codex-reaudit.md` ni los informes de rondas anteriores. Busca defectos nuevos dentro del mismo alcance; si encuentras uno, repórtalo con severidad, superficie (`product`/`audit-package`), evidencia y archivo/línea.
 
 ## Formato de salida
 
