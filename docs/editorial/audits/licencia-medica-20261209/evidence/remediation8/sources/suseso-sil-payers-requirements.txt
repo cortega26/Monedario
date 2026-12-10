@@ -1,0 +1,17 @@
+SUSESO, guía del subsidio por incapacidad laboral (SIL).
+
+"Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia."
+
+"Haber enterado al menos seis meses de cotizaciones continuas o discontinuas dentro del período de doce meses de afiliación a pensiones y salud, anteriores al mes en que se inició la licencia, y"
+
+"Respecto de las personas trabajadoras independientes a que se refiere el artículo 89° del Decreto Ley N° 3.500, de 1980, esto es, quienes tienen obligación de cotizar y cuyas rentas derivan de la emisión de boletas de honorarios, y las personas socias de sociedades profesionales que tributen conforme al artículo 42 N°2, de la Ley sobre Impuesto a la Renta, conforme a la Ley N°21.133, se entenderán cumplidos los requisitos señalados en los numerales 2.-, 3.- y 4.- precedentes, a partir del día 1 de julio del año en que se pagaron las cotizaciones y hasta el día 30 de junio del año siguiente a dicho pago."
+
+"Durante los períodos de incapacidad laboral, la entidad pagadora del subsidio debe enterar en las entidades administradoras de los regímenes de pensiones y salud que corresponda las cotizaciones para pensiones, salud y desahucio que procedan, las que son de cargo del respectivo régimen de salud. Además, debe descontar del subsidio y enterar en la Administradora de Fondos de Cesantía (AFC), la cotización para el seguro de cesantía de cargo de la persona trabajadora."
+
+"Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF. En este caso, la Subsecretaría de Salud Pública centraliza el pago de los subsidios otorgados a estas personas afiliadas."
+
+"Las Cajas de Compensación de Asignación Familiar (CCAF) respecto de sus personas afiliadas no afiliadas a ISAPRE, con la sola excepción de la autorización de las licencias médicas que dan origen a los subsidios, función que le compete a las COMPIN."
+
+"Las Instituciones de Salud Previsional (ISAPRE) respecto de sus personas afiliadas."
+
+Fuente: https://www.suseso.gob.cl/606/w3-propertyvalue-568.html (consultado el 2026-12-10).
