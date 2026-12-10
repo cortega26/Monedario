@@ -1,0 +1,7 @@
+2026-09 bruto=800000 pension+comision=83680.00 salud=56000.00 umbral=968233.50 impuesto=0 neto=660320.00
+2026-10 bruto=850000 pension+comision=88910.00 salud=59500.00 umbral=974038.50 impuesto=0 neto=701590.00
+2026-11 bruto=900000 pension+comision=94140.00 salud=63000.00 umbral=977940.00 impuesto=0 neto=742860.00
+promedio=701590.00
+diario_exacto=23386.33333333333333333333333
+diario_al_peso=23386
+AFC_diaria=180.00

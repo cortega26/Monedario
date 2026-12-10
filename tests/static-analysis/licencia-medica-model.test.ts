@@ -118,6 +118,40 @@ describe("modelo normativo de licencia médica: integridad estructural", () => {
     }
   });
 
+  it("cada mutación hace fallar su aserción en el texto mínimo declarado", () => {
+    const problems: string[] = [];
+    for (const claim of claims) {
+      for (const assertion of claim.assertions) {
+        const text = assertion.mustInclude.join("\n");
+        if (!text.includes(assertion.mutation.from)) {
+          problems.push(`${assertion.id}: mutation.from no está en mustInclude`);
+          continue;
+        }
+        const mutated = text.replace(assertion.mutation.from, assertion.mutation.to);
+        const passes =
+          assertion.mustInclude.every(fragment => mutated.includes(fragment)) &&
+          !(assertion.mustExclude ?? []).some(fragment => mutated.includes(fragment));
+        if (passes) problems.push(`${assertion.id}: la mutación no rompe la aserción`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("cada fuente legal declara URL y fecha de consulta; cada vigencia declara precisión y nota", () => {
+    for (const claim of claims) {
+      for (const component of claim.components) {
+        expect(component.effectiveFromPrecision, `${component.id}: sin precisión`).toBeDefined();
+        expect(component.effectiveFromNote?.trim().length, `${component.id}: sin nota de vigencia`).toBeGreaterThan(0);
+        for (const ref of component.sourceRefs) {
+          expect(/^\d{4}-\d{2}-\d{2}$/.test(ref.retrievedAt), `${component.id}: retrievedAt inválido`).toBe(true);
+          if (ref.kind !== "calculation") {
+            expect(ref.url, `${component.id}: fuente legal sin URL`).toMatch(/^https:\/\//);
+          }
+        }
+      }
+    }
+  });
+
   it("cada relación tiene fuentes existentes con la cita literal", () => {
     for (const claim of claims) {
       for (const relation of claim.relations) {

@@ -1,0 +1,15 @@
+SUSESO, Guía de la Seguridad Social — Subsidios por incapacidad laboral de origen común.
+
+"Los Subsidios por Incapacidad Laboral (SIL) cubren desde el primer día de la licencia médica si ésta es superior a 10 días, o desde el cuarto día si es igual o inferior a 10 días."
+
+"Cuando una licencia es otorgada inmediatamente a continuación de otra licencia y por el mismo diagnóstico, se consideran como una sola licencia, para efectos de determinar el número de días de subsidio a pagar, así como para el cálculo del monto del subsidio."
+
+"Todas las personas trabajadoras dependientes del sector privado, que estén acogidas a algún sistema previsional. Todas las personas trabajadoras independientes, que estén acogidas a algún sistema previsional."
+
+"El monto diario del subsidio es una cantidad equivalente a la trigésima parte de la base de cálculo del subsidio."
+
+"Para el cálculo de los subsidios de origen común y maternal de las personas trabajadoras independientes del artículo 89 del D.L. N°3500, las entidades pagadoras del subsidio deberán considerar la renta imponible anual, dividida por 12."
+
+"En el caso de personas trabajadoras independientes que perciben rentas distintas de las del artículo 42 N°2, de la ley sobre impuesto a la renta o percibiendo las del articulo 42 N°2, la renta imponible anual es inferior a 4 ingresos mínimos mensuales el subsidio por incapacidad laboral total o parcial derivado de licencias médicas de personas trabajadoras independientes, se calculará en base al promedio de la renta mensual imponible, del subsidio o de ambos, por los que hubieren cotizado en los últimos 6 meses anteriores al mes en que se inicia el reposo."
+
+Fuente: https://www.suseso.gob.cl/606/w3-propertyvalue-568.html (consultado el 2026-12-10).
