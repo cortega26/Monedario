@@ -1,0 +1,8 @@
+0 baseline (sin mutar) -> verde
+1 Isapre salta la reposición (asistente) -> DETECTADA (suite roja)
+2 dies a quo contradictorio en el paso 4 -> DETECTADA (suite roja)
+3 invierte el efecto de la gestión útil (cobro) -> DETECTADA (suite roja)
+4 altera el plazo de devolución -> DETECTADA (suite roja)
+5 invierte la condición de la AFC -> DETECTADA (suite roja)
+6 el registro contradice la vía -> DETECTADA (suite roja)
+restauración -> verde

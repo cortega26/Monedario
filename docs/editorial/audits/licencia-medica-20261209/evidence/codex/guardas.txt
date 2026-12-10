@@ -1,0 +1,7 @@
+1 Isapre salta la reposición -> verde
+2 dies a quo contradictorio en pasos -> verde
+3 invierte gestiones útiles -> verde
+4 Q3 altera plazo de devolución -> verde
+5 Q4 invierte condición de AFC -> verde
+6 registro contradice la vía -> verde
+7 control positivo, umbral literal -> roja (1)

@@ -1,0 +1,19 @@
+{
+  "_instrucciones": "Copiar a 13-human-signoff.json y rellenar SOLO tras la revisión humana. reviewedCommit debe ser la SHA completa (40 caracteres) efectivamente revisada. Verificar con evidence/remediation6/verify-signoff.py. No usar 02-result.json para firmar (documenta la ronda 1 sobre 2912ab9d).",
+  "reviewedCommit": null,
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "decision": null,
+  "reportsReviewed": [
+    { "file": "docs/editorial/audits/licencia-medica-20261209/11-codex-focused-audit.md", "sha256": null },
+    { "file": "docs/editorial/audits/licencia-medica-20261209/12-canonical-claims-matrix.md", "sha256": null },
+    { "file": "docs/editorial/audits/licencia-medica-20261209/14-closure-matrix.md", "sha256": null }
+  ],
+  "contentBlobs": {
+    "src/data/blog/licencia-medica-desde-que-dia-pagan.md": null,
+    "src/config/decisionWizards.ts": null,
+    "src/data/correcciones.json": null
+  },
+  "reaudit": { "auditor": null, "reportFile": null, "verdict": null, "auditedCommit": null },
+  "notes": null
+}

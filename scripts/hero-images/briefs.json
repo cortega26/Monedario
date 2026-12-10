@@ -945,15 +945,15 @@
         "La ilustración diagnostica una enfermedad"
       ],
       "alt": "",
-      "sourceContentHash": "8ca68d8d87f179709d44c73cc881d8d1c15dd621365d58c9edae01a6fa470d75",
+      "sourceContentHash": "c0d55fc6e59293e377adaf37a53877c96838f39285998f4dda0d887902e225ec",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-09",
+        "reviewedAt": "2026-12-10",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-09 tras la remediación 5 de licencia-medica-20261209 (distinción cobro/reclamo, agotamiento de la COMPIN, excepciones): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-10 tras la remediación de LM-01…LM-07 del informe de Codex (vía Isapre, excepciones, fechas de inicio, cuadro clínico, cesantía, fórmula): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       }
     },
     {

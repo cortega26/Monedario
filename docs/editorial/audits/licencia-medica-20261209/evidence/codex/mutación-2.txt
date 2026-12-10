@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /tmp/monedario-pr857-codex.eFiBSY/guard-fixture
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  09:19:00
+   Duration  105ms (transform 15ms, setup 0ms, import 23ms, tests 5ms, environment 0ms)
+

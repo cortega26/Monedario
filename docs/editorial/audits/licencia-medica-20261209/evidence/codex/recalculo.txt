@@ -1,0 +1,11 @@
+2026-09 imponible=800000 pensión=83680.00 salud=56000.00 umbral_IUSC=968233.50 IUSC=0 neta=660320.00
+2026-10 imponible=850000 pensión=88910.00 salud=59500.00 umbral_IUSC=974038.50 IUSC=0 neta=701590.00
+2026-11 imponible=900000 pensión=94140.00 salud=63000.00 umbral_IUSC=977940.00 IUSC=0 neta=742860.00
+promedio=701590.00 diario_exacto=23386.33333333333333333333333 diario_redondeado=23386
+diario_si_se_restara_AFC_de_la_base=23216 AFC_por_día_de_reposo=180.00
+reposo=3 días_subsidiados=0 SIL=0 AFC=0 SIL_tras_AFC=0
+reposo=7 días_subsidiados=4 SIL=93545 AFC=1260 SIL_tras_AFC=92285
+diferencia_ejemplos=4947 sobreestimación_pct=21.15
+término=2026-08-10 autorización=2026-09-05 plazo_base_SUSESO=2027-02-10 cobro_criterio_individual=2027-03-05
+término=2026-09-10 autorización=2026-09-08 plazo_base_SUSESO=2027-03-10 cobro_criterio_individual=2027-03-10
+continuación=3+4 AFC_todo_reposo=1260 AFC_si_se_excluye_primera_licencia=720

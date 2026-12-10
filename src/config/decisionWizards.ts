@@ -21,10 +21,10 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
     "continuacion-corta": {
       id: "continuacion-corta",
       pregunta:
-        "¿Es una continuación de una licencia anterior (misma enfermedad, sin intervalo)?",
+        "¿Es una continuación de una licencia anterior (mismo cuadro clínico, sin intervalo)?",
       opciones: [
         {
-          label: "Sí, continúa una licencia anterior de la misma enfermedad",
+          label: "Sí, continúa una licencia anterior del mismo cuadro clínico",
           next: "sector-corta-continuacion",
         },
         {
@@ -43,11 +43,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-corta-privado-dia-4",
             titulo: "Pagan desde el día 4",
             descripcion:
-              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en el promedio de tu remuneración neta (imponible menos cotizaciones e impuesto) de los tres meses calendario anteriores al inicio de la licencia.",
+              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en el promedio de tu remuneración neta (imponible menos cotizaciones de pensión y salud e impuesto; el seguro de cesantía no se resta de la base) de los tres meses calendario más próximos al inicio de la licencia, y se puede buscar hasta 6 meses hacia atrás si faltan meses con ingresos.",
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "Espera la resolución de tu COMPIN o Isapre.",
-              "Si rechazan o reducen la licencia: en Fonasa puedes pedir reposición ante la COMPIN dentro de 5 días hábiles; en Isapre, reclamar ante la COMPIN dentro de 15 días hábiles.",
+              "Si rechazan o reducen la licencia: en Fonasa, reposición ante la COMPIN (5 días hábiles desde la notificación); en Isapre, reclama primero ante la COMPIN (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN (5 días hábiles).",
               "Si reducen los días, el pago aplica sobre los días autorizados.",
             ],
             links: [
@@ -97,9 +97,9 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             titulo:
               "Si la suma total supera 10 días, puede aplicar desde el día 1",
             descripcion:
-              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo diagnóstico, sus días se suman para decidir desde qué día se paga. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
+              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo cuadro clínico (un diagnóstico distinto puede serlo), sus días se suman para decidir desde qué día se paga. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
             pasos: [
-              "Verifica que ambas licencias tienen el mismo diagnóstico.",
+              "Verifica que ambas licencias corresponden al mismo cuadro clínico (puede haber diagnósticos distintos).",
               "Confirma con tu COMPIN o Isapre la suma de días y la regla de pago aplicada.",
               "Si hay discrepancia en el cálculo, reclama ante la SUSESO (si te paga la COMPIN o una Caja de Compensación) o ante la COMPIN dentro de 15 días hábiles (si te paga la Isapre).",
             ],
@@ -178,7 +178,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-larga-privado-dia-1",
             titulo: "Pagan desde el día 1",
             descripcion:
-              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto diario es el promedio de tu remuneración neta (imponible menos cotizaciones e impuesto) de los tres meses calendario anteriores al inicio de la licencia, dividido por 30.",
+              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto diario es el promedio de tu remuneración neta (imponible menos cotizaciones de pensión y salud e impuesto; el seguro de cesantía no se resta de la base) de los tres meses calendario más próximos al inicio de la licencia, dividido por 30; si faltan meses con ingresos se puede buscar hasta 6 meses hacia atrás.",
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "El pago lo gestiona tu COMPIN (si es Fonasa) o tu Isapre.",
@@ -198,14 +198,15 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
           resultado: {
             resultKey: "licencia-apelar",
             titulo:
-              "Plazos para reclamar: 5 días hábiles (Fonasa) o 15 días hábiles (Isapre)",
+              "Plazos para reclamar: Fonasa 5 días hábiles; Isapre 15 y luego 5 días hábiles",
             descripcion:
-              "Si tu licencia fue rechazada o reducida: en Fonasa puedes presentar un recurso de reposición ante la COMPIN dentro de 5 días hábiles desde que recibiste la resolución; en Isapre, el reclamo se presenta ante la COMPIN de tu domicilio dentro de 15 días hábiles. Reúne los antecedentes médicos que respalden tu caso.",
+              "Si tu licencia fue rechazada o reducida: en Fonasa presenta reposición ante la COMPIN dentro de 5 días hábiles desde la notificación. En Isapre, reclama primero ante la COMPIN de tu domicilio dentro de 15 días hábiles desde la resolución de la Isapre y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN en 5 días hábiles. Solo cuando la COMPIN haya resuelto todas las reposiciones puedes reclamar ante la SUSESO, por regla general dentro de 6 meses desde el término de la licencia. Reúne los antecedentes médicos que respalden tu caso.",
             pasos: [
               "Pide la resolución de rechazo o reducción por escrito.",
               "Reúne los antecedentes médicos: historial, exámenes, informe del médico.",
-              "Presenta la reposición ante la COMPIN (Fonasa, 5 días hábiles) o el reclamo ante la COMPIN (Isapre, 15 días hábiles).",
-              "Si la COMPIN rechaza tu reposición o reclamo, puedes reclamar ante la SUSESO dentro de 6 meses desde el término de la licencia.",
+              "Fonasa: presenta la reposición ante la COMPIN (5 días hábiles desde la notificación). Isapre: reclama ante la COMPIN de tu domicilio (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN (5 días hábiles).",
+              "La COMPIN debe resolver la reposición en no más de 30 días hábiles. Cuando haya resuelto todas las reposiciones y la decisión siga afectándote, puedes reclamar ante la SUSESO con la resolución de la reposición y un escrito fundado.",
+              "El plazo general para reclamar ante la SUSESO es de 6 meses corridos desde el término de la licencia. No se aplica ante gestiones útiles, caso fortuito o fuerza mayor (incluido un atraso de la COMPIN que te impida reclamar a tiempo), ni a licencias anteriores a una pensión de invalidez con dictamen definitivo y ejecutoriado.",
             ],
             links: [
               {
