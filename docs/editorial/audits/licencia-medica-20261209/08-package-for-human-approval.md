@@ -24,10 +24,10 @@ Se verificó cada hallazgo contra la fuente primaria. Para eliminar la deriva en
 - **P2** — Excepciones del reclamo: el atraso de la COMPIN debe exceder su plazo y la invalidez se refiere a licencias anteriores rechazadas o reducidas con dictamen definitivo y ejecutoriado. Corregido en artículo, asistente y registro.
 - **P3** — Ámbito de origen común explícito en el artículo, el lead y la página del asistente; la maternidad, los accidentes del trabajo y el sector público quedan fuera. La discrepancia con la FAQ 19935 y el párrafo maternal del §9 se documenta abajo.
 - **P4** — Carencia: la FAQ y la explicación estática suman la duración autorizada de licencias continuas y mencionan la reliquidación; la rama de 11 días o más advierte la reliquidación si continúa una licencia corta.
-- **P5** — AFC: base contractual supletoria, período completo (incluidos días de carencia), tope de 90 UF, exclusiones y condición de al menos un día de subsidio. Corregido en artículo y registro.
+- **P5** — AFC: base contractual supletoria, período completo (incluidos días de carencia), tope legal de 90 UF reajustable y tope vigente de 135,2 UF desde febrero de 2026, exclusiones y condición de al menos un día de subsidio. Corregido en artículo y registro.
 - **P6** — Fórmula abreviada: incluye subsidios previos y la exclusión del art. 10; no divide por 90.
-- **P7** — Guarda: 25 mutaciones (las 6 originales, las 7 de la ronda anterior, las 5 de la ronda 6, 3 de cobertura y 4 de la verificación de cierre) exigen fallo de la regla correspondiente sobre el párrafo, resultado, FAQ o campo exacto.
-- **AP-01** — Verificador de firma endurecido: fecha válida y no futura, decisión exactamente `APROBADO`, informes y hashes obligatorios, `reaudit.verdict` exactamente `PASS`, `auditedCommit` ancestro de `reviewedCommit` con diff limitado al informe de cierre, y rechazo de cambios confirmados o locales distintos de la firma. Además, el verificador lee el informe de cierre y exige que mencione la SHA auditada y que su línea de veredicto declare `PASS` (no `CONDITIONAL` ni `FAIL`). Pruebas de rechazo en `tests/test_verify_human_signoff.py` (17 pruebas).
+- **P7** — Guarda: 34 mutaciones (las 6 originales, las 7 de la ronda anterior, las 5 de la ronda 6, 3 de cobertura, 4 de la primera verificación de cierre y 9 de la segunda) exigen fallo de la regla correspondiente sobre el párrafo, resultado, FAQ o campo exacto.
+- **AP-01** — Verificador de firma endurecido: fecha válida y no futura, decisión exactamente `APROBADO`, informes y hashes obligatorios, `reaudit.verdict` exactamente `PASS`, `auditedCommit` ancestro de `reviewedCommit` con diff limitado al informe de cierre, y rechazo de cambios confirmados o locales distintos de la firma. Además, el verificador lee el informe de cierre y exige que mencione la SHA auditada y que su línea de veredicto declare `PASS` (no `CONDITIONAL` ni `FAIL`). Pruebas de rechazo en `tests/test_verify_human_signoff.py` (19 pruebas).
 - **AP-02** — `remediation6/SHA256SUMS.txt` incluye el hash faltante del Dictamen 34891-2016 (13/13). Los manifiestos históricos no se tocaron; se añadieron manifiestos `recoverable` y `verify-evidence.py` (37/37, 43/43, 32/32 presentes; 16/16, 15/15 y 16/16 recuperables por contenido). Notas corregidas para no exagerar la pérdida.
 
 ### Cierre de la verificación de cierre (C7-01–C7-06)
@@ -41,6 +41,18 @@ La primera verificación de cierre de Codex sobre `ad8eb714` devolvió `CONDITIO
 - **C7-05** — La guarda valida el campo `fixed` del registro por separado (no el JSON completo), exige la fuente primaria en la fila de la matriz y fija los archivos primarios esperados por claim.
 - **C7-06** — El verificador ya no confía solo en el JSON: lee el informe de cierre, exige la SHA auditada y un veredicto `PASS`; las pruebas cubren un informe `CONDITIONAL` con JSON `PASS` y un informe sin la SHA auditada.
 
+### Cierre de la segunda verificación de cierre (C8-01–C8-07)
+
+La segunda verificación de Codex sobre `0ee58aa7` devolvió `CONDITIONAL` con siete defectos residuales. Se corrigieron y se incorporaron a la guarda y al verificador:
+
+- **C8-01** — CC-05 incluye a dependientes e independientes afiliados a Fonasa.
+- **C8-02** — Una discrepancia de cálculo ya no exige agotar la COMPIN: en Fonasa se reclama primero ante la entidad pagadora (COMPIN o CCAF); en Isapre, ante la COMPIN dentro de 15 días hábiles. El artículo y el asistente lo reflejan.
+- **C8-03** — La FAQ del empleador distingue la licencia corta aislada de la continuación; la reliquidación se exige solo si la primera se pagó con carencia.
+- **C8-04** — El lead, la FAQ y el registro delimitan la fórmula a trabajadores dependientes, incluyen el SIL previo y remiten a las reglas propias de independientes.
+- **C8-05** — La guarda detecta las regresiones que la ronda anterior dejó pasar: tope AFC en el registro, inicio de la reposición, exclusiones del lead, subsidio de cesantía en la FAQ, fuente de la matriz fuera de su columna y divisor 60.
+- **C8-06** — Trazabilidad canónica completa: extracto del art. 8 para la exclusión del subsidio de cesantía, extracto del §8 de la Circular 3.917 para la autorización posterior, plazo de CC-12 y resumen de P5 corregido.
+- **C8-07** — El verificador exige un único veredicto `PASS` en el informe; rechaza múltiples líneas de veredicto, `CONDITIONAL`, `FAIL` y una línea que niegue `PASS`.
+
 ## Lo que sigue abierto (decide el humano)
 
 1. **Verificación de cierre de Codex sobre la SHA resultante con PASS.** Hasta entonces este paquete no está listo. El informe se conserva como `16-codex-closure-verification.md`.
@@ -49,8 +61,8 @@ La primera verificación de cierre de Codex sobre `ad8eb714` devolvió `CONDITIO
 
 ## Evidencias
 
-- Fuente única: `src/domain/editorial/licenciaMedicaClaims.ts`; matriz: `12-canonical-claims-matrix.md`; guarda: `tests/static-analysis/licencia-medica-claims-guard.test.ts` (32 pruebas, 25 mutaciones).
-- Extractos primarios: `evidence/remediation6/sources/` (13 archivos, `SHA256SUMS.txt` 13/13) y `evidence/remediation7/sources/` (5 extractos nuevos: D.F.L. 44 arts. 10 y 14, D.S. 3 art. 19, Ley 19.728 arts. 5–10 y topes SP 2026, con `SHA256SUMS.txt` 5/5).
+- Fuente única: `src/domain/editorial/licenciaMedicaClaims.ts`; matriz: `12-canonical-claims-matrix.md`; guarda: `tests/static-analysis/licencia-medica-claims-guard.test.ts` (41 pruebas, 34 mutaciones).
+- Extractos primarios: `evidence/remediation6/sources/` (13 archivos, `SHA256SUMS.txt` 13/13) y `evidence/remediation7/sources/` (7 extractos nuevos: D.F.L. 44 arts. 8, 10 y 14, D.S. 3 art. 19, Ley 19.728 arts. 5–10, topes SP 2026 y §8 de la Circular 3.917, con `SHA256SUMS.txt` 7/7).
 - Manifiestos: `python3 docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/verify-evidence.py` → `verify-evidence.out.txt`. Los `.html` crudos siguen fuera de `evidence/` (CodeQL); los manifiestos históricos `02-sources-sha256.txt` se conservan sin cambios; `02-sources-sha256.present.txt` y `02-sources-sha256.recoverable.txt` documentan lo presente y lo recuperable.
 - `02-result.json` documenta únicamente la **primera ronda sobre `2912ab9d`**: **no debe usarse para firmar**.
 - El registro `src/data/correcciones.json` es parte del mismo PR #857, aún abierto y no fusionado. La entrada se completa antes de la publicación; no se reescribe un registro ya publicado ni se convierte en contenido dinámico.

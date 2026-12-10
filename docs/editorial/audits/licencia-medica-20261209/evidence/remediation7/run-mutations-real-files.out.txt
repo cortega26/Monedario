@@ -17,4 +17,13 @@
 23 el registro omite la autorización posterior del cobro -> DETECTADA (suite roja)
 24 se elimina la exclusión del subsidio de cesantía -> DETECTADA (suite roja)
 25 la matriz vuelve a limitar la Isapre a dependientes -> DETECTADA (suite roja)
+26 la continuación vuelve a exigir agotar la COMPIN para un cálculo -> DETECTADA (suite roja)
+27 la FAQ del empleador niega la continuidad -> DETECTADA (suite roja)
+28 el lead omite la delimitación a dependientes -> DETECTADA (suite roja)
+29 la FAQ omite la delimitación a dependientes -> DETECTADA (suite roja)
+30 la reposición se cuenta desde la dictación de la resolución -> DETECTADA (suite roja)
+31 el lead elimina la exclusión de accidentes del trabajo -> DETECTADA (suite roja)
+32 la FAQ incluye el subsidio de cesantía en la base -> DETECTADA (suite roja)
+33 la fuente de la matriz se desplaza a otra columna -> DETECTADA (suite roja)
+34 el asistente divide por 60 después de promediar -> DETECTADA (suite roja)
 restauración -> verde

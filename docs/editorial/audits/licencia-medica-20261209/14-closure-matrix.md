@@ -14,7 +14,7 @@ El SHA resultante de esta remediación es el HEAD de `fix/risk-tiers-licencia-me
 | **LM-04** «Mismo diagnóstico» categórico | Media | **Cerrado por P4**: mismo cuadro clínico, diagnóstico distinto posible, continuidad determinada por SUSESO, reliquidación en FAQ | Compendio L.III T.I §5; Dictamen 34891-2016 | `articleLead`, artículo, asistente, página del asistente, registro | Reglas `CUADRO_CLINICO`, `ARTICLE_LEAD_CUADRO`, `CARENCIA_FAQ`; mutaciones 9, 17, 18 |
 | **LM-05** Condición del descuento de cesantía omitía el caso de continuación | Baja | **Cerrado por P5**: base contractual supletoria, período conjunto, tope y exclusiones | Ley 19.728 arts. 5, 8 y 9; Compendio L.III T.I §7.2 y §5 | Artículo, registro | Reglas `AFC`, `AFC_BASE`; mutación 5, 15 |
 | **LM-06** Fórmula con «tres meses anteriores» y asistente sin precisar cotizaciones | Media | **Cerrado por P6**: fórmula completa, subsidios previos y art. 10 | D.F.L. 44 arts. 7, 8 y 10; Compendio L.III T.I §3.2 y §7.2 | Artículo, asistente, registro | Reglas `FORMULA`, `FORMULA_SUBSIDIOS`, `FORMULA_ART10`, `FORMULA_DIVISOR`; mutación 8, 16 |
-| **LM-07** Guarda débil | Baja | **Cerrado por P7**: 25 mutaciones, cada una con regla atribuible | Reproducción sobre los archivos reales y la suite | `tests/static-analysis/licencia-medica-claims-guard.test.ts` | 32 pruebas; 25/25 mutaciones detectadas |
+| **LM-07** Guarda débil | Baja | **Cerrado por P7**: 34 mutaciones, cada una con regla atribuible | Reproducción sobre los archivos reales y la suite | `tests/static-analysis/licencia-medica-claims-guard.test.ts` | 41 pruebas; 34/34 mutaciones detectadas |
 
 ## Ronda 6 — informe 15 (SHA auditado `4293165b`)
 
@@ -24,10 +24,10 @@ El SHA resultante de esta remediación es el HEAD de `fix/risk-tiers-licencia-me
 | **P2** Excepciones demasiado amplias en los resúmenes | Media | **Resuelto** | Circular 3.917/2026; Compendio L.II T.IV §4 | Artículo, asistente (`licencia-apelar` paso 5), registro | `EXCEPCIONES`, `EXCEPCIONES_PRECISAS` |
 | **P3** Ámbito de origen común solo en el paquete | Media | **Resuelto**: instrucción explícita en artículo, lead y página del asistente | D.F.L. 1/2005 art. 155; Circular 3.917; Compendio L.III §8-9 | Artículo, `articleLead`, página del asistente | `SCOPE` |
 | **P4** Carencia en FAQ y salidas del asistente | Baja | **Resuelto**: suma de duración autorizada y reliquidación | D.F.L. 44 art. 14; Compendio L.III T.I §5; Dictamen 34891-2016 | Artículo (FAQ), `decisionWizards.ts` (`licencia-larga-privado-dia-1`), página del asistente | `CARENCIA_FAQ`; mutación 17 |
-| **P5** Base supletoria y condiciones de la AFC | Baja | **Resuelto**: base contractual, período completo, tope, exclusiones | Ley 19.728 arts. 5, 8 y 9; Compendio L.III T.I §7.2 | Artículo, registro | `AFC`, `AFC_BASE`; mutación 15 |
+| **P5** Base supletoria y condiciones de la AFC | Baja | **Resuelto**: base contractual, período completo, tope legal 90 UF / vigente 135,2 UF, exclusiones | Ley 19.728 arts. 5, 6, 8 y 9; Compendio L.III T.I §7.2; SP topes 2026 | Artículo, registro, matriz | `AFC`, `AFC_BASE`; mutaciones 15 y 22 |
 | **P6** Subsidios previos fuera de la fórmula abreviada | Media | **Resuelto**: fórmula completa y art. 10 | D.F.L. 44 arts. 8 y 10; Compendio L.III T.I §3.2 | Artículo, asistente (2 resultados), registro | `FORMULA_SUBSIDIOS`, `FORMULA_ART10`, `FORMULA_DIVISOR`; mutación 16 |
-| **P7** Cobertura declarada supera lo comprobado | Baja | **Resuelto**: 5 mutaciones adicionales, 3 de cobertura y 4 de la verificación de cierre | Reproducción de las 5 regresiones de la ronda 6 | Guarda | 25 mutaciones, 32 pruebas |
-| **AP-01** El verificador acepta registros incompletos | Baja | **Resuelto**: fecha, decisión, informes, hashes, PASS, SHAs y cambios locales | `verify-signoff.py`; `13-human-signoff.template.json`; `08-package-for-human-approval.md` | Verificador, plantilla, paquete | `tests/test_verify_human_signoff.py` (17 pruebas) |
+| **P7** Cobertura declarada supera lo comprobado | Baja | **Resuelto**: 5 mutaciones adicionales, 3 de cobertura, 4 de la primera verificación de cierre y 9 de la segunda | Reproducción de las 5 regresiones de la ronda 6 | Guarda | 34 mutaciones, 41 pruebas |
+| **AP-01** El verificador acepta registros incompletos | Baja | **Resuelto**: fecha, decisión, informes, hashes, PASS, SHAs y cambios locales | `verify-signoff.py`; `13-human-signoff.template.json`; `08-package-for-human-approval.md` | Verificador, plantilla, paquete | `tests/test_verify_human_signoff.py` (19 pruebas) |
 | **AP-02** Falta un hash y las notas exageran la pérdida | Baja | **Resuelto**: 13/13; manifiestos recoverable y verificación ejecutable | `remediation6/SHA256SUMS.txt`, `manifest-integrity.md`, `verify-evidence.py` | Manifiestos suplementarios y notas | `verify-evidence.py` → 37/37, 43/43, 32/32, 16/16, 15/15, 16/16 |
 
 ## Ronda 7 — verificación de cierre (C7-01–C7-06)
@@ -40,6 +40,18 @@ El SHA resultante de esta remediación es el HEAD de `fix/risk-tiers-licencia-me
 | **C7-04** Base no excluía el subsidio de cesantía | Baja | **Resuelto**: base del SIL; exclusión expresa del subsidio de cesantía | D.F.L. 44 art. 8 | Artículo, FAQ, registro, asistente, matriz | `FORMULA_SUBSIDIOS`; mutación 24 |
 | **C7-05** Guarda validaba el JSON completo y no la fuente de la matriz | Baja | **Resuelto**: `fixed` por separado, fuente primaria en la fila y archivos esperados por claim | Registro y matriz | Guarda | Pruebas de campo y allowlist de fuentes |
 | **C7-06** Verificador aceptaba informe CONDITIONAL si el JSON decía PASS | Media | **Resuelto**: lee el informe, exige SHA auditada y veredicto PASS | `verify-signoff.py` | Verificador y pruebas | 17 pruebas, incluye CONDITIONAL y omisión de SHA |
+
+## Ronda 8 — segunda verificación de cierre (C8-01–C8-07)
+
+| Hallazgo | Sev. | Estado | Evidencia y fuente primaria | Archivos modificados | Pruebas |
+|---|---|---|---|---|---|
+| **C8-01** CC-05 limitaba Fonasa a dependientes | Baja | **Resuelto**: dependientes e independientes | Compendio L.II T.IV §1 | Matriz, fuente canónica | `MATRIZ` |
+| **C8-02** El asistente exigía agotar la COMPIN para un cálculo con CCAF | Media | **Resuelto**: primera instancia ante la entidad pagadora | SUSESO, ciclo de vida del reclamo | Artículo, asistente | `SUSESO_CALCULO`; mutación 26 |
+| **C8-03** La FAQ del empleador negaba la continuidad | Baja | **Resuelto**: distingue licencia aislada y continuación; reliquida solo si hubo carencia | Dictamen 11882-1992; Compendio L.III T.I §5 | Artículo, asistente, página del asistente | `CARENCIA_FAQ`; mutación 27 |
+| **C8-04** Lead/FAQ/registro generalizaban la base | Media | **Resuelto**: delimitan a dependientes, incluyen SIL previo y remiten a independientes | D.F.L. 44 arts. 7 y 8; Compendio L.III T.II §5 | Lead, FAQ, registro, matriz | `ARTICLE_LEAD_CUADRO`, `FORMULA_AMBITO`; mutaciones 28 y 29 |
+| **C8-05** Guarda dejaba pasar regresiones | Media | **Resuelto**: tope AFC en registro, reposición, exclusiones del lead, cesantía en FAQ, columna de fuente y divisor 60 | Reproducción de la ronda 8 | Guarda | Mutaciones 30–34 |
+| **C8-06** Trazabilidad canónica incompleta | Baja | **Resuelto**: extractos del art. 8 y del §8, plazo de CC-12 y P5 corregido | D.F.L. 44 art. 8; Circular 3.917; D.S. 3 art. 19 | Fuente canónica, matriz, paquete | Pruebas de citas y allowlist |
+| **C8-07** Verificador aceptaba un PASS mencionado como requisito | Media | **Resuelto**: exige un único veredicto PASS; rechaza múltiples líneas y negaciones | `verify-signoff.py` | Verificador y pruebas | 19 pruebas |
 
 ## Criterio de cierre
 

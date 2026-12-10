@@ -21,7 +21,7 @@ featured: false
 draft: false
 heroImage: /images/hero/licencia-medica-desde-que-dia-pagan.avif
 articleLead:
-  answer: "Si la licencia médica autorizada dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Cuando una licencia se otorga sin solución de continuidad y por el mismo cuadro clínico, sus días se suman; si el total supera los 10 días, corresponde reliquidar la primera y pagar desde el día 1. El monto se calcula sobre tu remuneración neta, no sobre el sueldo bruto."
+  answer: "Si la licencia médica autorizada dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Cuando una licencia se otorga sin solución de continuidad y por el mismo cuadro clínico, sus días se suman; si el total supera los 10 días, corresponde reliquidar la primera y pagar desde el día 1. Para trabajadores dependientes, el monto se calcula sobre el promedio de la remuneración neta y de los subsidios por incapacidad laboral previos, no sobre el sueldo bruto; los independientes tienen reglas propias."
   validAsOf: 2026-12-10
   officialSources:
     - label: "SUSESO — Subsidios por incapacidad laboral de origen común"
@@ -129,7 +129,7 @@ En términos prácticos: una licencia de 7 días seguida, sin interrupción, de 
 - **Fonasa (COMPIN):** recurso de reposición ante la misma COMPIN dentro de **5 días hábiles** desde la notificación de la resolución.
 - **Isapre:** primero, el reclamo se presenta ante la **COMPIN** correspondiente al **domicilio fijado en el contrato de salud** (no ante la Isapre), dentro de **15 días hábiles desde la recepción del pronunciamiento de la Isapre**. En cuanto a la legitimación, puede reclamar la persona trabajadora o sus cargas familiares si la Isapre rechaza o modifica la licencia; el empleador, si estima que la autorización es improcedente o excesiva (D.S. N° 3 de 1984, art. 39). Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, presenta recurso de reposición ante la misma COMPIN dentro de **5 días hábiles desde la notificación de la resolución de la COMPIN**. La Ley N° 19.880 (arts. 25 y 59) rige la reposición y da carácter hábil a esos plazos de días.
 - **Resolución de la reposición:** la COMPIN debe resolverla en no más de **30 días hábiles desde la presentación de la reposición**.
-- **Reclamación general ante la SUSESO:** la SUSESO no es una instancia de apelación y solo la admite cuando se agotaron las instancias de reclamo ante la COMPIN: debe existir pronunciamiento sobre la reposición y, si la presentaron varias partes (tú, tu empleador o la Isapre), deben estar resueltas todas las reposiciones presentadas. El plazo general es de **6 meses corridos desde el término de cada licencia** (no desde su autorización ni desde la notificación).
+- **Reclamación general ante la SUSESO:** la SUSESO no es una instancia de apelación. Cuando la resolución proviene de la COMPIN, solo la admite cuando se agotaron las instancias de reclamo ante la COMPIN: debe existir pronunciamiento sobre la reposición y, si la presentaron varias partes (tú, tu empleador o la Isapre), deben estar resueltas todas las reposiciones presentadas. Si la discrepancia es de cálculo y te paga una Caja de Compensación, reclama primero ante esa entidad pagadora. El plazo general es de **6 meses corridos desde el término de cada licencia** (no desde su autorización ni desde la notificación).
 - **Cobro del subsidio (prescripción):** el derecho a cobrarlo prescribe a los **6 meses corridos** desde el término de la respectiva licencia. Si tienes licencias continuadas, el plazo se cuenta **por separado para cada una**, desde su término o desde su autorización, si esta fue posterior (D.F.L. N° 1 de 2005, de Salud, art. 155; SUSESO, Circular N° 3.917 de 2026).
 - **Excepciones del cobro:** una gestión útil oportuna (por ejemplo, una presentación ante la SUSESO o ante la entidad pagadora dentro de los 6 meses) **interrumpe** la prescripción, y el caso fortuito o la fuerza mayor acreditados impiden aplicarla (Compendio, Libro III, Título I, 9).
 - **Excepciones del reclamo ante la SUSESO:** el cómputo de los 6 meses no se aplica cuando existen gestiones útiles que suspenden el plazo ni cuando hay caso fortuito o fuerza mayor; esto incluye el atraso de la COMPIN que excede su plazo para pronunciarse y te impide reclamar a tiempo. Tampoco rige si recibes una pensión de invalidez con dictamen definitivo y legalmente ejecutoriado y reclamas por licencias anteriores a la pensión que fueron rechazadas o reducidas (Compendio, Libro II, Título IV, 4). No dependas de las excepciones: presenta tu reclamo cuanto antes.
@@ -166,7 +166,7 @@ Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la ape
 
 ### ¿Si mi licencia es corta, siempre me pagan desde el día 1?
 
-No. Si la licencia autorizada es de 10 días o menos y es aislada, el subsidio parte desde el día 4. Si es continuación de otra por el mismo cuadro clínico, sin solución de continuidad, sus días se suman; si el total supera los 10 días, corresponde reliquidar la primera y pagar desde el día 1. Solo cuando la duración total autorizada supera los 10 días aplica el pago desde el día 1.
+No. Si la licencia autorizada es de 10 días o menos y es aislada, el subsidio parte desde el día 4. Si es continuación de otra por el mismo cuadro clínico, sin solución de continuidad, sus días se suman; si el total supera los 10 días, corresponde reliquidar la primera si se pagó con carencia y pagar desde el día 1. Solo cuando la duración total autorizada supera los 10 días aplica el pago desde el día 1.
 
 ### ¿Qué pasa si mi licencia de 11 días o más continúa una de 10 días o menos?
 
@@ -178,7 +178,7 @@ En el canal oficial de tu entidad pagadora: la página web de tu Isapre si está
 
 ### ¿La fórmula incluye los subsidios por incapacidad laboral que recibí antes?
 
-Sí. La base es el promedio de la remuneración mensual neta, del subsidio por incapacidad laboral o de ambos, devengados en los tres meses calendario más próximos al mes de inicio de la licencia. Si faltan meses, se puede buscar hasta 6 meses hacia atrás y no se descartan los meses con ingresos parciales. El subsidio de cesantía se exceptúa de la base de cálculo.
+Para trabajadores dependientes, sí. La base es el promedio de la remuneración mensual neta, del subsidio por incapacidad laboral o de ambos, devengados en los tres meses calendario más próximos al mes de inicio de la licencia. Si faltan meses, se puede buscar hasta 6 meses hacia atrás y no se descartan los meses con ingresos parciales. El subsidio de cesantía se exceptúa de la base de cálculo. Si eres independiente, revisa las reglas de tu cotización.
 
 ### ¿Esta guía sirve para licencias de maternidad o accidentes del trabajo?
 
@@ -190,7 +190,7 @@ Si la licencia se suma a un término de contrato, revisa en paralelo la guía de
 
 ### ¿Mi empleador me paga los días de licencia?
 
-Si eres dependiente del sector privado, no: durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia es rechazada, no se paga subsidio por esos días mientras no se revierta la resolución mediante un recurso o reclamo: revisa los plazos para reclamar. En el sector público, en general se mantiene la remuneración.
+Si eres dependiente del sector privado, no: durante una licencia autorizada, tu remuneración se reemplaza por el subsidio, que paga la COMPIN, la Caja de Compensación o la Isapre, no el empleador. En una licencia de 10 días o menos que no sea continuación de otra por el mismo cuadro clínico, los tres primeros días no generan subsidio y el empleador no está obligado a pagarlos, salvo que lo haya pactado en un contrato individual o colectivo, un convenio colectivo o un fallo arbitral. Si la licencia corta es continuación y la suma supera los 10 días, esos días se devengan y corresponde reliquidar. Si la licencia es rechazada, no se paga subsidio por esos días mientras no se revierta la resolución mediante un recurso o reclamo: revisa los plazos para reclamar. En el sector público, en general se mantiene la remuneración.
 
 ### ¿Qué pasa si cambié de trabajo hace poco?
 

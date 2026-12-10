@@ -102,8 +102,8 @@ CASES = [
     (
         "20 la continuación Isapre salta la reposición",
         WIZ,
-        "`Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`",
-        "`Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; reclama directamente ante la SUSESO.`",
+        "`Si hay una discrepancia de cálculo: ${LM.suseso.calculo} Si la Isapre rechaza o reduce la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`",
+        "`Si hay una discrepancia de cálculo: ${LM.suseso.calculo} Si la Isapre rechaza o reduce la licencia, el ${LM.isapre.reclamo}; reclama directamente ante la SUSESO.`",
     ),
     (
         "21 la resolución de la reposición pasa a días corridos",
@@ -135,6 +135,61 @@ CASES = [
         MATRIX,
         "Trabajadores dependientes e independientes afiliados a Isapre.",
         "Trabajadores dependientes afiliados a Isapre.",
+    ),
+    # Segunda verificación de cierre (C8)
+    (
+        "26 la continuación vuelve a exigir agotar la COMPIN para un cálculo",
+        WIZ,
+        "`Si hay una discrepancia de cálculo: ${LM.suseso.calculo} Si la Isapre rechaza o reduce la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`",
+        "`Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas.`",
+    ),
+    (
+        "27 la FAQ del empleador niega la continuidad",
+        ART,
+        "En una licencia de 10 días o menos que no sea continuación de otra por el mismo cuadro clínico",
+        "En una licencia de 10 días o menos",
+    ),
+    (
+        "28 el lead omite la delimitación a dependientes",
+        ART,
+        "Para trabajadores dependientes, el monto se calcula",
+        "El monto se calcula",
+    ),
+    (
+        "29 la FAQ omite la delimitación a dependientes",
+        ART,
+        "Para trabajadores dependientes, sí. La base es",
+        "Sí. La base es",
+    ),
+    (
+        "30 la reposición se cuenta desde la dictación de la resolución",
+        ART,
+        "**5 días hábiles desde la notificación de la resolución de la COMPIN**",
+        "**5 días hábiles desde la dictación de la resolución de la COMPIN**",
+    ),
+    (
+        "31 el lead elimina la exclusión de accidentes del trabajo",
+        ART,
+        "maternidad, accidentes del trabajo y sector público",
+        "maternidad y sector público",
+    ),
+    (
+        "32 la FAQ incluye el subsidio de cesantía en la base",
+        ART,
+        "La base es el promedio de la remuneración mensual neta, del subsidio por incapacidad laboral o de ambos",
+        "La base es el promedio de la remuneración mensual neta, del subsidio o de ambos",
+    ),
+    (
+        "33 la fuente de la matriz se desplaza a otra columna",
+        MATRIX,
+        "| D.S. 3/1984 arts. 39 y 40; Compendio L.II T.IV §§2-3; Ley 19.880 arts. 25 y 59; ChileAtiende 682. |",
+        "| — |",
+    ),
+    (
+        "34 el asistente divide por 60 después de promediar",
+        CANON,
+        "divisor: 30",
+        "divisor: 60",
     ),
 ]
 

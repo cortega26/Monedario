@@ -103,7 +103,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             pasos: [
               "Verifica que ambas licencias corresponden al mismo cuadro clínico (puede haber diagnósticos distintos).",
               "Confirma con tu COMPIN o Isapre la suma de días y la regla de pago aplicada.",
-              `Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`,
+              `Si hay una discrepancia de cálculo: ${LM.suseso.calculo} Si la Isapre rechaza o reduce la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`,
             ],
             links: [
               {
@@ -179,7 +179,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
           resultado: {
             resultKey: "licencia-larga-privado-dia-1",
             titulo: "Pagan desde el día 1",
-            descripcion: `Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. ${LM.formula.regla} ${LM.formula.neta} ${LM.formula.busqueda} ${LM.formula.parciales} ${LM.formula.ocasionales} ${LM.formula.exclusionCesantia} ${LM.formula.afcNoBase} Si esta licencia continúa una licencia anterior de 10 días o menos por el mismo cuadro clínico, sin solución de continuidad, y la suma supera los 10 días, corresponde reliquidar la primera y pagar desde el día 1.`,
+            descripcion: `Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. ${LM.formula.regla} ${LM.formula.neta} ${LM.formula.busqueda} ${LM.formula.parciales} ${LM.formula.ocasionales} ${LM.formula.exclusionCesantia} ${LM.formula.afcNoBase} Si esta licencia continúa una licencia anterior de 10 días o menos por el mismo cuadro clínico, sin solución de continuidad, y la suma supera los 10 días, corresponde reliquidar la primera si se pagó con carencia y pagar desde el día 1.`,
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "El pago lo gestiona tu COMPIN (si es Fonasa) o tu Isapre.",

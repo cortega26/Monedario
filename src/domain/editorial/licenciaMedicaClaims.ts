@@ -135,7 +135,7 @@ export const LICENCIA_MEDICA_TEXT = {
   },
   carencia: {
     regla: `Si la licencia autorizada dura ${LICENCIA_MEDICA_FACTS.carencia.umbralDias} días o menos, el subsidio se paga desde el día ${LICENCIA_MEDICA_FACTS.carencia.pagoDesdeDiaLicenciaCorta}; si dura más de ${LICENCIA_MEDICA_FACTS.carencia.umbralDias} días, se paga desde el día ${LICENCIA_MEDICA_FACTS.carencia.pagoDesdeDiaLicenciaLarga}.`,
-    continuidad: `Las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días para aplicar la carencia. Si el total supera los ${LICENCIA_MEDICA_FACTS.carencia.umbralDias} días, corresponde reliquidar el primer subsidio y pagarlo desde el día ${LICENCIA_MEDICA_FACTS.carencia.pagoDesdeDiaLicenciaLarga}.`,
+    continuidad: `Las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días para aplicar la carencia. Si el total supera los ${LICENCIA_MEDICA_FACTS.carencia.umbralDias} días, corresponde reliquidar el primer subsidio si se pagó con carencia y pagarlo desde el día ${LICENCIA_MEDICA_FACTS.carencia.pagoDesdeDiaLicenciaLarga}.`,
     diagnostico:
       "Un diagnóstico distinto puede corresponder al mismo cuadro clínico; SUSESO puede determinar la continuidad al resolver un caso.",
   },
@@ -179,6 +179,8 @@ export const LICENCIA_MEDICA_TEXT = {
       "Si la reposición la presentaron varias partes, deben estar resueltas todas las reposiciones presentadas.",
     excepciones:
       "El cómputo no se aplica cuando existen gestiones útiles que suspenden el plazo, cuando hay caso fortuito o fuerza mayor —incluido el atraso de la COMPIN que excede su plazo para pronunciarse y te impide reclamar a tiempo—, ni respecto de licencias anteriores a una pensión de invalidez con dictamen definitivo y legalmente ejecutoriado que fueron rechazadas o reducidas.",
+    calculo:
+      "Si la discrepancia es de cálculo, en Fonasa reclama primero ante la entidad pagadora (COMPIN o Caja de Compensación); en Isapre, ante la COMPIN dentro de 15 días hábiles desde la notificación del cálculo erróneo. Si la respuesta es negativa, puedes reclamar ante la SUSESO una vez agotada la instancia de reposición.",
   },
   cobro: {
     plazo: `El derecho a cobrar el subsidio prescribe en ${renderDeadline(LICENCIA_MEDICA_DEADLINES.cobro)}.`,
@@ -268,6 +270,11 @@ export const LICENCIA_MEDICA_CLAIMS = [
         quote:
           "Las remuneraciones ocasionales o que correspondan a períodos de mayor extensión que un mes, tales como gratificaciones, bonificaciones o aguinaldos de Navidad o Fiestas Patrias, no se considerarán para la determinación de las bases de cálculo establecidas en los artículos anteriores.",
       },
+      {
+        file: `${R7}/dfl44-art8.txt`,
+        quote:
+          "El subsidio de cesantía se exceptúa de la base de cálculo establecida en este artículo.",
+      },
     ],
     superficies: ["A", "W", "R", "D"],
   },
@@ -309,7 +316,7 @@ export const LICENCIA_MEDICA_CLAIMS = [
   {
     id: "CC-05",
     regla: `Fonasa: ${LICENCIA_MEDICA_TEXT.fonasa.reposicion}.`,
-    ambito: "Trabajadores dependientes afiliados a Fonasa.",
+    ambito: "Trabajadores dependientes e independientes afiliados a Fonasa.",
     condiciones: [
       "La COMPIN debe notificar por escrito el derecho a reposición.",
     ],
@@ -462,6 +469,11 @@ export const LICENCIA_MEDICA_CLAIMS = [
         quote:
           "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción",
       },
+      {
+        file: `${R7}/compendio-l3t1-8-circular.txt`,
+        quote:
+          "el plazo de prescripción se cuenta de manera individual desde la fecha de término de cada una de ellas o bien desde la fecha de su autorización, si ésta se efectuare posterior al término de la licencia médica",
+      },
     ],
     superficies: ["A", "R"],
   },
@@ -498,7 +510,14 @@ export const LICENCIA_MEDICA_CLAIMS = [
     ambito: "Trabajadores dependientes e independientes.",
     condiciones: [],
     excepciones: [],
-    plazos: [],
+    plazos: [
+      {
+        id: "devolucion",
+        cantidad: 2,
+        unidad: "días hábiles",
+        inicio: "el día hábil siguiente al requerimiento",
+      },
+    ],
     fuente: "D.S. 3/1984 arts. 13, 19 y 24; Compendio L.II T.II §5.2.",
     sourceRefs: [
       {

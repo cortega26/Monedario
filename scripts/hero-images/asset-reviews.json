@@ -1537,7 +1537,7 @@
     "licencia-medica-desde-que-dia-pagan": {
       "slug": "licencia-medica-desde-que-dia-pagan",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "573eb37f50e7cc3a02f27aed8f8f4a019bc6115fec7903979e8d1835d67ae690",
+      "sourceContentHash": "b41a24f3a67a091738173d93faf8fdbe7511b1f41b0bd7dca1a3b70337f75553",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender inicio, monto y estado del subsidio durante una licencia.\nEditorial promise: Separar duración autorizada, cobertura y entidad pagadora para revisar el caso.\nVisual message: El descanso y el seguimiento administrativo conviven sin prometer un pago universal.\nScene: A person recovering at home sits comfortably with a light blanket, reviewing a medical leave document next to an unnumbered calendar. Their posture is restful, not helpless. A small health mark on the document supplies context, while one hand follows the calendar sequence without highlighted exact dates.\nEssential elements: Reposo doméstico; Licencia autorizada por revisar; Calendario sin fechas.\nAvoid these interpretations: Toda licencia paga desde el primer día; El subsidio equivale siempre al sueldo completo; La ilustración diagnostica una enfermedad.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "3286c80f2fa32fb350607e153db396840e1290df77d9b92c3c95add9c6ad8eae",
       "source": {
@@ -1563,7 +1563,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-10",
         "reviewedBy": "agent/visual-curation",
-        "method": "Revalidación 2026-12-10 tras la verificación de cierre de Codex (C7-01–C7-06): inspección de la imagen existente contra el brief revisado; sin regenerar. No es cumplimiento YMYL ni firma editorial humana.",
+        "method": "Revalidación 2026-12-10 tras la segunda verificación de cierre de Codex (C8-01–C8-07): inspección de la imagen existente contra el brief revisado; sin regenerar. No es cumplimiento YMYL ni firma editorial humana.",
         "note": "Persona en reposo con documento de licencia y calendario sin fechas ni números; no promete pago universal ni muestra texto/datos fabricados. El mensaje visual no cambia con las correcciones normativas de la verificación de cierre."
       }
     },
@@ -2357,6 +2357,39 @@
       "slug": "licencia-medica-desde-que-dia-pagan",
       "styleVersion": "monedario-editorial-v5",
       "sourceContentHash": "c2172c3ae115d7dd82f285f5fb8531a57ab4b853d8e2b457f2583bff640ad9cb",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender inicio, monto y estado del subsidio durante una licencia.\nEditorial promise: Separar duración autorizada, cobertura y entidad pagadora para revisar el caso.\nVisual message: El descanso y el seguimiento administrativo conviven sin prometer un pago universal.\nScene: A person recovering at home sits comfortably with a light blanket, reviewing a medical leave document next to an unnumbered calendar. Their posture is restful, not helpless. A small health mark on the document supplies context, while one hand follows the calendar sequence without highlighted exact dates.\nEssential elements: Reposo doméstico; Licencia autorizada por revisar; Calendario sin fechas.\nAvoid these interpretations: Toda licencia paga desde el primer día; El subsidio equivale siempre al sueldo completo; La ilustración diagnostica una enfermedad.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "3286c80f2fa32fb350607e153db396840e1290df77d9b92c3c95add9c6ad8eae",
+      "source": {
+        "path": "scripts/hero-images/sources/licencia-medica-desde-que-dia-pagan.webp",
+        "hash": "36c771a8c9d0f290473d54db2d93d0c165cb6dec347fb76699d750d3b81d33e8"
+      },
+      "asset": {
+        "path": "public/images/hero/licencia-medica-desde-que-dia-pagan.avif",
+        "hash": "569f0279ef46ad5621f8649b301bd75761ed5103c794e87260ce623248c7a693"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5-extension/originals/licencia-medica-desde-que-dia-pagan-a98825ae43ad771d.png",
+        "hash": "a98825ae43ad771d3769ae9af22e5aa2451e43f84fed70149d77d494fda09640"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-12-10",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Revalidación 2026-12-10 tras la verificación de cierre de Codex (C7-01–C7-06): inspección de la imagen existente contra el brief revisado; sin regenerar. No es cumplimiento YMYL ni firma editorial humana.",
+        "note": "Persona en reposo con documento de licencia y calendario sin fechas ni números; no promete pago universal ni muestra texto/datos fabricados. El mensaje visual no cambia con las correcciones normativas de la verificación de cierre."
+      }
+    },
+    {
+      "slug": "licencia-medica-desde-que-dia-pagan",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "573eb37f50e7cc3a02f27aed8f8f4a019bc6115fec7903979e8d1835d67ae690",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender inicio, monto y estado del subsidio durante una licencia.\nEditorial promise: Separar duración autorizada, cobertura y entidad pagadora para revisar el caso.\nVisual message: El descanso y el seguimiento administrativo conviven sin prometer un pago universal.\nScene: A person recovering at home sits comfortably with a light blanket, reviewing a medical leave document next to an unnumbered calendar. Their posture is restful, not helpless. A small health mark on the document supplies context, while one hand follows the calendar sequence without highlighted exact dates.\nEssential elements: Reposo doméstico; Licencia autorizada por revisar; Calendario sin fechas.\nAvoid these interpretations: Toda licencia paga desde el primer día; El subsidio equivale siempre al sueldo completo; La ilustración diagnostica una enfermedad.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "3286c80f2fa32fb350607e153db396840e1290df77d9b92c3c95add9c6ad8eae",
       "source": {

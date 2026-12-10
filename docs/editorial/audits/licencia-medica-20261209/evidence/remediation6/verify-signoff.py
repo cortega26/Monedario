@@ -187,24 +187,21 @@ if rc != 0:
     fail(f"no se pudo leer {report_file} en la SHA revisada")
 if audited not in report_text:
     fail(f"{report_file} no menciona la SHA auditada {audited}")
-verdict_lines = [
-    line
-    for line in report_text.splitlines()
-    if "veredicto" in line.lower() or "verdict" in line.lower()
-]
-if not verdict_lines:
-    fail(f"{report_file} no declara un veredicto")
-pass_line = any(
-    re.search(r"\bpass\b", line, re.IGNORECASE)
-    and not re.search(
-        r"\b(conditional|fail|rechaz\w*|no\s+hay\s+pass|sin\s+pass)\b",
-        line,
-        re.IGNORECASE,
-    )
-    for line in verdict_lines
+verdict_re = re.compile(
+    r"^\s*#?\s*Veredicto(?:\s+de\s+cierre)?\s*[·:\-]\s*`?(PASS|CONDITIONAL|FAIL)\b",
+    re.IGNORECASE,
 )
-if not pass_line:
-    fail(f"{report_file} no declara PASS en su veredicto")
+verdicts = []
+for line in report_text.splitlines():
+    cleaned = line.replace("*", "").replace("_", "").strip()
+    match = verdict_re.match(cleaned)
+    if match:
+        verdicts.append(match.group(1).upper())
+if len(verdicts) != 1 or verdicts[0] != "PASS":
+    fail(
+        f"{report_file} debe declarar un único veredicto PASS; "
+        f"veredictos encontrados: {verdicts or '(ninguno)'}"
+    )
 
 rc, changed = git("diff", "--name-only", sha, "HEAD")
 if rc != 0:

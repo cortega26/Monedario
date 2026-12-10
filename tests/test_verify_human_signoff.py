@@ -262,7 +262,7 @@ def test_rejects_conditional_report_despite_json_pass(fixture_repo) -> None:
         audited,
         f"# Veredicto de cierre · `CONDITIONAL`\n\nSHA auditado: {audited}\n",
     )
-    assert_rejected(repo, make_signoff(repo, audited, reviewed), "no declara PASS")
+    assert_rejected(repo, make_signoff(repo, audited, reviewed), "veredicto PASS")
 
 
 def test_rejects_report_without_audited_sha(fixture_repo) -> None:
@@ -277,3 +277,27 @@ def test_rejects_report_without_audited_sha(fixture_repo) -> None:
         make_signoff(repo, audited, reviewed),
         "no menciona la SHA auditada",
     )
+
+
+def test_rejects_multiple_verdict_lines(fixture_repo) -> None:
+    repo, audited, _reviewed, _signoff = fixture_repo
+    reviewed = new_review_commit(
+        repo,
+        audited,
+        (
+            "# Veredicto de cierre · `CONDITIONAL`\n\n"
+            f"SHA auditado: {audited}\n\n"
+            "Veredicto requerido: PASS\n"
+        ),
+    )
+    assert_rejected(repo, make_signoff(repo, audited, reviewed), "veredicto PASS")
+
+
+def test_rejects_negated_pass_verdict(fixture_repo) -> None:
+    repo, audited, _reviewed, _signoff = fixture_repo
+    reviewed = new_review_commit(
+        repo,
+        audited,
+        f"# Veredicto de cierre · no PASS\n\nSHA auditado: {audited}\n",
+    )
+    assert_rejected(repo, make_signoff(repo, audited, reviewed), "veredicto PASS")

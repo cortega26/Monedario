@@ -97,12 +97,12 @@ const faqAnswer = (article: string, question: string): string => {
   if (!block) throw new Error(`falta la FAQ «${question}»`);
   return block.slice(question.length).trim();
 };
-function matrixRows(matrix: string): Map<string, string> {
-  const out = new Map<string, string>();
+function matrixCells(matrix: string): Map<string, string[]> {
+  const out = new Map<string, string[]>();
   for (const row of matrix.split("\n")) {
     if (!row.startsWith("| CC-")) continue;
     const cells = row.split("|").map(c => c.trim());
-    if (cells[1]) out.set(cells[1], cells.slice(1).join(" | "));
+    if (cells[1]) out.set(cells[1], cells);
   }
   return out;
 }
@@ -147,6 +147,7 @@ const S = {
 };
 const D = LICENCIA_MEDICA_DEADLINES;
 const plazoIsapre = `${D.isapreReclamo.cantidad} ${D.isapreReclamo.unidad} desde ${D.isapreReclamo.inicio}`;
+const plazoReposicion = `${D.isapreReposicion.cantidad} ${D.isapreReposicion.unidad} desde ${D.isapreReposicion.inicio}`;
 const plazoResolucion = `${D.isapreResolucion.cantidad} ${D.isapreResolucion.unidad} desde ${D.isapreResolucion.inicio}`;
 const plazoSuseso = `${D.susesoReclamo.cantidad} ${D.susesoReclamo.unidad} desde ${D.susesoReclamo.inicio}`;
 const plazoCobro = `${D.cobro.cantidad} ${D.cobro.unidad} desde ${D.cobro.inicio}`;
@@ -182,7 +183,10 @@ const RULES: Record<string, Rule> = {
     const dia4 = res(ctx, "licencia-corta-privado-dia-4");
     const continuacion = res(ctx, "licencia-continuacion-posible-dia-1");
     const all = [isapre, paso3, apelar.descripcion, apelar.pasos[2] ?? "", dia4.pasos[2] ?? "", continuacion.pasos[2] ?? "", ctx.registryFixed].join("\n");
-    const hasDeadline = (t: string) => contains(t, plazoIsapre) && contains(t, LM.isapre.domicilio);
+    const hasDeadline = (t: string) =>
+      contains(t, plazoIsapre) &&
+      contains(t, plazoReposicion) &&
+      contains(t, LM.isapre.domicilio);
     return [
       ...bad(hasDeadline(isapre), "ISAPRE_DIES_A_QUO", "artículo, viñeta Isapre"),
       ...bad(hasDeadline(paso3), "ISAPRE_DIES_A_QUO", "artículo, paso 3"),
@@ -227,6 +231,15 @@ const RULES: Record<string, Rule> = {
       ...bad(contains(paso4, "haya resuelto todas las reposiciones presentadas") && contains(paso4, "Sin ese pronunciamiento de la COMPIN, la SUSESO no la admite"), "SUSESO_GATE", "artículo, paso 4"),
       ...bad(contains(apelar.descripcion, "resueltas todas las reposiciones presentadas") && contains(apelar.pasos[3] ?? "", "haya resuelto todas las reposiciones"), "SUSESO_GATE", "asistente licencia-apelar"),
       ...bad(!/reposición[^.\n]*\)\s*o reclamo ante la SUSESO/.test(ctx.article), "SUSESO_GATE", "la SUSESO presentada como alternativa a la reposición"),
+    ];
+  },
+  // C8-02 · una discrepancia de cálculo no exige agotar la COMPIN cuando paga una CCAF
+  SUSESO_CALCULO: ctx => {
+    const paso = res(ctx, "licencia-continuacion-posible-dia-1").pasos[2] ?? "";
+    const reclamo = line(sec(ctx, S.plazos), "- **Reclamación general ante la SUSESO:**");
+    return [
+      ...bad(contains(paso, LM.suseso.calculo) && !contains(paso, "reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN"), "SUSESO_CALCULO", "asistente continuación, paso 3"),
+      ...bad(contains(reclamo, "Caja de Compensación") && contains(reclamo, "entidad pagadora"), "SUSESO_CALCULO", "artículo, viñeta SUSESO"),
     ];
   },
   // P2 · CC-08: condiciones de admisibilidad completas
@@ -310,7 +323,7 @@ const RULES: Record<string, Rule> = {
     return [
       ...bad(contains(f, "en su defecto, la pactada en el contrato de trabajo"), "AFC_BASE", "artículo: falta la base contractual supletoria"),
       ...bad(contains(f, "en conjunto") && contains(f, "90 UF reajustables") && contains(f, "135,2 UF"), "AFC_BASE", "artículo: faltan período conjunto o tope vigente"),
-      ...bad(contains(ctx.registryFixed, "en su defecto, la pactada en el contrato de trabajo") && contains(ctx.registryFixed, "en conjunto"), "AFC_BASE", "registro de correcciones"),
+      ...bad(contains(ctx.registryFixed, "en su defecto, la pactada en el contrato de trabajo") && contains(ctx.registryFixed, "en conjunto") && contains(ctx.registryFixed, "90 UF reajustables") && contains(ctx.registryFixed, "135,2 UF"), "AFC_BASE", "registro de correcciones"),
     ];
   },
   // LM-04 · CC-02: mismo cuadro clínico
@@ -333,6 +346,7 @@ const RULES: Record<string, Rule> = {
     return [
       ...bad(contains(answer, "mismo cuadro clínico"), "ARTICLE_LEAD_CUADRO", "articleLead.answer no usa el cuadro clínico"),
       ...bad(contains(answer, "sin solución de continuidad"), "ARTICLE_LEAD_CUADRO", "articleLead.answer no exige continuidad"),
+      ...bad(contains(answer, "trabajadores dependientes") && contains(answer, "subsidios por incapacidad laboral"), "ARTICLE_LEAD_CUADRO", "articleLead.answer no delimita la base"),
       ...bad(!/mismo diagnóstico|idéntico diagnóstico|diagnóstico idéntico/.test(plain(answer)), "ARTICLE_LEAD_CUADRO", "articleLead.answer exige un diagnóstico idéntico"),
       ...bad(contains(covers, "mismo cuadro clínico"), "ARTICLE_LEAD_CUADRO", "covers perdió la expresión correcta"),
     ];
@@ -352,10 +366,20 @@ const RULES: Record<string, Rule> = {
   FORMULA_SUBSIDIOS: ctx => {
     const d4 = res(ctx, "licencia-corta-privado-dia-4").descripcion;
     const d1 = res(ctx, "licencia-larga-privado-dia-1").descripcion;
+    const faq = faqAnswer(ctx.article, "¿La fórmula incluye los subsidios por incapacidad laboral que recibí antes?");
     return [
       ...bad([d4, d1].every(d => contains(d, "subsidio por incapacidad laboral o de ambos") && contains(d, "devengados") && contains(d, "subsidio de cesantía se exceptúa de la base")), "FORMULA_SUBSIDIOS", "asistente"),
       ...bad(contains(sec(ctx, S.formula), "subsidio de cesantía se exceptúa de la base"), "FORMULA_SUBSIDIOS", "artículo"),
+      ...bad(contains(faq, "del subsidio por incapacidad laboral o de ambos") && contains(faq, "subsidio de cesantía se exceptúa"), "FORMULA_SUBSIDIOS", "FAQ"),
       ...bad(contains(ctx.registryFixed, "subsidio por incapacidad laboral o de ambos") && contains(ctx.registryFixed, "subsidio de cesantía se exceptúa de la base") && contains(ctx.registryFixed, "devengados"), "FORMULA_SUBSIDIOS", "registro"),
+    ];
+  },
+  // C8-04 · la fórmula se delimita a dependientes; independientes tienen reglas propias
+  FORMULA_AMBITO: ctx => {
+    const faq = faqAnswer(ctx.article, "¿La fórmula incluye los subsidios por incapacidad laboral que recibí antes?");
+    return [
+      ...bad(contains(faq, "Para trabajadores dependientes") && contains(faq, "independiente"), "FORMULA_AMBITO", "FAQ de la fórmula"),
+      ...bad(contains(ctx.registryFixed, "Para trabajadores dependientes") && contains(ctx.registryFixed, "independientes tienen reglas propias"), "FORMULA_AMBITO", "registro de correcciones"),
     ];
   },
   // P6 · CC-03: la fórmula abreviada conserva la exclusión del art. 10
@@ -374,8 +398,8 @@ const RULES: Record<string, Rule> = {
     const d1 = res(ctx, "licencia-larga-privado-dia-1").descripcion;
     const wizard = [d4, d1].join("\n");
     return [
-      ...bad(/÷\s*30|dividido por 30/.test(plain(f)) && !/÷\s*90|dividido por 90/.test(plain(f)), "FORMULA_DIVISOR", "artículo"),
-      ...bad(/dividido por 30/.test(plain(wizard)) && !/dividido por 90/.test(plain(wizard)), "FORMULA_DIVISOR", "asistente"),
+      ...bad(/÷\s*30|dividido por 30/.test(plain(f)) && !/÷\s*(?:60|90)|dividido por (?:60|90)/.test(plain(f)), "FORMULA_DIVISOR", "artículo"),
+      ...bad(/dividido por 30/.test(plain(wizard)) && !/dividido por (?:60|90)/.test(plain(wizard)), "FORMULA_DIVISOR", "asistente"),
       ...bad(contains(ctx.registryFixed, "dividido por 30") && !contains(ctx.registryFixed, "dividido por 90"), "FORMULA_DIVISOR", "registro"),
     ];
   },
@@ -383,11 +407,13 @@ const RULES: Record<string, Rule> = {
   CARENCIA_FAQ: ctx => {
     const corta = faqAnswer(ctx.article, "¿Si mi licencia es corta, siempre me pagan desde el día 1?");
     const largaFaq = faqAnswer(ctx.article, "¿Qué pasa si mi licencia de 11 días o más continúa una de 10 días o menos?");
+    const empleador = faqAnswer(ctx.article, "¿Mi empleador me paga los días de licencia?");
     const larga = res(ctx, "licencia-larga-privado-dia-1");
     return [
-      ...bad(contains(corta, "sin solución de continuidad") && contains(corta, "sus días se suman") && !contains(corta, "no se suman") && contains(corta, "reliquidar"), "CARENCIA_FAQ", "FAQ de licencia corta"),
+      ...bad(contains(corta, "sin solución de continuidad") && contains(corta, "sus días se suman") && !contains(corta, "no se suman") && contains(corta, "reliquidar") && contains(corta, "si se pagó con carencia"), "CARENCIA_FAQ", "FAQ de licencia corta"),
       ...bad(contains(largaFaq, "reliquidar") && contains(largaFaq, "mismo cuadro clínico"), "CARENCIA_FAQ", "FAQ de continuación larga"),
-      ...bad(contains(larga.descripcion, "reliquidar") && contains(larga.descripcion, "continúa"), "CARENCIA_FAQ", "asistente licencia-larga"),
+      ...bad(contains(empleador, "que no sea continuación") && contains(empleador, "si la licencia corta es continuación"), "CARENCIA_FAQ", "FAQ del empleador"),
+      ...bad(contains(larga.descripcion, "reliquidar") && contains(larga.descripcion, "continúa") && contains(larga.descripcion, "si se pagó con carencia"), "CARENCIA_FAQ", "asistente licencia-larga"),
       ...bad(contains(ctx.wizardPage, "reliquidar") && contains(ctx.wizardPage, "suman"), "CARENCIA_FAQ", "explicación estática del asistente"),
     ];
   },
@@ -396,7 +422,7 @@ const RULES: Record<string, Rule> = {
     const body = ctx.article.split(/\n---\n/).slice(1).join("\n---\n");
     return [
       ...bad(contains(body, LM.scope.instruccion), "SCOPE", "artículo: falta la instrucción de alcance"),
-      ...bad(contains(frontmatter(ctx.article), "origen común") && contains(frontmatter(ctx.article), "maternidad"), "SCOPE", "articleLead: falta el límite de alcance"),
+      ...bad(contains(frontmatter(ctx.article), "origen común") && contains(frontmatter(ctx.article), "maternidad") && contains(frontmatter(ctx.article), "accidentes del trabajo") && contains(frontmatter(ctx.article), "sector público"), "SCOPE", "articleLead: falta el límite de alcance"),
       ...bad(contains(ctx.wizardPage, "origen común") && contains(ctx.wizardPage, "maternidad"), "SCOPE", "página del asistente: falta el alcance"),
     ];
   },
@@ -421,17 +447,19 @@ const RULES: Record<string, Rule> = {
   ],
   // Matriz canónica: cada claim proyecta regla, ámbito, condiciones, excepciones y plazos
   MATRIZ: ctx => {
-    const rows = matrixRows(ctx.matrix);
+    const cellsById = matrixCells(ctx.matrix);
     const issues: string[] = [];
     for (const claim of LICENCIA_MEDICA_CLAIMS) {
-      const row = rows.get(claim.id);
-      if (!row) {
+      const cells = cellsById.get(claim.id);
+      if (!cells) {
         issues.push(`MATRIZ: falta la fila ${claim.id}`);
         continue;
       }
+      const row = cells.join(" | ");
+      const sourceCell = cells[6] ?? "";
       if (!contains(row, claim.regla)) issues.push(`MATRIZ: ${claim.id} no contiene la regla canónica`);
       if (!contains(row, claim.ambito)) issues.push(`MATRIZ: ${claim.id} no contiene el ámbito`);
-      if (!contains(row, claim.fuente)) issues.push(`MATRIZ: ${claim.id} no contiene la fuente primaria canónica`);
+      if (!contains(sourceCell, claim.fuente)) issues.push(`MATRIZ: ${claim.id} no contiene la fuente primaria canónica en su columna`);
       for (const c of claim.condiciones) if (!contains(row, c)) issues.push(`MATRIZ: ${claim.id} no contiene la condición «${c}»`);
       for (const e of claim.excepciones) if (!contains(row, e)) issues.push(`MATRIZ: ${claim.id} no contiene la excepción «${e}»`);
       for (const p of claim.plazos) {
@@ -500,6 +528,16 @@ const MUTATIONS: { name: string; expect: string; apply: (c: Ctx) => void }[] = [
   { name: "23 el registro omite la autorización posterior del cobro", expect: "COBRO_ANCLA", apply: c => { c.registryFixed = c.registryFixed.replace("desde su término o desde su autorización si esta fue posterior", "desde su término"); } },
   { name: "24 se elimina la exclusión del subsidio de cesantía", expect: "FORMULA_SUBSIDIOS", apply: c => { c.article = c.article.replace(" El subsidio de cesantía se exceptúa de la base de cálculo (art. 8).", ""); } },
   { name: "25 la matriz vuelve a limitar la Isapre a dependientes", expect: "MATRIZ", apply: c => { c.matrix = c.matrix.replace("Trabajadores dependientes e independientes afiliados a Isapre.", "Trabajadores dependientes afiliados a Isapre."); } },
+  // Cobertura de la segunda verificación de cierre (C8-01–C8-07)
+  { name: "26 la continuación vuelve a exigir agotar la COMPIN para un cálculo", expect: "SUSESO_CALCULO", apply: c => { mutResult(c, "licencia-continuacion-posible-dia-1", r => { r.pasos[2] = "Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas."; }); } },
+  { name: "27 la FAQ del empleador vuelve a negar la continuidad", expect: "CARENCIA_FAQ", apply: c => { c.article = c.article.replace("En una licencia de 10 días o menos que no sea continuación de otra por el mismo cuadro clínico", "En una licencia de 10 días o menos"); } },
+  { name: "28 el lead omite la delimitación a dependientes", expect: "ARTICLE_LEAD_CUADRO", apply: c => { c.article = c.article.replace("Para trabajadores dependientes, el monto se calcula", "El monto se calcula"); } },
+  { name: "29 la FAQ omite la delimitación a dependientes", expect: "FORMULA_AMBITO", apply: c => { c.article = c.article.replace("Para trabajadores dependientes, sí. La base es", "Sí. La base es"); } },
+  { name: "30 la reposición se cuenta desde la dictación de la resolución", expect: "ISAPRE_DIES_A_QUO", apply: c => { c.article = mutLine(c.article, "- **Isapre:**", "notificación de la resolución de la COMPIN", "dictación de la resolución de la COMPIN"); } },
+  { name: "31 el lead elimina la exclusión de accidentes del trabajo", expect: "SCOPE", apply: c => { c.article = c.article.replace("maternidad, accidentes del trabajo y sector público", "maternidad y sector público"); } },
+  { name: "32 la FAQ incluye el subsidio de cesantía en la base", expect: "FORMULA_SUBSIDIOS", apply: c => { c.article = c.article.replace("La base es el promedio de la remuneración mensual neta, del subsidio por incapacidad laboral o de ambos", "La base es el promedio de la remuneración mensual neta, del subsidio o de ambos"); } },
+  { name: "33 la fuente de la matriz se desplaza a otra columna", expect: "MATRIZ", apply: c => { c.matrix = c.matrix.replace("| D.S. 3/1984 arts. 39 y 40; Compendio L.II T.IV §§2-3; Ley 19.880 arts. 25 y 59; ChileAtiende 682. |", "| — |").replace("Procede contra el rechazo, la modificación o la reducción de la licencia.", "Procede contra el rechazo, la modificación o la reducción de la licencia. D.S. 3/1984 arts. 39 y 40; Compendio L.II T.IV §§2-3; Ley 19.880 arts. 25 y 59; ChileAtiende 682."); } },
+  { name: "34 el asistente divide por 60 después de promediar", expect: "FORMULA_DIVISOR", apply: c => { mutResult(c, "licencia-corta-privado-dia-4", r => { r.descripcion = r.descripcion.replace("dividido por 30", "dividido por 60"); }); } },
 ];
 
 const EVIDENCE = "docs/editorial/audits/licencia-medica-20261209/evidence";
@@ -512,6 +550,7 @@ const EXPECTED_SOURCE_FILES: Record<string, string[]> = {
   "CC-03": [
     `${EVIDENCE}/remediation6/sources/L3T1-3-excerpt-3.2.txt`,
     `${EVIDENCE}/remediation7/sources/dfl44-art10.txt`,
+    `${EVIDENCE}/remediation7/sources/dfl44-art8.txt`,
   ],
   "CC-04": [
     `${EVIDENCE}/remediation7/sources/ley19728-arts5-10.txt`,
@@ -532,6 +571,7 @@ const EXPECTED_SOURCE_FILES: Record<string, string[]> = {
   "CC-10": [
     `${EVIDENCE}/remediation6/sources/L2T4-4.txt`,
     `${EVIDENCE}/remediation6/sources/L3T1-9.txt`,
+    `${EVIDENCE}/remediation7/sources/compendio-l3t1-8-circular.txt`,
   ],
   "CC-11": [
     `${EVIDENCE}/remediation6/sources/DS3-art40.txt`,

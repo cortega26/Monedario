@@ -36,7 +36,7 @@ Salida adjunta: `verify-evidence.out.txt`.
 ## evidence/remediation6 y remediation7
 
 - `remediation6/SHA256SUMS.txt`: **13/13** archivos de `sources/` verificados, incluido `Dictamen-34891-2016.txt` (hash `1a0b6c58…`).
-- `remediation7/SHA256SUMS.txt`: **5/5** extractos nuevos verificados (D.F.L. 44 arts. 10 y 14, D.S. 3 art. 19, Ley 19.728 arts. 5–10 y topes SP 2026).
+- `remediation7/SHA256SUMS.txt`: **7/7** extractos nuevos verificados (D.F.L. 44 arts. 8, 10 y 14; D.S. 3 art. 19; Ley 19.728 arts. 5–10; topes SP 2026; §8 de la Circular 3.917).
 - No hay archivos de `sources/` fuera de los manifiestos.
 
 ## Nota de método
