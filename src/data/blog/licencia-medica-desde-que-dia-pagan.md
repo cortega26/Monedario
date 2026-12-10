@@ -90,7 +90,7 @@ No se consideran las remuneraciones ocasionales o que correspondan a períodos m
 - Promedio neto: ($660.320 + $701.590 + $742.860) ÷ 3 = $701.590
 - Subsidio diario: $701.590 ÷ 30 = **$23.386 por día** (aproximado)
 
-Con otra AFP el resultado cambia: con estos mismos sueldos va de unos $23.106 a $23.386 por día. Durante la licencia, la entidad pagadora entera tus cotizaciones de pensión y salud. Si tienes contrato indefinido, además descuenta del subsidio tu cotización del seguro de cesantía (0,6% de tu remuneración imponible del mes anterior a la licencia; en el ejemplo, unos $180 por día).
+Con otra AFP el resultado cambia: con estos mismos sueldos va de unos $23.106 a $23.386 por día. Durante la licencia, la entidad pagadora entera tus cotizaciones de pensión y salud. Si tienes contrato indefinido, además descuenta del subsidio tu cotización del seguro de cesantía (0,6% de tu remuneración imponible del mes anterior a la licencia; en el ejemplo, unos $180 por cada día de licencia, incluidos los días sin subsidio). No aplica si trabajas en casa particular ni si ya cotizaste 11 años en ese empleo (Ley N° 19.728, arts. 5, 8 y 9).
 
 **Tope:** no existe un tope propio fijado por SUSESO para el subsidio por enfermedad común. Como la base de cálculo parte de tu remuneración imponible, el límite que opera es el tope imponible que fija cada año la Superintendencia de Pensiones (D.L. N° 3.500, art. 16): lo que ganes por sobre ese tope no se considera. Si tu sueldo supera el tope imponible, el subsidio será menor que tu sueldo líquido habitual.
 
@@ -114,7 +114,7 @@ En términos prácticos: una licencia de 7 días seguida, sin interrupción, de 
 
 - **Fonasa (COMPIN):** puedes presentar un recurso de reposición ante la COMPIN dentro de **5 días hábiles** desde que recibiste la resolución. Si lo rechazan, puedes reclamar ante la Superintendencia de Seguridad Social (SUSESO).
 - **Isapre:** el reclamo se presenta ante la **COMPIN** que corresponda al domicilio que fijaste en tu contrato de salud (no ante la Isapre), dentro de **15 días hábiles** desde que recibiste el pronunciamiento. Contra lo que resuelva la COMPIN puedes apelar ante la SUSESO.
-- En todo caso, el derecho a cobrar el subsidio prescribe a los **6 meses** desde el término de la licencia (si son licencias continuadas, desde el término de la última).
+- En todo caso, el derecho a cobrar el subsidio prescribe a los **6 meses** (corridos) desde el término de cada licencia, o desde su autorización si esta llegó después. Si tienes licencias continuadas, cuenta el plazo **por separado para cada una**. Ese mismo plazo de 6 meses rige para reclamar ante la SUSESO contra lo que resolvió la COMPIN (D.F.L. N° 1 de 2005, de Salud, art. 155; SUSESO, Circular N° 3.917 de 2026).
 
 ## Qué hacer si no te pagan o te rechazan
 
@@ -122,7 +122,7 @@ Recibir un rechazo no es el fin del proceso: es el inicio de la etapa de reclama
 
 1. **Lee la resolución completa.** La causal exacta del rechazo determina qué puedes impugnar y con qué documentos.
 2. **Reúne antecedentes clínicos y administrativos.** Informes médicos, exámenes, historial de consultas, certificados del médico tratante.
-3. **Presenta el reclamo ante el organismo que corresponde y dentro del plazo:** si estás en Fonasa, recurso de reposición ante la COMPIN (5 días hábiles) o reclamo ante la SUSESO; si estás en Isapre, reclamo ante la COMPIN de tu domicilio (15 días hábiles). Pide un comprobante con folio y fecha.
+3. **Presenta el reclamo ante el organismo que corresponde y dentro del plazo:** si estás en Fonasa, recurso de reposición ante la COMPIN (5 días hábiles); si estás en Isapre, reclamo ante la COMPIN de tu domicilio (15 días hábiles). Pide un comprobante con folio y fecha.
 4. **Si no prospera, apela ante la SUSESO**, con antecedentes nuevos que justifiquen el reposo.
 
 Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la apelación si el caso sube de nivel. Un expediente bien documentado es tu mejor argumento.
@@ -140,7 +140,7 @@ Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la ape
 
 - **Apelar fuera de plazo** por no revisar la fecha de notificación de la resolución. El plazo corre desde la notificación, no desde que tú la lees.
 - **Enviar solo parte de los respaldos médicos.** Una apelación incompleta suele resolverse negativamente.
-- **Confundir "observación" con "rechazo definitivo".** Una observación puede resolverse con documentación adicional sin llegar a rechazo.
+- **Confundir una licencia "pendiente de resolución" o devuelta por datos incompletos con un rechazo definitivo.** En esos casos la licencia aún no está resuelta: completa los antecedentes que te pidan (D.S. N° 3 de 1984, arts. 13 y 24).
 - **No verificar continuidad de cotizaciones** cuando el caso involucra trabajadores independientes.
 - **Asumir que el subsidio equivale a tu sueldo bruto.** Se calcula sobre la remuneración neta y, si tu sueldo supera el tope imponible, el resultado será menor de lo esperado.
 
@@ -156,7 +156,7 @@ En el canal oficial de tu entidad pagadora: la página web de tu Isapre si está
 
 ### ¿Qué hago si mi ingreso mensual quedó muy afectado?
 
-Si la licencia se suma a un término de contrato, revisa en paralelo la guía de [finiquito e indemnizaciones](/posts/finiquito-e-indemnizaciones-en-chile/) y evalúa el acceso al [seguro de cesantía](/posts/seguro-de-cesantia/) si corresponde. Son trámites distintos que se pueden activar al mismo tiempo.
+Si la licencia se suma a un término de contrato, revisa en paralelo la guía de [finiquito e indemnizaciones](/posts/finiquito-e-indemnizaciones-en-chile/). Si la licencia empezó antes del término del contrato, el subsidio se sigue pagando hasta que termine la licencia (D.F.L. N° 44 de 1978, art. 15). Para el [seguro de cesantía](/posts/seguro-de-cesantia/), confirma con la AFC desde cuándo puedes solicitarlo en tu caso.
 
 ### ¿Mi empleador me paga los días de licencia?
 

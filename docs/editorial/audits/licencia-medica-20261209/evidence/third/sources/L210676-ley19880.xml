@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Not Allowed</title>
+    <link rel="stylesheet" href="https://www.bcn.cl/static/css/bootstrap@5.3.3/bootstrap.min.css">
+    <link rel="stylesheet" href="https://kit.fontawesome.com/e1cb881e61.css" crossorigin="anonymous">
+</head>
+<body>
+<div class='container'>
+    <div class="alert alert-info mt-5">
+        <h3>
+            <i class="fa fa-info-circle fa-2x " aria-hidden="true"></i>
+            API con autenticación mediante API-KEY
+        </h3>
+
+        <p>Informamos a nuestros usuarios que se ha implementado
+            una API que reemplazará el acceso actual
+            a los servicios web del sistema <strong>Ley Chile</strong>.
+            Esta nueva versión requiere el uso de una <strong>API-KEY</strong>, la cual incluye
+            límites de uso para garantizar un acceso seguro y eficiente.
+        </p>
+        <p>
+            Para mantenerse informado sobre los detalles técnicos, le recomendamos
+            <strong>solicitar su API-KEY</strong>.
+            De esta forma, utilizar este servicio y podrá recibir notificaciones.
+        </p>
+        <p>Agradecemos su comprensión y colaboración en este proceso de mejora.</p>
+        <p class="text-end">
+            <a href="https://www.bcn.cl/leychile/consulta/legislacion_abierta_web_service" class="btn btn-danger">
+                Infórmese aquí
+                <i class="fa fa-key" aria-hidden="true"></i>
+            </a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

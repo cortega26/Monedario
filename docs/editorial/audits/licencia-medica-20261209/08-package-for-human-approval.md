@@ -12,6 +12,14 @@ Fecha: 2026-12-09 · PR: #857 (borrador) · Estado: **PENDIENTE DE FIRMA HUMANA*
 
 La independencia de ambas auditorías es **de sesión**, misma familia de modelo (Anthropic) que el redactor. Quedan registradas en `03-report.md` y `07-delta-reaudit.md`, con extractos literales verificados por código en `evidence/`.
 
+## Ronda 3 (HEAD 840e6a45) y remediación
+| Ronda | Auditor | Commit auditado | Veredicto | Resultado |
+|---|---|---|---|---|
+| 3 | `claude-opus-5-5` (sesión fresca; misma familia: Codex/OpenAI falló por límite de uso hasta 2026-12-10 08:56) | `840e6a45` | CONDITIONAL | 0 altos, 2 medios (T1 prescripción de licencias continuadas contraria a la Circular SUSESO 3.917/2026; T3 SUSESO como alternativa a la reposición), 4 bajos (T2, T4, T5, T6) y D15–D17 del paquete. Verificado OK: base neta sin seguro de cesantía, ejemplo $23.386, plazos |
+| Remediación 3 (redactor) | — | ver HEAD del PR | — | T1–T6 y D15–D17 aplicados (T1 verificado literalmente contra la Circular: «se cuenta de manera individual desde la fecha de término de cada una») |
+
+**Estado:** la ronda 3 NO fue favorable, y la remediación 3 no ha pasado por una cuarta auditoría. Por eso este paquete **no está listo para firma**: se requiere una pasada delta sobre T1–T6 (idealmente de otra familia de modelo) o revisión humana directa de ese diff. La evidencia de la ronda 3 omite las fuentes de más de 400 kB (D.F.L. 1/2005, D.L. 3.500, Ley 19.728) para no inflar el repositorio; se re-descargan con `evidence/third/00-fetch-log.txt`.
+
 ## Qué se corrigió (resumen para quien firma)
 - Base de cálculo: remuneración **neta** (imponible menos cotizaciones de pensión y salud e impuesto único); el seguro de cesantía **no** se resta de la base, se descuenta después del subsidio (SUSESO Compendio LM SIL §7.2). Ejemplo: $23.386/día (antes $28.333).
 - Licencias continuadas (continuidad inmediata + mismo diagnóstico), plazos de pronunciamiento (COMPIN 7, Isapre 3 días hábiles), vías y plazos de reclamo (Fonasa 5, Isapre 15 días hábiles ante la COMPIN; prescripción 6 meses), tope (no es de SUSESO), independientes, requisitos y plazos de presentación, FAQ del empleador (acotada al sector privado), wizard (textos y enlaces), `updatedDate`.

@@ -76,6 +76,15 @@ describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () 
     expect(wizard).toContain("chileatiende.gob.cl/fichas/682");
   });
 
+  it("T1-T6 de la tercera auditoría: prescripción por licencia, sin reclamo SUSESO como alternativa a la reposición", () => {
+    expect(article).not.toContain("desde el término de la última");
+    expect(article).toContain("por separado para cada una");
+    expect(article).not.toMatch(/\(5 días hábiles\) o reclamo ante la SUSESO/);
+    expect(article).toContain("casa particular");
+    expect(article).not.toContain("Son trámites distintos que se pueden activar al mismo tiempo");
+    expect(article).not.toContain('Confundir "observación"');
+  });
+
   it("la corrección está registrada", () => {
     const registry = JSON.parse(readFileSync("src/data/correcciones.json", "utf8")) as {
       corrections: { id: string }[];

@@ -1,0 +1,62 @@
+== 1. Ejemplo del artículo (AFP Uno + Fonasa = 17,46 %; AFC fuera de la base) ==
+descuento base %: 17.46
+  sep-2026: imponible 800000 -> neto 660320.0000 (redondeado 660320)
+  oct-2026: imponible 850000 -> neto 701590.0000 (redondeado 701590)
+  nov-2026: imponible 900000 -> neto 742860.0000 (redondeado 742860)
+  promedio neto: 701590.0000
+  subsidio diario exacto: 23386.33333333333333333333333  redondeado: 23386
+  articulo dice: 660320 / 701590 / 742860 / 701590 / 23386
+  coincide: True
+
+== 2. Impuesto único: renta líquida imponible (descuenta también AFC 0,6 %) vs. tramo exento ==
+  Capital: sep-2026 RLI=647680.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=688160.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=728640.0000 exento=True (13,5 UTM=977940.00)
+  Cuprum: sep-2026 RLI=647680.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=688160.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=728640.0000 exento=True (13,5 UTM=977940.00)
+  Habitat: sep-2026 RLI=649040.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=689605.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=730170.0000 exento=True (13,5 UTM=977940.00)
+  Modelo: sep-2026 RLI=654560.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=695470.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=736380.0000 exento=True (13,5 UTM=977940.00)
+  Planvital: sep-2026 RLI=649920.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=690540.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=731160.0000 exento=True (13,5 UTM=977940.00)
+  Provida: sep-2026 RLI=647600.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=688075.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=728550.0000 exento=True (13,5 UTM=977940.00)
+  Uno: sep-2026 RLI=655520.0000 exento=True (13,5 UTM=968233.50); oct-2026 RLI=696490.0000 exento=True (13,5 UTM=974038.50); nov-2026 RLI=737460.0000 exento=True (13,5 UTM=977940.00)
+  RLI máxima (nov, Uno, sin AFC): 742860.0000 <= exento nov: True
+
+== 3. Rango por AFP (AFC fuera de la base, Fonasa) ==
+  Capital   18.44% -> diario 23108.6667 (≈ 23109)
+  Cuprum    18.44% -> diario 23108.6667 (≈ 23109)
+  Habitat   18.27% -> diario 23156.8333 (≈ 23157)
+  Modelo    17.58% -> diario 23352.3333 (≈ 23352)
+  Planvital 18.16% -> diario 23188.0000 (≈ 23188)
+  Provida   18.45% -> diario 23105.8333 (≈ 23106)
+  Uno       17.46% -> diario 23386.3333 (≈ 23386)
+  min: ('Provida', Decimal('23105.83333333333333333333333'))  max: ('Uno', Decimal('23386.33333333333333333333333'))
+  articulo dice: 'de unos $23.106 a $23.386'
+
+== 4. Contraste: si se restara la AFC de la base (criterio rechazado por SUSESO Compendio §7.2) ==
+  diario con AFC en base: 23216.33333333333333333333333  diferencia vs. artículo: -170.00000000000000000000000
+
+== 5. Descuento AFC del subsidio (Ley 19.728 arts. 8 y 10; base = imponible del mes anterior: nov) ==
+  AFC mensual: 5400.0  por día (/30): 180.0
+  diario líquido estimado tras AFC: 23206.33333333333333333333333
+  licencia 7 d: días con subsidio 4, subsidio 93545, AFC descontada 1260 (7 días), neto 92285
+  licencia 12 d: días con subsidio 12, subsidio 280636, AFC descontada 2160 (12 días), neto 278476
+  licencia 30 d: días con subsidio 30, subsidio 701590, AFC descontada 5400 (30 días), neto 696190
+
+== 6. Corrección registrada: ejemplo antiguo $28.333 vs. corregido ==
+  antiguo exacto: 28333.33333333333333333333333  (≈ 28333 )
+  diferencia $/día: 4947.00000000000000000000000  (≈ 4947 )
+  sobreestimación old/new-1 %: 21.15338017930700266537436390
+  1-new/old %: 17.46000000000000000000000000
+
+== 7. Bordes de carencia (D.F.L. 44 art. 14) ==
+  licencia de  1 días -> días subsidiados 0
+  licencia de  3 días -> días subsidiados 0
+  licencia de  4 días -> días subsidiados 1
+  licencia de  9 días -> días subsidiados 6
+  licencia de 10 días -> días subsidiados 7
+  licencia de 11 días -> días subsidiados 11
+  licencia de 12 días -> días subsidiados 12
+
+== 8. Licencias continuadas (FAQ SUSESO 19931/19932; Dictamen 11882-1992) ==
+  (7, 5): contiguas y mismo diagnóstico -> 12; separadas -> 6
+  (3, 8): contiguas y mismo diagnóstico -> 11; separadas -> 5
+  (5, 5): contiguas y mismo diagnóstico -> 7; separadas -> 4
+  (10, 1): contiguas y mismo diagnóstico -> 11; separadas -> 7
+  (4, 3, 4): contiguas y mismo diagnóstico -> 11; separadas -> 2

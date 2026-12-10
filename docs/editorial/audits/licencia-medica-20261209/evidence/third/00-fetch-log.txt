@@ -1,0 +1,47 @@
+mié 09 dic 2026 20:24:16 UTC
+200 31818 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252 -> L4252-dfl44.xml
+200 82502 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7281 -> L7281-ds3.xml
+200 376832 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=184979 -> L184979-ley19728.xml
+200 677376 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=249177 -> L249177-dfl1-2005.xml
+401 1536 text/html; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=210676 -> L210676-ley19880.xml
+200 667825 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=7147 -> L7147-dl3500.xml
+200 99486 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-propertyvalue-568.html -> S1-suseso-568.html
+200 40951 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19931.html -> F19931.html
+200 40351 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19932.html -> F19932.html
+200 40470 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19933.html -> F19933.html
+200 40588 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19935.html -> F19935.html
+200 41356 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19938.html -> F19938.html
+200 40496 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-article-19939.html -> F19939.html
+200 41510 text/html; charset=UTF-8 https://www.suseso.gob.cl/612/w3-article-28803.html -> S3-dictamen-28803.html
+200 73142 text/html https://www.dt.gob.cl/portal/1628/w3-article-95277.html -> S2-dt-95277.html
+200 132243 text/html; charset=utf-8 https://www.chileatiende.gob.cl/fichas/53052 -> S4-ca-53052.html
+200 207882 text/html; charset=utf-8 https://www.chileatiende.gob.cl/fichas/682 -> S5-ca-682.html
+200 48822 text/html https://www.spensiones.cl/portal/institucional/594/w3-article-2810.html -> SP-comisiones.html
+200 8062 text/html https://www.sii.cl/valores_y_fechas/utm/utm2026.htm -> SII-utm2026.html
+200 87857 text/html https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm -> SII-imp2026.html
+200 55699 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768477.html -> C-768477.html
+200 89845 application/pdf https://www.suseso.gob.cl/606/articles-2064_archivo_01.pdf -> C-circ2133.pdf
+401 1536 text/html; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=210676 -> L210676-ley19880.xml (reintento)
+200 46640 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21746 -> L21746.xml
+200 171170 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768461.html -> C-768461.html
+200 50295 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768464.html -> C-768464.html
+200 55368 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768467.html -> C-768467.html
+200 52487 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768468.html -> C-768468.html
+200 51525 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768470.html -> C-768470.html
+200 49319 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768473.html -> C-768473.html
+200 55956 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768479.html -> C-768479.html
+200 55953 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-768481.html -> C-768481.html
+200 1601 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-886215.html -> Circ3917.html
+200 1288 text/html; charset=UTF-8 https://www.suseso.gob.cl/612/w3-propertyvalue-886215.html -> Circ3917b.html
+404 1981 text/html; charset=UTF-8 https://www.suseso.gob.cl/606/w3-propertyvalue-886215.html -> Circ3917b.html
+200 50170 text/html; charset=UTF-8 https://www.suseso.gob.cl/612/w3-article-785798.html -> Circ3917.html
+200 315182 application/pdf https://www.suseso.gob.cl/612/articles-785798_archivo_01.pdf -> Circ3917.pdf
+200 50946 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774925.html -> C-774925.html
+200 55357 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774961.html -> C-774961.html
+200 55947 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774962.html -> C-774962.html
+200 53019 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774963.html -> C-774963.html
+200 62332 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774964.html -> C-774964.html
+200 59283 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774938.html -> C-774938.html
+200 77794 text/html; charset=UTF-8 https://www.suseso.gob.cl/622/w3-propertyvalue-774939.html -> C-774939.html
+200 5119 text/xml; charset=utf-8 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=6903 -> L6903.xml
+200 55211 text/html; charset=UTF-8 https://www.suseso.gob.cl/612/w3-article-692303.html -> S7-692303.html

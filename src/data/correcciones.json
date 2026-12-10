@@ -23,7 +23,7 @@
       "fixed": [
         "El subsidio diario es el promedio de la remuneración neta (imponible menos cotizaciones de pensión y salud e impuesto) de los tres meses calendario anteriores al mes en que empieza la licencia, dividido por 30; la cotización del seguro de cesantía se descuenta después, del subsidio. El ejemplo corregido da unos $23.386 por día (AFP Uno, Fonasa).",
         "La COMPIN tiene 7 días hábiles y la Isapre 3 días hábiles para pronunciarse; las licencias solo se unen si se otorgan inmediatamente a continuación y por el mismo diagnóstico.",
-        "Se distinguen las vías y plazos de reclamo por Fonasa e Isapre, el plazo de prescripción de 6 meses, los requisitos de acceso y los plazos para presentar la licencia.",
+        "Se distinguen las vías y plazos de reclamo por Fonasa e Isapre, el plazo de prescripción de 6 meses contado por cada licencia, los requisitos de acceso y los plazos para presentar la licencia.",
         "Se retira el tope atribuido a SUSESO (opera el tope imponible de la Superintendencia de Pensiones) y se corrigen los enlaces rotos del asistente."
       ],
       "affected": "Personas que usaron el artículo o el asistente para estimar su subsidio, los plazos para presentar la licencia o para reclamar un rechazo. El monto del ejemplo estaba sobreestimado en unos $4.947 por día ($28.333 en vez de $23.386), cerca de un 21 %.",

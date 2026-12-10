@@ -1,0 +1,68 @@
+OK   L4252-dfl44.txt :: Remuneración neta, para la determinación de las bases de cálculo, es la remuneración impon
+OK   L4252-dfl44.txt :: promedio de la remuneración mensual neta, del subsidio, o de ambos, que se hayan devengado
+OK   L4252-dfl44.txt :: Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si 
+OK   L4252-dfl44.txt :: no podrá ser inferior a la trigésima parte del cincuenta por ciento del ingreso mínimo que
+OK   L4252-dfl44.txt :: Los subsidios se pagarán, por lo menos, con la misma periodicidad que la remuneración, sin
+OK   L4252-dfl44.txt :: tales como gratificaciones, bonificaciones o aguinaldos de Navidad o Fiestas Patrias, no s
+OK   L4252-dfl44.txt :: se requiere un mínimo de seis meses de afiliación y de tres meses de cotización dentro de 
+OK   L4252-dfl44.txt :: Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando h
+OK   C-768477.txt :: dentro del concepto de cotización personal del trabajador se deben entender las cotizacion
+OK   C-768477.txt :: la cotización para este Seguro, que es de cargo del trabajador, deberá ser descontada del 
+OK   C-768477.txt :: corresponde descontar del subsidio a que tenga derecho el trabajador, la cotización para e
+OK   C-768477.txt :: en el caso de licencias médicas originalmente rechazadas que se autorizan posteriormente e
+OK   C-768477.txt :: No procederá que las entidades pagadoras de subsidios efectúen la cotización del seguro de
+OK   C-768467.txt :: la cotización personal corresponde a todas aquellas que son de cargo del trabajador para p
+OK   C-768468.txt :: pueden no ser necesariamente los inmediatamente anteriores al inicio de la licencia médica
+OK   C-768470.txt :: En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mism
+OK   C-768479.txt :: Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera 
+OK   C-768479.txt :: el plazo de seis meses para el cobro del respectivo subsidio, debe contabilizarse desde el
+OK   C-774964.txt :: Respecto del caso de licencias médicas continuadas, el plazo para efectuar las reclamacion
+OK   C-774964.txt :: es de 6 meses, contados desde la fecha de término de la respectiva licencia.
+OK   C-774964.txt :: es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo 
+OK   Circ3917-pdf.txt :: Con todo, el plazo de 6 meses indicado en el referido inciso segundo del artículo 155 debe
+OK   C-774962.txt :: El plazo para la presentación del recurso de reposición ante la COMPIN es de 5 días contad
+OK   C-774963.txt :: En todo caso, de la resolución que dicte la COMPIN se puede apelar ante la Superintendenci
+OK   C-768481.txt :: Por regla general, no corresponde autorizar licencias médicas a un trabajador cesante
+OK   L184979-ley19728.txt :: deberá ser retenida y enterada en la Sociedad Administradora, por la respectiva entidad pa
+OK   L184979-ley19728.txt :: el empleador o la entidad pagadora de subsidios deducirán las cotizaciones de cargo del tr
+OK   L184979-ley19728.txt :: Un 0,6% de las remuneraciones imponibles, de cargo del trabajador con contrato de duración
+OK   L184979-ley19728.txt :: Estas cotizaciones deberán enterarse durante un período máximo de once años en cada relaci
+OK   L184979-ley19728.txt :: correspondiente al mes anterior a aquél en que se haya iniciado la licencia médica
+OK   L7281-ds3.txt :: dentro del plazo de dos días hábiles, en el caso de trabajadores del sector privado y tres
+OK   L7281-ds3.txt :: directamente a la Compin o ISAPRE correspondiente, para su autorización dentro de los dos 
+OK   L7281-ds3.txt :: dentro de los 3 días hábiles siguientes a la fecha de recepción por el empleador.
+OK   L7281-ds3.txt :: tendrán un plazo de siete días hábiles para pronunciarse sobre las licencias, el que se co
+OK   L7281-ds3.txt :: el que no podrá exceder de 60 días
+OK   L7281-ds3.txt :: dentro del plazo fatal de tres días hábiles, contados desde la fecha de presentación y rec
+OK   L7281-ds3.txt :: sin que la entidad competente emita el pronunciamiento respectivo sobre la licencia, ésta 
+OK   L7281-ds3.txt :: Es competente para conocer de estos reclamos la Compin correspondiente al domicilio que el
+OK   L7281-ds3.txt :: El plazo para interponer estos reclamos, será de quince días hábiles contados desde la rec
+OK   L7281-ds3.txt :: habilitará a la Compin o a la ISAPRE para rechazarla.
+OK   L7281-ds3.txt :: reducir o ampliar el período de reposo solicitado
+OK   L7281-ds3.txt :: puede o no dar derecho a percibir el subsidio o remuneración que proceda, según el caso.
+OK   C-768479.txt :: El derecho a impetrar el subsidio por incapacidad laboral prescribe en seis meses desde el
+OK   L249177-dfl1-2005.txt :: además con las regidas por la Ley N° 16.744 y con el subsidio de cesantía, el que podrá se
+OK   L249177-dfl1-2005.txt :: a partir del día 1 de julio del año en que se pagaron las cotizaciones y hasta el día 30 d
+OK   L249177-dfl1-2005.txt :: Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia;
+OK   L7147-dl3500.txt :: será determinado mediante resolución de la Superintendencia de Pensiones.
+OK   S1-suseso-568.txt :: Durante los períodos de incapacidad laboral, tienen derecho a la mantención de sus remuner
+OK   S1-suseso-568.txt :: Además, debe descontar del subsidio y enterar en la Administradora de Fondos de Cesantía (
+OK   S1-suseso-568.txt :: remuneración imponible menos las cotizaciones previsionales e impuestos personales
+OK   S1-suseso-568.txt :: Cuando una licencia es otorgada inmediatamente a continuación de otra licencia y por el mi
+OK   S1-suseso-568.txt :: no puede ser inferior a la trigésima parte del 50% del ingreso mínimo para fines no remune
+OK   F19931.txt :: que sumen más de diez días, caso en el cual se debe reliquidar el primer subsidio y pagarl
+OK   F19932.txt :: cuando ha sido extendida sin solución de continuidad, esto es, inmediatamente a continuaci
+OK   F19933.txt :: La entidad empleadora no tiene la obligación de pagar estos tres días, salvo que se haya o
+OK   F19935.txt :: En caso de varias licencias médicas que sean continuadas, el plazo se cuenta desde el térm
+OK   F19938.txt :: Se reclama ante la Superintendencia de Seguridad Social si el organismo involucrado es la 
+OK   F19938.txt :: se debe reclamar ante la COMPIN que corresponda al domicilio señalado por la persona afili
+OK   S2-dt-95277.txt :: no dan derecho al subsidio, ni el empleador está obligado a pagar remuneración por ellos.
+OK   S3-dictamen-28803.txt :: Solo en tal evento y siempre que la suma de ellas exceda de los 10 días de descanso, proce
+OK   S4-ca-53052.txt :: El plazo para apelar es de cinco días hábiles contados desde que recibiste la resolución.
+OK   S4-ca-53052.txt :: Si tu licencia médica fue rechazada, reducida o autorizada sin derecho a subsidio, ingresa
+OK   S4-ca-53052.txt :: no necesitas presentarla a tu empleador, ya que la recibirá automáticamente.
+OK   S5-ca-682.txt :: tienes 15 días hábiles para ingresar un reclamo, contados desde que recibiste la resolució
+OK   SP-comisiones.txt :: Desde el 1 de octubre de 2025, AFP Uno tiene la comisión más baja, de 0,46% de la remunera
+OK   SP-comisiones.txt :: AFP Provida: 1,45%
+
+Total 66; fallos 0

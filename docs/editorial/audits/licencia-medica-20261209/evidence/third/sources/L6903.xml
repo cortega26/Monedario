@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><Norma xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.leychile.cl/esquemas" xsi:schemaLocation="http://www.leychile.cl/esquemas http://www.leychile.cl/esquemas/EsquemaIntercambioNorma-v1-0.xsd" normaId="6903" esTratado="no tratado" fechaVersion="1978-12-04" SchemaVersion="1.0" derogado="no derogado">
+  <Identificador fechaPromulgacion="1978-11-22" fechaPublicacion="1978-12-04">
+    <TiposNumeros>
+      <TipoNumero>
+        <Tipo>Decreto Ley</Tipo>
+        <Numero>2394</Numero>
+      </TipoNumero>
+    </TiposNumeros>
+    <Organismos>
+      <Organismo>MINISTERIO DE DEFENSA NACIONAL</Organismo>
+    </Organismos>
+  </Identificador>
+  <Metadatos>
+    <TituloNorma>MODIFICA LA PLANTA PERMANENTE DE LA SUBSECRETARIA DE
+INVESTIGACIONES, ESTABLECIDA EN EL DECRETO LEY N&#176; 1.487,
+DE 1976</TituloNorma>
+    
+    
+    
+    <IdentificacionFuente>Diario Oficial</IdentificacionFuente>
+    <NumeroFuente>599972</NumeroFuente>
+  </Metadatos>
+  <Encabezado fechaVersion="1978-12-04" derogado="no derogado">
+    <Texto>    MODIFICA LA PLANTA PERMANENTE DE LA SUBSECRETARIA DE INVESTIGACIONES, ESTABLECIDA EN EL DECRETO LEY N&#176; 1.487, DE 1976
+    N&#250;m. 2.394.- Santiago, 22 de Noviembre de 1978.- Visto: lo dispuesto en los decretos leyes Nos. 1 y 128, de 1973; 527, de 1974, y 991, de 1976.
+    La Junta de Gobierno de la Rep&#250;blica de Chile ha acordado dictar el siguiente
+    Decreto ley:</Texto>
+  </Encabezado>
+  <EstructurasFuncionales>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="1978-12-04" derogado="no derogado" idParte="5879695">
+      <Texto>    Art&#237;culo 1&#176;.- Introd&#250;cense las siguientes modificaciones al decreto ley N&#176; 1.487, de 1976:
+    a) En el art&#237;culo 4&#176;., interc&#225;lase en su inciso primero, a continuaci&#243;n de la expresi&#243;n "Empleados Civiles", la siguiente frase: "y de Servicios Generales"; supr&#237;mese en su letra b) el cargo de "Auxiliar de Servicios Generales, grado 15"; reempl&#225;zase en su letra b) el t&#233;rmino "TOTAL 2" por "TOTAL 1"; y agr&#233;gase, a continuaci&#243;n, la siguiente nueva letra c):
+   "c) ESCALAFON DE SERVICIOS GENERALES
+         1 Auxiliar   grado 14
+         4 Auxiliares grado 16
+        ___
+  TOTAL  5
+ El personal de este Escalaf&#243;n, para ascender al empleo inmediatamente superior, deber&#225; permanecer en cada grado el tiempo m&#237;nimo que se indica a continuaci&#243;n:
+     Grado 16  __________________  6  a&#241;os.
+     Grado 14  __________________  3  a&#241;os.".
+ b) Elim&#237;nase en el art&#237;culo 5o., letra b), el cargo grado 15, Auxiliar Servicios Generales.</Texto>
+      <Metadatos>
+        <NombreParte presente="si">1 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="1978-12-04" derogado="no derogado" idParte="5879696">
+      <Texto>    Art&#237;culo 2&#176;.- El mayor gasto fiscal que represente este decreto ley se financiar&#225; con cargo a los mayores rendimientos que produzcan las disposiciones tributarias vigentes.</Texto>
+      <Metadatos>
+        <NombreParte presente="si">2 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="transitorio" tipoParte="Art&#237;culo" fechaVersion="1978-12-04" derogado="no derogado" idParte="5879697">
+      <Texto>    Art&#237;culo transitorio.- Mientras no se provean por la v&#237;a del ascenso las vacantes de los cargos creados en el art&#237;culo 1&#176;., letra c), de este decreto ley, se entender&#225;n creados transitoriamente, el mismo n&#250;mero de empleos en el grado 18, empleos que para los efectos del ascenso, requerir&#225;n de un m&#237;nimo de tres a&#241;os en el grado.</Texto>
+      <Metadatos>
+        <NombreParte presente="si">1 </NombreParte>
+        <TituloParte presente="no">&#160;</TituloParte>
+        
+      </Metadatos>
+    </EstructuraFuncional>
+  </EstructurasFuncionales>
+  <Promulgacion fechaVersion="1978-12-04" derogado="no derogado">
+    <Texto>    Reg&#237;strese en la Contralor&#237;a General de la Rep&#250;blica, publ&#237;quese en el Diario Oficial e ins&#233;rtese en el Bolet&#237;n Oficial de Investigaciones y en la Recopilaci&#243;n Oficial de dicha Contralor&#237;a.- AUGUSTO PINOCHET UGARTE, General de Ej&#233;rcito, Presidente de la Rep&#250;blica.- JOSE T. MERINO CASTRO, Almirante, Comandante en Jefe de la Armada.- CESAR MENDOZA DURAN, General Director de Carabineros.- FERNANDO MATTHEI AUBEL, General del Aire, Comandante en Jefe de la Fuerza A&#233;rea.- C&#233;sar Ra&#250;l Benavides Escobar, Teniente General, Ministro de Defensa Nacional.- Sergio de Castro Spikula, Ministro de Hacienda.
+    Lo que transcribo a US. para su conocimiento.- Federico Chaigneau Cabez&#243;n, Coronel de Ej&#233;rcito, Subsecretario de Investigaciones.</Texto>
+  </Promulgacion>
+  
+</Norma>

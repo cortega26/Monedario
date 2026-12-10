@@ -1,0 +1,13 @@
+
+ Not Allowed
+ API con autenticación mediante API-KEY
+Informamos a nuestros usuarios que se ha implementado
+ una API que reemplazará el acceso actual
+ a los servicios web del sistema Ley Chile.
+ Esta nueva versión requiere el uso de una API-KEY, la cual incluye
+ límites de uso para garantizar un acceso seguro y eficiente.
+ Para mantenerse informado sobre los detalles técnicos, le recomendamos
+ solicitar su API-KEY.
+ De esta forma, utilizar este servicio y podrá recibir notificaciones.
+Agradecemos su comprensión y colaboración en este proceso de mejora.
+ Infórmese aquí

@@ -1,0 +1,16 @@
+OK   art contiene cifras
+OK   art sin $28.333/$23.216
+OK   art sin '(AFP, salud y seguro de cesantía)'
+OK   art 'remuneración **neta**'
+OK   art 'tres meses calendario anteriores'
+OK   wiz 'remuneración neta'
+OK   art 'inmediatamente a continuación'
+OK   art 7/3/5/15 días hábiles en negrita
+OK   art sin 'no la solicitada'; wiz sin '30 días corridos'
+OK   art 'mientras no se revierta la resolución'
+OK   wiz sin enlaces rotos conocidos
+OK   wiz con 53052 y 682
+OK   corrección registrada
+OK   [T] art mantiene 'desde el término de la última' (contrario a Circular 3917)
+OK   [T] art restringe a 'mismo diagnóstico' (sin 'cuadro clínico')
+OK   [T] hub dice 'regla exacta'
