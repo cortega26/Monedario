@@ -1,0 +1,14 @@
+{
+  "auditId": "licencia-medica-20261209",
+  "phase": "model-scope",
+  "registry": "docs/editorial/audits/licencia-medica-20261209/21-closed-claims.json",
+  "registrySha256": "728f37a0e0a702d416199af5cc6b6f07e58ffa805a2dc7e734644b4a3d123a40",
+  "claims": 37,
+  "proven": 32,
+  "notProven": 2,
+  "outOfScope": 3,
+  "decision": "PENDIENTE",
+  "signedBy": "",
+  "signedAt": "",
+  "notes": "Firmar solo después de revisar 22-closed-claims-matrix.md y el mapa de aserciones del artículo."
+}
