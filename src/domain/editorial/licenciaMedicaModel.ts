@@ -204,6 +204,22 @@ const REF = {
     retrievedAt: "2026-12-10",
     kind: "legal",
   },
+  ley19728Art7: {
+    file: `${E7}/ley19728-arts5-10.txt`,
+    quote:
+      "Si un trabajador desempeñare dos o más empleos, se deberán efectuar cotizaciones por cada una de las remuneraciones y, en cada una, hasta el tope a que se refiere el artículo precedente.",
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+    retrievedAt: "2026-12-10",
+    kind: "legal",
+  },
+  ley19728Art8: {
+    file: `${E7}/ley19728-arts5-10.txt`,
+    quote:
+      "la referida remuneración imponible se reajustará en la misma oportunidad y porcentaje en que se reajuste el subsidio respectivo",
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+    retrievedAt: "2026-12-10",
+    kind: "legal",
+  },
   spTopes2026: {
     file: `${E7}/sp-topes-2026.txt`,
     quote: "en el caso del seguro de cesantía, quedará en 135,2 UF",
@@ -281,6 +297,14 @@ const REF = {
     retrievedAt: "2026-12-10",
     kind: "legal",
   },
+  spPrevisional10: {
+    file: `${E8}/sp-previsional-10.txt`,
+    quote:
+      "cada afiliada o afiliado a una AFP debe cotizar de manera obligatoria el 10% de su remuneración, sueldo o ingreso imponible mensual",
+    url: "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html",
+    retrievedAt: "2026-12-10",
+    kind: "legal",
+  },
   spComisiones: {
     file: `${E8}/sp-comisiones-2026.txt`,
     quote:
@@ -312,17 +336,9 @@ const REF = {
     kind: "legal",
   },
   exampleCalc: {
-    file: "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/recalculate-example.out.txt",
+    file: `${E8}/recalculate-example.out.txt`,
     quote:
       "promedio=701590.00 diario_exacto=23386.33333333333333333333333 diario_al_peso=23386 AFC_diaria=180.00",
-    retrievedAt: "2026-12-10",
-    kind: "calculation",
-  },
-  decimalExample: {
-    file: "docs/editorial/audits/licencia-medica-20261209/evidence/codex-reaudit/decimal.txt",
-    quote:
-      "promedio=701590.00 diario_exacto=23386.33333333333333333333333 diario_al_peso=23386 diario_Provida_al_peso=23106",
-    url: "https://www.spensiones.cl/portal/institucional/594/w3-article-2810.html",
     retrievedAt: "2026-12-10",
     kind: "calculation",
   },
@@ -518,8 +534,19 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-02.condition.noPayment",
         kind: "condition",
         statement:
-          "Si la primera licencia no generó pago, la serie que supera 10 días devenga desde el día 1 y comprende los días iniciales; no hay un pago previo que reliquidar, sino un devengo inicial.",
+          "Si la primera licencia no generó pago únicamente por la carencia y se cumplen los demás requisitos del subsidio, la serie que supera 10 días devenga desde el día 1 y comprende los días iniciales; si la falta de pago obedece a otra causa, como falta de densidad de cotizaciones, esta regla no se aplica.",
         sourceRefs: [REF.dfl44Art14, REF.compendioL3T1_5],
+        effectiveFrom: "1978-01-01",
+        effectiveFromPrecision: "year",
+        effectiveFromNote:
+          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+      },
+      {
+        id: "CC-02.condition.accumulatedDuration",
+        kind: "condition",
+        statement:
+          "La duración acumulada de la serie sustituye a la duración individual para aplicar la carencia.",
+        sourceRefs: [REF.compendioL3T1_5],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
@@ -570,6 +597,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-02.condition.clinicalPicture",
           "CC-02.condition.reliquidation",
           "CC-02.condition.noPayment",
+          "CC-02.condition.accumulatedDuration",
           "CC-02.exception.separate",
         ],
         mustInclude: [
@@ -755,10 +783,21 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
       },
       {
+        id: "CC-03.condition.dataCut",
+        kind: "condition",
+        statement:
+          "La base considera los datos existentes a la fecha de inicio de la licencia.",
+        sourceRefs: [REF.compendioL3T1_3_2, REF.dfl44Art8],
+        effectiveFrom: "1978-01-01",
+        effectiveFromPrecision: "year",
+        effectiveFromNote:
+          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+      },
+      {
         id: "CC-03.condition.net",
         kind: "condition",
         statement:
-          "La remuneración neta es la remuneración imponible menos las cotizaciones personales de pensión y salud y el impuesto.",
+          "La remuneración neta es la remuneración imponible con deducción de las cotizaciones personales de cargo del trabajador y los impuestos correspondientes; la cotización del seguro de cesantía se excluye de esa deducción y se descuenta después, del subsidio.",
         sourceRefs: [REF.compendioL3T1_7_2],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
@@ -844,7 +883,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-03.condition.dependentsOnly",
         kind: "condition",
         statement:
-          "La fórmula de tres meses y divisor 30 corresponde a trabajadores dependientes; los independientes se rigen por la renta imponible anual dividida por 12 o, en el supuesto que describe la guía, por el promedio de los últimos 6 meses.",
+          "La fórmula de tres meses y divisor 30 corresponde a trabajadores dependientes. Para los independientes, la base es la renta imponible anual dividida por 12; si optaron por cotizar por menos, se usa la renta anual efectivamente cotizada; para ciertos independientes con renta inferior a 4 ingresos mínimos, se usa el promedio de los últimos 6 meses.",
         sourceRefs: [REF.susesoSilIndependents],
         effectiveFrom: "2005-01-01",
         effectiveFromPrecision: "year",
@@ -857,6 +896,17 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         statement:
           "No se excluyen los estipendios que, aunque ocasionales, se han reiterado en el tiempo por cláusula tácita.",
         sourceRefs: [REF.compendioL3T1_3_2],
+        effectiveFrom: "1978-01-01",
+        effectiveFromPrecision: "year",
+        effectiveFromNote:
+          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+      },
+      {
+        id: "CC-03.condition.minimum",
+        kind: "condition",
+        statement:
+          "El monto diario no puede ser inferior a la trigésima parte del 50% del ingreso mínimo para fines no remuneracionales; con varios empleadores o calidades concurrentes, el derecho al mínimo se evalúa sumando los subsidios del mismo período.",
+        sourceRefs: [REF.compendioL3T1_5],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
@@ -909,6 +959,8 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-03.condition.accidentBase",
           "CC-03.condition.divisor",
           "CC-03.condition.dependentsOnly",
+          "CC-03.condition.dataCut",
+          "CC-03.condition.minimum",
           "CC-03.exception.tacitClause",
           "CC-03.condition.firstLicenseBase",
         ],
@@ -920,6 +972,10 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "primera licencia de la serie",
           "reajustes legales",
           "trigésima parte",
+          "50% del ingreso mínimo",
+          "datos existentes a la fecha de inicio",
+          "cotizaciones personales de cargo",
+          "renta imponible anual dividida por 12",
           "cláusula tácita",
         ],
         mutation: {
@@ -1087,7 +1143,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-04.condition.capLegal",
         kind: "condition",
         statement:
-          "La ley fija el tope imponible de la AFC en 90 UF consideradas al último día del mes anterior al pago, reajustables anualmente por la variación positiva del Índice de Remuneraciones Reales; el tope reajustado rige desde el primer día de cada año.",
+          "La ley fija el tope imponible de la AFC en 90 UF consideradas al último día del mes anterior al pago, reajustables anualmente por la variación del Índice de Remuneraciones Reales entre noviembre del año anteprecedente y noviembre del año precedente; si la variación es negativa, el tope se mantiene, y el tope reajustado rige desde el primer día de cada año.",
         sourceRefs: [REF.ley19728Art6],
         effectiveFrom: "2002-10-01",
         effectiveFromPrecision: "year",
@@ -1121,7 +1177,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-04.condition.laterAuthorization",
         kind: "condition",
         statement:
-          "Si una licencia rechazada o reducida se autoriza posteriormente, la obligación de descontar la cotización nace cuando se devenga el subsidio.",
+          "Si una licencia originalmente rechazada se autoriza posteriormente, o una originalmente reducida se autoriza o manda a autorizar por todo el período del reposo, la obligación de descontar la cotización nace cuando se devenga el subsidio.",
         sourceRefs: [REF.compendioL3T1_7_2],
         effectiveFrom: "2002-10-01",
         effectiveFromPrecision: "year",
@@ -1129,11 +1185,22 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
       },
       {
-        id: "CC-04.condition.baseFixed",
+        id: "CC-04.condition.baseAdjustment",
         kind: "condition",
         statement:
-          "La base de la cotización se determina sobre la remuneración imponible del mes anterior al inicio o la pactada en el contrato; el reajuste del monto del subsidio (art. 18) no recalcula esa base.",
-        sourceRefs: [REF.compendioL3T1_7_2, REF.dfl44Art18],
+          "La remuneración imponible de referencia se determina sobre el mes anterior al inicio o la pactada en el contrato, y se reajusta en la misma oportunidad y porcentaje en que se reajuste el subsidio.",
+        sourceRefs: [REF.compendioL3T1_7_2, REF.ley19728Art8, REF.dfl44Art18],
+        effectiveFrom: "2002-10-01",
+        effectiveFromPrecision: "year",
+        effectiveFromNote:
+          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+      },
+      {
+        id: "CC-04.condition.multipleJobs",
+        kind: "condition",
+        statement:
+          "Si el trabajador tiene dos o más empleos, se efectúan cotizaciones por cada remuneración y, en cada una, hasta el tope.",
+        sourceRefs: [REF.ley19728Art7],
         effectiveFrom: "2002-10-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
@@ -1176,7 +1243,8 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-04.condition.capCurrent",
           "CC-04.condition.fixedTerm",
           "CC-04.condition.laterAuthorization",
-          "CC-04.condition.baseFixed",
+          "CC-04.condition.baseAdjustment",
+          "CC-04.condition.multipleJobs",
           "CC-04.exception.house",
         ],
         mustInclude: [
@@ -1189,6 +1257,8 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "11 años",
           "plazo fijo",
           "autoriza posteriormente",
+          "reajusta en la misma oportunidad",
+          "dos o más empleos",
         ],
         mutation: {
           from: "90 UF reajustables",
@@ -1206,7 +1276,8 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-04.condition.capCurrent",
           "CC-04.condition.fixedTerm",
           "CC-04.condition.laterAuthorization",
-          "CC-04.condition.baseFixed",
+          "CC-04.condition.baseAdjustment",
+          "CC-04.condition.multipleJobs",
           "CC-04.exception.house",
         ],
         mustInclude: [
@@ -1234,7 +1305,8 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-04.condition.capCurrent",
           "CC-04.condition.fixedTerm",
           "CC-04.condition.laterAuthorization",
-          "CC-04.condition.baseFixed",
+          "CC-04.condition.baseAdjustment",
+          "CC-04.condition.multipleJobs",
           "CC-04.exception.house",
         ],
         mustInclude: [
@@ -1264,7 +1336,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-05.condition.notice",
@@ -1275,7 +1347,40 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
+      },
+      {
+        id: "CC-05.condition.legitimation",
+        kind: "condition",
+        statement:
+          "Pueden recurrir las partes afectadas por la resolución: trabajador, empleador o Isapre, según corresponda.",
+        sourceRefs: [REF.compendioL2T4_2],
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
+      },
+      {
+        id: "CC-05.condition.resolution",
+        kind: "condition",
+        statement:
+          "La resolución impugnable es la que rechaza, reduce o modifica la licencia.",
+        sourceRefs: [REF.compendioL2T4_2],
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
+      },
+      {
+        id: "CC-05.condition.computationStart",
+        kind: "condition",
+        statement:
+          "El cómputo de los plazos de días comienza el día siguiente a la notificación.",
+        sourceRefs: [REF.ley19880],
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-05.condition.newEvidence",
@@ -1285,7 +1390,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-05.deadline",
@@ -1296,7 +1401,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
         startEventId: "CC-05.start",
       },
       {
@@ -1307,7 +1412,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
     ],
     relations: [],
@@ -1320,6 +1425,10 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         covers: [
           "CC-05.rule",
           "CC-05.condition.notice",
+          "CC-05.condition.legitimation",
+          "CC-05.condition.resolution",
+          "CC-05.condition.computationStart",
+          "CC-05.condition.newEvidence",
           "CC-05.deadline",
           "CC-05.start",
         ],
@@ -1403,7 +1512,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "1984-01-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
-          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+          "Art. 40 del D.S. 3/1984 para el reclamo de 15 días; la reposición de 5 días proviene de la Ley 19.880 y se modela en componentes con vigencia 2003.",
       },
       {
         id: "CC-06.condition.domicile",
@@ -1420,7 +1529,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-06.condition.legitimation",
         kind: "condition",
         statement:
-          "Puede reclamar la persona trabajadora o sus cargas familiares si la Isapre rechaza o modifica la licencia; el empleador, si estima que la autorización es improcedente o excesiva.",
+          "Puede reclamar la persona trabajadora o sus cargas familiares si la Isapre rechaza o modifica la licencia; el empleador, si estima que la autorización es improcedente o excesiva; y la Isapre, cuando sea parte afectada por la resolución de la COMPIN.",
         sourceRefs: [REF.compendioL2T4_2],
         effectiveFrom: "1984-01-01",
         effectiveFromPrecision: "year",
@@ -1439,6 +1548,17 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
       },
       {
+        id: "CC-06.condition.computationStart",
+        kind: "condition",
+        statement:
+          "El cómputo de los plazos de días comienza el día siguiente a la notificación.",
+        sourceRefs: [REF.ley19880],
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
+      },
+      {
         id: "CC-06.condition.newEvidence",
         kind: "condition",
         statement: "La reposición se funda en nuevos antecedentes.",
@@ -1446,7 +1566,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-06.condition.maintained",
@@ -1457,7 +1577,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-06.deadline.reclamo",
@@ -1487,10 +1607,10 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         statement:
           "5 días hábiles desde la notificación de la resolución de la COMPIN.",
         sourceRefs: [REF.compendioL2T4_2, REF.ley19880],
-        effectiveFrom: "1984-01-01",
-        effectiveFromPrecision: "year",
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
         startEventId: "CC-06.start.reposicion",
       },
       {
@@ -1498,10 +1618,10 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         kind: "startEvent",
         statement: "Notificación de la resolución de la COMPIN.",
         sourceRefs: [REF.compendioL2T4_2],
-        effectiveFrom: "1984-01-01",
-        effectiveFromPrecision: "year",
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
     ],
     relations: [
@@ -1538,6 +1658,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-06.deadline.reposicion",
           "CC-06.start.reposicion",
           "CC-06.condition.newEvidence",
+          "CC-06.condition.computationStart",
           "CC-06.condition.maintained",
         ],
         mustInclude: [
@@ -1546,6 +1667,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "5 días hábiles desde la notificación",
           "legitimación",
           "nuevos antecedentes",
+          "día siguiente",
         ],
         mutation: {
           from: "recepción del pronunciamiento",
@@ -1689,7 +1811,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-07.condition.businessDays",
@@ -1699,7 +1821,18 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
+      },
+      {
+        id: "CC-07.condition.computationStart",
+        kind: "condition",
+        statement:
+          "El cómputo de los plazos de días comienza el día siguiente a la notificación.",
+        sourceRefs: [REF.ley19880],
+        effectiveFrom: "2003-05-22",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-07.deadline",
@@ -1709,7 +1842,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
         startEventId: "CC-07.start",
       },
       {
@@ -1720,7 +1853,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
     ],
     relations: [
@@ -1752,6 +1885,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         covers: [
           "CC-07.rule",
           "CC-07.condition.businessDays",
+          "CC-07.condition.computationStart",
           "CC-07.deadline",
           "CC-07.start",
         ],
@@ -1790,6 +1924,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         covers: [
           "CC-07.rule",
           "CC-07.condition.businessDays",
+          "CC-07.condition.computationStart",
           "CC-07.deadline",
           "CC-07.start",
         ],
@@ -1813,9 +1948,10 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         statement:
           "La SUSESO no es una instancia de apelación. Solo admite la reclamación cuando se agotaron las instancias de reclamo ante la COMPIN y existe pronunciamiento sobre la reposición; si repusieron varias partes, deben estar resueltas todas las reposiciones presentadas.",
         sourceRefs: [REF.compendioL2T4_4, REF.compendioL2T4_2],
-        effectiveFrom: "2026-07-21",
-        effectiveFromPrecision: "date",
-        effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
+        effectiveFrom: "2006-01-01",
+        effectiveFromPrecision: "year",
+        effectiveFromNote:
+          "D.F.L. 1/2005 de Salud (publicación 2006); la Circular 3.917/2026 fija el cómputo individual y las condiciones de 2026.",
       },
       {
         id: "CC-08.condition.scope",
@@ -1846,6 +1982,46 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFromPrecision: "date",
         effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
         startEventId: "CC-08.start",
+      },
+      {
+        id: "CC-08.condition.priorPayment",
+        kind: "condition",
+        statement:
+          "Si la resolución de la COMPIN ordena pagar un subsidio, la entidad obligada debe pagarlo antes de interponer la reclamación general ante la SUSESO.",
+        sourceRefs: [REF.compendioL2T4_4],
+        effectiveFrom: "2026-07-21",
+        effectiveFromPrecision: "date",
+        effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
+      },
+      {
+        id: "CC-08.condition.inadmissibleGestion",
+        kind: "condition",
+        statement:
+          "La presentación declarada inadmisible se registra con su fecha y se considera gestión útil.",
+        sourceRefs: [REF.compendioL2T4_4],
+        effectiveFrom: "2026-07-21",
+        effectiveFromPrecision: "date",
+        effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
+      },
+      {
+        id: "CC-08.deadline.resolution",
+        kind: "deadline",
+        statement:
+          "30 días hábiles desde la recepción de los antecedentes para resolver la reclamación general.",
+        sourceRefs: [REF.compendioL2T4_4],
+        effectiveFrom: "2026-07-21",
+        effectiveFromPrecision: "date",
+        effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
+        startEventId: "CC-08.start.resolution",
+      },
+      {
+        id: "CC-08.start.resolution",
+        kind: "startEvent",
+        statement: "Recepción de los antecedentes por la SUSESO.",
+        sourceRefs: [REF.compendioL2T4_4],
+        effectiveFrom: "2026-07-21",
+        effectiveFromPrecision: "date",
+        effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
       },
       {
         id: "CC-08.condition.subsanacion",
@@ -1908,8 +2084,12 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-08.rule",
           "CC-08.condition.scope",
           "CC-08.condition.exhaustion",
+          "CC-08.condition.priorPayment",
+          "CC-08.condition.inadmissibleGestion",
           "CC-08.condition.subsanacion",
           "CC-08.deadline",
+          "CC-08.deadline.resolution",
+          "CC-08.start.resolution",
           "CC-08.deadline.subsanacion",
           "CC-08.start",
           "CC-08.start.subsanacion",
@@ -1921,6 +2101,9 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "6 meses corridos desde el término de cada licencia",
           "Caja de Compensación",
           "rechazo o reducción",
+          "pago previo",
+          "presentación inadmisible",
+          "30 días hábiles",
           "5 días hábiles administrativos",
         ],
         mutation: {
@@ -2041,7 +2224,17 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFromNote: "Vigencia de la Circular SUSESO 3.917/2026.",
       },
     ],
-    relations: [],
+    relations: [
+      {
+        id: "CC-09.rel.plazo",
+        from: "CC-09.rule",
+        to: "CC-08.deadline",
+        type: "appliesTo",
+        statement:
+          "Las excepciones de CC-09 se refieren al plazo de reclamación de CC-08.",
+        sourceRefs: [REF.compendioL2T4_4],
+      },
+    ],
     surfaces: ["article", "wizard", "registry", "matrix"],
     assertions: [
       {
@@ -2401,7 +2594,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         effectiveFrom: "2003-05-22",
         effectiveFromPrecision: "date",
         effectiveFromNote:
-          "Fecha de promulgación/publicación de la Ley 19.880; no se afirma una vacancia legal distinta.",
+          "Fecha de promulgación de la Ley 19.880; la fuente no acredita una fecha de publicación o vacancia distinta.",
       },
       {
         id: "CC-11.start.suseso",
@@ -2536,7 +2729,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
       {
         id: "CC-12.deadline",
         kind: "deadline",
-        statement: "2 días hábiles desde el requerimiento.",
+        statement: "2 días hábiles desde la devolución del formulario.",
         sourceRefs: [REF.ds3Art19],
         effectiveFrom: "1984-01-01",
         effectiveFromPrecision: "year",
@@ -2604,6 +2797,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         statement:
           "Ejemplo: AFP Uno (10,46%) + salud 7%, sueldos $800.000/$850.000/$900.000 → netos $660.320/$701.590/$742.860 → promedio $701.590 → $23.386/día (rango por AFP $23.106–$23.386); AFC ≈ $180/día de reposo.",
         sourceRefs: [
+          REF.spPrevisional10,
           REF.spComisiones,
           REF.superdesalud7,
           REF.siiIusc,
@@ -2618,7 +2812,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-13.condition.range",
         kind: "condition",
         statement:
-          "El rango por AFP es ilustrativo: usa la comisión de AFP Uno (0,46%) y la mayor comisión vigente (AFP Provida, 1,45%); no es un derecho a elegir una comisión distinta de la que cobra la AFP del trabajador.",
+          "El rango por AFP es ilustrativo: usa la comisión de AFP Uno (0,46%) y la mayor comisión de la tabla vigente (AFP Provida, 1,45%); no es un derecho a elegir una comisión distinta de la que cobra la AFP del trabajador.",
         sourceRefs: [REF.spComisiones],
         effectiveFrom: "2026-12-10",
         effectiveFromPrecision: "date",
@@ -2638,7 +2832,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-13.condition.afcAssumption",
         kind: "condition",
         statement:
-          "La AFC del ejemplo es 0,6% de la remuneración imponible del mes anterior ($900.000), dividida por 30; supone contrato indefinido y que corresponde el descuento personal.",
+          "La AFC del ejemplo es 0,6% de la remuneración imponible del mes anterior ($900.000) y se expresa por día sobre un mes de 30 días solo como aproximación del ejemplo; supone contrato indefinido y que corresponde el descuento personal.",
         sourceRefs: [REF.afcCotizaciones, REF.ley19728],
         effectiveFrom: "2026-12-10",
         effectiveFromPrecision: "date",
@@ -2736,12 +2930,12 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-14.rule",
         kind: "rule",
         statement:
-          "La controversia por cálculo, rechazo del pago o pago insuficiente es distinta del rechazo o reducción de la licencia. En Fonasa se interpone un recurso de reposición ante la entidad pagadora (COMPIN o Caja de Compensación). En Isapre, el reclamo por monto inferior al legal, rechazo del pago o pago insuficiente se presenta ante la COMPIN correspondiente al domicilio fijado en el contrato.",
+          "La controversia por cálculo, rechazo del pago o pago insuficiente es distinta del rechazo o reducción de la licencia. En Fonasa se interpone un recurso de reposición ante la entidad pagadora (COMPIN o Caja de Compensación). En Isapre, el recurso de reposición por monto inferior al legal, rechazo del pago o pago insuficiente se presenta ante la COMPIN correspondiente al domicilio fijado en el contrato.",
         sourceRefs: [REF.susesoCiclo, REF.ds3Art47],
         effectiveFrom: "1984-01-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
-          "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
+          "Art. 47 del D.S. 3/1984 para la rama Isapre; la primera instancia Fonasa y el paso a SUSESO provienen de la guía administrativa consultada el 2026-12-10. La fecha no acredita una vigencia única para ambas ramas.",
       },
       {
         id: "CC-14.condition.legitimation",
@@ -2789,10 +2983,21 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
       },
       {
+        id: "CC-14.condition.unspecifiedDeadline",
+        kind: "condition",
+        statement:
+          "La evidencia consultada no fija un plazo específico para la primera instancia Fonasa ni para el reclamo posterior ante la SUSESO; se aplican las reglas generales de la entidad y de la SUSESO.",
+        sourceRefs: [REF.susesoCiclo],
+        effectiveFrom: "2026-12-10",
+        effectiveFromPrecision: "date",
+        effectiveFromNote:
+          "Fecha de consulta de la guía administrativa; no se afirma una vigencia normativa distinta.",
+      },
+      {
         id: "CC-14.condition.susesoAfter",
         kind: "condition",
         statement:
-          "Si la reposición ante la entidad pagadora o la COMPIN es negativa, se puede reclamar ante la SUSESO.",
+          "Si la resolución del recurso de reposición ante la entidad pagadora o la COMPIN es negativa, se puede reclamar ante la SUSESO.",
         sourceRefs: [REF.susesoCiclo],
         effectiveFrom: "1984-01-01",
         effectiveFromPrecision: "year",
@@ -2800,17 +3005,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "Fecha del instrumento (año); la fuente no acredita el día exacto de entrada en vigencia.",
       },
     ],
-    relations: [
-      {
-        id: "CC-14.rel.rejection",
-        from: "CC-14.rule",
-        to: "CC-08.rule",
-        type: "distinctFrom",
-        statement:
-          "La controversia de cálculo no es un rechazo o reducción y no sigue la regla de agotamiento de todas las reposiciones de esa vía.",
-        sourceRefs: [REF.susesoCiclo],
-      },
-    ],
+    relations: [],
     surfaces: [
       "article",
       "faq",
@@ -2829,6 +3024,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "CC-14.rule",
           "CC-14.condition.legitimation",
           "CC-14.condition.distinct",
+          "CC-14.condition.unspecifiedDeadline",
           "CC-14.condition.susesoAfter",
           "CC-14.deadline.isapre",
           "CC-14.start.isapre",
@@ -2842,6 +3038,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
           "15 días hábiles",
           "rechazo del pago",
           "pago insuficiente",
+          "no fija un plazo específico",
         ],
         mutation: {
           from: "rechazo del pago",
@@ -2962,7 +3159,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         id: "CC-15.rule",
         kind: "rule",
         statement:
-          "El monto del subsidio se reajusta al cumplir 12 meses de duración ininterrumpida, cualquiera que sea el diagnóstico de las licencias que lo originen; el reajuste equivale al 100% de la variación del IPC entre el último día del mes anteprecedente al inicio del subsidio o del último mes considerado en el reajuste anterior y el último día del mes anteprecedente a aquel en que comience a devengarse el reajuste.",
+          "El monto del subsidio se reajusta cada vez que cumple 12 meses de duración ininterrumpida, cualquiera que sea el diagnóstico de las licencias que lo originen; el reajuste equivale al 100% de la variación del IPC entre el último día del mes anteprecedente al inicio del subsidio o del último mes considerado en el reajuste anterior y el último día del mes anteprecedente a aquel en que comience a devengarse el reajuste.",
         sourceRefs: [REF.dfl44Art18, REF.compendioL3T1_5],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
@@ -2985,7 +3182,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
         kind: "condition",
         statement:
           "Se aplica la variación del IPC; si la variación es negativa, el subsidio ya reajustado no se reduce.",
-        sourceRefs: [REF.dfl44Art18],
+        sourceRefs: [REF.dfl44Art18, REF.compendioL3T1_5],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
         effectiveFromNote:
@@ -3005,7 +3202,7 @@ export const LICENCIA_MEDICA_MODEL: readonly LicenciaMedicaModelClaim[] = [
       {
         id: "CC-15.start",
         kind: "startEvent",
-        statement: "Cumplimiento de 12 meses de duración ininterrumpida.",
+        statement: "Cada cumplimiento de 12 meses de duración ininterrumpida.",
         sourceRefs: [REF.dfl44Art18],
         effectiveFrom: "1978-01-01",
         effectiveFromPrecision: "year",
