@@ -1,7 +1,21 @@
+Comando: python3 docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/recalculate-example.py
+Meses: septiembre, octubre y noviembre de 2026; tabla SII 2026.
+AFC: 0,6% de $900.000 dividido por 30; supone contrato indefinido.
+
+AFP Uno (10.46%)
 2026-09 bruto=800000 pension+comision=83680.00 salud=56000.00 umbral=968233.50 impuesto=0 neto=660320.00
 2026-10 bruto=850000 pension+comision=88910.00 salud=59500.00 umbral=974038.50 impuesto=0 neto=701590.00
 2026-11 bruto=900000 pension+comision=94140.00 salud=63000.00 umbral=977940.00 impuesto=0 neto=742860.00
 promedio=701590.00
 diario_exacto=23386.33333333333333333333333
 diario_al_peso=23386
+
+AFP Provida (11.45%)
+2026-09 bruto=800000 pension+comision=91600.00 salud=56000.00 umbral=968233.50 impuesto=0 neto=652400.00
+2026-10 bruto=850000 pension+comision=97325.00 salud=59500.00 umbral=974038.50 impuesto=0 neto=693175.00
+2026-11 bruto=900000 pension+comision=103050.00 salud=63000.00 umbral=977940.00 impuesto=0 neto=733950.00
+promedio=693175.00
+diario_exacto=23105.83333333333333333333333
+diario_al_peso=23106
 AFC_diaria=180.00
+resumen: Uno diario_al_peso=23386 Provida diario_al_peso=23106 AFC_diaria=180.00

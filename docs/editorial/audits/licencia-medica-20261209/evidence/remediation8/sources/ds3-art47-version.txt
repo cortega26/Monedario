@@ -1,0 +1,9 @@
+D.S. 3 de 1984, Ministerio de Salud, datos de versión (BCN / LeyChile).
+
+"fecha_promulgacion": "1984-01-04"
+"fecha_publicacion": "1984-05-28"
+"fecha_version": "2006-03-16"
+
+La versión consultada del D.S. 3 incorpora reformas publicadas el 16 de marzo de 2006.
+
+Fuente: https://nuevo.leychile.cl/servicios/Navegar/get_norma_json?idNorma=7281 (consultado el 2026-12-10).

@@ -137,6 +137,57 @@ describe("modelo normativo de licencia médica: integridad estructural", () => {
     expect(problems).toEqual([]);
   });
 
+  it("cada mutación se ancla en el enunciado de un componente cubierto", () => {
+    const problems: string[] = [];
+    for (const claim of claims) {
+      const components = new Map(claim.components.map(c => [c.id, c]));
+      for (const assertion of claim.assertions) {
+        const covered = assertion.covers
+          .map(id => components.get(id))
+          .filter((component): component is NonNullable<typeof component> =>
+            Boolean(component)
+          );
+        const from = normalize(assertion.mutation.from);
+        const anchored = covered.some(component =>
+          normalize(component.statement).includes(from)
+        );
+        if (!anchored) {
+          problems.push(`${assertion.id}: ${assertion.mutation.from}`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("cada componente declara estado de vigencia y fechas ISO consistentes", () => {
+    for (const claim of claims) {
+      for (const component of claim.components) {
+        expect(
+          component.validityStatus,
+          `${component.id}: sin validityStatus`
+        ).toMatch(/^(proven|indeterminate)$/);
+        if (component.instrumentDate) {
+          expect(
+            /^\d{4}-\d{2}-\d{2}$/.test(component.instrumentDate),
+            `${component.id}: instrumentDate inválido`
+          ).toBe(true);
+        }
+        if (component.consultedAt) {
+          expect(
+            /^\d{4}-\d{2}-\d{2}$/.test(component.consultedAt),
+            `${component.id}: consultedAt inválido`
+          ).toBe(true);
+        }
+        if (component.validityStatus === "indeterminate") {
+          expect(
+            component.effectiveFromNote,
+            `${component.id}: vigencia indeterminada sin nota`
+          ).toMatch(/consulta|no acredita|indeterminad/i);
+        }
+      }
+    }
+  });
+
   it("cada fuente legal declara URL y fecha de consulta; cada vigencia declara precisión y nota", () => {
     for (const claim of claims) {
       for (const component of claim.components) {
