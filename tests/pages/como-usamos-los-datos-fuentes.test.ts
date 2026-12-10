@@ -56,6 +56,7 @@ describe("página «Cómo usamos los datos» vs. Worker de actualización", () =
     expect(normalized).not.toContain("agregador público de indicadores del BCCh y el SII");
     expect(normalized).not.toContain("el Worker no actualiza el snapshot");
     expect(normalized).toContain("Solo el IPC tiene un respaldo");
+    expect(normalized).toContain("nombra el proveedor efectivo registrado");
   });
 
   it("la TMC sigue sin respaldo oficial y con valor de referencia interno", () => {
