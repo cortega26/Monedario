@@ -945,7 +945,7 @@
         "La ilustración diagnostica una enfermedad"
       ],
       "alt": "",
-      "sourceContentHash": "c27f7bc0cdf990f2d07127ae12fbd775b7e471308fb389731c09e8e6285dc536",
+      "sourceContentHash": "8ca68d8d87f179709d44c73cc881d8d1c15dd621365d58c9edae01a6fa470d75",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -953,7 +953,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-09",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-09 tras Q1-Q5 de la cuarta auditoría de licencia-medica-20261209 (prescripción por licencia, suma de días de licencias continuadas, devolución de licencias, AFC): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-09 tras la remediación 5 de licencia-medica-20261209 (distinción cobro/reclamo, agotamiento de la COMPIN, excepciones): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       }
     },
     {

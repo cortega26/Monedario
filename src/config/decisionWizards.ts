@@ -205,7 +205,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
               "Pide la resolución de rechazo o reducción por escrito.",
               "Reúne los antecedentes médicos: historial, exámenes, informe del médico.",
               "Presenta la reposición ante la COMPIN (Fonasa, 5 días hábiles) o el reclamo ante la COMPIN (Isapre, 15 días hábiles).",
-              "Si la apelación es rechazada, puedes recurrir a SUSESO.",
+              "Si la COMPIN rechaza tu reposición o reclamo, puedes reclamar ante la SUSESO dentro de 6 meses desde el término de la licencia.",
             ],
             links: [
               {

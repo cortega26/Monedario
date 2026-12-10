@@ -90,6 +90,14 @@ describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () 
     expect(article).toContain("incluidos los días sin subsidio");
     expect(article).not.toMatch(/ambas (se consideran|cuentan como) una sola/);
     expect(wizard).not.toMatch(/ambas se consideran una sola/);
+    // Compendio SUSESO (Libro II, Título IV, 4): agotamiento de la COMPIN, 6 meses, excepciones.
+    expect(article).toContain("Dos plazos de 6 meses que no debes confundir");
+    expect(article).toContain("Solo cuando la COMPIN se pronuncie sobre tu reposición");
+    expect(article).toContain("gestiones útiles");
+    expect(article).toContain("caso fortuito o fuerza mayor");
+    expect(article).toContain("la COMPIN se demora más allá de su plazo");
+    expect(article).not.toContain("apela ante la SUSESO**, con antecedentes nuevos");
+    expect(wizard).toContain("dentro de 6 meses desde el término de la licencia");
     const hub = readFileSync("src/pages/guias/empleo-ingresos/index.astro", "utf8").replace(/\s+/g, " ");
     expect(hub).not.toContain("regla exacta");
   });

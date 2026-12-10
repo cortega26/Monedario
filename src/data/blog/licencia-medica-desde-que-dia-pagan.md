@@ -112,9 +112,12 @@ En términos prácticos: una licencia de 7 días seguida, sin interrupción, de 
 
 **Plazos para reclamar un rechazo o una reducción:**
 
-- **Fonasa (COMPIN):** puedes presentar un recurso de reposición ante la COMPIN dentro de **5 días hábiles** desde que recibiste la resolución. Si lo rechazan, puedes reclamar ante la Superintendencia de Seguridad Social (SUSESO).
+- **Fonasa (COMPIN):** puedes presentar un recurso de reposición ante la COMPIN dentro de **5 días hábiles** desde que recibiste la resolución; la COMPIN debe resolverlo en no más de 30 días. Solo cuando la COMPIN se pronuncie sobre tu reposición puedes presentar una reclamación general ante la Superintendencia de Seguridad Social (SUSESO): sin ese pronunciamiento, la SUSESO no la admite.
 - **Isapre:** el reclamo se presenta ante la **COMPIN** que corresponda al domicilio que fijaste en tu contrato de salud (no ante la Isapre), dentro de **15 días hábiles** desde que recibiste el pronunciamiento. Contra lo que resuelva la COMPIN puedes apelar ante la SUSESO.
-- En todo caso, el derecho a cobrar el subsidio prescribe a los **6 meses** (corridos) desde el término de la respectiva licencia. Si tienes licencias continuadas, el plazo se cuenta **por separado para cada una**, desde su término o desde su autorización, si esta fue posterior. Para reclamar ante la SUSESO contra lo que resolvió la COMPIN también tienes **6 meses**, contados desde el término de cada licencia (D.F.L. N° 1 de 2005, de Salud, art. 155; SUSESO, Circular N° 3.917 de 2026).
+- **Dos plazos de 6 meses que no debes confundir:**
+  - **Cobro del subsidio:** el derecho a cobrarlo prescribe a los **6 meses** (corridos) desde el término de la respectiva licencia. Si tienes licencias continuadas, el plazo se cuenta **por separado para cada una**, desde su término o desde su autorización, si esta fue posterior (D.F.L. N° 1 de 2005, de Salud, art. 155; SUSESO, Circular N° 3.917 de 2026).
+  - **Reclamo ante la SUSESO** contra lo que resolvió la COMPIN: también **6 meses, contados desde el término de cada licencia** (no desde su autorización), y solo después de que la COMPIN resolvió tu reposición.
+  - **Excepciones:** esos 6 meses no se cuentan cuando existen gestiones útiles que suspenden la prescripción ni cuando hay caso fortuito o fuerza mayor; esto incluye el caso en que la COMPIN se demora más allá de su plazo en resolver tu reclamo y te impide reclamar ante la SUSESO (SUSESO, Compendio de licencias médicas y SIL, Libro II, Título IV, 4). No dependas de las excepciones: presenta tu reclamo cuanto antes.
 
 ## Qué hacer si no te pagan o te rechazan
 
@@ -123,7 +126,7 @@ Recibir un rechazo no es el fin del proceso: es el inicio de la etapa de reclama
 1. **Lee la resolución completa.** La causal exacta del rechazo determina qué puedes impugnar y con qué documentos.
 2. **Reúne antecedentes clínicos y administrativos.** Informes médicos, exámenes, historial de consultas, certificados del médico tratante.
 3. **Presenta el reclamo ante el organismo que corresponde y dentro del plazo:** si estás en Fonasa, recurso de reposición ante la COMPIN (5 días hábiles); si estás en Isapre, reclamo ante la COMPIN de tu domicilio (15 días hábiles). Pide un comprobante con folio y fecha.
-4. **Si no prospera, apela ante la SUSESO**, con antecedentes nuevos que justifiquen el reposo.
+4. **Si la COMPIN rechaza tu reposición, reclama ante la SUSESO** (si estás en Isapre, apela ante la SUSESO contra lo que resolvió la COMPIN), con antecedentes que justifiquen el reposo. Procede solo cuando la COMPIN ya se pronunció y dentro de los 6 meses desde el término de la licencia.
 
 Guardar folios y fechas de cada paso no es opcional —es lo que sostiene la apelación si el caso sube de nivel. Un expediente bien documentado es tu mejor argumento.
 
