@@ -2,7 +2,9 @@
 
 El SHA resultante de esta remediación es el HEAD de `fix/risk-tiers-licencia-medica` indicado en el cuerpo del PR #857 (un commit no puede contener su propia SHA). Todas las fuentes se verificaron de nuevo contra la fuente primaria antes de editar (`evidence/remediation6/sources/`, `evidence/remediation7/sources/`, `SHA256SUMS.txt`); las redacciones de Codex se usaron como referencia. Matriz de afirmaciones: `12-canonical-claims-matrix.md`. Fuente única: `src/domain/editorial/licenciaMedicaClaims.ts`.
 
-**Estado global:** remediado; **no cerrado** hasta la verificación de cierre independiente de Codex con PASS. «Resuelto» significa remediado con la evidencia de esta ronda, no aprobado.
+**Estado global:** **ITERACIÓN DETENIDA SIN PASS.** La ronda 9 devolvió `CONDITIONAL` y dejó defectos de producto y de paquete abiertos. El diagnóstico de causa raíz está en `17-root-cause-diagnosis.md`. «Resuelto» en una tabla de ronda significa remediado con la evidencia de esa ronda, no aprobado.
+
+**Nota de lectura:** las tablas de las rondas 5–8 conservan el estado declarado en su ronda. La ronda 9 no confirmó todos los cierres; el estado vigente es la tabla de la ronda 9. Ninguna fila «Resuelto» de una ronda anterior debe leerse como PASS final.
 
 ## Ronda 5 — informe 11 (SHA auditado `6a804eab`)
 
@@ -39,19 +41,44 @@ El SHA resultante de esta remediación es el HEAD de `fix/risk-tiers-licencia-me
 | **C7-03** Registro omitía la autorización posterior del cobro | Baja | **Resuelto**: por licencia, desde su término o autorización posterior | Compendio L.III T.I §8; Circular 3.917 | Registro | `COBRO_ANCLA`; mutación 23 |
 | **C7-04** Base no excluía el subsidio de cesantía | Baja | **Resuelto**: base del SIL; exclusión expresa del subsidio de cesantía | D.F.L. 44 art. 8 | Artículo, FAQ, registro, asistente, matriz | `FORMULA_SUBSIDIOS`; mutación 24 |
 | **C7-05** Guarda validaba el JSON completo y no la fuente de la matriz | Baja | **Resuelto**: `fixed` por separado, fuente primaria en la fila y archivos esperados por claim | Registro y matriz | Guarda | Pruebas de campo y allowlist de fuentes |
-| **C7-06** Verificador aceptaba informe CONDITIONAL si el JSON decía PASS | Media | **Resuelto**: lee el informe, exige SHA auditada y veredicto PASS | `verify-signoff.py` | Verificador y pruebas | 17 pruebas, incluye CONDITIONAL y omisión de SHA |
+| **C7-06** Verificador aceptaba informe CONDITIONAL si el JSON decía PASS | Media | **Superado por C8-07/AP-01 (abierto)**: lee el informe y exige SHA auditada, pero el parser de veredicto sigue siendo heurístico | `verify-signoff.py` | Verificador y pruebas | 17 pruebas, incluye CONDITIONAL y omisión de SHA |
 
 ## Ronda 8 — segunda verificación de cierre (C8-01–C8-07)
 
 | Hallazgo | Sev. | Estado | Evidencia y fuente primaria | Archivos modificados | Pruebas |
 |---|---|---|---|---|---|
 | **C8-01** CC-05 limitaba Fonasa a dependientes | Baja | **Resuelto**: dependientes e independientes | Compendio L.II T.IV §1 | Matriz, fuente canónica | `MATRIZ` |
-| **C8-02** El asistente exigía agotar la COMPIN para un cálculo con CCAF | Media | **Resuelto**: primera instancia ante la entidad pagadora | SUSESO, ciclo de vida del reclamo | Artículo, asistente | `SUSESO_CALCULO`; mutación 26 |
-| **C8-03** La FAQ del empleador negaba la continuidad | Baja | **Resuelto**: distingue licencia aislada y continuación; reliquida solo si hubo carencia | Dictamen 11882-1992; Compendio L.III T.I §5 | Artículo, asistente, página del asistente | `CARENCIA_FAQ`; mutación 27 |
+| **C8-02** El asistente exigía agotar la COMPIN para un cálculo con CCAF | Media | **Abierto (ronda 9)**: primera instancia ante la entidad pagadora, pero falta precisar la entidad de reposición y el evento del art. 47 | SUSESO, ciclo de vida del reclamo | Artículo, asistente | `SUSESO_CALCULO`; mutación 26 |
+| **C8-03** La FAQ del empleador negaba la continuidad | Baja | **Abierto (ronda 9)**: persisten reliquidaciones incondicionales en lead, FAQ y `fixed[1]` | Dictamen 11882-1992; Compendio L.III T.I §5 | Artículo, asistente, página del asistente | `CARENCIA_FAQ`; mutación 27 |
 | **C8-04** Lead/FAQ/registro generalizaban la base | Media | **Resuelto**: delimitan a dependientes, incluyen SIL previo y remiten a independientes | D.F.L. 44 arts. 7 y 8; Compendio L.III T.II §5 | Lead, FAQ, registro, matriz | `ARTICLE_LEAD_CUADRO`, `FORMULA_AMBITO`; mutaciones 28 y 29 |
 | **C8-05** Guarda dejaba pasar regresiones | Media | **Resuelto**: tope AFC en registro, reposición, exclusiones del lead, cesantía en FAQ, columna de fuente y divisor 60 | Reproducción de la ronda 8 | Guarda | Mutaciones 30–34 |
-| **C8-06** Trazabilidad canónica incompleta | Baja | **Resuelto**: extractos del art. 8 y del §8, plazo de CC-12 y P5 corregido | D.F.L. 44 art. 8; Circular 3.917; D.S. 3 art. 19 | Fuente canónica, matriz, paquete | Pruebas de citas y allowlist |
-| **C8-07** Verificador aceptaba un PASS mencionado como requisito | Media | **Resuelto**: exige un único veredicto PASS; rechaza múltiples líneas y negaciones | `verify-signoff.py` | Verificador y pruebas | 19 pruebas |
+| **C8-06** Trazabilidad canónica incompleta | Baja | **Parcial (ronda 9)**: faltan art. 6 en CC-04, `sourceRefs` de CC-13 y la nota del §8 residual | D.F.L. 44 art. 8; Circular 3.917; D.S. 3 art. 19 | Fuente canónica, matriz, paquete | Pruebas de citas y allowlist |
+| **C8-07** Verificador aceptaba un PASS mencionado como requisito | Media | **Abierto (ronda 9)**: acepta veredictos negados, contradictorios o múltiples en prosa libre | `verify-signoff.py` | Verificador y pruebas | 19 pruebas |
+
+## Ronda 9 — tercera verificación de cierre (estado vigente)
+
+| ID | Sev. | Estado vigente | Evidencia / observación |
+|---|---|---|---|
+| P1 | Media | **Confirmado** | Plazos, competencia y legitimación Isapre; sin defecto residual en la ronda 9. |
+| P2 | Media | **Parcial** | Rechazo y reducción confirmados; la vía de cálculo sigue abierta en C8-02. |
+| P3 | Media | **Confirmado** | Ámbito de origen común explícito y exclusiones en artículo, lead y página del asistente. |
+| P4 | Baja | **Parcial** | Continuidad confirmada en FAQ corta y rama larga; la reliquidación incondicional persiste en otras superficies (C8-03). |
+| P5 | Baja | **Confirmado** | Base contractual, período completo, tope legal 90 UF / vigente 135,2 UF y exclusiones. |
+| P6 | Media | **Parcial** | SIL previo, art. 10 y divisor 30 confirmados; falta la base de la primera licencia en continuaciones (C9-01). |
+| P7 | Baja | **Parcial** | Suite 41/41 y 27/27 mutaciones reales; tres escapes reproducidos (C9-02). |
+| AP-01 | Baja | **Abierto** | El parser de veredicto acepta `PASS no concedido`, `PASS / FAIL` y un segundo veredicto `FAIL` (C8-07/AP-01). |
+| AP-02 | Baja | **Confirmado** | 13/13, 7/7, 37/37, 43/43, 32/32, 16/16, 15/15 y 16/16; manifiestos históricos intactos. |
+
+### Defectos abiertos de la ronda 9
+
+| ID | Sev. | Superficie | Estado | Evidencia |
+|---|---|---|---|---|
+| C8-02 | Media | `product` | **Abierto**: vía de cálculo y evento inicial imprecisos; el asistente pide agotar una reposición sin nombrar la entidad; el artículo omite la vía Isapre para pago insuficiente; el evento de 15 días no coincide con el art. 47. | D.S. 3 art. 47; SUSESO, ciclo del reclamo; `decisionWizards.ts`, artículo. |
+| C8-03 | Baja | `product` | **Abierto**: lead, FAQ de continuación larga, FAQ del empleador y `fixed[1]` reliquidan sin exigir que la primera licencia se haya pagado con carencia. | Artículo, registro. |
+| C9-01 | Media | `product` | **Abierto**: la fórmula de la rama de 11 días o más usa el mes de inicio de «la licencia» y no conserva la base de la primera licencia de la serie; falta la salvedad en CC-03. | Dictamen 25245-2006; Dictamen 131921-2022; Compendio L.III T.I §3.2. |
+| C9-02 | Baja | `product` | **Abierto**: la guarda siguió en 41/41 al cambiar la reposición Fonasa de 5 a 15 días, eliminar las exclusiones AFC de `fixed` y quitar la exclusión del sector público de la explicación estática. | Reproducción de la ronda 9. |
+| C8-06 | Baja | `audit-package` | **Parcial**: CC-04 no cita el art. 6; CC-13 no tiene `sourceRefs`; el §8 vigente conserva un párrafo sobre la última licencia que conviene registrar en CC-10. | Matriz, fuente canónica, Compendio §8. |
+| C8-07/AP-01 | Media | `audit-package` | **Abierto**: el verificador acepta veredictos negados, contradictorios o múltiples en prosa libre. | `verify-signoff.py`. |
 
 ## Criterio de cierre
 
