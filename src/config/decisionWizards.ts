@@ -1,4 +1,8 @@
+import { LICENCIA_MEDICA_TEXT as LM } from "@/domain/editorial/licenciaMedicaClaims";
 import type { WizardConfig } from "@/domain/wizard/WizardConfig";
+
+const capitalize = (text: string): string =>
+  text.charAt(0).toUpperCase() + text.slice(1);
 
 export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
   id: "licencia-medica-dia-pago",
@@ -42,12 +46,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
           resultado: {
             resultKey: "licencia-corta-privado-dia-4",
             titulo: "Pagan desde el día 4",
-            descripcion:
-              "Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. El cálculo se basa en el promedio de tu remuneración neta (imponible menos cotizaciones de pensión y salud e impuesto; el seguro de cesantía no se resta de la base) de los tres meses calendario más próximos al inicio de la licencia, y se puede buscar hasta 6 meses hacia atrás si faltan meses con ingresos.",
+            descripcion: `Para licencias de 1 a 10 días en el sector privado, el subsidio se paga desde el día 4. Los días 1, 2 y 3 no generan subsidio. ${LM.formula.regla} ${LM.formula.neta} ${LM.formula.busqueda} ${LM.formula.parciales} ${LM.formula.ocasionales} ${LM.formula.exclusionCesantia} ${LM.formula.afcNoBase}`,
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "Espera la resolución de tu COMPIN o Isapre.",
-              "Si rechazan o reducen la licencia: en Fonasa, reposición ante la COMPIN (5 días hábiles desde la notificación); en Isapre, reclama primero ante la COMPIN (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN (5 días hábiles).",
+              `Si rechazan o reducen la licencia: en Fonasa, la ${LM.fonasa.reposicion}. En Isapre, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`,
               "Si reducen los días, el pago aplica sobre los días autorizados.",
             ],
             links: [
@@ -96,12 +99,11 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-continuacion-posible-dia-1",
             titulo:
               "Si la suma total supera 10 días, puede aplicar desde el día 1",
-            descripcion:
-              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo cuadro clínico (un diagnóstico distinto puede serlo), sus días se suman para decidir desde qué día se paga. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
+            descripcion: `${LM.carencia.continuidad} ${LM.carencia.diagnostico}`,
             pasos: [
               "Verifica que ambas licencias corresponden al mismo cuadro clínico (puede haber diagnósticos distintos).",
               "Confirma con tu COMPIN o Isapre la suma de días y la regla de pago aplicada.",
-              "Si hay discrepancia en el cálculo, reclama ante la SUSESO (si te paga la COMPIN o una Caja de Compensación) o ante la COMPIN dentro de 15 días hábiles (si te paga la Isapre).",
+              `Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`,
             ],
             links: [
               {
@@ -177,8 +179,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
           resultado: {
             resultKey: "licencia-larga-privado-dia-1",
             titulo: "Pagan desde el día 1",
-            descripcion:
-              "Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. El monto diario es el promedio de tu remuneración neta (imponible menos cotizaciones de pensión y salud e impuesto; el seguro de cesantía no se resta de la base) de los tres meses calendario más próximos al inicio de la licencia, dividido por 30; si faltan meses con ingresos se puede buscar hasta 6 meses hacia atrás.",
+            descripcion: `Para licencias de 11 días o más en el sector privado, el subsidio se paga desde el primer día de la licencia. ${LM.formula.regla} ${LM.formula.neta} ${LM.formula.busqueda} ${LM.formula.parciales} ${LM.formula.ocasionales} ${LM.formula.exclusionCesantia} ${LM.formula.afcNoBase} Si esta licencia continúa una licencia anterior de 10 días o menos por el mismo cuadro clínico, sin solución de continuidad, y la suma supera los 10 días, corresponde reliquidar la primera y pagar desde el día 1.`,
             pasos: [
               "Verifica que tu empleador ingresó la licencia al sistema.",
               "El pago lo gestiona tu COMPIN (si es Fonasa) o tu Isapre.",
@@ -199,14 +200,13 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             resultKey: "licencia-apelar",
             titulo:
               "Plazos para reclamar: Fonasa 5 días hábiles; Isapre 15 y luego 5 días hábiles",
-            descripcion:
-              "Si tu licencia fue rechazada o reducida: en Fonasa presenta reposición ante la COMPIN dentro de 5 días hábiles desde la notificación. En Isapre, reclama primero ante la COMPIN de tu domicilio dentro de 15 días hábiles desde la resolución de la Isapre y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN en 5 días hábiles. Solo cuando la COMPIN haya resuelto todas las reposiciones puedes reclamar ante la SUSESO, por regla general dentro de 6 meses desde el término de la licencia. Reúne los antecedentes médicos que respalden tu caso.",
+            descripcion: `Si tu licencia fue rechazada o reducida: en Fonasa, la ${LM.fonasa.reposicion}. En Isapre, el ${LM.isapre.reclamo}; si la COMPIN mantiene total o parcialmente el rechazo o la reducción, la ${LM.isapre.reposicion}. ${capitalize(LM.isapre.legitimacion)}. La COMPIN debe resolver la reposición dentro de ${LM.isapre.resolucion}. ${LM.suseso.agotamiento} ${LM.suseso.todas} ${LM.suseso.plazo} ${LM.suseso.excepciones}`,
             pasos: [
               "Pide la resolución de rechazo o reducción por escrito.",
               "Reúne los antecedentes médicos: historial, exámenes, informe del médico.",
-              "Fonasa: presenta la reposición ante la COMPIN (5 días hábiles desde la notificación). Isapre: reclama ante la COMPIN de tu domicilio (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN (5 días hábiles).",
-              "La COMPIN debe resolver la reposición en no más de 30 días hábiles. Cuando haya resuelto todas las reposiciones y la decisión siga afectándote, puedes reclamar ante la SUSESO con la resolución de la reposición y un escrito fundado.",
-              "El plazo general para reclamar ante la SUSESO es de 6 meses corridos desde el término de la licencia. No se aplica ante gestiones útiles, caso fortuito o fuerza mayor (incluido un atraso de la COMPIN que te impida reclamar a tiempo), ni a licencias anteriores a una pensión de invalidez con dictamen definitivo y ejecutoriado.",
+              `Fonasa: la ${LM.fonasa.reposicion}. Isapre: el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`,
+              `La COMPIN debe resolver la reposición dentro de ${LM.isapre.resolucion}. Cuando haya resuelto todas las reposiciones presentadas y la decisión siga afectándote, puedes reclamar ante la SUSESO con la resolución de la reposición y un escrito fundado.`,
+              `${LM.suseso.plazo} ${LM.suseso.excepciones} No dependas de las excepciones: presenta tu reclamo cuanto antes.`,
             ],
             links: [
               {

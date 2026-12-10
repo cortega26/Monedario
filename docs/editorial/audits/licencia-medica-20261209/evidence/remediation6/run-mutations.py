@@ -1,51 +1,178 @@
 #!/usr/bin/env python3
-"""Reproduce, sobre los ARCHIVOS REALES del repositorio, las seis mutaciones de la auditoría de Codex
-(informe 11, LM-07) adaptadas al texto remediado, y comprueba que la guarda
+"""Reproduce sobre los ARCHIVOS REALES del repositorio las seis mutaciones de la
+auditoría de Codex (informe 11, LM-07) y las cinco adicionales de la re-auditoría
+(informe 15, P7). Comprueba que la guarda
 tests/static-analysis/licencia-medica-claims-guard.test.ts las detecta (suite en rojo).
-Cada archivo se restaura siempre (try/finally). Uso: python3 run-mutations.py  (desde la raíz del repo)."""
-import subprocess, sys
+Cada archivo se restaura siempre (try/finally).
+
+Las 21 mutaciones de la suite —incluidas las de la ronda anterior y las de cobertura—
+se ejecutan en `pnpm exec vitest run tests/static-analysis/licencia-medica-claims-guard.test.ts`.
+Este script añade la reproducción sobre archivos reales de las 11 mutaciones que
+cambiaron el contenido o la fuente canónica.
+
+Uso: python3 run-mutations.py  (desde la raíz del repo).
+"""
+import subprocess
+import sys
 from pathlib import Path
 
 ART = "src/data/blog/licencia-medica-desde-que-dia-pagan.md"
 WIZ = "src/config/decisionWizards.ts"
 REG = "src/data/correcciones.json"
+CANON = "src/domain/editorial/licenciaMedicaClaims.ts"
+MATRIX = "docs/editorial/audits/licencia-medica-20261209/12-canonical-claims-matrix.md"
 TEST = "tests/static-analysis/licencia-medica-claims-guard.test.ts"
+
 CASES = [
-    ("1 Isapre salta la reposición (asistente)", WIZ,
-     "Isapre: reclama ante la COMPIN de tu domicilio (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN mantiene el rechazo o la reducción, presenta reposición ante la misma COMPIN (5 días hábiles).",
-     "Isapre: reclama ante la COMPIN de tu domicilio (15 días hábiles desde la resolución de la Isapre) y, si la COMPIN lo rechaza, reclama directamente ante la SUSESO."),
-    ("2 dies a quo contradictorio en el paso 4", ART,
-     "El plazo general es de 6 meses desde el término de la licencia; revisa",
-     "El plazo general es de 6 meses desde que se notificó la reposición; revisa"),
-    ("3 invierte el efecto de la gestión útil (cobro)", ART, "**interrumpe** la prescripción", "**nunca interrumpe** la prescripción"),
-    ("4 altera el plazo de devolución", ART, "dentro del segundo día hábil siguiente", "dentro del décimo día hábil siguiente"),
-    ("5 invierte la condición de la AFC", ART, "siempre que se pague al menos un día de subsidio", "incluso cuando no se pague ningún día de subsidio"),
-    ("6 el registro contradice la vía", REG,
-     "y, si la COMPIN mantiene el rechazo, reposición ante la misma COMPIN (5 días hábiles)",
-     "y, si la COMPIN mantiene el rechazo, salto de la reposición ante la COMPIN"),
+    # Seis originales del informe 11
+    (
+        "1 Isapre salta la reposición (asistente)",
+        WIZ,
+        "`Fonasa: la ${LM.fonasa.reposicion}. Isapre: el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`",
+        "`Fonasa: la ${LM.fonasa.reposicion}. Isapre: el ${LM.isapre.reclamo}; reclama directamente ante la SUSESO.`",
+    ),
+    (
+        "2 el plazo SUSESO cuenta desde la notificación (paso 4)",
+        ART,
+        "6 meses corridos desde el término de la licencia",
+        "6 meses desde que se notificó la reposición",
+    ),
+    (
+        "3 se invierte el efecto de la gestión útil (cobro)",
+        ART,
+        "**interrumpe** la prescripción",
+        "**nunca interrumpe** la prescripción",
+    ),
+    (
+        "4 se altera el plazo de devolución",
+        ART,
+        "2.º día hábil siguiente",
+        "décimo día hábil siguiente",
+    ),
+    (
+        "5 se invierte la condición del descuento de cesantía",
+        ART,
+        "si se paga al menos un día de subsidio",
+        "incluso cuando no se pague ningún día de subsidio",
+    ),
+    (
+        "6 el registro contradice la vía (permite saltar la reposición)",
+        REG,
+        "si la COMPIN mantiene el rechazo o la reducción, reposición ante la misma COMPIN",
+        "si la COMPIN mantiene el rechazo o la reducción, salto de la reposición ante la COMPIN",
+    ),
+    # Cinco adicionales del informe 15 (P7)
+    (
+        "14 Isapre cuenta desde la emisión (artículo)",
+        ART,
+        "**15 días hábiles desde la recepción del pronunciamiento de la Isapre**",
+        "**15 días hábiles desde la emisión del pronunciamiento de la Isapre**",
+    ),
+    (
+        "15 la AFC se liquida por separado en continuadas (artículo)",
+        ART,
+        "el período se considera en conjunto",
+        "el período se liquida por separado",
+    ),
+    (
+        "16 el asistente divide por 90 después de promediar",
+        CANON,
+        "divisor: 30",
+        "divisor: 90",
+    ),
+    (
+        "17 la FAQ niega la continuidad",
+        ART,
+        "sin solución de continuidad, sus días se suman",
+        "sin solución de continuidad, sus días no se suman",
+    ),
+    (
+        "18 articleLead.answer exige idéntico diagnóstico",
+        ART,
+        "sin solución de continuidad y por el mismo cuadro clínico",
+        "sin solución de continuidad y por idéntico diagnóstico",
+    ),
+    # Cobertura adicional del registro y de la continuación
+    (
+        "19 el registro cuenta Isapre desde la resolución",
+        REG,
+        "recepción del pronunciamiento de la Isapre",
+        "resolución de la Isapre",
+    ),
+    (
+        "20 la continuación Isapre salta la reposición",
+        WIZ,
+        "`Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; si la COMPIN mantiene el rechazo o la reducción, la ${LM.isapre.reposicion}.`",
+        "`Si hay discrepancia en el cálculo y te paga la COMPIN o una Caja de Compensación, reclama ante la SUSESO solo cuando se hayan agotado las instancias de reclamo ante la COMPIN y resuelto todas las reposiciones presentadas. Si te paga la Isapre y rechazan o reducen la licencia, el ${LM.isapre.reclamo}; reclama directamente ante la SUSESO.`",
+    ),
+    (
+        "21 la resolución de la reposición pasa a días corridos",
+        ART,
+        "30 días hábiles desde la presentación de la reposición",
+        "30 días corridos desde la presentación de la reposición",
+    ),
+    # Cobertura de la verificación de cierre
+    (
+        "22 el tope AFC vuelve a 90 UF sin reajuste",
+        ART,
+        "90 UF reajustables anualmente y, desde febrero de 2026, el tope es 135,2 UF",
+        "90 UF",
+    ),
+    (
+        "23 el registro omite la autorización posterior del cobro",
+        REG,
+        "desde su término o desde su autorización si esta fue posterior",
+        "desde su término",
+    ),
+    (
+        "24 se elimina la exclusión del subsidio de cesantía",
+        ART,
+        " El subsidio de cesantía se exceptúa de la base de cálculo (art. 8).",
+        "",
+    ),
+    (
+        "25 la matriz vuelve a limitar la Isapre a dependientes",
+        MATRIX,
+        "Trabajadores dependientes e independientes afiliados a Isapre.",
+        "Trabajadores dependientes afiliados a Isapre.",
+    ),
 ]
-cmd = ["pnpm", "exec", "vitest", "run", TEST]
 
-def run():
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    return r.returncode, r.stdout + r.stderr
+CMD = ["pnpm", "exec", "vitest", "run", TEST]
 
-code, out = run()
-print(f"0 baseline (sin mutar) -> {'verde' if code == 0 else 'ROJA'}")
-assert code == 0, out[-2000:]
-ok = True
-for label, rel, old, new in CASES:
-    p = Path(rel)
-    original = p.read_text(encoding="utf-8")
-    assert original.count(old) == 1, f"{label}: la cadena a mutar no es única ({original.count(old)})"
-    try:
-        p.write_text(original.replace(old, new, 1), encoding="utf-8")
-        code, out = run()
-    finally:
-        p.write_text(original, encoding="utf-8")
-    detected = code != 0
-    ok &= detected
-    print(f"{label} -> {'DETECTADA (suite roja)' if detected else 'NO DETECTADA (suite verde)'}")
-code, out = run()
-print(f"restauración -> {'verde' if code == 0 else 'ROJA'}")
-sys.exit(0 if ok and code == 0 else 1)
+
+def run() -> tuple[int, str]:
+    result = subprocess.run(CMD, capture_output=True, text=True)
+    return result.returncode, result.stdout + result.stderr
+
+
+def main() -> int:
+    code, out = run()
+    print(f"0 baseline (sin mutar) -> {'verde' if code == 0 else 'ROJA'}")
+    if code != 0:
+        print(out[-2000:])
+        return 1
+    ok = True
+    for label, rel, old, new in CASES:
+        path = Path(rel)
+        original = path.read_text(encoding="utf-8")
+        count = original.count(old)
+        if count != 1:
+            print(f"{label} -> ERROR: la cadena a mutar no es única ({count})")
+            ok = False
+            continue
+        try:
+            path.write_text(original.replace(old, new, 1), encoding="utf-8")
+            code, out = run()
+        finally:
+            path.write_text(original, encoding="utf-8")
+        detected = code != 0
+        ok &= detected
+        print(f"{label} -> {'DETECTADA (suite roja)' if detected else 'NO DETECTADA (suite verde)'}")
+    code, _ = run()
+    print(f"restauración -> {'verde' if code == 0 else 'ROJA'}")
+    return 0 if ok and code == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,94 +1,44 @@
 # Integridad de los manifiestos de evidencia (AP-02)
 
-Generado el 2026-12-10 contra el árbol de esta rama. Los manifiestos históricos `02-sources-sha256.txt` se conservan SIN modificar; este informe y los archivos `02-sources-sha256.present.txt` permiten validar lo que existe hoy.
+Generado el 2026-12-10 contra el árbol de esta rama. Los manifiestos históricos `02-sources-sha256.txt` se conservan **sin modificar**; este informe y los archivos `02-sources-sha256.present.txt` / `02-sources-sha256.recoverable.txt` permiten validar lo que existe hoy y lo que se recupera por contenido.
 
-## evidence/delta: manifiesto histórico `02-sources-sha256.txt` — 37 presentes (37 coinciden, 0 difieren), 16 ausentes
-- `C-768475.html` sha256 `95401263da75b9a5…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `C-768477-7.2-cesantia.html` sha256 `22a40ed8b2323eac…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19931.html` sha256 `a9fa36dd7f6d5fab…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19932.html` sha256 `65712a1ca56361cb…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19933.html` sha256 `5f14e688c3019523…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19935.html` sha256 `62313fce898eef1e…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19938.html` sha256 `4033e5fb70baffe7…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `F19939.html` sha256 `4ea08d6608ddb5fa…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `S1-suseso-568.html` sha256 `205f9ae220f7911b…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `S2-dt-95277.html` sha256 `0e2016647454950a…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `S3-dictamen-28803.html` sha256 `9c46a3c594e5911e…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `S4-ca-53052.html` sha256 `039d1fee3c7fb174…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `S5-ca-682.html` sha256 `5f2296c3afe331be…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `SII-imp2026.html` sha256 `2f4f9e91481e041e…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `SII-utm2026.html` sha256 `88b8cd5731873429…` — recuperable desde el commit `47aa5012` (hash verificado)
-- `SP-comisiones.html` sha256 `ee87626ee5268773…` — recuperable desde el commit `47aa5012` (hash verificado)
+Comando único de verificación:
 
-## evidence/third: manifiesto histórico `02-sources-sha256.txt` — 43 presentes (43 coinciden, 0 difieren), 37 ausentes
-- `C-768461.html` sha256 `d2f42767585aa6eb…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768464.html` sha256 `9b674ad9e3b0eddf…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768467.html` sha256 `570c6486b6bddb7d…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768468.html` sha256 `094d284b2d4610c3…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768470.html` sha256 `41e3ce540429d0d3…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768473.html` sha256 `e20f71ebcf1991f8…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768477.html` sha256 `22a40ed8b2323eac…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768479.html` sha256 `76d7b749e8a1c106…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768481.html` sha256 `26af5e6dacc29b37…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774925.html` sha256 `93093252b20b0eec…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774938.html` sha256 `a6fd0c65dee8d0cb…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774939.html` sha256 `bbc55a31f81ddc23…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774961.html` sha256 `1183834d40d26e8c…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774962.html` sha256 `90d7978ecda5e548…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774963.html` sha256 `3b33aaed5f7e9876…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774964.html` sha256 `37894c46a05fc33c…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `Circ3917.html` sha256 `02e7e15e3aa37638…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `Circ3917.pdf` sha256 `f4b8f47ad322a41d…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19931.html` sha256 `a9fa36dd7f6d5fab…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19932.html` sha256 `65712a1ca56361cb…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19933.html` sha256 `5f14e688c3019523…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19935.html` sha256 `62313fce898eef1e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19938.html` sha256 `4033e5fb70baffe7…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19939.html` sha256 `4ea08d6608ddb5fa…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L249177-dfl1-2005.txt` sha256 `ac57d3bf99dac59f…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L249177-dfl1-2005.xml` sha256 `c72db5f646359175…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L7147-dl3500.txt` sha256 `94a6c480c9eaebf4…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L7147-dl3500.xml` sha256 `13ca22f6e8a8e040…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S1-suseso-568.html` sha256 `205f9ae220f7911b…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S2-dt-95277.html` sha256 `0e2016647454950a…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S3-dictamen-28803.html` sha256 `9c46a3c594e5911e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S4-ca-53052.html` sha256 `64e653e86bc76e52…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S5-ca-682.html` sha256 `6c50a91f77894d5e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S7-692303.html` sha256 `2835a4683565ac8b…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SII-imp2026.html` sha256 `2f4f9e91481e041e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SII-utm2026.html` sha256 `88b8cd5731873429…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SP-comisiones.html` sha256 `ee87626ee5268773…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
+```text
+python3 docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/verify-evidence.py
+```
 
-## evidence/fourth: manifiesto histórico `02-sources-sha256.txt` — 32 presentes (32 coinciden, 0 difieren), 32 ausentes
-- `C-768464.html` sha256 `9b674ad9e3b0eddf…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768467.html` sha256 `570c6486b6bddb7d…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768468.html` sha256 `094d284b2d4610c3…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768470.html` sha256 `41e3ce540429d0d3…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768473.html` sha256 `e20f71ebcf1991f8…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768477.html` sha256 `22a40ed8b2323eac…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768479.html` sha256 `76d7b749e8a1c106…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-768481.html` sha256 `26af5e6dacc29b37…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774938.html` sha256 `a6fd0c65dee8d0cb…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774939.html` sha256 `bbc55a31f81ddc23…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774962.html` sha256 `90d7978ecda5e548…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774963.html` sha256 `3b33aaed5f7e9876…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `C-774964.html` sha256 `37894c46a05fc33c…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `Circ3917.html` sha256 `02e7e15e3aa37638…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19931.html` sha256 `a9fa36dd7f6d5fab…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19932.html` sha256 `65712a1ca56361cb…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19933.html` sha256 `5f14e688c3019523…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19935.html` sha256 `62313fce898eef1e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `F19938.html` sha256 `4033e5fb70baffe7…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S1-568.html` sha256 `205f9ae220f7911b…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S2-dt95277.html` sha256 `0e2016647454950a…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S3-28803.html` sha256 `9c46a3c594e5911e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S4-ca53052.html` sha256 `8c6b632f17a15953…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `S5-ca682.html` sha256 `26ef19173211b55f…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SII-imp2026.html` sha256 `2f4f9e91481e041e…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SII-utm2026.html` sha256 `88b8cd5731873429…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `SP-comisiones.html` sha256 `ee87626ee5268773…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L184979-ley19728.xml` sha256 `7b97d3ec39736769…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L249177-dfl1.xml` sha256 `c72db5f646359175…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L4252-dfl44.xml` sha256 `f37131757573cf9b…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `L7281-ds3.xml` sha256 `fce76ac85b7fa9c9…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
-- `Circ3917.pdf` sha256 `f4b8f47ad322a41d…` — nunca se commiteó (retirado antes del commit); solo conserva valor el hash histórico
+Salida adjunta: `verify-evidence.out.txt`.
+
+## evidence/delta
+
+- Manifiesto histórico `02-sources-sha256.txt`: 53 entradas.
+- Presentes: **37/37** coinciden (`02-sources-sha256.present.txt`).
+- Ausentes: **16** `.html`, todos retirados en `6c7d6cf2`.
+- Recuperables: **16/16** desde el commit `47aa5012` con hash idéntico (`02-sources-sha256.recoverable.txt`).
+
+## evidence/third
+
+- Manifiesto histórico `02-sources-sha256.txt`: 80 entradas.
+- Presentes: **43/43** coinciden (`02-sources-sha256.present.txt`).
+- Ausentes: **37**.
+- Recuperables por contenido: **15/15** — 13 `.html` y 2 `.xml` cuyo SHA-256 coincide con un blob de `delta` recuperable desde `47aa5012` (`02-sources-sha256.recoverable.txt`).
+- Sin coincidencia de contenido: **22**. No se committearon en su ruta original; solo conserva valor el hash histórico como registro de lo que el auditor leyó.
+
+## evidence/fourth
+
+- Manifiesto histórico `02-sources-sha256.txt`: 64 entradas.
+- Presentes: **32/32** coinciden (`02-sources-sha256.present.txt`).
+- Ausentes: **32**.
+- Recuperables por contenido: **16/16** — 12 `.html` y 4 `.xml` cuyo SHA-256 coincide con un blob de `delta` recuperable desde `47aa5012` (`02-sources-sha256.recoverable.txt`).
+- Sin coincidencia de contenido: **16**. No se committearon en su ruta original; solo conserva valor el hash histórico.
+
+## evidence/remediation6 y remediation7
+
+- `remediation6/SHA256SUMS.txt`: **13/13** archivos de `sources/` verificados, incluido `Dictamen-34891-2016.txt` (hash `1a0b6c58…`).
+- `remediation7/SHA256SUMS.txt`: **5/5** extractos nuevos verificados (D.F.L. 44 arts. 10 y 14, D.S. 3 art. 19, Ley 19.728 arts. 5–10 y topes SP 2026).
+- No hay archivos de `sources/` fuera de los manifiestos.
+
+## Nota de método
+
+La recuperabilidad se comprueba por SHA-256 contra el blob de `47aa5012`, no por nombre. Una ruta ausente en `HEAD` puede tener contenido idéntico en otra ruta histórica; eso es lo que registran los manifiestos `recoverable`. No se alteró ningún manifiesto histórico ni ningún archivo de `sources/`.

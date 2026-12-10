@@ -1661,13 +1661,13 @@
       "targetImagePath": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "c0d55fc6e59293e377adaf37a53877c96838f39285998f4dda0d887902e225ec",
-      "briefHash": "2c0420127bc9ea245378ff4bc2967b4ac25b7a57c6fc9fcc9dede120b0b6803b",
+      "sourceContentHash": "573eb37f50e7cc3a02f27aed8f8f4a019bc6115fec7903979e8d1835d67ae690",
+      "briefHash": "6537b3964be95e7b42aaa7ab2f259d181b644ce484eee3d6c47322906b9ef0f4",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-10",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-10 tras la remediación de LM-01…LM-07 del informe de Codex (vía Isapre, excepciones, fechas de inicio, cuadro clínico, cesantía, fórmula): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-10 tras la verificación de cierre de Codex (C7-01–C7-06): se relee el artículo completo, incluida la fuente del tope AFC; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       },
       "template": "A",
       "promptTrack": "A",

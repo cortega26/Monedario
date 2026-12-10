@@ -945,7 +945,7 @@
         "La ilustración diagnostica una enfermedad"
       ],
       "alt": "",
-      "sourceContentHash": "c0d55fc6e59293e377adaf37a53877c96838f39285998f4dda0d887902e225ec",
+      "sourceContentHash": "573eb37f50e7cc3a02f27aed8f8f4a019bc6115fec7903979e8d1835d67ae690",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -953,7 +953,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-10",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-10 tras la remediación de LM-01…LM-07 del informe de Codex (vía Isapre, excepciones, fechas de inicio, cuadro clínico, cesantía, fórmula): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-10 tras la verificación de cierre de Codex (C7-01–C7-06): se relee el artículo completo, incluida la fuente del tope AFC; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       }
     },
     {

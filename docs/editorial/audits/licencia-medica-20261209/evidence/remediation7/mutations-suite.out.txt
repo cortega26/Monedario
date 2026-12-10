@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /tmp/monedario-fix-hosts
+
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > el contenido vigente cumple todas las reglas de la matriz canónica 9ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > el articleLead conserva la regla de pago y la base neta, y el artículo no usa «imponible» como base 1ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > el control sin mutación devuelve cero violaciones (el arnés no produce falsos positivos) 6ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '1 la Isapre salta la reposición (asis…' > es detectada por la regla ISAPRE_SEQ 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '2 el plazo SUSESO cuenta desde la not…' > es detectada por la regla DIES_A_QUO 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '3 se invierte el efecto de la gestión…' > es detectada por la regla EXCEPCIONES 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '4 se altera el plazo de devolución (Q…' > es detectada por la regla DEVOLUCION 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '5 se invierte la condición del descue…' > es detectada por la regla AFC 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '6 el registro contradice la vía (perm…' > es detectada por la regla ISAPRE_SEQ 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '7 el asistente pierde la excepción de…' > es detectada por la regla EXCEPCIONES 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '8 la fórmula vuelve a «anteriores» en…' > es detectada por la regla FORMULA 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '9 el asistente vuelve a «mismo diagnó…' > es detectada por la regla CUADRO_CLINICO 4ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '10 el paso 4 pierde el agotamiento de…' > es detectada por la regla SUSESO_GATE 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '11 «Errores comunes» vuelve a contar …' > es detectada por la regla DIES_A_QUO 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '12 el cobro se ancla en la notificaci…' > es detectada por la regla COBRO_ANCLA 4ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '13 el hub vuelve a prometer la «regla…' > es detectada por la regla SUPERFICIES 4ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '14 Isapre cuenta desde la emisión (ar…' > es detectada por la regla ISAPRE_DIES_A_QUO 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '15 la AFC se liquida por separado en …' > es detectada por la regla AFC_BASE 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '16 el asistente divide por 90 después…' > es detectada por la regla FORMULA_DIVISOR 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '17 la FAQ niega la continuidad' > es detectada por la regla CARENCIA_FAQ 4ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '18 articleLead.answer exige idéntico …' > es detectada por la regla ARTICLE_LEAD_CUADRO 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '19 el registro cuenta Isapre desde la…' > es detectada por la regla ISAPRE_DIES_A_QUO 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '20 la continuación Isapre salta la re…' > es detectada por la regla ISAPRE_CONTINUACION 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '21 la resolución de la reposición pas…' > es detectada por la regla ISAPRE_RESOLUCION 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '22 el tope AFC vuelve a 90 UF sin rea…' > es detectada por la regla AFC_BASE 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '23 el registro omite la autorización …' > es detectada por la regla COBRO_ANCLA 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '24 se elimina la exclusión del subsid…' > es detectada por la regla FORMULA_SUBSIDIOS 4ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > mutación '25 la matriz vuelve a limitar la Isap…' > es detectada por la regla MATRIZ 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > registro de correcciones: corrección presente y prevención descrita 1ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > cada afirmación canónica cita una fuente primaria que existe y contiene la cita 3ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > la matriz canónica contiene todas las reglas, ámbitos, condiciones, excepciones y plazos 5ms
+ ✓ tests/static-analysis/licencia-medica-claims-guard.test.ts > licencia médica: guarda por sección del artículo y resultado del asistente > cada claim cita exactamente los archivos primarios esperados 1ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  18:10:22
+   Duration  294ms (transform 55ms, setup 0ms, import 70ms, tests 144ms, environment 0ms)
+

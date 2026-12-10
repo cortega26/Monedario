@@ -186,7 +186,7 @@
       "sourceMode": "evergreen"
     },
     "licencia-medica-desde-que-dia-pagan": {
-      "sourceMode": "evergreen"
+      "sourceMode": "manual_review_with_official_sources"
     },
     "renegociacion-superir": {
       "sourceMode": "evergreen"

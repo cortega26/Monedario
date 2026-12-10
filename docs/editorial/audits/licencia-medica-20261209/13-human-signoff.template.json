@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Copiar a 13-human-signoff.json y rellenar SOLO tras la revisión humana. reviewedCommit debe ser la SHA completa (40 caracteres) efectivamente revisada. Verificar con evidence/remediation6/verify-signoff.py. No usar 02-result.json para firmar (documenta la ronda 1 sobre 2912ab9d).",
+  "_instrucciones": "Copiar a 13-human-signoff.json y rellenar SOLO tras la revisión humana. reviewedCommit debe ser la SHA completa (40 caracteres) que contiene este informe de cierre y que la persona revisó. decision debe ser exactamente \"APROBADO\". reviewedAt debe ser una fecha ISO válida y no futura. reaudit.auditedCommit es la SHA de contenido que Codex auditó con PASS; entre esa SHA y reviewedCommit solo puede estar 16-codex-closure-verification.md. Verificar con evidence/remediation6/verify-signoff.py. No usar 02-result.json para firmar (documenta la ronda 1 sobre 2912ab9d).",
   "reviewedCommit": null,
   "reviewedBy": null,
   "reviewedAt": null,
@@ -7,13 +7,24 @@
   "reportsReviewed": [
     { "file": "docs/editorial/audits/licencia-medica-20261209/11-codex-focused-audit.md", "sha256": null },
     { "file": "docs/editorial/audits/licencia-medica-20261209/12-canonical-claims-matrix.md", "sha256": null },
-    { "file": "docs/editorial/audits/licencia-medica-20261209/14-closure-matrix.md", "sha256": null }
+    { "file": "docs/editorial/audits/licencia-medica-20261209/14-closure-matrix.md", "sha256": null },
+    { "file": "docs/editorial/audits/licencia-medica-20261209/15-codex-reaudit.md", "sha256": null },
+    { "file": "docs/editorial/audits/licencia-medica-20261209/16-codex-closure-verification.md", "sha256": null }
   ],
   "contentBlobs": {
     "src/data/blog/licencia-medica-desde-que-dia-pagan.md": null,
     "src/config/decisionWizards.ts": null,
-    "src/data/correcciones.json": null
+    "src/pages/guias/empleo-ingresos/licencia-medica-wizard.astro": null,
+    "src/data/correcciones.json": null,
+    "src/domain/editorial/licenciaMedicaClaims.ts": null,
+    "tests/static-analysis/licencia-medica-claims-guard.test.ts": null,
+    "docs/editorial/audits/licencia-medica-20261209/12-canonical-claims-matrix.md": null
   },
-  "reaudit": { "auditor": null, "reportFile": null, "verdict": null, "auditedCommit": null },
+  "reaudit": {
+    "auditor": null,
+    "reportFile": "docs/editorial/audits/licencia-medica-20261209/16-codex-closure-verification.md",
+    "verdict": null,
+    "auditedCommit": null
+  },
   "notes": null
 }

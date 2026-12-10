@@ -1,0 +1,9 @@
+OK delta: 37/37 archivos presentes verificados
+OK third: 43/43 archivos presentes verificados
+OK fourth: 32/32 archivos presentes verificados
+OK remediation6: 13/13 archivos verificados
+OK remediation7: 5/5 archivos verificados
+OK delta: 16/16 blobs recuperables desde 47aa5012
+OK third: 15/15 blobs recuperables desde 47aa5012
+OK fourth: 16/16 blobs recuperables desde 47aa5012
+RESULTADO: manifiestos íntegros
