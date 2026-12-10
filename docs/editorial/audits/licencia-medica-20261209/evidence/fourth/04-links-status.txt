@@ -1,0 +1,15 @@
+# 2026-12-10 00:17:09 UTC — código HTTP final y <title>
+200 https://www.chileatiende.gob.cl/ | ChileAtiende 
+200 https://www.chileatiende.gob.cl/fichas/53052 | Chileatiende - Licencia médica (afiliados a Fonasa) 
+200 https://www.chileatiende.gob.cl/fichas/682 | Chileatiende - Reclamo contra una ISAPRE por licencia médica rechazada o reducida y subsidio de incapacidad laboral 
+200 https://www.dt.gob.cl/portal/1628/w3-article-95277.html | ¿Corresponde que sean pagadas cotizaciones previsionales respecto de los tres primeros días de una licencia médica? - DT - Consultas 
+200 https://www.suseso.gob.cl/606/w3-article-19931.html | SUSESO: Atención de usuarios - ¿Desde qué día se pagan los subsidios por incapacidad laboral de origen común? 
+200 https://www.suseso.gob.cl/606/w3-article-19938.html | SUSESO: Atención de usuarios - ¿Ante quién se reclama por el rechazo y el cálculo del subsidio? 
+200 https://www.suseso.gob.cl/606/w3-propertyvalue-568.html | SUSESO: Atención de usuarios - Subsidios por incapacidad laboral de origen común 
+200 https://www.suseso.gob.cl/612/w3-article-28803.html | SUSESO: Normativa y jurisprudencia - Dictamen 11882-1992 
+200 https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=4252 (00-scope S6/S7)
+200 https://www.suseso.gob.cl/612/w3-article-692303.html (00-scope S6/S7)
+# Internos (slug en src/data/blog, draft: false)
+/posts/finiquito-e-indemnizaciones-en-chile/ -> src/data/blog/finiquito-e-indemnizaciones-en-chile.md (draft: false)
+/posts/seguro-de-cesantia/ -> src/data/blog/seguro-de-cesantia.md (draft: false)
+/posts/boleta-honorarios-2026-retencion-cobertura/ -> src/data/blog/boleta-honorarios-2026-retencion-cobertura.md (draft: false)

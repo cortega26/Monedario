@@ -83,6 +83,15 @@ describe("licencia médica: hechos corregidos por la auditoría 2026-12-09", () 
     expect(article).toContain("casa particular");
     expect(article).not.toContain("Son trámites distintos que se pueden activar al mismo tiempo");
     expect(article).not.toContain('Confundir "observación"');
+    // Q1-Q5 (cuarta auditoría)
+    expect(article).not.toContain("o desde su autorización si esta llegó después");
+    expect(article).toContain("contados desde el término de cada licencia");
+    expect(article).toContain("11 años en ese empleo");
+    expect(article).toContain("incluidos los días sin subsidio");
+    expect(article).not.toMatch(/ambas (se consideran|cuentan como) una sola/);
+    expect(wizard).not.toMatch(/ambas se consideran una sola/);
+    const hub = readFileSync("src/pages/guias/empleo-ingresos/index.astro", "utf8").replace(/\s+/g, " ");
+    expect(hub).not.toContain("regla exacta");
   });
 
   it("la corrección está registrada", () => {

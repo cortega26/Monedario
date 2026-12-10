@@ -1661,13 +1661,13 @@
       "targetImagePath": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "af7f9ba9ed98d51e288cc2c0e24bad655c40940724ee644b60a5fdf10f93df79",
-      "briefHash": "1fce47c10c5479193adb8618b520d3a92d96a3fd4e88198461af1f9f441323ab",
+      "sourceContentHash": "c27f7bc0cdf990f2d07127ae12fbd775b7e471308fb389731c09e8e6285dc536",
+      "briefHash": "112a8976dbd812c6877208b4dacbd3d71745be77b9a2030ef9b8bb1e91c57ceb",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-09",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-12-09 tras T1-T6 de la tercera auditoría de licencia-medica-20261209 (prescripción por licencia, vías de reclamo, excepciones de la AFC, FAQ, observación): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Revalidación 2026-12-09 tras Q1-Q5 de la cuarta auditoría de licencia-medica-20261209 (prescripción por licencia, suma de días de licencias continuadas, devolución de licencias, AFC): se relee el artículo completo; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
       },
       "template": "A",
       "promptTrack": "A",

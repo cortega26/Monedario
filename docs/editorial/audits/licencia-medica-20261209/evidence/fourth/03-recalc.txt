@@ -1,0 +1,25 @@
+§1 Ejemplo base (AFP Uno 0,46% + 10% + Fonasa 7% = 17,46%)
+  tasa 0.1746 netos [Decimal('660320'), Decimal('701590'), Decimal('742860')] promedio 701590 diario 23386.33333333333333333333333 -> redondeado 23386
+§2 Impuesto único: exento hasta 13,5 UTM (SII). UTM 2026: sep 71.721, oct 72.151, nov 72.440
+  sep: límite exento 968233.5 ; renta líquida (cota sup.) 660320.0000 ; exento=True
+  oct: límite exento 974038.5 ; renta líquida (cota sup.) 701590.0000 ; exento=True
+  nov: límite exento 977940.0 ; renta líquida (cota sup.) 742860.0000 ; exento=True
+§3 Rango por AFP (comisiones SP)
+  Provida: 23105.8333 -> 23106
+  Capital: 23108.6667 -> 23109
+  Cuprum: 23108.6667 -> 23109
+  Habitat: 23156.8333 -> 23157
+  Planvital: 23188.0000 -> 23188
+  Modelo: 23352.3333 -> 23352
+  Uno: 23386.3333 -> 23386
+§4 Cotización AFC del trabajador (Ley 19.728 arts. 5 a) y 8): 0,6% x imponible mes anterior (nov = 900.000)
+  mensual 5400.000 diaria 180.000
+  licencia 3 d: días con subsidio 0, subsidio bruto 0, días AFC 0, AFC 0, neto 0
+  licencia 7 d: días con subsidio 4, subsidio bruto 93545, días AFC 7, AFC 1260, neto 92285
+  licencia 10 d: días con subsidio 7, subsidio bruto 163704, días AFC 10, AFC 1800, neto 161904
+  licencia 11 d: días con subsidio 11, subsidio bruto 257250, días AFC 11, AFC 1980, neto 255270
+§5 Sobreestimación anterior ($28.333): diferencia y %
+  anterior 28333.33333333333333333333333 nuevo 23386.33333333333333333333333 dif 4947 pct 21.15
+§6 Prescripción: término vs autorización posterior (ejemplo ilustrativo de F1)
+  término 2026-01-20 -> vence 2026-07-20 | autorización 2026-02-27 -> vencería 2026-08-27 | días de diferencia 38
+  autorización con prórroga máxima COMPIN (D.S. 3 art. 24: hasta 60 días) -> hasta ~2 meses de diferencia

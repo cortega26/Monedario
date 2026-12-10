@@ -1,0 +1,23 @@
+OK   [guarda] netos y diario en artículo
+OK   [guarda] sin $28.333 / $23.216
+OK   [guarda] sin '(AFP, salud y seguro de cesantía)'
+OK   [guarda] remuneración **neta** + 3 meses calendario
+OK   [guarda] sin 'promedio de remuneraciones imponibles'
+OK   [guarda] wizard: remuneración neta, sin promedio imponible
+OK   [guarda] continuadas: inmediatamente a continuación, sin 15 días
+OK   [guarda] plazos 7/3/5/15, sin 6
+OK   [guarda] wizard 5 días hábiles, sin '15 días hábiles para apelar'
+OK   [guarda] C16/C17/C21
+OK   [guarda] tope/empleador/erratas
+OK   [guarda] enlaces wizard
+OK   [guarda] T1: sin 'desde el término de la última'; 'por separado para cada una'
+OK   [guarda] T3: sin '(5 días hábiles) o reclamo ante la SUSESO'
+OK   [guarda] T2: 'casa particular'
+OK   [guarda] T4: sin 'Son trámites distintos...'
+OK   [guarda] T5: sin 'Confundir "observación"'
+OK   [AUD] T6: hub sin 'regla exacta' (la guarda NO lo verifica)
+OK   [AUD] página del wizard sin 'exactamente' ni 'no la solicitada'
+OK   [AUD] F1: el artículo generaliza 'o desde su autorización' (presente => defecto F1 abierto)
+OK   [AUD] F2: 'ambas cuentan como una sola' sin acotar a la carencia (presente => F2 abierto)
+OK   [AUD] O2: wizard omite CCAF en 'El pago lo gestiona' (presente => O2 sigue)
+OK   [guarda] corrección registrada

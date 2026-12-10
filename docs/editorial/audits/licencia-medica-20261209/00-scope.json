@@ -72,7 +72,7 @@
       },
       {
         "id": "V10",
-        "claim": "Requisito de meses cotizados (p. ej. 6 meses en los últimos 12 / 3 meses continuos), contrato vigente y afiliación al sistema previsional",
+        "claim": "Requisitos de acceso. El artículo original solo decía que 'los requisitos de meses cotizados pueden afectar tu derecho al subsidio', sin cifras. Hay que verificar los requisitos que enuncia el texto corregido: dependientes, 6 meses de afiliación, 3 meses de cotización dentro de los 6 anteriores y contrato vigente; independientes, art. 149 del D.F.L. 1/2005.",
         "test": "Verificar cada requisito para dependientes e independientes frente a SUSESO/DT."
       }
     ],

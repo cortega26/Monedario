@@ -1,0 +1,42 @@
+OK   Circ3917-pdf.txt: Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera 
+OK   Circ3917-pdf.txt: el plazo de 6 meses indicado en el referido inciso segundo del artículo 155 deberá entende
+OK   Circ3917-pdf.txt: es de 6 meses, contados desde la fecha de término de la respectiva licencia.
+OK   Circ3917-pdf.txt: Respecto del caso de licencias médicas continuadas, el plazo para efectuar las reclamacion
+OK   Circ3917-pdf.txt: no resultará aplicable cuando existan gestiones útiles que suspendan el plazo de prescripc
+OK   C-768479.txt: Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera 
+OK   C-768479.txt: transcurridos los seis meses desde el término del respectivo reposo, precluye el derecho a
+OK   C-768479.txt: el plazo de seis meses para el cobro del respectivo subsidio, debe contabilizarse desde el
+OK   C-774964.txt: es de 6 meses, contados desde la fecha de término de la respectiva licencia.
+OK   C-774964.txt: es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo 
+OK   C-774964.txt: Informe médico del tratante legible, actualizado y con fecha.
+OK   C-774964.txt: sólo procede el recurso de reposición adjuntando nuevos antecedentes.
+OK   F19938.txt: El reclamo debe efectuarse antes de que transcurran 6 meses desde el término de la licenci
+OK   F19938.txt: se debe reclamar ante la COMPIN que corresponda al domicilio señalado por la persona afili
+OK   F19935.txt: En caso de varias licencias médicas que sean continuadas, el plazo se cuenta desde el térm
+OK   F19931.txt: se debe reliquidar el primer subsidio y pagarlo desde el primer día de incapacidad laboral
+OK   C-768470.txt: deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el perío
+OK   L249177-dfl1-arts149-155-extracto.txt: El derecho a impetrar el subsidio por incapacidad
+OK   L249177-dfl1-arts149-155-extracto.txt: laboral prescribe en seis meses desde el término de la
+OK   Circ3917-pdf.txt: el derecho a impetrar el subsidio por incapacidad laboral prescribe en seis meses desde el
+OK   L249177-dfl1-arts149-155-extracto.txt: con el subsidio de cesantía, el que podrá ser solicitado cuando aquellas terminen.
+OK   L4252-dfl44.txt: Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando h
+OK   L4252-dfl44.txt: El monto diario de los subsidios no podrá ser inferior a la trigésima parte del cincuenta 
+OK   L4252-dfl44.txt: Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si 
+OK   C-768481.txt: Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando h
+OK   C-768481.txt: cuando ésta se inicia antes de la fecha del término de sus servicios y se trata de un repo
+OK   L184979-ley19728-arts5-10-extracto.txt: a) Un 0,6% de las remuneraciones imponibles, de cargo del trabajador con contrato de durac
+OK   L184979-ley19728-arts5-10-extracto.txt: deberá ser retenida y enterada en la Sociedad Administradora, por la respectiva entidad pa
+OK   L184979-ley19728-arts5-10-extracto.txt: correspondiente al mes anterior a aquél en que se haya iniciado la licencia médica
+OK   L184979-ley19728-arts5-10-extracto.txt: Estas cotizaciones deberán enterarse durante un período máximo de once años en cada relaci
+OK   C-768477.txt: corresponde descontar del subsidio a que tenga derecho el trabajador, la cotización para e
+OK   C-768477.txt: n o procederá que la entidad pagadora de subsidios entere la cotización para el seguro de 
+OK   C-768477.txt: dentro del concepto de cotización personal del trabajador se deben entender las cotizacion
+OK   L7281-ds3.txt: serán causal de devolución de la licencia por no cumplir ésta con los correspondientes req
+OK   L7281-ds3.txt: se devolverá de inmediato el formulario al empleador o al trabajador independiente, para q
+OK   L7281-ds3.txt: el plazo se prorrogará por el lapso necesario para el cumplimiento de esas diligencias, el
+OK   C-774939.txt: Corresponde estampar el N°5 = Pendiente de Resolución, cuando la Unidad de Licencias Médic
+OK   C-774939.txt: Las ISAPRE no pueden utilizar el N°5 Pendiente de Resolución
+OK   S1-568.txt: Tener seis meses de afiliación previsional anteriores al mes en que se inicia la licencia.
+OK   SP-comisiones.txt: AFP Uno: 0,46%
+OK   SP-comisiones.txt: AFP Provida: 1,45%
+41/41 OK

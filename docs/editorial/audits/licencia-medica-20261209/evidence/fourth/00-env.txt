@@ -1,0 +1,25 @@
+Auditor: claude-opus-5-5 (Claude Opus 5.5, Anthropic) — sesión fresca
+Repo: /tmp/monedario-audit4 (copia aislada)
+HEAD: 2d3422355723098acb4f605df57c6379c485d574
+Rama: HEAD (detached; commit de fix/risk-tiers-licencia-medica)
+Base del delta: 840e6a45ca63baa4ab830ef4aea3a057cf745fe0
+Fecha local: 2026-12-09 21:17:03 -03  /  UTC: 2026-12-10 00:17:03
+Linux 7.0.0-43-generic
+Python 3.13.12
+curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+pdftotext version 24.02.0
+node_modules: ausente (vitest no ejecutado; ver 05-guard-replica)
+
+$ git diff --stat 840e6a45..HEAD -- src tests
+ src/data/blog/licencia-medica-desde-que-dia-pagan.md       | 10 +++++-----
+ src/data/correcciones.json                                 |  2 +-
+ src/pages/guias/empleo-ingresos/index.astro                |  2 +-
+ tests/static-analysis/licencia-medica-claims-guard.test.ts |  9 +++++++++
+ 4 files changed, 16 insertions(+), 7 deletions(-)
+
+$ git diff --stat 840e6a45..HEAD -- scripts (solo metadatos de imagen hero: hashes/método/wordCount, sin claims)
+ scripts/hero-images/asset-reviews.json | 4 ++--
+ scripts/hero-images/briefs.json        | 4 ++--
+ scripts/hero-images/manifest.json      | 4 ++--
+ scripts/hero-images/prompts.json       | 6 +++---
+ 4 files changed, 9 insertions(+), 9 deletions(-)

@@ -1,0 +1,5 @@
+Encabezado:  fechaVersion="2001-05-14" derogado="no derogado"
+{'fechaVersion': '2020-09-21', 'derogado': 'no derogado'} Artículo 5º.- El Seguro se financiará con las siguientes cotizaciones: a) Un 0,6% de las r
+{'fechaVersion': '2001-05-14', 'derogado': 'no derogado'} Artículo 8º.- En caso de incapacidad laboral transitoria del trabajador, la cotización ind
+{'fechaVersion': '2020-09-21', 'derogado': 'no derogado'} Artículo 9º.- La cotización prevista en la letra a) del artículo 5º y la parte de la cotiz
+{'fechaVersion': '2027-04-01', 'derogado': 'no derogado'} Artículo 10.- Las cotizaciones, tanto de cargo del empleador como del trabajador, deberán 

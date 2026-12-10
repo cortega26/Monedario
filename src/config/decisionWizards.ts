@@ -97,7 +97,7 @@ export const LICENCIA_MEDICA_WIZARD_CONFIG: WizardConfig = {
             titulo:
               "Si la suma total supera 10 días, puede aplicar desde el día 1",
             descripcion:
-              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo diagnóstico, ambas se consideran una sola. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
+              "Cuando una licencia se otorga inmediatamente a continuación de otra por el mismo diagnóstico, sus días se suman para decidir desde qué día se paga. Si en total superan 10 días, el primer subsidio se reliquida y se paga desde el primer día de la licencia original.",
             pasos: [
               "Verifica que ambas licencias tienen el mismo diagnóstico.",
               "Confirma con tu COMPIN o Isapre la suma de días y la regla de pago aplicada.",
