@@ -21,14 +21,14 @@
     "dolar": "2026-12-10"
   },
   "lastUpdated": "2026-12-10",
-  "capturedAt": "2026-12-10T10:15:29.192Z",
-  "source": "mindicador.cl/api",
+  "capturedAt": "2026-12-10T14:15:15.836Z",
+  "source": "snapshot.carry-forward",
   "provenance": {
     "utm": {
       "primarySource": "SII",
       "sourceUrl": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
       "status": "primary",
-      "verifiedAt": "2026-12-10T10:15:29.192Z"
+      "verifiedAt": "2026-12-10T14:15:15.836Z"
     },
     "uta": {
       "status": "primary",
