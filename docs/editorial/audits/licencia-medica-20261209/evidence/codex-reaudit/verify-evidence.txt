@@ -1,0 +1,22 @@
+tracked HTML at HEAD: []
+delta historical=53 present=37 missing=16 historical_delta_matches=16 no_git_path=0 identical_delta_blobs=0 exact_fresh=6
+fresh: C-768477-7.2-cesantia.html, F19931.html, F19935.html, SII-imp2026.html, SII-utm2026.html, SP-comisiones.html
+third historical=80 present=43 missing=37 historical_delta_matches=0 no_git_path=37 identical_delta_blobs=13 exact_fresh=19
+identical_delta: C-768477.html, F19931.html, F19932.html, F19933.html, F19935.html, F19938.html, F19939.html, S1-suseso-568.html, S2-dt-95277.html, S3-dictamen-28803.html, SII-imp2026.html, SII-utm2026.html, SP-comisiones.html
+fresh: C-768464.html, C-768467.html, C-768468.html, C-768470.html, C-768477.html, C-768479.html, C-774939.html, C-774961.html, C-774962.html, C-774963.html, C-774964.html, Circ3917.html, Circ3917.pdf, F19931.html, F19935.html, L249177-dfl1-2005.xml, SII-imp2026.html, SII-utm2026.html, SP-comisiones.html
+fourth historical=64 present=32 missing=32 historical_delta_matches=0 no_git_path=32 identical_delta_blobs=12 exact_fresh=19
+identical_delta: C-768477.html, F19931.html, F19932.html, F19933.html, F19935.html, F19938.html, S1-568.html, S2-dt95277.html, S3-28803.html, SII-imp2026.html, SII-utm2026.html, SP-comisiones.html
+fresh: C-768464.html, C-768467.html, C-768468.html, C-768470.html, C-768477.html, C-768479.html, C-774939.html, C-774962.html, C-774963.html, C-774964.html, Circ3917.html, Circ3917.pdf, F19931.html, F19935.html, L184979-ley19728.xml, L249177-dfl1.xml, SII-imp2026.html, SII-utm2026.html, SP-comisiones.html
+remediation6 declared=12 present=13 unmanifested=['Dictamen-34891-2016.txt'] hashes_incorrect=[]
+art155.txt: OK
+Circular-3917.txt: OK
+DS3-art40.txt: OK
+l19880.txt: OK
+L2T4-1-4.txt: OK
+L2T4-2.txt: OK
+L2T4-3.txt: OK
+L2T4-4.txt: OK
+L3T1-3-excerpt-3.2.txt: OK
+L3T1-5.txt: OK
+L3T1-7.2.txt: OK
+L3T1-9.txt: OK

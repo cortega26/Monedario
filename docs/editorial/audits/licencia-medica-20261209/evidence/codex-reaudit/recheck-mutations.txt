@@ -1,0 +1,14 @@
+baseline exit=0 | Tests  17 passed (17)
+01 exit=1 | Tests  2 failed | 15 passed (17) | +   "ISAPRE_SEQ: asistente licencia-apelar, paso 3", | +   "ISAPRE_SEQ: texto que permite saltar la reposición", | +   "ISAPRE_SEQ: asistente licencia-apelar, paso 3", | +   "ISAPRE_SEQ: texto que permite saltar la reposición",
+02 exit=1 | Tests  3 failed | 14 passed (17) | +   "DIES_A_QUO: paso 4", | +   "DIES_A_QUO: plazo de 6 meses contado desde una notificación", | +   "DIES_A_QUO: paso 4", | +   "DIES_A_QUO: plazo de 6 meses contado desde una notificación",
+03 exit=1 | Tests  2 failed | 15 passed (17) | +   "EXCEPCIONES: reclamo: excepciones del Compendio", | +   "EXCEPCIONES: reclamo: excepciones del Compendio",
+04 exit=1 | Tests  2 failed | 15 passed (17) | +   "DEVOLUCION: plazo de devolución", | +   "DEVOLUCION: plazo de devolución",
+05 exit=1 | Tests  2 failed | 15 passed (17) | +   "AFC: condiciones del descuento de cesantía", | +   "AFC: condiciones del descuento de cesantía",
+06 exit=1 | Tests  2 failed | 15 passed (17) | +   "ISAPRE_SEQ: registro de correcciones", | +   "ISAPRE_SEQ: texto que permite saltar la reposición", | +   "ISAPRE_SEQ: registro de correcciones", | +   "ISAPRE_SEQ: texto que permite saltar la reposición",
+07-cobro exit=1 | Tests  3 failed | 14 passed (17) | +   "EXCEPCIONES: cobro: efecto de la gestión útil", | +   "EXCEPCIONES: cobro: efecto de la gestión útil",
+08-fecha-isapre exit=0 | Tests  17 passed (17)
+09-afc-continuacion exit=0 | Tests  17 passed (17)
+10-formula-divisor exit=0 | Tests  17 passed (17)
+11-faq exit=0 | Tests  17 passed (17)
+12-lead exit=0 | Tests  17 passed (17)
+restored exit=0 | Tests  17 passed (17)

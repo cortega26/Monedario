@@ -1,0 +1,11 @@
+2026-09 bruto=800000 pensión+comisión=83680.00 salud=56000.00 umbral_IUSC=968233.50 impuesto=0 neto=660320.00
+2026-10 bruto=850000 pensión+comisión=88910.00 salud=59500.00 umbral_IUSC=974038.50 impuesto=0 neto=701590.00
+2026-11 bruto=900000 pensión+comisión=94140.00 salud=63000.00 umbral_IUSC=977940.00 impuesto=0 neto=742860.00
+promedio=701590.00 diario_exacto=23386.33333333333333333333333 diario_al_peso=23386 diario_Provida_al_peso=23106
+AFC_diaria=180.00 diferencia=4947 sobreestimación=21.15%
+reposo=3 aislada días_pagados=0 AFC=0.00 subsidio_bruto=0 subsidio_después_AFC=0
+reposo=7 3+4 continuas días_pagados=4 AFC=1260.00 subsidio_bruto=93545 subsidio_después_AFC=92285
+reposo=12 7+5 continuas días_pagados=12 AFC=2160.00 subsidio_bruto=280636 subsidio_después_AFC=278476
+AFC_si_3+4_se_liquidaran_por_separado=720.00
+7+5_sin_continuidad_días_pagados=6
+hipótesis_Isapre emisión=2026-11-16 recepción=2026-11-24 fecha_errónea_desde_emisión=2026-12-07 fecha_correcta_desde_recepción=2026-12-16

@@ -1,0 +1,11 @@
+ausencia real: exit=1 | FIRMA NO VÁLIDA: no existe docs/editorial/audits/licencia-medica-20261209/13-human-signoff.json (el paquete aún no está firmado)
+campos nulos: exit=1 | FIRMA NO VÁLIDA: falta el campo obligatorio reviewedBy
+SHA abreviada: exit=1 | FIRMA NO VÁLIDA: reviewedCommit debe ser una SHA completa de 40 caracteres
+SHA inexistente: exit=1 | FIRMA NO VÁLIDA: el commit revisado no existe
+SHA anterior con cambios: exit=1 | FIRMA NO VÁLIDA: cambiaron archivos después de la SHA revisada: docs/editorial/audits/licencia-medica-20261209/08-package-for-human-approval.md, docs/editorial/audits/licencia-medica-20261209/11-codex-focused-audit.md, docs/editorial/audits/licencia-medica-20261209/12-canonical-claims-matrix.md, docs/editorial/audits/licencia-medica-20261209/13-human-signoff.template.json, docs/editorial/audits/licencia-medica-20261209/14-closure-matrix.md, docs/editorial/audits/licencia-medica-20261209/evidence/codex/guardas.txt, "docs/editorial/audits/licencia-medica-20261209/evidence/codex/mutaci\303\263n-1.txt", "docs/editorial/audits/licencia-medica-20261209/evidence/codex/mutaci\303\263n-2.txt", "docs/editorial/audits/licencia-medica-20261209/evidence/codex/mutaci\303\263n-3.txt", "docs/editorial/audits/licencia-medica-20261209/evidence/codex/mutaci\303\263n-4.txt"
+SHA existente ajena a la ascendencia: exit=1 | FIRMA NO VÁLIDA: el commit revisado no es ancestro del HEAD
+hash de informe alterado: exit=1 | FIRMA NO VÁLIDA: sha256 declarado de docs/editorial/audits/licencia-medica-20261209/11-codex-focused-audit.md no coincide con el del commit revisado
+blob alterado: exit=1 | FIRMA NO VÁLIDA: blob declarado de src/data/blog/licencia-medica-desde-que-dia-pagan.md no coincide con el del commit revisado
+sin informes, blobs ni reauditoría y con decisión rechazada: exit=0 | FIRMA VÁLIDA: vinculada a 4293165b852cce22a07722d9130733fc7c4e8658; sin cambios posteriores salvo el archivo de firma.
+plantilla con los hashes y sin PASS: exit=0 | FIRMA VÁLIDA: vinculada a 4293165b852cce22a07722d9130733fc7c4e8658; sin cambios posteriores salvo el archivo de firma.
+cambio local posterior en artículo: exit=0 | FIRMA VÁLIDA: vinculada a 4293165b852cce22a07722d9130733fc7c4e8658; sin cambios posteriores salvo el archivo de firma.

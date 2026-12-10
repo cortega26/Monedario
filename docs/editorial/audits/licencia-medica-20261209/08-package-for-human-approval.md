@@ -10,8 +10,9 @@ PR: #857 (borrador) · Estado: **NO LISTO PARA APROBACIÓN.** Requiere una re-au
 | 3 | `claude-opus-5-5`, sesión fresca | `840e6a45` | CONDITIONAL (T1–T6) | `09-third-audit.md` |
 | 4 (delta) | `claude-opus-5-5`, sesión fresca | `2d342235` | CONDITIONAL (Q1–Q5) | `10-fourth-delta-audit.md` |
 | 5 | **Codex (GPT-6, OpenAI)**, independiente de sesión **y de familia** | `6a804eab2e64f0c61bc6b35262bee4b1de03279b` | **FAIL** (1 alto, 4 medios, 2 bajos de producto; 2 bajos del paquete) | `11-codex-focused-audit.md` (íntegro, sin alterar) |
+| 6 | **Codex (GPT-6, OpenAI)**, re-auditoría focalizada (de sesión y de familia) | `4293165b852cce22a07722d9130733fc7c4e8658` | **CONDITIONAL** (0 altos, 4 medios P1/P2/P3/P6, 3 bajos P4/P5/P7; paquete AP-01/AP-02) | `15-codex-reaudit.md` (íntegro, sin alterar) |
 
-Las rondas 1–4 son de la misma familia (Anthropic) que el redactor; solo la 5 es de otra familia.
+Las rondas 1–4 son de la misma familia (Anthropic) que el redactor; las rondas 5 y 6 son de otra familia (Codex/OpenAI). La ronda 6 verificó la remediación de la ronda 5 y encontró defectos nuevos y residuales: **no hay PASS**.
 
 ## Remediación de los hallazgos de la ronda 5
 Se verificó cada hallazgo contra la fuente primaria (extractos en `evidence/remediation6/sources/`, hashes en `evidence/remediation6/SHA256SUMS.txt`) y se construyó la **matriz canónica** `12-canonical-claims-matrix.md` (regla, ámbito, condiciones, plazo y evento de inicio, fuente y superficies) que se aplicó a todas las superficies (artículo, `articleLead`, asistente y su página, registro de correcciones, derivadas `llms-full.txt`/JSON-LD, guarda). La matriz de cierre LM-01…LM-07 y AP-01…AP-02 está en el cuerpo del PR y en `14-closure-matrix.md`. El ejemplo de **$23.386/día** se conserva (recálculo independiente de Codex y de las rondas 3-4, sin evidencia primaria que lo cambie).
