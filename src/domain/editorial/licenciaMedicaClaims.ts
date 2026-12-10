@@ -540,3 +540,7 @@ export const LICENCIA_MEDICA_CLAIMS = [
     superficies: ["A", "R", "T"],
   },
 ] as const satisfies readonly LicenciaMedicaClaim[];
+
+// Modelo normativo completo de la fase 1. Las superficies se proyectan desde
+// `LICENCIA_MEDICA_MODEL`; la guarda parametrizada valida esa proyección.
+export * from "./licenciaMedicaModel";
