@@ -3,6 +3,6 @@ source_path: src/data/blog/licencia-medica-desde-que-dia-pagan.md
 run_id: 20261210-2145-codex
 scaffolded_at: 2026-12-11T00:45:56.661Z
 cut_off_date: 2026-12-10
-draft_agent: pending-draft-agent
-math_audit_agent: pending-math-audit-agent
-compliance_agent: pending-compliance-agent
+draft_agent: "OpenCode DraftAgent (subagent, session ses_d9d6efd73ffehVYjrbH0l5i0ri)"
+math_audit_agent: "OpenCode MathAuditAgent (subagent, session ses_d9d5fbbceffe1O9gG5scU1CQsi)"
+compliance_agent: "Codex (fresh session, compliance audit 1; second audit pending)"

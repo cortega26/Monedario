@@ -1,7 +1,56 @@
-# Add one item per official or primary source.
-# The strict editorial gate will keep failing until at least one valid entry exists.
-# Example:
-# - title: "Nombre de la fuente"
-#   publisher: "Organismo"
-#   date: 2026-12-10
-#   url: "https://example.gob.cl/recurso"
+- title: "D.F.L. N° 44 de 1978, Ministerio del Trabajo y Previsión Social"
+  publisher: "Biblioteca del Congreso Nacional"
+  date: 1978-07-24
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=4252"
+- title: "D.F.L. N° 1 de 2005, Ministerio de Salud"
+  publisher: "Biblioteca del Congreso Nacional"
+  date: 2006-04-24
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=249177"
+- title: "D.S. N° 3 de 1984, Ministerio de Salud"
+  publisher: "Biblioteca del Congreso Nacional"
+  date: 1984-05-28
+  url: "https://www.bcn.cl/leychile/navegar?i=7281"
+- title: "Ley N° 19.880"
+  publisher: "Biblioteca del Congreso Nacional"
+  date: 2003-05-29
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=210676"
+- title: "Ley N° 19.728"
+  publisher: "Biblioteca del Congreso Nacional"
+  date: 2001-05-14
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=184979"
+- title: "Circular N° 3.917 de 2026"
+  publisher: "Superintendencia de Seguridad Social"
+  date: 2026-07-21
+  url: "https://www.suseso.gob.cl/612/articles-785798_archivo_01.pdf"
+- title: "Compendio de Normas sobre Licencias Médicas, SIL y Seguro SANNA, Libro III, Título I, §3.2, §5 y §9"
+  publisher: "Superintendencia de Seguridad Social"
+  date: 2026-12-10
+  url: "https://www.suseso.gob.cl/622/w3-propertyvalue-774964.html"
+- title: "Compendio de Normas sobre Licencias Médicas, SIL y Seguro SANNA, Libro II, Título IV, §2 y §4"
+  publisher: "Superintendencia de Seguridad Social"
+  date: 2026-12-10
+  url: "https://www.suseso.gob.cl/622/w3-propertyvalue-774962.html"
+- title: "Dictamen N° 34.891 de 2016"
+  publisher: "Superintendencia de Seguridad Social"
+  date: 2016-06-10
+  url: "https://www.suseso.gob.cl/612/w3-article-39628.html"
+- title: "Subsidio por incapacidad laboral de origen común (guía SIL)"
+  publisher: "Superintendencia de Seguridad Social"
+  date: 2026-12-10
+  url: "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html"
+- title: "Topes imponibles 2026"
+  publisher: "Superintendencia de Pensiones"
+  date: 2026-02-01
+  url: "https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html"
+- title: "Comisiones de AFP"
+  publisher: "Superintendencia de Pensiones"
+  date: 2026-12-10
+  url: "https://www.spensiones.cl/portal/institucional/594/w3-article-2810.html"
+- title: "Cotización legal para salud"
+  publisher: "Superintendencia de Salud"
+  date: 2026-12-10
+  url: "https://www.superdesalud.gob.cl/preguntas-frecuentes/cual-es-la-cotizacion-legal-para-salud-y-en-que-plazo-deben-ser-declaradas-y-pagadas/"
+- title: "Tabla del impuesto único de segunda categoría 2026"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-10
+  url: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm"
