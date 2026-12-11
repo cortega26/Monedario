@@ -1,15 +1,19 @@
 // check:economic-source-consistency
 //
-// Guardrail for TD-0087. Validates that the canonical (primary) source of each
-// economic indicator stays aligned with ADR-20260516
-// (docs/adr/ADR-20260516-economic-snapshot-cloudflare-worker.md): the official
-// issuer is primary and mindicador.cl is only a fallback/mirror.
+// Guardrail for TD-0087. The 2026-05-16 ADR records the original Worker source
+// map; ADR-20261209-utm-bcch-primary supersedes its UTM publication path. The
+// current economic snapshot is authoritative for effective provider, while an
+// editorial volatile snapshot may preserve its source at the date it was read.
+// The SII remains the legal publisher/issuer of the monthly UTM value, but the
+// current redistributed value comes from BCCh under the terms in
+// docs/governance/DATA_SOURCE_LICENSES.md.
 //
-// It cross-checks four layers:
-//   1. Registry  — src/config/editorial-volatile-data-registry.json
-//   2. Snapshot  — src/infrastructure/editorial/editorial-volatile-data.snapshot.json
-//   3. ADR map   — the expected issuer per indicator (encoded below)
-//   4. Worker    — workers/economic-snapshot-refresh wires the official overrides
+// It cross-checks five layers:
+//   1. Registry — current canonical provider for editorial datasets
+//   2. Editorial snapshot — current labels or explicitly dated historical origin
+//   3. Economic snapshot — effective provider and BCCh series for public values
+//   4. Worker — wiring for the BCCh UF, USD, and UTM overrides
+//   5. ADR/license map — current publication constraints encoded below
 //
 // Exit 0 on success, exit 1 on any inconsistency.
 
@@ -31,6 +35,10 @@ const SNAPSHOT_PATH = path.join(
   REPO_ROOT,
   "src/infrastructure/editorial/editorial-volatile-data.snapshot.json"
 );
+const ECONOMIC_SNAPSHOT_PATH = path.join(
+  REPO_ROOT,
+  "src/infrastructure/economic/economic-parameters.snapshot.json"
+);
 const WORKER_INDEX_PATH = path.join(
   REPO_ROOT,
   "workers/economic-snapshot-refresh/src/index.ts"
@@ -42,39 +50,64 @@ const WORKER_BCCH_PATH = path.join(
 
 const MINDICADOR_LABEL = "mindicador.cl";
 
-// Expected canonical issuer per economic dataset, derived from the ADR source map.
-// `mindicadorFallback` asserts mindicador.cl must appear as a fallback (and never
-// as the canonical source) for indicators the Worker mirrors from mindicador.cl.
+const HISTORICAL_UTM_SOURCE = {
+  label: "Servicio de Impuestos Internos (SII)",
+  url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+  before: "2026-12-09",
+};
+
+// Current registry provider per editorial dataset. For UTM, the SII label is
+// accepted only as the origin of an editorial snapshot observed before the
+// BCCh provider transition; it does not describe the current effective provider.
+// mindicadorFallback follows current redistribution policy, not the legacy
+// 2026-05 Worker implementation.
 const EXPECTED = {
-  "economic.uf.value": { issuer: "Banco Central de Chile", mindicadorFallback: true },
+  "economic.uf.value": {
+    canonicalProvider: "Banco Central de Chile",
+    mindicadorFallback: false,
+  },
   "economic.utm.value": {
-    issuer: "Servicio de Impuestos Internos (SII)",
-    mindicadorFallback: true,
+    canonicalProvider: "Banco Central de Chile",
+    canonicalUrlIncludes: "F073.UTR.PRE.Z.M",
+    mindicadorFallback: false,
+    historicalSource: HISTORICAL_UTM_SOURCE,
   },
   "economic.uta.value": {
-    issuer: "Servicio de Impuestos Internos (SII)",
+    canonicalProvider: "Servicio de Impuestos Internos (SII)",
     mindicadorFallback: true,
   },
   "economic.ipc.monthly_variation": {
-    issuer: "Instituto Nacional de Estadísticas (INE)",
+    canonicalProvider: "Instituto Nacional de Estadísticas (INE)",
     mindicadorFallback: true,
   },
   "economic.afc.monthly_taxable_cap_uf": {
-    issuer: "Superintendencia de Pensiones",
+    canonicalProvider: "Superintendencia de Pensiones",
     mindicadorFallback: false,
   },
   "pensions.previsional.monthly_taxable_cap_uf": {
-    issuer: "Superintendencia de Pensiones",
+    canonicalProvider: "Superintendencia de Pensiones",
     mindicadorFallback: false,
   },
 };
 
+const CURRENT_BCCH_PROVENANCE = {
+  uf: "F073.UFF.PRE.Z.D",
+  dolar: "F073.TCO.PRE.Z.D",
+  utm: "F073.UTR.PRE.Z.M",
+};
+
 // Worker wiring that must remain present so official sourcing is not silently dropped.
 const WORKER_REQUIRED = {
-  [WORKER_BCCH_PATH]: ["BCCH_SERIES", "F073.UFF.PRE.Z.D", "F073.TCO.PRE.Z.D"],
+  [WORKER_BCCH_PATH]: [
+    "BCCH_SERIES",
+    "F073.UFF.PRE.Z.D",
+    "F073.TCO.PRE.Z.D",
+    "F073.UTR.PRE.Z.M",
+  ],
   [WORKER_INDEX_PATH]: [
     "fetchUfOverride",
     "fetchUsdOverride",
+    "fetchUtmOverride",
     "fetchIpcOverride",
     "createIneIpcFetcher",
   ],
@@ -95,6 +128,7 @@ function main() {
   const errors = [];
   const registry = readJson(REGISTRY_PATH);
   const snapshot = readJson(SNAPSHOT_PATH);
+  const economicSnapshot = readJson(ECONOMIC_SNAPSHOT_PATH);
 
   for (const [datasetId, expected] of Object.entries(EXPECTED)) {
     const meta = registry.datasets?.[datasetId];
@@ -110,10 +144,18 @@ function main() {
       continue;
     }
 
-    // 1. Canonical issuer matches the ADR map.
-    if (canonical.label !== expected.issuer) {
+    // 1. Registry describes the current effective provider (not the legal issuer).
+    if (canonical.label !== expected.canonicalProvider) {
       errors.push(
-        `Registry: "${datasetId}" canonical source is "${canonical.label}", expected "${expected.issuer}" (ADR-20260516).`
+        `Registry: "${datasetId}" canonical source is "${canonical.label}", expected current provider "${expected.canonicalProvider}".`
+      );
+    }
+    if (
+      expected.canonicalUrlIncludes &&
+      !canonical.url.includes(expected.canonicalUrlIncludes)
+    ) {
+      errors.push(
+        `Registry: "${datasetId}" source URL must identify ${expected.canonicalUrlIncludes}.`
       );
     }
 
@@ -132,6 +174,11 @@ function main() {
         `Registry: "${datasetId}" should list ${MINDICADOR_LABEL} in fallbackSources.`
       );
     }
+    if (!expected.mindicadorFallback && hasMindicadorFallback) {
+      errors.push(
+        `Registry: "${datasetId}" must not list ${MINDICADOR_LABEL} as a publishable fallback.`
+      );
+    }
 
     // 4. Emitted snapshot attribution matches the registry canonical source.
     const emitted = snapshot.datasets?.[datasetId];
@@ -139,14 +186,19 @@ function main() {
       errors.push(`Snapshot: dataset "${datasetId}" missing — run editorial:volatile-data:refresh.`);
       continue;
     }
-    if (emitted.sourceLabel !== canonical.label) {
+    const isHistoricalUtmSource =
+      expected.historicalSource &&
+      emitted.lastObservedAt < expected.historicalSource.before &&
+      emitted.sourceLabel === expected.historicalSource.label &&
+      emitted.sourceUrl === expected.historicalSource.url;
+    if (emitted.sourceLabel !== canonical.label && !isHistoricalUtmSource) {
       errors.push(
-        `Snapshot: "${datasetId}" sourceLabel is "${emitted.sourceLabel}", expected canonical "${canonical.label}".`
+        `Snapshot: "${datasetId}" sourceLabel is "${emitted.sourceLabel}", expected current provider "${canonical.label}" or an explicitly dated historical source.`
       );
     }
-    if (emitted.sourceUrl !== canonical.url) {
+    if (emitted.sourceUrl !== canonical.url && !isHistoricalUtmSource) {
       errors.push(
-        `Snapshot: "${datasetId}" sourceUrl is "${emitted.sourceUrl}", expected "${canonical.url}".`
+        `Snapshot: "${datasetId}" sourceUrl is "${emitted.sourceUrl}", expected current provider URL "${canonical.url}" or an explicitly dated historical source.`
       );
     }
     if (isMindicador(emitted.sourceLabel, emitted.sourceUrl)) {
@@ -156,7 +208,31 @@ function main() {
     }
   }
 
-  // 5. Worker still wires the official overrides.
+  // 5. The published economic snapshot records the actual provider and series.
+  for (const [indicator, series] of Object.entries(CURRENT_BCCH_PROVENANCE)) {
+    const provenance = economicSnapshot.provenance?.[indicator];
+    if (!provenance) {
+      errors.push(`Economic snapshot: provenance for "${indicator}" is missing.`);
+      continue;
+    }
+    if (provenance.primarySource !== "BCCh") {
+      errors.push(
+        `Economic snapshot: "${indicator}" effective provider is "${provenance.primarySource}", expected BCCh.`
+      );
+    }
+    if (!provenance.sourceUrl?.includes(`timeseries=${series}`)) {
+      errors.push(
+        `Economic snapshot: "${indicator}" source URL must identify BCCh series ${series}.`
+      );
+    }
+    if (!["primary", "carry-forward"].includes(provenance.status)) {
+      errors.push(
+        `Economic snapshot: "${indicator}" status "${provenance.status}" is not an accredited BCCh publication state.`
+      );
+    }
+  }
+
+  // 6. Worker still wires the official overrides.
   for (const [filePath, needles] of Object.entries(WORKER_REQUIRED)) {
     let source;
     try {
@@ -183,7 +259,7 @@ function main() {
   }
 
   console.log(
-    `[check-economic-source-consistency] OK: ${Object.keys(EXPECTED).length} indicators aligned with ADR-20260516 (official issuer primary, mindicador.cl fallback).`
+    `[check-economic-source-consistency] OK: ${Object.keys(EXPECTED).length} registry datasets aligned; UF, UTM, and dollar provenance match ADR-20261209 and DATA_SOURCE_LICENSES (historical editorial UTM provenance preserved).`
   );
 }
 
