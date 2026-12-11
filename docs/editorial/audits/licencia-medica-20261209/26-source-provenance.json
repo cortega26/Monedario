@@ -1,0 +1,1057 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Circular N° 3.917 de 2026",
+      "article": "Libros II y III del Compendio",
+      "url": "https://www.suseso.gob.cl/612/articles-785798_archivo_01.pdf",
+      "publicationDate": "2026-07-21",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt",
+      "extracts": [
+        {
+          "quote": "el plazo que tienen las personas trabajadoras del sector público y privado afiliadas a FONASA e Isapre para interponer reclamaciones ante la Superintendencia de Seguridad Social respecto de licencias médicas que fueron rechazadas o reducidas en el proceso de revisión efectuado por las COMPIN es de 6 meses, contados desde la fecha de término de la respectiva licencia",
+          "claimId": "C-28",
+          "fragment": "6 meses desde el término de cada licencia.",
+          "fileSha256": "bcfa703940c59dd7fcc196c3b1087ff7f8ab5e486e83680c3b1de8c276be77af",
+          "quoteSha256": "ccc93a3e24eb89e01a16444db2fc9f086ab0497709bdd90bddddc0cff2e75783",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt"
+        },
+        {
+          "quote": "Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera individual desde la fecha de término de cada una de ellas o bien desde la fecha de su autorización, si ésta se efectuare posterior al término de la licencia médica.",
+          "claimId": "C-29",
+          "fragment": null,
+          "fileSha256": "10246f2906c757da01ad5265024088480fa7b3ef06d7c22bf89027703674cd53",
+          "quoteSha256": "2f3a5e10eb58bff1e9b436e82739227ecacf9851a9416ff4f82da7be443aacb8",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt"
+        }
+      ],
+      "limitations": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita.",
+      "discrepancies": "La nota 14 del Compendio acredita el 21-07-2026 para la modificación del Libro II; el Libro III no tiene la misma constancia en el extracto."
+    },
+    {
+      "id": "SRC-02",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
+      "article": "Libro II, Título IV, §4",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-774964.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt",
+      "extracts": [
+        {
+          "quote": "es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo ante la COMPIN, es decir, debe existir un pronunciamiento de dichas entidades respecto de un recurso de reposición interpuesto por alguna de las partes, trabajador o trabajadora, empleador o ISAPRE y en caso que el recurso de reposición haya sido interpuesto por más de una parte, es necesario que se encuentren resueltos todos ellos",
+          "claimId": "C-28",
+          "fragment": "agotamiento y todas las reposiciones resueltas.",
+          "fileSha256": "836469a5b5279f99c53bbea3695f9ba23278b59e4eaf63096519c2c64892b871",
+          "quoteSha256": "54cd46fd0cbbdb1176577a4e52921c851370aebd3fa44c0f4e496566626a6870",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt"
+        }
+      ],
+      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-03",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
+      "article": "Libro III, Título I, §3.2",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-768468.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt",
+      "extracts": [
+        {
+          "quote": "será una cantidad equivalente al promedio de la remuneración mensual neta, del subsidio, o de ambos, que se hayan devengado en los tres meses calendario más próximos al mes en que se inicia la licencia",
+          "claimId": "C-12",
+          "fragment": null,
+          "fileSha256": "342ed029c2032c412ae1533845d0ea2a784f36cc0441182ae980c5fd4db35582",
+          "quoteSha256": "e36d3797f83cfa11d1144083b21b2384350a5983cf200285374315f609802d30",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+        },
+        {
+          "quote": "es posible buscar remuneraciones y/o subsidios hacia atrás, hasta por 6 meses",
+          "claimId": "C-13",
+          "fragment": null,
+          "fileSha256": "342ed029c2032c412ae1533845d0ea2a784f36cc0441182ae980c5fd4db35582",
+          "quoteSha256": "25c57a4529ceba1d27fa6d7e88d78b3192a3d4e89263f74ec3b955525e1560b5",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+        },
+        {
+          "quote": "no pueden despreciarse aquellos meses calendario en que la remuneración haya sido sólo por algunos días y no por el mes completo",
+          "claimId": "C-16",
+          "fragment": "no se descartan meses con ingresos parciales.",
+          "fileSha256": "342ed029c2032c412ae1533845d0ea2a784f36cc0441182ae980c5fd4db35582",
+          "quoteSha256": "1bf9692ee25105b79fbf8c38bc3af89dee2e7e63993a6900fada19ba4728e1a3",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+        }
+      ],
+      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-04",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
+      "article": "Libro III, Título I, §5",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-768470.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt",
+      "extracts": [
+        {
+          "quote": "En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia.",
+          "claimId": "C-02",
+          "fragment": null,
+          "fileSha256": "7e64811a1e62b469dbc9363e8ea9e627c083a18fb361e04ce62c8a7b3ea15665",
+          "quoteSha256": "fb36624c4dbe5c054cfa0bf845dbbdbf209a05678d3a605545fa00a705f037e6",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
+        },
+        {
+          "quote": "En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia.",
+          "claimId": "C-05",
+          "fragment": null,
+          "fileSha256": "7e64811a1e62b469dbc9363e8ea9e627c083a18fb361e04ce62c8a7b3ea15665",
+          "quoteSha256": "fb36624c4dbe5c054cfa0bf845dbbdbf209a05678d3a605545fa00a705f037e6",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
+        }
+      ],
+      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-05",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
+      "article": "Libro III, Título I, §7.2",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-768477.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt",
+      "extracts": [
+        {
+          "quote": "remuneración neta, para la determinación de las bases de cálculo, es la remuneración imponible con deducción de la cotización personal y de los impuestos correspondientes a dicha remuneración",
+          "claimId": "C-11",
+          "fragment": null,
+          "fileSha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941",
+          "quoteSha256": "ad534921c9529fa3a8e5870a4b402801a0ec0aa30b82d9aadac12a53af8eed4a",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
+        },
+        {
+          "quote": "dentro del concepto de cotización personal del trabajador se deben entender las cotizaciones de su cargo excluidas las de la Ley N°19.728, sobre seguro de cesantía",
+          "claimId": "C-16",
+          "fragment": null,
+          "fileSha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941",
+          "quoteSha256": "90659bf88ebf6c1a4eb182dae206e162752182192c9ecd6fe49517e7a92d8aac",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
+        },
+        {
+          "quote": "No procederá que las entidades pagadoras de subsidios efectúen la cotización del seguro de cesantía durante los períodos de incapacidad laboral en el caso de los trabajadores contratados a plazo o para una obra, trabajo o servicio determinado",
+          "claimId": "C-18",
+          "fragment": "no aplica a plazo fijo u obra.",
+          "fileSha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941",
+          "quoteSha256": "7b35a7fcce0c9fddb5d3ec1ccc88b08a61b030065594338a01f3aa24bb37eb8c",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
+        }
+      ],
+      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-06",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
+      "article": "Libro III, Título I, §9",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-768480.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt",
+      "extracts": [
+        {
+          "quote": "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción, ya citado.",
+          "claimId": "C-29",
+          "fragment": null,
+          "fileSha256": "ad9786f32a4a0c370307e592f2fca5ed538aec9eec857302f37d468db4cdd0e6",
+          "quoteSha256": "fe7ec1e5390c95f050822150328c1e76fa3ce5bce073569d6261621ee91d7bff",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt"
+        }
+      ],
+      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-07",
+      "issuer": "Cálculo reproducible del artículo",
+      "instrument": "Script y salida archivada",
+      "article": "ejemplo numérico",
+      "url": "",
+      "publicationDate": "2026-12-10",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2026-12-10",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de cálculo del ejemplo."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt",
+      "extracts": [
+        {
+          "quote": "resumen: Uno diario_al_peso=23386 Provida diario_al_peso=23106 AFC_diaria=180.00",
+          "claimId": "C-22",
+          "fragment": null,
+          "fileSha256": "423b74c8042283bf883223648ddab23d8a95cdfd7be1851c79c1c9c3ce5b092c",
+          "quoteSha256": "c45084d9509d9819b9c314c2d711c8891029aeb901c7de9377300ef9fd4efcde",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt"
+        }
+      ],
+      "limitations": "Fecha de cálculo del ejemplo.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-08",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.F.L. N° 1 de 2005",
+      "article": "artículo 149",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=249177",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
+      "extracts": [
+        {
+          "quote": "Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia",
+          "claimId": "C-08",
+          "fragment": null,
+          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
+          "quoteSha256": "426801fcae8d54ab8425df646809422aecacd52c7d6d5aded8c110ec005ecda2",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt"
+        },
+        {
+          "quote": "Haber enterado al menos seis meses de cotizaciones continuas o discontinuas dentro del período de doce meses de afiliación a salud anterior al mes en que se inició la licencia",
+          "claimId": "C-08",
+          "fragment": null,
+          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
+          "quoteSha256": "c5318251728050964ddcb9053a0b417dfc8ae4f5cdbb028b3e67e0c6aa764815",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt"
+        }
+      ],
+      "limitations": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-09",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.F.L. N° 1 de 2005",
+      "article": "artículo 155",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-221588.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt",
+      "extracts": [
+        {
+          "quote": "El derecho a impetrar el subsidio por incapacidad laboral prescribe en seis meses desde el término de la respectiva licencia.",
+          "claimId": "C-29",
+          "fragment": null,
+          "fileSha256": "648b69e54c1cd0878200daca5d391710e3b95ed17d350e381238a2b1e2f7d4e4",
+          "quoteSha256": "5217986acfb683421400133dd2c3ab63461b5d61e34c5ca1557fe0d0bd6d4373",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt"
+        }
+      ],
+      "limitations": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-10",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 10",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art10.txt",
+      "extracts": [
+        {
+          "quote": "Las remuneraciones ocasionales o que correspondan a períodos de mayor extensión que un mes, tales como gratificaciones, bonificaciones o aguinaldos de Navidad o Fiestas Patrias, no se considerarán para la determinación de las bases de cálculo establecidas en los artículos anteriores.",
+          "claimId": "C-14",
+          "fragment": null,
+          "fileSha256": "48cf044319a33c6d4d45656e6586486b91874b52b62ec5410b3c1b7ae2cf4708",
+          "quoteSha256": "25bdc4cf4ad5fe0dc2761e077445b747de7ad9b4807b4d424ea6d527d3cd1628",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art10.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-11",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 14",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art14.txt",
+      "extracts": [
+        {
+          "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días o desde el cuarto día, si ella fuere igual o inferior a dicho plazo.",
+          "claimId": "C-01",
+          "fragment": null,
+          "fileSha256": "403de05ec9bf6aa6a4f4c4dbd31429de32f1a77ce8d752f39c4905856affc364",
+          "quoteSha256": "97f83a0b3322022a96ba47fffa3a174caa5716e7651fe295faf6d421ef7b1cf6",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art14.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-12",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 15",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt",
+      "extracts": [
+        {
+          "quote": "Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando haya terminado el contrato de trabajo.",
+          "claimId": "C-33",
+          "fragment": "subsidio hasta el término de la licencia.",
+          "fileSha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a",
+          "quoteSha256": "b41351e60edc985c77c685226a5ff4c6f5844e5fe3413e961cc0d493dc86855f",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-13",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 17",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt",
+      "extracts": [
+        {
+          "quote": "El monto diario de los subsidios no podrá ser inferior a la trigésima parte del cincuenta por ciento del ingreso mínimo que rija para el sector privado. Con todo, tratándose de trabajadores que tengan más de un empleador o que revistan a la vez, las calidades de trabajador dependiente e independiente, tendrán derecho al aludido subsidio mínimo en el evento que la suma de los subsidios que hubieren devengado en un mismo período no supere el monto de aquél.",
+          "claimId": "C-17",
+          "fragment": null,
+          "fileSha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a",
+          "quoteSha256": "c42873511f8c514ebf3b3e822334529c337081b49aee2411349ccbc0ce9ae68f",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-14",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 4",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt",
+      "extracts": [
+        {
+          "quote": "Para tener derecho a los subsidios se requiere un mínimo de seis meses de afiliación y de tres meses de cotización dentro de los seis meses anteriores a la fecha inicial de la licencia médica correspondiente.",
+          "claimId": "C-09",
+          "fragment": null,
+          "fileSha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a",
+          "quoteSha256": "2ef9aedbf52497e09fb14e9590622a7a29d2772cb6b4a7f4eb7409c9f7fd608d",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-15",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.F.L. N° 44 de 1978",
+      "article": "artículo 8",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
+      "publicationDate": "1978-07-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1978-07-24",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt",
+      "extracts": [
+        {
+          "quote": "El subsidio de cesantía se exceptúa de la base de cálculo establecida en este artículo.",
+          "claimId": "C-15",
+          "fragment": null,
+          "fileSha256": "7c0becef893da13cd66cbd456ebca558ca4a635779939cf62c429f82b250ff5e",
+          "quoteSha256": "e13464f97bb756272495510b61143337f372ef11574b46cbbf62e5149b2653a3",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-16",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "D.L. N° 3.500 de 1980",
+      "article": "artículo 16",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=7147",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "El extracto no acredita la fecha exacta de publicación; el texto conserva un valor histórico (60 UF) y no se usa para el tope vigente."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dl3500-art16.txt",
+      "extracts": [
+        {
+          "quote": "La remuneración y renta mensual tendrán un límite máximo imponible de sesenta unidades de fomento",
+          "claimId": "C-20",
+          "fragment": "existe un límite máximo imponible reajustable.",
+          "fileSha256": "72a301ec3e08944d7a2a8232fecb069374b0d11d77b90b71720253f9d3a6f6d7",
+          "quoteSha256": "e91298c444ed402fe17f73c9d70e174e09b41416f8f3f580096647da009e682f",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dl3500-art16.txt"
+        }
+      ],
+      "limitations": "El extracto no acredita la fecha exacta de publicación; el texto conserva un valor histórico (60 UF) y no se usa para el tope vigente.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-17",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 11",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "deberá ser presentado al empleador dentro del plazo de dos días hábiles, en el caso de trabajadores del sector privado y tres días hábiles, respecto de trabajadores del sector público, en ambos casos, contados desde el día hábil siguiente al de la fecha de inicio del reposo médico.",
+          "claimId": "C-30",
+          "fragment": "2 días hábiles privado; 3 días hábiles público.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "364bf2890c26fc2b72e9b901d2313ccc404eb1e1bcb13410c9f8424f4febefed",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-18",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 13",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "dentro de los 3 días hábiles siguientes a la fecha de recepción por el empleador",
+          "claimId": "C-30",
+          "fragment": "el empleador envía dentro de 3 días hábiles.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "ef677ae601badb0ef16c0eb355576f1f785500438f8f2e7c5b5d7d7a23a2697d",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-19",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 19",
+      "url": "https://www.suseso.gob.cl/612/w3-propertyvalue-196176.html",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt",
+      "extracts": [
+        {
+          "quote": "se devolverá de inmediato el formulario al empleador o al trabajador independiente, para que lo complete dentro del 2° día hábil siguiente. En este caso, el cómputo de los plazos que establece el artículo 25 empezará a correr desde la fecha de reingreso de la licencia devuelta.",
+          "claimId": "C-32",
+          "fragment": null,
+          "fileSha256": "857a4bbaf47ba62b2b19cc767de49b037b21453e71d14571d4ac9df78f64b348",
+          "quoteSha256": "932377a9be51047b9a031fb1ed90325cee7b2fd76d2d64fa82989e9c1671cfdc",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-20",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 24",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "tendrán un plazo de siete días hábiles para pronunciarse sobre las licencias, el que se contará desde la fecha en que el respectivo formulario se reciba en su oficina. Este plazo podrá ampliarse por otros siete días hábiles en caso de que los antecedentes requieran estudio especial",
+          "claimId": "C-31",
+          "fragment": "7 días hábiles, prorrogables por 7.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "646d9884d94ec2e86e79617878bb914366ea6e259184583d9bc53ffacab3625f",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        },
+        {
+          "quote": "el plazo se prorrogará por el lapso necesario para el cumplimiento de esas diligencias, el que no podrá exceder de 60 días",
+          "claimId": "C-31",
+          "fragment": "hasta 60 días si requiere exámenes.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "1472f1583c820615783bc262a474ee5b93a625497e131aa55ac97891afee4b3e",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        },
+        {
+          "quote": "deberán pronunciarse sobre las licencias médicas que les corresponda autorizar, dentro del plazo fatal de tres días hábiles",
+          "claimId": "C-31",
+          "fragment": "Isapre: 3 días hábiles.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "bd9ab721de2c9f9ff6a68f86c5da373e0018a2173f2baa6f3cb48184b0ef94e9",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-21",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 25",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "Transcurridos los términos indicados en el artículo precedente, sin que la entidad competente emita el pronunciamiento respectivo sobre la licencia, ésta se entenderá autorizada",
+          "claimId": "C-31",
+          "fragment": "silencio = autorización.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "871f757377ae3abd6833b5e8fdcb68b7039b96f3ba352c6dcf86258c7d978f70",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-22",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 39",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "En caso que una ISAPRE rechace o modifique la licencia médica, el trabajador, o sus cargas familiares podrán recurrir ante la Compin que corresponda. El mismo derecho tendrá el empleador respecto de las licencias médicas que hayan autorizado las ISAPRE, cuando estime que dichas licencias no han debido otorgarse o sean otorgadas por un período superior al necesario.",
+          "claimId": "C-25",
+          "fragment": null,
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "62506d3add033040678a72f4b1b171301523e95c9ef14915d3ddb8604eebdab1",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-23",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 40",
+      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-196247.html",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt",
+      "extracts": [
+        {
+          "quote": "El plazo para interponer estos reclamos, será de quince días hábiles contados desde la recepción del pronunciamiento de la ISAPRE",
+          "claimId": "C-24",
+          "fragment": null,
+          "fileSha256": "8630a879ff2143a48c91beed3dd58260f190834dce32aed8e2177ee526a22543",
+          "quoteSha256": "868efa6f027c8aa4aee396f2821cd9b0359d7e26c5bb2f348692b0255dc3e3f2",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-24",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.S. N° 3 de 1984",
+      "article": "artículo 54",
+      "url": "https://www.bcn.cl/leychile/navegar?i=7281",
+      "publicationDate": "1984-05-28",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "1984-05-28",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación del D.S. 3 (BCN)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "extracts": [
+        {
+          "quote": "La presentación de la licencia por el trabajador, fuera de los plazos a que se refieren los artículos 11 y 13, este último en el caso del trabajador independiente, habilitará a la Compin o a la ISAPRE para rechazarla.",
+          "claimId": "C-30",
+          "fragment": "la presentación fuera de plazo habilita el rechazo.",
+          "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
+          "quoteSha256": "75e8f6463d2a4c1cb09087a57be536f304d60a4dc15a1f0273bdbfe0e5ea1ecd",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-25",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Dictamen N° 34.891 de 2016",
+      "article": "dictamen",
+      "url": "https://www.suseso.gob.cl/612/w3-article-34655.html",
+      "publicationDate": "2016-06-10",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2016-06-10",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha del dictamen."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt",
+      "extracts": [
+        {
+          "quote": "se acoge la solicitud de la interesada, por lo que se instruye a esa Caja que efectúe un nuevo cálculo y reliquidación del subsidio por incapacidad laboral correspondiente a las licencias médicas",
+          "claimId": "C-03",
+          "fragment": null,
+          "fileSha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23",
+          "quoteSha256": "fe7c64873a57cc8d2eddbea31881463243d5015f846f9a143a22ce913560b3ce",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
+        },
+        {
+          "quote": "los diagnósticos por los cuales fueron emitidas las licencias médicas en comento, pertenecen a un mismo cuadro clínico",
+          "claimId": "C-04",
+          "fragment": null,
+          "fileSha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23",
+          "quoteSha256": "fad0aad4a789953f91c6e71ea4575033a8396792afda52cdc7b5edaec78004d4",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
+        }
+      ],
+      "limitations": "Fecha del dictamen.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-26",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "Ley N° 19.728",
+      "article": "artículo 5",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+      "publicationDate": "2001-05-14",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2002-10-01",
+        "to": null,
+        "status": "proven",
+        "note": "Entrada en vigencia de la Ley 19.728 (art. 60 transitorio), 01-10-2002; el texto del art. 5 fue ajustado por Ley 20.328 (2009) y Ley 21.269 (2020)."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt",
+      "extracts": [
+        {
+          "quote": "Un 0,6% de las remuneraciones imponibles, de cargo del trabajador con contrato de duración indefinida con,excepción de los trabajadores de casa particular.",
+          "claimId": "C-18",
+          "fragment": "0,6% de cargo del trabajador indefinido; excepción casa particular.",
+          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
+          "quoteSha256": "0ff73e77c67cc54bea851ab3c73fa6ccb89ba398d4d3aa215a90b568c6c78481",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
+        },
+        {
+          "quote": "período máximo de once años en cada relación laboral",
+          "claimId": "C-18",
+          "fragment": "el aporte personal cesa a los 11 años.",
+          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
+          "quoteSha256": "af627eaf8d0948f8c5ab0c9a4eac9a5225e857df549d246e452069b14b80f99e",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
+        }
+      ],
+      "limitations": "Entrada en vigencia de la Ley 19.728 (art. 60 transitorio), 01-10-2002; el texto del art. 5 fue ajustado por Ley 20.328 (2009) y Ley 21.269 (2020).",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-27",
+      "issuer": "Ministerio del Trabajo y Previsión Social",
+      "instrument": "Ley N° 19.728",
+      "article": "artículo 6",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+      "publicationDate": "2001-05-14",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2009-01-30",
+        "to": null,
+        "status": "proven",
+        "note": "La indexación del tope fue incorporada por Ley 20.328, D.O. 30-01-2009; el tope de 90 UF es la referencia legal."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt",
+      "extracts": [
+        {
+          "quote": "hasta el tope máximo equivalente a 90 unidades de fomento",
+          "claimId": "C-19",
+          "fragment": null,
+          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
+          "quoteSha256": "9e011fa17fd0b98e6d7ff189ead040721649f8c261b9f4cbd4da18b4e86e580b",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
+        }
+      ],
+      "limitations": "La indexación del tope fue incorporada por Ley 20.328, D.O. 30-01-2009; el tope de 90 UF es la referencia legal.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-28",
+      "issuer": "Ministerio Secretaría General de la Presidencia",
+      "instrument": "Ley N° 19.880",
+      "article": "artículo 59",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=210676",
+      "publicationDate": "2003-05-29",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2003-05-29",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación de la Ley 19.880 (BCN), 29-05-2003."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
+      "extracts": [
+        {
+          "quote": "El recurso de reposición se interpondrá dentro del plazo de cinco días ante el mismo órgano que dictó el acto que se impugna",
+          "claimId": "C-23",
+          "fragment": null,
+          "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
+          "quoteSha256": "fc1ca66190ba181a88eaf1a5c35930ee07c17867a9ca306a89efdd893c032599",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+        },
+        {
+          "quote": "El recurso de reposición se interpondrá dentro del plazo de cinco días ante el mismo órgano que dictó el acto que se impugna",
+          "claimId": "C-26",
+          "fragment": null,
+          "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
+          "quoteSha256": "fc1ca66190ba181a88eaf1a5c35930ee07c17867a9ca306a89efdd893c032599",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+        },
+        {
+          "quote": "La autoridad llamada a pronunciarse sobre los recursos a que se refieren los incisos anteriores tendrá un plazo no superior a 30 días para resolverlos.",
+          "claimId": "C-27",
+          "fragment": null,
+          "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
+          "quoteSha256": "a2760442433888a468d03e2488a1437462d7fee68bfc8ed9f62cac381d747edc",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+        }
+      ],
+      "limitations": "Fecha de publicación de la Ley 19.880 (BCN), 29-05-2003.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-29",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Subsidio por incapacidad laboral de origen común (guía SIL)",
+      "article": "guía administrativa",
+      "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La guía no acredita fecha de publicación o vigencia en el extracto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+      "extracts": [
+        {
+          "quote": "Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF.",
+          "claimId": "C-07",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "288674d26f3bcb4e7a3b95da3dd10b77082e406a5c8b829d87ff0225f9353a6a",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        },
+        {
+          "quote": "Las Instituciones de Salud Previsional (ISAPRE) respecto de sus personas afiliadas.",
+          "claimId": "C-07",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "7ea6a5492ad529bb3bf48c13edad90b7c695ce841c35f6c8afd11d9a5f577681",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        },
+        {
+          "quote": "Las Cajas de Compensación de Asignación Familiar (CCAF) respecto de sus personas afiliadas no afiliadas a ISAPRE, con la sola excepción de la autorización de las licencias médicas que dan origen a los subsidios, función que le compete a las COMPIN.",
+          "claimId": "C-07",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "3f850a886020a1605dcd5afe01aa5622626b03b89551063bcdd56128e6666bde",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        },
+        {
+          "quote": "Tener un contrato de trabajo vigente.",
+          "claimId": "C-09",
+          "fragment": "contrato de trabajo vigente.",
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "51a1b99985f600263c215b5f3f865c0cf7b7f12ff6d5b44b02461c53f87bb21b",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        },
+        {
+          "quote": "Durante los períodos de incapacidad laboral, tienen derecho a la mantención de sus remuneraciones. Sin embargo, las entidades empleadoras del sector público tienen derecho a recuperar de las entidades pagadoras de subsidio a que se encuentren afiliadas las personas trabajadoras, el monto del subsidio determinado conforme al párrafo anterior.",
+          "claimId": "C-10",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "c1b0f6d0c58d52a29714db3a98b11c604b5e4dc3321ccf19e7d484beaad15640",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        },
+        {
+          "quote": "El monto diario del subsidio es una cantidad equivalente a la trigésima parte de la base de cálculo del subsidio.",
+          "claimId": "C-15",
+          "fragment": "divisor 30.",
+          "fileSha256": "311ffd7dce88df29cb02a77679fb0ad07229f5fa93039618ea020dd62eed8ee2",
+          "quoteSha256": "29323efb310198004aa2ab6bd41851fc604e83e94f1a0ddc9f97b7d810986e03",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt"
+        },
+        {
+          "quote": "Durante los períodos de incapacidad laboral, la entidad pagadora del subsidio debe enterar en las entidades administradoras de los regímenes de pensiones y salud que corresponda las cotizaciones para pensiones, salud y desahucio que procedan",
+          "claimId": "C-21",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "eb1000403517b3ee58dea500ee104f923f773b63323b7eeb10b4696c894e681d",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        }
+      ],
+      "limitations": "La guía no acredita fecha de publicación o vigencia en el extracto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-30",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Guía SIL y Ley N° 21.133",
+      "article": "guía administrativa",
+      "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La guía no acredita fecha de publicación o vigencia; la Ley 21.133 se cita en el texto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+      "extracts": [
+        {
+          "quote": "conforme a la Ley N°21.133, se entenderán cumplidos los requisitos señalados en los numerales 2.-, 3.- y 4.- precedentes, a partir del día 1 de julio del año en que se pagaron las cotizaciones y hasta el día 30 de junio del año siguiente a dicho pago.",
+          "claimId": "C-08",
+          "fragment": null,
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "3f25b83d0cd088370a049795f51300d0425538d16fae26de86fb653345ed3c2b",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+        }
+      ],
+      "limitations": "La guía no acredita fecha de publicación o vigencia; la Ley 21.133 se cita en el texto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-31",
+      "issuer": "Superintendencia de Pensiones",
+      "instrument": "Topes imponibles 2026",
+      "article": "resolución administrativa",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "2026-02-01",
+        "to": null,
+        "status": "proven",
+        "note": "La página fija el tope aplicable a las remuneraciones de febrero de 2026; no acredita la fecha exacta de publicación."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt",
+      "extracts": [
+        {
+          "quote": "135,2 UF",
+          "claimId": "C-19",
+          "fragment": null,
+          "fileSha256": "010d1719b80c2334b41a39a3cb6a664ccde0e174c4574c19ea953678dc63b1e6",
+          "quoteSha256": "1163d3ef3b04827d2fd57e9a3a38f783300eee82d03dce8a516af793f02046f1",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt"
+        }
+      ],
+      "limitations": "La página fija el tope aplicable a las remuneraciones de febrero de 2026; no acredita la fecha exacta de publicación.",
+      "discrepancies": ""
+    }
+  ]
+}
