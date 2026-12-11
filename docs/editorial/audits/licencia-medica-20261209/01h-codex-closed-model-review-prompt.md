@@ -16,7 +16,7 @@ No evalúes el artículo, `articleLead`, FAQ, asistente, página del asistente, 
 
 ## Condiciones de PASS (P1–P4)
 
-- **P1. Igualdad de conjuntos.** Los IDs `proven` del registro canónico son exactamente los de la lista firmada. No hay claims `proven` fuera de la lista ni claims de la lista sin registro. El hash del snapshot firmado coincide con `signedHash` y con el archivo firmado.
+- **P1. Igualdad de conjuntos.** Los 37 IDs del registro canónico son exactamente los 37 de la lista firmada, con los mismos estados. No hay claims fuera de la lista ni claims de la lista sin registro. El hash del snapshot firmado coincide con `signedHash` y con el archivo firmado.
 - **P2. Cita verificable.** Cada cita de un claim `proven` existe literalmente (normalizada: espacios, saltos de línea y entidades HTML) en el archivo declarado.
 - **P3. Fechas completas.** Cada claim `proven` declara fecha de instrumento, de versión, de vigencia y de consulta. Cada fecha está evidenciada o marcada `indeterminate`. `indeterminate` **no es defecto**; usar la fecha de consulta como vigencia sí lo es.
 - **P4. Entailment.** El enunciado de cada claim `proven` no agrega condición, excepción, evento, valor ni sujeto que la cita literal no contenga. Las citas de apoyo deben sostener el fragmento que se les atribuye.
