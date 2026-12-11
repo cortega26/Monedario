@@ -4,5 +4,8 @@ run_id: 20261210-2145-codex
 scaffolded_at: 2026-12-11T00:45:56.661Z
 cut_off_date: 2026-12-10
 draft_agent: "OpenCode DraftAgent (subagent, session ses_d9d6efd73ffehVYjrbH0l5i0ri)"
+draft_agent_family: "OpenCode / DeepSeek V4.1 Flash"
 math_audit_agent: "OpenCode MathAuditAgent (subagent, session ses_d9d5fbbceffe1O9gG5scU1CQsi)"
-compliance_agent: "Codex (fresh session, compliance audit 1; second audit pending)"
+math_audit_agent_family: "OpenCode / DeepSeek V4.1 Flash"
+compliance_agent: "Codex (fresh session; compliance audits 1-3)"
+compliance_agent_family: "OpenAI Codex"

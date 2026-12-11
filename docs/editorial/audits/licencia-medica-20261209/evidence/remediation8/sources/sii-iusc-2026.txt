@@ -5,3 +5,9 @@ Servicio de Impuestos Internos, Impuesto Único de Segunda Categoría, diciembre
 "PERÍODO MENSUAL — Monto de la renta líquida imponible — Desde -.- Hasta $ 982.827,00 — Exento."
 
 Fuente: https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm (consultado el 2026-12-10). La tabla de septiembre, octubre y noviembre de 2026 tiene umbrales exentos de $968.233,50, $974.038,50 y $977.940,00, respectivamente.
+
+Filas mensuales de la tabla oficial 2026:
+
+"Septiembre 2026: MENSUAL -.- $ 968.233,50 Exento"
+"Octubre 2026: MENSUAL -.- $ 974.038,50 Exento"
+"Noviembre 2026: MENSUAL -.- $ 977.940,00 Exento"

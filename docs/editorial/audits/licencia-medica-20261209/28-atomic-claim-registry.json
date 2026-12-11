@@ -6,7 +6,7 @@
     {
       "id": "C-01",
       "section": "Regla fundamental",
-      "statement": "Si la licencia médica dura 10 días o menos, el subsidio se paga desde el día 4; si dura más de 10 días, desde el día 1.",
+      "statement": "El subsidio se devenga desde el día 4 si la licencia médica dura 10 días o menos; desde el día 1 si dura más de 10 días.",
       "sources": [
         {
           "sourceId": "SRC-11",
@@ -47,7 +47,7 @@
     {
       "id": "C-03",
       "section": "Regla fundamental",
-      "statement": "Una licencia de 1 a 3 días no genera ningún día de subsidio.",
+      "statement": "Una licencia aislada de 1 a 3 días no genera ningún día de subsidio.",
       "sources": [
         {
           "sourceId": "SRC-11",
@@ -97,7 +97,7 @@
         {
           "sourceId": "SRC-04",
           "quote": "deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia",
-          "semanticSupport": "La cita ordena sumar los días para aplicar la carencia; la combinación con SRC-11 produce el día 1 cuando la suma supera 10."
+          "semanticSupport": "La cita ordena sumar los días de la serie; la de SRC-11 fija el día 1 cuando la duración supera 10. No afirma que la serie sea un instrumento único, sino que la suma se rige por el art. 14."
         }
       ],
       "status": "proven",
@@ -131,7 +131,7 @@
         {
           "sourceId": "SRC-05",
           "quote": "remuneración neta, para la determinación de las bases de cálculo, es la remuneración imponible con deducción de la cotización personal y de los impuestos correspondientes a dicha remuneración",
-          "semanticSupport": "La cita define la remuneración neta y las deducciones. “Pensión y salud” concreta la cotización personal; las citas de SRC-37 y SRC-38 fijan las tasas."
+          "semanticSupport": "La cita define la cotización personal y los impuestos; las citas de SRC-37 y SRC-38 fijan las tasas usadas en el ejemplo, no un desglose legal exhaustivo."
         },
         {
           "sourceId": "SRC-37",
@@ -157,7 +157,7 @@
     {
       "id": "C-08",
       "section": "Cálculo",
-      "statement": "El subsidio diario es el promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al mes de inicio, dividido por 30.",
+      "statement": "El subsidio diario es el promedio de la remuneración neta, del subsidio SIL o de ambos, imputados al mes en que se devengaron, de los tres meses calendario anteriores al mes de inicio, dividido por 30.",
       "sources": [
         {
           "sourceId": "SRC-03",
@@ -183,12 +183,12 @@
     {
       "id": "C-09",
       "section": "Cálculo",
-      "statement": "Si faltan meses con remuneración o subsidio, se puede buscar hasta 6 meses anteriores al mes de inicio; no se descartan los meses con ingresos parciales.",
+      "statement": "Si en alguno de los meses más próximos no hay ninguna remuneración ni subsidio computable, se puede buscar hasta 6 meses anteriores al mes de inicio; no se descartan los meses con ingresos parciales.",
       "sources": [
         {
           "sourceId": "SRC-03",
           "quote": "es posible buscar remuneraciones y/o subsidios hacia atrás, hasta por 6 meses",
-          "semanticSupport": "La cita fija el límite de 6 meses."
+          "semanticSupport": "La cita permite buscar hacia atrás hasta 6 meses; la condición se limita a los meses sin renta computable, no a la falta de uno de los dos conceptos."
         },
         {
           "sourceId": "SRC-03",
@@ -208,7 +208,7 @@
     {
       "id": "C-10",
       "section": "Cálculo",
-      "statement": "No se consideran las remuneraciones ocasionales ni las que correspondan a períodos mayores a un mes.",
+      "statement": "No se consideran las remuneraciones por su carácter ocasional o porque correspondan a períodos mayores a un mes, como gratificaciones, bonificaciones o aguinaldos pagados en una fecha determinada.",
       "sources": [
         {
           "sourceId": "SRC-10",
@@ -431,7 +431,7 @@
     {
       "id": "C-19",
       "section": "Plazos",
-      "statement": "La SUSESO no es una instancia de apelación respecto de resoluciones de la COMPIN; requiere agotar las reposiciones, que exista pronunciamiento y que todas las reposiciones interpuestas estén resueltas; el plazo general es de 6 meses desde el término de cada licencia, por rechazo o reducción.",
+      "statement": "La SUSESO no es una instancia de apelación respecto de resoluciones de la COMPIN; requiere agotar las reposiciones, que exista pronunciamiento y que todas las interposiciones estén resueltas; el plazo general es de 6 meses desde el término de cada licencia, por rechazo o reducción.",
       "sources": [
         {
           "sourceId": "SRC-02",
@@ -485,7 +485,7 @@
     {
       "id": "C-21",
       "section": "Devolución",
-      "statement": "La entidad completa los datos que obren en su poder; si no es posible, devuelve el formulario al empleador o al trabajador independiente para que lo complete dentro del 2.º día hábil siguiente; los plazos del art. 25 del D.S. 3/1984 corren desde el reingreso.",
+      "statement": "La entidad completa los datos que obren en su poder; si no es posible, devuelve el formulario al empleador (y el art. 19 también menciona al trabajador independiente) para que lo complete dentro del 2.º día hábil siguiente; los plazos del art. 25 del D.S. 3/1984 corren desde el reingreso.",
       "sources": [
         {
           "sourceId": "SRC-19",
@@ -544,8 +544,8 @@
       "sources": [
         {
           "sourceId": "SRC-07",
-          "quote": "Comando: python3 docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/recalculate-example.py",
-          "semanticSupport": "La salida reproducible declara el comando y los meses."
+          "quote": "Meses: septiembre, octubre y noviembre de 2026; tabla SII 2026.",
+          "semanticSupport": "La salida reproducible declara los meses y la tabla; no acredita por sí sola las tasas ni los umbrales."
         },
         {
           "sourceId": "SRC-37",
@@ -569,8 +569,47 @@
         },
         {
           "sourceId": "SRC-33",
-          "quote": "La tabla de septiembre, octubre y noviembre de 2026 tiene umbrales exentos de $968.233,50, $974.038,50 y $977.940,00, respectivamente.",
-          "semanticSupport": "La tabla del SII fija los umbrales exentos de los tres meses que usa el ejemplo."
+          "quote": "MENSUAL -.- $ 968.233,50 Exento",
+          "semanticSupport": "La fila de septiembre de 2026 fija el tramo exento usado en el ejemplo."
+        },
+        {
+          "sourceId": "SRC-33",
+          "quote": "MENSUAL -.- $ 974.038,50 Exento",
+          "semanticSupport": "La fila de octubre de 2026 fija el tramo exento usado en el ejemplo."
+        },
+        {
+          "sourceId": "SRC-33",
+          "quote": "MENSUAL -.- $ 977.940,00 Exento",
+          "semanticSupport": "La fila de noviembre de 2026 fija el tramo exento usado en el ejemplo."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead"
+      ],
+      "surfaceAction": "keep",
+      "reason": null
+    },
+    {
+      "id": "C-26",
+      "section": "Ámbito",
+      "statement": "La regla de carencia se aplica a trabajadores dependientes del sector privado, en Fonasa o Isapre.",
+      "sources": [
+        {
+          "sourceId": "SRC-34",
+          "quote": "Todas las personas trabajadoras dependientes del sector privado, que estén acogidas a algún sistema previsional.",
+          "semanticSupport": "La cita identifica a los dependientes del sector privado como ámbito de la guía SIL."
+        },
+        {
+          "sourceId": "SRC-35",
+          "quote": "Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF.",
+          "semanticSupport": "La cita confirma la vía Fonasa."
+        },
+        {
+          "sourceId": "SRC-35",
+          "quote": "Las Instituciones de Salud Previsional (ISAPRE) respecto de sus personas afiliadas.",
+          "semanticSupport": "La cita confirma la vía Isapre."
         }
       ],
       "status": "proven",

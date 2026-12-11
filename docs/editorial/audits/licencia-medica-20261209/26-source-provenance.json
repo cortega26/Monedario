@@ -205,11 +205,11 @@
     {
       "id": "SRC-07",
       "issuer": "Cálculo reproducible del artículo",
-      "instrument": "Script y salida archivada",
+      "instrument": "Cálculo reproducible (evidencia derivada)",
       "article": "ejemplo numérico",
-      "url": "",
-      "publicationDate": "2026-12-10",
-      "publicationDateNote": null,
+      "url": null,
+      "publicationDate": null,
+      "publicationDateNote": "Evidencia derivada; no es una publicación oficial.",
       "validity": {
         "from": "2026-12-10",
         "to": null,
@@ -227,7 +227,7 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt"
         }
       ],
-      "limitations": "Fecha de cálculo del ejemplo.",
+      "limitations": "Evidencia de cálculo reproducible; no es fuente legal ni acredita por sí sola las tasas o los umbrales.",
       "discrepancies": "",
       "claims": [
         "C-12",
@@ -401,10 +401,10 @@
       "publicationDate": "1984-05-28",
       "publicationDateNote": null,
       "validity": {
-        "from": "1984-05-28",
+        "from": "indeterminate",
         "to": null,
-        "status": "proven",
-        "note": "Fecha de publicación del D.S. 3 (BCN)."
+        "status": "indeterminate",
+        "note": "La versión consultada es consolidada; el extracto no acredita la fecha de la redacción citada. La publicación del decreto base es 28-05-1984."
       },
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt",
@@ -417,7 +417,7 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt"
         }
       ],
-      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "limitations": "Texto consolidado; la fecha de vigencia de la redacción citada no está acreditada por el extracto.",
       "discrepancies": "",
       "claims": [
         "C-21"
@@ -432,10 +432,10 @@
       "publicationDate": "1984-05-28",
       "publicationDateNote": null,
       "validity": {
-        "from": "1984-05-28",
+        "from": "indeterminate",
         "to": null,
-        "status": "proven",
-        "note": "Fecha de publicación del D.S. 3 (BCN)."
+        "status": "indeterminate",
+        "note": "La versión consultada es consolidada; el extracto no acredita la fecha de la redacción citada. La publicación del decreto base es 28-05-1984."
       },
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
@@ -448,7 +448,7 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
         }
       ],
-      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "limitations": "Texto consolidado; la fecha de vigencia de la redacción citada no está acreditada por el extracto.",
       "discrepancies": "",
       "claims": [
         "C-15",
@@ -464,10 +464,10 @@
       "publicationDate": "1984-05-28",
       "publicationDateNote": null,
       "validity": {
-        "from": "1984-05-28",
+        "from": "indeterminate",
         "to": null,
-        "status": "proven",
-        "note": "Fecha de publicación del D.S. 3 (BCN)."
+        "status": "indeterminate",
+        "note": "La versión consultada es consolidada; el extracto no acredita la fecha de la redacción citada. La publicación del decreto base es 28-05-1984."
       },
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt",
@@ -480,7 +480,7 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt"
         }
       ],
-      "limitations": "Fecha de publicación del D.S. 3 (BCN).",
+      "limitations": "Texto consolidado; la fecha de vigencia de la redacción citada no está acreditada por el extracto.",
       "discrepancies": "",
       "claims": [
         "C-15"
@@ -577,12 +577,12 @@
       "article": "tramo exento",
       "url": "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
       "publicationDate": null,
-      "publicationDateNote": "No acreditada por el extracto.",
+      "publicationDateNote": "La tabla es anual 2026; el extracto no acredita la fecha exacta de publicación.",
       "validity": {
         "from": "2026-01-01",
         "to": null,
-        "status": "indeterminate",
-        "note": "La tabla es anual; el extracto no acredita la fecha exacta de publicación."
+        "status": "proven",
+        "note": "Tabla del IUSC para 2026; los umbrales mensuales de septiembre, octubre y noviembre están transcritos en los extractos."
       },
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
@@ -590,14 +590,32 @@
         {
           "quote": "PERÍODO MENSUAL — Monto de la renta líquida imponible — Desde -.- Hasta $ 982.827,00 — Exento.",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
-          "fileSha256": "960fc2ddd3be35c97b5a02dc10779d3ed70a7aa6ebbe3836f73c5d409395db12",
+          "fileSha256": "7c6a9c2add01e06d04c55023959aa1a5f24dfc8cf9f0c6b57ab8c6846874ea33",
           "quoteSha256": "ef76d22e8f0a658463ac0518daf201dc9b1ac68f88b8d11330d638062a0b928d"
         },
         {
           "quote": "La tabla de septiembre, octubre y noviembre de 2026 tiene umbrales exentos de $968.233,50, $974.038,50 y $977.940,00, respectivamente.",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
-          "fileSha256": "960fc2ddd3be35c97b5a02dc10779d3ed70a7aa6ebbe3836f73c5d409395db12",
+          "fileSha256": "7c6a9c2add01e06d04c55023959aa1a5f24dfc8cf9f0c6b57ab8c6846874ea33",
           "quoteSha256": "495cefbdb5778383958ebacac785dc837a97de9f91c356b7e7859db300e03e89"
+        },
+        {
+          "quote": "MENSUAL -.- $ 968.233,50 Exento",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
+          "fileSha256": "7c6a9c2add01e06d04c55023959aa1a5f24dfc8cf9f0c6b57ab8c6846874ea33",
+          "quoteSha256": "c2c95cb25b0bab08e546123c440a8c3e22e88d6b949b4f3e9357eaddb90aa743"
+        },
+        {
+          "quote": "MENSUAL -.- $ 974.038,50 Exento",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
+          "fileSha256": "7c6a9c2add01e06d04c55023959aa1a5f24dfc8cf9f0c6b57ab8c6846874ea33",
+          "quoteSha256": "e0b53092505c44da78db8c6ec8287d2a4906a7297b47f8c7449bbc03488be08d"
+        },
+        {
+          "quote": "MENSUAL -.- $ 977.940,00 Exento",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
+          "fileSha256": "7c6a9c2add01e06d04c55023959aa1a5f24dfc8cf9f0c6b57ab8c6846874ea33",
+          "quoteSha256": "c95a4aa7fc2ee9cfac6909d1217eca784c17aaecbf6233441002e80b0339a17c"
         }
       ],
       "limitations": "El extracto corresponde a diciembre de 2026; la tabla de septiembre, octubre y noviembre tiene umbrales propios.",
@@ -639,7 +657,8 @@
       "limitations": "La guía no acredita fecha de publicación o vigencia en el extracto.",
       "discrepancies": "",
       "claims": [
-        "C-08"
+        "C-08",
+        "C-26"
       ]
     },
     {
@@ -776,6 +795,42 @@
         }
       ],
       "limitations": "La página no acredita fecha de publicación o vigencia en el extracto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-35",
+      "issuer": "Superintendencia de Seguridad Social",
+      "instrument": "Subsidio por incapacidad laboral de origen común (guía SIL)",
+      "article": "entidades pagadoras",
+      "url": "https://www.suseso.gob.cl/606/w3-propertyvalue-568.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La guía no acredita fecha de publicación o vigencia en el extracto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+      "claims": [
+        "C-26"
+      ],
+      "extracts": [
+        {
+          "quote": "Las Comisiones de Medicina Preventiva e Invalidez (COMPIN) o las Unidades de Licencias Médicas según corresponda, respecto de las personas afiliadas a FONASA no afiliadas a CCAF.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "1ed2dbcca57f5da6fce5f4c07824d139c317262b86ad1dc2f404866b8901aed2"
+        },
+        {
+          "quote": "Las Instituciones de Salud Previsional (ISAPRE) respecto de sus personas afiliadas.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+          "fileSha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3",
+          "quoteSha256": "673b7f22f44d0d21bb0d9e2e0b3cf5c39ec73ca04791eaa5e1c7f101f6e4da41"
+        }
+      ],
+      "limitations": "La guía no acredita fecha de publicación o vigencia en el extracto.",
       "discrepancies": ""
     }
   ]

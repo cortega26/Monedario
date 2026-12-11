@@ -76,7 +76,7 @@ La coherencia se verifica contra el registro de claims y el registro de fuentes,
 
 ## 5. Mapa de claims reducidos → superficies (post-PASS)
 
-El registro atómico reducido tiene **25 claims**: 21 `proven` y 4 `out_of_scope`. Este mapa fija qué superficie debe actualizarse después del PASS de compliance; no autoriza a tocar el artículo vivo antes de ese PASS.
+El registro atómico reducido tiene **26 claims**: 22 `proven` y 4 `out_of_scope`. Este mapa fija qué superficie debe actualizarse después del PASS de compliance; no autoriza a tocar el artículo vivo antes de ese PASS.
 
 | Claim | Artículo | `articleLead` | FAQ | Asistente | Guarda | Correcciones |
 |---|---|---|---|---|---|---|
@@ -91,7 +91,7 @@ El registro atómico reducido tiene **25 claims**: 21 `proven` y 4 `out_of_scope
 | C-09 búsqueda 6 meses/parciales | sí | — | sí | sí | sí | nueva entrada |
 | C-10 ocasionales | sí | — | sí | sí | sí | nueva entrada |
 | C-11 cesantía excluida | sí | — | sí | sí | sí | nueva entrada |
-| C-12 ejemplo AFP | sí | sí | — | — | sí | — |
+| C-12 ejemplo AFP | sí | — | — | — | sí | — |
 | C-13 contrato terminado | sí | — | sí | — | sí | nueva entrada |
 | C-14 Fonasa 5 días + día siguiente | sí | — | sí | sí | sí | nueva entrada |
 | C-15 Isapre 15 días + domicilio | sí | — | sí | sí | sí | nueva entrada |
@@ -103,6 +103,7 @@ El registro atómico reducido tiene **25 claims**: 21 `proven` y 4 `out_of_scope
 | C-21 devolución | sí | — | sí | — | sí | nueva entrada |
 | C-22–C-24 fuera de alcance | nota de alcance | límites | — | — | — | — |
 | C-25 ejemplo: meses/tasas/SII | sí | — | — | — | sí | — |
+| C-26 carencia aplica a dependientes en Fonasa/Isapre | sí | sí | — | — | sí | nueva entrada |
 
 ### Acciones post-PASS
 
