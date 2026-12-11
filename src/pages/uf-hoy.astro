@@ -8,7 +8,7 @@ import GraficoHistorico from "@/components/GraficoHistorico.astro";
 import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
 import { resolveEconomicIndicatorDate } from "@/domain/economic/EconomicParameters";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
-import { formatCLP } from "@/utils/indicadores";
+import { formatCLP, utmSourceLabel } from "@/utils/indicadores";
 import { getPath } from "@/utils/getPath";
 import ufMensualRaw from "@/data/economic-history/uf-mensual.json";
 
@@ -85,8 +85,8 @@ const webPageSchema = {
       </p>
       <h1 class="mb-3 text-3xl font-bold sm:text-4xl">UF hoy en Chile</h1>
       <p class="max-w-2xl text-sm leading-relaxed text-secondary">
-        El valor oficial de la Unidad de Fomento, la UTM y el dólar observado,
-        actualizados automáticamente desde el Banco Central y el SII.
+        Consulta los valores vigentes de la UF, la UTM y el dólar observado en
+        Chile, con su fecha de referencia.
       </p>
     </section>
 
@@ -160,8 +160,9 @@ const webPageSchema = {
       </div>
 
       <p class="mt-4 text-xs text-secondary">
-        Fuente: Banco Central de Chile y SII, vía mindicador.cl. Se actualiza
-        automáticamente.{" "}
+        Fuente: Banco Central de Chile (UF y dólar observado) y{" "}
+        {utmSourceLabel(parameters.provenance?.utm?.primarySource)} (UTM). Se
+        actualiza automáticamente.{" "}
         <a
           href={getPath("/como-usamos-los-datos/")}
           class="text-accent underline underline-offset-2 hover:opacity-80"

@@ -209,6 +209,11 @@ es el comportamiento normal del emisor, no una ingesta rota. Un heartbeat que
 exige movimiento semanal marca rojo permanente mientras la fuente esté
 adelantada.
 
+> **Enmienda 2026-12-09:** el umbral fijo `hoy + 10` aquí descrito dio falsos
+> rojos (la UF se publica según el calendario del IPC, no con ~14 días fijos).
+> Reemplazado por una regla de calendario en
+> `ADR-20261209-uf-publication-horizon`.
+
 **Decisión:** la aserción mide el **horizonte de publicación**, no el
 movimiento:
 

@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://monedario.cl/api/indicadores-hoy.json",
+      "service-desc": [
+        {
+          "href": "https://monedario.cl/api/indicadores-hoy.openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://monedario.cl/como-usamos-los-datos/#api-indicadores-hoy",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
