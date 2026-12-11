@@ -30,6 +30,32 @@
       "prevention": "Ninguna afirmación normativa se publica sin fuente primaria verificable y fecha de corte; las auditorías adversariales deben cerrar sin hallazgos materiales antes de retirar el aviso de revisión."
     },
     {
+      "id": "procedencia-utm-proveedor-efectivo",
+      "date": "2026-12-11",
+      "title": "Ajustamos la atribución de la UTM a su proveedor efectivo",
+      "pages": [
+        {
+          "href": "/uf-hoy/",
+          "label": "UF hoy"
+        },
+        {
+          "href": "/calculadoras/conversor-utm/",
+          "label": "Conversor UTM"
+        }
+      ],
+      "wrong": [
+        "UF hoy atribuía la actualización conjunta de UF, UTM y dólar al Banco Central y al SII, aunque la procedencia vigente de la UTM se registra por indicador.",
+        "El conversor UTM mostraba al SII como fuente del valor calculado y mencionaba a mindicador.cl como respaldo del snapshot, pese a que el valor publicado actual proviene del BCCh."
+      ],
+      "fixed": [
+        "La introducción de UF hoy describe los valores y sus fechas sin duplicar la atribución; el pie identifica el proveedor efectivo registrado para la UTM.",
+        "El conversor UTM muestra el proveedor registrado para el valor actual. Las referencias al SII se conservan cuando describen quién fija o publica la UTM; la procedencia SII anterior al cambio se mantiene como histórica."
+      ],
+      "affected": "Personas que consultaron UF hoy o el conversor UTM para conocer el origen de los valores. Los cálculos y valores numéricos no cambian.",
+      "sources": "ADR-20260516-economic-snapshot-cloudflare-worker.md (decisión histórica); ADR-20261209-utm-bcch-primary.md (proveedor efectivo vigente); docs/governance/DATA_SOURCE_LICENSES.md; procedencia registrada en src/infrastructure/economic/economic-parameters.snapshot.json; términos del SII y del BCCh.",
+      "prevention": "Pruebas verifican la atribución visible, la procedencia BCCh de UF, UTM y dólar en el snapshot económico, el cableado de la serie UTM y la preservación exclusiva de registros editoriales SII anteriores al cambio."
+    },
+    {
       "id": "procedencia-indicadores-uf-utm-ipc",
       "date": "2026-12-09",
       "title": "Se corrige la fuente indicada para la UF, la UTM y el IPC en varias páginas",

@@ -15,6 +15,7 @@ import {
   formatEconomicDate,
   resolveEconomicSourceLabel,
 } from "@/domain/economic/economicSourcePresentation";
+import { utmSourceLabel } from "@/utils/indicadores";
 import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
@@ -33,7 +34,7 @@ const utmLastUpdated = resolveEconomicIndicatorDate(economicParameters, "utm");
 const utmFreshness = evaluateCriticalMonthlyFreshness(utmLastUpdated);
 if (utmFreshness.status === "stale") {
   throw new Error(
-    `[conversor-utm] UTM crítica vencida: ${utmFreshness.reason}. Actualiza el snapshot desde SII antes de publicar.`
+    `[conversor-utm] UTM crítica vencida: ${utmFreshness.reason}. Actualiza el snapshot con procedencia acreditada antes de publicar.`
   );
 }
 const utmWorkedExample = buildUtmWorkedExample(
@@ -43,21 +44,21 @@ const utmWorkedExample = buildUtmWorkedExample(
 const economicSourceLabel = resolveEconomicSourceLabel(
   economicParameters.source
 );
+const utmEffectiveProvider = utmSourceLabel(
+  economicParameters.provenance?.utm?.primarySource
+);
 const economicSourceMeta =
   economicParameters.source === "live"
     ? {
-        bannerText: "Valor oficial publicado por el SII",
         methodologyNote:
-          "El valor se contrasta con la tabla UTM oficial del SII; la consulta en línea usa mindicador.cl solo como transporte de respaldo.",
+          "La atribución del valor refleja el proveedor efectivo registrado. El SII fija y publica el valor oficial de la UTM para cada mes.",
       }
     : economicParameters.source === "snapshot"
       ? {
-          bannerText: "Snapshot verificado contra el SII",
           methodologyNote:
-            "El valor UTM mostrado proviene del snapshot económico del sitio y se verifica contra la tabla oficial del SII.",
+            "El valor UTM mostrado proviene del snapshot económico del sitio y conserva la procedencia registrada. El SII fija y publica el valor oficial de la UTM para cada mes.",
         }
       : {
-          bannerText: "Respaldo interno — publicación bloqueada si vence",
           methodologyNote:
             "El valor UTM mostrado corresponde al valor de respaldo interno del sitio usado cuando la fuente económica no está disponible.",
         };
@@ -237,7 +238,8 @@ const conversorUtmFaqs = [
           <p id="resultado-texto" class="mt-1 text-4xl font-bold"></p>
           <p id="resultado-sub" class="mt-1 text-sm text-muted"></p>
           <p id="resultado-fuente" class="mt-2 text-xs text-muted">
-            Fuente: SII · Vigente al {utmDateDisplay} ({economicSourceLabel})
+            Fuente: {utmEffectiveProvider} · Vigente al {utmDateDisplay} (
+            {economicSourceLabel})
           </p>
         </div>
         <div
@@ -264,8 +266,8 @@ const conversorUtmFaqs = [
               {"$" + utmDisplay}
             </p>
             <p id="utm-fecha" class="mt-0.5 text-xs text-muted">
-              {utmDateDisplay} · {economicSourceMeta.bannerText} (
-              {economicSourceLabel})
+              {utmDateDisplay} · Fuente: {utmEffectiveProvider} ·{" "}
+              {economicSourceLabel}
             </p>
           </div>
           <span class="text-4xl">🇨🇱</span>
@@ -415,11 +417,6 @@ const conversorUtmFaqs = [
           name: "SII Educa — Tipos de impuestos en Chile (reajuste mensual de la UTM)",
           url: "https://www.sii.cl/siieduca/aprende-con-nosotros/tipos-de-impuestos-en-chile.html",
           date: "2026-11-10",
-        },
-        {
-          name: "mindicador.cl — transporte de respaldo del snapshot",
-          url: "https://mindicador.cl/api/utm",
-          date: utmLastUpdated,
         },
       ]}
     />
