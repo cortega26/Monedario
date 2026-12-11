@@ -258,8 +258,7 @@
       ],
       "status": "proven",
       "surface": [
-        "article",
-        "articleLead"
+        "article"
       ],
       "surfaceAction": "keep",
       "reason": null
@@ -585,8 +584,7 @@
       ],
       "status": "proven",
       "surface": [
-        "article",
-        "articleLead"
+        "article"
       ],
       "surfaceAction": "keep",
       "reason": null
@@ -614,8 +612,7 @@
       ],
       "status": "proven",
       "surface": [
-        "article",
-        "articleLead"
+        "article"
       ],
       "surfaceAction": "keep",
       "reason": null

@@ -103,7 +103,7 @@ El registro atómico reducido tiene **26 claims**: 22 `proven` y 4 `out_of_scope
 | C-21 devolución | sí | — | sí | — | sí | nueva entrada |
 | C-22–C-24 fuera de alcance | nota de alcance | límites | — | — | — | — |
 | C-25 ejemplo: meses/tasas/SII | sí | — | — | — | sí | — |
-| C-26 carencia aplica a dependientes en Fonasa/Isapre | sí | sí | — | — | sí | nueva entrada |
+| C-26 carencia aplica a dependientes en Fonasa/Isapre | sí | — | — | — | sí | nueva entrada |
 
 ### Acciones post-PASS
 
