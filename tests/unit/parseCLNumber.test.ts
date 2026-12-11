@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseCLNumber } from "../../src/utils/parseCLNumber";
+import {
+  parseCLNumber,
+  parseCalculatorDecimal,
+  parseCalculatorPesos,
+} from "../../src/utils/parseCLNumber";
 
 describe("parseCLNumber", () => {
   it("strips Chilean thousands separators", () => {
@@ -29,5 +33,41 @@ describe("parseCLNumber", () => {
   it("returns undefined for garbage instead of NaN", () => {
     expect(parseCLNumber("abc")).toBeUndefined();
     expect(parseCLNumber("1,5,25")).toBeUndefined();
+  });
+});
+
+describe("calculator conversion inputs", () => {
+  it.each([
+    ["2,5", 2.5],
+    ["2.5", 2.5],
+    ["1.2345", 1.2345],
+    [",5", 0.5],
+    ["1e3", 1_000],
+  ])("parses a unit amount %s as %s", (input, expected) => {
+    expect(parseCalculatorDecimal(input)).toBe(expected);
+  });
+
+  it.each(["", "2,5.5", "1..2", "0x25", "Infinity", "1e309"])(
+    "rejects an incomplete or invalid unit amount %s",
+    input => {
+      expect(parseCalculatorDecimal(input)).toBeUndefined();
+    }
+  );
+
+  it.each([
+    ["100000", 100_000],
+    ["100.000", 100_000],
+    ["100.000,50", 100_000.5],
+    ["$ 1.000.000", 1_000_000],
+    ["1,000,000", 1_000_000],
+    ["1,234.50", 1_234.5],
+    ["100,500", 100.5],
+    ["100.5", 100.5],
+  ])("parses a peso amount %s as %s", (input, expected) => {
+    expect(parseCalculatorPesos(input)).toBe(expected);
+  });
+
+  it("rejects malformed groups instead of producing a new amount", () => {
+    expect(parseCalculatorPesos("1.00.000")).toBeUndefined();
   });
 });

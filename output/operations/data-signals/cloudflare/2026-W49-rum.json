@@ -1,0 +1,169 @@
+{
+  "fetchedAt": "2026-12-10T22:16:48Z",
+  "schemaVersion": 1,
+  "source": "cloudflare-rum",
+  "week": "2026-W49",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+  },
+  "data": [
+    {
+      "clsP75": 0,
+      "count": 220,
+      "inpP75Ms": 96,
+      "lcpP75Ms": 644,
+      "path": "/calculadoras/conversor-utm/"
+    },
+    {
+      "clsP75": 0,
+      "count": 100,
+      "inpP75Ms": 56,
+      "lcpP75Ms": 1036,
+      "path": "/calculadoras/conversor-uf/"
+    },
+    {
+      "clsP75": 0,
+      "count": 80,
+      "inpP75Ms": 48,
+      "lcpP75Ms": 1152,
+      "path": "/calculadoras/impuesto-segunda-categoria/"
+    },
+    {
+      "clsP75": 0,
+      "count": 80,
+      "inpP75Ms": 120,
+      "lcpP75Ms": 1284,
+      "path": "/calculadoras/seguro-cesantia/"
+    },
+    {
+      "clsP75": 0,
+      "count": 50,
+      "inpP75Ms": 8,
+      "lcpP75Ms": 828,
+      "path": "/"
+    },
+    {
+      "clsP75": 0,
+      "count": 50,
+      "inpP75Ms": 80,
+      "lcpP75Ms": 1001,
+      "path": "/calculadoras/operacion-renta/"
+    },
+    {
+      "clsP75": 0,
+      "count": 40,
+      "inpP75Ms": 56,
+      "lcpP75Ms": 1452,
+      "path": "/calculadoras/actualizador-inflacion/"
+    },
+    {
+      "clsP75": 0,
+      "count": 40,
+      "inpP75Ms": 184,
+      "lcpP75Ms": 807,
+      "path": "/calculadoras/deposito-a-plazo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 30,
+      "inpP75Ms": null,
+      "lcpP75Ms": 5424,
+      "path": "/calculadoras/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 168,
+      "lcpP75Ms": 1572,
+      "path": "/calculadoras/simulador-jubilacion/"
+    },
+    {
+      "clsP75": 1,
+      "count": 20,
+      "inpP75Ms": null,
+      "lcpP75Ms": 1000,
+      "path": "/calculadoras/prepago-credito/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 272,
+      "lcpP75Ms": 576,
+      "path": "/calculadoras/credito-consumo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 2924,
+      "path": "/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 40,
+      "lcpP75Ms": 400,
+      "path": "/calculadoras/gratificacion-legal/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": null,
+      "path": "/posts/como-invertir-en-etfs-desde-chile/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 80,
+      "lcpP75Ms": 696,
+      "path": "/calculadoras/simulador-renegociacion/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 129,
+      "path": "/posts/credito-hipotecario-chile-guia-completa/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": 24,
+      "lcpP75Ms": null,
+      "path": "/calculadoras/sueldo-liquido/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 96,
+      "lcpP75Ms": 1412,
+      "path": "/calculadoras/reajuste-arriendo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 652,
+      "path": "/guias/ahorro-e-inversion/"
+    }
+  ],
+  "_meta": {
+    "totalRawRoutes": 22,
+    "keptRoutes": 20,
+    "discardedRoutes": 2,
+    "discarded": [
+      {
+        "path": "/leyes/proyecto-reforma-previsional-2025/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/correcciones/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      }
+    ]
+  }
+}

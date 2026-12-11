@@ -1,10 +1,16 @@
 /**
- * Cliente liviano del endpoint de historial UF por rango.
- * Reemplaza la descarga del mapa completo (~212 KB) por un fetch por fecha
- * candidata (`GET /api/uf-historico-lookup.json?date=YYYY-MM-DD`).
- * La regla de fallback (exacto + hasta 7 días hacia atrás) replica
- * `lookupHistoricalUf`; ese módulo sigue siendo la referencia de la regla.
+ * Cliente del historial UF. Un endpoint con ejecución por petición devuelve
+ * una fila por fecha. Un build estático devuelve el mapa prerenderizado.
  */
+
+import {
+  isHistoricalUfValue,
+  lookupHistoricalUf,
+  UF_HISTORY_LOOKBACK_DAYS,
+  type HistoricalUfInput,
+} from "./LookupHistoricalUf";
+
+export { UF_HISTORY_LOOKBACK_DAYS };
 
 export interface UfHistoryRow {
   fecha: string;
@@ -32,8 +38,6 @@ export type UfRemoteResult =
       reason: "before_range" | "after_range" | "no_data" | "network_error";
     };
 
-export const UF_HISTORY_LOOKBACK_DAYS = 7;
-
 export function buildUfDateUrl(endpoint: string, isoDate: string): string {
   return `${endpoint}?date=${isoDate}`;
 }
@@ -47,11 +51,56 @@ function previousIsoDate(isoDate: string): string {
 function isUfHistoryRow(value: unknown): value is UfHistoryRow {
   if (typeof value !== "object" || value === null) return false;
   const row = value as Record<string, unknown>;
-  return (
-    typeof row["fecha"] === "string" &&
-    typeof row["valor"] === "number" &&
-    isFinite(row["valor"])
-  );
+  return typeof row["fecha"] === "string" && isHistoricalUfValue(row["valor"]);
+}
+
+function readStaticLookup(
+  value: unknown
+): Omit<HistoricalUfInput, "date"> | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const { lookup, first, last } = value as Record<string, unknown>;
+  if (
+    typeof first !== "string" ||
+    typeof last !== "string" ||
+    typeof lookup !== "object" ||
+    lookup === null ||
+    Array.isArray(lookup)
+  ) {
+    return undefined;
+  }
+  return {
+    lookup: lookup as Record<string, unknown>,
+    firstAvailableDate: first,
+    lastAvailableDate: last,
+  };
+}
+
+async function resolveHistoryResponse(
+  response: Awaited<ReturnType<UfHistoryFetch>>,
+  date: string,
+  candidate: string,
+  lookbackDays: number
+): Promise<UfRemoteResult> {
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    return { found: false, reason: "no_data" };
+  }
+  if (isUfHistoryRow(body) && body.fecha === candidate) {
+    return {
+      found: true,
+      date,
+      resolvedDate: candidate,
+      value: body.valor,
+      isExactMatch: candidate === date,
+    };
+  }
+  const staticLookup = readStaticLookup(body);
+  if (!staticLookup) return { found: false, reason: "no_data" };
+
+  const result = lookupHistoricalUf({ ...staticLookup, date }, lookbackDays);
+  return result.found ? result : { found: false, reason: "no_data" };
 }
 
 /**
@@ -79,15 +128,7 @@ export async function fetchHistoricalUf(
       return { found: false, reason: "network_error" };
     }
     if (response.status === 200) {
-      const row: unknown = await response.json();
-      if (!isUfHistoryRow(row)) return { found: false, reason: "no_data" };
-      return {
-        found: true,
-        date,
-        resolvedDate: candidate,
-        value: row.valor,
-        isExactMatch: candidate === date,
-      };
+      return resolveHistoryResponse(response, date, candidate, lookbackDays);
     }
     if (response.status === 404) {
       candidate = previousIsoDate(candidate);

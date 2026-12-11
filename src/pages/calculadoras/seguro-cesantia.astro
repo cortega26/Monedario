@@ -213,7 +213,7 @@ const seguroCesantiaFaqs = [
           label="Saldo actual en CIC ($)"
           placeholder="Ej: 450.000"
           min="0"
-          hint="Si eliges saldo real, este dato es obligatorio. Puedes verlo en tu cartola o sesión de AFC."
+          hint="Si eliges saldo real, ingresa el monto que figura en AFC. Si tu cuenta está sin fondos, ingresa 0."
         />
 
         <CalculatorField id="causal" label="Causal de término">
@@ -587,10 +587,9 @@ const seguroCesantiaFaqs = [
       parseInt(
         (document.getElementById("meses-cotizados") as HTMLInputElement).value
       ) || 0;
-    const saldoIngresado =
-      parseFloat(
-        (document.getElementById("saldo-actual") as HTMLInputElement).value
-      ) || 0;
+    const saldoIngresado = (
+      document.getElementById("saldo-actual") as HTMLInputElement
+    ).valueAsNumber;
     const contrato = (
       document.querySelector(
         "input[name='contrato']:checked"
@@ -612,7 +611,10 @@ const seguroCesantiaFaqs = [
       return;
     }
 
-    if (balanceMode === "provided" && saldoIngresado <= 0) {
+    if (
+      balanceMode === "provided" &&
+      (!Number.isFinite(saldoIngresado) || saldoIngresado < 0)
+    ) {
       showInlineError(
         "Si eliges saldo real, ingresa el monto de tu CIC según AFC."
       );
@@ -632,9 +634,7 @@ const seguroCesantiaFaqs = [
           | "despido-culpa",
         monthsContributed: mesesCotizados,
         currentCicBalance:
-          balanceMode === "provided" && saldoIngresado > 0
-            ? saldoIngresado
-            : undefined,
+          balanceMode === "provided" ? saldoIngresado : undefined,
         lastThreeContinuousContributions:
           continuidad === "si"
             ? true

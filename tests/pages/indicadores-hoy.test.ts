@@ -41,7 +41,15 @@ describe("indicadores-hoy formateadores", () => {
     expect(buildTitle("uf", "primary", "desc")).toBe(
       "Banco Central de Chile — desc"
     );
-    expect(buildTitle("utm", "primary", "desc")).toBe("SII — desc");
+    // La UTM se atribuye al proveedor registrado, no a uno supuesto (transición del SII al BCCh).
+    expect(buildTitle("utm", "primary", "desc", "BCCh")).toBe(
+      "Banco Central de Chile — desc"
+    );
+    expect(buildTitle("utm", "primary", "desc", "SII")).toBe("SII — desc");
+    expect(buildTitle("utm", "primary", "desc")).toBe("Fuente oficial — desc");
+    expect(buildTitle("utm", "fallback", "desc", "BCCh")).toBe(
+      "Valor de referencia aproximado"
+    );
     expect(buildTitle("uf", "fallback", "desc")).toBe(
       "Valor de referencia aproximado"
     );
