@@ -5,7 +5,7 @@ Refreshes `src/infrastructure/economic/economic-parameters.snapshot.json` on a d
 ## What it does
 
 1. **Three daily cron triggers** at `10:15`, `14:15`, and `18:15` UTC — self-healing. Each run is idempotent (payload-diff ignoring only the observation instants — root `capturedAt` and `provenance.utm.verifiedAt`), so a successful early run makes the later ones no-ops. If 10:15 fails, 14:15 retries; if both fail, 18:15 is the last chance before tomorrow. No manual intervention needed for transient failures.
-2. **Fetches IPC from INE and the requested month's UTM from SII directly.** Those authoritative values override mindicador.cl when available. A source timeout or HTML change is logged and falls back to mindicador.cl so the remaining snapshot can still refresh; provenance records whether UTM used the primary or fallback path.
+2. **Publishes UF, dólar and UTM only from the BCCh** (`F073.UFF.PRE.Z.D`, `F073.TCO.PRE.Z.D`, `F073.UTR.PRE.Z.M`) and IPC from INE. If the BCCh is unavailable the Worker carries forward the previous value **only when its recorded provenance is BCCh** (original observation date kept); otherwise the run is **refused** (`UnaccreditedPublicationError`, no commit). mindicador.cl and SII are never republished for these three (ADR-20261209-utm-bcch-primary). IPC still falls back to mindicador.cl.
 3. Builds a snapshot with the same shape produced by `scripts/refresh-economic-snapshot.mjs`.
 4. Compares with the current file on `main`, ignoring only the observation instants (`capturedAt` and `provenance.utm.verifiedAt`, which change on every run). Indicator vigencia dates, values, provenance status/source, and any other data field still trigger a commit. On a no-op the file keeps its last-write time even though the Worker re-verified the data.
 5. If different, commits the new content to `main` via the GitHub Contents API as `monedario-snapshot-bot`. Cloudflare Pages auto-deploys on push.
@@ -23,20 +23,20 @@ Refreshes `src/infrastructure/economic/economic-parameters.snapshot.json` on a d
 
 | Indicator | Primary source | Fallback |
 |---|---|---|
-| UF | **Banco Central (SiETE REST)** — series `F073.UFF.PRE.Z.D` | `mindicador.cl/api` |
-| USD observado | **Banco Central (SiETE REST)** — series `F073.TCO.PRE.Z.D` | `mindicador.cl/api` |
-| IPC | **INE** (canonical, `www.ine.gob.cl`) | `mindicador.cl/api` (may be stale) |
-| UTM | **SII** (`sii.cl/valores_y_fechas/utm/utmAAAA.htm`) | `mindicador.cl/api` |
-| UTA | `mindicador.cl/api/utm/<año>` (December × 12) | current UTM × 12 |
+| UF | **Banco Central (SiETE REST)** — series `F073.UFF.PRE.Z.D` | last BCCh-sourced value (carry-forward) or run refused |
+| USD observado | **Banco Central (SiETE REST)** — series `F073.TCO.PRE.Z.D` | last BCCh-sourced value (carry-forward) or run refused; omitted if never published |
+| IPC | **INE** (canonical, `www.ine.gob.cl`) | `mindicador.cl/api` (may be stale; not exposed by the public API) |
+| UTM | **BCCh** (`F073.UTR.PRE.Z.M`) | last BCCh-sourced value (carry-forward) or run refused |
+| UTA | BCCh December UTM × 12 | UTA already published for that year, else current UTM × 12 |
 | TMC | `mindicador.cl/api` | hardcoded 3.49 |
 
-**Fallback contract:** each override is best-effort. If any source fails (timeout, parse error, auth error), the Worker logs a `<indicator>.override.failed` event and falls back to mindicador.cl for that indicator. The snapshot refresh **does not abort** on per-source failures — partial freshness is better than no refresh.
+**Fallback contract (ADR-20261209-utm-bcch-primary):** UF, dólar and UTM are published only from the BCCh. On a BCCh failure the Worker logs `<indicator>.override.failed` and carries forward the previous value **only if `provenance.<indicator>.primarySource` is `BCCh`** (original observation date kept). If no such value exists (state before the change: UTM recorded as SII, no provenance for UF/dólar; missing credentials; no previous value) the run is **refused with no commit** and the published snapshot stays untouched. A BCCh UTM observation from an earlier month is recorded as `primary-stale`, never as the current month. IPC and TMC keep mindicador.cl as fallback.
 
-**Why per-source:** mindicador.cl is a redistributor. Its IPC pipeline stalled in Dec 2025 (real incident, see ADR). To insulate ourselves, each indicator now has an authoritative primary source (BCCh for monetary indicators, INE for inflation and SII for UTM) with mindicador.cl as a fallback. Future work: CMF for TMC.
+**Why per-source:** mindicador.cl is a redistributor. Its IPC pipeline stalled in Dec 2025 (real incident, see ADR). To insulate ourselves, each indicator now has an authoritative primary source (BCCh for monetary indicators and UTM, INE for inflation) with mindicador.cl as a fallback. Future work: CMF for TMC.
 
 If INE changes its HTML structure, the parser in `src/sources/ineIpc.ts` will start returning `null` and you'll see `ipc.override.empty` log entries. Update the regex anchored on the IPC `<h1>` and the `.cifraV3` / `.periodoCifraV3` classes — see the fixture in `tests/workers/economic-snapshot-refresh/ineIpc.test.ts` for the expected shape.
 
-If SII changes its annual UTM table, `src/sources/siiUtm.ts` returns `null` and the logs show `utm.override.empty`; the committed snapshot then records `utm.status = "fallback"`. Update the parser against the official month row and its adjacent UTM cell before treating the fallback as authoritative.
+If the BCCh UTM series returns nothing, the logs show `utm.override.empty` and the committed snapshot records `provenance.utm.status = "carry-forward"` with the previous observation date (the freshness gate then shows the real age). `src/sources/siiUtm.ts` is only used by the legacy December-UTM chain for the UTA.
 
 ## First-time setup
 

@@ -8,6 +8,7 @@
 // Series codes we use:
 //   - UF (Unidad de Fomento, diaria CLP)             → F073.UFF.PRE.Z.D
 //   - USD observado (CLP por USD, diaria)            → F073.TCO.PRE.Z.D
+//   - UTM (Unidad Tributaria Mensual, CLP, mensual)  → F073.UTR.PRE.Z.M
 //
 // Date format from API: "DD-MM-YYYY". We normalize to ISO "YYYY-MM-DD" before
 // returning, so downstream code never deals with the Chilean date convention.
@@ -19,7 +20,13 @@ const ENDPOINT = "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx";
 export const BCCH_SERIES = {
   UF: "F073.UFF.PRE.Z.D",
   USD_OBSERVED: "F073.TCO.PRE.Z.D",
+  UTM: "F073.UTR.PRE.Z.M",
 } as const;
+
+/** Credential-free URL that identifies a series (for provenance records). Never include user/pass. */
+export function bcchSeriesProvenanceUrl(seriesId: string): string {
+  return `${ENDPOINT}?function=GetSeries&timeseries=${seriesId}`;
+}
 
 export interface BcchObservation {
   /** Numeric value of the observation. */
@@ -137,4 +144,41 @@ export async function fetchBcchLatest(
   const observations = parseBcchResponse(parsed);
   if (!observations) return null;
   return observations.at(-1) ?? null;
+}
+
+/**
+ * UTM is a MONTHLY series dated on the 1st. The API returns the observation of
+ * the month that contains the requested range, so a short window inside the
+ * month still yields that month's value; 35 days is a safe lookback.
+ */
+export const BCCH_UTM_LOOKBACK_DAYS = 35;
+
+/** December value of a monthly series for `year` (used for the UTA reference). */
+export async function fetchBcchMonthValue(
+  credentials: BcchCredentials,
+  seriesId: string,
+  year: number,
+  month: number,
+  options: { timeoutMs?: number } = {}
+): Promise<BcchObservation | null> {
+  const mm = String(month).padStart(2, "0");
+  const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const url = buildSiteUrl(credentials, {
+    seriesId,
+    firstDateIso: `${year}-${mm}-01`,
+    lastDateIso: `${year}-${mm}-${String(last).padStart(2, "0")}`,
+  });
+  const response = await govFetch(url, {
+    accept: "application/json",
+    timeoutMs: options.timeoutMs ?? 15_000,
+  });
+  if (!response.ok) return null;
+  let parsed: BcchSeriesResponse;
+  try {
+    parsed = JSON.parse(await readLatin1(response)) as BcchSeriesResponse;
+  } catch {
+    return null;
+  }
+  const observations = parseBcchResponse(parsed);
+  return observations?.find(o => o.dateIso.startsWith(`${year}-${mm}`)) ?? null;
 }

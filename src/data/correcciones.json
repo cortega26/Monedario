@@ -1,11 +1,75 @@
 {
   "corrections": [
     {
+      "id": "licencia-medica-retiro-temporal-por-auditorias",
+      "date": "2026-12-11",
+      "title": "Retiramos temporalmente el contenido normativo de la guía y la herramienta de licencia médica",
+      "pages": [
+        {
+          "href": "/posts/licencia-medica-desde-que-dia-pagan/",
+          "label": "Licencia médica en Chile"
+        },
+        {
+          "href": "/guias/empleo-ingresos/licencia-medica-wizard/",
+          "label": "Herramienta de licencia médica"
+        },
+        {
+          "href": "/guias/empleo-ingresos/",
+          "label": "Empleo e Ingresos"
+        }
+      ],
+      "wrong": [
+        "La guía y la herramienta describían reglas de pago, cálculo del subsidio, plazos de resolución y vías de reclamo sin respaldo primario suficiente, y las auditorías internas detectaron inconsistencias materiales entre esas afirmaciones."
+      ],
+      "fixed": [
+        "Retiramos temporalmente las cifras, plazos, ejemplos y recomendaciones de la guía y de la herramienta. Ambas páginas conservan su URL y muestran un aviso de revisión editorial con enlaces a SUSESO y ChileAtiende.",
+        "No publicamos una regla sustituta hasta completar la verificación con fuentes primarias y una auditoría independiente."
+      ],
+      "affected": "Personas que consultaron la guía o la herramienta para estimar desde cuándo se paga una licencia médica, cuánto recibe o qué plazos aplicar a un reclamo.",
+      "sources": "SUSESO — Subsidio por incapacidad laboral de origen común (https://www.suseso.gob.cl/606/w3-propertyvalue-568.html); ChileAtiende — Licencia médica (https://www.chileatiende.gob.cl/fichas/53052).",
+      "prevention": "Ninguna afirmación normativa se publica sin fuente primaria verificable y fecha de corte; las auditorías adversariales deben cerrar sin hallazgos materiales antes de retirar el aviso de revisión."
+    },
+    {
+      "id": "procedencia-indicadores-uf-utm-ipc",
+      "date": "2026-12-09",
+      "title": "Se corrige la fuente indicada para la UF, la UTM y el IPC en varias páginas",
+      "pages": [
+        {
+          "href": "/uf-hoy/",
+          "label": "UF hoy"
+        },
+        {
+          "href": "/calculadoras/conversor-uf/",
+          "label": "Conversor UF"
+        },
+        {
+          "href": "/calculadoras/actualizador-inflacion/",
+          "label": "Actualizador por inflación"
+        }
+      ],
+      "wrong": [
+        "UF hoy decía que el Banco Central y el SII se obtenían «vía mindicador.cl».",
+        "El conversor UF citaba «Banco Central / mindicador.cl» como fuente.",
+        "El indicador de UTM de los indicadores del día (en UF hoy y otras páginas) mostraba «Fuente: mindicador.cl».",
+        "El actualizador por inflación decía que el IPC del INE se obtenía a través de mindicador.cl, sin mencionar la serie oficial del Banco Central que completa los meses faltantes."
+      ],
+      "fixed": [
+        "La UF, el dólar observado y la UTM provienen del Banco Central de Chile; mindicador.cl solo actúa como respaldo del IPC (no de la UF, el dólar ni la UTM).",
+        "El actualizador por inflación explica que la serie histórica del IPC (variación mensual del INE) se ingiere desde mindicador.cl y se completa con la serie oficial del Banco Central."
+      ],
+      "affected": "Personas que consultaron esas páginas para saber de dónde provienen los valores. Los valores mostrados no cambian.",
+      "sources": "Código del Worker de actualización (workers/economic-snapshot-refresh: bcchSiete.ts, siiUtm.ts, ineIpc.ts, buildSnapshot.ts) y metadatos de src/data/economic-history/ipc-historico.json; términos de uso y atribución en https://monedario.cl/como-usamos-los-datos/.",
+      "prevention": "Una prueba verifica que esas páginas y componentes no vuelvan a presentar a mindicador.cl como la fuente principal."
+    },
+    {
       "id": "conversor-uf-consulta-historica",
       "date": "2026-12-09",
       "title": "El conversor UF muestra valores históricos disponibles",
       "pages": [
-        { "href": "/calculadoras/conversor-uf/", "label": "Conversor UF" }
+        {
+          "href": "/calculadoras/conversor-uf/",
+          "label": "Conversor UF"
+        }
       ],
       "wrong": [
         "La consulta podía mostrar un aviso de falta de datos cuando el servidor devolvía la serie completa y esta incluía la fecha elegida."
@@ -22,8 +86,14 @@
       "date": "2026-12-08",
       "title": "Los conversores UF y UTM aceptan la coma decimal",
       "pages": [
-        { "href": "/calculadoras/conversor-uf/", "label": "Conversor UF" },
-        { "href": "/calculadoras/conversor-utm/", "label": "Conversor UTM" }
+        {
+          "href": "/calculadoras/conversor-uf/",
+          "label": "Conversor UF"
+        },
+        {
+          "href": "/calculadoras/conversor-utm/",
+          "label": "Conversor UTM"
+        }
       ],
       "wrong": [
         "En Chromium, al escribir 2,5 UF o UTM, el campo podía perder la coma y convertir 25 unidades.",

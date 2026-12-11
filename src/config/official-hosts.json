@@ -116,6 +116,11 @@
       "type": "regulador"
     },
     {
+      "host": "miportal.spensiones.gob.cl",
+      "label": "Superintendencia de Pensiones (Mi portal SP)",
+      "type": "regulador"
+    },
+    {
       "host": "dt.gob.cl",
       "label": "Dirección del Trabajo",
       "type": "regulador"
