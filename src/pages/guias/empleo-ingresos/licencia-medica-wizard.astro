@@ -3,8 +3,6 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import DecisionWizard from "@/components/DecisionWizard.astro";
-import { LICENCIA_MEDICA_WIZARD_CONFIG } from "@/config/decisionWizards";
 import { getPath } from "@/utils/getPath";
 
 const articuloPath = getPath("/posts/licencia-medica-desde-que-dia-pagan/");
@@ -12,8 +10,8 @@ const hubPath = getPath("/guias/empleo-ingresos/");
 ---
 
 <Layout
-  title="¿Desde qué día pagan la licencia médica? — Encuentra tu respuesta | Monedario"
-  description="Responde 2–3 preguntas y sabe exactamente desde qué día te pagan la licencia médica en Chile: regla SUSESO para licencias cortas, largas y continuaciones."
+  title="Herramienta de licencia médica en revisión editorial | Monedario"
+  description="La herramienta para estimar desde qué día se paga la licencia médica está en revisión editorial. Consulta las fuentes oficiales de SUSESO y ChileAtiende."
 >
   <Header />
   <Breadcrumb />
@@ -24,48 +22,56 @@ const hubPath = getPath("/guias/empleo-ingresos/");
         Herramienta — Empleo e ingresos
       </p>
       <h1 class="mb-4 text-3xl font-bold sm:text-4xl">
-        ¿Desde qué día pagan la licencia médica?
+        Herramienta de licencia médica en revisión editorial
       </h1>
       <p class="max-w-2xl text-secondary">
-        La regla depende de la duración autorizada y si es continuación de otra
-        licencia. Responde 2–3 preguntas para saber cuál aplica en tu caso.
+        Retiramos temporalmente esta herramienta para no entregar resultados sin
+        verificación primaria.
       </p>
       <p class="mt-3 text-sm text-muted">
-        ⚠️ Información educativa basada en SUSESO — no reemplaza asesoría
-        profesional.
+        ⚠️ No uses esta página para calcular plazos ni montos. Consulta
+        directamente a tu entidad pagadora o a SUSESO.
       </p>
-    </section>
-
-    <section class="py-8">
-      <DecisionWizard config={LICENCIA_MEDICA_WIZARD_CONFIG} />
     </section>
 
     <section class="prose prose-sm max-w-none border-t border-border py-8 dark:prose-invert">
-      <h2>La regla fundamental: duración ≥ 11 días vs. menos de 11 días</h2>
+      <h2>Por qué está en revisión</h2>
       <p>
-        En Chile, la duración total de la licencia <strong>autorizada</strong>{" "}
-        (no la solicitada) determina desde cuándo se paga el subsidio:
+        Las auditorías internas detectaron inconsistencias materiales en las
+        reglas de pago, el cálculo del subsidio y los plazos. La herramienta no
+        entrega resultados mientras no completemos la verificación con fuentes
+        primarias y una auditoría independiente.
       </p>
+
+      <h2>Mientras tanto</h2>
       <ul>
         <li>
-          <strong>1 a 10 días autorizados:</strong> el subsidio parte desde el
-          día 4. Los 3 primeros días no generan pago.
+          <a href="https://www.suseso.gob.cl/606/w3-propertyvalue-568.html">
+            SUSESO — Subsidio por incapacidad laboral de origen común
+          </a>
         </li>
         <li>
-          <strong>11 días o más autorizados:</strong> el subsidio parte desde el
-          día 1, sin días de espera.
+          <a href="https://www.chileatiende.gob.cl/fichas/53052">
+            ChileAtiende — Licencia médica (Fonasa)
+          </a>
+        </li>
+        <li>
+          <a href="https://www.chileatiende.gob.cl/fichas/682">
+            ChileAtiende — Reclamo contra una Isapre
+          </a>
+        </li>
+        <li>
+          <a href="https://www.suseso.gob.cl/622/w3-propertyvalue-774964.html">
+            SUSESO — Compendio de Normas sobre Licencias Médicas y SIL
+          </a>
         </li>
       </ul>
+
       <p>
-        Para el detalle completo del cálculo y los pasos de apelación, lee la{" "}
-        <a
-          href={articuloPath}
-          data-analytics-cta="wizard-to-article"
-          data-analytics-location="licencia_wizard_explainer"
-        >
-          guía completa de licencia médica
-        </a>
-        .
+        El <a href={articuloPath}>aviso de la guía de licencia médica</a>{" "}
+        explica el retiro del contenido. El
+        <a href="/correcciones/">registro público de correcciones</a> documenta
+        el cambio.
       </p>
     </section>
 

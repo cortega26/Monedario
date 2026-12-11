@@ -554,7 +554,7 @@
     },
     {
       "slug": "licencia-medica-desde-que-dia-pagan",
-      "title": "Licencia médica en Chile: desde qué día te pagan y cómo reclamar",
+      "title": "Licencia médica en Chile: guía en revisión editorial",
       "category": "empleo-ingresos",
       "cluster": "empleo-ingresos",
       "tags": [
@@ -566,8 +566,8 @@
       ],
       "sourcePath": "src/data/blog/licencia-medica-desde-que-dia-pagan.md",
       "heroImage": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
-      "summary": "Enfermarse siempre trae preocupaciones, pero cuando la licencia dura varios días, la pregunta aparece rápido: ¿desde cuándo me pagan y cuánto me llega? En Chile eso depende de cuántos días dura la licencia, de dónde cotizas y de quién paga el subsidio. Entenderlo bien puede ser l...",
-      "updatedDate": "2026-05-11T00:00:00Z"
+      "summary": "Esta guía está temporalmente en revisión editorial. Qué retiramos Las auditorías internas identificaron inconsistencias materiales en las reglas de pago, el cálculo del subsidio, los plazos y las vías de reclamo. Para evitar que una persona tome decisiones con información no veri...",
+      "updatedDate": "2026-12-11T00:00:00Z"
     },
     {
       "slug": "liquidacion-de-sueldo",

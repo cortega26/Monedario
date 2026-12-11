@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BCCH_SERIES } from "../../workers/economic-snapshot-refresh/src/sources/bcchSiete";
-import { siiUtmPageUrl } from "../../workers/economic-snapshot-refresh/src/sources/siiUtm";
 
 // Prevención de la corrección `como-usamos-los-datos-fuentes-de-indicadores`:
 // la página debe seguir describiendo las fuentes y respaldos que el Worker
@@ -24,25 +23,27 @@ const wrangler = read("workers/economic-snapshot-refresh/wrangler.toml");
 const normalized = page.replace(/\s+/g, " ");
 
 describe("página «Cómo usamos los datos» vs. Worker de actualización", () => {
-  it("el Worker sigue cableando BCCh (UF, dólar), SII (UTM) e INE (IPC) como fuentes primarias", () => {
+  it("el Worker cablea BCCh (UF, dólar, UTM) e INE (IPC) como fuentes primarias y no lee el SII", () => {
     expect(workerIndex).toContain('makeBcchOverride("uf", BCCH_SERIES.UF)');
     expect(workerIndex).toContain(
       'makeBcchOverride("usd", BCCH_SERIES.USD_OBSERVED)'
     );
-    expect(workerIndex).toContain("fetchUtmOverride");
+    expect(workerIndex).toContain("BCCH_SERIES.UTM");
+    expect(workerIndex).toContain("previousUtm");
     expect(workerIndex).toContain("fetchIpcOverride");
+    expect(workerIndex).not.toContain("createSiiUtmFetcher");
     expect(workerBuild).toContain("fetchUfOverride");
     expect(workerBuild).toContain("fetchUsdOverride");
+    expect(workerBuild).toContain("carry-forward");
+    expect(workerBuild).toContain("UnaccreditedPublicationError");
   });
 
-  it("la página cita las series del BCCh y la ruta del SII que usa el código", () => {
+  it("la página cita las series del BCCh (UF, dólar, UTM) y no presenta al SII como fuente", () => {
     expect(page).toContain(BCCH_SERIES.UF);
     expect(page).toContain(BCCH_SERIES.USD_OBSERVED);
-    const siiPath = new URL(siiUtmPageUrl(2026)).pathname.replace(
-      /utm2026\.htm$/,
-      ""
-    );
-    expect(page).toContain(`sii.cl${siiPath}`);
+    expect(page).toContain(BCCH_SERIES.UTM);
+    expect(page).not.toContain("sii.cl/valores_y_fechas/utm/");
+    expect(normalized).toContain("no tomamos ni republicamos datos de su sitio");
     const ineHost = new URL(
       /INE_IPC_URL =\s*"([^"]+)"/.exec(workerIne)![1]!
     ).hostname;
@@ -54,7 +55,8 @@ describe("página «Cómo usamos los datos» vs. Worker de actualización", () =
     expect(normalized).not.toContain("a través de mindicador.cl");
     expect(normalized).not.toContain("agregador público de indicadores del BCCh y el SII");
     expect(normalized).not.toContain("el Worker no actualiza el snapshot");
-    expect(normalized).toContain("Respaldo:");
+    expect(normalized).toContain("Solo el IPC tiene un respaldo");
+    expect(normalized).toContain("nombra el proveedor efectivo registrado");
   });
 
   it("la TMC sigue sin respaldo oficial y con valor de referencia interno", () => {

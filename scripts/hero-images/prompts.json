@@ -1661,13 +1661,13 @@
       "targetImagePath": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "d5870e7a93a5e423ad26b777cd2041274ac636933f02599e54f8254205e1896d",
-      "briefHash": "a78f4a2d433eea76c703cccab01d673f6ee0d74c572c2faf09c584a83054a3f3",
+      "sourceContentHash": "f783e6e365cb4a91f0d0249130027fe5313c9fb5c37326cc4925a0e89492ee86",
+      "briefHash": "8286e06c3872bdd6d5a4069c4b6fbb99b42a2fb621c007b42fdd018a982700c4",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
-        "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "reviewedAt": "2026-12-11",
+        "reviewedBy": "agent/containment-review",
+        "method": "Containment review 2026-12-11: the article body was replaced by an editorial notice and official-source links. The existing hero is retained because its visual message remains appropriate and does not assert payment rules, amounts or deadlines; no image regeneration. This is visual source alignment, not a YMYL compliance audit."
       },
       "template": "A",
       "promptTrack": "A",

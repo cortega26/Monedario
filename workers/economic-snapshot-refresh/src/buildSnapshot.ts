@@ -1,5 +1,6 @@
 import { DEFAULT_HEADERS } from "./govFetch";
 import { parseSiiUtm, siiUtmPageUrl } from "./sources/siiUtm";
+import { BCCH_SERIES, bcchSeriesProvenanceUrl } from "./sources/bcchSiete";
 
 const DEFAULT_AFC_MONTHLY_TAXABLE_CAP_UF = 135.2;
 const DEFAULT_PENSION_AND_HEALTH_MONTHLY_TAXABLE_CAP_UF = 90;
@@ -79,9 +80,17 @@ export interface EconomicSnapshot {
   source: SnapshotSource;
   provenance?: {
     utm: {
-      primarySource: "SII";
+      /** Official provider of the published UTM. "SII" only appears in snapshots written before ADR-20261209-utm-bcch-primary. */
+      primarySource: UtmPrimarySource;
+      /** Credential-free URL identifying the exact series the value came from. */
       sourceUrl: string;
-      status: "primary" | "fallback";
+      /**
+       * `primary`: BCCh observation of the current month.
+       * `primary-stale`: BCCh observation of an EARLIER month (real date kept; never labelled current).
+       * `carry-forward`: BCCh unavailable; the previous value, whose accredited provenance is BCCh,
+       * is kept with its original observation date.
+       */
+      status: "primary" | "primary-stale" | "carry-forward";
       verifiedAt: string;
     };
     uta: {
@@ -89,8 +98,19 @@ export interface EconomicSnapshot {
       referenceYear: number;
       referenceDate: string;
     };
+    /** Per-indicator traceability (ADR-20261209-utm-bcch-primary). Additive. */
+    uf?: IndicatorProvenance;
+    dolar?: IndicatorProvenance;
   };
 }
+
+export interface IndicatorProvenance {
+  primarySource: "BCCh";
+  sourceUrl: string;
+  status: "primary" | "carry-forward";
+}
+
+export type UtmPrimarySource = "BCCh" | "SII";
 
 /** Generic shape for a single-indicator authoritative override. */
 export interface IndicatorOverride {
@@ -109,12 +129,22 @@ export interface BuildSnapshotDeps {
   now: () => Date;
   /** Optional authoritative IPC source (INE). Overrides mindicador.cl when present. */
   fetchIpcOverride?: () => Promise<IndicatorOverride | null>;
-  /** Optional authoritative UF source (BCCh). Overrides mindicador.cl when present. */
-  fetchUfOverride?: () => Promise<IndicatorOverride | null>;
-  /** Optional authoritative USD observado source (BCCh). Overrides mindicador.cl when present. */
-  fetchUsdOverride?: () => Promise<IndicatorOverride | null>;
-  /** Optional official UTM source (SII). Overrides the aggregator when present. */
-  fetchUtmOverride?: () => Promise<(IndicatorOverride & { sourceUrl?: string }) | null>;
+  /** Authoritative UF source (BCCh F073.UFF.PRE.Z.D). */
+  fetchUfOverride?: () => Promise<(IndicatorOverride & { sourceUrl?: string }) | null>;
+  /** Authoritative USD observado source (BCCh F073.TCO.PRE.Z.D). */
+  fetchUsdOverride?: () => Promise<(IndicatorOverride & { sourceUrl?: string }) | null>;
+  /** Authoritative UTM source (BCCh F073.UTR.PRE.Z.M). */
+  fetchUtmOverride?: () => Promise<
+    (IndicatorOverride & { sourceUrl?: string; primarySource?: UtmPrimarySource }) | null
+  >;
+  /**
+   * The snapshot currently published. When the BCCh is unavailable the previous value is
+   * carried forward ONLY if its recorded provenance is accredited (BCCh). Otherwise (SII,
+   * aggregator, no provenance or no previous value) publication is refused
+   * (`UnaccreditedPublicationError`) instead of republishing a provider whose
+   * redistribution terms are not accredited. See ADR-20261209-utm-bcch-primary.
+   */
+  previousSnapshot?: Partial<EconomicSnapshot> | null;
 }
 
 // Fecha real observada del upstream; undefined si falta o es inválida.
@@ -148,46 +178,151 @@ export function getUtaReferenceYear(now: Date): number {
   return now.getUTCFullYear() - 1;
 }
 
+/** Thrown when an indicator can only be published from a provider without accredited redistribution. */
+export class UnaccreditedPublicationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "UnaccreditedPublicationError";
+  }
+}
+
+interface ResolvedIndicator {
+  value: number;
+  dateIso: string | undefined;
+  status: "primary" | "carry-forward";
+  sourceUrl: string;
+  primarySource: UtmPrimarySource;
+}
+
+/**
+ * Official override first; otherwise carry forward the previous value only when its
+ * recorded provenance is the BCCh. `optional` indicators (dólar) that were never
+ * published are simply omitted. Anything else is refused.
+ */
+async function resolveAccredited(
+  label: string,
+  fetchOverride:
+    | (() => Promise<
+        (IndicatorOverride & { sourceUrl?: string; primarySource?: UtmPrimarySource }) | null
+      >)
+    | undefined,
+  previous: {
+    value?: number;
+    dateIso?: string;
+    provenance?: { primarySource?: string; sourceUrl?: string };
+  },
+  defaultSourceUrl: string,
+  optional = false
+): Promise<ResolvedIndicator | null> {
+  if (fetchOverride) {
+    try {
+      const override = await fetchOverride();
+      if (override) {
+        return {
+          value: override.value,
+          dateIso: override.dateIso,
+          status: "primary",
+          sourceUrl: override.sourceUrl ?? defaultSourceUrl,
+          primarySource: override.primarySource ?? "BCCh",
+        };
+      }
+    } catch {
+      // Provider failed; handled below. The caller logs the cause.
+    }
+  }
+  const hasPrevious = typeof previous.value === "number" && previous.value > 0;
+  if (hasPrevious && previous.provenance?.primarySource === "BCCh") {
+    return {
+      value: previous.value as number,
+      dateIso: previous.dateIso,
+      status: "carry-forward",
+      sourceUrl: previous.provenance.sourceUrl ?? defaultSourceUrl,
+      primarySource: "BCCh",
+    };
+  }
+  if (optional && !hasPrevious) return null;
+  throw new UnaccreditedPublicationError(
+    `${label}: the BCCh value is unavailable and there is no previously published value with accredited (BCCh) provenance` +
+      (hasPrevious
+        ? ` (previous provenance: ${previous.provenance?.primarySource ?? "none recorded"}); refusing to republish it.`
+        : "; refusing to publish.")
+  );
+}
+
+/** Calendar month (YYYY-MM) in Chile for `date`. */
+function santiagoMonth(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "2-digit",
+  })
+    .format(date)
+    .slice(0, 7);
+}
+
 export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSnapshot> {
   const now = deps.now();
   const todayIso = now.toISOString().slice(0, 10);
 
   const payload = await deps.fetchApi();
 
-  let uf = Number(payload?.uf?.valor);
-  let ufOverrideDate: string | undefined;
-  if (deps.fetchUfOverride) {
-    try {
-      const override = await deps.fetchUfOverride();
-      if (override) {
-        uf = override.value;
-        ufOverrideDate = override.dateIso;
-      }
-    } catch {
-      // Override failed; keep mindicador.cl UF. Caller is responsible for logging.
-    }
-  }
+  const prev = deps.previousSnapshot ?? {};
+  const prevProv = prev.provenance;
 
-  let utm = Number(payload?.utm?.valor);
-  let utmOverrideDate: string | undefined;
-  let utmSourceUrl = "https://mindicador.cl/api/utm";
-  let utmProvenanceStatus: "primary" | "fallback" = "fallback";
-  if (deps.fetchUtmOverride) {
-    try {
-      const override = await deps.fetchUtmOverride();
-      if (override) {
-        utm = override.value;
-        utmOverrideDate = override.dateIso;
-        utmSourceUrl = override.sourceUrl ?? utmSourceUrl;
-        utmProvenanceStatus = "primary";
-      }
-    } catch {
-      // Keep the explicit mindicador fallback; provenance records the downgrade.
-    }
-  }
+  const ufResolved = await resolveAccredited(
+    "UF",
+    deps.fetchUfOverride,
+    {
+      value: prev.uf,
+      dateIso: prev.indicatorUpdatedAt?.uf,
+      provenance: prevProv?.uf,
+    },
+    bcchSeriesProvenanceUrl(BCCH_SERIES.UF)
+  );
+  const uf = ufResolved!.value;
+  const ufOverrideDate = ufResolved!.dateIso;
+
+  const utmResolved = await resolveAccredited(
+    "UTM",
+    deps.fetchUtmOverride,
+    {
+      value: prev.utm,
+      dateIso: prev.indicatorUpdatedAt?.utm,
+      provenance: prevProv?.utm,
+    },
+    bcchSeriesProvenanceUrl(BCCH_SERIES.UTM)
+  );
+  const utm = utmResolved!.value;
+  const utmOverrideDate = utmResolved!.dateIso;
+  // A BCCh answer for an earlier month is a real observation with its real date, but it
+  // is NOT the current month's UTM: never classify it as such.
+  const utmObservationIsCurrent =
+    utmResolved!.status === "primary" &&
+    typeof utmOverrideDate === "string" &&
+    utmOverrideDate.slice(0, 7) >= santiagoMonth(now);
+  const utmProvenanceStatus: "primary" | "primary-stale" | "carry-forward" =
+    utmResolved!.status === "carry-forward"
+      ? "carry-forward"
+      : utmObservationIsCurrent
+        ? "primary"
+        : "primary-stale";
+  const utmSourceUrl = utmResolved!.sourceUrl;
+  const utmPrimarySource = utmResolved!.primarySource;
 
   const utaRefYear = getUtaReferenceYear(now);
-  const decUtm = await deps.fetchDecemberUtm(utaRefYear);
+  let decUtm = await deps.fetchDecemberUtm(utaRefYear);
+  if (decUtm === null) {
+    // BCCh unavailable: keep the UTA already published for this reference year.
+    const prevUta = prev.provenance?.uta;
+    if (
+      prevUta?.status === "primary" &&
+      prevUta.referenceYear === utaRefYear &&
+      typeof prev.uta === "number" &&
+      prev.uta > 0
+    ) {
+      decUtm = prev.uta / 12;
+    }
+  }
   const uta = decUtm !== null ? decUtm * 12 : utm * 12;
   if (decUtm === null) {
     // Fallback no silencioso: la UTA anualizada con UTM corriente es aproximada
@@ -204,8 +339,7 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
   const utaReferenceDate =
     decUtm !== null
       ? `${utaRefYear}-12-01`
-      : (toRealIsoDate(utmOverrideDate ?? payload?.utm?.fecha) ??
-        `${utaRefYear}-12-01`);
+      : (toRealIsoDate(utmOverrideDate) ?? `${utaRefYear}-12-01`);
 
   const ipcRaw = payload?.ipc?.valor;
   let ipc = typeof ipcRaw === "number" ? ipcRaw : NaN;
@@ -224,29 +358,27 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
 
   const tmcRaw = payload?.tmc?.valor;
   const tmc = tmcRaw !== undefined ? Number(tmcRaw) : DEFAULT_TMC_FALLBACK;
-  const dolarRaw = payload?.dolar?.valor;
-  let dolar: number | undefined =
-    dolarRaw !== undefined ? Number(dolarRaw) : undefined;
-  let usdOverrideDate: string | undefined;
-  if (deps.fetchUsdOverride) {
-    try {
-      const override = await deps.fetchUsdOverride();
-      if (override) {
-        dolar = override.value;
-        usdOverrideDate = override.dateIso;
-      }
-    } catch {
-      // Override failed; keep mindicador.cl USD. Caller is responsible for logging.
-    }
-  }
+  const dolarResolved = await resolveAccredited(
+    "Dolar",
+    deps.fetchUsdOverride,
+    {
+      value: prev.dolar,
+      dateIso: prev.indicatorUpdatedAt?.dolar,
+      provenance: prevProv?.dolar,
+    },
+    bcchSeriesProvenanceUrl(BCCH_SERIES.USD_OBSERVED),
+    true
+  );
+  const dolar: number | undefined = dolarResolved?.value;
+  const usdOverrideDate = dolarResolved?.dateIso;
 
   const rawDates = {
-    uf: ufOverrideDate ?? payload?.uf?.fecha,
-    utm: utmOverrideDate ?? payload?.utm?.fecha,
-    uta: decUtm !== null ? `${utaRefYear}-12-01` : payload?.utm?.fecha,
+    uf: ufOverrideDate,
+    utm: utmOverrideDate,
+    uta: decUtm !== null ? `${utaRefYear}-12-01` : utmOverrideDate,
     ipc: ipcOverrideDate ?? payload?.ipc?.fecha,
     tmc: payload?.tmc?.fecha,
-    dolar: usdOverrideDate ?? payload?.dolar?.fecha,
+    dolar: usdOverrideDate,
   };
 
   const lastUpdated = getLatestIsoDate(
@@ -303,7 +435,7 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
     source: "mindicador.cl/api",
     provenance: {
       utm: {
-        primarySource: "SII",
+        primarySource: utmPrimarySource,
         sourceUrl: utmSourceUrl,
         status: utmProvenanceStatus,
         verifiedAt: now.toISOString(),
@@ -313,6 +445,20 @@ export async function buildSnapshot(deps: BuildSnapshotDeps): Promise<EconomicSn
         referenceYear: utaRefYear,
         referenceDate: utaReferenceDate,
       },
+      uf: {
+        primarySource: "BCCh",
+        sourceUrl: ufResolved!.sourceUrl,
+        status: ufResolved!.status,
+      },
+      ...(dolarResolved
+        ? {
+            dolar: {
+              primarySource: "BCCh" as const,
+              sourceUrl: dolarResolved.sourceUrl,
+              status: dolarResolved.status,
+            },
+          }
+        : {}),
     },
   };
 

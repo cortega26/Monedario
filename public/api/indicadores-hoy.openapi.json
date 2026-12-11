@@ -45,7 +45,7 @@
                     "utm": {
                       "label": "UTM · ENE",
                       "value": "$12.345",
-                      "title": "SII — UTM ENE",
+                      "title": "Banco Central de Chile — UTM ENE",
                       "delta": null
                     }
                   }
@@ -106,7 +106,7 @@
           },
           "title": {
             "type": "string",
-            "description": "Texto de atribución en español con la fuente oficial y la fecha de referencia, o `Valor de referencia aproximado` cuando `source` es `fallback`."
+            "description": "Texto de atribución en español con el organismo del que proviene el valor y la fecha de referencia, o `Valor de referencia aproximado` cuando `source` es `fallback`. El organismo de la UTM es el proveedor efectivo registrado en el snapshot."
           },
           "delta": {
             "$ref": "#/components/schemas/Delta"

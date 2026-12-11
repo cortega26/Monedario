@@ -8,6 +8,7 @@ import {
   payloadFromSnapshot,
   serializeSnapshot,
   withMindicadorFallback,
+  UnaccreditedPublicationError,
   type EconomicSnapshot,
   type MindicadorApiResponse,
 } from "../../../workers/economic-snapshot-refresh/src/buildSnapshot";
@@ -29,7 +30,16 @@ function makeDeps(overrides: Partial<{
     now: Date;
   }> = {}) {
   const api = overrides.api ?? sampleApi;
+  // ADR-20261209-utm-bcch-primary: UF, UTM y dólar solo salen de overrides del BCCh.
+  // Por defecto reproducen los valores del agregador de la fixture.
+  const official = (v?: { valor?: number; fecha?: string }) =>
+    v?.valor !== undefined && v.fecha
+      ? async () => ({ value: Number(v.valor), dateIso: v.fecha!.slice(0, 10) })
+      : undefined;
   return {
+    fetchUfOverride: official(api.uf),
+    fetchUtmOverride: official(api.utm),
+    fetchUsdOverride: official(api.dolar),
     fetchApi: async () => api,
     fetchDecemberUtm: async (year: number) => {
       void year;
@@ -232,31 +242,26 @@ describe("buildSnapshot", () => {
     expect(snapshot.provenance?.uta).not.toHaveProperty("verifiedAt");
   });
 
-  it("uses the official SII UTM override and records provenance", async () => {
+  it("uses the official BCCh UTM override and records provenance", async () => {
     const snapshot = await buildSnapshot({
       ...makeDeps(),
       fetchUtmOverride: async () => ({
         value: 71_649,
         dateIso: "2026-08-01",
-        sourceUrl: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+        sourceUrl: "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M",
+        primarySource: "BCCh",
       }),
     });
     expect(snapshot.utm).toBe(71_649);
     expect(snapshot.indicatorUpdatedAt.utm).toBe("2026-08-01");
     expect(snapshot.provenance?.utm.status).toBe("primary");
-    expect(snapshot.provenance?.utm.primarySource).toBe("SII");
+    expect(snapshot.provenance?.utm.primarySource).toBe("BCCh");
   });
 
-  it("marks the aggregator fallback explicitly when SII is unavailable", async () => {
-    const snapshot = await buildSnapshot({
-      ...makeDeps(),
-      fetchUtmOverride: async () => null,
-    });
-    expect(snapshot.utm).toBe(70_588);
-    expect(snapshot.provenance?.utm.status).toBe("fallback");
-    expect(snapshot.provenance?.utm.sourceUrl).toBe(
-      "https://mindicador.cl/api/utm"
-    );
+  it("refuses to publish the UTM from the aggregator when the BCCh is unavailable and nothing accredited was published before", async () => {
+    await expect(
+      buildSnapshot({ ...makeDeps(), fetchUtmOverride: async () => null })
+    ).rejects.toThrow(UnaccreditedPublicationError);
   });
 
   it("omits dolar entirely when API does not return it", async () => {
@@ -351,16 +356,39 @@ describe("buildSnapshot", () => {
     expect(snapshot.indicatorUpdatedAt.uf).toBe("2026-06-01");
   });
 
-  it("falls back to mindicador UF when override fails", async () => {
+  it("refuses to fall back to the mindicador UF when the BCCh override fails", async () => {
+    await expect(
+      buildSnapshot({
+        ...makeDeps(),
+        fetchUfOverride: async () => {
+          throw new Error("BCCh down");
+        },
+      })
+    ).rejects.toThrow(UnaccreditedPublicationError);
+  });
+
+  it("carries the previous BCCh-sourced UF forward with its original date when the BCCh override fails", async () => {
     const snapshot = await buildSnapshot({
       ...makeDeps(),
       fetchUfOverride: async () => {
         throw new Error("BCCh down");
       },
+      previousSnapshot: {
+        uf: 40_300.1,
+        indicatorUpdatedAt: { uf: "2026-05-14" },
+        provenance: {
+          uf: { primarySource: "BCCh", sourceUrl: "https://example/uf", status: "primary" },
+        } as EconomicSnapshot["provenance"],
+      },
     });
-    // sampleApi has uf=40357.67 with fecha 2026-05-16
-    expect(snapshot.uf).toBe(40357.67);
-    expect(snapshot.indicatorUpdatedAt.uf).toBe("2026-05-16");
+    expect(snapshot.uf).toBe(40_300.1);
+    expect(snapshot.uf).not.toBe(40_357.67);
+    expect(snapshot.indicatorUpdatedAt.uf).toBe("2026-05-14");
+    expect(snapshot.provenance?.uf).toEqual({
+      primarySource: "BCCh",
+      sourceUrl: "https://example/uf",
+      status: "carry-forward",
+    });
   });
 
   it("uses BCCh USD override and updates dolar date", async () => {
@@ -507,10 +535,18 @@ describe("assertPlausibleDelta", () => {
 });
 
 describe("no fabricated indicator dates (plan 064)", () => {
-  it("omits indicatorUpdatedAt.utm when the upstream provides no fecha", async () => {
-    const snapshot = await buildSnapshot(
-      makeDeps({ api: { ...sampleApi, utm: { valor: 70588 } } })
-    );
+  it("omits indicatorUpdatedAt.utm when the carried value has no recorded date", async () => {
+    const snapshot = await buildSnapshot({
+      ...makeDeps(),
+      fetchUtmOverride: async () => null,
+      previousSnapshot: {
+        utm: 70_588,
+        provenance: {
+          utm: { primarySource: "BCCh", sourceUrl: "https://example/utm", status: "primary", verifiedAt: "x" },
+        } as EconomicSnapshot["provenance"],
+      },
+    });
+    expect(snapshot.utm).toBe(70_588);
     expect(snapshot.indicatorUpdatedAt).not.toHaveProperty("utm");
   });
 
@@ -524,13 +560,25 @@ describe("no fabricated indicator dates (plan 064)", () => {
   it("keeps lastUpdated falling back to today even when no indicator has a date", async () => {
     const now = new Date("2026-05-16T12:00:00.000Z");
     const noDates: MindicadorApiResponse = {
-      uf: { valor: 40357.67 },
-      utm: { valor: 70588 },
       ipc: { valor: -0.2 },
       tmc: { valor: 3.49 },
-      dolar: { valor: 891 },
     };
-    const snapshot = await buildSnapshot(makeDeps({ api: noDates, now, decemberUtm: null }));
+    const bcch = (url: string) => ({ primarySource: "BCCh" as const, sourceUrl: url, status: "primary" as const });
+    const snapshot = await buildSnapshot({
+      fetchApi: async () => noDates,
+      fetchDecemberUtm: async () => null,
+      now: () => now,
+      previousSnapshot: {
+        uf: 40_357.67,
+        utm: 70_588,
+        dolar: 891,
+        provenance: {
+          uf: bcch("u"),
+          dolar: bcch("d"),
+          utm: { ...bcch("t"), verifiedAt: "x" },
+        } as EconomicSnapshot["provenance"],
+      },
+    });
     expect(snapshot.lastUpdated).toBe("2026-05-16");
     expect(snapshot.indicatorUpdatedAt).toEqual({});
   });
@@ -583,6 +631,7 @@ describe("payloadFromSnapshot", () => {
       now: () => new Date("2026-11-18T10:15:00.000Z"),
       fetchUfOverride: async () => ({ value: 41357.3, dateIso: "2026-11-18" }),
       fetchUsdOverride: async () => ({ value: 996.68, dateIso: "2026-11-18" }),
+      fetchUtmOverride: async () => ({ value: 72440, dateIso: "2026-11-01" }),
     });
 
     expect(snapshot.uf).toBe(41357.3);
