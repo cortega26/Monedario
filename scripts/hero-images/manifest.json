@@ -1144,8 +1144,8 @@
     },
     {
       "slug": "licencia-medica-desde-que-dia-pagan",
-      "sourceContentHash": "d5870e7a93a5e423ad26b777cd2041274ac636933f02599e54f8254205e1896d",
-      "title": "Licencia médica en Chile: desde qué día te pagan y cómo reclamar",
+      "sourceContentHash": "f783e6e365cb4a91f0d0249130027fe5313c9fb5c37326cc4925a0e89492ee86",
+      "title": "Licencia médica en Chile: guía en revisión editorial",
       "tags": [
         "empleo-ingresos",
         "licencia-medica",
@@ -1157,24 +1157,18 @@
       "cluster": "empleo-ingresos",
       "sourcePath": "src/data/blog/licencia-medica-desde-que-dia-pagan.md",
       "heroImage": "/images/hero/licencia-medica-desde-que-dia-pagan.avif",
-      "summary": "Enfermarse siempre trae preocupaciones, pero cuando la licencia dura varios días, la pregunta aparece rápido: ¿desde cuándo me pagan y cuánto me llega? En Chile eso depende de cuántos días dura la licencia, de dónde cotizas y de quién paga el subsidio. Entenderlo bien puede ser l...",
+      "summary": "Esta guía está temporalmente en revisión editorial. Qué retiramos Las auditorías internas identificaron inconsistencias materiales en las reglas de pago, el cálculo del subsidio, los plazos y las vías de reclamo. Para evitar que una persona tome decisiones con información no veri...",
       "leadParagraphs": [
-        "Enfermarse siempre trae preocupaciones, pero cuando la licencia dura varios días, la pregunta aparece rápido: ¿desde cuándo me pagan y cuánto me llega? En Chile eso depende de cuántos días dura la licencia, de dónde cotizas y de quién paga el subsidio. Entenderlo bien puede ser la diferencia entre recibir el pago completo o terminar apelando un rechazo.",
-        "Esta guía responde las preguntas principales y te explica qué hacer si algo sale mal.",
-        "La duración total de la licencia autorizada es la variable crítica:"
+        "Esta guía está temporalmente en revisión editorial.",
+        "Las auditorías internas identificaron inconsistencias materiales en las reglas de pago, el cálculo del subsidio, los plazos y las vías de reclamo. Para evitar que una persona tome decisiones con información no verificada, retiramos las cifras, los ejemplos y las recomendaciones normativas hasta completar una reescritura con fuentes primarias y revisión independiente.",
+        "Mientras dure la revisión, consulta las fuentes oficiales:"
       ],
       "headings": [
-        "La regla fundamental: qué determina desde cuándo pagan",
-        "Quién paga según tu situación",
-        "Cuánto es el subsidio: cómo se calcula",
-        "Regla especial: licencias continuadas",
-        "Plazos que debes conocer",
-        "Qué hacer si no te pagan o te rechazan",
-        "Checklist de documentación para apelar",
-        "Errores comunes"
+        "Qué retiramos",
+        "Dónde consultar"
       ],
-      "bodyExcerpt": "Enfermarse siempre trae preocupaciones, pero cuando la licencia dura varios días, la pregunta aparece rápido: ¿desde cuándo me pagan y cuánto me llega? En Chile eso depende de cuántos días dura la licencia, de dónde cotizas y de quién paga el subsidio. Entenderlo bien puede ser la diferencia entre recibir el pago completo o terminar apelando un rechazo. Esta guía responde las preguntas principales y te explica qué hacer si algo sale mal. ## La regla fundamental: qué determina desde cuándo pagan La duración total de la licencia autorizada es la variable crítica: - Si la licencia autorizada dura **1 a 10 días**: el subsidio se paga **desde el día 4**. Los días 1, 2 y 3 no generan subsidio. - Si la licencia autorizada dura **11 días o más**: se paga **desde el día 1**, sin días de espera. Esto aplica al sector privado afiliado a Fonasa o Isapre. En el sector público (funcionarios con estatutos propios), la regla es distinta: en general mantienen remuneración íntegra durante la licencia médica y no operan con esta lógica de subsidio por tramos de días. **¿Y si la resolución reduce días?** Si tu médico emite una licencia de 15 días pero la COMPIN o tu Isapre la reduce a 8, cuenta la dur",
-      "wordCount": 1248,
+      "bodyExcerpt": "Esta guía está temporalmente en revisión editorial. ## Qué retiramos Las auditorías internas identificaron inconsistencias materiales en las reglas de pago, el cálculo del subsidio, los plazos y las vías de reclamo. Para evitar que una persona tome decisiones con información no verificada, retiramos las cifras, los ejemplos y las recomendaciones normativas hasta completar una reescritura con fuentes primarias y revisión independiente. ## Dónde consultar Mientras dure la revisión, consulta las fuentes oficiales: - - - - Si la licencia afecta tu ingreso, revisa también la guía de y la de cuando corresponda. La URL se conserva para que los enlaces existentes lleguen a este aviso. Esta página no debe usarse como fuente normativa. El explica el cambio.",
+      "wordCount": 118,
       "sourceFile": "licencia-medica-desde-que-dia-pagan.md"
     },
     {
