@@ -295,7 +295,7 @@ const calculatorNextStepItems = [
     />
     <ShareCalculatorResult />
     <MethodologyBlock
-      notes={`El IPC usado es la variación mensual oficial publicada por el INE a través de mindicador.cl. Las variaciones se encadenan multiplicativamente: factor = Π(1 + rᵢ/100) para cada mes i desde el origen hasta ${lastDateLabel} (inclusive). Esta es la convención estándar para conversiones de poder adquisitivo. El dataset cubre desde enero 2000 hasta ${lastDateLabel} (${ipcSerie.length} entradas). Series históricas anteriores a 2000 no están disponibles en esta fuente.`}
+      notes={`El IPC usado es la variación mensual oficial publicada por el INE; la serie histórica se ingiere desde mindicador.cl y los meses que ese agregador no entrega se completan con la serie oficial del Banco Central de Chile (G073.IPC.VAR.2023.M, IPC del INE). Las variaciones se encadenan multiplicativamente: factor = Π(1 + rᵢ/100) para cada mes i desde el origen hasta ${lastDateLabel} (inclusive). Esta es la convención estándar para conversiones de poder adquisitivo. El dataset cubre desde enero 2000 hasta ${lastDateLabel} (${ipcSerie.length} entradas). Series históricas anteriores a 2000 no están disponibles en esta fuente.`}
       sources={[
         {
           name: "INE — Índice de Precios al Consumidor (IPC)",
