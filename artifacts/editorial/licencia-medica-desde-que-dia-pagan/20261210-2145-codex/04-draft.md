@@ -21,7 +21,7 @@ featured: false
 draft: false
 heroImage: /images/hero/licencia-medica-desde-que-dia-pagan.avif
 articleLead:
-  answer: "Si la licencia médica dura 10 días o menos, el subsidio por incapacidad laboral se paga desde el cuarto día; si dura más de 10 días, se paga desde el primer día. Las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días: si el total supera los 10 días, el subsidio se paga desde el día 1. En trabajadores dependientes del sector privado, la remuneración neta es la imponible menos las cotizaciones personales de pensión y salud y el impuesto; el subsidio diario es el promedio de esa remuneración, del subsidio SIL o de ambos, de los tres meses calendario más próximos al mes de inicio, dividido por 30. La guía también explica cómo reclamar un rechazo o una reducción, los plazos para reclamar y cuándo prescribe el derecho a impetrar el subsidio."
+  answer: "Si la licencia médica aislada dura 10 días o menos, el subsidio por incapacidad laboral se devenga desde el cuarto día; si dura más de 10 días, se devenga desde el primer día. Las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días: si el total supera los 10 días, el subsidio se devenga desde el día 1. En trabajadores dependientes del sector privado, la remuneración neta es la imponible menos las cotizaciones personales de pensión y salud y el impuesto; el subsidio diario es el promedio de esa remuneración, del subsidio SIL o de ambos, imputados al mes en que se devengaron, de los tres meses calendario anteriores al mes de inicio, dividido por 30. La guía también explica cómo reclamar un rechazo o una reducción, los plazos para reclamar y cuándo prescribe el derecho a impetrar el subsidio."
   validAsOf: 2026-12-10
   officialSources:
     - label: "SUSESO — Subsidio por incapacidad laboral de origen común"
@@ -41,7 +41,7 @@ articleLead:
     - label: "SII — tabla del impuesto único de segunda categoría 2026"
       href: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm"
   covers:
-    - "Desde qué día se paga el subsidio según la duración de la licencia."
+    - "Desde qué día se devenga el subsidio según la duración de la licencia."
     - "Cómo se tratan las licencias continuadas por el mismo cuadro clínico."
     - "Cómo se calcula el subsidio diario de un trabajador dependiente sobre la remuneración neta."
     - "Qué plazos y vías existen para reclamar un rechazo o una reducción, y cuándo prescribe el derecho a impetrar el subsidio."
@@ -64,17 +64,17 @@ Esta guía cubre trabajadores dependientes del sector privado. Los independiente
 
 ## La regla fundamental: qué determina desde cuándo pagan
 
-**Respuesta rápida (regla general):** si la licencia médica dura **10 días o menos**, el subsidio se paga desde el **día 4**; si dura **más de 10 días**, se paga desde el **día 1** (D.F.L. N° 44 de 1978, art. 14).  
-**Excepción principal:** las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días; si el total supera los 10 días, el subsidio se paga desde el día 1 (Compendio de licencias médicas y SIL, Libro III, Título I, §5).  
+**Respuesta rápida (regla general):** si la licencia médica aislada dura **10 días o menos**, el subsidio se devenga desde el **día 4**; si dura **más de 10 días**, se devenga desde el **día 1** (D.F.L. N° 44 de 1978, art. 14).  
+**Excepción principal:** las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días; si el total supera los 10 días, el subsidio se devenga desde el día 1 (Compendio de licencias médicas y SIL, Libro III, Título I, §5).  
 **Vigencia / fecha de corte:** 10 de diciembre de 2026.  
 **Fuente principal:** [SUSESO — Subsidio por incapacidad laboral](https://www.suseso.gob.cl/606/w3-propertyvalue-568.html).
 
-| Duración de la licencia médica | Desde cuándo se paga el subsidio |
-| ------------------------------ | -------------------------------- |
-| 10 días o menos                | Día 4                            |
-| Más de 10 días                 | Día 1                            |
+| Duración de la licencia aislada | Desde cuándo se devenga el subsidio |
+| ------------------------------ | ----------------------------------- |
+| 10 días o menos                | Día 4                               |
+| Más de 10 días                 | Día 1                               |
 
-La duración que importa es la de la licencia médica. Si dura 10 días o menos, los días 1, 2 y 3 no generan subsidio: el pago parte en el día 4; una licencia de 1 a 3 días no genera ningún día de subsidio. Si dura más de 10 días, no hay carencia y se paga desde el día 1 (D.F.L. N° 44 de 1978, art. 14).
+La duración que importa es la de la licencia médica. Si la licencia es aislada y dura 10 días o menos, los días 1, 2 y 3 no generan subsidio: el subsidio se devenga desde el día 4; una licencia aislada de 1 a 3 días no genera ningún día de subsidio. Si dura más de 10 días, no hay carencia y se devenga desde el día 1 (D.F.L. N° 44 de 1978, art. 14). La fecha de pago puede ser posterior y la determina la entidad pagadora.
 
 Esto rige para trabajadores dependientes del sector privado, estén en Fonasa o en Isapre. Los independientes y el sector público tienen reglas propias y quedan fuera de esta guía.
 
@@ -84,11 +84,11 @@ El subsidio no equivale a tu sueldo bruto. Se calcula sobre tu remuneración **n
 
 La fórmula general que sigue es la de trabajadores dependientes del sector privado.
 
-> **Subsidio diario** = promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al mes de inicio ÷ 30 (D.F.L. N° 44 de 1978, art. 8; Compendio, Libro III, Título I, §3.2).
+> **Subsidio diario** = promedio de la remuneración neta, del subsidio SIL o de ambos, imputados al mes en que se devengaron, de los tres meses calendario anteriores al mes de inicio, dividido por 30 (D.F.L. N° 44 de 1978, art. 8; Compendio, Libro III, Título I, §3.2).
 
-Si en esos meses faltan remuneraciones o subsidios, se puede buscar hasta 6 meses anteriores al mes de inicio. No se descartan los meses con ingresos parciales, aunque hayas trabajado solo algunos días (Compendio, Libro III, Título I, §3.2).
+Si en alguno de los meses más próximos no hay ninguna remuneración ni subsidio computable, se puede buscar hasta 6 meses anteriores al mes de inicio. No se descartan los meses con ingresos parciales, aunque hayas trabajado solo algunos días (Compendio, Libro III, Título I, §3.2).
 
-No se consideran las remuneraciones ocasionales ni las que correspondan a períodos mayores a un mes, como gratificaciones, bonificaciones o aguinaldos (D.F.L. N° 44 de 1978, art. 10). El subsidio de cesantía se exceptúa de la base de cálculo (art. 8).
+No se consideran las remuneraciones por su carácter ocasional o porque correspondan a períodos mayores a un mes, como gratificaciones, bonificaciones o aguinaldos pagados en una fecha determinada. El criterio es su carácter ocasional o el período, no el nombre del bono (D.F.L. N° 44 de 1978, art. 10). El subsidio de cesantía se exceptúa de la base de cálculo (art. 8).
 
 ### El ejemplo, paso a paso
 
@@ -110,9 +110,9 @@ El subsidio se mantiene hasta el término de la licencia aunque el contrato de t
 
 ## Regla especial: licencias continuadas
 
-Si tu primera licencia es de 10 días o menos y se otorga otra **sin solución de continuidad** (sin días intermedios) y **por el mismo cuadro clínico**, sus días se suman para decidir desde qué día se paga (Compendio, Libro III, Título I, §5).
+Si tu primera licencia es de 10 días o menos y se otorga otra **sin solución de continuidad** (sin días intermedios) y **por el mismo cuadro clínico**, sus días se suman para decidir desde qué día se devenga (Compendio, Libro III, Título I, §5).
 
-Si la suma supera los 10 días, el subsidio se paga desde el día 1 de la serie continua (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
+Si la suma supera los 10 días, el subsidio se devenga desde el día 1 de la serie continua (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
 
 ## Plazos para impetrar y reclamar: no los confundas
 
@@ -124,10 +124,10 @@ Hay dos plazos distintos que conviene no confundir: el plazo para **impetrar** e
 | -------------------------------------------- | --------------- | ----------------------------------------------- | ----------------------------------------------- |
 | Fonasa: reposición ante la COMPIN            | 5 días hábiles  | Día siguiente a la notificación de la resolución | Ley N° 19.880, arts. 25 y 59; Compendio, Libro II, Título IV, §2 |
 | Isapre: reclamo ante la COMPIN del domicilio fijado en el contrato | 15 días hábiles | Recepción del pronunciamiento de la Isapre      | D.S. N° 3 de 1984, art. 40; Ley N° 19.880, art. 59 |
-| Isapre: reposición ante la COMPIN            | 5 días hábiles  | Notificación de la resolución de la COMPIN      | D.S. N° 3 de 1984, art. 39; Ley N° 19.880, art. 59 |
+| Isapre: reposición ante la COMPIN            | 5 días hábiles  | Día siguiente a la notificación de la resolución de la COMPIN | D.S. N° 3 de 1984, art. 39; Ley N° 19.880, arts. 25 y 59 |
 | COMPIN: resolución de la reposición          | 30 días hábiles | Presentación de la reposición                   | Ley N° 19.880, art. 59                          |
 | SUSESO: reclamo de resoluciones de la COMPIN (rechazo o reducción) | 6 meses corridos | Término de cada licencia                        | Circular N° 3.917 de 2026; Compendio, Libro II, Título IV, §4 |
-| Prescripción del subsidio                    | 6 meses corridos | Término de cada licencia                        | D.F.L. N° 1 de 2005, de Salud, art. 155; Circular N° 3.917 de 2026 |
+| Prescripción del subsidio                    | 6 meses corridos | Término de cada licencia o autorización posterior | D.F.L. N° 1 de 2005, de Salud, art. 155; Circular N° 3.917 de 2026 |
 
 La tabla resume los plazos generales; el detalle está en las secciones siguientes.
 
@@ -145,7 +145,7 @@ Si estás en Isapre, el reclamo se presenta ante la COMPIN correspondiente al **
 
 Puede reclamar la persona trabajadora o sus cargas familiares si la Isapre rechaza o modifica la licencia; el empleador, si estima que la autorización es improcedente o excesiva (D.S. N° 3 de 1984, art. 39).
 
-Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, puedes presentar reposición ante la misma COMPIN dentro de **5 días hábiles** desde la notificación de su resolución (D.S. N° 3 de 1984, art. 39; Ley N° 19.880, art. 59).
+Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, puedes presentar reposición ante la misma COMPIN dentro de **5 días hábiles** contados desde el día siguiente a la notificación de su resolución (D.S. N° 3 de 1984, art. 39; Ley N° 19.880, arts. 25 y 59).
 
 ### Resolución de la reposición: 30 días hábiles
 
@@ -159,7 +159,7 @@ El plazo general es de **6 meses corridos desde el término de cada licencia**, 
 
 ### Devolución de la licencia: 2.º día hábil
 
-Si la licencia viene con datos incompletos, la entidad completa los datos que obren en su poder. Si no es posible, devuelve el formulario al empleador o al trabajador independiente para que lo complete dentro del **2.º día hábil siguiente**. Los plazos del artículo 25 del D.S. N° 3 de 1984 corren desde el reingreso (D.S. N° 3 de 1984, [art. 19](https://www.suseso.gob.cl/612/w3-propertyvalue-196176.html)).
+Si la licencia viene con datos incompletos, la entidad completa los datos que obren en su poder. Para trabajadores dependientes, el formulario se devuelve al empleador. El art. 19 también menciona al trabajador independiente, que queda fuera del resto de esta guía. El empleador debe completarlo dentro del **2.º día hábil siguiente** y los plazos del artículo 25 del D.S. N° 3 de 1984 corren desde el reingreso (D.S. N° 3 de 1984, [art. 19](https://www.suseso.gob.cl/612/w3-propertyvalue-196176.html)).
 
 ## Qué hacer si te rechazan o te reducen la licencia
 
@@ -186,31 +186,31 @@ Antes de reclamar, ordena el expediente.
 
 ## Errores comunes
 
-- **Confundir el inicio de cada plazo.** El reclamo contra la Isapre corre desde la recepción de su pronunciamiento; la reposición ante la COMPIN, desde el día siguiente a la notificación de la resolución; la reclamación ante la SUSESO por una resolución de la COMPIN de rechazo o reducción, desde el término de cada licencia. Anota la fecha de cada notificación (Ley N° 19.880, arts. 25 y 59; D.S. N° 3 de 1984, art. 40; Circular N° 3.917 de 2026).
+- **Confundir el inicio de cada plazo.** El reclamo contra la Isapre corre desde la recepción de su pronunciamiento; la reposición ante la COMPIN, desde el día siguiente a la notificación de la resolución; la reclamación ante la SUSESO por una resolución de la COMPIN de rechazo o reducción, desde el término de cada licencia (regla general). Anota la fecha de cada notificación (Ley N° 19.880, arts. 25 y 59; D.S. N° 3 de 1984, art. 40; Circular N° 3.917 de 2026).
 - **Enviar solo parte de los respaldos médicos.** Reúne todos los antecedentes que estén en tu poder.
-- **Confundir una licencia devuelta para completar datos con un rechazo.** La entidad completa los datos que obren en su poder; si no es posible, el formulario se devuelve al empleador o al trabajador independiente para que lo complete dentro del 2.º día hábil siguiente (D.S. N° 3 de 1984, art. 19).
-- **No revisar si la nueva licencia es continuación de la anterior.** Si es continua y por el mismo cuadro clínico, los días se suman y el subsidio se paga desde el día 1 cuando la suma supera los 10 (Compendio, Libro III, Título I, §5).
+- **Confundir una licencia devuelta para completar datos con un rechazo.** La entidad completa los datos que obren en su poder; para trabajadores dependientes, el formulario se devuelve al empleador para que lo complete dentro del 2.º día hábil siguiente (D.S. N° 3 de 1984, art. 19).
+- **No revisar si la nueva licencia es continuación de la anterior.** Si es continua y por el mismo cuadro clínico, los días se suman y el subsidio se devenga desde el día 1 cuando la suma supera los 10 (Compendio, Libro III, Título I, §5).
 - **Asumir que el subsidio equivale a tu sueldo bruto.** Se calcula sobre la remuneración neta y con los descuentos que correspondan (D.F.L. N° 44 de 1978, arts. 7 y 8).
 - **Presentar el reclamo ante la entidad equivocada.** En Isapre, el reclamo inicial va ante la COMPIN, no ante la Isapre (D.S. N° 3 de 1984, art. 40).
-- **Dejar pasar el plazo de prescripción.** El derecho a impetrar el subsidio prescribe en 6 meses desde el término de cada licencia (D.F.L. N° 1 de 2005, art. 155).
+- **Dejar pasar el plazo de prescripción.** El derecho a impetrar el subsidio prescribe en 6 meses desde el término de cada licencia o desde su autorización posterior (D.F.L. N° 1 de 2005, art. 155).
 
 ## Preguntas frecuentes
 
 ### ¿Si mi licencia es corta, siempre me pagan desde el día 1?
 
-No. Si la licencia médica es de 10 días o menos y es aislada, el subsidio parte desde el día 4. Si es continuación de otra por el mismo cuadro clínico, sin solución de continuidad, sus días se suman; si el total supera los 10 días, el subsidio se paga desde el día 1 (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
+No. Si la licencia médica es de 10 días o menos y es aislada, el subsidio se devenga desde el día 4. Si es continuación de otra por el mismo cuadro clínico, sin solución de continuidad, sus días se suman; si el total supera los 10 días, el subsidio se devenga desde el día 1 (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
 
 ### ¿Qué pasa si mi licencia de 11 días o más continúa una de 10 días o menos?
 
-Si no hay interrupción y ambas corresponden al mismo cuadro clínico, sus días se suman. Si el total supera los 10 días, el subsidio se paga desde el día 1 de la serie continua (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
+Si no hay interrupción y ambas corresponden al mismo cuadro clínico, sus días se suman. Si el total supera los 10 días, el subsidio se devenga desde el día 1 de la serie continua (D.F.L. N° 44 de 1978, art. 14; Compendio, Libro III, Título I, §5).
 
 ### ¿La fórmula incluye los subsidios por incapacidad laboral que recibí antes?
 
-Para trabajadores dependientes, sí. La base es el promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al mes de inicio. Si faltan meses, se puede buscar hasta 6 meses anteriores al mes de inicio y no se descartan los meses con ingresos parciales. El subsidio de cesantía se exceptúa de la base de cálculo (D.F.L. N° 44 de 1978, arts. 7, 8 y 10; Compendio, Libro III, Título I, §3.2).
+Para trabajadores dependientes, sí. La base es el promedio de la remuneración neta, del subsidio SIL o de ambos, imputados al mes en que se devengaron, de los tres meses calendario anteriores al mes de inicio. Si en alguno de los meses más próximos no hay ninguna remuneración ni subsidio computable, se puede buscar hasta 6 meses anteriores al mes de inicio y no se descartan los meses con ingresos parciales. El subsidio de cesantía se exceptúa de la base de cálculo (D.F.L. N° 44 de 1978, arts. 7, 8 y 10; Compendio, Libro III, Título I, §3.2).
 
 ### ¿Cómo reclamo si me rechazan o me reducen la licencia?
 
-En Fonasa, la reposición se presenta ante la misma COMPIN dentro de 5 días hábiles contados desde el día siguiente a la notificación de la resolución. En Isapre, el reclamo se presenta ante la COMPIN correspondiente al domicilio que fijaste en el contrato de salud, dentro de 15 días hábiles desde la recepción del pronunciamiento; si la COMPIN mantiene la decisión, la reposición va ante la misma COMPIN dentro de 5 días hábiles desde la notificación. La SUSESO no es una instancia de apelación: la reclamación general requiere que estén agotadas las reposiciones ante la COMPIN, que exista pronunciamiento sobre la reposición y que estén resueltas todas las interpuestas, con un plazo general de 6 meses desde el término de cada licencia, respecto de las resoluciones de la COMPIN por rechazo o reducción (Ley N° 19.880, arts. 25 y 59; D.S. N° 3 de 1984, arts. 39 y 40; Circular N° 3.917 de 2026; Compendio, Libro II, Título IV, §4).
+En Fonasa, la reposición se presenta ante la misma COMPIN dentro de 5 días hábiles contados desde el día siguiente a la notificación de la resolución. En Isapre, el reclamo se presenta ante la COMPIN correspondiente al domicilio que fijaste en el contrato de salud, dentro de 15 días hábiles desde la recepción del pronunciamiento; si la COMPIN mantiene la decisión, la reposición va ante la misma COMPIN dentro de 5 días hábiles contados desde el día siguiente a la notificación de su resolución. La SUSESO no es una instancia de apelación: la reclamación general requiere que estén agotadas las reposiciones ante la COMPIN, que exista pronunciamiento sobre la reposición y que estén resueltas todas las interpuestas, con un plazo general de 6 meses desde el término de cada licencia, respecto de las resoluciones de la COMPIN por rechazo o reducción (Ley N° 19.880, arts. 25 y 59; D.S. N° 3 de 1984, arts. 39 y 40; Circular N° 3.917 de 2026; Compendio, Libro II, Título IV, §4).
 
 **Alcance de esta guía.** Esta guía no cubre requisitos de acceso, pagadores, plazos de presentación o de resolución inicial, el detalle de la AFC, el mínimo legal, la reliquidación de pagos previos, el monto exacto, el tope imponible de pensión y salud, ni los requisitos ni el cálculo de los trabajadores independientes, ni las reglas de sector público, maternidad o accidentes del trabajo.
 
