@@ -62,6 +62,30 @@
       "prevention": "Una prueba verifica que esas páginas y componentes no vuelvan a presentar a mindicador.cl como la fuente principal."
     },
     {
+      "id": "como-usamos-los-datos-fuentes-de-indicadores",
+      "date": "2026-12-09",
+      "title": "«Cómo usamos los datos» describe las fuentes reales de los indicadores",
+      "pages": [
+        {
+          "href": "/como-usamos-los-datos/",
+          "label": "Cómo usamos los datos"
+        }
+      ],
+      "wrong": [
+        "La página decía que la UF, la UTM, el IPC y el dólar observado se obtenían a través de mindicador.cl.",
+        "Decía que, si mindicador.cl no respondía, el Worker no actualizaba el snapshot.",
+        "No indicaba la fuente de la TMC ni de la UTA, ni las condiciones de uso y atribución de cada fuente."
+      ],
+      "fixed": [
+        "La UF, el dólar observado y la UTM se consultan directamente al Banco Central de Chile y el IPC al INE; mindicador.cl es solo respaldo del IPC y única fuente de la TMC (no de la UF, el dólar ni la UTM).",
+        "Si falla el Banco Central se mantiene el último valor publicado de la UF, el dólar o la UTM con su fecha original (o no se publica); solo el IPC usa respaldo.",
+        "La página resume las condiciones de uso y la atribución exigida por el Banco Central, el SII y el INE, y declara que no se verificó ninguna licencia para mindicador.cl."
+      ],
+      "affected": "Personas que consultaron la página para saber de dónde provienen los indicadores y cómo se actualizan. Los valores mostrados en el sitio no cambian.",
+      "sources": "Código del Worker de actualización (workers/economic-snapshot-refresh: bcchSiete.ts, ineIpc.ts, buildSnapshot.ts, index.ts), ADR-20261209-utm-bcch-primary; términos de la API de la BDE del Banco Central de Chile (https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html); condiciones de uso del SII (https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html), que impiden republicar su información; términos y licencia de datos abiertos del INE (https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos).",
+      "prevention": "Una prueba compara la página con las series, URLs y respaldos definidos en el código del Worker y falla si dejan de coincidir."
+    },
+    {
       "id": "conversor-uf-consulta-historica",
       "date": "2026-12-09",
       "title": "El conversor UF muestra valores históricos disponibles",
