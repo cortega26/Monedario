@@ -2,7 +2,7 @@
 title: "Licencia médica en Chile: desde qué día te pagan y cómo reclamar"
 seoTitle: "Licencia Médica en Chile: Desde Qué Día Pagan | Monedario"
 author: "Equipo Monedario"
-description: "Desde qué día se paga una licencia médica a un trabajador dependiente en Chile, cómo se calcula el subsidio diario y qué vías y plazos tienes para reclamar."
+description: "Desde qué día se paga una licencia médica a un trabajador dependiente, cómo se calcula el subsidio diario y qué vías y plazos tienes para reclamar."
 slug: licencia-medica-desde-que-dia-pagan
 pubDate: 2026-03-02T18:30:00Z
 updatedDate: 2026-12-10T00:00:00Z
@@ -161,7 +161,7 @@ El plazo general es de **6 meses corridos desde el término de cada licencia**, 
 
 Si la licencia viene con datos incompletos, la entidad completa los datos que obren en su poder. Si no es posible, devuelve el formulario al empleador o al trabajador independiente para que lo complete dentro del **2.º día hábil siguiente**. Los plazos del artículo 25 del D.S. N° 3 de 1984 corren desde el reingreso (D.S. N° 3 de 1984, [art. 19](https://www.suseso.gob.cl/612/w3-propertyvalue-196176.html)).
 
-## Qué hacer si no te pagan o te rechazan
+## Qué hacer si te rechazan o te reducen la licencia
 
 Un rechazo no es el fin del proceso: es el inicio de la etapa de reclamación. Ordena el caso en cuatro pasos.
 
