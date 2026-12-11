@@ -1,0 +1,790 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10",
+  "sourceRegistry": "docs/editorial/audits/licencia-medica-20261209/26-source-provenance.json",
+  "claims": [
+    {
+      "id": "C-01",
+      "section": "La regla fundamental",
+      "statement": "Si la licencia autorizada dura 10 días o menos, el subsidio se paga desde el día 4; si dura más de 10 días, se paga desde el día 1.",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días o desde el cuarto día, si ella fuere igual o inferior a dicho plazo.",
+          "semanticSupport": "La cita enuncia exactamente el umbral de 10 días y los días de inicio 1 y 4. No agrega condiciones."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-02",
+      "section": "La regla fundamental",
+      "statement": "En la licencia de 10 días o menos, los días 1, 2 y 3 no generan subsidio.",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "quote": "desde el cuarto día, si ella fuere igual o inferior a dicho plazo",
+          "semanticSupport": "Si el pago parte en el día 4, los días 1 a 3 quedan fuera del devengo. Es una inferencia aritmética directa de la regla, no una condición nueva."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-03",
+      "section": "La regla fundamental",
+      "statement": "Una licencia de 1 a 3 días no genera ningún día de subsidio.",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "quote": "desde el cuarto día, si ella fuere igual o inferior a dicho plazo",
+          "semanticSupport": "Si la licencia termina antes del día 4, no alcanza el día de inicio del subsidio. Es una aplicación directa del umbral, no una regla adicional."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-04",
+      "section": "La regla fundamental",
+      "statement": "Las licencias continuas, sin solución de continuidad y por el mismo cuadro clínico, suman sus días para aplicar la carencia.",
+      "sources": [
+        {
+          "sourceId": "SRC-04",
+          "quote": "En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia.",
+          "semanticSupport": "La cita enuncia la regla de suma y sus dos condiciones: sin solución de continuidad y mismo cuadro clínico."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-05",
+      "section": "La regla fundamental",
+      "statement": "Si la suma de la serie continuada supera los 10 días, corresponde reliquidar los subsidios del período continuo.",
+      "sources": [
+        {
+          "sourceId": "SRC-25",
+          "quote": "se instruye a esa Caja que efectúe un nuevo cálculo y reliquidación del subsidio por incapacidad laboral correspondiente a las licencias médicas",
+          "semanticSupport": "El dictamen ordena reliquidar una serie continuada que supera el umbral del art. 14. La generalización a “si supera 10 días” se apoya en el art. 14 citado en C-01."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-06",
+      "section": "La regla fundamental",
+      "statement": "La reliquidación procede si el primer subsidio se pagó con carencia; si ya se pagó desde el día 1, no hay nada que reliquidar.",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "quote": "desde el cuarto día, si ella fuere igual o inferior a dicho plazo",
+          "semanticSupport": "Si el primer subsidio se pagó desde el día 4, la reliquidación recupera los días 1 a 3; si se pagó desde el día 1, no existe carencia que recuperar. Es una inferencia del art. 14, no una cita literal de la condición."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-07",
+      "section": "La regla fundamental",
+      "statement": "Un diagnóstico distinto puede corresponder al mismo cuadro clínico; SUSESO puede determinarlo al resolver un caso.",
+      "sources": [
+        {
+          "sourceId": "SRC-25",
+          "quote": "los diagnósticos por los cuales fueron emitidas las licencias médicas en comento, pertenecen a un mismo cuadro clínico",
+          "semanticSupport": "El dictamen muestra un caso en que diagnósticos distintos fueron calificados como el mismo cuadro clínico por los profesionales de SUSESO. La formulación “puede” describe esa posibilidad, no una regla automática."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-08",
+      "section": "La regla fundamental",
+      "statement": "Si hay un día sin licencia o se trata de cuadros clínicos distintos, la carencia se evalúa por separado.",
+      "sources": [
+        {
+          "sourceId": "SRC-04",
+          "quote": "sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos",
+          "semanticSupport": "La cita exige continuidad y mismo cuadro para sumar; la regla inversa (evaluar por separado) es la consecuencia lógica de no cumplirse esas condiciones. No agrega un requisito nuevo."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-09",
+      "section": "La regla fundamental",
+      "statement": "El ejemplo 7 + 5 = 12 días se paga desde el día 1 (12 días con subsidio en vez de 6).",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días",
+          "semanticSupport": "La serie de 12 días supera el umbral; el ejemplo aplica la regla y la aritmética 7+5. No introduce una regla distinta."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-10",
+      "section": "Cuánto es el subsidio",
+      "statement": "La remuneración neta es la remuneración imponible menos las cotizaciones personales de pensión y salud y el impuesto único.",
+      "sources": [
+        {
+          "sourceId": "SRC-05",
+          "quote": "remuneración neta, para la determinación de las bases de cálculo, es la remuneración imponible con deducción de la cotización personal y de los impuestos correspondientes a dicha remuneración",
+          "semanticSupport": "La cita define la remuneración neta y las deducciones. “Pensión y salud” concreta la “cotización personal” que la propia cita menciona; el Compendio §7.2 lo desarrolla."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-11",
+      "section": "Cuánto es el subsidio",
+      "statement": "El subsidio diario es el promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al inicio, dividido por 30.",
+      "sources": [
+        {
+          "sourceId": "SRC-03",
+          "quote": "será una cantidad equivalente al promedio de la remuneración mensual neta, del subsidio, o de ambos, que se hayan devengado en los tres meses calendario más próximos al mes en que se inicia la licencia",
+          "semanticSupport": "La cita enuncia el promedio y los tres meses. El divisor 30 se sostiene en la trigésima parte que enuncia SRC-29."
+        },
+        {
+          "sourceId": "SRC-34",
+          "quote": "El monto diario del subsidio es una cantidad equivalente a la trigésima parte de la base de cálculo del subsidio.",
+          "semanticSupport": "La cita fija el divisor 30 de la base mensual."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-12",
+      "section": "Cuánto es el subsidio",
+      "statement": "Si faltan meses con remuneración o subsidio, se puede buscar hasta 6 meses hacia atrás; no se descartan los meses con ingresos parciales.",
+      "sources": [
+        {
+          "sourceId": "SRC-03",
+          "quote": "es posible buscar remuneraciones y/o subsidios hacia atrás, hasta por 6 meses",
+          "semanticSupport": "La cita fija el límite de búsqueda de 6 meses."
+        },
+        {
+          "sourceId": "SRC-03",
+          "quote": "no pueden despreciarse aquellos meses calendario en que la remuneración haya sido sólo por algunos días y no por el mes completo",
+          "semanticSupport": "La cita impide descartar meses con ingresos parciales."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-13",
+      "section": "Cuánto es el subsidio",
+      "statement": "No se consideran las remuneraciones ocasionales ni las que correspondan a períodos mayores a un mes.",
+      "sources": [
+        {
+          "sourceId": "SRC-10",
+          "quote": "Las remuneraciones ocasionales o que correspondan a períodos de mayor extensión que un mes, tales como gratificaciones, bonificaciones o aguinaldos de Navidad o Fiestas Patrias, no se considerarán para la determinación de las bases de cálculo establecidas en los artículos anteriores.",
+          "semanticSupport": "La cita excluye exactamente las remuneraciones ocasionales y los períodos mayores a un mes."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-14",
+      "section": "Cuánto es el subsidio",
+      "statement": "El subsidio de cesantía se exceptúa de la base de cálculo.",
+      "sources": [
+        {
+          "sourceId": "SRC-15",
+          "quote": "El subsidio de cesantía se exceptúa de la base de cálculo establecida en este artículo.",
+          "semanticSupport": "La cita enuncia la excepción de forma directa."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-15",
+      "section": "Cuánto es el subsidio",
+      "statement": "La cotización del seguro de cesantía no se resta de la base; se descuenta después, del subsidio.",
+      "sources": [
+        {
+          "sourceId": "SRC-05",
+          "quote": "dentro del concepto de cotización personal del trabajador se deben entender las cotizaciones de su cargo excluidas las de la Ley N°19.728, sobre seguro de cesantía",
+          "semanticSupport": "La cita excluye la AFC del concepto de cotización personal que se resta de la base."
+        },
+        {
+          "sourceId": "SRC-05",
+          "quote": "la cotización para este Seguro, que es de cargo del trabajador, deberá ser descontada del subsidio, retenida y enterada en la Sociedad Administradora del Seguro por la respectiva entidad pagadora de subsidios",
+          "semanticSupport": "La cita confirma que la AFC se descuenta del subsidio, no de la base."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-16",
+      "section": "Cuánto es el subsidio",
+      "statement": "La AFC del 0,6% se descuenta en contratos indefinidos; no aplica a plazo fijo, casa particular ni a quienes cotizaron 11 años en esa relación.",
+      "sources": [
+        {
+          "sourceId": "SRC-26",
+          "quote": "Un 0,6% de las remuneraciones imponibles, de cargo del trabajador con contrato de duración indefinida con,excepción de los trabajadores de casa particular.",
+          "semanticSupport": "La cita fija la tasa, el contrato indefinido y la excepción de casa particular."
+        },
+        {
+          "sourceId": "SRC-05",
+          "quote": "No procederá que las entidades pagadoras de subsidios efectúen la cotización del seguro de cesantía durante los períodos de incapacidad laboral en el caso de los trabajadores contratados a plazo o para una obra, trabajo o servicio determinado",
+          "semanticSupport": "La cita excluye a los trabajadores a plazo fijo u obra."
+        },
+        {
+          "sourceId": "SRC-26",
+          "quote": "período máximo de once años en cada relación laboral",
+          "semanticSupport": "La cita fija el cese del aporte personal a los 11 años."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-17",
+      "section": "Cuánto es el subsidio",
+      "statement": "La AFC cubre todo el período de incapacidad si se devenga al menos un día de subsidio; se calcula sobre el mes anterior o la remuneración pactada.",
+      "sources": [
+        {
+          "sourceId": "SRC-05",
+          "quote": "corresponde descontar del subsidio a que tenga derecho el trabajador, la cotización para el seguro de cesantía respecto de la totalidad del período de incapacidad",
+          "semanticSupport": "La cita extiende el descuento a todo el período de incapacidad."
+        },
+        {
+          "sourceId": "SRC-05",
+          "quote": "las cotizaciones que deben efectuar las entidades pagadoras de subsidios durante los períodos de incapacidad laboral, deben determinarse sobre la base de la remuneración imponible para el seguro de cesantía correspondiente al mes anterior al de inicio de la licencia o en su defecto a la estipulada en el contrato de trabajo",
+          "semanticSupport": "La cita fija la base del mes anterior o la pactada."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-18",
+      "section": "Cuánto es el subsidio",
+      "statement": "El tope de la AFC es de 90 UF reajustables; desde febrero de 2026, el tope operativo es 135,2 UF.",
+      "sources": [
+        {
+          "sourceId": "SRC-27",
+          "quote": "hasta el tope máximo equivalente a 90 unidades de fomento",
+          "semanticSupport": "La cita fija el tope legal de 90 UF."
+        },
+        {
+          "sourceId": "SRC-31",
+          "quote": "135,2 UF",
+          "semanticSupport": "La cita de la Superintendencia de Pensiones fija el tope operativo de 135,2 UF para 2026."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-19",
+      "section": "Cuánto es el subsidio",
+      "statement": "El subsidio diario no puede ser inferior a 1/30 del 50% del ingreso mínimo; con varios empleadores, el mínimo procede si la suma de subsidios del mismo período no supera el mínimo.",
+      "sources": [
+        {
+          "sourceId": "SRC-13",
+          "quote": "El monto diario de los subsidios no podrá ser inferior a la trigésima parte del cincuenta por ciento del ingreso mínimo que rija para el sector privado.",
+          "semanticSupport": "La cita fija el mínimo."
+        },
+        {
+          "sourceId": "SRC-13",
+          "quote": "tendrán derecho al aludido subsidio mínimo en el evento que la suma de los subsidios que hubieren devengado en un mismo período no supere el monto de aquél",
+          "semanticSupport": "La cita fija la condición de concurrencia: la suma no debe superar el mínimo."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-20",
+      "section": "Si tu contrato termina",
+      "statement": "El subsidio se mantiene hasta el término de la licencia aunque el contrato de trabajo haya terminado.",
+      "sources": [
+        {
+          "sourceId": "SRC-12",
+          "quote": "Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando haya terminado el contrato de trabajo.",
+          "semanticSupport": "La cita enuncia la mantención del subsidio tras el término del contrato."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-21",
+      "section": "El ejemplo",
+      "statement": "El ejemplo con AFP Uno da $23.386 por día y con AFP Provida $23.106 por día; la AFC es $180 por día.",
+      "sources": [
+        {
+          "sourceId": "SRC-07",
+          "quote": "resumen: Uno diario_al_peso=23386 Provida diario_al_peso=23106 AFC_diaria=180.00",
+          "semanticSupport": "La salida reproducible contiene los tres valores. El math audit verificó netos, promedios y redondeos."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-22",
+      "section": "Plazos",
+      "statement": "En Fonasa, la reposición se presenta ante la misma COMPIN dentro de 5 días hábiles desde la notificación de la resolución.",
+      "sources": [
+        {
+          "sourceId": "SRC-28",
+          "quote": "El recurso de reposición se interpondrá dentro del plazo de cinco días ante el mismo órgano que dictó el acto que se impugna",
+          "semanticSupport": "La cita fija el plazo de cinco días y el órgano. El carácter hábil se sostiene en la Ley 19.880; el Compendio L.II T.IV §2 lo aplica a la COMPIN."
+        },
+        {
+          "sourceId": "SRC-32",
+          "quote": "El plazo para la presentación del recurso de reposición ante la COMPIN es de 5 días contados desde la notificación de la respectiva resolución.",
+          "semanticSupport": "La cita administrativa confirma el plazo y el evento de notificación."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-23",
+      "section": "Plazos",
+      "statement": "En Isapre, el reclamo se presenta ante la COMPIN del domicilio fijado en el contrato dentro de 15 días hábiles desde la recepción del pronunciamiento.",
+      "sources": [
+        {
+          "sourceId": "SRC-23",
+          "quote": "El plazo para interponer estos reclamos, será de quince días hábiles contados desde la recepción del pronunciamiento de la ISAPRE",
+          "semanticSupport": "La cita fija el plazo de 15 días hábiles y el evento de recepción."
+        },
+        {
+          "sourceId": "SRC-22",
+          "quote": "En caso que una ISAPRE rechace o modifique la licencia médica, el trabajador, o sus cargas familiares podrán recurrir ante la Compin que corresponda.",
+          "semanticSupport": "La cita fija la vía ante la COMPIN; el domicilio del contrato se desarrolla en el art. 40 y el Compendio."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-24",
+      "section": "Plazos",
+      "statement": "Puede reclamar la persona trabajadora o sus cargas familiares; el empleador, si estima que la autorización es improcedente o excesiva.",
+      "sources": [
+        {
+          "sourceId": "SRC-22",
+          "quote": "En caso que una ISAPRE rechace o modifique la licencia médica, el trabajador, o sus cargas familiares podrán recurrir ante la Compin que corresponda. El mismo derecho tendrá el empleador respecto de las licencias médicas que hayan autorizado las ISAPRE, cuando estime que dichas licencias no han debido otorgarse o sean otorgadas por un período superior al necesario.",
+          "semanticSupport": "La cita enumera a los legitimados y el supuesto del empleador."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-25",
+      "section": "Plazos",
+      "statement": "Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, procede reposición ante la misma COMPIN dentro de 5 días hábiles desde la notificación.",
+      "sources": [
+        {
+          "sourceId": "SRC-32",
+          "quote": "El plazo para la presentación del recurso de reposición ante la COMPIN es de 5 días contados desde la notificación de la respectiva resolución.",
+          "semanticSupport": "La cita fija el plazo y el evento de la reposición ante la COMPIN."
+        },
+        {
+          "sourceId": "SRC-32",
+          "quote": "tanto el trabajador, el empleador como la ISAPRE, pueden interponer ante la misma COMPIN un recurso de reposición, conforme a las normas contenidas en la Ley N°19.880",
+          "semanticSupport": "La cita confirma la reposición ante la misma COMPIN para las partes afectadas."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-26",
+      "section": "Plazos",
+      "statement": "La COMPIN debe resolver la reposición en no más de 30 días hábiles desde su presentación.",
+      "sources": [
+        {
+          "sourceId": "SRC-28",
+          "quote": "La autoridad llamada a pronunciarse sobre los recursos a que se refieren los incisos anteriores tendrá un plazo no superior a 30 días para resolverlos.",
+          "semanticSupport": "La cita fija el plazo de 30 días."
+        },
+        {
+          "sourceId": "SRC-32",
+          "quote": "Las COMPIN deben resolver los recursos en un plazo no superior a treinta días contados desde su presentación",
+          "semanticSupport": "La cita administrativa confirma el plazo y el evento de presentación."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-27",
+      "section": "Plazos",
+      "statement": "La SUSESO no es una instancia de apelación; requiere agotar las reposiciones ante la COMPIN y que todas las partes estén resueltas.",
+      "sources": [
+        {
+          "sourceId": "SRC-02",
+          "quote": "es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo ante la COMPIN, es decir, debe existir un pronunciamiento de dichas entidades respecto de un recurso de reposición interpuesto por alguna de las partes, trabajador o trabajadora, empleador o ISAPRE y en caso que el recurso de reposición haya sido interpuesto por más de una parte, es necesario que se encuentren resueltos todos ellos",
+          "semanticSupport": "La cita fija el agotamiento y la resolución de todas las reposiciones."
+        },
+        {
+          "sourceId": "SRC-02",
+          "quote": "la Superintendencia de Seguridad Social no constituye una instancia de apelación respecto de las resoluciones emitidas por las COMPIN",
+          "semanticSupport": "La cita niega la calidad de instancia de apelación."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-28",
+      "section": "Plazos",
+      "statement": "El plazo general para reclamar ante la SUSESO es de 6 meses corridos desde el término de cada licencia.",
+      "sources": [
+        {
+          "sourceId": "SRC-01",
+          "quote": "el plazo que tienen las personas trabajadoras del sector público y privado afiliadas a FONASA e Isapre para interponer reclamaciones ante la Superintendencia de Seguridad Social respecto de licencias médicas que fueron rechazadas o reducidas en el proceso de revisión efectuado por las COMPIN es de 6 meses, contados desde la fecha de término de la respectiva licencia",
+          "semanticSupport": "La cita fija el plazo de 6 meses y el evento de término de cada licencia."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-29",
+      "section": "Plazos",
+      "statement": "El cómputo de 6 meses no se aplica con gestiones útiles, caso fortuito o fuerza mayor, atraso de la COMPIN que impide reclamar, o pensión de invalidez con dictamen definitivo.",
+      "sources": [
+        {
+          "sourceId": "SRC-01",
+          "quote": "Excepcionalmente, el cómputo del plazo de seis meses indicado en el párrafo anterior no resultará aplicable cuando existan gestiones útiles que suspendan el plazo de prescripción, así como cuando se verifique la concurrencia de circunstancias constitutivas de caso fortuito o fuerza mayor.",
+          "semanticSupport": "La cita enumera las excepciones de gestión útil y fuerza mayor."
+        },
+        {
+          "sourceId": "SRC-02",
+          "quote": "Las personas trabajadoras que sean beneficiarias de la pensión de invalidez, esto es que se encuentren con un dictamen definitivo y legalmente ejecutoriado, podrán reclamar ante la Superintendencia de Seguridad Social respecto de licencias médicas previas a la pensión de invalidez rechazadas o reducidas y no les será aplicable el plazo de 6 meses indicado precedentemente.",
+          "semanticSupport": "La cita añade la excepción de invalidez."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq",
+        "wizard"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-30",
+      "section": "Plazos",
+      "statement": "El derecho a cobrar prescribe en 6 meses desde el término de cada licencia; en continuadas, por separado o desde la autorización posterior.",
+      "sources": [
+        {
+          "sourceId": "SRC-09",
+          "quote": "El derecho a impetrar el subsidio por incapacidad laboral prescribe en seis meses desde el término de la respectiva licencia.",
+          "semanticSupport": "La cita fija el plazo y el evento."
+        },
+        {
+          "sourceId": "SRC-01",
+          "quote": "Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera individual desde la fecha de término de cada una de ellas o bien desde la fecha de su autorización, si ésta se efectuare posterior al término de la licencia médica.",
+          "semanticSupport": "La cita fija el cómputo individual y la autorización posterior."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-31",
+      "section": "Plazos",
+      "statement": "Una gestión útil oportuna interrumpe la prescripción; el caso fortuito o la fuerza mayor acreditados impiden aplicarla.",
+      "sources": [
+        {
+          "sourceId": "SRC-06",
+          "quote": "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción, ya citado.",
+          "semanticSupport": "La cita fija la interrupción por gestión útil."
+        },
+        {
+          "sourceId": "SRC-06",
+          "quote": "Existen situaciones en que no procede aplicar la prescripción del derecho a cobro del respectivo subsidio, por la ocurrencia de un caso fortuito o fuerza mayor",
+          "semanticSupport": "La cita fija la excepción de fuerza mayor."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-32",
+      "section": "Devolución",
+      "statement": "Si devuelven la licencia para completar datos, se completa dentro del 2.º día hábil siguiente; los plazos del art. 25 corren desde el reingreso.",
+      "sources": [
+        {
+          "sourceId": "SRC-19",
+          "quote": "se devolverá de inmediato el formulario al empleador o al trabajador independiente, para que lo complete dentro del 2° día hábil siguiente. En este caso, el cómputo de los plazos que establece el artículo 25 empezará a correr desde la fecha de reingreso de la licencia devuelta.",
+          "semanticSupport": "La cita fija el plazo y el reinicio del cómputo."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "faq"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-33",
+      "section": "Alcance",
+      "statement": "El artículo se limita a trabajadores dependientes del sector privado e independientes; el sector público queda fuera.",
+      "sources": [],
+      "status": "out_of_scope",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep",
+      "reason": "Declaración de alcance editorial; no es una regla normativa."
+    },
+    {
+      "id": "C-34",
+      "section": "Alcance",
+      "statement": "Las reglas de cálculo de los independientes quedan fuera de este artículo.",
+      "sources": [],
+      "status": "out_of_scope",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep",
+      "reason": "El artículo no modela la base de cálculo de independientes; se declara fuera de alcance."
+    },
+    {
+      "id": "C-35",
+      "section": "Alcance",
+      "statement": "El artículo no cubre requisitos de acceso, tabla de pagadores, plazos de presentación o resolución inicial, tope imponible de pensión y salud, sector público, maternidad ni accidentes del trabajo.",
+      "sources": [],
+      "status": "out_of_scope",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep",
+      "reason": "Materias secundarias retiradas para mantener el foco en la intención de búsqueda."
+    },
+    {
+      "id": "C-36",
+      "section": "Checklist",
+      "statement": "Lista editorial de documentos para reclamar.",
+      "sources": [],
+      "status": "out_of_scope",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep",
+      "reason": "Lista editorial de preparación, no una regla normativa."
+    },
+    {
+      "id": "C-37",
+      "section": "Errores comunes",
+      "statement": "Lista editorial de errores al reclamar.",
+      "sources": [],
+      "status": "out_of_scope",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep",
+      "reason": "Lista editorial de errores, no una regla normativa."
+    },
+    {
+      "id": "C-38",
+      "section": "El ejemplo",
+      "statement": "El ejemplo usa septiembre, octubre y noviembre de 2026, AFP Uno y Provida, y la tabla del SII para 2026.",
+      "sources": [
+        {
+          "sourceId": "SRC-07",
+          "quote": "Comando: python3 docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/recalculate-example.py",
+          "semanticSupport": "La salida reproducible declara el comando y los meses."
+        },
+        {
+          "sourceId": "SRC-33",
+          "quote": "PERÍODO MENSUAL — Monto de la renta líquida imponible — Desde -.- Hasta $ 982.827,00 — Exento.",
+          "semanticSupport": "La tabla del SII acredita el tramo exento; la salida del cálculo usa los umbrales de septiembre, octubre y noviembre de 2026."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article",
+        "articleLead"
+      ],
+      "surfaceAction": "keep"
+    },
+    {
+      "id": "C-39",
+      "section": "El ejemplo",
+      "statement": "El ejemplo no alcanza el tope del seguro de cesantía.",
+      "sources": [
+        {
+          "sourceId": "SRC-31",
+          "quote": "135,2 UF",
+          "semanticSupport": "El tope de 135,2 UF es muy superior a las remuneraciones del ejemplo; la afirmación es una comprobación aritmética, no una regla adicional."
+        }
+      ],
+      "status": "proven",
+      "surface": [
+        "article"
+      ],
+      "surfaceAction": "keep"
+    }
+  ]
+}

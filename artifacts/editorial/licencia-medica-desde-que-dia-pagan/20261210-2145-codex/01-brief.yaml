@@ -1,0 +1,17 @@
+slug: licencia-medica-desde-que-dia-pagan
+query_anchor: "licencia medica desde que dia pagan"
+ymyl: true
+requires_calculation: true
+regulatory_sensitivity: alta
+target_audience: "Trabajadores dependientes e independientes en Chile que necesitan estimar desde qué día y cuánto paga el subsidio por licencia médica de origen común, y cómo reclamar un rechazo o reducción."
+cut_off_date: 2026-12-10
+benchmarkSet:
+  - "SUSESO — Subsidio por incapacidad laboral de origen común (fuente oficial)"
+  - "ChileAtiende — Licencia médica y reclamo contra Isapre (fuente oficial)"
+patternHypothesis: "Las guías que responden primero la regla de carencia y separan la vía de cálculo de la vía de rechazo reducen la ambigüedad del lector."
+localDelta: "Recorte a un núcleo atómico: cada afirmación legal conserva una cita y una fecha; las materias de plazos de presentación, resolución, pagadores y requisitos se delegan a la fuente oficial."
+nonCopyBoundaries:
+  - "No se copia texto, tablas ni CTA de competidores."
+  - "No se agregan claims sin cita primaria."
+ownerTarget: "empleo-ingresos / licencia-medica-pago"
+successSignal: "El artículo responde la intención principal sin afirmaciones sin fuente y enlaza las materias delegadas."

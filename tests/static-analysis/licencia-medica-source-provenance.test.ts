@@ -21,9 +21,9 @@ const registry = JSON.parse(readFileSync(registryPath, "utf8")) as {
     validity: { from: string; to: string | null; status: string; note: string };
     consultedAt: string;
     extractFile: string;
+    claims: string[];
     extracts: Array<{
       quote: string;
-      claimId: string;
       fragment?: string;
       file?: string;
       fileSha256: string;
@@ -78,6 +78,7 @@ describe("registro de procedencia de fuentes", () => {
   it("cada extracto existe, su archivo coincide y la cita está en el archivo", () => {
     for (const source of registry.sources) {
       expect(source.extracts.length, `${source.id}: sin extractos`).toBeGreaterThan(0);
+      expect(source.claims.length, `${source.id}: sin claims asociados`).toBeGreaterThan(0);
       for (const extract of source.extracts) {
         const file = extract.file ?? source.extractFile;
         expect(existsSync(file), `${source.id}: falta ${file}`).toBe(true);
@@ -86,7 +87,6 @@ describe("registro de procedencia de fuentes", () => {
           sha256(fileText),
           `${source.id}: hash del archivo no coincide en ${file}`
         ).toBe(extract.fileSha256);
-        expect(extract.claimId.trim().length, `${source.id}: extracto sin claim`).toBeGreaterThan(0);
         expect(
           normalize(fileText),
           `${source.id}: cita no encontrada en ${file}`
