@@ -2,30 +2,30 @@
   "protocol": "AI_AUDIT_PROTOCOL v1",
   "phase": "article-compliance",
   "verdict": "FAIL",
-  "auditedCommit": "a533f76841f4afe3866a8281304b4afc650d08c7",
-  "auditedAt": "2026-12-10",
+  "auditedCommit": "34d171d7e71c5417d2af6b3558d6c582a567c82c",
+  "auditedAt": "2026-12-11",
   "draft": {
     "path": "artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md",
-    "sha256": "80874d56450aed173298d2674fffe77bebf0c884110f708fc1dac24cb611d376"
+    "sha256": "0625ec1e156f0d3e71bae8f9e84dd5706b2693b1f7bfdfe34d146ff7a4287662"
   },
   "claimRegistry": {
     "path": "docs/editorial/audits/licencia-medica-20261209/28-atomic-claim-registry.json",
-    "sha256": "d9fad5dbcb015d863d9554907c3ead554ddd07dfea52ef475dd314bf2ea19722"
+    "sha256": "20a99652e134428d7661dff76b686e5bf454d7e28de2f2907022dec7a5699c49"
   },
   "sourceRegistry": {
     "path": "docs/editorial/audits/licencia-medica-20261209/26-source-provenance.json",
-    "sha256": "e38da7f9d330689bb3184c9a33e39772f5612bb47d6ae25f2fad0422ca0bab27"
+    "sha256": "01534dbabbef90e0743d8c5d26773e4217b877cda2b777c5766fd00414eb5ebc"
   },
   "mathAudit": {
     "path": "artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/05-math-audit.md",
-    "verdict": "PASS",
-    "sha256": "f7f3359f1417148549267a6c2ec4bd69e10a5e789ba796658684f90041d4adab"
+    "sha256": "a5f96d27334a889da7913de0dfa3d82d64f4eb7ef23dd79f45756da2f63f5270",
+    "verdict": "PASS"
   },
   "coverage": {
-    "articleLegalClaims": 45,
-    "provenClaims": 34,
-    "outOfScopeClaims": 5,
-    "unmappedArticleClaims": 11,
+    "articleLegalClaims": 29,
+    "provenClaims": 28,
+    "outOfScopeClaims": 4,
+    "unmappedArticleClaims": 1,
     "unusedProvenClaims": 0
   },
   "defects": [
@@ -33,19 +33,19 @@
       "id": "D-01",
       "claimId": "C-01",
       "severity": "alta",
-      "category": "evidence",
+      "category": "legal",
       "status": "open",
-      "description": "La cita del art. 14 acredita el umbral y el inicio del devengo. La autorización y la duración relevante necesitan una segunda cita, y el resumen debe distinguir el día que genera derecho de la fecha en que se deposita. El texto presenta la autorización y la duración como suficientes sin acotar la regla a licencias que dan derecho al SIL.",
-      "evidence": "04-draft.md:23–24,76,81–88,226. SRC-11, D.F.L. 44 art. 14. La Circular 3.917 distingue autorización previa y pago cuando corresponde. Remediar con el art. 14 y una cita separada de autorización y de derecho al SIL."
+      "description": "La respuesta ancla presenta la duración como suficiente para que le paguen al lector y usa el día de pago como equivalente al día de devengo.",
+      "evidence": "04:24, 69, 74–81 y 209. SRC-11 art. 14 fija desde qué día se devenga un subsidio. El requisito de autorización se acredita por separado en D.S. 3 art. 1 y Compendio L.III T.I §1 y L.II T.IV §4."
     },
     {
       "id": "D-02",
-      "claimId": "U-01",
+      "claimId": "C-02",
       "severity": "alta",
-      "category": "evidence",
+      "category": "coherence",
       "status": "open",
-      "description": "La extensión de la regla a independientes y afiliaciones Fonasa/Isapre es una afirmación normativa sin fila proven. C-33 solo delimita público lector. El Título I del Compendio y el D.F.L. 44 citado por sí solos no acreditan la extensión.",
-      "evidence": "04-draft.md:72,88. 28-atomic-claim-registry.json C-33. Verificar y registrar el puente del D.F.L. 1/2005 art. 149, el Compendio L.III T.II y las condiciones del ámbito. Acotar la guía si falta un anclaje."
+      "description": "La regla de los días 1–3 se formula por licencia individual sin limitarla a una licencia aislada o a la serie a la que efectivamente corresponda la carencia. La FAQ también anuncia día 4 para una licencia aislada de cualquier duración hasta 10 días, incluso si dura solo de 1 a 3.",
+      "evidence": "04:24, 69–81 y 209. C-02/C-03 y C-04/C-05. SRC-11 y SRC-04. Una licencia corta que integra una serie superior a 10 días puede tener días 1–3 subsidiables."
     },
     {
       "id": "D-03",
@@ -53,17 +53,17 @@
       "severity": "alta",
       "category": "legal",
       "status": "open",
-      "description": "La orden de recalcular dos licencias en un expediente no acredita reliquidar todos los subsidios de cualquier serie por superar 10 días. El borrador oscila entre el período, dos liquidaciones y la carencia pagada en la primera. El ejemplo de una primera licencia de hasta tres días expone un caso en que hubo carencia y cero días pagados.",
-      "evidence": "04-draft.md:24,77,132–138,226,230. SRC-25, Dictamen 34891-2016, núm. 3. Sustentar la regla general con el Compendio y el criterio SUSESO de recuperación de días. Delimitar qué se corrige y cuándo, incluido el caso sin pago previo."
+      "description": "La frase «la regla de carencia se aplica desde el día 1» atribuye a la carencia el inicio que las fuentes atribuyen al subsidio. El ejemplo C-08 repite la inversión.",
+      "evidence": "04:24, 70, 119, 121, 209 y 213. SRC-11 y SRC-04. El ejemplo satisface 7 + 5 = 12, y para un período superior a 10 el criterio es devengo desde el primer día sin carencia."
     },
     {
       "id": "D-04",
-      "claimId": "C-06",
+      "claimId": "C-31",
       "severity": "alta",
-      "category": "evidence",
+      "category": "coherence",
       "status": "open",
-      "description": "La cita del art. 14 fija el cuarto día. No acredita la condición de haber pagado el primer subsidio con carencia ni el absoluto de que no hay nada que reliquidar cuando ya se pagó desde el día 1.",
-      "evidence": "04-draft.md:136,230. SRC-11. La FAQ 19931 de SUSESO aborda la corrección de carencia previa. Acotar cualquier conclusión a ese concepto y verificar el efecto del recálculo con jurisprudencia aplicable."
+      "description": "La instrucción práctica sobre continuidad promete inicio en el día 1 para cualquier suma sin interrupción y por el mismo cuadro. La variante omite el umbral y carece de fila proven equivalente.",
+      "evidence": "04:200 frente a 04:70 y 119–121. C-31 es out_of_scope y C-05/C-08 exigen superar 10 días. Una serie ilustrativa 4 + 4 queda en 8 días y conserva la carencia."
     },
     {
       "id": "D-05",
@@ -71,277 +71,259 @@
       "severity": "media",
       "category": "evidence",
       "status": "open",
-      "description": "El fragmento registrado dice que los diagnósticos del expediente pertenecían a un mismo cuadro. Omite la identificación de diagnósticos diferentes y la revisión por profesionales de SUSESO, que sostienen las dos partes del enunciado.",
-      "evidence": "04-draft.md:134,230. SRC-25, Dictamen 34891-2016, núms. 1 y 2. Citar conjuntamente ambos pasajes y atribuir el criterio al caso clínico verificado."
+      "description": "Las dos frases seleccionadas acreditan que las licencias continuas se agregan y que una licencia corta tiene carencia. El registro presenta la regla inversa como cita directa y no ancla la aplicación por separado en los dos supuestos.",
+      "evidence": "04:121, C-07/SRC-04 y SRC-11. El Dictamen SUSESO 4595-1998 aplica por separado las licencias de cuadros diferentes aun sin interrupción. La definición de continuidad inmediata respalda la lectura del supuesto de interrupción, junto con la regla por licencia del art. 14."
     },
     {
       "id": "D-06",
-      "claimId": "C-08",
-      "severity": "media",
-      "category": "evidence",
-      "status": "open",
-      "description": "La cita parcial de §5 manda sumar cuando hay continuidad y un mismo cuadro. La aplicación individual para la situación inversa requiere el art. 14 y la definición completa de continuidad, o un pronunciamiento directo. Además, «cada licencia […] tiene sus 3 primeros días» desborda licencias de uno o dos días.",
-      "evidence": "04-draft.md:86,138. SRC-04 C-08. Registrar una derivación explícita con las premisas y contar únicamente días de reposo existentes."
-    },
-    {
-      "id": "D-07",
       "claimId": "C-09",
       "severity": "media",
       "category": "evidence",
       "status": "open",
-      "description": "El fragmento citado solo acredita el día 1 cuando una licencia supera diez días. No acredita sumar dos instrumentos ni el comparador de seis días. El artículo deja implícito que seis corresponde a evaluarlas como dos licencias independientes con derecho a SIL.",
-      "evidence": "04-draft.md:138. SRC-11, C-09. Anclar unidad de cómputo en SRC-04 y ambas ramas del art. 14 en SRC-11. Identificar el supuesto del comparador y conservar (7−3)+(5−3)=6."
+      "description": "El enunciado extiende la regla de carencia a dependientes privados e independientes en Fonasa o Isapre. Las citas seleccionadas solo enumeran categorías de trabajadores y exigen afiliación a salud en un supuesto de independientes.",
+      "evidence": "04:65 y 81. SRC-34 y SRC-40 en C-09. El propio extracto de SRC-40 contiene la remisión del art. 149 al D.F.L. 44 y el inciso citado en la fila contiene únicamente meses de afiliación."
+    },
+    {
+      "id": "D-07",
+      "claimId": "C-11",
+      "severity": "alta",
+      "category": "coherence",
+      "status": "open",
+      "description": "El articleLead enuncia el cálculo solo sobre remuneración neta y deja sin referencia el mes de inicio. El cuerpo incluye SIL previo, remuneración o ambos. La respuesta independiente del lead puede producir una base distinta.",
+      "evidence": "04:24 y 48 frente a 04:87–89 y 217. SRC-03, SRC-34 y D.F.L. 44 art. 8."
     },
     {
       "id": "D-08",
-      "claimId": "C-10",
+      "claimId": "C-12",
       "severity": "media",
       "category": "evidence",
       "status": "open",
-      "description": "La cita de cotización personal e impuestos correspondientes no identifica por sí sola pensión, salud e impuesto único. La descripción usa base neta como si fuese la base completa y omite el SIL previo que sí admite el cuerpo.",
-      "evidence": "04-draft.md:5,24,92,96,234. SRC-05, Compendio L.III T.I §7.2 y D.F.L. 44 arts. 7–8. Incorporar citas específicas del desglose y alinear el resumen con C-11."
+      "description": "«Hasta 6 meses hacia atrás» queda sin fecha de referencia explícita y la cita abreviada tampoco acredita el criterio de reemplazo completo. En la FAQ «si faltan meses» es más amplio que la ausencia de datos computables.",
+      "evidence": "04:91 y 217. C-12/SRC-03. L3T1-3-excerpt-3.2.txt ancla la búsqueda en los seis meses anteriores al inicio de la licencia y preserva los meses con remuneración de pocos días."
     },
     {
       "id": "D-09",
-      "claimId": "C-12",
-      "severity": "media",
-      "category": "coherence",
+      "claimId": "C-17",
+      "severity": "alta",
+      "category": "legal",
       "status": "open",
-      "description": "«Hasta 6 meses hacia atrás» deja sin anclaje la ventana en el cuerpo y la FAQ. El lead tampoco fija el mes de inicio como referencia para los tres meses anteriores ni menciona el SIL previo.",
-      "evidence": "04-draft.md:24,96,98,234. SRC-03, Compendio L.III T.I §3.2. Precisar la ventana de meses anteriores al inicio y la condición de meses sin ingresos pertinentes. Alinear el lead con la fórmula de dependientes privados."
+      "description": "La tabla, el cuerpo, los errores comunes y la FAQ cuentan los cinco días «desde la notificación» sin indicar que el cómputo empieza al día siguiente. Afecta a reposición Fonasa y a reposición Isapre.",
+      "evidence": "04:129, 131, 146, 154, 197 y 221. C-17/C-20 y SRC-44 art. 25 inciso segundo, que sí consta en el registro de procedencia. El art. 59 fija el plazo de cinco días."
     },
     {
       "id": "D-10",
-      "claimId": "C-16",
+      "claimId": "C-18",
       "severity": "alta",
-      "category": "legal",
+      "category": "evidence",
       "status": "open",
-      "description": "Contrato indefinido por sí solo no activa el descuento personal. Faltan el ámbito de personas afectas a la Ley 19.728, las exclusiones del art. 2 y la precisión por obra, trabajo o servicio en la enumeración. El límite de once años procede del art. 9, mientras SRC-26 figura solo como art. 5.",
-      "evidence": "04-draft.md:116–120,238. SRC-05, SRC-26, ley19728-arts5-10.txt:83–119 y remediation8/sources/ley19728-art2.txt. Acotar la regla a afiliados afectos, identificar las exclusiones y citar arts. 5, 8 y 9 con contexto."
+      "description": "El registro omite el fragmento de competencia territorial y la tabla abrevia el domicilio sin decir que es el fijado por el cotizante en el contrato. La remisión al art. 59 no acredita el reclamo de 15 días.",
+      "evidence": "04:130, 150, 178 y 221. C-18/SRC-23 recoge recepción y plazo. SRC-22 solo dice que corresponde recurrir ante la COMPIN competente. DS3-art40.txt contiene también la cláusula del domicilio contractual."
     },
     {
       "id": "D-11",
-      "claimId": "C-17",
-      "severity": "alta",
+      "claimId": "C-20",
+      "severity": "media",
       "category": "evidence",
       "status": "open",
-      "description": "Las citas de la fila respaldan la base inicial y el descuento en parte del período por carencia. No incluyen la condición explícita de al menos un día al acumular, ni las reglas operativas sobre continuidad completa y ausencia de descuento. La base del art. 8, además, se reajusta junto con el subsidio cuando corresponde.",
-      "evidence": "04-draft.md:116–118,238. SRC-05 L3T1-7.2.txt y Ley 19.728 art. 8, inc. 2. Añadir anclajes para C-17, U-03 y U-04, acotar el supuesto de carencia y separar el reajuste de la base inicial."
+      "description": "La cita de C-20 acredita el plazo de reposición genérico y omite la aplicación a resoluciones COMPIN relativas a afiliados a Isapre y a la misma entidad. El art. 39 citado en el texto regula el reclamo inicial. En el paso práctico quedan indeterminados los nuevos antecedentes que deben acompañar la reposición.",
+      "evidence": "04:131, 154, 177–179 y 221. C-20/SRC-32 y SRC-44. L2T4-2.txt identifica las vías de Fonasa e Isapre, la misma entidad y los nuevos antecedentes en que se funda la petición."
     },
     {
       "id": "D-12",
-      "claimId": "C-18",
+      "claimId": "C-22",
       "severity": "media",
-      "category": "evidence",
+      "category": "legal",
       "status": "open",
-      "description": "Las citas seleccionadas prueban los números 90 y 135,2, pero omiten el reajuste anual condicionado y la aplicación del tope operativo desde las remuneraciones de febrero. La ficha SRC-31 llama resolución a una nota informativa.",
-      "evidence": "04-draft.md:120,238. SRC-27, SRC-31. Citar Ley 19.728 art. 6 completo para el reajuste y Resolución Exenta SP 236/2026 para monto, fecha y acto."
+      "description": "La frase sobre la SUSESO pierde el objeto de la afirmación, que la fuente limita a resoluciones de COMPIN. El registro usa «todas las partes estén resueltas», aunque lo que se resuelve son todas las reposiciones interpuestas.",
+      "evidence": "04:162 y 221. C-22/SRC-02, L2T4-4.txt. El resto del enunciado del borrador sí recoge agotamiento, pronunciamiento y resolución de todas las reposiciones presentadas."
     },
     {
       "id": "D-13",
-      "claimId": "C-19",
+      "claimId": "C-23",
       "severity": "alta",
-      "category": "legal",
+      "category": "scope",
       "status": "open",
-      "description": "El artículo deja indeterminado el ingreso mínimo de referencia y omite que el límite por concurrencia también se aplica si se combinan las calidades de dependiente e independiente. Las citas de la fila cortan justamente los sujetos de esa segunda regla.",
-      "evidence": "04-draft.md:122. SRC-13, D.F.L. 44 art. 17 completo, y SRC-04, Compendio L.III T.I §5. Identificar el ingreso mínimo para fines no remuneracionales, los dos supuestos de concurrencia y la suma del mismo período."
+      "description": "La fila y el rótulo de seis meses generalizan la reclamación ante la SUSESO, en una guía que también se presenta como orientación ante el no pago. La circular respalda específicamente las licencias rechazadas o reducidas en la revisión efectuada por COMPIN.",
+      "evidence": "04:133, 160–164 y 172–179. C-23/SRC-01 y Compendio L.II T.IV §4. Para licencias continuadas el Compendio expresa que el plazo se computa individualmente."
     },
     {
       "id": "D-14",
-      "claimId": "C-21",
-      "severity": "media",
-      "category": "evidence",
+      "claimId": "C-24",
+      "severity": "alta",
+      "category": "legal",
       "status": "open",
-      "description": "Los importes se reproducen con los supuestos del ejemplo. El registro no acredita los cuatro insumos normativos de pensión, salud y comisiones, ni el tramo exento de los meses que se usan. SRC-33 cita diciembre y el script solo demuestra la operación con datos ingresados.",
-      "evidence": "04-draft.md:104–116. C-21, C-38 y U-07–U-11. Registrar las tasas del 10%, 7%, 0,46% y 1,45% con SP y Superintendencia de Salud y archivar las tablas mensuales SII de sep.–nov. 2026. Vincular C-39 a la UF oficial de referencia y a la conversión del tope."
+      "description": "El registro elimina calificadores esenciales de las excepciones. Presenta cualquier gestión útil o atraso impeditivo y cualquier dictamen definitivo de invalidez. El párrafo del artículo está más acotado que la fila proven.",
+      "evidence": "04:164 y C-24/SRC-01 y SRC-02. Las fuentes exigen gestiones que suspendan el plazo, circunstancias constitutivas verificadas, atraso que exceda el plazo de COMPIN e impida recurrir a tiempo, o persona beneficiaria de pensión con dictamen definitivo legalmente ejecutoriado y licencia previa rechazada o reducida."
     },
     {
       "id": "D-15",
-      "claimId": "C-22",
+      "claimId": "C-25",
       "severity": "alta",
-      "category": "evidence",
+      "category": "legal",
       "status": "open",
-      "description": "Los pasajes de 5 y 30 días no enuncian que sean hábiles. La regla de cómputo desde el día siguiente a la notificación para 5 días tampoco figura en las citas. El reclamo inicial Isapre de 15 días sí tiene unidad y evento en el art. 40, pero la fila corta la frase del domicilio y la tabla le atribuye además el art. 59.",
-      "evidence": "04-draft.md:144–151,163–175,195,214,242. C-22, C-23, C-25, C-26. l19880.txt arts. 25 y 59, DS3-art40.txt y L2T4-2.txt. Citar art. 25 en las tres filas pertinentes, §2 para presentación/notificación y art. 40 completo para 15 días, recepción y domicilio."
+      "description": "La guía reduce el derecho a impetrar el SIL al cobro. El Compendio aplica el plazo tanto a la solicitud como al cobro efectivo. El recordatorio final suprime la salvedad de autorización posterior en continuadas.",
+      "evidence": "04:24, 49, 134, 138–142 y 203. C-25/SRC-09 y SRC-01. Compendio L.III T.I §8 y compendio-l3t1-8-circular.txt acreditan término individual o autorización posterior en continuadas. BCN identifica promulgación en 2005 y publicación en 2006 del mismo D.F.L. N° 1."
     },
     {
       "id": "D-16",
+      "claimId": "C-26",
+      "severity": "alta",
+      "category": "legal",
+      "status": "open",
+      "description": "La excepción por caso fortuito o fuerza mayor queda formulada como automática al acreditarlos. El Compendio requiere un impedimento para cobrar a tiempo. La regla de gestión útil pierde el sujeto y el inicio del lapso en su versión práctica.",
+      "evidence": "04:142. C-26/SRC-06, L3T1-9.txt. El beneficiario efectúa la gestión dentro de los seis meses contados desde el término del reposo según el supuesto citado. La autorización posterior y otros impedimentos tienen tratamiento específico en §§8–9."
+    },
+    {
+      "id": "D-17",
       "claimId": "C-27",
       "severity": "alta",
       "category": "legal",
       "status": "open",
-      "description": "El agotamiento exige que exista resolución sobre al menos una reposición y que estén resueltas todas las interpuestas. En las instrucciones, la inadmisibilidad puede leerse como efecto automático de no adjuntar la resolución. El Compendio prevé obtenerla por otra vía o requerir subsanación antes de tener por desistida la reclamación.",
-      "evidence": "04-draft.md:179,195–196,242. SRC-02, Compendio L.II T.IV §4, B.2–4. Distinguir existencia del acto de la falta de su copia. Registrar los requisitos documentales y la subsanación pertinente para U-05 y U-06."
-    },
-    {
-      "id": "D-17",
-      "claimId": "C-29",
-      "severity": "alta",
-      "category": "evidence",
-      "status": "open",
-      "description": "Las citas de la fila omiten el atraso imputable al trámite COMPIN que excede el plazo e impide reclamar, y la redacción de la fila abrevia la excepción de invalidez hasta perder el dictamen ejecutoriado, la condición de beneficiario y el carácter previo de las licencias rechazadas o reducidas. La tabla agranda C-28 al titularlo reclamación general sin referirlo a rechazo o reducción en la revisión COMPIN.",
-      "evidence": "04-draft.md:150,179–181,242. SRC-01 y SRC-02. Citar el párrafo sobre atraso como supuesto incluido en la excepción y el párrafo íntegro de invalidez. Acotar C-28 y la tabla a la vía auditada, con cómputo individual del reposo. Anclar expresamente la unidad corrida cuando se use en C-28 y en la tabla."
+      "description": "«Quien la tramitó» amplía y vuelve ambiguo el obligado. El art. 19 dispone completar primero los datos que obran en poder de la entidad y, si eso es imposible, devolver el formulario al empleador o al trabajador independiente.",
+      "evidence": "04:168–170 y 199. C-27/SRC-19, ds3-art19.txt. El segundo día hábil siguiente y el reingreso para los plazos del art. 25 sí están acreditados."
     },
     {
       "id": "D-18",
-      "claimId": "C-31",
-      "severity": "alta",
-      "category": "legal",
+      "claimId": "C-06",
+      "severity": "media",
+      "category": "evidence",
       "status": "open",
-      "description": "La fuerza mayor debe haber impedido ejercer el cobro a tiempo. El texto usa su sola acreditación y deja sin anclaje «dentro de los 6 meses». El aviso final queda absoluto y oculta la autorización posterior en continuadas y el efecto de gestiones útiles sobre el plazo.",
-      "evidence": "04-draft.md:151,155–159,220. C-30, C-31, Compendio L.III T.I §§8–9. Precisar la relación causal, las gestiones oportunas, el punto de partida general, su excepción y los supuestos de recómputo. El art. 155 impetra el subsidio y el §8 distingue solicitud y cobro efectivo."
+      "description": "SRC-25 identifica una URL distinta de la ficha oficial del Dictamen 34891-2016. El archivo conserva el caso correcto y el borrador enlaza la ficha correcta.",
+      "evidence": "26: SRC-25 apunta a w3-article-34655.html. Dictamen-34891-2016.txt conserva el caso correcto. 04:34, 233 enlazan la ficha oficial w3-article-39628.html."
     },
     {
       "id": "D-19",
-      "claimId": "C-32",
+      "claimId": "C-22",
       "severity": "media",
-      "category": "legal",
+      "category": "evidence",
       "status": "open",
-      "description": "La indicación de completar dentro del segundo día hábil se dirige de modo indistinto al lector. El art. 19 dispone primero que la entidad complete datos que obren en su poder y, si no es posible, que el formulario se devuelva al empleador o independiente. El artículo mezcla este reingreso con los plazos de reclamo al citar el art. 25 sin identificar el decreto.",
-      "evidence": "04-draft.md:185–187,216. SRC-19, D.S. 3/1984 art. 19. Atribuir la actuación a sus sujetos, explicitar el supuesto y distinguir el art. 25 del D.S. 3 del art. 25 de la Ley 19.880."
+      "description": "Una URL de un apartado puntual figura como Compendio completo. El manifiesto del run usa además esa URL del Libro II para describir tres apartados del Libro III.",
+      "evidence": "04:31–32 y 228. sources.yaml:25–32. La URL w3-propertyvalue-774964.html corresponde al Libro II, Título IV, §4 y la URL w3-propertyvalue-774962.html a §2."
     },
     {
       "id": "D-20",
-      "claimId": "U-02",
-      "severity": "alta",
-      "category": "legal",
+      "claimId": "C-24",
+      "severity": "media",
+      "category": "evidence",
       "status": "open",
-      "description": "El lead atribuye a COMPIN o Isapre fijar siempre días y monto. El acto de autorización, el pronunciamiento sobre el SIL y el cálculo o pago pueden corresponder a entidades distintas. El texto también reintroduce de forma implícita una asignación de competencias que el recorte retira.",
-      "evidence": "04-draft.md:54,193. U-02 sin fila. remediation8/sources/suseso-sil-payers-requirements.txt distingue autorización COMPIN y CCAF. Retirar la atribución universal de monto y preservar una orientación al acto pertinente."
+      "description": "Seis anclas atómicas aparecen en los archivos fuente, pero no están registradas en los extractos con hash de su fuente.",
+      "evidence": "C-22/SRC-02: naturaleza de la vía. C-24/SRC-01 ×2 y SRC-02 ×1: excepciones. C-26/SRC-06: fuerza mayor. C-32/SRC-07: comando. Los 39 extractos ya inscritos sí coinciden con su archivo y ambos hashes."
     },
     {
       "id": "D-21",
-      "claimId": "N/A",
-      "severity": "alta",
-      "category": "scope",
+      "claimId": "C-23",
+      "severity": "media",
+      "category": "evidence",
       "status": "open",
-      "description": "La sección de fuentes existe, pero el cuerpo no ofrece la remisión breve por tema que exige el plan para las materias retiradas. El lead omite los límites relativos al pago del empleador en carencia y al estado pendiente. La ficha 682 aparece rotulada como licencia Isapre genérica y el enlace del Compendio del lead lleva específicamente a reclamación SUSESO.",
-      "evidence": "04-draft.md:26–55,72,244–261 y plan Opción C §3. Añadir remisiones oficiales visibles y específicas, delimitar presentación/resolución inicial frente a devolución/reposición y rotular los recursos por su objeto real."
+      "description": "SRC-01 presenta el 21 de julio de 2026 como publicación, mientras documenta esa fecha como la del instrumento y deja indeterminada la publicación web de la cual depende la vigencia. También rotula como Circular un extracto materializado en el Compendio. El manifiesto del run mezcla fechas de consulta, emisión y aplicabilidad.",
+      "evidence": "26: SRC-01 y su nota de vigencia. Ficha de Circular 3917 y versiones del Compendio. sources.yaml:25–56 asigna 2026-12-10 a páginas cuya publicación 26 declara indeterminada y 2026-02-01 a una comunicación SP fechada 2026-02-10."
     },
     {
       "id": "D-22",
-      "claimId": "N/A",
+      "claimId": "C-32",
       "severity": "media",
-      "category": "editorial",
+      "category": "evidence",
       "status": "open",
-      "description": "Las tablas de síntesis jurídica carecen de la etiqueta y el limitador de resumen orientativo exigidos por NORMA_YMYL. La lista de errores agrega una frecuencia de resoluciones adversas por documentación incompleta sin fuente, y repite enunciados normativos que deben mantenerse alineados con los párrafos rectores.",
-      "evidence": "04-draft.md:81–84,144–153,193–220. NORMA_YMYL §§1.1 y 3.2 y plan Opción C §3. Identificar los resúmenes como orientativos, retirar el pronóstico sin evidencia y preservar el checklist práctico."
+      "description": "La única cita fiscal seleccionada para tres remuneraciones de septiembre a noviembre corresponde a diciembre de 2026. El comando de reproducción tampoco acredita por sí mismo los parámetros. El borrador enlaza al SII, pero no a los porcentajes de pensión, salud y comisiones que usa en el ejemplo.",
+      "evidence": "04:97–107 y 225–242. C-32/SRC-33 cita $982.827,00; su archivo describe los otros meses en una nota. SRC-37–39 y la tabla oficial confirman las tasas y los umbrales correctos. SRC-07 es evidencia interna derivada y tiene URL vacía."
     },
     {
       "id": "D-23",
-      "claimId": "N/A",
-      "severity": "alta",
-      "category": "evidence",
+      "claimId": "C-29",
+      "severity": "media",
+      "category": "scope",
       "status": "open",
-      "description": "Fallan 28 de 35 quoteSha256 al aplicar SHA-256 al UTF-8 exacto del campo quote. Los 35 fileSha256 coinciden y todos los pasajes del registro de claims se localizaron normalizando blancos. Nueve referencias de claims no están contenidas en los extractos individualmente registrados, aunque sí en sus archivos.",
-      "evidence": "26-source-provenance.json y 28-atomic-claim-registry.json. El informe incluye comando e índices. Recalcular hashes con normalización explícita, registrar las nueve citas y conservar la distinción entre archivo y pasaje."
+      "description": "El cierre envía en bloque a una portada y una guía general. Esa remisión no identifica la fuente pertinente para presentación, resolución inicial, cotizaciones o prestaciones de regímenes excluidos. El lead tampoco explicita que el cálculo de independientes queda excluido del ejemplo y la fórmula.",
+      "evidence": "04:45–52, 65, 87 y 223. Plan §3, líneas 38–52. En el plan se requieren enlaces específicos por materia retirada, con el detalle fuera del núcleo."
     },
     {
       "id": "D-24",
-      "claimId": "C-07",
-      "severity": "alta",
-      "category": "evidence",
+      "claimId": "C-32",
+      "severity": "media",
+      "category": "coherence",
       "status": "open",
-      "description": "SRC-25 apunta a 34655 y el dictamen 34891-2016 se verificó en 39628, que es también el enlace del borrador. La procedencia del cálculo SRC-07 presenta una salida local como si fuese una fuente publicada, deja la URL vacía y no registra el script como evidencia con hash.",
-      "evidence": "26-source-provenance.json SRC-25 y SRC-07. Registrar la URL oficial verificada del dictamen. Para SRC-07 identificar ruta, hash y fecha de ejecución del script y de la salida, documentar no aplicabilidad de publicación/URL y enlazar las fuentes primarias de los insumos."
+      "description": "El mapa incluye las 32 filas pero atribuye copias inexistentes de varias reglas al lead o la FAQ. La copia que introduce la regla sin umbral tampoco tiene acción coherente.",
+      "evidence": "27:83–111 frente a 04:23–52 y 205–223. C-15 se marca en lead; C-03, C-13, C-16, C-19, C-21 y C-24–C-27 se marcan en FAQ sin aparecer allí con sus enunciados completos. C-32 incluye articleLead en 28, pero 27 y el borrador lo omiten."
     },
     {
       "id": "D-25",
-      "claimId": "C-30",
+      "claimId": "C-29",
       "severity": "media",
-      "category": "evidence",
+      "category": "scope",
       "status": "open",
-      "description": "La fecha 21-07-2026 de la circular se registra como publicación a partir de una fecha de emisión. A la vez ambos numerales incorporados tienen nota oficial de vigencia 21-07-2026, por lo que la discrepancia del Libro III es insuficiente. SRC-09 no incorpora la publicación BCN del 24-04-2006. SRC-26 fecha el texto del art. 5 según la entrada general de 2002 aunque invoca la reforma de casa particular de 2020.",
-      "evidence": "26-source-provenance.json SRC-01/02/09/26/31. Ficha oficial Circular 3917 y notas 14 de L.II T.IV §4 y L.III T.I §8. Distinguir fechas y versiones, usar las notas, incorporar el acto SP 236/2026, marcar indeterminate donde falte evidencia y registrar la nota de discrepancia."
+      "description": "La propuesta de integración es contradictoria en el contenido que debe conservarse al reemplazar el artículo y registrar la corrección.",
+      "evidence": "Plan §2 y §5, líneas 17, 24–26, 34 y 76, conservan reliquidación, AFC y mínimo o los anuncian en la corrección. 04:52, 97–107 y 223 y 27:115–117 retiran ese detalle y preservan solo el diario antes de AFC."
     },
     {
       "id": "D-26",
-      "claimId": "C-21",
-      "severity": "alta",
-      "category": "evidence",
+      "claimId": "C-31",
+      "severity": "baja",
+      "category": "editorial",
       "status": "open",
-      "description": "El PASS de MathAudit declara un SHA-256 distinto del borrador entregado. La aritmética se reproduce para el texto actual y el documento de MathAudit sigue siendo PASS para su objeto declarado. Sus H1–H3 citan formulaciones que difieren de la versión examinada.",
-      "evidence": "05-math-audit.md:5,99–100,199–220,226, hash 617bf096f8f8c088afe3831e2a653e424d4c5f5499af00278b5a595142f7b452 contra 80874d56450aed173298d2674fffe77bebf0c884110f708fc1dac24cb611d376. Solicitar a MathAuditAgent revalidar el hash final en su fase."
+      "description": "Se afirma una frecuencia de resolución desfavorable de reclamos incompletos sin fuente. Un checklist práctico de documentos no demuestra esa tasa ni ese resultado.",
+      "evidence": "04:198 y C-31. El Compendio L.II T.IV §4 describe, entre otros supuestos, un requerimiento de subsanación cuando falta la resolución de reposición y SUSESO no puede obtenerla."
     },
     {
       "id": "D-27",
-      "claimId": "C-35",
-      "severity": "alta",
-      "category": "coherence",
-      "status": "open",
-      "description": "El asistente conserva tres resultados de sector público con remuneración íntegra y uno con presentación en 3 días hábiles. El resultado de licencia larga reintroduce pagador y periodicidad. El de continuación conserva la vía de discrepancia de cálculo y el plazo de 15 días, fuera de este núcleo.",
-      "evidence": "decisionWizards.ts:69–87,99–115,121–168,180–191 y licenciaMedicaClaims.ts:183. Inventario §2.1–2.3. Retirar detalles y orientar hacia fuente oficial competente. Verificar ramas, títulos, enlaces y mensajes después de integrar."
-    },
-    {
-      "id": "D-28",
-      "claimId": "C-06",
-      "severity": "alta",
-      "category": "coherence",
-      "status": "open",
-      "description": "La página del asistente y la guarda validan una versión anterior de la reliquidación y el resultado de licencia corta no explicita el borde de cero subsidio. La guarda además conserva Pendiente de Resolución y exige una FAQ del empleador retirada. Sus textos y pruebas pueden bloquear el recorte correcto o preservar el alcance anterior.",
-      "evidence": "licencia-medica-wizard.astro:34–69, decisionWizards.ts:47–54,182, licenciaMedicaClaims.ts:137–140,183,508–527 y licencia-medica-claims-guard.test.ts:410–415. Alinear reglas, modelo activo, tests y ayuda visible con el núcleo acreditado."
-    },
-    {
-      "id": "D-29",
-      "claimId": "C-35",
-      "severity": "alta",
-      "category": "coherence",
-      "status": "open",
-      "description": "El artículo vivo, su metadata y las referencias actuales siguen devolviendo materias retiradas. La corrección histórica sigue describiendo plazos de resolución inicial, requisitos y presentación como parte de aquella rectificación. Falta el registro material que explique el alcance nuevo.",
-      "evidence": "src/data/blog/licencia-medica-desde-que-dia-pagan.md:5,23–44,72–86,123–125,161,193 y src/data/correcciones.json:24–31. Aplicar cuerpo, lead y FAQ juntos después de corregir el borrador, preservar la entrada histórica y añadir licencia-medica-recorte-alcance-verificado en la integración. Ejecutar check:correcciones."
-    },
-    {
-      "id": "D-30",
-      "claimId": "C-01",
-      "severity": "alta",
-      "category": "coherence",
-      "status": "open",
-      "description": "La generación de FAQPage omite la primera FAQ del borrador. llms-full.txt hereda el cuerpo y la descripción del artículo vivo, por lo que hoy arrastraría el alcance anterior en un build de este checkout.",
-      "evidence": "ArticleJsonLd.astro:108–146 y llms-full.txt.ts:21,34–57. Ejecución del extractor: cinco preguntas visibles y cuatro extraídas. Corregir la extracción y verificar tras el build la FAQ completa, citation/isBasedOn, fechas y la sección del artículo en llms-full.txt."
-    },
-    {
-      "id": "D-31",
-      "claimId": "N/A",
-      "severity": "alta",
+      "claimId": "C-18",
+      "severity": "baja",
       "category": "editorial",
       "status": "open",
-      "description": "El gate estricto del run falla porque sources.yaml solo trae comentarios. El control de separación debe documentar además las identidades del DraftAgent y MathAuditAgent en el paquete. El informe previo dice «subagente» y metadata sigue con los roles pendientes.",
-      "evidence": "EDITORIAL_ENFORCE=1 node scripts/check-editorial-artifacts.mjs → missing_fields: sources, violations=1. metadata.yaml y 07-publish-packet.md. Completar fuentes y registrar las identidades y sesiones reales antes de la firma humana."
+      "description": "La tabla de plazos sintetiza actos, autoridades y varios cuerpos normativos sin identificarse como resumen orientativo con las condiciones de aplicación.",
+      "evidence": "04:127–136 dice «plazos generales» y remite a las reglas de cómputo posteriores. NORMA_YMYL §1.1 MUST 7 y §6.4 requieren señalar el carácter orientativo y las condiciones que modifican una síntesis jurídica."
     }
   ],
   "scopeObservations": [
     {
       "id": "S-01",
-      "description": "El recálculo independiente del ejemplo y del borde de carencia coincide con el borrador actual. El PASS de MathAudit es el consignado por esa fase y D-26 documenta el desacople de hashes.",
-      "surface": "audit-package",
+      "description": "Integrar el borrador aprobado en el artículo vivo y verificar cuerpo, enlaces, fechas y alcance, después del PASS.",
+      "surface": "article",
       "blocking": false
     },
     {
       "id": "S-02",
-      "description": "Las fichas 53052 y 682 se verificaron mediante los PDF oficiales de ChileAtiende. La accesibilidad de los enlaces HTML abreviados quedó sin confirmación con la herramienta de consulta; no se atribuyó un 404.",
-      "surface": "audit-package",
+      "description": "Alinear frontmatter y FAQ con los enunciados y límites aprobados y verificar todas sus representaciones después del PASS.",
+      "surface": "articleLead/faq",
       "blocking": false
     },
     {
       "id": "S-03",
-      "description": "La revisión de superficies se realizó sobre lógica y contenido del checkout, incluida una ejecución del extractor FAQ. La inspección de los artefactos generados y los gates de integración se verifican tras alinear las superficies.",
-      "surface": "audit-package",
+      "description": "Alinear decisionWizards.ts y la página Astro del asistente. Revisar las tres ramas de sector público, la periodicidad y la vía de cálculo según las acciones del inventario.",
+      "surface": "wizard",
       "blocking": false
     },
     {
       "id": "S-04",
-      "description": "Los valores indeterminate se aceptan cuando la limitación está documentada. D-25 identifica casos concretos donde la evidencia disponible obliga a corregir la fecha, versión o descripción de la fuente.",
-      "surface": "audit-package",
+      "description": "Alinear licenciaMedicaClaims.ts y LICENCIA_MEDICA_TEXT con el núcleo y verificar que la guarda detecte regresiones en las apariciones normativas.",
+      "surface": "guard",
+      "blocking": false
+    },
+    {
+      "id": "S-05",
+      "description": "Agregar la nueva corrección material después de la integración y verificar la entrada y check:correcciones. La entrada histórica permanece como antecedente.",
+      "surface": "correcciones.json",
+      "blocking": false
+    },
+    {
+      "id": "S-06",
+      "description": "Corregir y probar la extracción de la primera FAQ. Regenerar y comprobar JSON-LD y llms-full.txt contra el artículo, incluido el resumen, las excepciones y la FAQ completa.",
+      "surface": "derived",
+      "blocking": false
+    },
+    {
+      "id": "S-07",
+      "description": "Revisar artículos relacionados, referencias legales y glosario según el barrido del inventario y ejecutar los gates de integración aplicables.",
+      "surface": "related",
       "blocking": false
     }
   ],
   "auditor": {
-    "session": "compliance-independent-20261210-2145-codex",
+    "session": "01a2651c-31be-7870-823a-f38af38b6385",
     "identity": "Codex (ComplianceAgent, sesión independiente)",
     "family": "OpenAI GPT"
   },
   "report": {
     "path": "artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/06-compliance.md",
-    "sha256": "5104edcae79b8aee4fa489f68e8b9548ddc196ab845e36da68afd27ef1abe808"
+    "sha256": "103916b9ce3bd905d8854941f82da63916c0c83decfefb95348de385ab6e9bcb"
   }
 }
