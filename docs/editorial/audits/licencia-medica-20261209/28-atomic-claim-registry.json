@@ -11,7 +11,7 @@
         {
           "sourceId": "SRC-11",
           "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días o desde el cuarto día, si ella fuere igual o inferior a dicho plazo.",
-          "semanticSupport": "La cita enuncia exactamente el umbral y los días de inicio. No agrega condiciones."
+          "semanticSupport": "La cita enuncia exactamente el umbral y los días de inicio."
         }
       ],
       "status": "proven",
@@ -87,7 +87,7 @@
     {
       "id": "C-05",
       "section": "Regla fundamental",
-      "statement": "Si la suma de la serie continuada supera los 10 días, la regla de carencia se aplica desde el día 1 de la serie.",
+      "statement": "Si la suma de la serie continuada supera los 10 días, el subsidio se paga desde el día 1 de la serie.",
       "sources": [
         {
           "sourceId": "SRC-11",
@@ -112,96 +112,19 @@
     },
     {
       "id": "C-06",
-      "section": "Regla fundamental",
-      "statement": "En el Dictamen 34891-2016, SUSESO determinó que dos diagnósticos distintos correspondían a un mismo cuadro clínico.",
-      "sources": [
-        {
-          "sourceId": "SRC-25",
-          "quote": "los diagnósticos por los cuales fueron emitidas las licencias médicas en comento, pertenecen a un mismo cuadro clínico",
-          "semanticSupport": "La cita constata la determinación de SUSESO en ese caso. La afirmación se limita al caso citado."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article",
-        "faq"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-07",
-      "section": "Regla fundamental",
-      "statement": "Si hay un día sin licencia o se trata de cuadros clínicos distintos, la carencia se evalúa por separado.",
-      "sources": [
-        {
-          "sourceId": "SRC-04",
-          "quote": "sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos",
-          "semanticSupport": "La cita exige continuidad y mismo cuadro para sumar; la regla inversa es la consecuencia lógica de no cumplirse esas condiciones."
-        },
-        {
-          "sourceId": "SRC-11",
-          "quote": "desde el cuarto día, si ella fuere igual o inferior a dicho plazo",
-          "semanticSupport": "Si las licencias no forman una serie, cada una conserva su propia carencia de 10 días."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article",
-        "wizard"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-08",
-      "section": "Regla fundamental",
-      "statement": "El ejemplo de 7 días seguidos de 5 días, sin interrupción y por el mismo cuadro, suma 12 días; como supera 10, la carencia aplica desde el día 1.",
-      "sources": [
-        {
-          "sourceId": "SRC-11",
-          "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días",
-          "semanticSupport": "La serie de 12 días supera el umbral; el ejemplo aplica la regla y la aritmética 7+5."
-        },
-        {
-          "sourceId": "SRC-04",
-          "quote": "deben sumarse los días de reposo prescritos en ellas",
-          "semanticSupport": "La cita ordena sumar los días de la serie continua."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-09",
       "section": "Ámbito",
-      "statement": "La guía cubre trabajadores dependientes del sector privado e independientes, en Fonasa o Isapre; el sector público queda fuera.",
-      "sources": [
-        {
-          "sourceId": "SRC-34",
-          "quote": "Todas las personas trabajadoras dependientes del sector privado, que estén acogidas a algún sistema previsional. Todas las personas trabajadoras independientes, que estén acogidas a algún sistema previsional.",
-          "semanticSupport": "La cita identifica a los dependientes del sector privado y a los independientes como ámbito de la guía."
-        },
-        {
-          "sourceId": "SRC-40",
-          "quote": "Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia",
-          "semanticSupport": "La cita del D.F.L. 1/2005 confirma que los independientes tienen acceso al subsidio; no se detallan sus requisitos en la guía."
-        }
-      ],
-      "status": "proven",
+      "statement": "La guía cubre trabajadores dependientes del sector privado; independientes y sector público quedan fuera.",
+      "sources": [],
+      "status": "out_of_scope",
       "surface": [
         "article",
         "articleLead"
       ],
       "surfaceAction": "keep",
-      "reason": null
+      "reason": "Declaración de alcance editorial; las reglas de independientes y sector público no se modelan."
     },
     {
-      "id": "C-10",
+      "id": "C-07",
       "section": "Cálculo",
       "statement": "La remuneración neta es la remuneración imponible menos las cotizaciones personales de pensión y salud y el impuesto único.",
       "sources": [
@@ -232,9 +155,9 @@
       "reason": null
     },
     {
-      "id": "C-11",
+      "id": "C-08",
       "section": "Cálculo",
-      "statement": "El subsidio diario es el promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al inicio, dividido por 30.",
+      "statement": "El subsidio diario es el promedio de la remuneración neta, del subsidio SIL o de ambos, de los tres meses calendario más próximos al mes de inicio, dividido por 30.",
       "sources": [
         {
           "sourceId": "SRC-03",
@@ -258,9 +181,9 @@
       "reason": null
     },
     {
-      "id": "C-12",
+      "id": "C-09",
       "section": "Cálculo",
-      "statement": "Si faltan meses con remuneración o subsidio, se puede buscar hasta 6 meses hacia atrás; no se descartan los meses con ingresos parciales.",
+      "statement": "Si faltan meses con remuneración o subsidio, se puede buscar hasta 6 meses anteriores al mes de inicio; no se descartan los meses con ingresos parciales.",
       "sources": [
         {
           "sourceId": "SRC-03",
@@ -283,7 +206,7 @@
       "reason": null
     },
     {
-      "id": "C-13",
+      "id": "C-10",
       "section": "Cálculo",
       "statement": "No se consideran las remuneraciones ocasionales ni las que correspondan a períodos mayores a un mes.",
       "sources": [
@@ -303,7 +226,7 @@
       "reason": null
     },
     {
-      "id": "C-14",
+      "id": "C-11",
       "section": "Cálculo",
       "statement": "El subsidio de cesantía se exceptúa de la base de cálculo.",
       "sources": [
@@ -323,7 +246,7 @@
       "reason": null
     },
     {
-      "id": "C-15",
+      "id": "C-12",
       "section": "Cálculo",
       "statement": "El ejemplo con AFP Uno da ≈$23.386 por día y con AFP Provida ≈$23.106 por día, antes de AFC.",
       "sources": [
@@ -342,7 +265,7 @@
       "reason": null
     },
     {
-      "id": "C-16",
+      "id": "C-13",
       "section": "Contrato",
       "statement": "El subsidio se mantiene hasta el término de la licencia aunque el contrato de trabajo haya terminado.",
       "sources": [
@@ -361,9 +284,9 @@
       "reason": null
     },
     {
-      "id": "C-17",
+      "id": "C-14",
       "section": "Plazos",
-      "statement": "En Fonasa, la reposición se presenta ante la misma COMPIN dentro de 5 días hábiles desde la notificación de la resolución.",
+      "statement": "En Fonasa, la reposición se presenta ante la misma COMPIN dentro de 5 días hábiles; el cómputo empieza el día siguiente a la notificación.",
       "sources": [
         {
           "sourceId": "SRC-28",
@@ -373,7 +296,12 @@
         {
           "sourceId": "SRC-44",
           "quote": "Los plazos de días establecidos en esta ley son de días hábiles, entendiéndose que son inhábiles los días sábados, los domingos y los festivos.",
-          "semanticSupport": "La cita fija el carácter hábil de los días."
+          "semanticSupport": "La cita fija el carácter hábil."
+        },
+        {
+          "sourceId": "SRC-44",
+          "quote": "Los plazos se computarán desde el día siguiente a aquél en que se notifique o publique el acto de que se trate",
+          "semanticSupport": "La cita fija el cómputo desde el día siguiente a la notificación."
         },
         {
           "sourceId": "SRC-32",
@@ -391,14 +319,19 @@
       "reason": null
     },
     {
-      "id": "C-18",
+      "id": "C-15",
       "section": "Plazos",
-      "statement": "En Isapre, el reclamo se presenta ante la COMPIN del domicilio fijado en el contrato dentro de 15 días hábiles desde la recepción del pronunciamiento.",
+      "statement": "En Isapre, el reclamo se presenta ante la COMPIN correspondiente al domicilio fijado en el contrato de salud, dentro de 15 días hábiles desde la recepción del pronunciamiento.",
       "sources": [
         {
           "sourceId": "SRC-23",
+          "quote": "Es competente para conocer de estos reclamos la Compin correspondiente al domicilio que el cotizante haya fijado en el contrato.",
+          "semanticSupport": "La cita fija la competencia territorial."
+        },
+        {
+          "sourceId": "SRC-23",
           "quote": "El plazo para interponer estos reclamos, será de quince días hábiles contados desde la recepción del pronunciamiento de la ISAPRE",
-          "semanticSupport": "La cita fija el plazo de 15 días hábiles y el evento de recepción."
+          "semanticSupport": "La cita fija el plazo y el evento."
         },
         {
           "sourceId": "SRC-22",
@@ -416,7 +349,7 @@
       "reason": null
     },
     {
-      "id": "C-19",
+      "id": "C-16",
       "section": "Plazos",
       "statement": "Puede reclamar la persona trabajadora o sus cargas familiares; el empleador, si estima que la autorización es improcedente o excesiva.",
       "sources": [
@@ -436,9 +369,9 @@
       "reason": null
     },
     {
-      "id": "C-20",
+      "id": "C-17",
       "section": "Plazos",
-      "statement": "Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, procede reposición ante la misma COMPIN dentro de 5 días hábiles desde la notificación.",
+      "statement": "Si la COMPIN mantiene total o parcialmente el rechazo o la reducción, procede reposición ante la misma COMPIN dentro de 5 días hábiles; el cómputo empieza el día siguiente a la notificación.",
       "sources": [
         {
           "sourceId": "SRC-32",
@@ -449,6 +382,11 @@
           "sourceId": "SRC-44",
           "quote": "Los plazos de días establecidos en esta ley son de días hábiles",
           "semanticSupport": "La cita fija el carácter hábil."
+        },
+        {
+          "sourceId": "SRC-44",
+          "quote": "Los plazos se computarán desde el día siguiente a aquél en que se notifique o publique el acto de que se trate",
+          "semanticSupport": "La cita fija el cómputo desde el día siguiente."
         }
       ],
       "status": "proven",
@@ -461,7 +399,7 @@
       "reason": null
     },
     {
-      "id": "C-21",
+      "id": "C-18",
       "section": "Plazos",
       "statement": "La COMPIN debe resolver la reposición en no más de 30 días hábiles desde su presentación.",
       "sources": [
@@ -491,35 +429,20 @@
       "reason": null
     },
     {
-      "id": "C-22",
+      "id": "C-19",
       "section": "Plazos",
-      "statement": "La SUSESO no es una instancia de apelación; requiere agotar las reposiciones ante la COMPIN, que exista pronunciamiento y que todas las partes estén resueltas.",
+      "statement": "La SUSESO no es una instancia de apelación respecto de resoluciones de la COMPIN; requiere agotar las reposiciones, que exista pronunciamiento y que todas las reposiciones interpuestas estén resueltas; el plazo general es de 6 meses desde el término de cada licencia, por rechazo o reducción.",
       "sources": [
+        {
+          "sourceId": "SRC-02",
+          "quote": "la Superintendencia de Seguridad Social no constituye una instancia de apelación respecto de las resoluciones emitidas por las COMPIN",
+          "semanticSupport": "La cita niega la calidad de instancia de apelación respecto de resoluciones de la COMPIN."
+        },
         {
           "sourceId": "SRC-02",
           "quote": "es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo ante la COMPIN, es decir, debe existir un pronunciamiento de dichas entidades respecto de un recurso de reposición interpuesto por alguna de las partes, trabajador o trabajadora, empleador o ISAPRE y en caso que el recurso de reposición haya sido interpuesto por más de una parte, es necesario que se encuentren resueltos todos ellos",
           "semanticSupport": "La cita fija el agotamiento y la resolución de todas las reposiciones."
         },
-        {
-          "sourceId": "SRC-02",
-          "quote": "la Superintendencia de Seguridad Social no constituye una instancia de apelación respecto de las resoluciones emitidas por las COMPIN",
-          "semanticSupport": "La cita niega la calidad de instancia de apelación."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article",
-        "faq",
-        "wizard"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-23",
-      "section": "Plazos",
-      "statement": "El plazo general para reclamar ante la SUSESO es de 6 meses corridos desde el término de cada licencia.",
-      "sources": [
         {
           "sourceId": "SRC-01",
           "quote": "el plazo que tienen las personas trabajadoras del sector público y privado afiliadas a FONASA e Isapre para interponer reclamaciones ante la Superintendencia de Seguridad Social respecto de licencias médicas que fueron rechazadas o reducidas en el proceso de revisión efectuado por las COMPIN es de 6 meses, contados desde la fecha de término de la respectiva licencia",
@@ -536,39 +459,9 @@
       "reason": null
     },
     {
-      "id": "C-24",
+      "id": "C-20",
       "section": "Plazos",
-      "statement": "El cómputo de 6 meses no se aplica con gestiones útiles, caso fortuito o fuerza mayor, atraso de la COMPIN que impide reclamar, o pensión de invalidez con dictamen definitivo.",
-      "sources": [
-        {
-          "sourceId": "SRC-01",
-          "quote": "Excepcionalmente, el cómputo del plazo de seis meses indicado en el párrafo anterior no resultará aplicable cuando existan gestiones útiles que suspendan el plazo de prescripción, así como cuando se verifique la concurrencia de circunstancias constitutivas de caso fortuito o fuerza mayor.",
-          "semanticSupport": "La cita enumera las excepciones de gestión útil y fuerza mayor."
-        },
-        {
-          "sourceId": "SRC-01",
-          "quote": "Lo anterior incluye aquellas situaciones en que el trámite de una reclamación ante la COMPIN exceda del plazo establecido para su pronunciamiento, impidiendo efectuar el reclamo ante la Superintendencia en el plazo de 6 meses.",
-          "semanticSupport": "La cita incluye el atraso de la COMPIN."
-        },
-        {
-          "sourceId": "SRC-02",
-          "quote": "Las personas trabajadoras que sean beneficiarias de la pensión de invalidez, esto es que se encuentren con un dictamen definitivo y legalmente ejecutoriado, podrán reclamar ante la Superintendencia de Seguridad Social respecto de licencias médicas previas a la pensión de invalidez rechazadas o reducidas y no les será aplicable el plazo de 6 meses indicado precedentemente.",
-          "semanticSupport": "La cita añade la excepción de invalidez."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article",
-        "faq",
-        "wizard"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-25",
-      "section": "Plazos",
-      "statement": "El derecho a cobrar prescribe en 6 meses desde el término de cada licencia; en continuadas, por separado o desde la autorización posterior.",
+      "statement": "El derecho a impetrar el subsidio prescribe en 6 meses desde el término de cada licencia; en continuadas, por separado o desde la autorización posterior.",
       "sources": [
         {
           "sourceId": "SRC-09",
@@ -590,38 +483,14 @@
       "reason": null
     },
     {
-      "id": "C-26",
-      "section": "Plazos",
-      "statement": "Una gestión útil oportuna interrumpe la prescripción; el caso fortuito o la fuerza mayor acreditados impiden aplicarla.",
-      "sources": [
-        {
-          "sourceId": "SRC-06",
-          "quote": "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción, ya citado.",
-          "semanticSupport": "La cita fija la interrupción por gestión útil dentro de los 6 meses."
-        },
-        {
-          "sourceId": "SRC-06",
-          "quote": "Existen situaciones en que no procede aplicar la prescripción del derecho a cobro del respectivo subsidio, por la ocurrencia de un caso fortuito o fuerza mayor",
-          "semanticSupport": "La cita fija la excepción de fuerza mayor."
-        }
-      ],
-      "status": "proven",
-      "surface": [
-        "article",
-        "faq"
-      ],
-      "surfaceAction": "keep",
-      "reason": null
-    },
-    {
-      "id": "C-27",
+      "id": "C-21",
       "section": "Devolución",
-      "statement": "Si devuelven la licencia para completar datos, quien la tramitó debe completarla dentro del 2.º día hábil siguiente; los plazos del art. 25 del D.S. 3/1984 corren desde el reingreso.",
+      "statement": "La entidad completa los datos que obren en su poder; si no es posible, devuelve el formulario al empleador o al trabajador independiente para que lo complete dentro del 2.º día hábil siguiente; los plazos del art. 25 del D.S. 3/1984 corren desde el reingreso.",
       "sources": [
         {
           "sourceId": "SRC-19",
-          "quote": "se devolverá de inmediato el formulario al empleador o al trabajador independiente, para que lo complete dentro del 2° día hábil siguiente. En este caso, el cómputo de los plazos que establece el artículo 25 empezará a correr desde la fecha de reingreso de la licencia devuelta.",
-          "semanticSupport": "La cita fija el plazo y el reinicio del cómputo del art. 25 del D.S. 3."
+          "quote": "se examinará si en él se consignan todos los datos requeridos para su resolución, y se procederá a completar aquéllos omitidos que obren en su poder. De no ser esto último posible, se devolverá de inmediato el formulario al empleador o al trabajador independiente, para que lo complete dentro del 2° día hábil siguiente. En este caso, el cómputo de los plazos que establece el artículo 25 empezará a correr desde la fecha de reingreso de la licencia devuelta.",
+          "semanticSupport": "La cita distingue el completado de oficio y la devolución, y fija el plazo y el reinicio del cómputo."
         }
       ],
       "status": "proven",
@@ -633,21 +502,9 @@
       "reason": null
     },
     {
-      "id": "C-28",
+      "id": "C-22",
       "section": "Ámbito",
-      "statement": "Las reglas de cálculo de los independientes quedan fuera de este artículo.",
-      "sources": [],
-      "status": "out_of_scope",
-      "surface": [
-        "article"
-      ],
-      "surfaceAction": "keep",
-      "reason": "El artículo no modela la base de cálculo de independientes; se declara fuera de alcance."
-    },
-    {
-      "id": "C-29",
-      "section": "Ámbito",
-      "statement": "El artículo no cubre requisitos de acceso, tabla de pagadores, plazos de presentación o resolución inicial, AFC, mínimo, reliquidación, monto exacto, tope imponible de pensión y salud, sector público, maternidad ni accidentes del trabajo.",
+      "statement": "El artículo no cubre requisitos de acceso, tabla de pagadores, plazos de presentación o resolución inicial, AFC, mínimo, reliquidación, monto exacto, tope imponible de pensión y salud, sector público, independientes, maternidad ni accidentes del trabajo.",
       "sources": [],
       "status": "out_of_scope",
       "surface": [
@@ -657,7 +514,7 @@
       "reason": "Materias secundarias retiradas para mantener el foco en la intención de búsqueda."
     },
     {
-      "id": "C-30",
+      "id": "C-23",
       "section": "Checklist",
       "statement": "Lista editorial de documentos para reclamar.",
       "sources": [],
@@ -669,7 +526,7 @@
       "reason": "Lista editorial de preparación, no una regla normativa."
     },
     {
-      "id": "C-31",
+      "id": "C-24",
       "section": "Errores comunes",
       "statement": "Lista editorial de errores al reclamar.",
       "sources": [],
@@ -681,7 +538,7 @@
       "reason": "Lista editorial de errores, no una regla normativa."
     },
     {
-      "id": "C-32",
+      "id": "C-25",
       "section": "Ejemplo",
       "statement": "El ejemplo usa septiembre, octubre y noviembre de 2026, AFP Uno y Provida, las tasas 10%/7%/0,46%/1,45% y la tabla del SII para 2026.",
       "sources": [

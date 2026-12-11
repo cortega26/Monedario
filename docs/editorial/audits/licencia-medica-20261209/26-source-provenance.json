@@ -37,9 +37,8 @@
       "limitations": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita.",
       "discrepancies": "La nota 14 del Compendio acredita el 21-07-2026 para la modificación del Libro II; el Libro III no tiene la misma constancia en el extracto.",
       "claims": [
-        "C-23",
-        "C-24",
-        "C-25"
+        "C-19",
+        "C-20"
       ]
     },
     {
@@ -70,8 +69,7 @@
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-22",
-        "C-24"
+        "C-19"
       ]
     },
     {
@@ -116,8 +114,8 @@
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-11",
-        "C-12"
+        "C-08",
+        "C-09"
       ]
     },
     {
@@ -156,9 +154,7 @@
       "discrepancies": "",
       "claims": [
         "C-04",
-        "C-05",
-        "C-07",
-        "C-08"
+        "C-05"
       ]
     },
     {
@@ -203,38 +199,7 @@
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-10"
-      ]
-    },
-    {
-      "id": "SRC-06",
-      "issuer": "Superintendencia de Seguridad Social",
-      "instrument": "Compendio de Normas sobre Licencias Médicas, Subsidios por Incapacidad Laboral y Seguro SANNA",
-      "article": "Libro III, Título I, §9",
-      "url": "https://www.suseso.gob.cl/622/w3-propertyvalue-768480.html",
-      "publicationDate": null,
-      "publicationDateNote": "No acreditada por el extracto.",
-      "validity": {
-        "from": "indeterminate",
-        "to": null,
-        "status": "indeterminate",
-        "note": "La página del Compendio no acredita fecha de publicación o vigencia."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt",
-      "extracts": [
-        {
-          "quote": "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción, ya citado.",
-          "fragment": null,
-          "fileSha256": "ad9786f32a4a0c370307e592f2fca5ed538aec9eec857302f37d468db4cdd0e6",
-          "quoteSha256": "112771cba065d34c0b096cbada4fd6d83d267dfa6d6d5392e99ceded69c40221",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt"
-        }
-      ],
-      "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
-      "discrepancies": "",
-      "claims": [
-        "C-26"
+        "C-07"
       ]
     },
     {
@@ -265,8 +230,8 @@
       "limitations": "Fecha de cálculo del ejemplo.",
       "discrepancies": "",
       "claims": [
-        "C-15",
-        "C-32"
+        "C-12",
+        "C-25"
       ]
     },
     {
@@ -297,7 +262,7 @@
       "limitations": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006.",
       "discrepancies": "",
       "claims": [
-        "C-25"
+        "C-20"
       ]
     },
     {
@@ -328,7 +293,7 @@
       "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-13"
+        "C-10"
       ]
     },
     {
@@ -362,9 +327,7 @@
         "C-01",
         "C-02",
         "C-03",
-        "C-05",
-        "C-07",
-        "C-08"
+        "C-05"
       ]
     },
     {
@@ -395,7 +358,7 @@
       "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-16"
+        "C-13"
       ]
     },
     {
@@ -426,7 +389,7 @@
       "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-14"
+        "C-11"
       ]
     },
     {
@@ -457,7 +420,7 @@
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-27"
+        "C-21"
       ]
     },
     {
@@ -488,8 +451,8 @@
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-18",
-        "C-19"
+        "C-15",
+        "C-16"
       ]
     },
     {
@@ -520,45 +483,7 @@
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-18"
-      ]
-    },
-    {
-      "id": "SRC-25",
-      "issuer": "Superintendencia de Seguridad Social",
-      "instrument": "Dictamen N° 34.891 de 2016",
-      "article": "dictamen",
-      "url": "https://www.suseso.gob.cl/612/w3-article-34655.html",
-      "publicationDate": "2016-06-10",
-      "publicationDateNote": null,
-      "validity": {
-        "from": "2016-06-10",
-        "to": null,
-        "status": "proven",
-        "note": "Fecha del dictamen."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt",
-      "extracts": [
-        {
-          "quote": "se acoge la solicitud de la interesada, por lo que se instruye a esa Caja que efectúe un nuevo cálculo y reliquidación del subsidio por incapacidad laboral correspondiente a las licencias médicas",
-          "fragment": null,
-          "fileSha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23",
-          "quoteSha256": "ae3e46e8ee77399b43978a037ff02083de7141fd3830e9107dee652ea3428dea",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
-        },
-        {
-          "quote": "los diagnósticos por los cuales fueron emitidas las licencias médicas en comento, pertenecen a un mismo cuadro clínico",
-          "fragment": null,
-          "fileSha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23",
-          "quoteSha256": "fad0aad4a789953f91c6e71ea4575033a8396792afda52cdc7b5edaec78004d4",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
-        }
-      ],
-      "limitations": "Fecha del dictamen.",
-      "discrepancies": "",
-      "claims": [
-        "C-06"
+        "C-15"
       ]
     },
     {
@@ -603,8 +528,8 @@
       "limitations": "Fecha de publicación de la Ley 19.880 (BCN), 29-05-2003.",
       "discrepancies": "",
       "claims": [
-        "C-17",
-        "C-21"
+        "C-14",
+        "C-18"
       ]
     },
     {
@@ -640,9 +565,9 @@
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
+        "C-14",
         "C-17",
-        "C-20",
-        "C-21"
+        "C-18"
       ]
     },
     {
@@ -672,7 +597,7 @@
       "limitations": "El extracto corresponde a diciembre de 2026; la tabla de septiembre, octubre y noviembre tiene umbrales propios.",
       "discrepancies": "",
       "claims": [
-        "C-32"
+        "C-25"
       ]
     },
     {
@@ -708,8 +633,7 @@
       "limitations": "La guía no acredita fecha de publicación o vigencia en el extracto.",
       "discrepancies": "",
       "claims": [
-        "C-09",
-        "C-11"
+        "C-08"
       ]
     },
     {
@@ -729,9 +653,9 @@
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
       "claims": [
+        "C-14",
         "C-17",
-        "C-20",
-        "C-21"
+        "C-18"
       ],
       "extracts": [
         {
@@ -767,8 +691,8 @@
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-previsional-10.txt",
       "claims": [
-        "C-10",
-        "C-32"
+        "C-07",
+        "C-25"
       ],
       "extracts": [
         {
@@ -798,8 +722,8 @@
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/superdesalud-7.txt",
       "claims": [
-        "C-10",
-        "C-32"
+        "C-07",
+        "C-25"
       ],
       "extracts": [
         {
@@ -829,7 +753,7 @@
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-comisiones-2026.txt",
       "claims": [
-        "C-32"
+        "C-25"
       ],
       "extracts": [
         {
@@ -846,42 +770,6 @@
         }
       ],
       "limitations": "La página no acredita fecha de publicación o vigencia en el extracto.",
-      "discrepancies": ""
-    },
-    {
-      "id": "SRC-40",
-      "issuer": "Ministerio de Salud",
-      "instrument": "D.F.L. N° 1 de 2005",
-      "article": "artículo 149",
-      "url": "https://www.bcn.cl/leychile/navegar?idNorma=249177",
-      "publicationDate": "2006-04-24",
-      "publicationDateNote": null,
-      "validity": {
-        "from": "2006-04-24",
-        "to": null,
-        "status": "proven",
-        "note": "BCN: publicación del D.F.L. 1/2005 el 24-04-2006."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
-      "claims": [
-        "C-09"
-      ],
-      "extracts": [
-        {
-          "quote": "Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
-          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
-          "quoteSha256": "d629eadc337a429253afdea4e432c69d2f8f08b165b51457eec755f81f5241f7"
-        },
-        {
-          "quote": "Haber enterado al menos seis meses de cotizaciones continuas o discontinuas dentro del período de doce meses de afiliación a salud anterior al mes en que se inició la licencia",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
-          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
-          "quoteSha256": "b9f67be1770b0e109412ef995f064b1c0aab2a2ccc3e3e4b738269520b38a322"
-        }
-      ],
-      "limitations": "El extracto no incluye el requisito de contrato vigente; se usa solo para la cobertura de independientes.",
       "discrepancies": ""
     }
   ]
