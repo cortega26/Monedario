@@ -2,7 +2,7 @@
 
 - Run id: `20261210-2145-codex`
 - Slug: `licencia-medica-desde-que-dia-pagan`
-- Borrador auditado: `04-draft.md` en el commit `0208ef7c` (`0208ef7cac43a5737bfc4fd78833cb0babb47d75`), SHA-256 `de43f3d9cbbfb5a2feb5debb2e0a3f465d8e69366d368cb6f9b56c45cf5f6fab`
+- Borrador auditado: `04-draft.md` en el commit `564d5f0a` (`564d5f0a136b21beb4646524c6af5aa62c183277`), SHA-256 `fa775d36dc3cfe3de58ed15e1ce2bb9d6c2c9036542b01cbc39956bd6908ef41`
 - Fecha de auditoría: 2026-12-11
 - Auditor: MathAuditAgent (subagente)
 - Alcance: aritmética del texto mínimo actual (sin AFC desarrollada, sin mínimo legal, sin reliquidación, sin ejemplo 7+5 y sin las excepciones de los plazos de SUSESO/prescripción). **No** incluye la auditoría de compliance legal ni los gates editoriales.
@@ -90,24 +90,24 @@ La etiqueta “antes de AFC” se conserva en las líneas 95, 103 y 105 para del
 
 ```bash
 cd /tmp/monedario-fix-hosts
-git show 0208ef7c:artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md | sha256sum
+git show 564d5f0a:artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md | sha256sum
 ```
 
 Salida:
 
 ```text
-de43f3d9cbbfb5a2feb5debb2e0a3f465d8e69366d368cb6f9b56c45cf5f6fab  -
+fa775d36dc3cfe3de58ed15e1ce2bb9d6c2c9036542b01cbc39956bd6908ef41  -
 ```
 
-El archivo extraído para la auditoría es `/tmp/opencode/04-draft-0208ef7c.md`, con el mismo SHA-256 `de43f3d9…`. El `04-draft.md` del worktree también tiene ese hash (verificado con `sha256sum`), de modo que el PASS corresponde al texto efectivamente presente en el worktree.
+El archivo extraído para la auditoría es `/tmp/opencode/04-draft-564d5f0a.md`, con el mismo SHA-256 `fa775d36…`. El `04-draft.md` del worktree también tiene ese hash (verificado con `sha256sum`), de modo que el PASS corresponde al texto efectivamente presente en el worktree.
 
-La diferencia con el commit de la auditoría anterior (`b3a38567`) es solo de redacción:
+La diferencia con el commit de la auditoría anterior (`0208ef7c`) es solo de redacción (devengo, fórmula imputada, búsqueda, tabla Isapre, SUSESO, prescripción y devolución):
 
 ```bash
-git diff b3a38567 0208ef7c -- artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md
+git diff 0208ef7c 564d5f0a -- artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md
 ```
 
-Salida: dos hunks, uno en `description` (se retira “en Chile”) y otro en el título de la sección “Qué hacer si te rechazan o te reducen la licencia”. La sección del ejemplo y sus cifras no aparecen en el diff.
+Salida: 26 líneas sustituidas en 9 hunks, todas de redacción. `git diff 0208ef7c 564d5f0a --unified=0` no muestra cambios en las líneas del ejemplo ni en las cifras `660.320`, `701.590`, `742.860`, `652.400`, `693.175`, `733.950`, `23.386`, `23.106`, `10,46`, `11,45`, `17,46`, `18,45`, `7%`, `800.000`, `850.000` ni `900.000`. La sección del ejemplo (líneas 95–105) no aparece en el diff.
 
 ### 2.2 Script de evidencia
 
@@ -185,8 +185,8 @@ Provida tasa_total 0.1845
 
 ```bash
 cd /tmp/opencode
-grep -n "180" 04-draft-0208ef7c.md
-grep -nE '135[.,]2|90 UF|\$180|5\.400|mínimo|1/30|50%|reliquid|7 días|12 días|en vez de|interrumpe|caso fortuito|fuerza mayor|invalidez|inválidez|excepciones|suspenden' 04-draft-0208ef7c.md
+grep -n "180" 04-draft-564d5f0a.md
+grep -nE '135[.,]2|90 UF|\$180|5\.400|mínimo|1/30|50%|reliquid|7 días|12 días|en vez de|interrumpe|caso fortuito|fuerza mayor|invalidez|inválidez|excepciones|suspenden' 04-draft-564d5f0a.md
 ```
 
 Salida:
@@ -222,8 +222,8 @@ No quedan hallazgos bloqueantes. La materia de SUSESO/prescripción que permanec
 
 ## 4. Confirmación de no edición
 
-- **No se editó `04-draft.md`.** El artefacto auditado es el blob del commit `0208ef7c`, con SHA-256 `de43f3d9cbbfb5a2feb5debb2e0a3f465d8e69366d368cb6f9b56c45cf5f6fab`; se extrajo con `git show` a `/tmp/opencode/04-draft-0208ef7c.md` y se verificó su hash. El `04-draft.md` del worktree también tiene SHA-256 `de43f3d9…` y está limpio; no se escribió sobre él.
-- **Cambios posteriores a la auditoría anterior:** `git diff b3a38567 0208ef7c -- artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md` muestra solo dos hunks de redacción (descripción sin “en Chile” y título de sección “Qué hacer si te rechazan o te reducen la licencia”). Ninguno toca la sección del ejemplo ni las cifras; por eso el PASS se mantiene.
+- **No se editó `04-draft.md`.** El artefacto auditado es el blob del commit `564d5f0a`, con SHA-256 `fa775d36dc3cfe3de58ed15e1ce2bb9d6c2c9036542b01cbc39956bd6908ef41`; se extrajo con `git show` a `/tmp/opencode/04-draft-564d5f0a.md` y se verificó su hash. El `04-draft.md` del worktree también tiene SHA-256 `fa775d36…` y está limpio; no se escribió sobre él.
+- **Cambios posteriores a la auditoría anterior:** `git diff 0208ef7c 564d5f0a -- artifacts/editorial/licencia-medica-desde-que-dia-pagan/20261210-2145-codex/04-draft.md` muestra 26 líneas sustituidas en 9 hunks, todas de redacción (devengo, fórmula imputada, búsqueda, tabla Isapre, SUSESO, prescripción y devolución). Ninguno toca la sección del ejemplo ni las cifras; por eso el PASS se mantiene.
 - **No se editó `src/` ni `correcciones.json`.** No se ejecutaron comandos de escritura sobre el artículo vivo, el borrador ni el registro de correcciones. Solo se hicieron lecturas, `git show`, `grep`, `diff` y cálculos en memoria.
 - **El único archivo escrito por esta sesión es este informe:** `05-math-audit.md`.
 - No se modificaron los archivos de evidencia ni los snapshots de fuentes; la verificación `sha256sum -c SHA256SUMS.txt` confirma que los 24 archivos de `remediation8` conservan su hash.
