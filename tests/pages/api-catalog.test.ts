@@ -16,11 +16,14 @@ import { GET } from "@/pages/api/indicadores-hoy.json";
 
 const ROOT = process.cwd();
 const ORIGIN = new URL(SITE.website).origin;
+const HOME_PATH = "/";
 const CATALOG_PATH = "/.well-known/api-catalog";
 const OPENAPI_PATH = "/api/indicadores-hoy.openapi.json";
 const API_PATH = "/api/indicadores-hoy.json";
 const LINKSET_CONTENT_TYPE =
   'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
+const HOME_API_CATALOG_LINK =
+  `<${ORIGIN}${CATALOG_PATH}>; rel="api-catalog"; type="application/linkset+json"`;
 
 /** Únicas APIs verificadas como públicas y de solo lectura (RFC 9727, ADR-20261209). */
 const ALLOWED_PUBLIC_APIS: readonly string[] = [API_PATH];
@@ -53,7 +56,12 @@ const docPageText = readText("src/pages/como-usamos-los-datos.astro");
 
 // ── _headers: bloques por ruta ───────────────────────────────────────────────
 
-type HeaderBlock = { pattern: string; headers: Map<string, string> };
+type HeaderEntry = { name: string; value: string };
+type HeaderBlock = {
+  pattern: string;
+  headers: Map<string, string>;
+  entries: HeaderEntry[];
+};
 
 function parseHeaders(text: string): HeaderBlock[] {
   const blocks: HeaderBlock[] = [];
@@ -61,17 +69,21 @@ function parseHeaders(text: string): HeaderBlock[] {
   for (const line of text.split("\n")) {
     if (line.trim() === "" || line.trimStart().startsWith("#")) continue;
     if (!/^\s/.test(line)) {
-      current = { pattern: line.trim(), headers: new Map() };
+      current = {
+        pattern: line.trim(),
+        headers: new Map(),
+        entries: [],
+      };
       blocks.push(current);
       continue;
     }
     const trimmed = line.trim();
     if (!current || trimmed.startsWith("!")) continue;
     const idx = trimmed.indexOf(":");
-    current.headers.set(
-      trimmed.slice(0, idx).trim().toLowerCase(),
-      trimmed.slice(idx + 1).trim()
-    );
+    const name = trimmed.slice(0, idx).trim().toLowerCase();
+    const value = trimmed.slice(idx + 1).trim();
+    current.entries.push({ name, value });
+    current.headers.set(name, value);
   }
   return blocks;
 }
@@ -90,6 +102,20 @@ function headerBlocksFor(pathname: string): HeaderBlock[] {
   return parseHeaders(headersText).filter(block =>
     patternMatches(block.pattern, pathname)
   );
+}
+
+function headerValuesFor(
+  text: string,
+  pathname: string,
+  name: string
+): string[] {
+  return parseHeaders(text)
+    .filter(block => patternMatches(block.pattern, pathname))
+    .flatMap(block =>
+      block.entries
+        .filter(entry => entry.name === name.toLowerCase())
+        .map(entry => entry.value)
+    );
 }
 
 // ── Validación del catálogo (RFC 9727 Apéndice A.1 / RFC 9264) ───────────────
@@ -328,6 +354,64 @@ describe("catálogo /.well-known/api-catalog (RFC 9727)", () => {
 });
 
 describe("reglas _headers del catálogo", () => {
+  it("anuncia una sola vez el catálogo existente desde la regla exacta de inicio", () => {
+    const links = headerValuesFor(headersText, HOME_PATH, "link");
+    expect(links).toEqual([HOME_API_CATALOG_LINK]);
+
+    const match = /^<([^<>]+)>; rel="api-catalog"; type="application\/linkset\+json"$/.exec(
+      links[0]!
+    );
+    expect(match).not.toBeNull();
+    const target = new URL(match![1]!);
+    expect(target.protocol).toBe("https:");
+    expect(target.origin).toBe(ORIGIN);
+    expect(target.pathname).toBe(CATALOG_PATH);
+    expect(target.search).toBe("");
+    expect(target.hash).toBe("");
+    expect(
+      existsSync(path.join(ROOT, "public", target.pathname.slice(1)))
+    ).toBe(true);
+
+    const exact = headerBlocksFor(HOME_PATH).find(
+      block => block.pattern === HOME_PATH
+    );
+    expect(exact).toBeDefined();
+    expect(exact!.headers.get("link")).toBe(HOME_API_CATALOG_LINK);
+    expect(exact!.headers.get("cache-control")).toBe("public, max-age=300");
+  });
+
+  it("rechaza Link duplicado, inválido o ausente en la página de inicio", () => {
+    const rootRule = `# Homepage\n/\n  Cache-Control: public, max-age=300\n  Link: ${HOME_API_CATALOG_LINK}`;
+    const duplicate = headersText.replace(
+      rootRule,
+      `${rootRule}\n  Link: ${HOME_API_CATALOG_LINK}`
+    );
+    expect(headerValuesFor(duplicate, HOME_PATH, "link")).not.toEqual([
+      HOME_API_CATALOG_LINK,
+    ]);
+
+    const invalidTarget = headersText.replace(
+      HOME_API_CATALOG_LINK,
+      `<https://example.com${CATALOG_PATH}>; rel="api-catalog"; type="application/linkset+json"`
+    );
+    expect(headerValuesFor(invalidTarget, HOME_PATH, "link")).not.toEqual([
+      HOME_API_CATALOG_LINK,
+    ]);
+
+    const invalidPath = headersText.replace(
+      HOME_API_CATALOG_LINK,
+      `<${ORIGIN}/api/no-existe.json>; rel="api-catalog"; type="application/linkset+json"`
+    );
+    expect(headerValuesFor(invalidPath, HOME_PATH, "link")).not.toEqual([
+      HOME_API_CATALOG_LINK,
+    ]);
+
+    const missing = headersText.replace(`  Link: ${HOME_API_CATALOG_LINK}\n`, "");
+    expect(headerValuesFor(missing, HOME_PATH, "link")).not.toEqual([
+      HOME_API_CATALOG_LINK,
+    ]);
+  });
+
   it("fija Content-Type RFC 9264 con perfil RFC 9727, Link api-catalog y caché acotada", () => {
     const blocks = headerBlocksFor(CATALOG_PATH);
     const exact = blocks.find(block => block.pattern === CATALOG_PATH);
@@ -345,6 +429,7 @@ describe("reglas _headers del catálogo", () => {
 
   it("ninguna otra regla coincidente redefine Content-Type, Cache-Control ni Link", () => {
     const expected: [string, string[]][] = [
+      [HOME_PATH, ["link"]],
       [CATALOG_PATH, ["content-type", "cache-control", "link"]],
       [OPENAPI_PATH, ["content-type", "cache-control"]],
     ];
@@ -355,7 +440,7 @@ describe("reglas _headers del catálogo", () => {
         expect(setters.map(block => block.pattern)).toEqual([pathname]);
       }
     }
-    // El Link api-catalog solo se anuncia en el propio catálogo.
+    // La descripción OpenAPI no duplica el descubrimiento del catálogo.
     expect(
       headerBlocksFor(OPENAPI_PATH).some(block => block.headers.has("link"))
     ).toBe(false);

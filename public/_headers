@@ -133,3 +133,4 @@
 # Homepage
 /
   Cache-Control: public, max-age=300
+  Link: <https://monedario.cl/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"
