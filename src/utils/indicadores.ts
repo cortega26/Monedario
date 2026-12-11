@@ -21,6 +21,8 @@ export interface Indicadores {
   fecha: EconomicParameters["lastUpdated"];
   source: EconomicParameters["source"];
   telemetryFlag: EconomicTelemetryFlag;
+  /** Provider recorded for the published UTM; undefined when the snapshot does not record it. */
+  utmProvider?: "BCCh" | "SII";
   prev?: {
     uf?: EconomicPrevEntry;
     utm?: EconomicPrevEntry;
@@ -59,6 +61,9 @@ export async function getIndicadoresWith(
     fecha: parameters.lastUpdated,
     source: parameters.source,
     telemetryFlag,
+    ...(parameters.provenance?.utm
+      ? { utmProvider: parameters.provenance.utm.primarySource }
+      : {}),
     ...(parameters.prev ? { prev: parameters.prev } : {}),
   };
 }
