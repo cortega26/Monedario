@@ -541,6 +541,6 @@ export const LICENCIA_MEDICA_CLAIMS = [
   },
 ] as const satisfies readonly LicenciaMedicaClaim[];
 
-// Modelo normativo completo de la fase 1. Las superficies se proyectan desde
-// `LICENCIA_MEDICA_MODEL`; la guarda parametrizada valida esa proyección.
-export * from "./licenciaMedicaModel";
+// Registro canónico cerrado de la fase 1. Las superficies se proyectan desde
+// `LICENCIA_MEDICA_CLOSED_CLAIMS`; la matriz y la guarda validan esa lista.
+export * from "./licenciaMedicaClosedModel";
