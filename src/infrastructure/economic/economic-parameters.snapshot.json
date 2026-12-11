@@ -1,10 +1,10 @@
 {
-  "uf": 41488.14,
+  "uf": 41517.96,
   "utm": 72802,
   "uta": 834504,
   "ipc": 0.6,
   "tmc": 3.49,
-  "dolar": 1035.9,
+  "dolar": 1029.09,
   "imm": 553553,
   "immEffectiveDate": "2026-05-01",
   "afcTopes": {
@@ -14,40 +14,50 @@
     "pensionAndHealthMonthlyTaxableCapUf": 90
   },
   "indicatorUpdatedAt": {
-    "uf": "2026-12-07",
+    "uf": "2026-12-11",
     "utm": "2026-12-01",
     "uta": "2025-12-01",
     "ipc": "2026-11-01",
-    "dolar": "2026-12-07"
+    "dolar": "2026-12-11"
   },
-  "lastUpdated": "2026-12-07",
-  "capturedAt": "2026-12-07T14:15:16.215Z",
+  "lastUpdated": "2026-12-11",
+  "capturedAt": "2026-12-11T18:15:22.116Z",
   "source": "snapshot.carry-forward",
   "provenance": {
     "utm": {
-      "primarySource": "SII",
-      "sourceUrl": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M",
       "status": "primary",
-      "verifiedAt": "2026-12-07T14:15:16.215Z"
+      "verifiedAt": "2026-12-11T18:15:22.116Z"
     },
     "uta": {
       "status": "primary",
       "referenceYear": 2025,
       "referenceDate": "2025-12-01"
+    },
+    "uf": {
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UFF.PRE.Z.D",
+      "status": "primary"
+    },
+    "dolar": {
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.TCO.PRE.Z.D",
+      "status": "primary"
     }
   },
   "prev": {
     "uf": {
-      "valor": 41481.24,
-      "fecha": "2026-12-06"
+      "valor": 41509.95,
+      "fecha": "2026-12-10"
     },
     "utm": {
       "valor": 72440,
       "fecha": "2026-11-01"
     },
     "dolar": {
-      "valor": 1026.1,
-      "fecha": "2026-12-04"
+      "valor": 1024.18,
+      "fecha": "2026-12-10"
     }
   }
 }

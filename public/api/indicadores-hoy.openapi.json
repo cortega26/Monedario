@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de indicadores de Monedario",
+    "version": "1.0.0",
+    "summary": "Indicadores económicos de Chile (UF, UTM y dólar observado) en formato de presentación.",
+    "description": "Descripción del endpoint público de solo lectura `GET /api/indicadores-hoy.json`. El campo `info.version` identifica la revisión de este documento; no es una promesa de versionado de la API. La respuesta es un archivo estático generado al construir el sitio con el snapshot económico vigente en ese momento: no se calcula por solicitud. Los valores son cadenas de presentación en formato es-CL (no números) y son informativos: no constituyen asesoría financiera personalizada. No se declara SLA, límite de tasa ni autenticación. La documentación para personas está en https://monedario.cl/como-usamos-los-datos/#api-indicadores-hoy."
+  },
+  "servers": [
+    {
+      "url": "https://monedario.cl"
+    }
+  ],
+  "externalDocs": {
+    "description": "Documentación de la API y fuentes de los datos",
+    "url": "https://monedario.cl/como-usamos-los-datos/#api-indicadores-hoy"
+  },
+  "paths": {
+    "/api/indicadores-hoy.json": {
+      "get": {
+        "operationId": "getIndicadoresHoy",
+        "summary": "Obtener los indicadores vigentes en el snapshot del sitio",
+        "description": "Devuelve UF, UTM y, cuando está disponible, dólar observado. No acepta parámetros.",
+        "responses": {
+          "200": {
+            "description": "Indicadores en formato de presentación.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicadoresHoy"
+                },
+                "example": {
+                  "generatedAt": "2026-01-15T12:00:00.000Z",
+                  "source": "snapshot",
+                  "indicators": {
+                    "uf": {
+                      "label": "UF · 15 ENE",
+                      "value": "$12.345,67",
+                      "title": "Banco Central de Chile — UF al 15/01/2026",
+                      "delta": {
+                        "text": "▲ 0,02% vs. 14 ENE",
+                        "direction": "up"
+                      }
+                    },
+                    "utm": {
+                      "label": "UTM · ENE",
+                      "value": "$12.345",
+                      "title": "Banco Central de Chile — UTM ENE",
+                      "delta": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "IndicadoresHoy": {
+        "type": "object",
+        "required": ["generatedAt", "source", "indicators"],
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Instante UTC (ISO 8601) en que se generó el archivo, es decir, al construir el sitio. No es la fecha de observación de los valores ni el momento de la solicitud."
+          },
+          "source": {
+            "type": "string",
+            "enum": ["live", "snapshot", "fallback"],
+            "description": "Origen de los valores usados al generar el archivo. `snapshot`: snapshot económico del sitio (caso habitual). `live`: consulta directa a mindicador.cl durante la construcción. `fallback`: valores de referencia internos y aproximados; en ese caso cada `title` pasa a ser `Valor de referencia aproximado`."
+          },
+          "indicators": {
+            "type": "object",
+            "required": ["uf", "utm"],
+            "properties": {
+              "uf": {
+                "$ref": "#/components/schemas/Indicator"
+              },
+              "utm": {
+                "$ref": "#/components/schemas/Indicator"
+              },
+              "dolar": {
+                "$ref": "#/components/schemas/Indicator",
+                "description": "Dólar observado. Propiedad opcional: se omite cuando el snapshot no incluye el valor."
+              }
+            }
+          }
+        }
+      },
+      "Indicator": {
+        "type": "object",
+        "required": ["label", "value", "title", "delta"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Etiqueta de presentación en español con la fecha de referencia abreviada y sin año (por ejemplo `UF · 15 ENE`). No es un campo de fecha procesable por máquina."
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^\\$\\d{1,3}(\\.\\d{3})*(,\\d+)?$",
+            "description": "Valor en pesos chilenos formateado para es-CL (separador de miles `.` y decimal `,`). UF y dólar con 2 decimales; UTM redondeada a pesos enteros. Es texto de presentación, no un número."
+          },
+          "title": {
+            "type": "string",
+            "description": "Texto de atribución en español con el organismo del que proviene el valor y la fecha de referencia, o `Valor de referencia aproximado` cuando `source` es `fallback`. El organismo de la UTM es el proveedor efectivo registrado en el snapshot."
+          },
+          "delta": {
+            "$ref": "#/components/schemas/Delta"
+          }
+        }
+      },
+      "Delta": {
+        "type": ["object", "null"],
+        "description": "Variación porcentual respecto del valor previo registrado en el snapshot. Es `null` cuando no hay valor previo.",
+        "required": ["text", "direction"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Texto de presentación con flecha, porcentaje y referencia de fecha previa (por ejemplo `▲ 0,02% vs. 14 ENE`)."
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["up", "down"],
+            "description": "`up` si el valor actual es mayor o igual que el previo; `down` si es menor."
+          }
+        }
+      }
+    }
+  }
+}

@@ -108,6 +108,15 @@ const webPageSchema = {
     <!-- Cadena de datos -->
     <section class="border-b border-border py-8">
       <h2 class="mb-4 text-xl font-bold">De dónde vienen los datos</h2>
+      <p class="mb-5 max-w-2xl text-sm leading-relaxed text-secondary">
+        La UF, el dólar observado y la UTM se publican solo desde el Banco
+        Central de Chile, y el IPC desde el INE. Solo el IPC tiene un respaldo:{" "}
+        <strong class="text-foreground">mindicador.cl</strong>, un agregador
+        público independiente que no es un organismo oficial (y la única fuente
+        de la TMC). Si el Banco Central falla, no se recurre a otra fuente: se
+        mantiene el último valor publicado de origen Banco Central o no se
+        publica.
+      </p>
 
       <div class="max-w-2xl space-y-6">
         <div class="rounded-xl border border-border p-5">
@@ -117,18 +126,14 @@ const webPageSchema = {
             Chile. La UF se recalcula diariamente a partir del IPC del mes
             anterior y la publica el BCCh.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de
-            <a
-              href="https://mindicador.cl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-accent underline underline-offset-2 hover:opacity-80"
-            >
-              mindicador.cl
-            </a>
-            (agregador público de indicadores del BCCh y el SII), vía un proceso
-            automático que corre diariamente.
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la Base de Datos Estadísticos (BDE) del
+            BCCh, serie
+            <code class="text-accent">F073.UFF.PRE.Z.D</code>.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> ninguna otra
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh) con su fecha original.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria (el
             valor cambia cada día hábil).
@@ -138,11 +143,19 @@ const webPageSchema = {
         <div class="rounded-xl border border-border p-5">
           <p class="mb-2 font-semibold">UTM (Unidad Tributaria Mensual)</p>
           <p class="text-sm leading-relaxed text-secondary">
-            <strong class="text-foreground">Origen:</strong> SII — Servicio de
-            Impuestos Internos. La UTM se reajusta mensualmente por inflación.
+            <strong class="text-foreground">Origen:</strong> la UTM la fija el
+            SII y se reajusta mensualmente por inflación; la publicamos desde la
+            serie oficial del Banco Central de Chile.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la BDE del BCCh, serie
+            <code class="text-accent">F073.UTR.PRE.Z.M</code>.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> no usamos otra
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh), con su fecha original. El snapshot registra el
+            proveedor y si el valor es nuevo o arrastrado; una observación de un
+            mes anterior nunca se presenta como vigente.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual (primer
             día de cada mes).
@@ -157,8 +170,11 @@ const webPageSchema = {
             <strong class="text-foreground">Origen:</strong> INE — Instituto
             Nacional de Estadísticas de Chile.
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong> leyendo
+            la cifra de variación mensual que el INE publica en su página del
+            Índice de Precios al Consumidor.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> mindicador.cl.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> mensual. El IPC
             que mostramos es la
@@ -173,8 +189,13 @@ const webPageSchema = {
             Chile (tipo de cambio representativo de las transacciones del día
             anterior).
             <br />
-            <strong class="text-foreground">Cómo la obtenemos:</strong> a través
-            de mindicador.cl.
+            <strong class="text-foreground">Cómo la obtenemos:</strong>{" "}
+            directamente desde la API de la BDE del BCCh, serie
+            <code class="text-accent">F073.TCO.PRE.Z.D</code>.
+            <br />
+            <strong class="text-foreground">Respaldo:</strong> ninguna otra
+            fuente: si el BCCh no responde se mantiene el último valor publicado
+            (de origen BCCh) con su fecha original.
             <br />
             <strong class="text-foreground">Frecuencia:</strong> diaria.
           </p>
@@ -193,6 +214,24 @@ const webPageSchema = {
             valor manualmente junto con la fecha de vigencia.
           </p>
         </div>
+
+        <div class="rounded-xl border border-border p-5">
+          <p class="mb-2 font-semibold">TMC y UTA</p>
+          <p class="text-sm leading-relaxed text-secondary">
+            <strong class="text-foreground">
+              TMC (Tasa Máxima Convencional):
+            </strong>{" "}
+            la obtenemos solo desde mindicador.cl, sin respaldo oficial
+            automatizado; si falta, el sitio usa un valor de referencia interno.
+            <br />
+            <strong class="text-foreground">
+              UTA (Unidad Tributaria Anual):
+            </strong>{" "}
+            se calcula como la UTM de diciembre del año anterior multiplicada
+            por 12 (UTM del BCCh; si no está, el UTA ya publicado para ese año);
+            si no hay dato, se aproxima con la UTM vigente.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -200,27 +239,32 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Cómo circulan los datos</h2>
       <div class="max-w-2xl space-y-4">
         <p class="text-sm leading-relaxed text-secondary">
-          Usamos un proceso automático (Worker de Cloudflare) que consulta
-          mindicador.cl diariamente y guarda los valores en un archivo de
-          snapshot. Las calculadoras y conversores del sitio leen ese snapshot
-          al generarse, de modo que siempre muestran el valor vigente al momento
-          de la última actualización del snapshot — no hay una llamada externa
-          en cada visita.
+          Usamos un proceso automático (Worker de Cloudflare) que se ejecuta
+          tres veces al día, consulta las fuentes y guarda los valores en un
+          archivo de snapshot. Las calculadoras y conversores del sitio leen ese
+          snapshot al generarse, de modo que siempre muestran el valor vigente
+          al momento de la última actualización del snapshot — no hay una
+          llamada externa en cada visita.
         </p>
 
         <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-secondary">
           <li>
-            <strong class="text-foreground">Banco Central / INE / SII</strong>{" "}
-            publican los valores oficiales.
-          </li>
-          <li>
-            <strong class="text-foreground">mindicador.cl</strong> los agrega y
-            los expone vía API pública.
+            <strong class="text-foreground">Banco Central e INE</strong>{" "}
+            publican los valores oficiales (UF, dólar observado y UTM el
+            primero; IPC el segundo).
           </li>
           <li>
             <strong class="text-foreground">Worker de Cloudflare</strong>{" "}
-            consulta la API diariamente, valida los valores (rechaza cambios
-            implausibles), y actualiza el snapshot.
+            consulta directamente esas fuentes oficiales. Solo para el IPC
+            recurre a mindicador.cl como respaldo; para la UF, el dólar y la UTM
+            no usa respaldo externo (mantiene el último valor de origen BCCh o
+            no publica). mindicador.cl es además la única fuente de la TMC.
+          </li>
+          <li>
+            <strong class="text-foreground">Validación:</strong> si la UF, la
+            UTM o el dólar cambian de forma implausible respecto del snapshot
+            anterior, el Worker se niega a publicar el valor nuevo para
+            protegerse de errores de lectura de la fuente.
           </li>
           <li>
             <strong class="text-foreground">Calculadoras y páginas</strong> de
@@ -236,21 +280,286 @@ const webPageSchema = {
       <h2 class="mb-4 text-xl font-bold">Qué pasa cuando la fuente falla</h2>
       <div class="max-w-2xl space-y-3 text-sm leading-relaxed text-secondary">
         <p>
-          Si mindicador.cl no responde, el Worker no actualiza el snapshot pero
-          tampoco lo borra. Las páginas siguen mostrando el último valor
-          verificado junto con su fecha: así el usuario sabe exactamente cuán
-          reciente es el dato.
+          Si el Banco Central no responde, el Worker mantiene el último valor
+          publicado de la UF, el dólar o la UTM con su fecha original; si no
+          existe un valor previo de origen Banco Central (por ejemplo, durante
+          la transición desde la fuente anterior), rechaza la actualización y
+          deja intacto lo ya publicado, en lugar de recurrir a otra fuente. Para
+          el IPC usa mindicador.cl solo para ese indicador. Si mindicador.cl
+          tampoco responde, arrastra del último snapshot los valores restantes,
+          junto con su fecha original: así el usuario sabe exactamente cuán
+          reciente es cada dato.
+        </p>
+        <p>
+          Si el valor nuevo es implausible, no se publica y el snapshot anterior
+          sigue vigente con su fecha. El Worker nunca borra el snapshot.
         </p>
         <p>
           Si el snapshot tampoco está disponible, el sitio usa valores de
           referencia internos (fallback) e indica explícitamente que son
           aproximados. No inventamos valores actuales.
         </p>
+      </div>
+    </section>
+
+    <!-- Condiciones de uso y atribución de las fuentes (verificadas 2026-12-09) -->
+    <section id="fuentes-condiciones" class="border-b border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">
+        Condiciones de uso y atribución de las fuentes
+      </h2>
+      <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-secondary">
         <p>
-          Los cambios implausibles (una UF que sube 5% en un día, por ejemplo)
-          son rechazados automáticamente para protegerse de errores de parseo
-          upstream.
+          Revisamos las condiciones publicadas por cada fuente el 9 de diciembre
+          de 2026. Este resumen no reemplaza los textos originales ni constituye
+          asesoría legal: si vas a reutilizar estos datos, consulta las
+          condiciones de cada fuente.
         </p>
+        <ul class="list-disc space-y-3 pl-5">
+          <li>
+            <strong class="text-foreground">
+              Banco Central de Chile (UF, dólar observado y UTM).
+            </strong>{" "}
+            Los
+            <a
+              href="https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              términos de la API de la BDE
+            </a>
+            permiten consultar, reproducir, difundir, publicar o adaptar la
+            información mencionando siempre que es propiedad del Banco; en una
+            adaptación debe señalarse que la información de origen pertenece al
+            Banco y que la adaptación es propiedad y responsabilidad exclusiva
+            de quien la realiza. Fuente: Banco Central de Chile (propiedad del
+            Banco). Monedario formatea los valores y calcula las variaciones, y
+            es el único responsable de esa presentación.
+          </li>
+          <li>
+            <strong class="text-foreground">
+              SII (fija la UTM; no es nuestra fuente).
+            </strong>{" "}
+            Las
+            <a
+              href="https://www.sii.cl/sobre_el_sii/terminos_sitio_web.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              condiciones de uso del sitio del SII
+            </a>
+            limitan el uso a fines personales y no comerciales y prohíben ceder,
+            circular, retransmitir o distribuir la información. Por eso no
+            tomamos ni republicamos datos de su sitio: la UTM se publica desde
+            el Banco Central.
+          </li>
+          <li>
+            <strong class="text-foreground">INE (IPC).</strong> El INE publica
+            su contenido bajo la licencia
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              Creative Commons Reconocimiento-CompartirIgual 4.0
+            </a>
+            (
+            <a
+              href="https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              términos del INE
+            </a>
+            ): exige reconocer la autoría, enlazar la licencia e indicar los
+            cambios, y difundir las adaptaciones bajo la misma licencia. Fuente:
+            INE, Índice de Precios al Consumidor.
+          </li>
+          <li>
+            <strong class="text-foreground">
+              mindicador.cl (respaldo del IPC y TMC).
+            </strong>{" "}
+            No encontramos condiciones de uso publicadas y el sitio no estuvo
+            accesible durante la revisión, por lo que no afirmamos ninguna
+            licencia sobre sus datos. Los valores originales provienen de los
+            organismos oficiales indicados arriba.
+          </li>
+          <li>
+            <strong class="text-foreground">IMM.</strong> Es un valor
+            establecido por ley; se cita la norma que lo fija.
+          </li>
+        </ul>
+        <p>
+          El texto editorial de Monedario se publica bajo
+          <a
+            href="https://creativecommons.org/licenses/by-nc/4.0/deed.es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline underline-offset-2 hover:opacity-80"
+          >
+            CC BY-NC 4.0
+          </a>
+          ; esa licencia no se extiende a los datos de las fuentes oficiales,
+          que se rigen por sus propias condiciones.
+        </p>
+      </div>
+    </section>
+
+    <!-- API pública de solo lectura (RFC 9727 / OpenAPI) -->
+    <section id="api-indicadores-hoy" class="border-b border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">
+        API pública de indicadores (solo lectura)
+      </h2>
+      <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-secondary">
+        <p>
+          Los mismos indicadores que muestra el sitio están disponibles como
+          JSON, sin autenticación y sin parámetros:
+        </p>
+        <p>
+          <code class="text-accent">
+            GET https://monedario.cl/api/indicadores-hoy.json
+          </code>
+        </p>
+        <p>Para clientes automatizados:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            Catálogo de APIs (RFC 9727):
+            <code class="text-accent">
+              https://monedario.cl/.well-known/api-catalog
+            </code>
+          </li>
+          <li>
+            Descripción OpenAPI 3.1:
+            <code class="text-accent">
+              https://monedario.cl/api/indicadores-hoy.openapi.json
+            </code>
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Estructura de la respuesta
+        </h3>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            <code class="text-accent">generatedAt</code>: instante UTC en que se
+            generó el archivo, es decir, al construir el sitio. No es la fecha
+            de observación de los valores ni el momento de tu solicitud.
+          </li>
+          <li>
+            <code class="text-accent">source</code>:
+            <code class="text-accent">snapshot</code> (snapshot económico del
+            sitio, caso habitual), <code class="text-accent">live</code>
+            (consulta directa durante la construcción) o
+            <code class="text-accent">fallback</code> (valores de referencia
+            internos y aproximados; los títulos pasan a decir «Valor de
+            referencia aproximado»).
+          </li>
+          <li>
+            <code class="text-accent">indicators.uf</code>,
+            <code class="text-accent">indicators.utm</code> y, solo si el
+            snapshot lo incluye,{" "}
+            <code class="text-accent">indicators.dolar</code>. Cada indicador
+            trae <code class="text-accent">label</code>,
+            <code class="text-accent">value</code>,
+            <code class="text-accent">title</code> y
+            <code class="text-accent">delta</code>.
+          </li>
+          <li>
+            <code class="text-accent">value</code> es texto de presentación en
+            formato es-CL (por ejemplo, separador de miles «.» y decimal «,»),
+            no un número. La UF y el dólar llevan 2 decimales; la UTM se
+            redondea a pesos enteros.
+          </li>
+          <li>
+            <code class="text-accent">label</code> y
+            <code class="text-accent">title</code> están en español. La fecha de
+            referencia del <code class="text-accent">label</code> va abreviada y
+            sin año; la API no entrega una fecha de observación procesable por
+            máquina.
+          </li>
+          <li>
+            <code class="text-accent">delta</code> es
+            <code class="text-accent">null</code> cuando el snapshot no tiene un
+            valor previo; si existe, trae
+            <code class="text-accent">text</code> y
+            <code class="text-accent">direction</code>(
+            <code class="text-accent">up</code> si el valor actual es mayor o
+            igual que el previo, <code class="text-accent">down</code> si es
+            menor).
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Ejemplo ilustrativo
+        </h3>
+        <p>
+          Los valores de este ejemplo son inventados y solo muestran la forma de
+          la respuesta; no son valores vigentes.
+        </p>
+        <pre
+          class="overflow-x-auto rounded-xl border border-border p-4 text-xs"
+          tabindex="0"
+        ><code>{`{
+  "generatedAt": "2026-01-15T12:00:00.000Z",
+  "source": "snapshot",
+  "indicators": {
+    "uf": {
+      "label": "UF · 15 ENE",
+      "value": "$12.345,67",
+      "title": "Banco Central de Chile — UF al 15/01/2026",
+      "delta": { "text": "▲ 0,02% vs. 14 ENE", "direction": "up" }
+    },
+    "utm": {
+      "label": "UTM · ENE",
+      "value": "$12.345",
+      "title": "Banco Central de Chile — UTM ENE",
+      "delta": null
+    }
+  }
+}`}</code></pre>
+
+        <h3 class="pt-2 text-base font-semibold text-foreground">
+          Fuentes, vigencia y límites
+        </h3>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            Los títulos de cada indicador nombran el organismo oficial que
+            publica el dato (Banco Central de Chile para la UF y el dólar
+            observado). El de la UTM nombra el proveedor efectivo registrado en
+            el snapshot: el Banco Central de Chile, o «SII» solo mientras el
+            snapshot conserve un valor anterior obtenido del SII.
+          </li>
+          <li>
+            El archivo se regenera al publicar el sitio. Entre una publicación y
+            otra puede quedar por detrás de la fuente oficial, y
+            <code class="text-accent">generatedAt</code> no prueba que los
+            valores estén al día. Contrasta siempre con la fuente oficial antes
+            de usarlos en un cálculo que importe.
+          </li>
+          <li>
+            No ofrecemos garantía de disponibilidad ni declaramos un límite de
+            solicitudes. El endpoint no emite cabeceras CORS, por lo que no está
+            pensado para leerse desde el navegador de otros sitios.
+          </li>
+          <li>
+            La información es referencial y educativa; no constituye asesoría
+            financiera, tributaria ni legal personalizada. Los datos pertenecen
+            a los organismos oficiales de origen y su reutilización se rige por
+            las condiciones de cada uno (ver
+            <a
+              href="#fuentes-condiciones"
+              class="text-accent underline underline-offset-2 hover:opacity-80"
+            >
+              Condiciones de uso y atribución de las fuentes
+            </a>
+            ); la licencia CC BY-NC 4.0 del texto editorial no otorga una
+            licencia sobre esos datos. Si reutilizas valores de esta API, cita
+            la fuente que indica cada <code class="text-accent">title</code>.
+          </li>
+        </ul>
       </div>
     </section>
 

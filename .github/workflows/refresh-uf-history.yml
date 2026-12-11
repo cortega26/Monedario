@@ -103,34 +103,15 @@ jobs:
         id: advance
         # Un ingestor que devuelve la misma serie sale con código 0, no produce
         # diff y cerraría su propio issue como verde. Esta aserción lo convierte
-        # en rojo — pero midiendo el horizonte, no un avance semanal estricto:
-        # la UF se publica ~14 días por anticipación, así que una serie que ya
-        # está por delante de hoy + 10 días no tiene por qué moverse cada
-        # semana (falso positivo del 2026-11-16: serie hasta 2026-12-09).
-        # El rojo real es que el final de la serie se quede corto, señal de que
-        # el emisor dejó de publicar o la ingesta se rompió.
+        # en rojo midiendo el horizonte de publicación del BCCh, no un avance
+        # semanal ni un "hoy + N días" fijo: la UF se publica hasta el día 9 del
+        # mes siguiente tras el IPC del INE (~día 8), así que la anticipación
+        # real va de ~31 a ~1 día (falsos rojos del 2026-12-01 y 2026-12-08 con
+        # la serie en su máximo publicable, 2026-12-09). Regla y casos en
+        # scripts/lib/uf-publication-horizon.mjs (ADR-20261209).
         env:
           BEFORE: ${{ steps.baseline.outputs.before }}
-          UF_MIN_HORIZON_DAYS: ${{ vars.UF_MIN_HORIZON_DAYS || '10' }}
-        run: |
-          set -euo pipefail
-          AFTER=$(node -e "const s=require('./src/data/economic-history/uf-historico.json');process.stdout.write(String((s.serie??[]).at(-1)?.fecha??''))")
-          echo "Serie nueva termina en: ${AFTER:-<vacío>}"
-          if [ -z "$AFTER" ]; then
-            echo "::error::La serie ingerida no tiene última fecha."
-            exit 1
-          fi
-          if [ -n "$BEFORE" ] && [[ "$AFTER" < "$BEFORE" ]]; then
-            echo "::error::La serie retrocedió (antes ${BEFORE}, ahora ${AFTER}). Revisar la ingesta antes de mergear."
-            exit 1
-          fi
-          HORIZON="$(date -u -d "+${UF_MIN_HORIZON_DAYS} days" +%F)"
-          echo "Horizonte mínimo requerido: ${HORIZON} (hoy + ${UF_MIN_HORIZON_DAYS} días)"
-          if [[ "$AFTER" < "$HORIZON" ]]; then
-            echo "::error::La serie UF termina en ${AFTER}, por detrás del horizonte ${HORIZON}. El emisor no publicó días nuevos o la ingesta está rota."
-            exit 1
-          fi
-          echo "OK: la serie cubre el horizonte de publicación."
+        run: node scripts/check-uf-series-horizon.mjs --before "$BEFORE"
 
       - name: "🕰️ Economic snapshot freshness (before the PR action)"
         id: freshness

@@ -29,6 +29,38 @@ describe("estimateUnemploymentCoverage", () => {
     expect(estimated.estimatedCicBalance).toBe(356400);
   });
 
+  const eligibleInput = {
+    grossSalary: 1_000_000,
+    contractType: "indefinido",
+    terminationCause: "necesidad",
+    monthsContributed: 24,
+    lastThreeContinuousContributions: true,
+    economicParameters: { uf: UF },
+  } as const;
+
+  it("uses an explicitly exhausted CIC and preserves the FCS review", () => {
+    const result = estimateUnemploymentCoverage({
+      ...eligibleInput,
+      currentCicBalance: 0,
+    });
+
+    expect(result.balanceSource).toBe("provided");
+    expect(result.estimatedCicBalance).toBe(0);
+    expect(result.payouts).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(result.totalCoverage).toBe(0);
+    expect(result.monthsCovered).toBe(0);
+    expect(result.eligibleForSolidarityFund).toBe(true);
+  });
+
+  it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])(
+    "rejects an invalid supplied CIC balance (%s)",
+    currentCicBalance => {
+      expect(() =>
+        estimateUnemploymentCoverage({ ...eligibleInput, currentCicBalance })
+      ).toThrow("currentCicBalance");
+    }
+  );
+
   it("keeps FCS as an eligibility review when continuity is not confirmed", () => {
     const result = estimateUnemploymentCoverage({
       grossSalary: 1100000,

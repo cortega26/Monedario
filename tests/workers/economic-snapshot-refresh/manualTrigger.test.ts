@@ -30,10 +30,10 @@ vi.mock("../../../workers/economic-snapshot-refresh/src/sources/ineIpc", () => (
 }));
 
 vi.mock("../../../workers/economic-snapshot-refresh/src/sources/bcchSiete", () => ({
-  BCCH_SERIES: {
-    UF: "uf-series",
-    USD_OBSERVED: "usd-series",
-  },
+  BCCH_SERIES: { UF: "uf-series", USD_OBSERVED: "usd-series", UTM: "utm-series" },
+    BCCH_UTM_LOOKBACK_DAYS: 35,
+    bcchSeriesProvenanceUrl: (id: string) => `https://bcch.example/${id}`,
+    fetchBcchMonthValue: async () => null,
   fetchBcchLatest: async () => null,
 }));
 

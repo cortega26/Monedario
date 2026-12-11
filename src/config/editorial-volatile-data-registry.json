@@ -9,12 +9,7 @@
         "label": "Banco Central de Chile",
         "url": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
       },
-      "fallbackSources": [
-        {
-          "label": "mindicador.cl",
-          "url": "https://mindicador.cl/api"
-        }
-      ]
+      "fallbackSources": []
     },
     "economic.utm.value": {
       "label": "Valor UTM",
@@ -22,15 +17,10 @@
       "refreshStrategy": "economic_snapshot",
       "unit": "clp",
       "canonicalSource": {
-        "label": "Servicio de Impuestos Internos (SII)",
-        "url": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm"
+        "label": "Banco Central de Chile",
+        "url": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M"
       },
-      "fallbackSources": [
-        {
-          "label": "mindicador.cl",
-          "url": "https://mindicador.cl/api"
-        }
-      ]
+      "fallbackSources": []
     },
     "economic.uta.value": {
       "label": "Valor UTA (Unidad Tributaria Anual)",
