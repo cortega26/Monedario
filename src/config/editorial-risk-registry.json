@@ -82,12 +82,5 @@
     "tarjeta-credito": "R3",
     "interes-compuesto": "R2"
   },
-  "waivers": [
-    {
-      "id": "licencia-medica-desde-que-dia-pagan",
-      "tier": "R4",
-      "reason": "Sin articleLead: no declara fuentes oficiales ni fecha de corte formal. Backfill pendiente (TD-0108); el plazo de pago de la licencia es una regla legal R4 y no debe rebajarse de nivel.",
-      "expiresAt": "2026-12-01"
-    }
-  ]
+  "waivers": []
 }
