@@ -21,19 +21,29 @@
     "dolar": "2026-12-11"
   },
   "lastUpdated": "2026-12-11",
-  "capturedAt": "2026-12-11T10:15:28.959Z",
+  "capturedAt": "2026-12-11T18:15:22.116Z",
   "source": "snapshot.carry-forward",
   "provenance": {
     "utm": {
-      "primarySource": "SII",
-      "sourceUrl": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M",
       "status": "primary",
-      "verifiedAt": "2026-12-11T10:15:28.959Z"
+      "verifiedAt": "2026-12-11T18:15:22.116Z"
     },
     "uta": {
       "status": "primary",
       "referenceYear": 2025,
       "referenceDate": "2025-12-01"
+    },
+    "uf": {
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UFF.PRE.Z.D",
+      "status": "primary"
+    },
+    "dolar": {
+      "primarySource": "BCCh",
+      "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.TCO.PRE.Z.D",
+      "status": "primary"
     }
   },
   "prev": {
