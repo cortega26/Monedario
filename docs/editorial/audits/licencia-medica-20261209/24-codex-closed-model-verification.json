@@ -1,0 +1,677 @@
+{
+  "protocol": "AI_AUDIT_PROTOCOL v1",
+  "phase": "model-scope",
+  "verdict": "FAIL",
+  "auditedCommit": "c6e56cf5430da075bd90b6fcf2f22c84dd3e80ba",
+  "auditedAt": "2026-12-10",
+  "registry": {
+    "path": "src/domain/editorial/licenciaMedicaClosedClaims.json",
+    "sha256": "a7be1329cc99a3275a4a361fb818315e7896c9aee9f7ae1d263b6d0d3a81829b"
+  },
+  "signedSnapshot": {
+    "path": "docs/editorial/audits/licencia-medica-20261209/21-closed-claims.json",
+    "sha256": "728f37a0e0a702d416199af5cc6b6f07e58ffa805a2dc7e734644b4a3d123a40"
+  },
+  "scopeSignoff": {
+    "path": "docs/editorial/audits/licencia-medica-20261209/23-phase1-scope-signoff.json",
+    "decision": "APROBADO",
+    "sha256": "1a5673f5f921e5ac56fa4eee23f7a35d728e4b56a1de39bb09b48bea6714cda5"
+  },
+  "coverage": {
+    "claims": 37,
+    "proven": 32,
+    "notProven": 2,
+    "outOfScope": 3
+  },
+  "claimsAudited": 32,
+  "passConditions": {
+    "P1": "pass",
+    "P2": "pass",
+    "P3": "fail",
+    "P4": "fail"
+  },
+  "defects": [
+    {
+      "id": "D-P3-01",
+      "claimId": "C-01",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24). Sin constancia del 2026-12-10 para la consulta de dfl44-art14.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art14.txt"
+    },
+    {
+      "id": "D-P3-02",
+      "claimId": "C-02",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-5.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
+    },
+    {
+      "id": "D-P3-03",
+      "claimId": "C-03",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de versión está en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de Dictamen-34891-2016.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
+    },
+    {
+      "id": "D-P4-03",
+      "claimId": "C-03",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita ordena reliquidar las licencias de una interesada. No enuncia el umbral de más de 10 días ni lo convierte en una regla general de reliquidación.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt:1"
+    },
+    {
+      "id": "D-P3-04",
+      "claimId": "C-04",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de versión está en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de Dictamen-34891-2016.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
+    },
+    {
+      "id": "D-P4-04",
+      "claimId": "C-04",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita constata que los diagnósticos de ese caso pertenecen al mismo cuadro. El texto citado no identifica diagnósticos distintos ni atribuye la determinación a SUSESO.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt:1"
+    },
+    {
+      "id": "D-P3-05",
+      "claimId": "C-05",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-5.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
+    },
+    {
+      "id": "D-P4-05",
+      "claimId": "C-05",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita prescribe sumar bajo continuidad y mismo cuadro. No establece expresamente la regla inversa de evaluar por separado ante un día de interrupción o cuadros distintos.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt:1"
+    },
+    {
+      "id": "D-P3-07",
+      "claimId": "C-07",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+    },
+    {
+      "id": "D-P4-07",
+      "claimId": "C-07",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Para Fonasa, el enunciado presenta dos pagadores como lista completa. La cita incluye a la Unidad de Licencias Médicas y condiciona la asignación a la afiliación a CCAF. El extracto distingue además la centralización del pago por la Subsecretaría.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt:15–19"
+    },
+    {
+      "id": "D-P3-08",
+      "claimId": "C-08",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+    },
+    {
+      "id": "D-P4-08",
+      "claimId": "C-08",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Las dos primeras citas no contienen el requisito de estar al día. La tercera ata el período al año en que se pagaron las cotizaciones. El enunciado concede el cumplimiento a quienes emiten boletas en general y omite la restricción a quienes tienen obligación de cotizar.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt:3, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt:9"
+    },
+    {
+      "id": "D-P3-09",
+      "claimId": "C-09",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt:1–13, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+    },
+    {
+      "id": "D-P4-09",
+      "claimId": "C-09",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Las citas respaldan los requisitos generales y el contrato vigente. Ninguna contiene la excepción de un mes dentro de seis. El inciso contiguo limita la excepción a dependientes contratados diariamente por turnos o jornadas y conserva el mínimo de afiliación.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt:3, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt:5"
+    },
+    {
+      "id": "D-P3-10",
+      "claimId": "C-10",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+    },
+    {
+      "id": "D-P3-11",
+      "claimId": "C-11",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-7.2.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
+    },
+    {
+      "id": "D-P4-11",
+      "claimId": "C-11",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita especifica cotización personal e impuestos correspondientes a la remuneración. No identifica pensión, salud ni impuesto único como los conceptos precisos del enunciado.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt:1"
+    },
+    {
+      "id": "D-P3-12",
+      "claimId": "C-12",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-3-excerpt-3.2.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+    },
+    {
+      "id": "D-P4-12",
+      "claimId": "C-12",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita define el promedio para la base y no contiene el divisor 30. La cita sobre la trigésima parte está adscrita a C-15 y no a C-12.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt:1, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt:9"
+    },
+    {
+      "id": "D-P3-13",
+      "claimId": "C-13",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-3-excerpt-3.2.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+    },
+    {
+      "id": "D-P4-13",
+      "claimId": "C-13",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita solo fija el máximo de seis meses. Falta en ella el supuesto de meses sin remuneración o subsidio y la regla sobre meses parciales. La cita sobre meses parciales está adscrita a C-16.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt:1"
+    },
+    {
+      "id": "D-P3-14",
+      "claimId": "C-14",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24). Sin constancia del 2026-12-10 para la consulta de dfl44-art10.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art10.txt"
+    },
+    {
+      "id": "D-P3-15",
+      "claimId": "C-15",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24). Sin constancia del 2026-12-10 para la consulta de dfl44-art8.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt"
+    },
+    {
+      "id": "D-P4-15",
+      "claimId": "C-15",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La primera cita sostiene la exclusión del subsidio de cesantía. La segunda respalda el divisor 30, un fragmento ajeno a C-15 y formulado en C-12.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt:22–23, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt:9"
+    },
+    {
+      "id": "D-P3-16",
+      "claimId": "C-16",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`. Sin constancia del 2026-12-10 para la consulta de L3T1-7.2.txt, L3T1-3-excerpt-3.2.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt"
+    },
+    {
+      "id": "D-P4-16",
+      "claimId": "C-16",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La primera cita respalda excluir la cotización de la base. El descuento del subsidio queda sin anclaje. La segunda cita respalda conservar meses parciales, un fragmento ajeno a C-16 que corresponde a C-13.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt:1, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt:1"
+    },
+    {
+      "id": "D-P3-17",
+      "claimId": "C-17",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt:1–13"
+    },
+    {
+      "id": "D-P4-17",
+      "claimId": "C-17",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La fórmula se refiere al ingreso mínimo del sector privado. La concurrencia se limita a las calidades de dependiente e independiente. El enunciado omite ambos límites y deja indeterminada la base y qué concurrencias cubre.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt:11"
+    },
+    {
+      "id": "D-P3-18",
+      "claimId": "C-18",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "No consta 2001-05-14 para la ley ni 2002-10-01 para la versión y vigencia de los textos citados. Sin constancia del 2026-12-10 para la consulta de ley19728-arts5-10.txt, L3T1-7.2.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
+    },
+    {
+      "id": "D-P4-18",
+      "claimId": "C-18",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Las citas dan la tasa sobre remuneraciones imponibles y las categorías laborales, pero ninguna cita ordena descontar del subsidio. La cita de once años empieza en mitad de la regla, sin identificar a qué cotizaciones se aplica, y se atribuye al art. 5 cuando está en el art. 9.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt:8–17, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt:83–98, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt:100–119, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt:1"
+    },
+    {
+      "id": "D-P3-19",
+      "claimId": "C-19",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "No consta 2001-05-14 para la ley. La SP acredita la aplicación a remuneraciones de febrero de 2026, sin acreditar el 2026-02-01 como fecha exacta de versión y vigencia. Sin constancia del 2026-12-10 para la consulta de ley19728-arts5-10.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt"
+    },
+    {
+      "id": "D-P4-19",
+      "claimId": "C-19",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita legal termina en 90 UF y no dice que se reajuste. La cita de la SP es solo el importe 135,2 UF y no indica que corresponde a cesantía ni su aplicación a remuneraciones de febrero de 2026. Ambos textos tienen contexto pertinente fuera de las citas.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt:51–68, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt:3–7"
+    },
+    {
+      "id": "D-P3-20",
+      "claimId": "C-20",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dl3500-art16.txt"
+    },
+    {
+      "id": "D-P4-20",
+      "claimId": "C-20",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita termina en sesenta UF. No sostiene la parte «reajustable» del fragmento atribuido, ni que la Superintendencia de Pensiones determine el tope. Ambos puntos figuran después del corte.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dl3500-art16.txt:3"
+    },
+    {
+      "id": "D-P3-21",
+      "claimId": "C-21",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La fecha de instrumento y la de versión están en `null`, sin marca `indeterminate`.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt"
+    },
+    {
+      "id": "D-P3-22",
+      "claimId": "C-22",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "La salida identifica los meses usados en el ejemplo y no fecha el instrumento, la versión ni la vigencia el 2026-12-10. Los tres campos repiten el valor de consulta sin evidencia de que represente esas otras fechas. Sin constancia del 2026-12-10 para la consulta de recalculate-example.out.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt"
+    },
+    {
+      "id": "D-P4-22",
+      "claimId": "C-22",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "El resumen literal contiene los tres resultados y omite los sueldos y los supuestos del cálculo. La AFC de $180 depende del contrato indefinido, la base de $900.000 y el divisor 30, que aparecen fuera de la cita.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt:1–21"
+    },
+    {
+      "id": "D-P3-23",
+      "claimId": "C-23",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "El extracto acredita la promulgación el 2003-05-22. Carece de respaldo para versión y vigencia el 2003-05-29. Sin constancia del 2026-12-10 para la consulta de l19880.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+    },
+    {
+      "id": "D-P4-23",
+      "claimId": "C-23",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita contiene cinco días y el mismo órgano. No acredita los días hábiles, el evento de notificación ni que sea la COMPIN en Fonasa. El art. 25 del extracto contiene la regla de cómputo y no está citado por el claim.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt:1"
+    },
+    {
+      "id": "D-P3-24",
+      "claimId": "C-24",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.S. 3 carecen de respaldo para instrumento (1984-01-04), versión y vigencia (ambas 1984-05-28). Sin constancia del 2026-12-10 para la consulta de DS3-art40.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt"
+    },
+    {
+      "id": "D-P4-24",
+      "claimId": "C-24",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita sostiene el plazo y su inicio. La competencia de la COMPIN del domicilio fijado en el contrato está en la oración anterior del art. 40, fuera de la cita.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt:1"
+    },
+    {
+      "id": "D-P3-25",
+      "claimId": "C-25",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.S. 3 carecen de respaldo para instrumento (1984-01-04), versión y vigencia (ambas 1984-05-28).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+    },
+    {
+      "id": "D-P4-25",
+      "claimId": "C-25",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La cita condiciona el recurso del trabajador o sus cargas al rechazo o modificación por una Isapre, y el del empleador a una licencia autorizada por una Isapre. Leído como claim autónomo, el enunciado extiende la facultad más allá de esos actos.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:19"
+    },
+    {
+      "id": "D-P3-26",
+      "claimId": "C-26",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "El extracto acredita la promulgación el 2003-05-22. Carece de respaldo para versión y vigencia el 2003-05-29. Sin constancia del 2026-12-10 para la consulta de l19880.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+    },
+    {
+      "id": "D-P4-26",
+      "claimId": "C-26",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita general de reposición no contiene el supuesto de que la COMPIN mantenga total o parcialmente un rechazo o reducción. Tampoco cita el cómputo de días hábiles ni la notificación como inicio.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt:1"
+    },
+    {
+      "id": "D-P3-27",
+      "claimId": "C-27",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "El extracto acredita la promulgación el 2003-05-22. Carece de respaldo para versión y vigencia el 2003-05-29. Sin constancia del 2026-12-10 para la consulta de l19880.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
+    },
+    {
+      "id": "D-P4-27",
+      "claimId": "C-27",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita fija un máximo de 30 días para la autoridad llamada a resolver. No identifica a la COMPIN, no califica los días como hábiles y no señala la presentación como evento inicial.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt:1"
+    },
+    {
+      "id": "D-P3-28",
+      "claimId": "C-28",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Sin constancia del 2026-12-10 para la consulta de L2T4-4.txt, Circular-3917.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt"
+    },
+    {
+      "id": "D-P4-28",
+      "claimId": "C-28",
+      "criterion": "P4",
+      "severity": "media",
+      "status": "open",
+      "description": "La primera cita sostiene el agotamiento y la resolución de los recursos. La de seis meses se refiere a licencias rechazadas o reducidas por COMPIN en la población indicada. El enunciado extiende ese plazo a la reclamación general sin delimitar los actos cubiertos.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt:1, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt"
+    },
+    {
+      "id": "D-P3-29",
+      "claimId": "C-29",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "El art. 155 identifica un D.F.L. de 2005 publicado en 2006. No acredita el 2006-01-01 como fecha del instrumento. Sin constancia del 2026-12-10 para la consulta de L3T1-9.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt"
+    },
+    {
+      "id": "D-P4-29",
+      "claimId": "C-29",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Las tres citas respaldan el plazo, las continuadas y la interrupción por gestiones útiles. Ninguna contiene la regla de caso fortuito o fuerza mayor. Esta figura en el Compendio después del tramo citado.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt:3, docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt:3–5, docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt:1"
+    },
+    {
+      "id": "D-P3-30",
+      "claimId": "C-30",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.S. 3 carecen de respaldo para instrumento (1984-01-04), versión y vigencia (ambas 1984-05-28).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+    },
+    {
+      "id": "D-P4-30",
+      "claimId": "C-30",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "Ninguna cita incluye los dos días hábiles del independiente. El art. 11 sí lo dice en una oración posterior a la citada. Tampoco se ancla en las citas la calificación del soporte como papel.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:3, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:7, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:25"
+    },
+    {
+      "id": "D-P3-31",
+      "claimId": "C-31",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.S. 3 carecen de respaldo para instrumento (1984-01-04), versión y vigencia (ambas 1984-05-28).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
+    },
+    {
+      "id": "D-P4-31",
+      "claimId": "C-31",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "El fragmento atribuye la extensión a exámenes y el plazo de tres días a la Isapre. Sus respectivas citas empiezan después de esos antecedentes. El enunciado también omite el estudio especial que condiciona la ampliación por otros siete días.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:11, docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt:15"
+    },
+    {
+      "id": "D-P3-32",
+      "claimId": "C-32",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.S. 3 carecen de respaldo para instrumento (1984-01-04), versión y vigencia (ambas 1984-05-28). Sin constancia del 2026-12-10 para la consulta de ds3-art19.txt.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt"
+    },
+    {
+      "id": "D-P4-32",
+      "claimId": "C-32",
+      "criterion": "P4",
+      "severity": "alta",
+      "status": "open",
+      "description": "La cita obliga al empleador o al trabajador independiente a completar el formulario. «Quien la tramitó» amplía el sujeto de esa obligación. El plazo y el reinicio del cómputo sí están citados.",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt:1"
+    },
+    {
+      "id": "D-P3-33",
+      "claimId": "C-33",
+      "criterion": "P3",
+      "severity": "media",
+      "status": "open",
+      "description": "Los extractos del D.F.L. 44 carecen de respaldo para instrumento (1978-06-01), versión y vigencia (ambas 1978-07-24).",
+      "evidence": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt:1–13"
+    }
+  ],
+  "scopeObservations": [],
+  "auditor": {
+    "session": "01a26272-73f4-7e91-91f5-20cd70f9c0ed",
+    "identity": "Codex (GPT-6)",
+    "family": "OpenAI GPT-6"
+  },
+  "report": {
+    "path": "docs/editorial/audits/licencia-medica-20261209/24-codex-closed-model-verification.md",
+    "sha256": "b74147870fd86c3cc1995b6671f935c9ec341a0566f23fb33d37a32fc2abaa57"
+  },
+  "contentHashes": [
+    {
+      "path": "src/domain/editorial/licenciaMedicaClosedClaims.json",
+      "sha256": "a7be1329cc99a3275a4a361fb818315e7896c9aee9f7ae1d263b6d0d3a81829b"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/21-closed-claims.json",
+      "sha256": "728f37a0e0a702d416199af5cc6b6f07e58ffa805a2dc7e734644b4a3d123a40"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/23-phase1-scope-signoff.json",
+      "sha256": "1a5673f5f921e5ac56fa4eee23f7a35d728e4b56a1de39bb09b48bea6714cda5"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt",
+      "sha256": "bcfa703940c59dd7fcc196c3b1087ff7f8ab5e486e83680c3b1de8c276be77af"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt",
+      "sha256": "8630a879ff2143a48c91beed3dd58260f190834dce32aed8e2177ee526a22543"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt",
+      "sha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt",
+      "sha256": "836469a5b5279f99c53bbea3695f9ba23278b59e4eaf63096519c2c64892b871"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-3-excerpt-3.2.txt",
+      "sha256": "342ed029c2032c412ae1533845d0ea2a784f36cc0441182ae980c5fd4db35582"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt",
+      "sha256": "7e64811a1e62b469dbc9363e8ea9e627c083a18fb361e04ce62c8a7b3ea15665"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt",
+      "sha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt",
+      "sha256": "ad9786f32a4a0c370307e592f2fca5ed538aec9eec857302f37d468db4cdd0e6"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
+      "sha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt",
+      "sha256": "10246f2906c757da01ad5265024088480fa7b3ef06d7c22bf89027703674cd53"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art10.txt",
+      "sha256": "48cf044319a33c6d4d45656e6586486b91874b52b62ec5410b3c1b7ae2cf4708"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art14.txt",
+      "sha256": "403de05ec9bf6aa6a4f4c4dbd31429de32f1a77ce8d752f39c4905856affc364"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt",
+      "sha256": "7c0becef893da13cd66cbd456ebca558ca4a635779939cf62c429f82b250ff5e"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt",
+      "sha256": "857a4bbaf47ba62b2b19cc767de49b037b21453e71d14571d4ac9df78f64b348"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt",
+      "sha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt",
+      "sha256": "010d1719b80c2334b41a39a3cb6a664ccde0e174c4574c19ea953678dc63b1e6"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
+      "sha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt",
+      "sha256": "648b69e54c1cd0878200daca5d391710e3b95ed17d350e381238a2b1e2f7d4e4"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt",
+      "sha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dl3500-art16.txt",
+      "sha256": "72a301ec3e08944d7a2a8232fecb069374b0d11d77b90b71720253f9d3a6f6d7"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt",
+      "sha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt",
+      "sha256": "423b74c8042283bf883223648ddab23d8a95cdfd7be1851c79c1c9c3ce5b092c"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil-payers-requirements.txt",
+      "sha256": "565746994e6217c00fd2c2ab43031cd09d4119930d9a7f31186d62b454d18fd3"
+    },
+    {
+      "path": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt",
+      "sha256": "311ffd7dce88df29cb02a77679fb0ad07229f5fa93039618ea020dd62eed8ee2"
+    }
+  ]
+}
