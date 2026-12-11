@@ -106,3 +106,16 @@ Criterio de cierre: artículo recortado, guarda y registro alineados, correcció
 - El artículo no se toca hasta que el alcance recortado esté aprobado y el pipeline tenga roles asignados.
 - Si el recorte deja <12 claims o rompe la intención de búsqueda, detener y volver a la Opción D (reescritura con firma por claim).
 - No se hace push, merge, deploy ni firma de publicación en esta fase.
+
+## 10. Recorte adicional del 2026-12-11
+
+La auditoría de compliance de la primera versión recortada encontró que el artículo aún afirmaba materias sin respaldo directo. El 2026-12-11 se aplicó un segundo recorte:
+
+- Se retiraron la AFC detallada, el mínimo legal, la reliquidación general, la atribución del monto, la regla inversa de continuidad, el ejemplo 7+5, el Dictamen 34891 y las excepciones de SUSESO y prescripción.
+- El ámbito se limitó a trabajadores dependientes del sector privado; independientes y sector público quedan fuera.
+- El núcleo vigente es de **25 claims** (21 `proven`, 4 `out_of_scope`), con una cita literal por claim.
+- La tabla de plazos se rotuló como resumen orientativo y la fila SUSESO se limitó a resoluciones de la COMPIN por rechazo o reducción.
+- La devolución distingue entidad, empleador y trabajador independiente, y usa el art. 25 del D.S. 3/1984.
+- La nota de alcance no delega materias: solo declara lo que la guía no cubre.
+
+Este recorte reemplaza la lista de 20 claims de la sección 2 para efectos de la fase 1. Los claims retirados no se proyectan ni se auditan; quedan documentados como fuera de alcance.

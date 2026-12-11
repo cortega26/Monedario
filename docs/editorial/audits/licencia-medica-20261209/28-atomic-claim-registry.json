@@ -569,8 +569,8 @@
         },
         {
           "sourceId": "SRC-33",
-          "quote": "PERÍODO MENSUAL — Monto de la renta líquida imponible — Desde -.- Hasta $ 982.827,00 — Exento.",
-          "semanticSupport": "La tabla del SII acredita el tramo exento; la salida del cálculo usa los umbrales de septiembre, octubre y noviembre de 2026."
+          "quote": "La tabla de septiembre, octubre y noviembre de 2026 tiene umbrales exentos de $968.233,50, $974.038,50 y $977.940,00, respectivamente.",
+          "semanticSupport": "La tabla del SII fija los umbrales exentos de los tres meses que usa el ejemplo."
         }
       ],
       "status": "proven",

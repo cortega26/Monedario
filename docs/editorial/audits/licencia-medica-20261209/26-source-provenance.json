@@ -8,13 +8,13 @@
       "instrument": "Circular N° 3.917 de 2026",
       "article": "Libros II y III del Compendio",
       "url": "https://www.suseso.gob.cl/612/articles-785798_archivo_01.pdf",
-      "publicationDate": "2026-07-21",
-      "publicationDateNote": null,
+      "publicationDate": null,
+      "publicationDateNote": "La Circular está fechada 21-07-2026; la publicación en el sitio web de la SUSESO no se acredita en el extracto.",
       "validity": {
-        "from": "indeterminate",
+        "from": "2026-07-21",
         "to": null,
-        "status": "indeterminate",
-        "note": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita."
+        "status": "proven",
+        "note": "La nota 14 del Compendio acredita la vigencia 21-07-2026 para la modificación del Libro II; el Libro III se apoya en la cláusula única de vigencia de la Circular."
       },
       "consultedAt": "2026-12-10",
       "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt",
@@ -34,7 +34,7 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt"
         }
       ],
-      "limitations": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita.",
+      "limitations": "La fecha de publicación web no está acreditada; la vigencia del Libro II consta en la nota 14 del Compendio.",
       "discrepancies": "La nota 14 del Compendio acredita el 21-07-2026 para la modificación del Libro II; el Libro III no tiene la misma constancia en el extracto.",
       "claims": [
         "C-19",
@@ -592,6 +592,12 @@
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
           "fileSha256": "960fc2ddd3be35c97b5a02dc10779d3ed70a7aa6ebbe3836f73c5d409395db12",
           "quoteSha256": "ef76d22e8f0a658463ac0518daf201dc9b1ac68f88b8d11330d638062a0b928d"
+        },
+        {
+          "quote": "La tabla de septiembre, octubre y noviembre de 2026 tiene umbrales exentos de $968.233,50, $974.038,50 y $977.940,00, respectivamente.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
+          "fileSha256": "960fc2ddd3be35c97b5a02dc10779d3ed70a7aa6ebbe3836f73c5d409395db12",
+          "quoteSha256": "495cefbdb5778383958ebacac785dc837a97de9f91c356b7e7859db300e03e89"
         }
       ],
       "limitations": "El extracto corresponde a diciembre de 2026; la tabla de septiembre, octubre y noviembre tiene umbrales propios.",

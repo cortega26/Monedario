@@ -76,7 +76,7 @@ La coherencia se verifica contra el registro de claims y el registro de fuentes,
 
 ## 5. Mapa de claims reducidos → superficies (post-PASS)
 
-El registro atómico reducido tiene 32 claims: 28 `proven` y 4 `out_of_scope`. Este mapa fija qué superficie debe actualizarse después del PASS de compliance; no autoriza a tocar el artículo vivo antes de ese PASS.
+El registro atómico reducido tiene **25 claims**: 21 `proven` y 4 `out_of_scope`. Este mapa fija qué superficie debe actualizarse después del PASS de compliance; no autoriza a tocar el artículo vivo antes de ese PASS.
 
 | Claim | Artículo | `articleLead` | FAQ | Asistente | Guarda | Correcciones |
 |---|---|---|---|---|---|---|
@@ -84,36 +84,30 @@ El registro atómico reducido tiene 32 claims: 28 `proven` y 4 `out_of_scope`. E
 | C-02 días 1–3 | sí | sí | sí | sí | sí | nueva entrada |
 | C-03 licencia 1–3 días | sí | — | sí | — | sí | nueva entrada |
 | C-04 continuidad suma | sí | sí | sí | sí | sí | nueva entrada |
-| C-05 suma >10 → día 1 | sí | sí | sí | sí | sí | nueva entrada |
-| C-06 Dictamen 34891 | sí | — | sí | — | sí | nueva entrada |
-| C-07 carencia separada | sí | — | — | sí | sí | nueva entrada |
-| C-08 ejemplo 7+5 | sí | — | — | — | sí | — |
-| C-09 ámbito privado/independientes | sí | sí | — | — | sí | nueva entrada |
-| C-10 remuneración neta | sí | sí | sí | sí | sí | nueva entrada |
-| C-11 fórmula 3 meses/30 | sí | sí | sí | sí | sí | nueva entrada |
-| C-12 búsqueda 6 meses/parciales | sí | — | sí | sí | sí | nueva entrada |
-| C-13 ocasionales | sí | — | sí | sí | sí | nueva entrada |
-| C-14 cesantía excluida | sí | — | sí | sí | sí | nueva entrada |
-| C-15 ejemplo AFP | sí | sí | — | — | sí | — |
-| C-16 contrato terminado | sí | — | sí | — | sí | nueva entrada |
-| C-17 Fonasa 5 días | sí | — | sí | sí | sí | nueva entrada |
-| C-18 Isapre 15 días | sí | — | sí | sí | sí | nueva entrada |
-| C-19 legitimación | sí | — | sí | sí | sí | nueva entrada |
-| C-20 reposición 5 días | sí | — | sí | sí | sí | nueva entrada |
-| C-21 COMPIN 30 días | sí | — | sí | sí | sí | nueva entrada |
-| C-22 SUSESO agotamiento | sí | — | sí | sí | sí | nueva entrada |
-| C-23 SUSESO 6 meses | sí | — | sí | sí | sí | nueva entrada |
-| C-24 SUSESO excepciones | sí | — | sí | sí | sí | nueva entrada |
-| C-25 prescripción | sí | — | sí | — | sí | nueva entrada |
-| C-26 excepciones prescripción | sí | — | sí | — | sí | nueva entrada |
-| C-27 devolución | sí | — | sí | — | sí | nueva entrada |
-| C-28–C-31 fuera de alcance | nota de alcance | límites | — | — | — | — |
-| C-32 ejemplo: meses/tasas/SII | sí | — | — | — | sí | — |
+| C-05 suma >10 → subsidio día 1 | sí | sí | sí | sí | sí | nueva entrada |
+| C-06 ámbito privado; independientes/público fuera | sí | sí | — | — | sí | nueva entrada |
+| C-07 remuneración neta | sí | sí | sí | sí | sí | nueva entrada |
+| C-08 fórmula 3 meses/30 | sí | sí | sí | sí | sí | nueva entrada |
+| C-09 búsqueda 6 meses/parciales | sí | — | sí | sí | sí | nueva entrada |
+| C-10 ocasionales | sí | — | sí | sí | sí | nueva entrada |
+| C-11 cesantía excluida | sí | — | sí | sí | sí | nueva entrada |
+| C-12 ejemplo AFP | sí | sí | — | — | sí | — |
+| C-13 contrato terminado | sí | — | sí | — | sí | nueva entrada |
+| C-14 Fonasa 5 días + día siguiente | sí | — | sí | sí | sí | nueva entrada |
+| C-15 Isapre 15 días + domicilio | sí | — | sí | sí | sí | nueva entrada |
+| C-16 legitimación | sí | — | sí | sí | sí | nueva entrada |
+| C-17 reposición 5 días + día siguiente | sí | — | sí | sí | sí | nueva entrada |
+| C-18 COMPIN 30 días | sí | — | sí | sí | sí | nueva entrada |
+| C-19 SUSESO agotamiento + 6 meses | sí | — | sí | sí | sí | nueva entrada |
+| C-20 prescripción 6 meses | sí | — | sí | — | sí | nueva entrada |
+| C-21 devolución | sí | — | sí | — | sí | nueva entrada |
+| C-22–C-24 fuera de alcance | nota de alcance | límites | — | — | — | — |
+| C-25 ejemplo: meses/tasas/SII | sí | — | — | — | sí | — |
 
 ### Acciones post-PASS
 
 1. Reemplazar el artículo vivo por `04-draft.md` (solo después de PASS).
-2. Actualizar `licenciaMedicaClaims.ts` y `LICENCIA_MEDICA_TEXT` al núcleo reducido; retirar AFC, mínimo, reliquidación, sector público detallado y vía de cálculo.
+2. Actualizar `licenciaMedicaClaims.ts` y `LICENCIA_MEDICA_TEXT` al núcleo reducido; retirar AFC, mínimo, reliquidación, sector público detallado, independientes y vía de cálculo.
 3. Actualizar `decisionWizards.ts`: retirar el plazo de 3 días del sector público, la remuneración íntegra, la periodicidad de pago y la vía de cálculo.
 4. Agregar la entrada nueva a `correcciones.json`; no modificar la histórica.
 5. Completar `sources.yaml` con las fuentes del run.
