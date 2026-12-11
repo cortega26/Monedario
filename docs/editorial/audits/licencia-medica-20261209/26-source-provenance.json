@@ -23,23 +23,23 @@
           "quote": "el plazo que tienen las personas trabajadoras del sector público y privado afiliadas a FONASA e Isapre para interponer reclamaciones ante la Superintendencia de Seguridad Social respecto de licencias médicas que fueron rechazadas o reducidas en el proceso de revisión efectuado por las COMPIN es de 6 meses, contados desde la fecha de término de la respectiva licencia",
           "fragment": "6 meses desde el término de cada licencia.",
           "fileSha256": "bcfa703940c59dd7fcc196c3b1087ff7f8ab5e486e83680c3b1de8c276be77af",
-          "quoteSha256": "ccc93a3e24eb89e01a16444db2fc9f086ab0497709bdd90bddddc0cff2e75783",
+          "quoteSha256": "84e2231ec70fb33089b5376603455a7f9e90d3724caa68e289ba6249b5eb9219",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Circular-3917.txt"
         },
         {
           "quote": "Tratándose de licencias médicas continuadas, el plazo de prescripción se cuenta de manera individual desde la fecha de término de cada una de ellas o bien desde la fecha de su autorización, si ésta se efectuare posterior al término de la licencia médica.",
           "fragment": null,
           "fileSha256": "10246f2906c757da01ad5265024088480fa7b3ef06d7c22bf89027703674cd53",
-          "quoteSha256": "2f3a5e10eb58bff1e9b436e82739227ecacf9851a9416ff4f82da7be443aacb8",
+          "quoteSha256": "82f9bbe2a6ad45dfee477824e2b599a7ce50f5e2ed711ef6f15acfd28b663fef",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/compendio-l3t1-8-circular.txt"
         }
       ],
       "limitations": "La Circular está fechada 21-07-2026; su vigencia comienza con la publicación en el sitio web de la SUSESO, que el extracto no acredita.",
       "discrepancies": "La nota 14 del Compendio acredita el 21-07-2026 para la modificación del Libro II; el Libro III no tiene la misma constancia en el extracto.",
       "claims": [
-        "C-28",
-        "C-29",
-        "C-30"
+        "C-23",
+        "C-24",
+        "C-25"
       ]
     },
     {
@@ -63,15 +63,15 @@
           "quote": "es necesario, como requisito mínimo, que se encuentren agotadas las instancias de reclamo ante la COMPIN, es decir, debe existir un pronunciamiento de dichas entidades respecto de un recurso de reposición interpuesto por alguna de las partes, trabajador o trabajadora, empleador o ISAPRE y en caso que el recurso de reposición haya sido interpuesto por más de una parte, es necesario que se encuentren resueltos todos ellos",
           "fragment": "agotamiento y todas las reposiciones resueltas.",
           "fileSha256": "836469a5b5279f99c53bbea3695f9ba23278b59e4eaf63096519c2c64892b871",
-          "quoteSha256": "54cd46fd0cbbdb1176577a4e52921c851370aebd3fa44c0f4e496566626a6870",
+          "quoteSha256": "dd92299c52a4457cc4cc7e0f8f581932a6aee8811f69cc1d5b7dccbce3d2f341",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-4.txt"
         }
       ],
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-27",
-        "C-29"
+        "C-22",
+        "C-24"
       ]
     },
     {
@@ -141,14 +141,14 @@
           "quote": "En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia.",
           "fragment": null,
           "fileSha256": "7e64811a1e62b469dbc9363e8ea9e627c083a18fb361e04ce62c8a7b3ea15665",
-          "quoteSha256": "fb36624c4dbe5c054cfa0bf845dbbdbf209a05678d3a605545fa00a705f037e6",
+          "quoteSha256": "9fa2075e35ca140041952a1f942b3f2c01514222fadeb1a9fd3b635e825f50d5",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
         },
         {
           "quote": "En caso de licencias médicas continuas, es decir sin solución de continuidad y por el mismo cuadro clínico, deben sumarse los días de reposo prescritos en ellas para efectos de aplicar o no el período de carencia.",
           "fragment": null,
           "fileSha256": "7e64811a1e62b469dbc9363e8ea9e627c083a18fb361e04ce62c8a7b3ea15665",
-          "quoteSha256": "fb36624c4dbe5c054cfa0bf845dbbdbf209a05678d3a605545fa00a705f037e6",
+          "quoteSha256": "9fa2075e35ca140041952a1f942b3f2c01514222fadeb1a9fd3b635e825f50d5",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-5.txt"
         }
       ],
@@ -156,6 +156,8 @@
       "discrepancies": "",
       "claims": [
         "C-04",
+        "C-05",
+        "C-07",
         "C-08"
       ]
     },
@@ -187,24 +189,21 @@
           "quote": "dentro del concepto de cotización personal del trabajador se deben entender las cotizaciones de su cargo excluidas las de la Ley N°19.728, sobre seguro de cesantía",
           "fragment": null,
           "fileSha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941",
-          "quoteSha256": "90659bf88ebf6c1a4eb182dae206e162752182192c9ecd6fe49517e7a92d8aac",
+          "quoteSha256": "df84832c56fd2c504b5fedb6598e72bdcb8d8a03807cfdee221a2cb44b659c11",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
         },
         {
           "quote": "No procederá que las entidades pagadoras de subsidios efectúen la cotización del seguro de cesantía durante los períodos de incapacidad laboral en el caso de los trabajadores contratados a plazo o para una obra, trabajo o servicio determinado",
           "fragment": "no aplica a plazo fijo u obra.",
           "fileSha256": "76068bbd8d3155284850671f7669fe8cb8b6ff9540598171caab57889b293941",
-          "quoteSha256": "7b35a7fcce0c9fddb5d3ec1ccc88b08a61b030065594338a01f3aa24bb37eb8c",
+          "quoteSha256": "4e75e49f159761531c7aedc8dfee6a1640079a5237fd8938ea677f103583666e",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-7.2.txt"
         }
       ],
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-10",
-        "C-15",
-        "C-16",
-        "C-17"
+        "C-10"
       ]
     },
     {
@@ -228,14 +227,14 @@
           "quote": "La realización de una o más gestiones útiles efectuadas por el beneficiario, dentro del lapso de los seis meses contados desde el término del reposo, tales como presentaciones ante esta Superintendencia o ante las entidades pagadoras, interrumpirán el plazo de prescripción, ya citado.",
           "fragment": null,
           "fileSha256": "ad9786f32a4a0c370307e592f2fca5ed538aec9eec857302f37d468db4cdd0e6",
-          "quoteSha256": "fe7ec1e5390c95f050822150328c1e76fa3ce5bce073569d6261621ee91d7bff",
+          "quoteSha256": "112771cba065d34c0b096cbada4fd6d83d267dfa6d6d5392e99ceded69c40221",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L3T1-9.txt"
         }
       ],
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-31"
+        "C-26"
       ]
     },
     {
@@ -259,15 +258,15 @@
           "quote": "resumen: Uno diario_al_peso=23386 Provida diario_al_peso=23106 AFC_diaria=180.00",
           "fragment": null,
           "fileSha256": "423b74c8042283bf883223648ddab23d8a95cdfd7be1851c79c1c9c3ce5b092c",
-          "quoteSha256": "c45084d9509d9819b9c314c2d711c8891029aeb901c7de9377300ef9fd4efcde",
+          "quoteSha256": "1c047bac1454c16d419f371f67b5968c34d8e8d0965f27a2cab01b253dc8efe2",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/recalculate-example.out.txt"
         }
       ],
       "limitations": "Fecha de cálculo del ejemplo.",
       "discrepancies": "",
       "claims": [
-        "C-21",
-        "C-38"
+        "C-15",
+        "C-32"
       ]
     },
     {
@@ -291,14 +290,14 @@
           "quote": "El derecho a impetrar el subsidio por incapacidad laboral prescribe en seis meses desde el término de la respectiva licencia.",
           "fragment": null,
           "fileSha256": "648b69e54c1cd0878200daca5d391710e3b95ed17d350e381238a2b1e2f7d4e4",
-          "quoteSha256": "5217986acfb683421400133dd2c3ab63461b5d61e34c5ca1557fe0d0bd6d4373",
+          "quoteSha256": "bf236e6a4acfc961edc4094b6c984061786db80c8327f0e662d6e9678a44a5e2",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2006-art155.txt"
         }
       ],
       "limitations": "El extracto no acredita la fecha exacta de publicación; el Compendio lo cita como D.F.L. 1/2005, publicado en 2006.",
       "discrepancies": "",
       "claims": [
-        "C-30"
+        "C-25"
       ]
     },
     {
@@ -322,7 +321,7 @@
           "quote": "Las remuneraciones ocasionales o que correspondan a períodos de mayor extensión que un mes, tales como gratificaciones, bonificaciones o aguinaldos de Navidad o Fiestas Patrias, no se considerarán para la determinación de las bases de cálculo establecidas en los artículos anteriores.",
           "fragment": null,
           "fileSha256": "48cf044319a33c6d4d45656e6586486b91874b52b62ec5410b3c1b7ae2cf4708",
-          "quoteSha256": "25bdc4cf4ad5fe0dc2761e077445b747de7ad9b4807b4d424ea6d527d3cd1628",
+          "quoteSha256": "0bd7ec33ed9a828a12e4a34a3f4b9114bb5f7ac4d617cb6270b44fa3ba89ac78",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art10.txt"
         }
       ],
@@ -353,7 +352,7 @@
           "quote": "Los subsidios se devengarán desde el primer día de la correspondiente licencia médica, si ésta fuere superior a diez días o desde el cuarto día, si ella fuere igual o inferior a dicho plazo.",
           "fragment": null,
           "fileSha256": "403de05ec9bf6aa6a4f4c4dbd31429de32f1a77ce8d752f39c4905856affc364",
-          "quoteSha256": "97f83a0b3322022a96ba47fffa3a174caa5716e7651fe295faf6d421ef7b1cf6",
+          "quoteSha256": "a9d4436434dc00e012c261362e119467f42a7ee6ac8bb28f7d367ec40a2277f7",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art14.txt"
         }
       ],
@@ -363,8 +362,9 @@
         "C-01",
         "C-02",
         "C-03",
-        "C-06",
-        "C-09"
+        "C-05",
+        "C-07",
+        "C-08"
       ]
     },
     {
@@ -388,45 +388,14 @@
           "quote": "Los subsidios durarán hasta el término de la correspondiente licencia médica, aun cuando haya terminado el contrato de trabajo.",
           "fragment": "subsidio hasta el término de la licencia.",
           "fileSha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a",
-          "quoteSha256": "b41351e60edc985c77c685226a5ff4c6f5844e5fe3413e961cc0d493dc86855f",
+          "quoteSha256": "9ef1387847df735a3729d5faa315ee935692297f2f24d6e466658dbf470a4c37",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt"
         }
       ],
       "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-20"
-      ]
-    },
-    {
-      "id": "SRC-13",
-      "issuer": "Ministerio del Trabajo y Previsión Social",
-      "instrument": "D.F.L. N° 44 de 1978",
-      "article": "artículo 17",
-      "url": "https://www.bcn.cl/leychile/navegar?idNorma=4252",
-      "publicationDate": "1978-07-24",
-      "publicationDateNote": null,
-      "validity": {
-        "from": "1978-07-24",
-        "to": null,
-        "status": "proven",
-        "note": "Fecha de publicación del D.F.L. 44 (BCN)."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt",
-      "extracts": [
-        {
-          "quote": "El monto diario de los subsidios no podrá ser inferior a la trigésima parte del cincuenta por ciento del ingreso mínimo que rija para el sector privado. Con todo, tratándose de trabajadores que tengan más de un empleador o que revistan a la vez, las calidades de trabajador dependiente e independiente, tendrán derecho al aludido subsidio mínimo en el evento que la suma de los subsidios que hubieren devengado en un mismo período no supere el monto de aquél.",
-          "fragment": null,
-          "fileSha256": "57e982feb042a03cb8b8e02a70c9a01b6698b6809572c2a33b546b4952f1db2a",
-          "quoteSha256": "c42873511f8c514ebf3b3e822334529c337081b49aee2411349ccbc0ce9ae68f",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl44-arts-4-15-17.txt"
-        }
-      ],
-      "limitations": "Fecha de publicación del D.F.L. 44 (BCN).",
-      "discrepancies": "",
-      "claims": [
-        "C-19"
+        "C-16"
       ]
     },
     {
@@ -450,7 +419,7 @@
           "quote": "El subsidio de cesantía se exceptúa de la base de cálculo establecida en este artículo.",
           "fragment": null,
           "fileSha256": "7c0becef893da13cd66cbd456ebca558ca4a635779939cf62c429f82b250ff5e",
-          "quoteSha256": "e13464f97bb756272495510b61143337f372ef11574b46cbbf62e5149b2653a3",
+          "quoteSha256": "1ee62ee5f7d31d617d1f79a35e8dae29f72971a79d5deada6bf1a6b25fa6fa83",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/dfl44-art8.txt"
         }
       ],
@@ -481,14 +450,14 @@
           "quote": "se devolverá de inmediato el formulario al empleador o al trabajador independiente, para que lo complete dentro del 2° día hábil siguiente. En este caso, el cómputo de los plazos que establece el artículo 25 empezará a correr desde la fecha de reingreso de la licencia devuelta.",
           "fragment": null,
           "fileSha256": "857a4bbaf47ba62b2b19cc767de49b037b21453e71d14571d4ac9df78f64b348",
-          "quoteSha256": "932377a9be51047b9a031fb1ed90325cee7b2fd76d2d64fa82989e9c1671cfdc",
+          "quoteSha256": "9ff5e0cfe0f7d464d352765e07c2795e1baf958a3d06ef34f5c2ada50d23f226",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ds3-art19.txt"
         }
       ],
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-32"
+        "C-27"
       ]
     },
     {
@@ -512,15 +481,15 @@
           "quote": "En caso que una ISAPRE rechace o modifique la licencia médica, el trabajador, o sus cargas familiares podrán recurrir ante la Compin que corresponda. El mismo derecho tendrá el empleador respecto de las licencias médicas que hayan autorizado las ISAPRE, cuando estime que dichas licencias no han debido otorgarse o sean otorgadas por un período superior al necesario.",
           "fragment": null,
           "fileSha256": "61d45f76cc2d7a7573e9abfa92326ae98fc810bf3b5ff3629c04b8afb799e6cd",
-          "quoteSha256": "62506d3add033040678a72f4b1b171301523e95c9ef14915d3ddb8604eebdab1",
+          "quoteSha256": "f88f48c8d31ab5a58f9ea3135972cea36d9a81e38a0debe85062378262165836",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/ds3-arts-11-13-24-25-39.txt"
         }
       ],
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-23",
-        "C-24"
+        "C-18",
+        "C-19"
       ]
     },
     {
@@ -544,14 +513,14 @@
           "quote": "El plazo para interponer estos reclamos, será de quince días hábiles contados desde la recepción del pronunciamiento de la ISAPRE",
           "fragment": null,
           "fileSha256": "8630a879ff2143a48c91beed3dd58260f190834dce32aed8e2177ee526a22543",
-          "quoteSha256": "868efa6f027c8aa4aee396f2821cd9b0359d7e26c5bb2f348692b0255dc3e3f2",
+          "quoteSha256": "9f554ee81fb9ef0fad96c3f8406390067f6660ee8c4dde4f3337df2055ce3c71",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/DS3-art40.txt"
         }
       ],
       "limitations": "Fecha de publicación del D.S. 3 (BCN).",
       "discrepancies": "",
       "claims": [
-        "C-23"
+        "C-18"
       ]
     },
     {
@@ -575,7 +544,7 @@
           "quote": "se acoge la solicitud de la interesada, por lo que se instruye a esa Caja que efectúe un nuevo cálculo y reliquidación del subsidio por incapacidad laboral correspondiente a las licencias médicas",
           "fragment": null,
           "fileSha256": "1a0b6c58104da7628c9c5ec1c47b47daa2af01cf15eace1b797668775e6bba23",
-          "quoteSha256": "fe7c64873a57cc8d2eddbea31881463243d5015f846f9a143a22ce913560b3ce",
+          "quoteSha256": "ae3e46e8ee77399b43978a037ff02083de7141fd3830e9107dee652ea3428dea",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/Dictamen-34891-2016.txt"
         },
         {
@@ -589,77 +558,7 @@
       "limitations": "Fecha del dictamen.",
       "discrepancies": "",
       "claims": [
-        "C-05",
-        "C-07"
-      ]
-    },
-    {
-      "id": "SRC-26",
-      "issuer": "Ministerio del Trabajo y Previsión Social",
-      "instrument": "Ley N° 19.728",
-      "article": "artículo 5",
-      "url": "https://www.bcn.cl/leychile/navegar?idNorma=184979",
-      "publicationDate": "2001-05-14",
-      "publicationDateNote": null,
-      "validity": {
-        "from": "2002-10-01",
-        "to": null,
-        "status": "proven",
-        "note": "Entrada en vigencia de la Ley 19.728 (art. 60 transitorio), 01-10-2002; el texto del art. 5 fue ajustado por Ley 20.328 (2009) y Ley 21.269 (2020)."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt",
-      "extracts": [
-        {
-          "quote": "Un 0,6% de las remuneraciones imponibles, de cargo del trabajador con contrato de duración indefinida con,excepción de los trabajadores de casa particular.",
-          "fragment": "0,6% de cargo del trabajador indefinido; excepción casa particular.",
-          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
-          "quoteSha256": "0ff73e77c67cc54bea851ab3c73fa6ccb89ba398d4d3aa215a90b568c6c78481",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
-        },
-        {
-          "quote": "período máximo de once años en cada relación laboral",
-          "fragment": "el aporte personal cesa a los 11 años.",
-          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
-          "quoteSha256": "af627eaf8d0948f8c5ab0c9a4eac9a5225e857df549d246e452069b14b80f99e",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
-        }
-      ],
-      "limitations": "Entrada en vigencia de la Ley 19.728 (art. 60 transitorio), 01-10-2002; el texto del art. 5 fue ajustado por Ley 20.328 (2009) y Ley 21.269 (2020).",
-      "discrepancies": "",
-      "claims": [
-        "C-16"
-      ]
-    },
-    {
-      "id": "SRC-27",
-      "issuer": "Ministerio del Trabajo y Previsión Social",
-      "instrument": "Ley N° 19.728",
-      "article": "artículo 6",
-      "url": "https://www.bcn.cl/leychile/navegar?idNorma=184979",
-      "publicationDate": "2001-05-14",
-      "publicationDateNote": null,
-      "validity": {
-        "from": "2009-01-30",
-        "to": null,
-        "status": "proven",
-        "note": "La indexación del tope fue incorporada por Ley 20.328, D.O. 30-01-2009; el tope de 90 UF es la referencia legal."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt",
-      "extracts": [
-        {
-          "quote": "hasta el tope máximo equivalente a 90 unidades de fomento",
-          "fragment": null,
-          "fileSha256": "28b422756dda9db72170fd261597335da3b96b6ef1033144463f838d158d1384",
-          "quoteSha256": "9e011fa17fd0b98e6d7ff189ead040721649f8c261b9f4cbd4da18b4e86e580b",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/ley19728-arts5-10.txt"
-        }
-      ],
-      "limitations": "La indexación del tope fue incorporada por Ley 20.328, D.O. 30-01-2009; el tope de 90 UF es la referencia legal.",
-      "discrepancies": "",
-      "claims": [
-        "C-18"
+        "C-06"
       ]
     },
     {
@@ -683,61 +582,29 @@
           "quote": "El recurso de reposición se interpondrá dentro del plazo de cinco días ante el mismo órgano que dictó el acto que se impugna",
           "fragment": null,
           "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
-          "quoteSha256": "fc1ca66190ba181a88eaf1a5c35930ee07c17867a9ca306a89efdd893c032599",
+          "quoteSha256": "445aa45b497d3df50a97177772f21fef8ad65e23c2419c4b5e1d41ec2334a8e5",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
         },
         {
           "quote": "El recurso de reposición se interpondrá dentro del plazo de cinco días ante el mismo órgano que dictó el acto que se impugna",
           "fragment": null,
           "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
-          "quoteSha256": "fc1ca66190ba181a88eaf1a5c35930ee07c17867a9ca306a89efdd893c032599",
+          "quoteSha256": "445aa45b497d3df50a97177772f21fef8ad65e23c2419c4b5e1d41ec2334a8e5",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
         },
         {
           "quote": "La autoridad llamada a pronunciarse sobre los recursos a que se refieren los incisos anteriores tendrá un plazo no superior a 30 días para resolverlos.",
           "fragment": null,
           "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
-          "quoteSha256": "a2760442433888a468d03e2488a1437462d7fee68bfc8ed9f62cac381d747edc",
+          "quoteSha256": "619a575186f4820dd53d250727434327cd50bb74a2aa3430996281674593704c",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt"
         }
       ],
       "limitations": "Fecha de publicación de la Ley 19.880 (BCN), 29-05-2003.",
       "discrepancies": "",
       "claims": [
-        "C-22",
-        "C-26"
-      ]
-    },
-    {
-      "id": "SRC-31",
-      "issuer": "Superintendencia de Pensiones",
-      "instrument": "Topes imponibles 2026",
-      "article": "resolución administrativa",
-      "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html",
-      "publicationDate": null,
-      "publicationDateNote": "No acreditada por el extracto.",
-      "validity": {
-        "from": "2026-02-01",
-        "to": null,
-        "status": "proven",
-        "note": "La página fija el tope aplicable a las remuneraciones de febrero de 2026; no acredita la fecha exacta de publicación."
-      },
-      "consultedAt": "2026-12-10",
-      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt",
-      "extracts": [
-        {
-          "quote": "135,2 UF",
-          "fragment": null,
-          "fileSha256": "010d1719b80c2334b41a39a3cb6a664ccde0e174c4574c19ea953678dc63b1e6",
-          "quoteSha256": "1163d3ef3b04827d2fd57e9a3a38f783300eee82d03dce8a516af793f02046f1",
-          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation7/sources/sp-topes-2026.txt"
-        }
-      ],
-      "limitations": "La página fija el tope aplicable a las remuneraciones de febrero de 2026; no acredita la fecha exacta de publicación.",
-      "discrepancies": "",
-      "claims": [
-        "C-18",
-        "C-39"
+        "C-17",
+        "C-21"
       ]
     },
     {
@@ -761,21 +628,21 @@
           "quote": "El plazo para la presentación del recurso de reposición ante la COMPIN es de 5 días contados desde la notificación de la respectiva resolución.",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-2.txt",
           "fileSha256": "9261e927cc97d692cb8802f4ffa933d500b5eb50ac490cfc266b2a10328f6373",
-          "quoteSha256": "d1a9fed84a8c1de76ac892e76d5592664e4de5f0dbf754aefcf71770f9c0746a"
+          "quoteSha256": "7ebb5b7cac11f08d36ae084cfce237d2e9c2f8c4576a073256c058a0e58cdc51"
         },
         {
           "quote": "Las COMPIN deben resolver los recursos en un plazo no superior a treinta días contados desde su presentación",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/L2T4-2.txt",
           "fileSha256": "9261e927cc97d692cb8802f4ffa933d500b5eb50ac490cfc266b2a10328f6373",
-          "quoteSha256": "85ac1a7f82334f6236d9a080953f7c56a462e83c07308024e446c24937f9e122"
+          "quoteSha256": "0b95dffe092bb5b2f7a3e035b196ddc02baba959b36de71bbc3e87805af09804"
         }
       ],
       "limitations": "La página del Compendio no acredita fecha de publicación o vigencia.",
       "discrepancies": "",
       "claims": [
-        "C-22",
-        "C-25",
-        "C-26"
+        "C-17",
+        "C-20",
+        "C-21"
       ]
     },
     {
@@ -799,13 +666,13 @@
           "quote": "PERÍODO MENSUAL — Monto de la renta líquida imponible — Desde -.- Hasta $ 982.827,00 — Exento.",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sii-iusc-2026.txt",
           "fileSha256": "960fc2ddd3be35c97b5a02dc10779d3ed70a7aa6ebbe3836f73c5d409395db12",
-          "quoteSha256": "c851a97902afb1316111c6ca423c925e16b4e2067de5adfec23e9e113b6af02e"
+          "quoteSha256": "ef76d22e8f0a658463ac0518daf201dc9b1ac68f88b8d11330d638062a0b928d"
         }
       ],
       "limitations": "El extracto corresponde a diciembre de 2026; la tabla de septiembre, octubre y noviembre tiene umbrales propios.",
       "discrepancies": "",
       "claims": [
-        "C-38"
+        "C-32"
       ]
     },
     {
@@ -829,14 +696,193 @@
           "quote": "El monto diario del subsidio es una cantidad equivalente a la trigésima parte de la base de cálculo del subsidio.",
           "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt",
           "fileSha256": "311ffd7dce88df29cb02a77679fb0ad07229f5fa93039618ea020dd62eed8ee2",
-          "quoteSha256": "29323efb310198004aa2ab6bd41851fc604e83e94f1a0ddc9f97b7d810986e03"
+          "quoteSha256": "567a8bead8cdeb47e1b585a353ce43d0dc07ceb7c2143248c09a6628e4a33e95"
+        },
+        {
+          "quote": "Todas las personas trabajadoras dependientes del sector privado, que estén acogidas a algún sistema previsional. Todas las personas trabajadoras independientes, que estén acogidas a algún sistema previsional.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/suseso-sil.txt",
+          "fileSha256": "311ffd7dce88df29cb02a77679fb0ad07229f5fa93039618ea020dd62eed8ee2",
+          "quoteSha256": "e6d8d03864c1ea78698362e0b72d05e45cac4670e2f083078be7b4725171ef87"
         }
       ],
       "limitations": "La guía no acredita fecha de publicación o vigencia en el extracto.",
       "discrepancies": "",
       "claims": [
+        "C-09",
         "C-11"
       ]
+    },
+    {
+      "id": "SRC-44",
+      "issuer": "Ministerio Secretaría General de la Presidencia",
+      "instrument": "Ley N° 19.880",
+      "article": "artículo 25",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=210676",
+      "publicationDate": "2003-05-29",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2003-05-29",
+        "to": null,
+        "status": "proven",
+        "note": "Fecha de publicación de la Ley 19.880 (BCN), 29-05-2003."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
+      "claims": [
+        "C-17",
+        "C-20",
+        "C-21"
+      ],
+      "extracts": [
+        {
+          "quote": "Los plazos de días establecidos en esta ley son de días hábiles, entendiéndose que son inhábiles los días sábados, los domingos y los festivos.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
+          "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
+          "quoteSha256": "a4b69c641b26156498b869a88c9f09d7c081e6683d68ca174817c70cc40fa733"
+        },
+        {
+          "quote": "Los plazos se computarán desde el día siguiente a aquél en que se notifique o publique el acto de que se trate o se produzca su estimación o su desestimación en virtud del silencio administrativo.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation6/sources/l19880.txt",
+          "fileSha256": "1432faf41fb20c15f698bb9d87d92a7636ebfbabe7df69e09d755739d036f21c",
+          "quoteSha256": "e878dd2dea652f16b64dd9d84a2bb4060884341f0ba3569436d5cf36a9b130c3"
+        }
+      ],
+      "limitations": "La cita fija días hábiles y el cómputo desde el día siguiente a la notificación.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-37",
+      "issuer": "Superintendencia de Pensiones",
+      "instrument": "Cotización previsional obligatoria",
+      "article": "cotización del 10%",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página no acredita fecha de publicación o vigencia en el extracto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-previsional-10.txt",
+      "claims": [
+        "C-10",
+        "C-32"
+      ],
+      "extracts": [
+        {
+          "quote": "cada afiliada o afiliado a una AFP debe cotizar de manera obligatoria el 10% de su remuneración, sueldo o ingreso imponible mensual",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-previsional-10.txt",
+          "fileSha256": "978ef9f9e6332aa270459ef022dfb5e82a866e937b630c95b67ad24ebcee00f5",
+          "quoteSha256": "af1e96f5e678b8fe227d80c92c436de8e9f274e4b609fb6148aa7317f2216c34"
+        }
+      ],
+      "limitations": "La página no acredita fecha de publicación o vigencia en el extracto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-38",
+      "issuer": "Superintendencia de Salud",
+      "instrument": "Cotización legal para salud",
+      "article": "cotización del 7%",
+      "url": "https://www.superdesalud.gob.cl/preguntas-frecuentes/cual-es-la-cotizacion-legal-para-salud-y-en-que-plazo-deben-ser-declaradas-y-pagadas/",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página no acredita fecha de publicación o vigencia en el extracto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/superdesalud-7.txt",
+      "claims": [
+        "C-10",
+        "C-32"
+      ],
+      "extracts": [
+        {
+          "quote": "La cotización legal para salud corresponde al 7% de la remuneración o renta imponible de la persona afiliada.",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/superdesalud-7.txt",
+          "fileSha256": "46982194aa28f504daa70b1748c62b7a6033794a12882ffcbc1f439c6256eda4",
+          "quoteSha256": "21f48a2c24567f9295e26a303ac1b35bed8cc6784b9e8e956663a59eda2244a7"
+        }
+      ],
+      "limitations": "La página no acredita fecha de publicación o vigencia en el extracto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-39",
+      "issuer": "Superintendencia de Pensiones",
+      "instrument": "Comisiones de AFP",
+      "article": "comisiones",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-2810.html",
+      "publicationDate": null,
+      "publicationDateNote": "No acreditada por el extracto.",
+      "validity": {
+        "from": "indeterminate",
+        "to": null,
+        "status": "indeterminate",
+        "note": "La página no acredita fecha de publicación o vigencia en el extracto."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-comisiones-2026.txt",
+      "claims": [
+        "C-32"
+      ],
+      "extracts": [
+        {
+          "quote": "AFP Uno: 0,46%",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-comisiones-2026.txt",
+          "fileSha256": "2a7a8199c6d8a2ddcbe2e45797cfa169dd7090b7bb3fa2bd866f81954f515a00",
+          "quoteSha256": "b0f77402fb8bce843295106b7b7e99d475fae2a6c824d37cd798d0954c5427de"
+        },
+        {
+          "quote": "AFP Provida: 1,45%",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/sp-comisiones-2026.txt",
+          "fileSha256": "2a7a8199c6d8a2ddcbe2e45797cfa169dd7090b7bb3fa2bd866f81954f515a00",
+          "quoteSha256": "1c39d8b3794ac81a9c0794d84a92f4be00bdd42607a34f25a848c0b2b471d0b8"
+        }
+      ],
+      "limitations": "La página no acredita fecha de publicación o vigencia en el extracto.",
+      "discrepancies": ""
+    },
+    {
+      "id": "SRC-40",
+      "issuer": "Ministerio de Salud",
+      "instrument": "D.F.L. N° 1 de 2005",
+      "article": "artículo 149",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=249177",
+      "publicationDate": "2006-04-24",
+      "publicationDateNote": null,
+      "validity": {
+        "from": "2006-04-24",
+        "to": null,
+        "status": "proven",
+        "note": "BCN: publicación del D.F.L. 1/2005 el 24-04-2006."
+      },
+      "consultedAt": "2026-12-10",
+      "extractFile": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
+      "claims": [
+        "C-09"
+      ],
+      "extracts": [
+        {
+          "quote": "Tener doce meses de afiliación a salud anteriores al mes en el que se inicia la licencia",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
+          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
+          "quoteSha256": "d629eadc337a429253afdea4e432c69d2f8f08b165b51457eec755f81f5241f7"
+        },
+        {
+          "quote": "Haber enterado al menos seis meses de cotizaciones continuas o discontinuas dentro del período de doce meses de afiliación a salud anterior al mes en que se inició la licencia",
+          "file": "docs/editorial/audits/licencia-medica-20261209/evidence/remediation8/sources/dfl1-2005-art149.txt",
+          "fileSha256": "866c114d9da69677c098020bdbb20781cc9e8c9c79dcdf06b721b9ad1de43400",
+          "quoteSha256": "b9f67be1770b0e109412ef995f064b1c0aab2a2ccc3e3e4b738269520b38a322"
+        }
+      ],
+      "limitations": "El extracto no incluye el requisito de contrato vigente; se usa solo para la cobertura de independientes.",
+      "discrepancies": ""
     }
   ]
 }

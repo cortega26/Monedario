@@ -92,7 +92,7 @@ describe("registro de procedencia de fuentes", () => {
           `${source.id}: cita no encontrada en ${file}`
         ).toContain(normalize(extract.quote));
         expect(
-          sha256(normalize(extract.quote)),
+          sha256(extract.quote),
           `${source.id}: hash de la cita no coincide`
         ).toBe(extract.quoteSha256);
       }
