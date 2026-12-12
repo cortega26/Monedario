@@ -11,6 +11,7 @@
 - Comando: `codex exec --sandbox read-only --ephemeral --skip-git-repo-check -C /tmp/monedario-836-final ...`.
 - Alcance: artículo, fuentes, correcciones, snapshots, índice, artículo de control UTM, HTML renderizado y huellas de hero.
 - Historial: `05-math-audit-2026-12-12-initial.md` (CONDITIONAL + delta APV PASS); `05-math-audit-2026-12-12-full-fail.md` (FAIL sobre `f330b0c4`; dos defectos cerrados en `a501061e`). Este último informe se incorporó al expediente después de la auditoría final, que por eso usó `05-math-audit.md` como antecedente.
+- Nota de lectura: la referencia del preámbulo a `45efc668` alude a la rama local `main` del worktree, que está detrás de `origin/main`; la base auditada es `76d160f4`.
 - Fuentes primarias: SII UTM/UTA 2026 y 2025; SII IUSC 2026; Circular SII 42/2026; SII AT2026; Superintendencia de Pensiones (topes y comisiones); Superintendencia de Salud; BCN Ley 19.728, D.L. 3.500 y LIR art. 42 bis; Guía Práctica Renta 2026; D.L. 830 art. 37.
 - Veredicto: **PASS**.
 

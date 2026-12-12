@@ -21,6 +21,66 @@
       "prevention": "Distinguir régimen tributario, destino previsional que habilita la bonificación y tratamiento de retiros anticipados; contrastar los límites con la versión vigente de la ley y la guía tributaria anual."
     },
     {
+      "id": "sueldo-imponible-art41-base-legal",
+      "date": "2026-12-12",
+      "title": "Corregimos la atribución legal de la base imponible",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La definición atribuía al artículo 41 del Código del Trabajo la regulación de la 'remuneración imponible' y de la base de cada cotización. El artículo 41 define qué es remuneración y qué queda excluido; la base de cada cotización la fija la norma de su régimen."
+      ],
+      "fixed": [
+        "Se reformula la definición: el artículo 41 define remuneración y exclusiones; la base de AFP y salud la fija el D.L. 3.500, la de AFC la Ley 19.728 y la del ISC la LIR. Se ajustan las referencias de la tabla y se enlazan las normas."
+      ],
+      "affected": "Personas que usan la definición legal para distinguir qué componentes son imponibles.",
+      "sources": "BCN — Código del Trabajo, art. 41 (https://www.bcn.cl/leychile/navegar?idNorma=207436); BCN — D.L. 3.500 (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); BCN — Ley 19.728 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); BCN — LIR (https://www.bcn.cl/leychile/navegar?idNorma=6368).",
+      "prevention": "No atribuir a una sola norma la definición de bases reguladas por regímenes distintos; citar la norma de cada cotización."
+    },
+    {
+      "id": "sueldo-imponible-bono-asistencia",
+      "date": "2026-12-12",
+      "title": "Precisamos cuándo un bono de asistencia es remuneración",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La tabla y el texto decían que el bono de asistencia 'depende' sin entregar criterios ni una fuente específica."
+      ],
+      "fixed": [
+        "Se precisa que un bono de asistencia pagado como contraprestación por asistir y cumplir la jornada es remuneración imponible, con cita del Ord. DT N° 373/2017; no integra la remuneración si solo reembolsa un gasto o corresponde a un beneficio legal."
+      ],
+      "affected": "Personas que reciben bonos de asistencia o puntualidad y revisan su base imponible.",
+      "sources": "Dirección del Trabajo — Ord. N° 373/2017 (https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html); BCN — Código del Trabajo, art. 41 (https://www.bcn.cl/leychile/navegar?idNorma=207436).",
+      "prevention": "Distinguir la contraprestación por asistencia del reembolso de gastos o beneficio legal; citar el dictamen aplicable."
+    },
+    {
+      "id": "sueldo-imponible-apv-b-retiro",
+      "date": "2026-12-12",
+      "title": "Advertimos el impuesto único por retiro anticipado de APV B",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La explicación de APV B describía la rebaja de base y los topes, pero no advertía que el retiro de los fondos sin destino previsional queda afecto al Impuesto Único por Retiro de APV del 15%."
+      ],
+      "fixed": [
+        "Se agrega que el retiro de fondos del régimen B sin destinarlos a anticipar o mejorar la pensión queda afecto al Impuesto Único por Retiro de APV del 15%, retenido por la administradora."
+      ],
+      "affected": "Personas que evalúan retirar ahorros acogidos al APV B antes de pensionarse.",
+      "sources": "SII — Guía Práctica Renta 2026, p. 31 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31); BCN — D.L. 3.500, art. 20 L (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01).",
+      "prevention": "Distinguir la rebaja de base del régimen B del tratamiento tributario del retiro; citar la guía anual."
+    },
+    {
       "id": "sueldo-imponible-afc-cobertura",
       "date": "2026-12-12",
       "title": "Acotamos el descuento AFC a trabajadores cubiertos por el seguro",
@@ -31,14 +91,14 @@
         }
       ],
       "wrong": [
-        "La explicación enumeraba las tasas de AFC por tipo de contrato sin aclarar que el seguro tiene cobertura y excepciones que deben verificarse para cada vínculo. El ejemplo aplicaba 0,6% al trabajador sin explicitar esa condición."
+        "La explicación enumeraba las tasas de AFC por tipo de contrato sin aclarar que el seguro tiene cobertura y excepciones que deben verificarse para cada vínculo. El ejemplo aplicaba 0,6% al trabajador sin explicitar esa condición. Tampoco se mencionaban la CAI de 1,11% de casa particular ni la duración de 11 años."
       ],
       "fixed": [
-        "Se acota la regla a trabajadores cubiertos por el seguro y se indica que la cobertura y sus excepciones deben verificarse para cada vínculo. El ejemplo identifica la cobertura como condición del 0,6%. Las tasas por contrato y el tope de 135,2 UF se mantienen."
+        "Se acota la regla a trabajadores cubiertos por el seguro y se indican las excepciones principales: los pensionados que no sean trabajadores de casa particular quedan fuera y, tras 11 años de relación laboral, el empleador mantiene solo el 0,8% al FCS. Se agrega la CAI de 1,11% de cargo del empleador en casa particular. Las tasas por contrato y el tope de 135,2 UF se mantienen; tasas y tope corresponden a 2026."
       ],
       "affected": "Personas que revisan el descuento de AFC en su liquidación y necesitan distinguir la regla por tipo de contrato de la cobertura efectiva.",
-      "sources": "BCN — Ley 19.728, arts. 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
-      "prevention": "Distinguir la regla general de AFC de la cobertura individual; verificar el vínculo y el tope antes de aplicar la tasa."
+      "sources": "BCN — Ley 19.728, arts. 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); AFC Chile — cotizaciones (https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
+      "prevention": "Distinguir la regla general de AFC de la cobertura individual y de las excepciones legales; verificar el vínculo, la CAI y el tope antes de aplicar la tasa."
     },
     {
       "id": "sueldo-imponible-ejemplo-isc-diciembre-2026",
