@@ -4,6 +4,6 @@ run_id: 20261212-0016-pr836
 scaffolded_at: 2026-12-12T03:18:06.984Z
 cut_off_date: 2026-12-12
 draft_agent: "Codex, GPT-6 family, drafting session"
-math_audit_agent: "Final: MathAuditAgent, Codex GPT-6 Luna, fresh ephemeral read-only session; 05-math-audit.md (PASS). Historical: 05-math-audit-2026-12-12-initial.md (CONDITIONAL + APV delta PASS); 05-math-audit-2026-12-12-full-fail.md (FAIL on f330b0c4; two defects fixed in a501061e)."
-compliance_agent: "Final: ComplianceAgent, Claude Code, fresh authenticated ephemeral read-only session; 06-compliance.md (pending final verdict). Historical: 06-compliance-2026-12-12-blocked.md (no verdict; authentication blocked)."
+math_audit_agent: "Final: MathAuditAgent, Codex GPT-6, fresh ephemeral read-only session; 05-math-audit.md (delta PASS on a2f82f6d). Full audit: 05-math-audit-2026-12-12-a501061e.md (PASS). Historical: 05-math-audit-2026-12-12-initial.md (CONDITIONAL + APV delta PASS); 05-math-audit-2026-12-12-full-fail.md (FAIL on f330b0c4); 05-math-audit-2026-12-12-abf932ea-fail.md (FAIL); 05-math-audit-2026-12-12-f90e7d50-fail.md (FAIL)."
+compliance_agent: "Final: ComplianceAgent, Claude Code, fresh authenticated ephemeral read-only session; 06-compliance.md (pending final verdict). Historical: 06-compliance-2026-12-12-blocked.md (no verdict; authentication blocked); 06-compliance-2026-12-12-conditional.md (CONDITIONAL on a501061e)."
 human_signoff: null

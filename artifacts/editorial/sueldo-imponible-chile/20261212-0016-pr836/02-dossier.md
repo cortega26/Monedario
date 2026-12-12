@@ -198,3 +198,12 @@ bloqueado para la decisión editorial y no autoriza publicación.
   de revisión y se resuelve con la firma humana y la actualización de
   `validAsOf` a la fecha real de revisión. No es un defecto de producto.
 - `humanSignoff: null`; no se autoriza publicación.
+
+## Cadena de auditorías de cierre — 2026-12-12
+
+- La revisión ComplianceAgent sobre `a501061e` emitió **CONDITIONAL** (≈8,7/10) con diez defectos: atribución legal del art. 41, fuentes genéricas, excepciones AFC delegadas, bono de asistencia sin criterios, períodos ausentes, regímenes especiales/APV B omitidos, redondeo/CAI, draft desactualizado, prefijo del índice y plantilla de respuesta ancla.
+- Las correcciones se aplicaron en `abf932ea`, `f90e7d50` y `a2f82f6d`: definición legal corregida; fuentes específicas; excepciones AFC (invalidez parcial y TCP), 11 años, 0,8% FCS y CAI; bono de asistencia con Ord. DT 373/2017; períodos 2026; regímenes especiales del IUSC con tasas/montos y art. 47 condicionado a mayor impuesto; Impuesto Único por Retiro de APV B; impuesto final $18 con art. 37; draft sincronizado; respuesta ancla con RLI y 13,5 UTM.
+- MathAudit final: **PASS** sobre `a2f82f6d` (`05-math-audit.md`), tras PASS integral sobre `a501061e` y dos rondas delta que detectaron y cerraron los defectos de AFC/IUSC y art. 47/art. 2. Los informes FAIL se conservan en `05-math-audit-2026-12-12-abf932ea-fail.md` y `05-math-audit-2026-12-12-f90e7d50-fail.md`.
+- `correcciones.json` contiene 45 entradas; se registran APV A, art. 41, bono de asistencia, APV B, AFC, ejemplo IUSC y regímenes especiales.
+- D9 (prefijo `<! markdownlint...` en el resumen del índice) es un defecto preexistente del generador de resúmenes, fuera del alcance de este artículo; se documenta y no se corrige en #836.
+- `humanSignoff: null`; la aprobación editorial y la actualización de `validAsOf` siguen pendientes de HumanEditor.
