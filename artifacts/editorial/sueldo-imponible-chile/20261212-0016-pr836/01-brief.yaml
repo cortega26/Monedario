@@ -1,0 +1,15 @@
+slug: sueldo-imponible-chile
+query_anchor: "sueldo imponible chile"
+ymyl: true
+requires_calculation: true
+regulatory_sensitivity: alta
+target_audience: "Trabajadores dependientes que revisan su liquidación y quieren entender cómo se forma la renta líquida imponible y cuándo aplica el Impuesto de Segunda Categoría."
+cut_off_date: 2026-12-12
+benchmarkSet:
+  - "N/A — refresh focalizado basado en fuentes oficiales; no se utilizaron benchmarks externos."
+patternHypothesis: "N/A — no se adapta un patrón externo."
+localDelta: "Mantener la estructura del artículo; fechar la comparación tributaria en diciembre de 2026, anclarla a la UTM oficial y reclasificar la RLI antes de aplicar la fórmula en otros meses. Precisar además la condición, límite anual y devolución de la bonificación APV A y tratamiento de su rentabilidad en retiros, acotar AFC a vínculos con cobertura y distinguir la revisión normativa general pendiente del período del ejemplo."
+nonCopyBoundaries:
+  - "No se copió texto, claims, URL ni CTA de publicaciones externas; los valores y reglas se contrastan con fuentes oficiales chilenas."
+ownerTarget: "Artículo /posts/sueldo-imponible-chile/; owner sueldo-imponible-base-descuentos; cluster sueldo-remuneraciones."
+successSignal: "ExpectedValue coincide con el snapshot; la tabla de diciembre reproduce el umbral y el impuesto; auditorías independientes y gates quedan documentados. La aprobación humana y la autorización de publicación siguen pendientes."

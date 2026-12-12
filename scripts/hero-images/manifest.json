@@ -1723,7 +1723,7 @@
     },
     {
       "slug": "sueldo-imponible-chile",
-      "sourceContentHash": "8cae92f24af63f14f35bb9ebafc552984b02ec33e2fb52d8529ec9ff156efc94",
+      "sourceContentHash": "589b76c8a756de019b5d19f9c177b6a79e245ab77ee6cfcc17bbe1b2cdbda494",
       "title": "Sueldo imponible en Chile: qué es, qué incluye y cómo afecta tus descuentos",
       "tags": [
         "sueldo-imponible",
@@ -1736,10 +1736,10 @@
       "cluster": "sueldo-remuneraciones",
       "sourcePath": "src/data/blog/sueldo-imponible-chile.md",
       "heroImage": "/images/hero/sueldo-imponible-chile.avif",
-      "summary": "<! markdownlint disable MD013 Información vigente al 2026 11 20. El tope máximo imponible en UF y los tramos del Impuesto de Segunda Categoría se actualizan periódicamente. Verifica los valores vigentes en la Superintendencia de Pensiones y el SII antes de hacer cualquier cálculo...",
+      "summary": "<! markdownlint disable MD013 Última revisión normativa general: 2026 11 20. El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superinten...",
       "leadParagraphs": [
         "<!-- markdownlint-disable MD013 -->",
-        "> **Información vigente al 2026-11-20.** El tope máximo imponible en UF y los tramos del Impuesto de Segunda Categoría se actualizan periódicamente. Verifica los valores vigentes en la Superintendencia de Pensiones y el SII antes de hacer cualquier cálculo.",
+        "> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.",
         "Revisas tu liquidación y ves dos cifras distintas: \"sueldo bruto\" y \"remuneración imponible\". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones)."
       ],
       "headings": [
@@ -1751,8 +1751,8 @@
         "APV y reducción de la base imponible",
         "Ejemplo numérico orientativo"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-11-20.** El tope máximo imponible en UF y los tramos del Impuesto de Segunda Categoría se actualizan periódicamente. Verifica los valores vigentes en la Superintendencia de Pensiones y el SII antes de hacer cualquier cálculo. Revisas tu liquidación y ves dos cifras distintas: \"sueldo bruto\" y \"remuneración imponible\". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones). Si ya sabes qué es el imponible y quieres calcular el líquido completo, salta a la . Si tienes el número y quieres auditar las líneas del comprobante, ve a . Y si quieres distinguir cuáles de esos descuentos son legales, cuáles autorizaste y cuáles no deberían estar, revisa la guía de . ## ¿Qué es el sueldo imponible? Definición legal El sueldo imponible (o remuneración imponible) es la base de cálculo que la ley define para las cotizaciones previsionales y el Impuesto de Segunda Categoría. Está regulado en el artículo 41 del como el conjunto de remuneraciones que constituyen la base afecta a",
-      "wordCount": 1376,
+      "bodyExcerpt": "> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular. Revisas tu liquidación y ves dos cifras distintas: \"sueldo bruto\" y \"remuneración imponible\". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones). Si ya sabes qué es el imponible y quieres calcular el líquido completo, salta a la . Si tienes el número y quieres auditar las líneas del comprobante, ve a . Y si quieres distinguir cuáles de esos descuentos son legales, cuáles autorizaste y cuáles no deberían estar, revisa la guía de . ## ¿Qué es el sueldo imponible? Definición legal El sueldo imponible (o remuneración imponible) es la base de cálculo que la ley define para las cotizaciones previsionales y el Impuesto de Segunda Categoría. Está regulado en el artículo 41 del como el conjunto de r",
+      "wordCount": 1536,
       "sourceFile": "sueldo-imponible-chile.md"
     },
     {

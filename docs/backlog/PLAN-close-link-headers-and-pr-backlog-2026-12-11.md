@@ -11,10 +11,12 @@ Started: 2026-12-11
   evidence, and determine whether existing PR automation needs a bounded fix.
 - In scope: the existing homepage Link rule, published discovery resources,
   #836 data refresh and provenance gate, #840/#842 dependency updates, #857
-  archive record, and existing refresh/dependency automation.
+  archive record, and existing refresh/dependency automation. A separate
+  user authorization on 2026-12-12 expanded #836 to a focused refresh of
+  `sueldo-imponible-chile.md`, its correction entries and editorial evidence.
 - Out of scope: issue #860; new Agent Readiness capabilities; restoring or
-  restarting #857; editorial article-body changes; global Cloudflare rules or
-  cache settings.
+  restarting #857; unrelated editorial/body changes; global Cloudflare rules
+  or cache settings.
 - Invariants: preserve public URLs and existing security/indexing/cache rules;
   distinguish SII as issuer from BCCh as effective redistributor; preserve
   historical SII attribution only with its actual observation date; never
@@ -279,3 +281,45 @@ Started: 2026-12-11
   economic source snapshot without comparing it to the then-current Worker
   snapshot and official source observations.
 - No new workflows, dependencies, public URLs, endpoints, or permissions.
+
+
+## #836 focused editorial candidate (2026-12-12)
+
+- User-authorized scope: synchronize the article's strict UTM anchor to 72,802;
+  review the IUSC example under December 2026 UTM; retain or set generated
+  `updatedDate` only where a material rendered change is evidenced; audit
+  UTA's tax-year consumer without changing historical parameters; correct
+  material APV A/AFC claims identified by independent MathAudit; record both
+  material fixes in `correcciones.json`; keep `validAsOf=2026-11-20` pending
+  HumanEditor review. No edit to issue #860, #857, #867 or Cloudflare.
+- PR #836 was revalidated open/Draft/mergeable at head
+  `58e03b899e31210de3ad7010017e5cac99199813`, base
+  `f04c9aa6eba3a0883306115d3c61bcb06c871ffc`, before candidate changes.
+- December SII table: UTM $72,802 and monthly UTA $873,624. AT2026 uses UTA
+  $834,504 from Dec 2025; no tax-year parameter or consumer changed.
+- Updated article example: 13.5 × 72,802 = 982,827; RLI $971,520 is exempt;
+  RLI $983,280 yields $18.12 before rounding in the December 2026 table. The
+  second RLI crosses the exempt threshold at UTM $72,836; the previous dynamic
+  formula could show a negative tax outside its bracket, so the copy now tells
+  readers to compare the current monthly threshold first.
+- APV A delta re-audit: PASS for the 6-UTM December 31 valuation and early
+  withdrawal before pension age; it confirms capital/return tax treatment and
+  TGR refund text. Full MathAudit report remains CONDITIONAL. Fresh
+  ComplianceAgent session could not start: Claude Code CLI said
+  `Not logged in · Please run /login`; no compliance verdict was substituted.
+- Verification: `format:check` PASS; strict `check:editorial` PASS with two
+  unrelated warn-only notices; `check:ci` ran 2,340 tests (1 skipped) and
+  stopped only at `check:editorial-timeliness` because source date 2026-12-01 is
+  later than article reviewDate 2026-11-20; build PASS (334 pages, 9,794 links,
+  26 post-build checks); economic source consistency PASS (6 datasets);
+  article registration PASS (54, drift 0); routes PASS (54 unchanged).
+  `git diff --check` PASS. The timeliness gate remains intentionally open for
+  HumanEditor; no production deploy, sign-off, ready transition, or merge.
+- Change control for this editorial delta: high YMYL sensitivity because it
+  changes a tax example and APV eligibility/withdrawal claims. Scope is limited
+  to the article, correction registry, derived hero fingerprints, and evidence.
+  Rollback is a revert of this candidate after comparing the then-current UTM
+  snapshot and correction history; never restore stale examples silently.
+- Candidate commit and remote PR-head verification will be recorded after the
+  local change-control review. Do not merge or publish while the compliance
+  audit and HumanEditor gates remain open.

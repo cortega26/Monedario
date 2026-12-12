@@ -1,6 +1,48 @@
 {
   "corrections": [
     {
+      "id": "sueldo-imponible-apv-a-bonificacion-retiro",
+      "date": "2026-12-12",
+      "title": "Precisamos las condiciones y devolución de la bonificación APV A",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La explicación de APV A mencionaba la bonificación del 15% y el tope de 6 UTM sin explicitar el destino previsional requerido, el límite anual legal y la fecha de valorización del tope, ni el tratamiento de capital, rentabilidad y devolución ante retiros antes de la edad de pensión."
+      ],
+      "fixed": [
+        "Se precisa que la bonificación del 15% aplica a aportes del régimen A destinados a anticipar o incrementar la pensión, con tope de 6 UTM valorizadas al 31 de diciembre del año del ahorro y el límite anual legal equivalente a diez veces las cotizaciones obligatorias del trabajador. Si retira antes de la edad de pensión, el capital ahorrado no tributa, la rentabilidad sí tributa y se informa al Formulario 22; la administradora devuelve a TGR el 15% del retiro —o el saldo disponible si es menor— desde la cuenta de bonificaciones."
+      ],
+      "affected": "Personas que comparan los regímenes de APV o evalúan retirar anticipadamente ahorros acogidos al régimen A.",
+      "sources": "BCN — D.L. 3.500, arts. 20 L y 20 O (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); SII — Guía Práctica Renta 2026, APV (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30).",
+      "prevention": "Distinguir régimen tributario, destino previsional que habilita la bonificación y tratamiento de retiros anticipados; contrastar los límites con la versión vigente de la ley y la guía tributaria anual."
+    },
+    {
+      "id": "sueldo-imponible-ejemplo-isc-diciembre-2026",
+      "date": "2026-12-12",
+      "title": "Acotamos el ejemplo del impuesto al período de diciembre de 2026",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "El ejemplo presentaba una RLI de $983.280 en el tramo del 4% y aplicaba la fórmula con la UTM dinámica sin identificar el mes. Si la UTM cambiaba, esa RLI podía quedar bajo el umbral exento aunque la fórmula siguiera mostrando impuesto. Además, el encabezado de revisión general al 20 de noviembre no distinguía el ejemplo recalculado para diciembre."
+      ],
+      "fixed": [
+        "El ejemplo queda identificado como correspondiente a diciembre de 2026: UTM $72.802, umbral exento de 13,5 UTM de $982.827, RLI de $971.520 exenta y, para RLI de $983.280, impuesto de $18,12 antes del redondeo.",
+        "Para otros meses se debe volver a comparar la RLI con la tabla vigente del SII antes de aplicar una tasa o fórmula de tramo.",
+        "El encabezado conserva la fecha de revisión normativa general del 20 de noviembre y la distingue del ejemplo IUSC fechado para diciembre de 2026."
+      ],
+      "affected": "Personas que usan los ejemplos de sueldo imponible para estimar la aplicación mensual del Impuesto de Segunda Categoría.",
+      "sources": "SII — UTM, UTA e IPC 2026 (https://www.sii.cl/valores_y_fechas/utm/utm2026.htm); SII — Impuesto de Segunda Categoría 2026 (https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm); Superintendencia de Pensiones — comisiones AFP (https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9897.html).",
+      "prevention": "Los ejemplos tributarios que dependen de una unidad mensual indican el período y su valor; toda fórmula de tramo se aplica solo después de ubicar la RLI en la tabla oficial de ese mes."
+    },
+    {
       "id": "licencia-medica-retiro-temporal-por-auditorias",
       "date": "2026-12-11",
       "title": "Retiramos temporalmente el contenido normativo de la guía y la herramienta de licencia médica",

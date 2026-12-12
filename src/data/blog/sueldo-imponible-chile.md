@@ -30,13 +30,17 @@ articleLead:
       href: "https://www.bcn.cl/leychile/navegar?idNorma=207436"
     - label: "Superintendencia de Pensiones"
       href: "https://www.spensiones.cl/"
+    - label: "SII — UTM, UTA e IPC 2026"
+      href: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm"
     - label: "SII — Impuesto de Segunda Categoría 2026"
       href: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm"
+    - label: "SII — APV, Guía Práctica Renta 2026, pp. 30–31"
+      href: "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30"
   covers:
     - "Qué componentes del sueldo entran en la base imponible y cuáles no."
     - "Cómo la base imponible determina AFP, salud, AFC e ISC."
     - "El tope máximo imponible y su efecto en la cotización previsional."
-    - "Cómo el APV puede reducir la base del ISC (Modalidad B) o recibir una bonificación estatal del 15% (Modalidad A)."
+    - "Cómo el APV puede reducir la base del ISC (Modalidad B) o acceder a una bonificación fiscal condicionada (Modalidad A)."
   limits:
     - "No calcula el sueldo líquido completo — para eso usa la calculadora."
     - "Los tramos ISC y el tope UF se actualizan; verifica los valores vigentes en SII y Superintendencia de Pensiones."
@@ -44,7 +48,7 @@ articleLead:
 volatileData:
   - id: economic.utm.value
     sync: strict
-    expectedValue: 72440
+    expectedValue: 72802
 reviewPolicy:
   cadenceLabel: monthly
   maxDays: 30
@@ -54,12 +58,12 @@ reviewPolicy:
     - registry:categoryPolicies.empleo-ingresos
     - template:utm
   computedAt: "2026-10-19"
-updatedDate: 2026-12-06T00:00:00Z
+updatedDate: 2026-12-12T00:00:00Z
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-> **Información vigente al 2026-11-20.** El tope máximo imponible en UF y los tramos del Impuesto de Segunda Categoría se actualizan periódicamente. Verifica los valores vigentes en la Superintendencia de Pensiones y el SII antes de hacer cualquier cálculo.
+> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.
 
 Revisas tu liquidación y ves dos cifras distintas: "sueldo bruto" y "remuneración imponible". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones).
 
@@ -95,7 +99,7 @@ Sueldo bruto
   = Remuneración imponible
   − Cotización AFP (10 % + comisión AFP)
   − Cotización salud (7 % isapre/Fonasa)
-  − Cotización AFC (0,6 % trabajador en indefinido; 0 % en plazo fijo y casa particular)
+  − Cotización AFC (0,6 % persona trabajadora en contrato indefinido y con cobertura; 0 % a cargo de la persona trabajadora en plazo fijo y casa particular)
   = Renta líquida imponible
   − Impuesto de Segunda Categoría (tramo marginal)
   = Sueldo líquido
@@ -109,7 +113,7 @@ Cada descuento previsional se aplica como un porcentaje de la remuneración impo
 
 - **Cotización AFP**: 10% de ahorro obligatorio sobre la base imponible, más la comisión de tu AFP (0,46%–1,45%, según administradora).
 - **Cotización de salud**: 7% mínimo legal (Ley 18.469 Fonasa / Ley 18.933 Isapres) o la prima pactada con la isapre, lo que sea mayor.
-- **AFC (Seguro de Cesantía)**: en contrato indefinido, 0,6% el trabajador y 2,4% el empleador; en plazo fijo, el trabajador no aporta y el empleador paga 3% (2,8% CIC + 0,2% FCS); en casa particular, el trabajador no aporta y el empleador paga 3% (2,2% CIC + 0,8% FCS) (Ley 19.728, arts. 5 y 9).
+- **AFC (Seguro de Cesantía)**: para trabajadores cubiertos por el seguro, en contrato indefinido aporta 0,6% la persona trabajadora y 2,4% el empleador; en plazo fijo, la persona trabajadora no aporta y el empleador paga 3% (2,8% CIC + 0,2% FCS); en casa particular, la persona trabajadora no aporta AFC y el empleador paga 3% (2,2% CIC + 0,8% FCS) (Ley 19.728, arts. 5 y 9). La cobertura y sus excepciones deben verificarse para cada vínculo.
 
 **Tope máximo imponible**: las cotizaciones previsionales (AFP y salud) se aplican solo hasta **90,0 UF mensuales**; el Seguro de Cesantía (AFC) tiene un tope diferente de **135,2 UF mensuales**. Lo que se gana por sobre el tope no cotiza — lo que también significa que no genera pensión sobre esa porción. Verifica los valores vigentes en la [Superintendencia de Pensiones](https://www.spensiones.cl/).
 
@@ -134,13 +138,13 @@ El ISC tiene 8 tramos expresados en UTM (1 exento + 7 afectos), con tasas desde 
 
 Con UTM = [[utm | clp]]: el tramo del 4% va de [[utm * 13.5 | clp]] a [[utm * 30 | clp]] (rebaja: [[utm * 0.54 | clp]]); el del 8% hasta [[utm * 50 | clp]] (rebaja: [[utm * 1.74 | clp]]); el del 13,5% hasta [[utm * 70 | clp]] (rebaja: [[utm * 4.49 | clp]]). Los tramos en UTM son fijos por ley.
 
-El **tramo del 4%** (entre [[utm * 13.5 | clp]] y [[utm * 30 | clp]]) cubre al trabajador del ejemplo solo si su renta líquida imponible supera el tramo exento. Con AFP Capital (1,44%), la RLI es $971.520 y queda exenta; con la comisión mínima (0,46%), la RLI es $983.280 y cae en el tramo del 4%: tasa 4%, rebaja [[utm * 0.54 | clp]].
+El **tramo del 4%** (entre [[utm * 13.5 | clp]] y [[utm * 30 | clp]]) se aplica solo si la renta líquida imponible supera el límite exento del mes. Con AFP Capital (1,44%), la RLI es $971.520; con la comisión mínima de AFP Uno (0,46%), es $983.280. La clasificación de cada RLI depende de la UTM del mes; el ejemplo fechado al final usa diciembre de 2026.
 
 ## APV y reducción de la base imponible
 
 El Ahorro Previsional Voluntario (APV) puede reducir tu carga tributaria según la modalidad elegida:
 
-- **Modalidad A**: no rebaja la base imponible, pero al momento del retiro de los fondos el trabajador no paga impuesto por los aportes; el beneficio se materializa como una bonificación estatal del **15%** sobre el monto ahorrado en el año, con tope de **6 UTM anuales**, depositada por la Tesorería General de la República directamente en la cuenta de ahorro previsional ([art. 20, letra L, del D.L. 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147) para la elección del régimen y [art. 20, letra O, del D.L. 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147) para la bonificación).
+- **Modalidad A**: no rebaja la base imponible en el año del aporte. La bonificación fiscal es del **15%** sobre los aportes acogidos a este régimen que se destinen a anticipar o incrementar la pensión, con tope de **6 UTM por año calendario**, calculadas con la UTM vigente al 31 de diciembre del año del ahorro. Además, la ley limita los aportes del año con derecho a bonificación a diez veces las cotizaciones obligatorias efectuadas por el trabajador ese mismo año ([arts. 20 L y 20 O del D.L. 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01)). Si retiras fondos del APV antes de cumplir la edad de pensión, el SII distingue que el capital ahorrado en sí no tributa, pero la rentabilidad generada sí tributa y se informa para el Formulario 22. La administradora descuenta de la cuenta de bonificaciones fiscales el 15% del retiro —o el saldo disponible, si es menor— y lo devuelve a la Tesorería General de la República ([Guía Práctica Renta 2026, APV, pp. 30–31](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30)).
 - **Modalidad B**: reduce la base imponible del ISC (o del Impuesto Global Complementario), con tope de **50 UF mensuales** o **600 UF anuales** ([art. 20, letra L, del D.L. 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147), en concordancia con el [art. 42 bis de la LIR](https://www.bcn.cl/leychile/navegar?idNorma=6368) por la rebaja de base imponible).
 
 Puedes combinar ambos regímenes: no estás obligado a usar solo A o solo B para todos tus aportes. Puedes realizar aportes sucesivos bajo uno u otro régimen, y cada aporte conserva el tratamiento tributario que le corresponde ([art. 20, letra L, del D.L. 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147)). El límite conjunto de aportes acogidos a ambos regímenes es de **600 UF por año calendario**.
@@ -151,17 +155,17 @@ El resultado exacto depende de tu base imponible, tu tramo y el monto cotizado e
 
 ## Ejemplo numérico orientativo
 
-Para un trabajador con sueldo bruto de $1.200.000 sin componentes no imponibles relevantes y afiliado a AFP Capital (comisión 1,44%):
+Para un trabajador con sueldo bruto de $1.200.000 sin componentes no imponibles relevantes y afiliado a AFP Capital (comisión 1,44%). La comparación del impuesto usa la UTM de diciembre de 2026 ($72.802):
 
 1. Remuneración imponible: $1.200.000.
 2. AFP: 10% de ahorro = $120.000; comisión 1,44% = $17.280. Total AFP = $137.280.
 3. Salud (7%): $84.000.
-4. AFC (0,6% trabajador, contrato indefinido): $7.200.
+4. AFC (0,6% persona trabajadora con contrato indefinido y cobertura): $7.200.
 5. Total cotizaciones: $228.480.
 6. Renta líquida imponible: $1.200.000 − $228.480 = $971.520.
-7. ISC: la RLI ($971.520) es menor que 13,5 UTM ([[utm * 13.5 | clp]]), así que no hay retención ese mes ([fuente: SII](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm)).
+7. ISC: la RLI ($971.520) es menor que 13,5 UTM de diciembre de 2026 ($982.827), así que queda exenta ese mes ([SII — tabla de diciembre de 2026](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm)).
 8. **Sueldo líquido orientativo: $971.520** ($1.200.000 − $228.480).
 
-Con una AFP más barata la RLI sube: con la comisión mínima de 0,46%, llega a $983.280 y el ISC del tramo 4% se calcula sobre esa RLI, no sobre el bruto: [[983280 * 0.04 - utm * 0.54 | clp]]. El líquido en ese caso es [[1200000 - 216720 - (983280 * 0.04 - utm * 0.54) | clp]].
+Con la comisión de AFP Uno (0,46%), la RLI sube a $983.280. En diciembre de 2026, el límite exento es $982.827; la RLI lo supera en $453 y queda en el tramo del 4%. Según la tabla del SII, el impuesto antes del redondeo es $983.280 × 0,04 − $72.802 × 0,54 = $39.331,20 − $39.313,08 = **$18,12**. Este resultado es de ese mes: con otra UTM, compara primero la RLI con el tramo aplicable en la tabla vigente; si queda bajo 13,5 UTM, no corresponde aplicar la fórmula del 4%.
 
 Para el cálculo completo con todas las líneas, usa la guía de [liquidación de sueldo](/posts/liquidacion-de-sueldo/) o la calculadora de sueldo líquido.

@@ -1,0 +1,70 @@
+- title: "UTM, UTA e IPC 2026"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm"
+  evidence: "La tabla mensual de diciembre consigna UTM $72.802 y UTA $873.624 (UTA = UTM × 12)."
+- title: "Impuesto Único de Segunda Categoría 2026"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm"
+  evidence: "Diciembre: exento hasta $982.827; tramo siguiente 4%, rebaja $39.313,08; límite superior $2.184.060."
+- title: "UTM, UTA e IPC 2025"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/valores_y_fechas/utm/utm2025.htm"
+  evidence: "Diciembre 2025: UTM $69.542 y UTA $834.504, base de AT2026."
+- title: "Información de renta para personas naturales, año tributario 2026"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html"
+  evidence: "AT2026: 13,5 UTA = $11.265.804, calculado con UTA de diciembre de 2025 ($834.504)."
+- title: "Código del Trabajo, artículo 41"
+  publisher: "Biblioteca del Congreso Nacional de Chile"
+  date: 2026-12-12
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=207436"
+  evidence: "El art. 41 excluye del concepto de remuneración asignaciones razonables de colación y movilización, viáticos y prestaciones familiares legales."
+- title: "Topes imponibles definitivos para cotizaciones previsionales en 2026"
+  publisher: "Superintendencia de Pensiones"
+  date: 2026-12-12
+  url: "https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html"
+  evidence: "Topes mensuales 2026: 90,0 UF para pensiones/salud y 135,2 UF para seguro de cesantía."
+- title: "Comisiones AFP"
+  publisher: "Superintendencia de Pensiones"
+  date: 2026-12-12
+  url: "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9897.html"
+  evidence: "Comisiones verificadas para el ejemplo: Capital 1,44% y Uno 0,46%; el rango publicado llega a 1,45%."
+- title: "Cotizaciones del Seguro de Cesantía"
+  publisher: "AFC Chile"
+  date: 2026-12-12
+  url: "https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/"
+  evidence: "La tabla separa contrato indefinido, plazo fijo/obra y casa particular; aporte trabajador indefinido 0,6%, aporte empleador 2,4%."
+- title: "Ley 19.728, artículos 5 y 9"
+  publisher: "Biblioteca del Congreso Nacional de Chile"
+  date: 2026-12-12
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01"
+  evidence: "Art. 5 asigna el 0,6% al trabajador indefinido; fija aportes por contrato y cobertura."
+- title: "Decreto Ley 3.500, ahorro previsional voluntario"
+  publisher: "Biblioteca del Congreso Nacional de Chile"
+  date: 2026-12-12
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01"
+  evidence: "Arts. 20 L/O: bonificación 15% para ahorro destinado a anticipar/incrementar pensión; tope anual 6 UTM (valor al 31 de diciembre del año de ahorro) y aportes bonificables limitados a diez veces las cotizaciones obligatorias del año."
+- title: "Guía Práctica Renta 2026, APV"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30"
+  evidence: "Antes de cumplir edad de pensión, el capital ahorrado no tributa; p.31: la rentabilidad sí tributa y se informa para F22. La administradora devuelve 15% del retiro a TGR desde la cuenta de bonificaciones, hasta el saldo."
+- title: "Guía Práctica Renta 2026, retiros anticipados APV A"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31"
+  evidence: "La rentabilidad generada en retiro anticipado sí tributa y la institución la informa al Formulario 22."
+- title: "Ley sobre Impuesto a la Renta, artículo 42 bis"
+  publisher: "Biblioteca del Congreso Nacional de Chile"
+  date: 2026-12-12
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  evidence: "Régimen B: rebaja de base imponible, con máximos de 50 UF mensuales por planilla o 600 UF anuales según modalidad de aporte."
+- title: "Cotizaciones de salud"
+  publisher: "Superintendencia de Salud"
+  date: 2026-12-12
+  url: "https://www.superdesalud.gob.cl/tax-materias-isapres/cotizaciones-de-salud-3465/"
+  evidence: "La cotización legal de salud es 7%; la cotización pactada en Isapre puede ser mayor."

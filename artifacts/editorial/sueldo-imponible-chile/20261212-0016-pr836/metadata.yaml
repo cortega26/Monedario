@@ -1,0 +1,8 @@
+slug: sueldo-imponible-chile
+source_path: src/data/blog/sueldo-imponible-chile.md
+run_id: 20261212-0016-pr836
+scaffolded_at: 2026-12-12T03:18:06.984Z
+cut_off_date: 2026-12-12
+draft_agent: "Codex, GPT-6 family, current session"
+math_audit_agent: "Independent MathAuditAgent; full review CONDITIONAL; final APV delta re-audit PASS"
+compliance_agent: "BLOCKED: fresh Claude Code audit could not start; CLI reports not logged in; no verdict"

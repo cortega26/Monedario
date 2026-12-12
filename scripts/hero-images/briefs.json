@@ -1424,15 +1424,15 @@
         "No gift-box, reward or bonus pictogram; only meal and transit allowance cues."
       ],
       "alt": "",
-      "sourceContentHash": "8cae92f24af63f14f35bb9ebafc552984b02ec33e2fb52d8529ec9ff156efc94",
+      "sourceContentHash": "589b76c8a756de019b5d19f9c177b6a79e245ab77ee6cfcc17bbe1b2cdbda494",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-20",
-        "reviewedBy": "agent/source-review",
-        "method": "Relectura completa tras las correcciones editoriales 2026-11; se agrega el disable inline de markdownlint tras el frontmatter, que no altera el mensaje visual. Alineación de fuente visual, no cumplimiento YMYL."
+        "reviewedAt": "2026-12-12",
+        "reviewedBy": "agent/Codex-GPT-6",
+        "method": "Relectura completa del artículo, brief y escena tras fechar el ejemplo IUSC y precisar condiciones, retiro y rentabilidad de APV A, además de cobertura AFC. La liquidación con asignaciones sigue alineada; no cambia el eje visual. Se conserva la imagen, sin regeneración. Alineación visual, no auditoría YMYL ni firma de publicación."
       }
     },
     {
