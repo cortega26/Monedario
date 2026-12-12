@@ -16,7 +16,7 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
 
 - MathAudit final: **PASS** (`05-math-audit.md`; delta de cierre sobre `0858ce6f`, con auditoría integral previa sobre `a501061e`).
 - ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`).
-- Defectos de producto abiertos: **0**.
+- Defectos de producto **bloqueantes**: **0**. Observaciones no bloqueantes: **8** (ver §4 bis); dos de ellas (O-3 y O-7) requieren una decisión o verificación humana explícita.
 - `TODO:SOURCE` abiertos: **0**.
 - Gates humanos: todos sin marcar; solo HumanEditor puede marcarlos.
 - D9 (prefijo `<! markdownlint...` del índice): **OUT-OF-SCOPE**, defecto preexistente del generador de resúmenes; no bloquea el artículo y requiere un issue aparte.
@@ -40,7 +40,7 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
   - `05-math-audit-2026-12-12-fc5e3b23-fail.md` y `05-math-audit-2026-12-12-c3548c13-fail.md`: FAIL de atribución del bono de asistencia.
   - `05-math-audit.md`: PASS delta final sobre `0858ce6f`.
 - Rol: MathAuditAgent, sesión nueva efímera de solo lectura, adversarial.
-- Modelo: `gpt-6-luna` (Codex CLI 0.173.0), sin contexto de redacción.
+- Modelo: `gpt-6-luna` (Codex CLI 0.173.0), sin contexto de redacción. Comando: `codex exec -m gpt-6-luna --sandbox read-only --ephemeral --skip-git-repo-check`; el proveedor no expone un ID de sesión persistente.
 - Candidato auditado: `0858ce6f`, árbol limpio.
 - Fecha: 2026-12-12.
 - Fuentes primarias: SII UTM/UTA/IUSC/AT2026; Circular SII 42/2026; SP topes/comisiones; Superdesalud; AFC Chile; BCN Ley 19.728, D.L. 3.500, LIR arts. 42 bis y 47, D.L. 830 art. 37; DT Ord. N° 373/2017 y exclusiones del seguro; Guía Práctica Renta 2026.
@@ -77,6 +77,25 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
 
 `correcciones.json` contiene 45 entradas y registra las correcciones materiales. D9 es un defecto preexistente del generador de resúmenes (`context/published-articles-index.json`), fuera del alcance del artículo; se documenta y no se corrige a mano.
 
+## 4 bis. Observaciones no bloqueantes y verificaciones humanas
+
+El informe ComplianceAgent (`06-compliance.md`, §4) dejó ocho observaciones que no bloquean el PASS, pero que el HumanEditor debe conocer antes de firmar:
+
+| ID | Observación | Estado / acción |
+|---|---|---|
+| O-1 | El diagrama de AFC dice “plazo fijo y casa particular”; la prosa dice “plazo fijo o por obra o faena”. No es contradicción. | Informativa; armonización opcional. |
+| O-2 | La tabla de componentes cita el art. 41 para sueldo, horas extra, comisiones y gratificación, que el art. 42 enumera. La definición general del art. 41 los cubre. | Informativa; añadir “y 42” es opcional. |
+| O-3 | MUST 7: la tabla de componentes no lleva la etiqueta “resumen orientativo”. La auditora no lo trató como defecto por ser paráfrasis legal directa; una lectura estricta bajaría el veredicto a CONDITIONAL. | **Decisión humana explícita**: aceptar la cita a la tabla oficial del SII o pedir la etiqueta. |
+| O-4 | El bullet AFC es denso (~170 palabras). | Informativa; división opcional. |
+| O-5 | `sources.yaml` decía “asignaciones razonables”; el art. 41 no usa “razonables”. | Corregido en el artefacto (no se publica). |
+| O-6 | `05-math-audit.md` incluye un “Registro del orquestador” separado del informe del auditor. | Informativa; el bloque está rotulado y no altera el veredicto. |
+| O-7 | La vigencia del art. 47 LIR y el tope conjunto de 600 UF APV A+B se apoyan en fuentes secundarias/lecturas previas. | **Verificación humana en BCN** antes de la firma. |
+| O-8 | `reviewPolicy.computedAt` es 2026-10-19. No alimenta `check:editorial-timeliness` ni `lastReviewed`; es informativo. | Sin acción; se verificó que el gate usa `validAsOf`/`reviewDate`. |
+
+Integridad del contenido: `git diff --stat 0858ce6f..HEAD -- src/data/blog src/data/correcciones.json src/infrastructure/editorial scripts/hero-images context/published-articles-index.json` está vacío. Los commits posteriores solo agregan informes, metadatos y este paquete.
+
+Sobre el hash de portada: `36eaf111…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
+
 ## 5. Controles ejecutados antes de la firma humana
 
 | Control | Resultado |
@@ -89,9 +108,15 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
 | `pnpm run check:legal-constants` | PASS (4 constantes, 16 mirrors) |
 | `pnpm run check:legal-citations` | PASS (23 leyes, 54 blog, 65 páginas, 21 registry) |
 | `pnpm run check:risk-tiers` | PASS (54 posts, 22 calculadoras, 0 waivers) |
-| `pnpm run check:no-postid-urls` | PASS |
+| `pnpm run check:no-postid-urls` | PASS (281 archivos, 0 patrones prohibidos) |
 | `pnpm run check:routes` | PASS (54 rutas, sin cambios) |
+| `pnpm run astro check` | PASS (689 archivos, 0 errores, 0 warnings) |
+| `pnpm run check:workers` | PASS (16 pruebas, 3 typechecks, 0 fallos) |
 | `pnpm run check:economic-source-consistency` | PASS (6 datasets) |
+| `pnpm run check:catalog-drift` | PASS (51 publicados, 11 hubs) |
+| `pnpm run check:official-host-registry` | PASS (40 hosts, .gob.cl/.gov.cl) |
+| `pnpm run check:homepage-surface-freshness` | PASS (4 fechas derivadas) |
+| `pnpm run check:small-details` | PASS warn-only (0 bloqueantes; 2 avisos preexistentes) |
 | `pnpm run check:hero-images` / `check:hero-prompts` / `check:image-curation` / `check:image-delivery` | PASS |
 | `pnpm run check:ci` | 229 archivos de test; 2.340 pruebas PASS, 1 omitida; todos los gates previos a timeliness PASS. Se detiene solo en `check:editorial-timeliness` (ver §6) |
 | `pnpm run build` | PASS; 334 páginas, 9.818 enlaces, Pagefind 53 páginas, 26 controles post-build |
@@ -105,7 +130,7 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
 
 ## 7. Aprobación editorial solicitada
 
-> Como HumanEditor, tras revisar el expediente de afirmaciones y las fuentes primarias del artículo «Sueldo imponible en Chile», confirmo que los grupos enumerados en `02-dossier.md` están vigentes al **[FECHA REAL DE MI REVISIÓN]**. Autorizo actualizar `articleLead.validAsOf` y el aviso visible a esa fecha. Esta aprobación certifica únicamente la vigencia editorial revisada; **no autoriza publicar, marcar #836 ready ni fusionarlo**.
+> Como HumanEditor, tras revisar el expediente de afirmaciones y las fuentes primarias del artículo «Sueldo imponible en Chile», confirmo que los grupos enumerados en `02-dossier.md` están vigentes al **[FECHA REAL DE MI REVISIÓN]**, y que revisé las observaciones O-3 (etiqueta «resumen orientativo») y O-7 (vigencia del art. 47 LIR y tope conjunto de 600 UF APV A+B en BCN). Autorizo actualizar `articleLead.validAsOf` y el aviso visible a esa fecha. Esta aprobación certifica únicamente la vigencia editorial revisada; **no autoriza publicar, marcar #836 ready ni fusionarlo**.
 
 Grupos de afirmaciones a confirmar:
 - definición y exclusiones de remuneración del artículo 41 y clasificación de bonos, incluido el bono de asistencia;
