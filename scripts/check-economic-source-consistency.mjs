@@ -8,12 +8,13 @@
 // current redistributed value comes from BCCh under the terms in
 // docs/governance/DATA_SOURCE_LICENSES.md.
 //
-// It cross-checks five layers:
+// It cross-checks six layers:
 //   1. Registry — current canonical provider for editorial datasets
 //   2. Editorial snapshot — current labels or explicitly dated historical origin
 //   3. Economic snapshot — effective provider and BCCh series for public values
-//   4. Worker — wiring for the BCCh UF, USD, and UTM overrides
-//   5. ADR/license map — current publication constraints encoded below
+//   4. Worker — BCCh UF, USD, UTM, and December UTM wiring for UTA
+//   5. Editorial refresh — source observation dates are not snapshot timestamps
+//   6. ADR/license map — current publication constraints encoded below
 //
 // Exit 0 on success, exit 1 on any inconsistency.
 
@@ -47,18 +48,22 @@ const WORKER_BCCH_PATH = path.join(
   REPO_ROOT,
   "workers/economic-snapshot-refresh/src/sources/bcchSiete.ts"
 );
+const EDITORIAL_REFRESH_PATH = path.join(
+  REPO_ROOT,
+  "scripts/refresh-editorial-volatile-data.mjs"
+);
 
 const MINDICADOR_LABEL = "mindicador.cl";
 
-const HISTORICAL_UTM_SOURCE = {
+const HISTORICAL_SII_UTM_SOURCE = {
   label: "Servicio de Impuestos Internos (SII)",
   url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
   before: "2026-12-09",
 };
 
-// Current registry provider per editorial dataset. For UTM, the SII label is
-// accepted only as the origin of an editorial snapshot observed before the
-// BCCh provider transition; it does not describe the current effective provider.
+// Current registry provider per editorial dataset. The SII label is accepted
+// only as the origin of an editorial snapshot observed before the BCCh provider
+// transition; it does not describe the current effective provider for UTM/UTA.
 // mindicadorFallback follows current redistribution policy, not the legacy
 // 2026-05 Worker implementation.
 const EXPECTED = {
@@ -70,11 +75,13 @@ const EXPECTED = {
     canonicalProvider: "Banco Central de Chile",
     canonicalUrlIncludes: "F073.UTR.PRE.Z.M",
     mindicadorFallback: false,
-    historicalSource: HISTORICAL_UTM_SOURCE,
+    historicalSource: HISTORICAL_SII_UTM_SOURCE,
   },
   "economic.uta.value": {
-    canonicalProvider: "Servicio de Impuestos Internos (SII)",
-    mindicadorFallback: true,
+    canonicalProvider: "Banco Central de Chile",
+    canonicalUrlIncludes: "F073.UTR.PRE.Z.M",
+    mindicadorFallback: false,
+    historicalSource: HISTORICAL_SII_UTM_SOURCE,
   },
   "economic.ipc.monthly_variation": {
     canonicalProvider: "Instituto Nacional de Estadísticas (INE)",
@@ -110,6 +117,7 @@ const WORKER_REQUIRED = {
     "fetchUtmOverride",
     "fetchIpcOverride",
     "createIneIpcFetcher",
+    "fetchBcchMonthValue(bcchCredentials, BCCH_SERIES.UTM, year, 12)",
   ],
 };
 
@@ -129,6 +137,44 @@ function main() {
   const registry = readJson(REGISTRY_PATH);
   const snapshot = readJson(SNAPSHOT_PATH);
   const economicSnapshot = readJson(ECONOMIC_SNAPSHOT_PATH);
+  const editorialRefresh = readFileSync(EDITORIAL_REFRESH_PATH, "utf8");
+  const economicBuilderStart = editorialRefresh.indexOf(
+    "function buildEconomicDatasets"
+  );
+  const economicBuilderEnd = editorialRefresh.indexOf(
+    "function extractAfpUnoDataset",
+    economicBuilderStart
+  );
+  const economicBuilder = editorialRefresh.slice(
+    economicBuilderStart,
+    economicBuilderEnd
+  );
+  const afpExtractorStart = editorialRefresh.indexOf(
+    "function extractAfpUnoDataset"
+  );
+  const afpExtractorEnd = editorialRefresh.indexOf(
+    "async function fetchAfpDatasetsWithFallback",
+    afpExtractorStart
+  );
+  const afpExtractor = editorialRefresh.slice(
+    afpExtractorStart,
+    afpExtractorEnd
+  );
+
+  if (
+    economicBuilderStart < 0 ||
+    economicBuilderEnd < 0 ||
+    !economicBuilder.includes("lastObservedAt: resolveLastObservedAt") ||
+    /lastObservedAt:\s*observedAt/.test(economicBuilder) ||
+    afpExtractorStart < 0 ||
+    afpExtractorEnd < 0 ||
+    !afpExtractor.includes("resolveLastObservedAt") ||
+    /lastObservedAt:\s*observedAt/.test(afpExtractor)
+  ) {
+    errors.push(
+      "Editorial refresh: capture dates must not be presented as economic/AFP source observation dates; use a source date or preserve the prior observation when unchanged."
+    );
+  }
 
   for (const [datasetId, expected] of Object.entries(EXPECTED)) {
     const meta = registry.datasets?.[datasetId];
@@ -186,17 +232,17 @@ function main() {
       errors.push(`Snapshot: dataset "${datasetId}" missing — run editorial:volatile-data:refresh.`);
       continue;
     }
-    const isHistoricalUtmSource =
+    const isHistoricalSiiSource =
       expected.historicalSource &&
       emitted.lastObservedAt < expected.historicalSource.before &&
       emitted.sourceLabel === expected.historicalSource.label &&
       emitted.sourceUrl === expected.historicalSource.url;
-    if (emitted.sourceLabel !== canonical.label && !isHistoricalUtmSource) {
+    if (emitted.sourceLabel !== canonical.label && !isHistoricalSiiSource) {
       errors.push(
         `Snapshot: "${datasetId}" sourceLabel is "${emitted.sourceLabel}", expected current provider "${canonical.label}" or an explicitly dated historical source.`
       );
     }
-    if (emitted.sourceUrl !== canonical.url && !isHistoricalUtmSource) {
+    if (emitted.sourceUrl !== canonical.url && !isHistoricalSiiSource) {
       errors.push(
         `Snapshot: "${datasetId}" sourceUrl is "${emitted.sourceUrl}", expected current provider URL "${canonical.url}" or an explicitly dated historical source.`
       );
@@ -259,7 +305,7 @@ function main() {
   }
 
   console.log(
-    `[check-economic-source-consistency] OK: ${Object.keys(EXPECTED).length} registry datasets aligned; UF, UTM, and dollar provenance match ADR-20261209 and DATA_SOURCE_LICENSES (historical editorial UTM provenance preserved).`
+    `[check-economic-source-consistency] OK: ${Object.keys(EXPECTED).length} registry datasets aligned; UF, UTM, UTA, and dollar provenance match ADR-20261209 and DATA_SOURCE_LICENSES (historical SII UTM/UTA attribution preserved only before the provider transition).`
   );
 }
 

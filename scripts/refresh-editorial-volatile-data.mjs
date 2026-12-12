@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { extractEffectiveDateFromHtml } from "./lib/spanish-date.mjs";
+import { resolveLastObservedAt } from "./lib/resolve-last-observed-at.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -126,7 +127,8 @@ function buildEconomicDatasets(registry, previousSnapshot) {
     [
       "economic.imm.value",
       economicSnapshot.imm,
-      economicSnapshot.immEffectiveDate,
+      // The legal effective date is not evidence of a source observation.
+      null,
     ],
   ];
 
@@ -145,14 +147,21 @@ function buildEconomicDatasets(registry, previousSnapshot) {
       continue;
     }
     const previous = previousSnapshot?.datasets?.[datasetId];
-    const datasetObservedAt = indicatorUpdatedAt
+    const sourceObservedAt = indicatorUpdatedAt
       ? normalizeIsoDate(indicatorUpdatedAt)
-      : observedAt;
+      : null;
+    const datasetObservedAt =
+      sourceObservedAt ?? previous?.reviewTriggerDate ?? previous?.lastObservedAt ?? observedAt;
     datasets[datasetId] = {
       label: datasetMeta.label,
       value,
       unit: datasetMeta.unit,
-      lastObservedAt: observedAt,
+      lastObservedAt: resolveLastObservedAt({
+        datasetId,
+        value,
+        sourceObservedAt,
+        previous,
+      }),
       reviewTriggerDate: resolveReviewTriggerDate({
         datasetId,
         nextValue: value,
@@ -203,7 +212,12 @@ function extractAfpUnoDataset(html, overviewHtml, registry, previousSnapshot, ob
       label: registry.datasets["pensions.afp.worker_mandatory_contribution"].label,
       value: 10,
       unit: "percent",
-      lastObservedAt: observedAt,
+      lastObservedAt: resolveLastObservedAt({
+        datasetId: "pensions.afp.worker_mandatory_contribution",
+        value: 10,
+        sourceObservedAt: null,
+        previous: previousMandatory,
+      }),
       reviewTriggerDate: resolveReviewTriggerDate({
         datasetId: "pensions.afp.worker_mandatory_contribution",
         nextValue: 10,
@@ -217,7 +231,12 @@ function extractAfpUnoDataset(html, overviewHtml, registry, previousSnapshot, ob
       label: registry.datasets["pensions.afp.uno_commission"].label,
       value: commission,
       unit: "percent",
-      lastObservedAt: observedAt,
+      lastObservedAt: resolveLastObservedAt({
+        datasetId: "pensions.afp.uno_commission",
+        value: commission,
+        sourceObservedAt: null,
+        previous: previousAfpUno,
+      }),
       reviewTriggerDate: resolveReviewTriggerDate({
         datasetId: "pensions.afp.uno_commission",
         nextValue: commission,
@@ -249,8 +268,8 @@ async function fetchAfpDatasetsWithFallback(registry, previousSnapshot, observed
         `[editorial-volatile-data] AFP source unavailable (${err.message}); retaining previous snapshot values.`
       );
       return {
-        "pensions.afp.uno_commission": previousAfpUno,
         "pensions.afp.worker_mandatory_contribution": previousMandatory,
+        "pensions.afp.uno_commission": previousAfpUno,
       };
     }
     throw new Error(
