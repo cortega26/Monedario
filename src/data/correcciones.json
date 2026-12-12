@@ -21,6 +21,26 @@
       "prevention": "Distinguir régimen tributario, destino previsional que habilita la bonificación y tratamiento de retiros anticipados; contrastar los límites con la versión vigente de la ley y la guía tributaria anual."
     },
     {
+      "id": "sueldo-imponible-afc-cobertura",
+      "date": "2026-12-12",
+      "title": "Acotamos el descuento AFC a trabajadores cubiertos por el seguro",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La explicación enumeraba las tasas de AFC por tipo de contrato sin aclarar que el seguro tiene cobertura y excepciones que deben verificarse para cada vínculo. El ejemplo aplicaba 0,6% al trabajador sin explicitar esa condición."
+      ],
+      "fixed": [
+        "Se acota la regla a trabajadores cubiertos por el seguro y se indica que la cobertura y sus excepciones deben verificarse para cada vínculo. El ejemplo identifica la cobertura como condición del 0,6%. Las tasas por contrato y el tope de 135,2 UF se mantienen."
+      ],
+      "affected": "Personas que revisan el descuento de AFC en su liquidación y necesitan distinguir la regla por tipo de contrato de la cobertura efectiva.",
+      "sources": "BCN — Ley 19.728, arts. 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
+      "prevention": "Distinguir la regla general de AFC de la cobertura individual; verificar el vínculo y el tope antes de aplicar la tasa."
+    },
+    {
       "id": "sueldo-imponible-ejemplo-isc-diciembre-2026",
       "date": "2026-12-12",
       "title": "Acotamos el ejemplo del impuesto al período de diciembre de 2026",
@@ -31,11 +51,12 @@
         }
       ],
       "wrong": [
-        "El ejemplo presentaba una RLI de $983.280 en el tramo del 4% y aplicaba la fórmula con la UTM dinámica sin identificar el mes. Si la UTM cambiaba, esa RLI podía quedar bajo el umbral exento aunque la fórmula siguiera mostrando impuesto. Además, el encabezado de revisión general al 20 de noviembre no distinguía el ejemplo recalculado para diciembre."
+        "El ejemplo presentaba una RLI de $983.280 en el tramo del 4% y aplicaba la fórmula con la UTM dinámica sin identificar el mes. Si la UTM cambiaba, esa RLI podía quedar bajo el umbral exento aunque la fórmula siguiera mostrando impuesto. Además, el encabezado de revisión general al 20 de noviembre no distinguía el ejemplo recalculado para diciembre. La tabla de tramos tampoco explicitaba si los extremos eran inclusivos."
       ],
       "fixed": [
         "El ejemplo queda identificado como correspondiente a diciembre de 2026: UTM $72.802, umbral exento de 13,5 UTM de $982.827, RLI de $971.520 exenta y, para RLI de $983.280, impuesto de $18,12 antes del redondeo.",
         "Para otros meses se debe volver a comparar la RLI con la tabla vigente del SII antes de aplicar una tasa o fórmula de tramo.",
+        "La tabla explicita que el límite inferior de cada tramo afecto se excluye y el superior se incluye, y que la exención alcanza hasta 13,5 UTM inclusive.",
         "El encabezado conserva la fecha de revisión normativa general del 20 de noviembre y la distingue del ejemplo IUSC fechado para diciembre de 2026."
       ],
       "affected": "Personas que usan los ejemplos de sueldo imponible para estimar la aplicación mensual del Impuesto de Segunda Categoría.",

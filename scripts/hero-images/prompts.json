@@ -2513,13 +2513,13 @@
       "targetImagePath": "/images/hero/sueldo-imponible-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "589b76c8a756de019b5d19f9c177b6a79e245ab77ee6cfcc17bbe1b2cdbda494",
-      "briefHash": "f9dee84acf1c386595adffffad82b673a330f2e0d416261f713556e78bc9f30a",
+      "sourceContentHash": "04593e3424e6b55aa41583a2b2dfca41163dd0705b4389ed109a76632e2caaa1",
+      "briefHash": "a394ed217ededfbce8eaa48b7c63b9759d1b751b8c1d0aef245aa78f445568ad",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/Codex-GPT-6",
-        "method": "Relectura completa del artículo, brief y escena tras fechar el ejemplo IUSC y precisar condiciones, retiro y rentabilidad de APV A, además de cobertura AFC. La liquidación con asignaciones sigue alineada; no cambia el eje visual. Se conserva la imagen, sin regeneración. Alineación visual, no auditoría YMYL ni firma de publicación."
+        "method": "Relectura completa del artículo, brief y escena tras fechar el ejemplo IUSC y precisar condiciones, retiro y rentabilidad de APV A, además de cobertura AFC. Se añade una nota de lectura de los límites de los tramos del IUSC, que no altera la escena. La liquidación con asignaciones sigue alineada; no cambia el eje visual. Se conserva la imagen, sin regeneración. Alineación visual, no auditoría YMYL ni firma de publicación."
       },
       "template": "B",
       "promptTrack": "B",

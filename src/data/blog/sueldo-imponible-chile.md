@@ -136,6 +136,8 @@ El ISC tiene 8 tramos expresados en UTM (1 exento + 7 afectos), con tasas desde 
 | 120–310 UTM   | 35%    | 23,32 × UTM      |
 | Sobre 310 UTM | 40%    | 38,82 × UTM      |
 
+> **Lectura de los tramos:** el límite inferior de cada tramo afecto se excluye y el superior se incluye; la exención alcanza hasta 13,5 UTM inclusive. Así, 13,5 UTM exactas quedan exentas y el 4% se aplica desde el primer peso que supera ese límite.
+
 Con UTM = [[utm | clp]]: el tramo del 4% va de [[utm * 13.5 | clp]] a [[utm * 30 | clp]] (rebaja: [[utm * 0.54 | clp]]); el del 8% hasta [[utm * 50 | clp]] (rebaja: [[utm * 1.74 | clp]]); el del 13,5% hasta [[utm * 70 | clp]] (rebaja: [[utm * 4.49 | clp]]). Los tramos en UTM son fijos por ley.
 
 El **tramo del 4%** (entre [[utm * 13.5 | clp]] y [[utm * 30 | clp]]) se aplica solo si la renta líquida imponible supera el límite exento del mes. Con AFP Capital (1,44%), la RLI es $971.520; con la comisión mínima de AFP Uno (0,46%), es $983.280. La clasificación de cada RLI depende de la UTM del mes; el ejemplo fechado al final usa diciembre de 2026.
