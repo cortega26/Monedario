@@ -24,7 +24,7 @@ articleLead:
   answer: "La remuneración imponible es la base de las cotizaciones previsionales (AFP, salud, AFC) y del Impuesto de Segunda Categoría. Para el ISC, la renta líquida imponible (RLI) es esa base menos las cotizaciones obligatorias; en 2026 el tramo exento llega hasta 13,5 UTM. No es lo mismo que el sueldo bruto: componentes como la asignación de colación o movilización están excluidos."
   nextStepHref: "/posts/como-calcular-sueldo-liquido/"
   nextStepLabel: "Calcular tu sueldo líquido completo"
-  validAsOf: 2026-11-20
+  validAsOf: 2026-12-12
   officialSources:
     - label: "BCN — Código del Trabajo, art. 41 (remuneración y exclusiones)"
       href: "https://www.bcn.cl/leychile/navegar?idNorma=207436"
@@ -71,7 +71,7 @@ updatedDate: 2026-12-12T00:00:00Z
 
 <!-- markdownlint-disable MD013 -->
 
-> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.
+> **Última revisión normativa y editorial: 2026-12-12.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.
 
 Revisas tu liquidación y ves dos cifras distintas: "sueldo bruto" y "remuneración imponible". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones).
 
@@ -87,15 +87,17 @@ No todo lo que recibe un trabajador es remuneración imponible. La ley excluye a
 
 | Componente                       | ¿Imponible?                                         | Fundamento                                                                                       |
 | -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Sueldo base                      | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Horas extraordinarias            | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Bonos de producción o comisiones | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Gratificación legal provisionada | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
+| Sueldo base                      | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Horas extraordinarias            | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Bonos de producción o comisiones | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Gratificación legal provisionada | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
 | Asignación de colación           | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Asignación de movilización       | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Asignación familiar              | No                                                  | Beneficio estatal, no remuneración                                                               |
 | Viáticos acreditados             | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Bono de asistencia               | Sí, si remunera asistencia; no, si reembolsa gastos | Art. 41 CT; [Ord. DT N° 373/2017](https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html) |
+
+**Resumen orientativo:** la clasificación puede variar según la naturaleza del pago, las condiciones del contrato y las circunstancias del caso concreto.
 
 El punto que más confunde: la **asignación familiar** (beneficio pagado por el Estado) no es imponible. Un **bono de asistencia** sí lo es cuando se paga como contraprestación por asistir y cumplir la jornada ([art. 41 del Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)). La [Dirección del Trabajo](https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html) calificó como remuneración un bono de asistencia y puntualidad pactado en un caso concreto (Ord. N° 373/2017); esa calificación es de caso y no convierte todo bono variable en imponible. No integra la remuneración si solo reembolsa un gasto o corresponde a una exclusión expresa del artículo 41, como las prestaciones familiares legales. Si el diseño de tu bono no es claro, pide el detalle a tu empleador.
 
@@ -107,7 +109,7 @@ Sueldo bruto
   = Remuneración imponible
   − Cotización AFP (10 % + comisión AFP)
   − Cotización salud (7 % isapre/Fonasa)
-  − Cotización AFC (0,6 % persona trabajadora en contrato indefinido y con cobertura; 0 % a cargo de la persona trabajadora en plazo fijo y casa particular)
+  − Cotización AFC (0,6 % persona trabajadora en contrato indefinido y con cobertura; 0 % a cargo de la persona trabajadora en contratos a plazo fijo, por obra o faena y de casa particular)
   = Renta líquida imponible
   − Impuesto de Segunda Categoría (tramo marginal)
   = Sueldo líquido

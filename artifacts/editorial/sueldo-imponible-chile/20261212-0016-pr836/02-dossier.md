@@ -211,16 +211,16 @@ bloqueado para la decisión editorial y no autoriza publicación.
 
 ## Cierre final de la cadena — 2026-12-12
 
-- Candidato final: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`.
+- Candidato aprobado: `27e9314f0fe4c2a4624ff8f69135f464374432f2`; base auditada: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`.
 - MathAudit final: **PASS** (`05-math-audit.md`, delta sobre `0858ce6f`), tras PASS integral sobre `a501061e` y reauditorías delta que cerraron AFC/IUSC, art. 47/art. 2 y la atribución del bono de asistencia. Los FAIL se conservan en `05-math-audit-2026-12-12-*-fail.md`.
 - ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`). Históricos: bloqueo de autenticación, CONDITIONAL sobre `a501061e` y CONDITIONAL sobre `a2f82f6d` (5 defectos menores). D9 queda `OUT-OF-SCOPE` (generador del índice); los dos `HUMAN-ONLY GATE` son `validAsOf`/timeliness y MUST 9.
 - El artículo incluye exclusiones AFC (pensionados con invalidez parcial/TCP, aprendices y menores de 18 años), “plazo fijo o por obra o faena”, bono de asistencia con alcance de caso del Ord. DT 373/2017, art. 47 LIR condicionado a mayor impuesto, regímenes especiales del IUSC, APV B con impuesto único del 15%, impuesto final $18 y fuentes específicas.
 - `correcciones.json`: 45 entradas. D9 (prefijo `<! markdownlint...` del índice) es un defecto preexistente del generador, fuera del alcance del artículo.
-- `humanSignoff: null`; la aprobación editorial y la actualización de `validAsOf` siguen pendientes de HumanEditor.
+- **Aprobación humana registrada:** 2026-12-12, Carlos Ortega (HumanEditor), candidato `27e9314f`, incluidas O-3 y O-7. `validAsOf` fijado en `2026-12-12`. No autoriza publicación, Ready, merge ni deploy.
 
 ## Cierre O-7 · 12 de diciembre de 2026
 
-Verificación directa de las versiones indicadas comunicada por el responsable el 2026-12-12. Consulta de contraste del 2026-12-12.
+Las verificaciones externas de esta sección fueron realizadas por **ChatGPT como asistente de IA**, no por HumanEditor, el 2026-12-12. La aprobación humana es independiente y se registra en `metadata.yaml` y `07-publish-packet.md`. La versión fechada de la LIR (`idVersion=2026-11-01`) no renderizó en el visor; el texto de LeyChile sin ese parámetro permitió confirmar la disposición del art. 47. La consulta de contraste es del 2026-12-12.
 
 - [LIR, art. 47, versión 2026-11-01](https://www.bcn.cl/leychile/navegar?idNorma=6368&idVersion=2026-11-01). Para rentas simultáneas de distintos empleadores o pagadores, cuando de la reliquidación «no resulte un mayor impuesto a pagar, el contribuyente no estará obligado a realizarla». Extracto cotejado en el [texto BCN disponible sin parámetro de versión](https://www.bcn.cl/leychile/navegar?idNorma=6368). La vista fechada no entregó texto al visor automático. La Circular 42 no fundamenta esta excepción.
 - [DL 3.500, art. 20 L, versión 2026-09-01](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01). El monto total de los aportes acogidos a «uno u otro régimen tributario, no podrá exceder de seiscientas unidades de fomento por cada año calendario». El límite es conjunto para A y B.

@@ -187,3 +187,11 @@ Sources:
 - [SII, Circular 31/2002](https://www.sii.cl/documentos/circulares/2002/circu31.pdf)
 - [iura.cl, art. 20 DL 3.500](https://iura.cl/dl3500/20)
 - [SUSESO, art. 42 bis LIR / APV](https://www.suseso.gob.cl/612/w3-propertyvalue-185123.html)
+
+---
+
+## Registro humano posterior
+
+- 2026-12-12: Carlos Ortega (HumanEditor) aprobó la vigencia editorial del candidato `27e9314f0fe4c2a4624ff8f69135f464374432f2`, incluidas las resoluciones O-3 y O-7. `articleLead.validAsOf` se fijó en `2026-12-12`.
+- La verificación externa de O-7 fue realizada por **ChatGPT como asistente de IA**, no por HumanEditor. La versión fechada de la LIR (`idVersion=2026-11-01`) no renderizó; el texto de LeyChile sin ese parámetro confirmó la disposición del art. 47.
+- Esta aprobación no autoriza publicación, Ready, merge ni deploy. `humanSignoff` registrado en `metadata.yaml` y `07-publish-packet.md`.

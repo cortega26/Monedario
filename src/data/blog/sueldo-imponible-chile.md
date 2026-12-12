@@ -24,7 +24,7 @@ articleLead:
   answer: "La remuneración imponible es la base de las cotizaciones previsionales (AFP, salud, AFC) y del Impuesto de Segunda Categoría. Para el ISC, la renta líquida imponible (RLI) es esa base menos las cotizaciones obligatorias; en 2026 el tramo exento llega hasta 13,5 UTM. No es lo mismo que el sueldo bruto: componentes como la asignación de colación o movilización están excluidos."
   nextStepHref: "/posts/como-calcular-sueldo-liquido/"
   nextStepLabel: "Calcular tu sueldo líquido completo"
-  validAsOf: 2026-11-20
+  validAsOf: 2026-12-12
   officialSources:
     - label: "BCN — Código del Trabajo, art. 41 (remuneración y exclusiones)"
       href: "https://www.bcn.cl/leychile/navegar?idNorma=207436"
@@ -71,7 +71,7 @@ updatedDate: 2026-12-12T00:00:00Z
 
 <!-- markdownlint-disable MD013 -->
 
-> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.
+> **Última revisión normativa y editorial: 2026-12-12.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular.
 
 Revisas tu liquidación y ves dos cifras distintas: "sueldo bruto" y "remuneración imponible". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones).
 

@@ -4,22 +4,21 @@
 - Slug: `sueldo-imponible-chile`
 - Source article: `src/data/blog/sueldo-imponible-chile.md`
 - Candidate PR: #836 (Draft; no fusionar)
-- Base de auditorías: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`
+- Base de auditorías: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea` (MathAudit PASS; Compliance PASS 9,50/10).
 - Base: `main@76d160f4`
-- Base auditada hasta f2ca1331 sin cambios de producto respecto de 0858ce6f. El delta posterior se detalla en §4 bis.
-- Contenido de cierre: `586788ff6a73e5c547116150c323956af69547d8`. Revisión independiente del delta por un segundo agente Codex en modo lectura el 2026-12-12, conforme para O-1 a O-3 y O-7. Comprobó el registro de las evidencias aportadas, sin nueva consulta propia a BCN. No cambian las conclusiones normativas, la vigencia ni la firma.
+- Delta de cierre O-1/O-2/O-3/O-7: `586788ff6a73e5c547116150c323956af69547d8`. Revisión independiente del delta por un segundo agente Codex en modo lectura el 2026-12-12, conforme para O-1 a O-3 y O-7. Comprobó el registro de las evidencias aportadas, sin nueva consulta propia a BCN. No cambian las conclusiones normativas ni la auditoría general.
+- Candidato aprobado por HumanEditor: `27e9314f0fe4c2a4624ff8f69135f464374432f2`.
 - Fecha de corte del paquete: 2026-12-12
-- `humanSignoff: null`
+- `humanSignoff`: date `2026-12-12`; reviewer `Carlos Ortega (HumanEditor)`; scope: vigencia editorial del candidato `27e9314f` al `2026-12-12`, incluidas O-3 y O-7. No autoriza publicación, Ready, merge ni deploy.
 
 ## Estado del paquete
 
-Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publicación, no marca el PR como Ready y no fusiona #836. Las auditorías independientes finales emitieron PASS sobre el contenido; la única decisión pendiente es la aprobación informada de HumanEditor y la actualización de `articleLead.validAsOf` a la fecha real de su revisión.
+Status: **EDITORIAL VALIDITY APPROVED — publication authorization pending**. La firma de vigencia editorial está registrada (2026-12-12). Este paquete **no autoriza publicación**, no marca el PR como Ready, no fusiona y no despliega #836. Los gates de publicación del §8 siguen sin marcar.
 
-- MathAudit final: **PASS** (`05-math-audit.md`; delta de cierre sobre `0858ce6f`, con auditoría integral previa sobre `a501061e`).
-- ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`).
-- Cero defectos bloqueantes de producto. O-3 y O-7 resueltas. Solo falta la firma de vigencia.
+- MathAudit final: **PASS** (`05-math-audit.md`; delta de cierre sobre `0858ce6f`, con auditoría integral previa sobre `a501061e`). El delta O-1/O-2/O-3/O-7 fue revisado por un segundo agente Codex en modo lectura; no se reabrió la auditoría general.
+- ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`), sobre la base `0858ce6f`.
+- Cero defectos bloqueantes de producto. O-3 y O-7 resueltas. La firma de vigencia está registrada; la autorización de publicación es un acto separado.
 - `TODO:SOURCE` abiertos: **0**.
-- Gates humanos: todos sin marcar; solo HumanEditor puede marcarlos.
 - D9 queda separado en [#870](https://github.com/cortega26/Monedario/issues/870).
 
 ## 1. Reconciliación con main
@@ -90,7 +89,7 @@ El informe ComplianceAgent (`06-compliance.md`, §4) dejó ocho observaciones qu
 | O-4 | El bullet AFC es denso (~170 palabras). | Informativa; división opcional. |
 | O-5 | `sources.yaml` decía “asignaciones razonables”; el art. 41 no usa “razonables”. | Corregido en el artefacto (no se publica). |
 | O-6 | `05-math-audit.md` incluye un “Registro del orquestador” separado del informe del auditor. | Informativa; el bloque está rotulado y no altera el veredicto. |
-| O-7 | Art. 47 LIR y art. 20 L DL 3.500 | Verificación comunicada por el responsable. Extractos y versiones en 02-dossier.md. Sin cambio sustantivo. |
+| O-7 | Art. 47 LIR y art. 20 L DL 3.500 | Verificación externa realizada por **ChatGPT como asistente de IA**, no por HumanEditor, el 2026-12-12. La versión fechada de la LIR (`idVersion=2026-11-01`) no renderizó; el texto de LeyChile sin ese parámetro confirmó el art. 47. Extractos y versiones en `02-dossier.md`. La aprobación humana es independiente y se registra en §7 y `metadata.yaml`. |
 | O-8 | `reviewPolicy.computedAt` es 2026-10-19. No alimenta `check:editorial-timeliness` ni `lastReviewed`; es informativo. | Sin acción; se verificó que el gate usa `validAsOf`/`reviewDate`. |
 
 Desde f2ca1331 solo cambian en producto la nota, las referencias y el diagrama indicados, con sus metadatos de portada. Los informes PASS se conservan con su alcance original.
@@ -98,9 +97,9 @@ Desde f2ca1331 solo cambian en producto la nota, las referencias y el diagrama i
 Sobre el hash de portada: `1cde9195…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
 
 
-En 586788ff se verificaron el build (334 páginas, 9.818 enlaces, 26 controles), la aparición única de la nota justo después de la tabla en HTML, el control editorial estricto, las rutas, RSS, el registro de artículos y la vigencia y procedencia del snapshot. El control de vigencia editorial sigue pendiente por la fecha de revisión humana.
+En 586788ff se verificaron el build (334 páginas, 9.818 enlaces, 26 controles), la aparición única de la nota justo después de la tabla en HTML, el control editorial estricto, las rutas, RSS, el registro de artículos y la vigencia y procedencia del snapshot. Tras la firma humana, `check:editorial-timeliness` se ejecutó con `validAsOf=2026-12-12` y pasó (`drift=0`, `stale=0`).
 
-## 5. Controles de la base auditada ejecutados antes de la firma humana
+## 5. Controles ejecutados para la aprobación y el cierre
 
 | Control | Resultado |
 |---|---|
@@ -122,21 +121,25 @@ En 586788ff se verificaron el build (334 páginas, 9.818 enlaces, 26 controles),
 | `pnpm run check:homepage-surface-freshness` | PASS (4 fechas derivadas) |
 | `pnpm run check:small-details` | PASS warn-only (0 bloqueantes; 2 avisos preexistentes) |
 | `pnpm run check:hero-images` / `check:hero-prompts` / `check:image-curation` / `check:image-delivery` | PASS |
-| `pnpm run check:ci` | 229 archivos de test; 2.340 pruebas PASS, 1 omitida; todos los gates previos a timeliness PASS. Se detiene solo en `check:editorial-timeliness` (ver §6) |
+| `pnpm run check:ci` | **PASS completo**; 229 archivos de test, 2.340 pruebas PASS, 1 omitida; `check:editorial-timeliness` PASS (`drift=0`, `stale=0`); 45 correcciones |
 | `pnpm run build` | PASS; 334 páginas, 9.818 enlaces, Pagefind 53 páginas, 26 controles post-build |
 | `pnpm run check:rss` | PASS (53 ítems; 1 adición permitida; 0 removals) |
 | `pnpm run check:economic-snapshot-freshness` | PASS |
 | `git diff --check` | PASS |
 
-## 6. Timeliness: fallo dependiente exclusivamente de la firma humana
+## 6. Timeliness: resuelto por la firma humana
 
-`pnpm run check:editorial-timeliness` falla **únicamente** porque `economic.utm.value` cambió el 2026-12-01 y `reviewDate` (`articleLead.validAsOf`) es 2026-11-20. El valor esperado coincide con el snapshot (`72802`), `valueMatches=true`, `stale=false`, `drift=1`. No es un defecto aritmético ni de contenido: la Circular SII 42/2026, fechada 2026-11-09, ya publicaba la tabla de diciembre, y el artículo distingue la revisión normativa general del ejemplo fechado. Se resuelve cuando HumanEditor revise el expediente y autorice actualizar `validAsOf` y el aviso visible a la fecha real de su revisión. No se cambió artificialmente.
+Con `articleLead.validAsOf = 2026-12-12` y el aviso visible actualizado, `pnpm run check:editorial-timeliness` pasa: `published=54 stale=0 drift=0 missingValidAsOf=0`, `reviewDate=2026-12-12`, observación UTM 2026-12-01, `valueMatches=true`. El fallo anterior era exclusivamente la fecha de revisión (2026-11-20) frente a la observación UTM (2026-12-01); la Circular SII 42/2026, fechada 2026-11-09, ya publicaba la tabla de diciembre. No se cambió `validAsOf` de forma artificial: se fijó en la fecha real de la revisión humana aprobada.
 
-## 7. Aprobación editorial solicitada
+## 7. Aprobación editorial registrada
 
-> Como HumanEditor, tras revisar el expediente de afirmaciones y las fuentes primarias del artículo «Sueldo imponible en Chile», confirmo que los grupos enumerados en `02-dossier.md` están vigentes al **[FECHA REAL DE MI REVISIÓN]**, y que revisé las observaciones O-3 (etiqueta «resumen orientativo») y O-7 (vigencia del art. 47 LIR y tope conjunto de 600 UF APV A+B en BCN). Autorizo actualizar `articleLead.validAsOf` y el aviso visible a esa fecha. Esta aprobación certifica únicamente la vigencia editorial revisada; **no autoriza publicar, marcar #836 ready ni fusionarlo**.
+**Fecha:** 2026-12-12. **Responsable:** Carlos Ortega (HumanEditor). **Candidato aprobado:** `27e9314f0fe4c2a4624ff8f69135f464374432f2`.
 
-Grupos de afirmaciones a confirmar:
+> Como HumanEditor, tras revisar el expediente editorial y las evidencias aportadas, apruebo la vigencia editorial del candidato 27e9314f0fe4c2a4624ff8f69135f464374432f2 al 12 de diciembre de 2026, incluidas las resoluciones O-3 y O-7. Autorizo actualizar `articleLead.validAsOf`, el aviso visible y registrar mi firma editorial. Esta aprobación no autoriza todavía marcar Ready, fusionar ni desplegar #836.
+
+**Atribución de O-7:** la verificación externa de O-7 fue realizada por **ChatGPT como asistente de IA**, no por HumanEditor, el 2026-12-12. La versión fechada de la LIR (`idVersion=2026-11-01`) no renderizó en el visor; el texto de LeyChile sin ese parámetro permitió confirmar la disposición del art. 47. La aprobación humana es independiente y se registra en esta sección y en `metadata.yaml`.
+
+Grupos de afirmaciones confirmados:
 - definición y exclusiones de remuneración del artículo 41 y clasificación de bonos, incluido el bono de asistencia;
 - ahorro AFP obligatorio y comisiones;
 - aporte de salud y bases por contrato;
@@ -148,6 +151,8 @@ Grupos de afirmaciones a confirmar:
 - límites y advertencias del alcance del artículo.
 
 ## 8. Checklist de publicación (solo HumanEditor puede marcar)
+
+La firma de **vigencia editorial** está registrada en §7 y en `metadata.yaml`. Los siguientes gates son de **publicación** y permanecen sin marcar: la aprobación recibida no autoriza publicación, Ready, merge ni deploy.
 
 - [ ] Brief listo
 - [ ] Dossier listo
@@ -174,8 +179,9 @@ Grupos de afirmaciones a confirmar:
 - `05-math-audit-2026-12-12-initial.md`, `05-math-audit-2026-12-12-full-fail.md`, `05-math-audit-2026-12-12-a501061e.md`, `05-math-audit-2026-12-12-abf932ea-fail.md`, `05-math-audit-2026-12-12-f90e7d50-fail.md`, `05-math-audit-2026-12-12-a2f82f6d.md`, `05-math-audit-2026-12-12-fc5e3b23-fail.md`, `05-math-audit-2026-12-12-c3548c13-fail.md`.
 - `06-compliance-2026-12-12-blocked.md`, `06-compliance-2026-12-12-conditional.md`, `06-compliance-2026-12-12-reaudit-conditional.md`.
 - `07-publish-packet-2026-12-12-initial.md`.
+- Delta O-1/O-2/O-3/O-7: `586788ff` y `27e9314f`; revisión independiente del delta por un segundo agente Codex. Aprobación humana: 2026-12-12, Carlos Ortega (HumanEditor), registrada en §7 y `metadata.yaml`.
 - Los informes nuevos identifican candidato, modelo, sesión, fuentes, fecha y veredicto. No se borró ni se reescribió la evidencia anterior.
 
 ## Nota
 
-Este paquete no vuelve el artículo compliant por sí solo. No reemplaza la firma humana ni el backfill histórico. No se modificó Cloudflare ni se intervinieron #857, #860 o #867.
+Este paquete no autoriza publicación. La firma de vigencia editorial está registrada; la autorización de publicación, Ready, merge y deploy es un acto separado. No se modificó Cloudflare ni se intervinieron #857, #860 o #867.

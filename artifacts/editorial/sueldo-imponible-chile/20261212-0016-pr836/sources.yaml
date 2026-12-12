@@ -47,7 +47,7 @@
   publisher: "Biblioteca del Congreso Nacional de Chile"
   date: 2026-12-12
   url: "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01"
-  evidence: "Arts. 20 L/O: bonificación 15% para ahorro destinado a anticipar/incrementar pensión; tope anual 6 UTM (valor al 31 de diciembre del año de ahorro) y aportes bonificables limitados a diez veces las cotizaciones obligatorias del año. Art. 20 L, límite conjunto A+B de 600 UF por año calendario."
+  evidence: "Arts. 20 L/O: bonificación 15% para ahorro destinado a anticipar/incrementar pensión; tope anual 6 UTM (valor al 31 de diciembre del año de ahorro) y aportes bonificables limitados a diez veces las cotizaciones obligatorias del año. Art. 20 L, límite conjunto A+B de 600 UF por año calendario. Límite conjunto verificado externamente por ChatGPT (asistente de IA), no por HumanEditor, el 2026-12-12."
 - title: "Guía Práctica Renta 2026, APV"
   publisher: "Servicio de Impuestos Internos"
   date: 2026-12-12
@@ -92,4 +92,4 @@
   publisher: "Biblioteca del Congreso Nacional de Chile"
   date: 2026-12-12
   url: "https://www.bcn.cl/leychile/navegar?idNorma=6368&idVersion=2026-11-01"
-  evidence: "Rentas simultáneas de distintos empleadores o pagadores. Sin mayor impuesto a pagar no se exige reliquidación. Ver O-7 en 02-dossier.md."
+  evidence: "Rentas simultáneas de distintos empleadores o pagadores. Sin mayor impuesto a pagar no se exige reliquidación. Verificación externa de ChatGPT (asistente de IA), no de HumanEditor: la versión fechada no renderizó en el visor; el texto de LeyChile sin el parámetro de versión confirmó el art. 47. Ver O-7 en 02-dossier.md."
