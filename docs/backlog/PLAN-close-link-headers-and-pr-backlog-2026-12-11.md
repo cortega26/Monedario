@@ -380,3 +380,29 @@ Started: 2026-12-11
 - The final packet is `07-publish-packet.md`. All publication gates remain
   unchecked; `humanSignoff: null`. PR remains Draft: no ready transition, no
   merge, no Cloudflare changes, no intervention in #857, #860 or #867.
+
+## #836 HumanEditor approval and final gates — 2026-12-12
+
+- HumanEditor approval recorded on 2026-12-12 (Carlos Ortega) for the
+  candidate `27e9314f0fe4c2a4624ff8f69135f464374432f2`, including resolutions
+  O-3 and O-7. Scope: editorial validity at 2026-12-12; it does not authorize
+  Ready, merge or deploy.
+- `articleLead.validAsOf` and the visible notice were updated to 2026-12-12;
+  the derived index summary and hero fingerprints were regenerated. The
+  approval is recorded in `metadata.yaml`, `06-compliance.md` and
+  `07-publish-packet.md`; all publication gates remain unchecked.
+- O-7 provenance corrected: the external verification was performed by
+  **ChatGPT as an AI assistant**, not by HumanEditor. The dated LIR view
+  (`idVersion=2026-11-01`) did not render; the LeyChile text without that
+  parameter confirmed the art. 47 provision. The DL 3.500 art. 20 L joint
+  600 UF A+B limit is also recorded.
+- Final content/approval commit: `eb58b664f88a6964a9cc037293768464476ea940`.
+  Full `check:ci`: PASS, 229 test files, 2,340 tests passed, 1 skipped;
+  `check:editorial-timeliness` PASS (`drift=0`, `stale=0`); 45 correction
+  entries. Build: PASS, 334 pages, 9,818 links, 26 post-build checks. RSS,
+  routes, economic source consistency/freshness, worker checks, catalog drift,
+  official-host registry, homepage freshness, small-details (warn-only),
+  hero/image checks and `git diff --check`: PASS.
+- PR remains Draft. No Ready, merge or deploy; no Cloudflare changes; no
+  intervention in #857, #860 or #867. Publication authorization is the next
+  separate human decision.
