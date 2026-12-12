@@ -58,9 +58,9 @@ Started: 2026-12-11
   `d19a34285c9f0f4c5057e635dba3f1fa1018d31b` after the required checks.
 - #857 closed without merge; #867 contains the preservation record and
   conditions. The branch and evidence remain intact.
-- #836 remains open at `071744ba590a80e0253ae2598c13225c40a3f2e1`; its old
-  snapshot incorrectly labels UTM/UTA as SII and assigns snapshot/build dates as
-  observation dates.
+- #836 was initially revalidated at `071744ba590a80e0253ae2598c13225c40a3f2e1`;
+  that snapshot incorrectly labels UTM/UTA as SII and assigns snapshot/build
+  dates as observation dates. It is now being refreshed against the latest main.
 - Local provenance fix aligns UTM/UTA with BCCh, removes the SII/mindicador
   publication fallback, preserves source observation dates, and adds
   regression coverage. Focused tests now pass 13/13. The full `check:ci`
@@ -118,6 +118,52 @@ Started: 2026-12-11
   TOC, editorial guard and economic snapshot freshness pass. Only existing
   warn-only editorial descriptions/cluster links and two small-details notices
   remain.
+
+
+- 2026-12-12: PR #868 merged by squash as
+  `f04c9aa6eba3a0883306115d3c61bcb06c871ffc`. CI #1883, Python CI #473,
+  Docs CI #140, Security Scans #1370, the blocking external URL gate, and
+  accessibility, privacy, and resilience checks all passed. The separate
+  external URL audit was skipped as non-blocking. This is now the main used for
+  the #836 refresh.
+- Reconciled the #836 branch with current main and ran the existing volatile
+  snapshot refresh plus review-policy computation. The regenerated snapshot is
+  dated 2026-12-11 and preserves source dates: UF 41,517.96 observed 2026-12-11;
+  UTM 72,802 from BCCh series `F073.UTR.PRE.Z.M`, observed 2026-12-01; UTA
+  834,504 from the December 2025 BCCh UTM observation, observed 2025-12-01; IPC
+  0.6% from INE, observed 2026-11-01. IMM 553,553, both contribution caps,
+  AFP values, and their prior observation dates were preserved. The AFP fetch
+  was unavailable; the generator retained the prior AFP snapshot.
+- The data portion of #836 retains only the two generated `updatedDate` changes
+  from its December 6 refresh, plus the regenerated snapshot; the task log in
+  this plan also records the reconciliation. Those article values are rendered
+  from the live UTM snapshot. No article body, `validAsOf`, expected
+  value, review date, or human sign-off was changed. The sueldo-imponible
+  article remains stale: its review date is 2026-11-20 and its expected UTM is
+  72,440, while the verified snapshot is 72,802.
+- On the regenerated #836 branch, `check:ci` ran 2,340 tests successfully with
+  one skipped and `check:risk-tiers` passed (54 posts, 22 calculators, zero
+  waivers or warnings). It then failed only at `check:editorial-timeliness` on
+  the two sueldo-imponible findings above. The PR must remain unmerged and in
+  draft pending human editorial review. No new editorial audit was started.
+- Remaining controls on the regenerated branch passed: route snapshot and
+  comparison (54 routes, no changes), no-post-id URLs, Astro check (689 files,
+  zero diagnostics), all three Worker typechecks, edge guard, source consistency,
+  catalog drift, article registration, official-host registry, homepage
+  freshness, and small-details (two pre-existing warnings, zero errors).
+  `pnpm run build` passed: 334 pages, 26 post-build checks, 10,702 links, zero
+  internal or external failures; Pagefind indexed 53 pages.
+- Production recheck (2026-12-12 01:19–01:21 UTC, canonical URLs, no query
+  parameters): root GET and HEAD both return 200 but still omit `Link`; Cloudflare
+  returns `HIT`, `Age` about 2,050 seconds, and `Cache-Control: public,
+  max-age=300`. Security headers remain present. The catalog, OpenAPI, docs, and
+  indicators all return 200 for GET and HEAD with their expected content types;
+  the catalog retains RFC 9727 profile and `noindex`, and OpenAPI remains
+  `noindex`. The most recent Agent Readiness scan (2026-12-11 22:03 Chile)
+  reported 42/100, Level 2 Bot-Aware; API Catalog passed and Link Headers
+  failed. No new scanner run was made during this HTTP recheck; the observed
+  missing canonical Link still matches that failure condition. The exact cache
+  rule remains unknown, so no Cloudflare cache rule was changed.
 
 ## Change control
 
