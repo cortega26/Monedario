@@ -65,7 +65,9 @@ export function findMissingDates(previousSerie, nextSerie) {
 
 // Only the IPC ingestion timestamp is incidental. UF uses its own heartbeat.
 export function sameIpcHistory(previous, candidate) {
-  if (previous?.indicador !== "ipc" || !Array.isArray(previous.serie)) {
+  if (previous?.indicador !== "ipc" || !Array.isArray(previous.serie) ||
+      typeof previous.actualizadoEl !== "string" ||
+      !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(previous.actualizadoEl)) {
     throw new Error("Histórico IPC anterior inválido");
   }
   return isDeepStrictEqual(

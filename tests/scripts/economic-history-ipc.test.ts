@@ -126,6 +126,7 @@ describe("sameIpcHistory", () => {
       {serie:[{...row,valor:0.5}]},{fuente:"updated"},{serie:[{...row,actualizadoEl:"nested"}]}]){
       expect(sameIpcHistory(prior,{...prior,...change})).toBe(false);
     }
+    expect(()=>sameIpcHistory({...prior,actualizadoEl:undefined},prior)).toThrow();
     expect(()=>sameIpcHistory({...prior,indicador:"uf"},prior)).toThrow();
   });
 });
