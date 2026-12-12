@@ -3,7 +3,7 @@ source_path: src/data/blog/sueldo-imponible-chile.md
 run_id: 20261212-0016-pr836
 scaffolded_at: 2026-12-12T03:18:06.984Z
 cut_off_date: 2026-12-12
-approved_candidate: "27e9314f0fe4c2a4624ff8f69135f464374432f2"
+approved_candidate: "27e9314f"
 draft_agent: "Codex, GPT-6 family, drafting session"
 math_audit_agent: "Final: MathAuditAgent, Codex GPT-6 Luna, fresh ephemeral read-only session; 05-math-audit.md (delta PASS on 0858ce6f). Full audit: 05-math-audit-2026-12-12-a501061e.md (PASS). Delta O-1/O-2/O-3/O-7 reviewed by a second Codex agent on 2026-12-12; no general re-audit. Historical FAIL reports: full-fail (f330b0c4), abf932ea-fail, f90e7d50-fail, fc5e3b23-fail, c3548c13-fail."
 compliance_agent: "Final: ComplianceAgent, Claude Code Sonnet 5.5, fresh authenticated ephemeral read-only session (ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e); 06-compliance.md (PASS, 9.50/10) on 0858ce6f. O-3/O-7 resolved in the approved candidate 27e9314f. Historical: 06-compliance-2026-12-12-blocked.md (no verdict); 06-compliance-2026-12-12-conditional.md (CONDITIONAL on a501061e); 06-compliance-2026-12-12-reaudit-conditional.md (CONDITIONAL on a2f82f6d)."
@@ -12,3 +12,11 @@ human_signoff:
   reviewer: "Carlos Ortega (HumanEditor)"
   scope: "Vigencia editorial del candidato 27e9314f al 2026-12-12, incluidas las resoluciones O-3 y O-7. No autoriza publicación, Ready, merge ni deploy."
   note: "Aprobación explícita del HumanEditor en la sesión del 2026-12-12. La verificación externa de O-7 fue realizada por ChatGPT como asistente de IA, no por HumanEditor."
+publication_authorization:
+  date: 2026-12-12
+  reviewer: "Carlos Ortega (HumanEditor y propietario)"
+  authorized_package_head: "8f933fe1"
+  content_commit: "eb58b664"
+  base: "76d160f4"
+  scope: "Ratifica la aprobación editorial y autoriza completar la checklist de publicación, marcar #836 Ready y fusionar por squash. No autoriza cambios sustantivos adicionales ni intervenciones en Cloudflare, #857, #860 o #867."
+  note: "Esta autorización de publicación es distinta de la firma de vigencia editorial del 2026-12-12."

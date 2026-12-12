@@ -217,6 +217,7 @@ bloqueado para la decisión editorial y no autoriza publicación.
 - El artículo incluye exclusiones AFC (pensionados con invalidez parcial/TCP, aprendices y menores de 18 años), “plazo fijo o por obra o faena”, bono de asistencia con alcance de caso del Ord. DT 373/2017, art. 47 LIR condicionado a mayor impuesto, regímenes especiales del IUSC, APV B con impuesto único del 15%, impuesto final $18 y fuentes específicas.
 - `correcciones.json`: 45 entradas. D9 (prefijo `<! markdownlint...` del índice) es un defecto preexistente del generador, fuera del alcance del artículo.
 - **Aprobación humana registrada:** 2026-12-12, Carlos Ortega (HumanEditor), candidato `27e9314f`, incluidas O-3 y O-7. `validAsOf` fijado en `2026-12-12`. No autoriza publicación, Ready, merge ni deploy.
+- **Autorización de publicación registrada:** 2026-12-12, Carlos Ortega (HumanEditor y propietario), paquete `8f933fe1`, contenido/aprobación `eb58b664`. Autoriza completar la checklist, Ready y squash merge. Es distinta de la aprobación de vigencia; no autoriza cambios sustantivos adicionales ni intervenciones en Cloudflare, #857, #860 o #867.
 
 ## Cierre O-7 · 12 de diciembre de 2026
 

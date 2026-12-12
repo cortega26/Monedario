@@ -13,7 +13,7 @@
 
 ## Estado del paquete
 
-Status: **EDITORIAL VALIDITY APPROVED — publication authorization pending**. La firma de vigencia editorial está registrada (2026-12-12). Este paquete **no autoriza publicación**, no marca el PR como Ready, no fusiona y no despliega #836. Los gates de publicación del §8 siguen sin marcar.
+Status: **PUBLICATION AUTHORIZED — Ready/squash merge authorized; production verification pending.** La autorización de publicación del 2026-12-12 es distinta de la aprobación de vigencia editorial. El paquete autorizado es `8f933fe1`; la checklist §8 se completa con la evidencia del expediente. No se modifican Cloudflare, #857, #860 ni #867.
 
 - MathAudit final: **PASS** (`05-math-audit.md`; delta de cierre sobre `0858ce6f`, con auditoría integral previa sobre `a501061e`). El delta O-1/O-2/O-3/O-7 fue revisado por un segundo agente Codex en modo lectura; no se reabrió la auditoría general.
 - ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`), sobre la base `0858ce6f`.
@@ -150,24 +150,32 @@ Grupos de afirmaciones confirmados:
 - AFC: cobertura, excepciones, CAI y tope;
 - límites y advertencias del alcance del artículo.
 
+## 7 bis. Autorización de publicación
+
+- **Fecha:** 2026-12-12.
+- **Responsable:** Carlos Ortega (HumanEditor y propietario de Monedario).
+- **Paquete autorizado:** `8f933fe1aee882f92bd25db74fb7541bb047e367`; contenido y aprobación: `eb58b664f88a6964a9cc037293768464476ea940`; base: `main@76d160f4`.
+- **Alcance:** ratifica la aprobación editorial, autoriza completar la checklist de publicación, marcar #836 Ready y fusionar por squash. No autoriza cambios sustantivos adicionales ni intervenciones en Cloudflare, #857, #860 o #867.
+- **Diferencia:** esta autorización de publicación es distinta de la firma de vigencia editorial del §7.
+
 ## 8. Checklist de publicación (solo HumanEditor puede marcar)
 
-La firma de **vigencia editorial** está registrada en §7 y en `metadata.yaml`. Los siguientes gates son de **publicación** y permanecen sin marcar: la aprobación recibida no autoriza publicación, Ready, merge ni deploy.
+La firma de **vigencia editorial** está registrada en §7 y la **autorización de publicación** en §7 bis. Los gates se completan con la evidencia del expediente:
 
-- [ ] Brief listo
-- [ ] Dossier listo
-- [ ] Outline listo
-- [ ] Draft listo
-- [ ] Math audit listo o no aplica
-- [ ] Compliance listo
-- [ ] Fuentes completas
-- [ ] Benchmark observations separadas de fuentes oficiales
-- [ ] `localDelta` visible en el entregable final
-- [ ] Ownership/no-canibalizacion revisado
-- [ ] Fecha de corte visible para lectores
-- [ ] Prompt-injection review completo
-- [ ] `pnpm run check:hero-images` y `pnpm run check:hero-prompts` OK con el artículo en `draft: false`
-- [ ] HumanEditor sign-off
+- [X] Brief listo — `01-brief.yaml`; `check:editorial-artifacts` strict PASS.
+- [X] Dossier listo — `02-dossier.md`; O-7 atribuido a ChatGPT como asistente de IA.
+- [X] Outline listo — `03-outline.md`.
+- [X] Draft listo — `04-draft.md` sincronizado con el blog.
+- [X] Math audit listo o no aplica — `05-math-audit.md` PASS (base `0858ce6f`; delta O-1/O-2/O-3/O-7 revisado).
+- [X] Compliance listo — `06-compliance.md` PASS, 9,50/10.
+- [X] Fuentes completas — `sources.yaml` 18 entradas; `check:legal-citations` y `check:editorial` PASS.
+- [X] Benchmark observations separadas de fuentes oficiales — N/A; el brief declara que no se usaron benchmarks.
+- [X] `localDelta` visible en el entregable final — aviso, ejemplo de diciembre, AFC/APV y correcciones visibles.
+- [X] Ownership/no-canibalizacion revisado — artículo owner existente, `canonicalTopic` sin cambio; `check:article-registration` drift=0 y `check:catalog-drift` PASS.
+- [X] Fecha de corte visible para lectores — HTML: «Fecha de corte 12 de diciembre de 2026» y aviso 2026-12-12.
+- [X] Prompt-injection review completo — MathAudit/Compliance: `PROMPT_INJECTION_CANDIDATE: ninguno`.
+- [X] `pnpm run check:hero-images` y `pnpm run check:hero-prompts` OK con el artículo en `draft: false` — PASS.
+- [X] HumanEditor sign-off — aprobación editorial 2026-12-12 y autorización de publicación 2026-12-12 (ver §7 y §7 bis).
 
 ## 9. Rollback y riesgo
 
