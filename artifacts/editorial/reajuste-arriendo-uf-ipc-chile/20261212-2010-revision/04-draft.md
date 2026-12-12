@@ -82,11 +82,11 @@ Si tu contrato dice "12 UF mensuales", pagas 12 UF cada mes. Lo que varía es cu
 
 **Ejemplo hipotético:**
 
-| Mes                                | Valor UF | Arriendo en pesos |
-| ---------------------------------- | -------- | ----------------- |
-| Enero                              | $38.500  | $462.000          |
+| Mes                 | Valor UF | Arriendo en pesos |
+| ------------------- | -------- | ----------------- |
+| Enero               | $38.500  | $462.000          |
 | Julio (UF 5% mayor) | $40.425  | $485.100          |
-| Diferencia                         |          | **+$23.100**      |
+| Diferencia          |          | **+$23.100**      |
 
 La diferencia refleja la variación supuesta de la UF. Por el desfase de su cálculo, no equivale necesariamente al IPC de esos mismos meses.
 

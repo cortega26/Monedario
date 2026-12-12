@@ -160,16 +160,16 @@ La Superintendencia de Pensiones resume el APV como ahorro voluntario previsiona
 
 ## Preguntas frecuentes
 
-**¿Puedo tener APV en más de una institución?**  
+**¿Puedo tener APV en más de una institución?**\
 Sí. Pero los topes del beneficio se miran en conjunto: no tienes 600 UF por institución.
 
-**¿El beneficio del Régimen B siempre se ve mes a mes?**  
+**¿El beneficio del Régimen B siempre se ve mes a mes?**\
 No. Si va por planilla suele verse en la retención mensual; si el depósito es directo, puede regularizarse en la Operación Renta.
 
-**¿Puedo combinar Régimen A y B en el mismo año?**  
+**¿Puedo combinar Régimen A y B en el mismo año?**\
 Sí. El artículo 20 L del DL 3.500 permite usar ambos, siempre respetando los topes y el régimen elegido para cada aporte.
 
-**¿Cuál es la mejor regla rápida si solo conozco mi sueldo bruto?**  
+**¿Cuál es la mejor regla rápida si solo conozco mi sueldo bruto?**\
 No decidir todavía. Primero estima tu base imponible real. Para eso te sirve un simulador APV y, si necesitas entender tu liquidación, una guía de sueldo líquido.
 
 Si quieres aterrizar el beneficio según tu base imponible, usa el simulador APV. Y si priorizas liquidez antes de jubilarte, compara después con alternativas más flexibles como los [fondos mutuos](/posts/fondos-mutuos-comisiones-rescate-impuestos/) o un [depósito a plazo en UF o pesos](/posts/deposito-a-plazo-uf-vs-pesos/).

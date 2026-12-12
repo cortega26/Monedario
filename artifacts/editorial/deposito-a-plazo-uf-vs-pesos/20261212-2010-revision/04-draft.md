@@ -73,12 +73,12 @@ Según el Banco Central, la UF es una unidad reajustable por IPC que se actualiz
 
 ## Matriz de decisión
 
-| Variable                       | DAP en pesos                                   | DAP en UF                                                |
-| ------------------------------ | ---------------------------------------------- | -------------------------------------------------------- |
-| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales            |
-| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra                  |
-| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Mínimo de 90 días en UF |
-| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre            |
+| Variable                       | DAP en pesos                                   | DAP en UF                                     |
+| ------------------------------ | ---------------------------------------------- | --------------------------------------------- |
+| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales |
+| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra       |
+| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Mínimo de 90 días en UF                       |
+| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre |
 
 > **Dato clave (CMF Educa):** el plazo mínimo para el pago de intereses y reajustes es de 7 días en depósitos no reajustables y 90 días en UF o IVP. La regla de 90 días exceptúa otros sistemas de reajuste.
 
