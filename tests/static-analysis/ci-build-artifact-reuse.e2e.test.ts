@@ -35,6 +35,7 @@ describe("ci workflow — build isolation", () => {
     // The build job saves dist/ to the per-attempt handoff cache for
     // downstream consumers (upload-artifact is not used for this handoff).
     expect(buildSection).toContain("actions/cache/save@");
+    expect(buildSection).toMatch(/continue-on-error: true\s+uses: actions\/cache\/save@/);
     expect(buildSection).toContain(
       "site-build-handoff-${{ github.run_id }}-${{ github.run_attempt }}",
     );

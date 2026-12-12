@@ -13,6 +13,7 @@ hash.update(JSON.stringify([GITHUB_SHA, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, proce
 for (const input of ["pnpm-lock.yaml","astro.config.ts","src/infrastructure/economic/economic-parameters.snapshot.json"]) {
   hash.update(createHash("sha256").update(readFileSync(input)).digest());
 }
+const files = [];
 function visit(path) {
   const info = lstatSync(path);
   if (info.isDirectory()) {
@@ -20,9 +21,10 @@ function visit(path) {
     return;
   }
   assert(info.isFile(), path);
-  hash.update(JSON.stringify(path));
-  hash.update(createHash("sha256").update(readFileSync(path)).digest());
+  files.push(path);
 }
+visit("dist");
+assert(files.includes("dist/.well-known/api-catalog"));
 const proof = mode === "produce" ? {} : JSON.parse(DIST_PROOF);
 function token(file, pattern, field) {
   const path = "dist/" + file;
@@ -38,7 +40,10 @@ function token(file, pattern, field) {
 token("sw.js",/const CACHE = "monedario-([a-z0-9]+)"/,"version");
 token("api/indicadores-hoy.json",/"generatedAt":"([0-9TZ.:-]+)"/,"timestamp");
 token("uf-hoy/index.html",/linearGradient id="(ufg[a-z0-9]+)"/,"gradient");
-visit("dist");
+for (const path of files) {
+  hash.update(JSON.stringify(path));
+  hash.update(createHash("sha256").update(readFileSync(path)).digest());
+}
 const digest = hash.digest("hex");
 if(mode === "produce") console.log(JSON.stringify({...proof,digest}));
 else {

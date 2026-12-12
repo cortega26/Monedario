@@ -227,7 +227,9 @@ jobs:
 
       - name: Record verified output for this attempt
         id: dist-proof
-        run: echo "proof=$(node scripts/ci-dist-handoff.mjs produce)" >> "$GITHUB_OUTPUT"
+        run: |
+          proof=$(node scripts/ci-dist-handoff.mjs produce)
+          echo "proof=$proof" >> "$GITHUB_OUTPUT"
 
       - name: "💾 Save build output handoff cache"
         # Solo cuando existe consumidor downstream (a11y-audit /
