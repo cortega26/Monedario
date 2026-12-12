@@ -4,7 +4,6 @@ description: "Qué es la UTM en Chile, cómo se reajusta mensualmente según el 
 slug: utm-chile-que-es-como-funciona
 author: "Equipo Monedario"
 pubDate: 2026-04-09T12:00:00Z
-updatedDate: 2026-11-10T12:00:00Z
 tags:
   - utm
   - uta
@@ -74,6 +73,7 @@ reviewPolicy:
     - registry:categoryPolicies.general
     - template:utm
   computedAt: "2026-05-06"
+updatedDate: 2026-12-06T00:00:00Z
 ---
 
 La **UTM (Unidad Tributaria Mensual)** es la unidad de valor que usa el Estado chileno para fijar multas y tramos de impuestos. Se reajusta cada mes según la variación del IPC del segundo mes anterior.

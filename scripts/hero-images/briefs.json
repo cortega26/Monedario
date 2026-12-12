@@ -1424,15 +1424,15 @@
         "No gift-box, reward or bonus pictogram; only meal and transit allowance cues."
       ],
       "alt": "",
-      "sourceContentHash": "8cae92f24af63f14f35bb9ebafc552984b02ec33e2fb52d8529ec9ff156efc94",
+      "sourceContentHash": "071e5d03e2ffc7d6fbdfdd4fbb1cd5e2629982cf4851c3bb5149328e55980c32",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-20",
-        "reviewedBy": "agent/source-review",
-        "method": "Relectura completa tras las correcciones editoriales 2026-11; se agrega el disable inline de markdownlint tras el frontmatter, que no altera el mensaje visual. Alineación de fuente visual, no cumplimiento YMYL."
+        "reviewedAt": "2026-12-12",
+        "reviewedBy": "agent/Codex-GPT-6",
+        "method": "Revisión adicional O-1 a O-3 sin cambios en la escena de liquidación y asignaciones. Relectura completa del artículo, brief y escena tras la revisión de cumplimiento (atribución legal del art. 41, fuentes específicas, excepciones AFC/CAI, bono de asistencia, regímenes especiales del IUSC y retiro APV B). La liquidación con asignaciones sigue alineada; no cambia el eje visual. La revisión visual anterior de Codex GPT-6 sigue vigente; se actualiza el fingerprint sin regenerar la imagen. Alineación visual, no auditoría YMYL ni firma de publicación."
       }
     },
     {
