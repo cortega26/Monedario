@@ -189,7 +189,11 @@ function buildRecord(filePath, frontmatter, policy, volatileRegistry, volatileSn
       : path.basename(filePath, path.extname(filePath));
   const relativePath = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
   const effectivePolicy = resolveEditorialTimelinessPolicy(frontmatter, slug, policy);
-  const validAsOf = parseOptionalDate(frontmatter.articleLead?.validAsOf);
+  const rawDate = frontmatter.articleLead?.validAsOf;
+  const parsedDate = typeof rawDate === "string" ? parseOptionalDate(rawDate) : null;
+  const validAsOf = parsedDate && formatIsoDate(parsedDate) === rawDate.slice(0, 10)
+    ? parsedDate
+    : null;
   const updatedDate = parseOptionalDate(frontmatter.updatedDate);
   const pubDate = parseOptionalDate(frontmatter.pubDate);
   // Only a normative cut-off can start the SLA. Publication metadata

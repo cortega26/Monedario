@@ -405,6 +405,18 @@ articleLead:
     expect(result.stderr).toContain("future articleLead.validAsOf");
   });
 
+  it("blocks an impossible normative date even with a fresh snapshot", () => {
+    const root = createTempProject();
+    writeArticle(root, "future.md", `title: Future
+category: general
+pubDate: "2026-01-01"
+articleLead:
+  validAsOf: "2026-02-30"`);
+    const result = runTimelinessCheck(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("invalid date");
+  });
+
   it("fails when a runtime snapshot article omits volatileData dependencies", () => {
     const root = createTempProject();
     writeArticle(
