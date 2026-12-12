@@ -97,7 +97,7 @@
         "Se acota la regla a trabajadores cubiertos por el seguro y se indican las excepciones principales: los pensionados quedan fuera salvo que la pensión sea por invalidez parcial o se trate de trabajadores de casa particular; tras 11 años de relación laboral, el empleador mantiene solo el 0,8% al FCS. Se agrega la CAI de 1,11% de cargo del empleador en casa particular. Las tasas por contrato y el tope de 135,2 UF se mantienen; tasas y tope corresponden a 2026."
       ],
       "affected": "Personas que revisan el descuento de AFC en su liquidación y necesitan distinguir la regla por tipo de contrato de la cobertura efectiva.",
-      "sources": "BCN — Ley 19.728, arts. 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); AFC Chile — cotizaciones (https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
+      "sources": "BCN — Ley 19.728, arts. 2, 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); AFC Chile — cotizaciones (https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
       "prevention": "Distinguir la regla general de AFC de la cobertura individual y de las excepciones legales; verificar el vínculo, la CAI y el tope antes de aplicar la tasa."
     },
     {
@@ -137,7 +137,7 @@
         "La nota de regímenes especiales llamaba 'rebaja especial' a la tasa agrícola de 3,5% sobre el excedente de 10 UTM y 'rebaja fija' al impuesto de taxis, y generalizaba la reliquidación del art. 47 a toda renta de más de un empleador."
       ],
       "fixed": [
-        "Se reemplazan las denominaciones por las reglas de la Circular 42/2026: 3,5% sobre el excedente de 10 UTM (cuota exenta de $728.020 en diciembre de 2026); impuesto de taxis equivalente a 3,5% de 2 UTM ($5.096); reliquidación solo para rentas simultáneas y solo si resulta un mayor impuesto."
+        "Se reemplazan las denominaciones por las reglas de la Circular 42/2026: 3,5% sobre el excedente de 10 UTM (cuota exenta de $728.020 en diciembre de 2026); impuesto de taxis equivalente a 3,5% de 2 UTM ($5.096); la reliquidación del art. 47 LIR se refiere a rentas simultáneas y solo es obligatoria si resulta un mayor impuesto."
       ],
       "affected": "Personas con regímenes especiales de IUSC o rentas simultáneas de más de un empleador.",
       "sources": "SII — Circular N° 42/2026 (https://www.sii.cl/normativa_legislacion/circulares/2026/circu42.pdf); BCN — LIR, art. 47 (https://www.bcn.cl/leychile/navegar?idNorma=6368).",
