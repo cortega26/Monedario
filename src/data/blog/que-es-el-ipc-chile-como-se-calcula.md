@@ -64,43 +64,41 @@ El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto c
 
 No mide el precio de todo lo que existe — mide la variación de lo que compra una familia "tipo" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio.
 
-Lo calcula y publica el **INE (Instituto Nacional de Estadísticas)** todos los meses, entre el 7 y el 10 del mes siguiente.
+Lo calcula y publica cada mes el **Instituto Nacional de Estadísticas (INE)**.
 
 ## Cómo se calcula
 
-El INE realiza alrededor de **450.000 mediciones de precios al mes** en más de 30.000 puntos de venta (supermercados, farmacias, servicios, arriendo, transporte) a lo largo de todo Chile.
+El INE sigue los precios de los productos de la canasta. Cada producto tiene un peso que refleja su participación en el gasto de referencia.
 
-Esos precios se comparan con los del mes anterior. La diferencia ponderada, usando los pesos de cada categoría según cuánto gasta realmente una familia promedio, da el IPC del mes.
+El resultado es un índice. Para obtener su variación porcentual, divide el índice final por el inicial, resta uno y multiplica por cien.
 
-**Ejemplo simplificado:**
+**Ejemplo simplificado con pesos y variaciones ficticios.** Para este ejercicio usamos la distribución del gasto al inicio del mes.
 
-| Categoría            | Ponderación | Cambio precio |
-| -------------------- | ----------- | ------------- |
-| Alimentos y bebidas  | 19,8%       | +0,8%         |
-| Vivienda y servicios | 11,5%       | +0,3%         |
-| Transporte           | 12,3%       | -0,5%         |
-| Educación            | 9,1%        | +2,0%         |
-| Salud                | 5,9%        | +0,2%         |
-| Resto                | 41,4%       | +0,1%         |
-| **IPC total**        | **100%**    | **~+0,4%**    |
+| Categoría             | Ponderación | Cambio precio |
+| --------------------- | ----------- | ------------- |
+| Alimentos y bebidas   | 19,8%       | +0,8%         |
+| Vivienda y servicios  | 11,5%       | +0,3%         |
+| Transporte            | 12,3%       | -0,5%         |
+| Educación             | 9,1%        | +2,0%         |
+| Salud                 | 5,9%        | +0,2%         |
+| Resto                 | 41,4%       | +0,1%         |
+| **Total del ejemplo** | **100%**    | **+0,3666%**  |
 
-Puedes ver que el transporte baja, pero el IPC total sube de todas formas porque alimentos y educación pesan más.
+Multiplica cada cambio por su ponderación y suma los aportes. Por ejemplo, los alimentos aportan 0,198 × 0,8 = 0,1584 puntos porcentuales. El total, redondeado a un decimal, es +0,4%.
 
 ## La diferencia entre IPC mensual e inflación anual
 
-El **IPC mensual** mide el cambio de precios en un solo mes. La **inflación anual** suma esos cambios durante 12 meses acumulados.
+La [metodología del INE, sección 8.1.4](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=90), distingue tres comparaciones según el mes que uses como punto de partida.
 
-Ejemplo:
+- **Mensual** compara con el mes anterior.
+- **Acumulada en el año** compara con diciembre del año anterior.
+- **A doce meses** compara con el mismo mes del año anterior. En diciembre coincide con la acumulada del año.
 
-- IPC enero: +0,4%
-- IPC febrero: +0,2%
-- IPC acumulado (inflación anual a 12 meses): ~5% (suma de los 12 últimos meses compuestos)
-
-Cuando en las noticias dicen "la inflación anual fue 4,5%", se refieren al acumulado del año. Cuando dicen "el IPC de enero fue 0,4%", se refieren al cambio de ese mes.
+Imagina que en septiembre el índice era 100 y en septiembre del año siguiente llegó a 105. La variación a doce meses es (105 ÷ 100 − 1) × 100 = **5%**. Si en diciembre intermedio era 102, el acumulado del año hasta septiembre es (105 ÷ 102 − 1) × 100 ≈ **2,94%**. Para combinar tasas mensuales se multiplican factores. Dos alzas de 0,4% y 0,2% dan (1,004 × 1,002 − 1) × 100 = 0,6008% en esos dos meses.
 
 ## Por qué el IPC puede bajar pero igual sentirlo más caro
 
-El IPC mide el promedio. Si los alimentos suben 5% pero la gasolina baja 10%, el IPC puede mostrar una variación pequeña o negativa. Pero si eres una familia que gasta mucho en alimentos y poco en gasolina, **tu inflación personal es más alta** que la del índice.
+Si los alimentos suben y la gasolina baja, un hogar que gasta más en alimentos y menos en combustible que el promedio podría enfrentar un aumento mayor. También importa qué pasó con el resto de sus compras.
 
 Esto es normal: el IPC es un promedio estadístico, no tu experiencia individual. Si tienes hijos en colegio privado, arriendas en zona cara o gastas más en salud que el promedio, tu inflación real puede estar por encima del número oficial — y esa distancia es la que sientes en la billetera.
 
@@ -108,19 +106,19 @@ Esto es normal: el IPC es un promedio estadístico, no tu experiencia individual
 
 ### Arriendos
 
-Muchos contratos de arriendo se reajustan según el IPC o la UF, que a su vez sigue el IPC. Si firmaste un arriendo con cláusula de reajuste IPC, el aumento depende de la variación y del período que describa el contrato. Si quieres ver esa lógica aterrizada a cláusulas típicas, revisa [esta guía sobre reajuste de arriendo en Chile](/posts/reajuste-arriendo-uf-ipc-chile/).
+Si firmaste un arriendo con cláusula de reajuste IPC, el ajuste depende de la variación y del período que describa el contrato. Si quieres ver esa lógica aterrizada a cláusulas típicas, revisa [esta guía sobre reajuste de arriendo en Chile](/posts/reajuste-arriendo-uf-ipc-chile/).
 
-### Sueldo mínimo
+### Sueldo y poder de compra
 
-El sueldo mínimo en Chile se reajusta periódicamente con referencia, entre otros factores, al IPC acumulado. No es automático (requiere acuerdo político), pero la inflación pasada es el piso de la negociación.
+Si recibes el mismo sueldo en pesos y tu canasta cuesta más, ese sueldo compra menos. La variación del IPC por sí sola no permite calcular cuánto recibirás en tu próxima liquidación.
 
 ### Deudas y obligaciones en UF
 
-La UF se actualiza mensualmente según el IPC publicado. Esto significa que tus deudas en UF (hipotecas, arriendo en UF, multas) crecen en pesos si hay inflación — aunque el monto en UF no cambie.
+La UF se reajusta a diario del 10 de un mes al 9 del siguiente con la variación del IPC del mes previo al inicio del período. Una cuota fija en UF cuesta más pesos si sube la UF y menos si baja.
 
 ### Pensiones y ajustes previsionales
 
-Las pensiones solidarias — hoy representadas por la [PGU (Pensión Garantizada Universal)](/posts/pgu-pension-garantizada-universal/) — se reajustan periódicamente usando el IPC como referencia, aunque el mecanismo exacto depende de la normativa vigente y se ve afectado por la [reforma previsional 2025](/posts/reforma-previsional-2025-que-cambia-y-como-te-afecta/).
+Para entender cómo se calcula la [PGU (Pensión Garantizada Universal)](/posts/pgu-pension-garantizada-universal/) y qué cambios contempla la [reforma previsional 2025](/posts/reforma-previsional-2025-que-cambia-y-como-te-afecta/), revisa ambas guías.
 
 ---
 
@@ -133,28 +131,28 @@ El INE publica el IPC mensual en [ine.gob.cl](https://www.ine.gob.cl). El inform
 - Variación a 12 meses (%): la "inflación".
 - Desglose por división (alimentos, vivienda, transporte, etc.).
 
-El dato más útil para decisiones personales es la **variación a 12 meses**, porque refleja cuánto ha subido el nivel de precios en el último año completo. Si quieres traducir esa variación a pesos, el [actualizador por inflación](/calculadoras/actualizador-inflacion/) ajusta un monto histórico al valor de hoy.
+Para comparar septiembre con el septiembre anterior, usa la variación a doce meses. Si quieres traducir esa variación a pesos, el [actualizador por inflación](/calculadoras/actualizador-inflacion/) ajusta un monto histórico entre los meses disponibles.
 
 ---
 
 ## Preguntas frecuentes
 
-**¿El IPC incluye el precio de la vivienda para comprar?**
-No directamente. La componente "vivienda" del IPC mide principalmente arriendo equivalente y servicios del hogar (agua, luz, gas). El precio de compra de propiedades no entra directamente en el IPC.
+**¿El IPC describe el gasto exacto de mi hogar?**
+No. El peso del arriendo y de los servicios básicos en tu presupuesto puede diferir de su peso en la canasta de referencia.
 
-**¿Qué pasa si el IPC es negativo (deflación)?**
-Significa que los precios bajaron en promedio. Esto es inusual en Chile. La UF puede bajar, los arriendos en UF serían menores en pesos. En términos de poder adquisitivo, la deflación parece buena, pero en macro puede ser señal de caída en consumo y empleo.
+**¿Qué pasa si la variación mensual es negativa?**
+Los precios bajaron en promedio respecto del mes anterior. Eso no implica que todos los productos hayan bajado ni que la variación anual sea negativa.
 
 **¿Cuándo publica el INE el dato?**
-Generalmente entre el 7 y el 10 del mes siguiente. El Banco Central espera ese dato para calcular y publicar los valores diarios de la UF del período 10 al 9 del mes siguiente.
+La metodología de la UF del Banco Central indica que el INE informa la variación a más tardar el día 8 del mes siguiente.
 
 **¿Es el mismo IPC para todo Chile?**
-El INE publica un IPC nacional. También publica algunas mediciones regionales, pero el índice oficial que se usa para ajustar arriendos, UF y negociaciones es el nacional.
+El IPC nacional representa una canasta común. La variación de precios que observas en tu barrio puede diferir.
 
 **¿Dónde veo el historial del IPC?**
 En el portal de estadísticas del INE: [www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor](https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor).
 
-La UTM (Unidad Tributaria Mensual) también usa el IPC mensual como base de reajuste — si recibes o pagas multas, realizas trámites estatales, o calculas tramos de impuesto a la renta, revisa [UTM en Chile: qué es y para qué sirve](/posts/utm-chile-que-es-como-funciona/).
+Para conocer la Unidad Tributaria Mensual, revisa [UTM en Chile: qué es y para qué sirve](/posts/utm-chile-que-es-como-funciona/).
 
 ---
 
