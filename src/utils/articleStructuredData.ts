@@ -68,3 +68,39 @@ export function buildReview(
       : {}),
   };
 }
+
+/** Publish only visible Q&A. Frontmatter can identify bold labels, never supply hidden answers. */
+export function extractFaqItems(
+  body: string,
+  declared: readonly { q: string; a: string }[] = []
+): { question: string; answer: string }[] {
+  const section = body
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^```[\s\S]*?^```[^\n]*/gm, "")
+    .split(/^##[ \t]+Preguntas[ \t]+frecuentes\b[^\n]*/im)[1]
+    ?.split(/^(?:#{1,2}[ \t]+|---\s*$)/m, 1)[0];
+  if (!section) return [];
+
+  // A heading at the start is a question too. A sources heading ends the
+  // preceding answer but is never itself a question.
+  const headings = section.split(/^###[ \t]+/m).slice(1);
+  const boldFallback = !headings.length && declared.length > 0;
+  const blocks = boldFallback
+    ? section.split(/^(?=\*\*¿.+?\?\*\*\s*$)/m).slice(1)
+    : headings;
+  const items = new Map<string, string>();
+  for (const block of blocks) {
+    const [label, ...lines] = block.split("\n");
+    const question = label.replaceAll("**", "").trim();
+    if (!question.endsWith("?") || items.has(question)) continue;
+    if (boldFallback && !declared.some(({ q }) => q === question)) continue;
+    const answer = lines
+      .join(" ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replaceAll("**", "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (answer) items.set(question, answer);
+  }
+  return Array.from(items, ([question, answer]) => ({ question, answer }));
+}

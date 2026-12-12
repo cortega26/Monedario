@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildAuthorEntity,
   buildReview,
+  extractFaqItems,
 } from "@/utils/articleStructuredData";
 
 const urls = { authorUrl: "https://monedario.cl/autor/", imageUrl: "https://monedario.cl/a.jpg" };
@@ -48,5 +49,55 @@ describe("buildReview", () => {
 
   it("no publica nada sin reviewPolicy", () => {
     expect(buildReview(undefined)).toEqual({});
+  });
+});
+
+describe("extractFaqItems", () => {
+  const single = "## Preguntas frecuentes\n\n### ¿Primera?\n\nSí.";
+  const fallback = [{ q: "¿Otra?", a: "Texto solo en metadatos." }];
+
+  it("conserva la primera y única pregunta tras el H2", () => {
+    expect(extractFaqItems(single)).toEqual([{ question: "¿Primera?", answer: "Sí." }]);
+  });
+
+  it("omite la introducción y respeta orden, límites y enlaces en CRLF", () => {
+    const body = [
+      "## Preguntas frecuentes (rápidas)",
+      "Introducción.",
+      "### **¿Uno?**",
+      "La [fuente](https://example.org/) dice",
+      "**sí**.",
+      "### ¿Dos?",
+      "También.",
+      "### Fuentes oficiales",
+      "Otra sección.",
+      "## Más",
+      "### ¿Tres?",
+      "No.",
+    ].join("\r\n");
+    expect(extractFaqItems(body, fallback)).toEqual([
+      { question: "¿Uno?", answer: "La fuente dice sí." },
+      { question: "¿Dos?", answer: "También." },
+    ]);
+  });
+
+  it("descarta preguntas sin respuesta y deduplica sin mezclar fuentes", () => {
+    expect(extractFaqItems(single + "\n### ¿Primera?\nSí.\n### ¿Vacía?", fallback)).toEqual([
+      { question: "¿Primera?", answer: "Sí." },
+    ]);
+  });
+
+  it("ignora preguntas ocultas, fuentes y preguntas fuera de la sección", () => {
+    expect(extractFaqItems("### ¿Suelta?\nSí.", fallback)).toEqual([]);
+    expect(extractFaqItems("## Preguntas frecuentes\n### Fuentes oficiales\nEnlace")).toEqual([]);
+    expect(extractFaqItems("## Preguntas frecuentes\n<!--\n### ¿Oculta?\nNo.\n-->")).toEqual([]);
+    expect(extractFaqItems("## Preguntas frecuentes\n---\n### ¿Otra?\nNo.", fallback)).toEqual([]);
+  });
+
+  it("solo respalda preguntas en negrita declaradas y usa la respuesta visible", () => {
+    const body = "## Preguntas frecuentes\n**¿Otra?**\nRespuesta visible.\n**¿Distinta?**\nOtra.";
+    expect(extractFaqItems(body, fallback)).toEqual([
+      { question: "¿Otra?", answer: "Respuesta visible." },
+    ]);
   });
 });
