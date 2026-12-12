@@ -94,7 +94,7 @@ El informe ComplianceAgent (`06-compliance.md`, §4) dejó ocho observaciones qu
 
 Desde f2ca1331 solo cambian en producto la nota, las referencias y el diagrama indicados, con sus metadatos de portada. Los informes PASS se conservan con su alcance original.
 
-Sobre el hash de portada: `1cde9195…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
+Sobre el hash de portada: `071e5d03…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
 
 
 En 586788ff se verificaron el build (334 páginas, 9.818 enlaces, 26 controles), la aparición única de la nota justo después de la tabla en HTML, el control editorial estricto, las rutas, RSS, el registro de artículos y la vigencia y procedencia del snapshot. Tras la firma humana, `check:editorial-timeliness` se ejecutó con `validAsOf=2026-12-12` y pasó (`drift=0`, `stale=0`).
