@@ -256,10 +256,8 @@ async function main() {
       continue;
     }
 
-    // `computedAt` feeds ArticleJsonLd's public `lastReviewed`/`reviewedBy`
-    // fields, which assert that a human reviewed the article on that date.
-    // Automated refreshes must preserve it; a first computation falls back to
-    // the article's own review anchors, never to today's date.
+    // computedAt records policy computation. Only reviewedAt can supply
+    // lastReviewed. Preserve existing policy metadata across data refreshes.
     const previousComputedAt =
       typeof data?.reviewPolicy?.computedAt === "string"
         ? data.reviewPolicy.computedAt
