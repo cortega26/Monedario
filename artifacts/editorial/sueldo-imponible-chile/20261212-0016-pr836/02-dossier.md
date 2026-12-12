@@ -55,6 +55,7 @@ Fuentes consultadas el 2026-12-12; los extractos usados y sus URLs están en
 - [SII, Circular N° 42/2026](https://www.sii.cl/normativa_legislacion/circulares/2026/circu42.pdf): tabla IUSC de diciembre de 2026; regímenes especiales agrícolas (3,5% con cuota exenta de 10 UTM, $728.020) y taxis no propietarios (3,5% de 2 UTM, $5.096); reliquidación del art. 47 LIR.
 - [BCN, D.L. 830, art. 37](https://www.bcn.cl/leychile/navegar?idNorma=6374): aproximación a pesos de la determinación y giro de los tributos.
 - [BCN, Ley 19.728, art. 2](https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01): exclusión de pensionados salvo pensión por invalidez parcial o trabajador de casa particular.
+- [DT, exclusiones del Seguro de Cesantía](https://www.dt.gob.cl/portal/1628/w3-article-95305.html): aprendices, menores de 18 años y pensionados salvo invalidez parcial no son afectos al seguro.
 
 ### Recalculo independiente de referencia
 

@@ -34,7 +34,7 @@
         "La definición atribuía al artículo 41 del Código del Trabajo la regulación de la 'remuneración imponible' y de la base de cada cotización. El artículo 41 define qué es remuneración y qué queda excluido; la base de cada cotización la fija la norma de su régimen."
       ],
       "fixed": [
-        "Se reformula la definición: el artículo 41 define remuneración y exclusiones; la base de AFP y salud la fija el D.L. 3.500, la de AFC la Ley 19.728 y la del ISC la LIR. Se ajustan las referencias de la tabla y se enlazan las normas."
+        "Se reformula la definición: el artículo 41 define remuneración y exclusiones; la base de AFP y salud la fija el D.L. 3.500, la de AFC la Ley 19.728 y la del ISC la LIR. Se ajustan las referencias de la tabla y se enlazan las normas. Se precisan los períodos 2026 de los topes de AFP/salud y AFC, la fecha de las comisiones (2026-12-12) y la respuesta ancla con la RLI y el tramo exento de 13,5 UTM."
       ],
       "affected": "Personas que usan la definición legal para distinguir qué componentes son imponibles.",
       "sources": "BCN — Código del Trabajo, art. 41 (https://www.bcn.cl/leychile/navegar?idNorma=207436); BCN — D.L. 3.500 (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); BCN — Ley 19.728 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); BCN — LIR (https://www.bcn.cl/leychile/navegar?idNorma=6368).",
@@ -54,7 +54,7 @@
         "La tabla y el texto decían que el bono de asistencia 'depende' sin entregar criterios ni una fuente específica."
       ],
       "fixed": [
-        "Se precisa que un bono de asistencia pagado como contraprestación por asistir y cumplir la jornada es remuneración imponible, con cita del Ord. DT N° 373/2017; no integra la remuneración si solo reembolsa un gasto o corresponde a un beneficio legal."
+        "Se precisa que un bono de asistencia pagado como contraprestación por asistir y cumplir la jornada es remuneración imponible; la DT calificó así un bono mensual de asistencia y puntualidad pactado (Ord. N° 373/2017). No integra la remuneración si solo reembolsa un gasto o corresponde a un beneficio legal, conforme al art. 41 del Código del Trabajo."
       ],
       "affected": "Personas que reciben bonos de asistencia o puntualidad y revisan su base imponible.",
       "sources": "Dirección del Trabajo — Ord. N° 373/2017 (https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html); BCN — Código del Trabajo, art. 41 (https://www.bcn.cl/leychile/navegar?idNorma=207436).",
@@ -94,7 +94,7 @@
         "La explicación enumeraba las tasas de AFC por tipo de contrato sin aclarar que el seguro tiene cobertura y excepciones que deben verificarse para cada vínculo. El ejemplo aplicaba 0,6% al trabajador sin explicitar esa condición. Tampoco se mencionaban la CAI de 1,11% de casa particular, la duración de 11 años ni la excepción de invalidez parcial."
       ],
       "fixed": [
-        "Se acota la regla a trabajadores cubiertos por el seguro y se indican las excepciones principales: los pensionados quedan fuera salvo que la pensión sea por invalidez parcial o se trate de trabajadores de casa particular; tras 11 años de relación laboral, el empleador mantiene solo el 0,8% al FCS. Se agrega la CAI de 1,11% de cargo del empleador en casa particular. Las tasas por contrato y el tope de 135,2 UF se mantienen; tasas y tope corresponden a 2026."
+        "Se acota la regla a trabajadores cubiertos por el seguro y se indican las excepciones principales: los pensionados quedan fuera salvo que la pensión sea por invalidez parcial o se trate de trabajadores de casa particular; también quedan fuera los aprendices y los menores de 18 años hasta que los cumplan. Tras 11 años de relación laboral, el empleador mantiene solo el 0,8% al FCS. Se agrega la CAI de 1,11% de cargo del empleador en casa particular y se distingue el contrato a plazo fijo o por obra o faena. Las tasas por contrato y el tope de 135,2 UF se mantienen; tasas y tope corresponden a 2026."
       ],
       "affected": "Personas que revisan el descuento de AFC en su liquidación y necesitan distinguir la regla por tipo de contrato de la cobertura efectiva.",
       "sources": "BCN — Ley 19.728, arts. 2, 5 y 9 (https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01); AFC Chile — cotizaciones (https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/); Superintendencia de Pensiones — topes 2026 (https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html).",
@@ -117,6 +117,7 @@
         "El ejemplo queda identificado como correspondiente a diciembre de 2026: UTM $72.802, umbral exento de 13,5 UTM de $982.827, RLI de $971.520 exenta y, para RLI de $983.280, impuesto de $18,12 antes del redondeo.",
         "Para otros meses se debe volver a comparar la RLI con la tabla vigente del SII antes de aplicar una tasa o fórmula de tramo.",
         "La tabla explicita que el límite inferior de cada tramo afecto se excluye y el superior se incluye, y que la exención alcanza hasta 13,5 UTM inclusive.",
+        "Se explicita que el tope de 90 UF limita las cotizaciones y no la renta afecta al ISC, y se agrega el impuesto final de $18 con el art. 37 del D.L. 830.",
         "El encabezado conserva la fecha de revisión normativa general del 20 de noviembre y la distingue del ejemplo IUSC fechado para diciembre de 2026."
       ],
       "affected": "Personas que usan los ejemplos de sueldo imponible para estimar la aplicación mensual del Impuesto de Segunda Categoría.",
