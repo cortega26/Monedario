@@ -170,3 +170,24 @@ bloqueado para la decisión editorial y no autoriza publicación.
   #867.
 - La revisión normativa es un punto pendiente de HumanEditor; `validAsOf` no
   se cambia hasta su firma.
+
+## Cierre final de auditorías — 2026-12-12
+
+- Candidato final: `a501061ea43e892bc642a4c516489c451287e33f` (merge de
+  `e9f6e1de` con `main@76d160f4`, más el cierre de los dos hallazgos MathAudit).
+- MathAudit final: **PASS** (`05-math-audit.md`). El informe completo previo
+  con **FAIL** queda en `05-math-audit-2026-12-12-full-fail.md`; detectó la
+  falta de registro de la corrección material de AFC y la ambigüedad de los
+  bordes de la tabla IUSC. Ambos se corrigieron en `a501061e` con cambios
+  mínimos.
+- ComplianceAgent final: sesión Claude Code nueva, autenticada, efímera y de
+  solo lectura; veredicto en `06-compliance.md`. El intento bloqueado se
+  conserva en `06-compliance-2026-12-12-blocked.md`.
+- `correcciones.json`: 41 entradas; se registran APV A, ejemplo IUSC (incluida
+  la nota de bordes) y alcance AFC.
+- Timeliness: el único fallo es la fecha de revisión `2026-11-20` anterior a
+  la observación UTM `2026-12-01`. La Circular SII 42/2026, fechada
+  `2026-11-09`, ya publicaba la tabla de diciembre; el fallo es de calendario
+  de revisión y se resuelve con la firma humana y la actualización de
+  `validAsOf` a la fecha real de revisión. No es un defecto de producto.
+- `humanSignoff: null`; no se autoriza publicación.

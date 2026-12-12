@@ -323,3 +323,36 @@ Started: 2026-12-11
 - Candidate commit and remote PR-head verification will be recorded after the
   local change-control review. Do not merge or publish while the compliance
   audit and HumanEditor gates remain open.
+
+## #836 final candidate and audit closure — 2026-12-12
+
+- `e9f6e1de` was merged with `main@76d160f4` into `f330b0c4`; the only change
+  entering from main was the economic snapshot (UF $41,525.97 at 2026-12-12;
+  UTM $72,802 at 2026-12-01; UTA $834,504 at 2025-12-01). The article's UTM and
+  UTA claims are unchanged.
+- A full independent MathAudit over `f330b0c4` returned **FAIL** for two
+  defects: the AFC material scope change was not registered in
+  `correcciones.json`, and the IUSC table left its boundary ownership
+  ambiguous. Both were fixed in `a501061e` with minimal changes: the
+  `sueldo-imponible-afc-cobertura` correction entry and a «Lectura de los
+  tramos» note plus the corresponding correction-entry precision. No other
+  article content changed.
+- Final MathAudit over `a501061e` (clean tree): **PASS**. It verified the IUSC
+  brackets and factors, inclusive 13.5 UTM exemption, exact equality, ±$1
+  values, UTM $72,835/$72,836 sensitivity, DL 830 art. 37 rounding, AFC/APV
+  conditions, historical UTM/UTA examples, snapshots, rendered HTML, derived
+  index and hero fingerprints. Historical reports: `05-math-audit-2026-12-12-initial.md`
+  and `05-math-audit-2026-12-12-full-fail.md`.
+- `check:ci` on `a501061e`: 229 test files, 2,340 tests passed, 1 skipped; all
+  gates before timeliness passed, including 41 correction entries. The only
+  failure is `check:editorial-timeliness`: UTM observation 2026-12-01 is later
+  than article reviewDate 2026-11-20. Circular SII 42/2026 is dated
+  2026-11-09 and already publishes the December table, so this is a
+  human-review calendar gate, not a product defect; it is resolved by the
+  HumanEditor sign-off and the real `validAsOf` update.
+- Build: PASS, 334 pages, 9,794 links, Pagefind 53 pages, 26 post-build checks.
+  `check:rss` PASS (53 items, 1 allowed addition, 0 removals); routes PASS (54
+  unchanged); economic source consistency PASS (6 datasets); economic snapshot
+  freshness PASS; hero/image checks PASS; `git diff --check` PASS.
+- PR remains Draft. No ready transition, no merge, no Cloudflare changes, no
+  intervention in #857, #860 or #867. `humanSignoff: null`.

@@ -1,69 +1,67 @@
-# MathAuditAgent — informe independiente
+# MathAuditAgent — informe independiente final
 
-**Alcance y corte.** Solo lectura sobre `src/data/blog/sueldo-imponible-chile.md`, `02-dossier.md` y `sources.yaml` de `/tmp/monedario-836-refresh`. Audité el *working tree diff* sobre la base `f04c9aa6eba3a0883306115d3c61bcb06c871ffc`; el `HEAD` entonces era `58e03b899e31210de3ad7010017e5cac99199813`, pero el árbol estaba sucio, por lo que no atribuyo estos resultados a un único commit. Fuentes primarias consultadas el **2026-12-12**.
+## Expediente de ejecución
 
-## Resultados
+- Rol: MathAuditAgent.
+- Modelo: OpenAI GPT-6 Luna (`gpt-6-luna`), Codex CLI 0.173.0.
+- Sesión: nueva, efímera (`--ephemeral`), sin persistencia y sin contexto de redacción.
+- Candidato auditado: `a501061ea43e892bc642a4c516489c451287e33f`, árbol limpio (`git status --porcelain` vacío al iniciar).
+- Base: `main@76d160f4` (`76d160f49ca0cda16597e74c625e5eb4f94545da`).
+- Fecha: 2026-12-12.
+- Comando: `codex exec --sandbox read-only --ephemeral --skip-git-repo-check -C /tmp/monedario-836-final ...`.
+- Alcance: artículo, fuentes, correcciones, snapshots, índice, artículo de control UTM, HTML renderizado y huellas de hero.
+- Historial: `05-math-audit-2026-12-12-initial.md` (CONDITIONAL + delta APV PASS); `05-math-audit-2026-12-12-full-fail.md` (FAIL sobre `f330b0c4`; dos defectos cerrados en `a501061e`). Este último informe se incorporó al expediente después de la auditoría final, que por eso usó `05-math-audit.md` como antecedente.
+- Fuentes primarias: SII UTM/UTA 2026 y 2025; SII IUSC 2026; Circular SII 42/2026; SII AT2026; Superintendencia de Pensiones (topes y comisiones); Superintendencia de Salud; BCN Ley 19.728, D.L. 3.500 y LIR art. 42 bis; Guía Práctica Renta 2026; D.L. 830 art. 37.
+- Veredicto: **PASS**.
 
-- **PASS — UTM, UTA e ISC.** El SII publica para diciembre de 2026 UTM **$72.802** y UTA **$873.624** (= UTM × 12). Para diciembre de 2025 publica UTM **$69.542** y UTA **$834.504**; esta última corresponde al año comercial 2025 y al **AT2026**. La tabla del SII para AT2026 confirma el umbral anual de 13,5 UTA: **$11.265.804**. Por tanto, $873.624 no sustituye la UTA congelada de AT2026. [SII UTM/UTA 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm), [SII UTM/UTA 2025](https://www.sii.cl/valores_y_fechas/utm/utm2025.htm), [SII Renta AT2026](https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html)
+---
 
-  CodeGraph identifica `conversor-utm.astro` como consumidor del parámetro económico vigente que presenta la UTA; `operacion-renta.astro` consulta `TaxYearParameters` por año tributario, incluido AT2026 con UTA 834.504. El código de esos consumidores no cambia en el diff auditado. No corresponde sustituir esos valores de forma indiscriminada.
+# MathAuditAgent — PASS
 
-- **PASS — tramos y factores mensuales.** La tabla IUSC del SII para diciembre de 2026 confirma umbral exento **$982.827**, primer tramo afecto desde **$982.827,01** y tasa/factor **4%** con rebaja **$39.313,08**. También coinciden los siguientes tramos del artículo: cortes 13,5/30/50/70/90/120/310 UTM; tasas 4/8/13,5/23/30,4/35/40%; rebajas 0,54/1,74/4,49/11,14/17,80/23,32/38,82 UTM. [SII tabla IUSC 2026](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm)
+**Estado:** auditoría independiente terminada, solo lectura. No es una decisión de publicación ni una firma de HumanEditor.
+**Candidato:** `a501061ea43e892bc642a4c516489c451287e33f` — árbol limpio.
+**Base:** `main@76d160f4` resuelve a `76d160f49ca0cda16597e74c625e5eb4f94545da`, y es el *merge-base* del candidato. El `main` local ya avanzó a `45efc668`; eso no cambia la base auditada.
+**Fecha y sesión:** 2026-12-12; GPT-6, sesión nueva y efímera.
+**Alcance:** artículo, fuentes, correcciones, snapshots, índice, control UTM, HTML renderizado y huellas de hero. El informe `05-math-audit-2026-12-12-full-fail.md` no existía en el worktree al iniciar esta sesión; `05-math-audit.md` se trató solo como antecedente, no como prueba.
 
-- **PASS — cotizaciones, comisiones y topes de 2026, con período explícito.** La Superintendencia de Pensiones confirma ahorro obligatorio AFP de **10%**, comisiones vigentes entre **0,46% y 1,45%**, Capital **1,44%** y Uno **0,46%**. Los topes del año son **90 UF** para AFP/salud y **135,2 UF** para AFC, vigentes para remuneraciones de febrero de 2026 en adelante y durante 2026. Salud corresponde a **7%** legal; el precio pactado de Isapre puede superarlo. [SP AFP y comisiones](https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9897.html), [SP topes 2026](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html), [Superintendencia de Salud](https://www.superdesalud.gob.cl/tax-materias-isapres/cotizaciones-de-salud-3465/)
+## Tabla de auditoría
 
-- **CONDITIONAL — AFC por contrato.** Las tasas indicadas son correctas para trabajadores cubiertos por el Seguro: indefinido, 0,6% trabajador y 2,4% empleador; plazo fijo/obra, 3% empleador (2,8% CIC + 0,2% FCS); casa particular, 3% empleador (2,2% CIC + 0,8% FCS). La casa particular tiene además **1,11% CAI** de cargo del empleador, que no forma parte de ese 3% AFC. La elegibilidad y excepciones individuales no se pueden establecer solo por tipo de contrato. [AFC cotizaciones 2026](https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/), [BCN Ley 19.728 arts. 5 y 9](https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01)
+| Afirmación / número | Fuente primaria | Recálculo / trazabilidad | Resultado | Nota |
+|---|---|---|---|---|
+| Ocho tramos IUSC y rebajas | [Tabla IUSC SII 2026](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm) | Exento hasta 13,5 UTM; luego `>13,5–30` al 4%/0,54; `>30–50` al 8%/1,74; `>50–70` al 13,5%/4,49; `>70–90` al 23%/11,14; `>90–120` al 30,4%/17,80; `>120–310` al 35%/23,32; sobre 310 al 40%/38,82. Multiplicados por UTM $72.802, los topes y rebajas coinciden con la tabla del SII. | **VERIFICADO** | Los extremos quedan definidos por la nota bajo la tabla en [el artículo](/tmp/monedario-836-final/src/data/blog/sueldo-imponible-chile.md:139). |
+| Bordes oficiales de diciembre | [SII, diciembre 2026](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm) | Exento hasta $982.827,00; primer afecto $982.827,01; siguiente tramo hasta $2.184.060,00. La nota hace inclusivo el tope exento y excluye el límite inferior de cada tramo afecto. | **VERIFICADO** | Coherente con la tabla oficial y con la lectura de extremos del artículo. |
+| Ejemplo de diciembre: $18,12 | [SII, tabla IUSC](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm) y [UTM SII 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm) | `13,5 × 72.802 = 982.827`; `983.280 × 0,04 − 72.802 × 0,54 = 39.331,20 − 39.313,08 = 18,12`. | **VERIFICADO** | La ubicación y el mes están expresos; el artículo dice correctamente “antes del redondeo”. |
+| Redondeo legal | [DL 830, art. 37](https://www.bcn.cl/leychile/navegar?idNorma=6374) | La aproximación a pesos desprecia fracciones menores a $0,50 y sube las de $0,50 o más. Bajo esa aproximación, $18,12 → $18. | **VERIFICADO** | La frase “antes del redondeo” describe correctamente el cálculo de $18,12. |
+| AFC, cobertura y topes | [Ley 19.728](https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01), [AFC Chile](https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/) y [SP, topes 2026](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html) | Indefinido cubierto: trabajador 0,6%, empleador 2,4%; plazo fijo/obra: trabajador 0%, empleador 3%; casa particular: trabajador 0% AFC, empleador 3% AFC; tope AFC 135,2 UF. Ejemplo: `$1.200.000 × 0,006 = $7.200`. | **VERIFICADO** | AFC lista además CAI de AFP de 1,11% para casa particular, aparte del 3% AFC. El artículo no detalla esa cuenta, pero identifica expresamente el 3% como AFC y no lo presenta como costo patronal total. |
+| APV A y B | [DL 3.500, arts. 20 L y 20 O](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01), [Guía SII Renta 2026, pp. 30–31](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30), [LIR, art. 42 bis](https://www.bcn.cl/leychile/navegar?idNorma=6368) | A: bonificación 15%, destino a adelantar o incrementar pensión, tope de 6 UTM valorizado al 31-12 y aportes elegibles hasta 10× cotizaciones obligatorias; retiro antes de edad de pensión: capital no tributa, rentabilidad sí, y se devuelve a TGR 15% del retiro o el saldo disponible. B: 50 UF mensuales por planilla o 600 UF anuales; se puede alternar A/B y el límite conjunto es 600 UF por año calendario. | **VERIFICADO** | Coincide con [el artículo](/tmp/monedario-836-final/src/data/blog/sueldo-imponible-chile.md:149). |
+| Ejemplos históricos UTM/UTA | [SII UTM 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm), [SII UTM 2025](https://www.sii.cl/valores_y_fechas/utm/utm2025.htm), [SII Personas Naturales AT2026](https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html) | Septiembre: UTM $71.721; `13,5 × 71.721 = $968.233,50`; los cortes en pesos de la tabla del artículo UTM son los múltiplos correctos. `6 × 69.542 = 417.252`; `13,5 × 834.504 = 11.265.804`. | **VERIFICADO** | La UTA $834.504 corresponde a diciembre de 2025/AT2026; la UTA mensual de diciembre 2026 ($873.624) no la sustituye. |
+| Snapshots, token e HTML | Snapshots locales y [tabla SII UTM 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm) | `expectedValue=72802`; UTM es 72.802 en ambos snapshots; el HTML muestra `$72.802` y los importes del ejemplo, sin tokens `[[utm…]]` sin resolver. | **VERIFICADO** | El snapshot económico registra UF $41.525,97 al 12-12; el snapshot editorial conserva UF $41.517,96 al 11-12. El artículo no convierte UF a pesos, por lo que esa diferencia no invalida sus afirmaciones. |
 
-- **CONDITIONAL — APV A.** Coinciden la ausencia de rebaja inmediata de base, bonificación de **15%** y tope anual de **6 UTM**. La ley limita la bonificación a los aportes destinados a adelantar o incrementar la pensión y, para cada año, a los aportes que en conjunto no superen diez veces las cotizaciones obligatorias del trabajador. La guía SII 2026 aclara que un retiro anticipado no tributa sobre el ahorro mismo, pero se devuelve a TGR el 15% del retiro desde la cuenta de bonificación. [BCN DL 3.500 arts. 20 L y 20 O](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01), [SII Guía Práctica Renta 2026 APV](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30)
+## Cierre de los defectos previos
 
-- **PASS — APV B y combinación de regímenes.** La rebaja de base para IUSC/IGC y los límites de **50 UF mensuales** por descuento de planilla y **600 UF anuales** coinciden con LIR art. 42 bis. DL 3.500 art. 20 L permite elegir el otro régimen para aportes sucesivos y fija el máximo conjunto de aportes acogidos a uno u otro en 600 UF por año calendario. [BCN LIR art. 42 bis](https://www.bcn.cl/leychile/navegar?idNorma=6368), [BCN DL 3.500 art. 20 L](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01)
+- **AFC: RESUELTO.** [El artículo](/tmp/monedario-836-final/src/data/blog/sueldo-imponible-chile.md:116) limita la tasa del 0,6% a trabajadores cubiertos, explicita que cobertura y excepciones dependen del vínculo y condiciona el ejemplo. La entrada `sueldo-imponible-afc-cobertura` está en [correcciones.json](/tmp/monedario-836-final/src/data/correcciones.json:24), con fecha 2026-12-12, página correcta y campos `wrong`, `fixed`, `affected`, `sources` y `prevention` presentes.
+- **Extremos IUSC: RESUELTO.** La nota bajo la tabla aclara que el tope exento es inclusivo y que el límite inferior de cada tramo afecto se excluye. La entrada `sueldo-imponible-ejemplo-isc-diciembre-2026` registra esa precisión y el ejemplo fechado en diciembre ([correcciones.json](/tmp/monedario-836-final/src/data/correcciones.json:44)).
 
-## Recalculo y sensibilidad del ejemplo
+## Sensibilidad y bordes
 
-- **PASS — RLI $971.520:** `13,5 × 72.802 = 982.827`; queda exenta en diciembre. Con Capital, AFP totaliza $137.280, salud $84.000 y AFC $7.200: cotizaciones $228.480 y RLI $971.520.
-- **PASS — RLI $983.280:** con Uno, AFP totaliza $125.520; cotizaciones $216.720 y RLI $983.280. Supera el umbral de diciembre en $453. Impuesto antes de redondeo: `$983.280 × 0,04 − $72.802 × 0,54 = $39.331,20 − $39.313,08 = $18,12`.
-- **CONDITIONAL — límite dinámico:** en igualdad exacta con 13,5 UTM el impuesto es $0; el SII mantiene exento el límite inclusive. Para la RLI fija de $983.280 no existe UTM entera que produzca igualdad exacta (`983.280 / 13,5 = 72.835,555…`). Con UTM $72.835, el umbral sería $983.272,50 y el impuesto $0,30 antes de redondeo; con UTM $72.836, el umbral sería $983.286 y la RLI quedaría exenta. La fórmula aplicada fuera del tramo daría −$0,24, por lo que la advertencia nueva del artículo —comparar primero el umbral— es correcta. La RLI de $971.520 también cruza de exenta a afecta: UTM $71.965 deja el umbral en $971.527,50; UTM $71.964 lo baja a $971.514 y produce $0,24 antes de redondeo.
+- Con UTM $72.802, `13,5 UTM = $982.827`: esa igualdad queda exenta; RLI $982.826 también. La tabla SII muestra $982.827,01 como primer monto afecto; para RLI entera, $982.828 entra al tramo del 4% y genera $0,04 antes de redondear, que queda en $0.
+- Con UTM $72.835, el umbral es $983.272,50. RLI $983.280 queda $7,50 sobre el límite: $0,30 antes de redondeo. Con UTM $72.836, el umbral sube a $983.286 y la misma RLI queda exenta; la fórmula aplicada fuera del tramo daría −$0,24, por lo que la advertencia de comparar primero con la tabla es correcta.
+- En el ejemplo de diciembre, el exceso de $453 y el impuesto de $18,12 son correctos.
 
-El líquido orientativo de $971.520 es correcto bajo las premisas del ejemplo: salud al 7%, contrato AFC cubierto e indefinido, sin otros descuentos y sin superar topes. No permite verificar el líquido real de una persona con un plan Isapre superior al 7%, otros descuentos o condiciones distintas.
+## Regresiones derivadas, defectos y límites
 
-## Hallazgo temporal y límites
+- `correcciones.json` contiene 41 entradas; validación estructural de campos, tipos, fechas e IDs: sin hallazgos. Las tres entradas del 12-12 documentan cambios materiales; no encontré una corrección cosmética nueva.
+- El índice coincide con los `updatedDate`: sueldo imponible 2026-12-12 y UTM 2026-12-06. Los resúmenes reflejan el contenido. El prefijo de comentario `<! markdownlint disable MD013` del resumen de sueldo ya estaba en la base.
+- La huella activa `04593e…2caaa1` coincide en manifest, brief, prompt y ficha activa de revisión de assets. El hash distinto `0f3242…8ba537` está en el historial, no en la ficha activa.
+- En el material revisado no encontré texto sospechoso que amerite etiquetar `PROMPT_INJECTION_CANDIDATE`.
 
-**FAIL — etiqueta de vigencia para el contenido de diciembre.** `articleLead.validAsOf` y el aviso visible aún decían **2026-11-20**, mientras el ejemplo y tabla citan diciembre de 2026. La aritmética es correcta con fuentes consultadas el 2026-12-12, pero esas etiquetas no fechaban adecuadamente las cifras de diciembre; cambiar solo `validAsOf` dejaría el aviso visible desalineado.
+**Defectos:** no encontré errores aritméticos ni afirmaciones materiales no respaldadas dentro del alcance. No se modificaron archivos ni se marcaron gates humanos. **Veredicto MathAudit: PASS**; no implica autorización de publicación ni firma de HumanEditor.
 
-**No verificable sin hechos individuales:** la imponibilidad concreta de un bono de asistencia según su diseño, la cotización real pactada de Isapre y la aplicación de AFC al vínculo de una persona. El beneficio efectivo de APV depende del régimen, aportes y destino de los fondos.
+---
 
-## Veredicto
+## Registro del orquestador
 
-**CONDITIONAL** para recertificar el artículo completo: los cálculos, tasas, topes y límites revisados pasan, con las condiciones descritas; la etiqueta temporal requiere consistencia antes de certificar vigencia. No evalué firma editorial humana ni publicación. No modifiqué archivos ni ejecuté pruebas.
-
-## Cierre focalizado de la observación temporal — 2026-12-12
-
-La primera lectura marcó como **FAIL** que el aviso “Información vigente al
-2026-11-20” parecía abarcar también el ejemplo calculado con UTM de diciembre.
-El texto visible ahora dice “Última revisión normativa general: 2026-11-20” y
-fecha por separado el ejemplo IUSC como diciembre de 2026. Esto corrige esa
-ambigüedad del encabezado. `articleLead.validAsOf` permanece en 2026-11-20; no
-se certifica la vigencia de todo el artículo. El informe completo no recibió
-una reauditoría de extremo a extremo sobre el diff final y conserva su veredicto
-**CONDITIONAL**. `check:editorial-timeliness` sigue fallando hasta la decisión
-humana sobre esa fecha.
-
-## Reauditoría de delta APV A — 2026-12-12
-
-**Veredicto de este delta: PASS; no quedan residuales en las dos frases
-revisadas.** La lectura independiente del texto actualizado confirma que el
-límite de 6 UTM se valoriza con la UTM vigente al 31 de diciembre del año del
-ahorro, conforme al art. 20 O del D.L. 3.500. La frase de retiro se limita a
-retiros antes de cumplir la edad de pensión; la Guía Práctica Renta 2026 del
-SII, pp. 30–31, respalda que el capital no tributa, la rentabilidad sí tributa
-y se informa en el Formulario 22, y que la administradora devuelve a TGR el
-15% del retiro desde la cuenta de bonificaciones, hasta el saldo disponible.
-
-Fuentes reabiertas el 2026-12-12:
-
-- [BCN, D.L. 3.500, art. 20 O, versión 2026-09-01](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01).
-- [SII, Guía Práctica Renta 2026, pp. 30–31](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30).
-
-La reauditoría solo cubre estas precisiones APV. No cambia el veredicto
-**CONDITIONAL** del informe completo ni constituye firma de HumanEditor o
-autorización de publicación.
+- El informe completo anterior (`05-math-audit-2026-12-12-full-fail.md`) detectó dos defectos en `f330b0c4`: falta de registro de la corrección material de AFC y ambigüedad de los bordes de la tabla IUSC.
+- Ambos se corrigieron en `a501061e` con cambios mínimos: entrada `sueldo-imponible-afc-cobertura` en `correcciones.json`; nota «Lectura de los tramos» y precisión en la entrada `sueldo-imponible-ejemplo-isc-diciembre-2026`.
+- Este informe final se emitió sobre `a501061e`, árbol limpio. El contenido auditado no cambió después.
+- `humanSignoff` permanece `null`; este informe no es firma humana ni autorización de publicación.
