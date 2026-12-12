@@ -1723,7 +1723,7 @@
     },
     {
       "slug": "sueldo-imponible-chile",
-      "sourceContentHash": "b1ae77657a7a2d8878898a8439346c25e49678e625f9f4cde1231bdbbbd2ad72",
+      "sourceContentHash": "57e0a34351cea9669ab446be2cfbd656c87f2fa142fc29d0b486b71d5344241e",
       "title": "Sueldo imponible en Chile: qué es, qué incluye y cómo afecta tus descuentos",
       "tags": [
         "sueldo-imponible",
@@ -1752,7 +1752,7 @@
         "Ejemplo numérico orientativo"
       ],
       "bodyExcerpt": "> **Última revisión normativa general: 2026-11-20.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular. Revisas tu liquidación y ves dos cifras distintas: \"sueldo bruto\" y \"remuneración imponible\". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones). Si ya sabes qué es el imponible y quieres calcular el líquido completo, salta a la . Si tienes el número y quieres auditar las líneas del comprobante, ve a . Y si quieres distinguir cuáles de esos descuentos son legales, cuáles autorizaste y cuáles no deberían estar, revisa la guía de . ## ¿Qué es el sueldo imponible? Definición legal El **sueldo imponible** (o remuneración imponible) es la parte de la remuneración que sirve de base a las cotizaciones previsionales y al Impuesto de Segunda Categoría. El define qué es remuneración y qué queda exclu",
-      "wordCount": 1863,
+      "wordCount": 1881,
       "sourceFile": "sueldo-imponible-chile.md"
     },
     {
