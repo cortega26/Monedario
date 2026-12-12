@@ -208,3 +208,12 @@ bloqueado para la decisión editorial y no autoriza publicación.
 - `correcciones.json` contiene 45 entradas; se registran APV A, art. 41, bono de asistencia, APV B, AFC, ejemplo IUSC y regímenes especiales.
 - D9 (prefijo `<! markdownlint...` en el resumen del índice) es un defecto preexistente del generador de resúmenes, fuera del alcance de este artículo; se documenta y no se corrige en #836.
 - `humanSignoff: null`; la aprobación editorial y la actualización de `validAsOf` siguen pendientes de HumanEditor.
+
+## Cierre final de la cadena — 2026-12-12
+
+- Candidato final: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`.
+- MathAudit final: **PASS** (`05-math-audit.md`, delta sobre `0858ce6f`), tras PASS integral sobre `a501061e` y reauditorías delta que cerraron AFC/IUSC, art. 47/art. 2 y la atribución del bono de asistencia. Los FAIL se conservan en `05-math-audit-2026-12-12-*-fail.md`.
+- ComplianceAgent final: veredicto en `06-compliance.md`. Históricos: bloqueo de autenticación, CONDITIONAL sobre `a501061e` y CONDITIONAL sobre `a2f82f6d` (5 defectos menores).
+- El artículo incluye exclusiones AFC (pensionados con invalidez parcial/TCP, aprendices y menores de 18 años), “plazo fijo o por obra o faena”, bono de asistencia con alcance de caso del Ord. DT 373/2017, art. 47 LIR condicionado a mayor impuesto, regímenes especiales del IUSC, APV B con impuesto único del 15%, impuesto final $18 y fuentes específicas.
+- `correcciones.json`: 45 entradas. D9 (prefijo `<! markdownlint...` del índice) es un defecto preexistente del generador, fuera del alcance del artículo.
+- `humanSignoff: null`; la aprobación editorial y la actualización de `validAsOf` siguen pendientes de HumanEditor.
