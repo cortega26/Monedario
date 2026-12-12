@@ -1,6 +1,7 @@
 # Plan: close Link Headers and reconcile the pending PR queue
 
-Status: in progress — production Link Header on the custom domain remains blocked
+Status: in progress — #866 production checks pass; #836 awaits human editorial
+approval.
 Owner: repository owner
 Started: 2026-12-11
 
@@ -164,6 +165,108 @@ Started: 2026-12-11
   failed. No new scanner run was made during this HTTP recheck; the observed
   missing canonical Link still matches that failure condition. The exact cache
   rule remains unknown, so no Cloudflare cache rule was changed.
+
+## Current closure and evidence packet (2026-12-11)
+
+### #866 production verification after the owner purge
+
+- The owner reported canonical GET and HEAD 200 after purging Cloudflare cache:
+  HEAD was MISS; GET was HIT with Age 0. Independent checks without query
+  parameters then returned GET 200 with the expected Link header, HIT Age 170,
+  and HEAD 200 with the same Link header, HIT Age 253. Both retained
+  Cache-Control: public, max-age=300 and CSP, HSTS, X-Content-Type-Options,
+  X-Frame-Options, Referrer-Policy and Permissions-Policy. The root HTML retains
+  canonical https://monedario.cl/ and has no noindex directive.
+- The refreshed Agent Readiness scan at 2026-12-11 23:23:12 America/Santiago
+  scored 50/100, Level 2 Bot-Aware. API Catalog passed. Link Headers passed:
+  GET / returned 200, the scanner parsed exactly one Link, and found the
+  api-catalog relation.
+- #866's production acceptance criteria are complete. The previous failure was
+  an edge object missing Link; after purge, both methods and the scanner see it.
+
+### Cache incident and selective invalidation assessment
+
+- The repo has no deployment-triggered cache-purge step in .github, package.json
+  or scripts. The current deployment is managed by Cloudflare Pages Git
+  integration, not an active repo-managed deploy workflow. The existing
+  CSP/JSD runbook records that its local token lacked Zone Cache Purge permission
+  in August 2026; that historical token state was not revalidated.
+- Cloudflare documents that a proxied custom domain can have zone Cache Rules
+  or Page Rules separate from Pages' built-in cache, and those rules can serve
+  stale responses after a deployment. Its guidance is to inspect rules for the
+  custom hostname and, when appropriate, narrow/remove the offending rule and
+  purge affected URLs. The exact matching rule for this incident remains
+  unknown. Sources:
+  [Pages caching](https://developers.cloudflare.com/pages/configuration/serving-pages/),
+  [Pages custom-domain debugging](https://developers.cloudflare.com/pages/configuration/debugging-pages/).
+- A bounded future option exists but was not implemented: after a successful
+  production Pages deploy, use Cloudflare's single-file purge API for only
+  https://monedario.cl/ (files: ["https://monedario.cl/"]). Do not purge the
+  whole zone. Scope any future token to the monedario.cl zone with Cache Purge
+  only; do not grant Cache Rules, Zone Settings or broader write access.
+- Before automating, read-only review must confirm the actual cache key and
+  matching rules. Cloudflare notes URL purge can miss custom cache-key variants
+  and rules that match GET but not PURGE. A successful API HTTP 200 is not proof
+  of eviction; verify the exact canonical GET and HEAD afterward, including
+  Link, Cache-Control and security headers. A first MISS followed by a HIT with
+  the correct Link is acceptable. Sources:
+  [single-file purge](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/),
+  [purge API](https://developers.cloudflare.com/api/cache/methods/purge/),
+  [Cache Purge permission](https://developers.cloudflare.com/fundamentals/api/reference/permissions/).
+- No token, workflow, Cache Rule, Page Rule or infrastructure setting was
+  created or changed.
+
+### Focused editorial approval packet for #836
+
+- At review time, PR #836 was Draft at HEAD
+  6007fa8ce6fa157532ddbd3c95c8301542d5ff9a, based on main
+  f04c9aa6eba3a0883306115d3c61bcb06c871ffc. Its article diff contains only
+  generated updatedDate changes:
+  - sueldo-imponible-chile.md: 2026-11-08T00:00:00Z to 2026-12-06T00:00:00Z.
+  - utm-chile-que-es-como-funciona.md: 2026-11-10T12:00:00Z to
+    2026-12-06T00:00:00Z.
+  No article prose, validAsOf, expectedValue or human-review field was edited.
+- The focused finding is in sueldo-imponible-chile.md:
+  articleLead.validAsOf is 2026-11-20 (the timeliness checker reports it as
+  reviewDate); volatileData.expectedValue is 72440 with strict synchronization
+  and a monthly review policy. Its body renders UTM values through dynamic
+  tokens, so expectedValue is the guard's pinned value, not the rendered source.
+- The refreshed snapshot records UTM 72802, primarySource BCCh, series
+  F073.UTR.PRE.Z.M, period/reference date 2026-12-01 and capture time
+  2026-12-11T18:15:22.116Z. Its previous UTM is 72440 for 2026-11-01.
+  Therefore 72440 is the previous month's value; the December value is 362
+  pesos higher.
+- Official source evidence:
+  - The SII's 2026 UTM/UTA table lists November UTM 72,440 and December UTM
+    72,802, with December UTA 873,624:
+    [SII UTM/UTA/IPC 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm).
+  - SII Circular 42, dated 2026-11-09, publishes the December 2026 tax tables
+    and gives UTM 72,802 and UTA 873,624:
+    [SII Circular 42/2026](https://www.sii.cl/normativa_legislacion/circulares/2026/circu42.pdf).
+  - BCCh BDE exposes series F073.UTR.PRE.Z.M and identifies SII as the UTM
+    source. This preserves the distinction: SII is the legal issuer/source;
+    BCCh is the effective series provider recorded by the snapshot. The ADR
+    and license register remain
+    [ADR-20261209-utm-bcch-primary](../adr/ADR-20261209-utm-bcch-primary.md)
+    and [DATA_SOURCE_LICENSES.md](../governance/DATA_SOURCE_LICENSES.md).
+  - The snapshot's 2026-12-01 is its monthly period/reference date, not the
+    capture timestamp or the SII circular's publication date.
+- Re-running pnpm run check:editorial-timeliness on this PR head returned:
+  published=54, stale=0, drift=1, missingValidAsOf=0, then failed exactly twice:
+  (1) source period 2026-12-01 is later than reviewDate 2026-11-20; and
+  (2) expectedValue 72440 differs from snapshot value 72802. The gate itself
+  states stale=0 does not certify truth; the drift failure remains blocking.
+- Decision prepared for the editor, not applied:
+  1. Confirm whether the article should synchronize its strict UTM anchor to
+     December 2026 (72802), supported by the SII value and current BCCh series.
+  2. Review the article's UTM-dependent claims and examples. Set validAsOf only
+     to the actual date of that human review; do not copy the snapshot period
+     or capture date into it.
+  3. Approve or reject the two generated updatedDate changes after reviewing
+     that the dynamic value changes justify publication dates for both pages.
+- No editorial field or article content was changed for this packet. Keep #836
+  unmerged and Draft until the editor's decision and any required human review
+  are recorded.
 
 ## Change control
 
