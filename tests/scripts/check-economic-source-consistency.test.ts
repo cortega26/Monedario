@@ -21,9 +21,21 @@ function writeJson(root: string, relativePath: string, value: unknown) {
 function createRoot({
   currentUtmProvider = "BCCh",
   editorialUtmObservedAt = "2026-11-22",
+  editorialUtaProvider = "Banco Central de Chile",
+  editorialUtaSourceLabel = "Banco Central de Chile",
+  editorialUtaObservedAt = "2026-12-11",
+  utaWorkerSource = "fetchBcchMonthValue(bcchCredentials, BCCH_SERIES.UTM, year, 12)",
+  economicObservationResolver = "resolveLastObservedAt",
+  afpObservationResolver = "resolveLastObservedAt",
 }: {
   currentUtmProvider?: string;
   editorialUtmObservedAt?: string;
+  editorialUtaProvider?: string;
+  editorialUtaSourceLabel?: string;
+  editorialUtaObservedAt?: string;
+  utaWorkerSource?: string;
+  economicObservationResolver?: string;
+  afpObservationResolver?: string;
 } = {}) {
   const root = mkdtempSync(path.join(os.tmpdir(), "economic-source-"));
   roots.push(root);
@@ -48,8 +60,11 @@ function createRoot({
         fallbackSources: [],
       },
       "economic.uta.value": {
-        canonicalSource: { label: "Servicio de Impuestos Internos (SII)", url: siiUrl },
-        fallbackSources: [{ label: "mindicador.cl", url: "https://mindicador.cl/api" }],
+        canonicalSource: {
+          label: editorialUtaProvider,
+          url: `${bcchUrl}F073.UTR.PRE.Z.M`,
+        },
+        fallbackSources: [],
       },
       "economic.ipc.monthly_variation": {
         canonicalSource: {
@@ -99,6 +114,15 @@ function createRoot({
     ])
   );
   datasets["economic.utm.value"] = historicalUtm;
+  datasets["economic.uta.value"] = {
+    ...datasets["economic.uta.value"],
+    lastObservedAt: editorialUtaObservedAt,
+    sourceUrl:
+      editorialUtaSourceLabel === "Servicio de Impuestos Internos (SII)"
+        ? siiUrl
+        : `${bcchUrl}F073.UTR.PRE.Z.M`,
+    sourceLabel: editorialUtaSourceLabel,
+  };
 
   writeJson(root, "src/config/editorial-volatile-data-registry.json", registry);
   writeJson(root, "src/infrastructure/editorial/editorial-volatile-data.snapshot.json", {
@@ -136,11 +160,20 @@ function createRoot({
   mkdirSync(path.dirname(workerSource), { recursive: true });
   writeFileSync(
     workerIndex,
-    "fetchUfOverride fetchUsdOverride fetchUtmOverride fetchIpcOverride createIneIpcFetcher"
+    `fetchUfOverride fetchUsdOverride fetchUtmOverride fetchIpcOverride createIneIpcFetcher ${utaWorkerSource}`
   );
   writeFileSync(
     workerSource,
     "BCCH_SERIES F073.UFF.PRE.Z.D F073.TCO.PRE.Z.D F073.UTR.PRE.Z.M"
+  );
+  const editorialRefresh = path.join(
+    root,
+    "scripts/refresh-editorial-volatile-data.mjs"
+  );
+  mkdirSync(path.dirname(editorialRefresh), { recursive: true });
+  writeFileSync(
+    editorialRefresh,
+    `function buildEconomicDatasets() { lastObservedAt: ${economicObservationResolver}(); }\nfunction extractAfpUnoDataset() { lastObservedAt: ${afpObservationResolver}(); }\nasync function fetchAfpDatasetsWithFallback() {}`
   );
   return root;
 }
@@ -152,6 +185,7 @@ function runChecker(root: string) {
   });
   return {
     status: result.status,
+    error: result.error?.message,
     output: `${result.stdout}${result.stderr}`,
   };
 }
@@ -175,6 +209,56 @@ describe("check-economic-source-consistency", () => {
     const result = runChecker(
       createRoot({ editorialUtmObservedAt: "2026-12-11" })
     );
+    expect(result.status).toBe(1);
+  });
+
+  it("rejects SII as the current UTA provider in the registry", () => {
+    const result = runChecker(
+      createRoot({ editorialUtaProvider: "Servicio de Impuestos Internos (SII)" })
+    );
+    expect(result.error).toBeUndefined();
+    expect(result.status).toBe(1);
+  });
+
+  it("accepts explicitly dated historical SII UTA provenance before the transition", () => {
+    const result = runChecker(
+      createRoot({
+        editorialUtaSourceLabel: "Servicio de Impuestos Internos (SII)",
+        editorialUtaObservedAt: "2026-11-22",
+      })
+    );
+    expect(result.status).toBe(0);
+  });
+
+  it("rejects historical SII UTA provenance observed after the transition", () => {
+    const result = runChecker(
+      createRoot({
+        editorialUtaSourceLabel: "Servicio de Impuestos Internos (SII)",
+        editorialUtaObservedAt: "2026-12-11",
+      })
+    );
+    expect(result.status).toBe(1);
+  });
+
+  it("requires the Worker to derive UTA from BCCh December UTM", () => {
+    const result = runChecker(createRoot({ utaWorkerSource: "" }));
+    expect(result.error).toBeUndefined();
+    expect(result.status).toBe(1);
+  });
+
+  it("rejects economic refresh logic that labels capture time as source observation", () => {
+    const result = runChecker(
+      createRoot({ economicObservationResolver: "observedAt" })
+    );
+    expect(result.error).toBeUndefined();
+    expect(result.status).toBe(1);
+  });
+
+  it("rejects AFP refresh logic that labels capture time as source observation", () => {
+    const result = runChecker(
+      createRoot({ afpObservationResolver: "observedAt" })
+    );
+    expect(result.error).toBeUndefined();
     expect(result.status).toBe(1);
   });
 });
