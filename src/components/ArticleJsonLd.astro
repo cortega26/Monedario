@@ -14,7 +14,11 @@ import { serializeJsonLd } from "@/utils/serializeJsonLd";
  */
 import type { CollectionEntry } from "astro:content";
 import { SITE } from "@/config";
-import { buildAuthorEntity, buildReview } from "@/utils/articleStructuredData";
+import {
+  buildAuthorEntity,
+  buildReview,
+  extractFaqItems,
+} from "@/utils/articleStructuredData";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -100,50 +104,7 @@ const articleSchema = {
 };
 
 // ── FAQPage — auto-extracted ─────────────────────────────────────────────────
-/**
- * Extract Q&A pairs from the raw markdown body.
- * Looks for an H2 "Preguntas frecuentes" section and collects
- * H3 questions with the paragraph text that follows each one.
- */
-function extractFaqItems(body: string): { question: string; answer: string }[] {
-  if (!body) return [];
-
-  const faqSectionMatch = body.match(
-    /##\s+Preguntas\s+frecuentes\s*([\s\S]*?)(?=\n##\s|\n---|\s*$)/i
-  );
-  if (!faqSectionMatch) return [];
-
-  const faqSection = faqSectionMatch[1];
-  const questionBlocks = faqSection.split(/\n###\s+/).slice(1);
-
-  return questionBlocks
-    .map(block => {
-      const lines = block.trim().split("\n");
-      const question = lines[0]?.replace(/\*\*/g, "").trim() ?? "";
-      // Answer: all non-empty non-heading lines until the next question
-      const answerLines = lines
-        .slice(1)
-        .filter(l => l.trim() && !l.startsWith("###"))
-        .map(l =>
-          l
-            .replace(/^\*\*|\*\*$/g, "")
-            .replace(/\*\*/g, "")
-            .trim()
-        );
-      const answer = answerLines.join(" ").substring(0, 1000); // cap for schema
-      return question && answer ? { question, answer } : null;
-    })
-    .filter(
-      (item): item is { question: string; answer: string } => item !== null
-    );
-}
-
-const autoFaqItems = extractFaqItems(post.body ?? "");
-const frontmatterFaqs = (post.data.faqs ?? []).map(({ q, a }) => ({
-  question: q,
-  answer: a,
-}));
-const faqItems = autoFaqItems.length > 0 ? autoFaqItems : frontmatterFaqs;
+const faqItems = extractFaqItems(post.body ?? "", post.data.faqs);
 
 const faqSchema =
   faqItems.length > 0

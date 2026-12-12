@@ -22,6 +22,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   extendSeriesByDate,
+  sameIpcHistory,
   findMissingDates,
   parseBcchIpcObservations,
 } from "./economic-history-ipc.mjs";
@@ -507,6 +508,13 @@ for (const { name, data } of files) {
     process.exit(1);
   }
   const path = join(OUT_DIR, name);
+  if (data.indicador === "ipc" && existsSync(path)) {
+    const prior = JSON.parse(readFileSync(path, "utf8"));
+    if (sameIpcHistory(prior, data)) {
+      console.log(`IPC sin cambios hasta ${data.hastaFecha}. Se conserva el histórico.`);
+      continue;
+    }
+  }
   writeFileSync(path, JSON.stringify(data, null, 2) + "\n", "utf8");
   console.log(
     `\n✓ ${name} — ${data.totalEntradas} entradas (${data.desdeFecha} → ${data.hastaFecha})`

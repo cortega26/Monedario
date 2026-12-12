@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   extendSeriesByDate,
+  sameIpcHistory,
   findMissingDates,
   parseBcchIpcObservations,
 } from "../../scripts/economic-history-ipc.mjs";
@@ -108,5 +109,24 @@ describe("findMissingDates", () => {
   it("tolera entradas vacías o indefinidas", () => {
     expect(findMissingDates(undefined, [])).toEqual([]);
     expect(findMissingDates([], undefined)).toEqual([]);
+  });
+});
+
+describe("sameIpcHistory", () => {
+  const row = { fecha: "2026-11-01", valor: 0.6 };
+  const prior = { indicador: "ipc", actualizadoEl: "2026-12-08", serie: [row] };
+  it("preserves the prior file on repeated refreshes", () => {
+    for (const actualizadoEl of ["2026-12-11","2026-12-12"]) {
+      expect(sameIpcHistory(prior,{...prior, actualizadoEl})).toBe(true);
+    }
+    expect(prior.actualizadoEl).toBe("2026-12-08");
+  });
+  it("keeps new periods, losses, revisions and provenance material", () => {
+    for (const change of [{serie:[]},{serie:[row,{...row,fecha:"2026-12-01"}]},
+      {serie:[{...row,valor:0.5}]},{fuente:"updated"},{serie:[{...row,actualizadoEl:"nested"}]}]){
+      expect(sameIpcHistory(prior,{...prior,...change})).toBe(false);
+    }
+    expect(()=>sameIpcHistory({...prior,actualizadoEl:undefined},prior)).toThrow();
+    expect(()=>sameIpcHistory({...prior,indicador:"uf"},prior)).toThrow();
   });
 });

@@ -2,9 +2,9 @@
  * E2E tests for CI build isolation.
  *
  * Verifies that follow-up jobs consume the build output of the current run
- * attempt via the site-build-handoff cache instead of rebuilding, and that
+ * attempt via the site-build-handoff cache or a verified rebuild, and that
  * the handoff is strictly scoped to the same run_id + run_attempt (a cache
- * miss fails loudly instead of silently restoring a previous build).
+ * miss never authorizes another attempt).
  */
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
@@ -35,23 +35,28 @@ describe("ci workflow — build isolation", () => {
     // The build job saves dist/ to the per-attempt handoff cache for
     // downstream consumers (upload-artifact is not used for this handoff).
     expect(buildSection).toContain("actions/cache/save@");
+    expect(buildSection).toMatch(/continue-on-error: true\s+uses: actions\/cache\/save@/);
     expect(buildSection).toContain(
       "site-build-handoff-${{ github.run_id }}-${{ github.run_attempt }}",
     );
     expect(buildSection).toContain('run: pnpm run build:ci');
     expect(buildSection).not.toContain("actions/upload-artifact@");
 
-    // Downstream jobs restore the exact handoff key instead of rebuilding,
-    // saving ~2 min of compute per job. A cache miss fails the job instead
-    // of reusing a dist/ from a previous attempt.
+    expect(buildSection).toContain("ci-dist-handoff.mjs produce");
+    for(const section of [externalUrlPrSection,a11ySection]){
+      expect(section).toContain("needs.build.outputs.proof");
+      expect(section).toContain("bash scripts/ci-dist-consume.sh");
+      expect(section).not.toContain("restore-keys:");
+    }
+    expect(externalUrlPrSection).toContain("pnpm run check:urls:external:ci");
     expect(externalUrlPrSection).toContain("needs: [lint-and-test, build]");
     expect(externalUrlPrSection).toContain("actions/cache/restore@");
-    expect(externalUrlPrSection).toContain("fail-on-cache-miss: true");
+    expect(externalUrlPrSection).toContain("fail-on-cache-miss: false");
     expect(externalUrlPrSection).not.toContain('run: pnpm run build:ci');
 
     expect(a11ySection).toContain("needs: build");
     expect(a11ySection).toContain("actions/cache/restore@");
-    expect(a11ySection).toContain("fail-on-cache-miss: true");
+    expect(a11ySection).toContain("fail-on-cache-miss: false");
     expect(a11ySection).not.toContain('run: pnpm run build:ci');
   });
 });
