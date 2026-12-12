@@ -87,15 +87,17 @@ No todo lo que recibe un trabajador es remuneración imponible. La ley excluye a
 
 | Componente                       | ¿Imponible?                                         | Fundamento                                                                                       |
 | -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Sueldo base                      | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Horas extraordinarias            | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Bonos de producción o comisiones | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
-| Gratificación legal provisionada | Sí                                                  | Art. 41 CT (remuneración)                                                                        |
+| Sueldo base                      | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Horas extraordinarias            | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Bonos de producción o comisiones | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
+| Gratificación legal provisionada | Sí                                                  | Arts. 41 y 42 CT (remuneración)                                                                  |
 | Asignación de colación           | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Asignación de movilización       | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Asignación familiar              | No                                                  | Beneficio estatal, no remuneración                                                               |
 | Viáticos acreditados             | No                                                  | Art. 41 CT (exclusión)                                                                           |
 | Bono de asistencia               | Sí, si remunera asistencia; no, si reembolsa gastos | Art. 41 CT; [Ord. DT N° 373/2017](https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html) |
+
+**Resumen orientativo:** la clasificación puede variar según la naturaleza del pago, las condiciones del contrato y las circunstancias del caso concreto.
 
 El punto que más confunde: la **asignación familiar** (beneficio pagado por el Estado) no es imponible. Un **bono de asistencia** sí lo es cuando se paga como contraprestación por asistir y cumplir la jornada ([art. 41 del Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)). La [Dirección del Trabajo](https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html) calificó como remuneración un bono de asistencia y puntualidad pactado en un caso concreto (Ord. N° 373/2017); esa calificación es de caso y no convierte todo bono variable en imponible. No integra la remuneración si solo reembolsa un gasto o corresponde a una exclusión expresa del artículo 41, como las prestaciones familiares legales. Si el diseño de tu bono no es claro, pide el detalle a tu empleador.
 
@@ -107,7 +109,7 @@ Sueldo bruto
   = Remuneración imponible
   − Cotización AFP (10 % + comisión AFP)
   − Cotización salud (7 % isapre/Fonasa)
-  − Cotización AFC (0,6 % persona trabajadora en contrato indefinido y con cobertura; 0 % a cargo de la persona trabajadora en plazo fijo y casa particular)
+  − Cotización AFC (0,6 % persona trabajadora en contrato indefinido y con cobertura; 0 % a cargo de la persona trabajadora en contratos a plazo fijo, por obra o faena y de casa particular)
   = Renta líquida imponible
   − Impuesto de Segunda Categoría (tramo marginal)
   = Sueldo líquido
