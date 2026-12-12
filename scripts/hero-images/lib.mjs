@@ -107,6 +107,9 @@ export function normalizeStringArray(value) {
 export function summarizeBody(body, maxLength = 280) {
   const withoutCode = body.replace(/```[\s\S]*?```/g, " ");
   const withoutMarkdown = withoutCode
+    .replace(/`[^`\n]*`|<!--[\s\S]*?-->/g, part =>
+      part.startsWith("<!--") ? " " : part
+    )
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/[#>*_`~|-]/g, " ")
