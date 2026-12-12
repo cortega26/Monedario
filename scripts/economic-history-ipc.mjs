@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+
 // Helpers puros para la extensión de la serie IPC vía Banco Central de Chile
 // (plan 115 F04 / TD-0112). La serie oficial usada es
 // `G073.IPC.VAR.2023.M` (IPC INE, variación mensual, empalme BCCh base
@@ -59,4 +61,15 @@ export function findMissingDates(previousSerie, nextSerie) {
   return (previousSerie ?? [])
     .map(entry => entry.fecha)
     .filter(fecha => !nextDates.has(fecha));
+}
+
+// Only the IPC ingestion timestamp is incidental. UF uses its own heartbeat.
+export function sameIpcHistory(previous, candidate) {
+  if (previous?.indicador !== "ipc" || !Array.isArray(previous.serie)) {
+    throw new Error("Histórico IPC anterior inválido");
+  }
+  return isDeepStrictEqual(
+    { ...previous, actualizadoEl: null },
+    { ...candidate, actualizadoEl: null }
+  );
 }
