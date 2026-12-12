@@ -356,3 +356,27 @@ Started: 2026-12-11
   freshness PASS; hero/image checks PASS; `git diff --check` PASS.
 - PR remains Draft. No ready transition, no merge, no Cloudflare changes, no
   intervention in #857, #860 or #867. `humanSignoff: null`.
+
+## #836 definitive candidate and audit closure — 2026-12-12
+
+- Final content candidate: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`, based on
+  `main@76d160f4`. A full MathAudit PASS on `a501061e` plus proportional delta
+  re-audits closed the AFC/IUSC, art. 47/art. 2 and assistance-bonus findings.
+  The historical FAIL reports are preserved in the run folder.
+- Final ComplianceAgent: **PASS**, 9,50/10, fresh authenticated read-only Claude
+  Code Sonnet 5.5 session (`ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`). Zero product
+  defects and zero `TODO:SOURCE`; D9 (index summary prefix) is a pre-existing
+  generator issue classified `OUT-OF-SCOPE`.
+- Controls on the final content: `check:ci` 229 test files, 2,340 tests passed,
+  1 skipped; all gates before timeliness passed, including 45 correction
+  entries. The only failure is `check:editorial-timeliness`: UTM observation
+  2026-12-01 is later than `reviewDate` 2026-11-20. Circular SII 42/2026 is
+  dated 2026-11-09 and already publishes the December table, so this is a
+  human-only review-date gate, not a product defect.
+- Build: PASS, 334 pages, 9,818 links, Pagefind 53 pages, 26 post-build checks.
+  `check:rss` PASS (53 items, 1 allowed addition, 0 removals); routes PASS (54
+  unchanged); economic source consistency PASS (6 datasets); economic snapshot
+  freshness PASS; hero/image checks PASS; `git diff --check` PASS.
+- The final packet is `07-publish-packet.md`. All publication gates remain
+  unchecked; `humanSignoff: null`. PR remains Draft: no ready transition, no
+  merge, no Cloudflare changes, no intervention in #857, #860 or #867.
