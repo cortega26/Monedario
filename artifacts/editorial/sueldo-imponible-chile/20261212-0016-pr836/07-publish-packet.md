@@ -4,9 +4,10 @@
 - Slug: `sueldo-imponible-chile`
 - Source article: `src/data/blog/sueldo-imponible-chile.md`
 - Candidate PR: #836 (Draft; no fusionar)
-- Candidato de contenido: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`
+- Base de auditorías: `0858ce6f1e30e1800a2c055a761e4dfb27c8c9ea`
 - Base: `main@76d160f4`
-- Contenido auditado: `0858ce6f` (árbol limpio). Los commits posteriores solo agregan evidencia de auditoría y este paquete; no cambian el artículo, las correcciones, los snapshots ni las huellas de portada.
+- Base auditada hasta f2ca1331 sin cambios de producto respecto de 0858ce6f. El delta posterior se detalla en §4 bis.
+- Contenido de cierre: `586788ff6a73e5c547116150c323956af69547d8`. Revisión independiente del delta por un segundo agente Codex en modo lectura el 2026-12-12, conforme para O-1 a O-3 y O-7. Comprobó el registro de las evidencias aportadas, sin nueva consulta propia a BCN. No cambian las conclusiones normativas, la vigencia ni la firma.
 - Fecha de corte del paquete: 2026-12-12
 - `humanSignoff: null`
 
@@ -16,10 +17,10 @@ Status: **BLOCKED — pending human sign-off**. Este paquete no autoriza publica
 
 - MathAudit final: **PASS** (`05-math-audit.md`; delta de cierre sobre `0858ce6f`, con auditoría integral previa sobre `a501061e`).
 - ComplianceAgent final: **PASS**, 9,50/10 (`06-compliance.md`; sesión Claude Code Sonnet 5.5 `ba78e0e1-d14e-4ec4-8eaa-d5bfca7cc63e`).
-- Defectos de producto **bloqueantes**: **0**. Observaciones no bloqueantes: **8** (ver §4 bis); dos de ellas (O-3 y O-7) requieren una decisión o verificación humana explícita.
+- Cero defectos bloqueantes de producto. O-3 y O-7 resueltas. Solo falta la firma de vigencia.
 - `TODO:SOURCE` abiertos: **0**.
 - Gates humanos: todos sin marcar; solo HumanEditor puede marcarlos.
-- D9 (prefijo `<! markdownlint...` del índice): **OUT-OF-SCOPE**, defecto preexistente del generador de resúmenes; no bloquea el artículo y requiere un issue aparte.
+- D9 queda separado en [#870](https://github.com/cortega26/Monedario/issues/870).
 
 ## 1. Reconciliación con main
 
@@ -83,20 +84,23 @@ El informe ComplianceAgent (`06-compliance.md`, §4) dejó ocho observaciones qu
 
 | ID | Observación | Estado / acción |
 |---|---|---|
-| O-1 | El diagrama de AFC dice “plazo fijo y casa particular”; la prosa dice “plazo fijo o por obra o faena”. No es contradicción. | Informativa; armonización opcional. |
-| O-2 | La tabla de componentes cita el art. 41 para sueldo, horas extra, comisiones y gratificación, que el art. 42 enumera. La definición general del art. 41 los cubre. | Informativa; añadir “y 42” es opcional. |
-| O-3 | MUST 7: la tabla de componentes no lleva la etiqueta “resumen orientativo”. La auditora no lo trató como defecto por ser paráfrasis legal directa; una lectura estricta bajaría el veredicto a CONDITIONAL. | **Decisión humana explícita**: aceptar la cita a la tabla oficial del SII o pedir la etiqueta. |
+| O-1 | Diagrama AFC | Armonizado con la prosa para obra o faena. |
+| O-2 | Fundamento de los componentes | Añadido art. 42 junto al 41 en cuatro filas remunerativas. |
+| O-3 | MUST 7 | Nota orientativa solicitada incorporada inmediatamente bajo la tabla. |
 | O-4 | El bullet AFC es denso (~170 palabras). | Informativa; división opcional. |
 | O-5 | `sources.yaml` decía “asignaciones razonables”; el art. 41 no usa “razonables”. | Corregido en el artefacto (no se publica). |
 | O-6 | `05-math-audit.md` incluye un “Registro del orquestador” separado del informe del auditor. | Informativa; el bloque está rotulado y no altera el veredicto. |
-| O-7 | La vigencia del art. 47 LIR y el tope conjunto de 600 UF APV A+B se apoyan en fuentes secundarias/lecturas previas. | **Verificación humana en BCN** antes de la firma. |
+| O-7 | Art. 47 LIR y art. 20 L DL 3.500 | Verificación comunicada por el responsable. Extractos y versiones en 02-dossier.md. Sin cambio sustantivo. |
 | O-8 | `reviewPolicy.computedAt` es 2026-10-19. No alimenta `check:editorial-timeliness` ni `lastReviewed`; es informativo. | Sin acción; se verificó que el gate usa `validAsOf`/`reviewDate`. |
 
-Integridad del contenido: `git diff --stat 0858ce6f..HEAD -- src/data/blog src/data/correcciones.json src/infrastructure/editorial scripts/hero-images context/published-articles-index.json` está vacío. Los commits posteriores solo agregan informes, metadatos y este paquete.
+Desde f2ca1331 solo cambian en producto la nota, las referencias y el diagrama indicados, con sus metadatos de portada. Los informes PASS se conservan con su alcance original.
 
-Sobre el hash de portada: `36eaf111…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
+Sobre el hash de portada: `1cde9195…` es el `sourceContentHash` del artículo (manifest, brief, prompt y ficha de revisión); `c247110f…` es el hash del archivo AVIF. Son hashes distintos por diseño y no indican inconsistencia.
 
-## 5. Controles ejecutados antes de la firma humana
+
+En 586788ff se verificaron el build (334 páginas, 9.818 enlaces, 26 controles), la aparición única de la nota justo después de la tabla en HTML, el control editorial estricto, las rutas, RSS, el registro de artículos y la vigencia y procedencia del snapshot. El control de vigencia editorial sigue pendiente por la fecha de revisión humana.
+
+## 5. Controles de la base auditada ejecutados antes de la firma humana
 
 | Control | Resultado |
 |---|---|

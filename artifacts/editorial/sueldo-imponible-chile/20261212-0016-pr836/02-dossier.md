@@ -217,3 +217,10 @@ bloqueado para la decisión editorial y no autoriza publicación.
 - El artículo incluye exclusiones AFC (pensionados con invalidez parcial/TCP, aprendices y menores de 18 años), “plazo fijo o por obra o faena”, bono de asistencia con alcance de caso del Ord. DT 373/2017, art. 47 LIR condicionado a mayor impuesto, regímenes especiales del IUSC, APV B con impuesto único del 15%, impuesto final $18 y fuentes específicas.
 - `correcciones.json`: 45 entradas. D9 (prefijo `<! markdownlint...` del índice) es un defecto preexistente del generador, fuera del alcance del artículo.
 - `humanSignoff: null`; la aprobación editorial y la actualización de `validAsOf` siguen pendientes de HumanEditor.
+
+## Cierre O-7 · 12 de diciembre de 2026
+
+Verificación directa de las versiones indicadas comunicada por el responsable el 2026-12-12. Consulta de contraste del 2026-12-12.
+
+- [LIR, art. 47, versión 2026-11-01](https://www.bcn.cl/leychile/navegar?idNorma=6368&idVersion=2026-11-01). Para rentas simultáneas de distintos empleadores o pagadores, cuando de la reliquidación «no resulte un mayor impuesto a pagar, el contribuyente no estará obligado a realizarla». Extracto cotejado en el [texto BCN disponible sin parámetro de versión](https://www.bcn.cl/leychile/navegar?idNorma=6368). La vista fechada no entregó texto al visor automático. La Circular 42 no fundamenta esta excepción.
+- [DL 3.500, art. 20 L, versión 2026-09-01](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01). El monto total de los aportes acogidos a «uno u otro régimen tributario, no podrá exceder de seiscientas unidades de fomento por cada año calendario». El límite es conjunto para A y B.
