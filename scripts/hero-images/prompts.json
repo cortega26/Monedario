@@ -2513,8 +2513,8 @@
       "targetImagePath": "/images/hero/sueldo-imponible-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "e9d4d2ffaf471f5ec5656163f9f1949fb5aa0f218a6904c71f5e0951550770a3",
-      "briefHash": "7a02c203859912f458d6a396b2fea9cee1611e89ab767048f17b44b49ce19c03",
+      "sourceContentHash": "79c1c4af6c754f0310bceef614ee062254218d424e4c2d220afa204e9119b6b9",
+      "briefHash": "b6356e7023350245a8294221156034a47ccc18c237f7b0795015f78389b9f335",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-12",

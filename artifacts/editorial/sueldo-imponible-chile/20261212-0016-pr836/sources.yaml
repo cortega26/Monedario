@@ -38,11 +38,11 @@
   date: 2026-12-12
   url: "https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/"
   evidence: "La tabla separa contrato indefinido, plazo fijo/obra y casa particular; aporte trabajador indefinido 0,6%, aporte empleador 2,4%."
-- title: "Ley 19.728, artículos 5 y 9"
+- title: "Ley 19.728, artículos 2, 5 y 9"
   publisher: "Biblioteca del Congreso Nacional de Chile"
   date: 2026-12-12
   url: "https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01"
-  evidence: "Art. 5 asigna el 0,6% al trabajador indefinido; fija aportes por contrato y cobertura."
+  evidence: "Art. 2 excluye a los pensionados salvo pensión por invalidez parcial o trabajador de casa particular; art. 5 asigna el 0,6% al trabajador indefinido y fija aportes por contrato y cobertura."
 - title: "Decreto Ley 3.500, ahorro previsional voluntario"
   publisher: "Biblioteca del Congreso Nacional de Chile"
   date: 2026-12-12
@@ -68,3 +68,18 @@
   date: 2026-12-12
   url: "https://www.superdesalud.gob.cl/tax-materias-isapres/cotizaciones-de-salud-3465/"
   evidence: "La cotización legal de salud es 7%; la cotización pactada en Isapre puede ser mayor."
+- title: "Dirección del Trabajo, Ordinario N° 373/2017"
+  publisher: "Dirección del Trabajo"
+  date: 2026-12-12
+  url: "https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html"
+  evidence: "Califica un bono de asistencia y puntualidad pactado como remuneración y, por tanto, imponible, por ser una contraprestación en dinero por causa del contrato de trabajo (20-01-2017)."
+- title: "SII, Circular N° 42 de 2026"
+  publisher: "Servicio de Impuestos Internos"
+  date: 2026-12-12
+  url: "https://www.sii.cl/normativa_legislacion/circulares/2026/circu42.pdf"
+  evidence: "Tabla IUSC de diciembre de 2026; regímenes especiales: agrícolas 3,5% con cuota exenta de 10 UTM ($728.020) y taxis no propietarios con impuesto de 3,5% de 2 UTM ($5.096); reliquidación del art. 47 LIR."
+- title: "BCN, Decreto Ley 830, artículo 37"
+  publisher: "Biblioteca del Congreso Nacional de Chile"
+  date: 2026-12-12
+  url: "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+  evidence: "Faculta al SII para aproximar a pesos la determinación y giro de los tributos; $18,12 se aproxima a $18."

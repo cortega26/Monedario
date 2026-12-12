@@ -49,6 +49,13 @@ Fuentes consultadas el 2026-12-12; los extractos usados y sus URLs están en
 - [BCN, DL 3.500](https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01) y [LIR art. 42 bis](https://www.bcn.cl/leychile/navegar?idNorma=6368), consultados 2026-12-12: art. 20 O limita la bonificación al 15%, 6 UTM anuales y los aportes bonificables a diez veces las cotizaciones obligatorias efectuadas en el año.
 - [SII, Guía Práctica Renta 2026, APV](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30) y [p. 31](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31), consultadas 2026-12-12: el Régimen A no rebaja la base del año; antes de la edad de pensión el capital ahorrado no tributa, la rentabilidad sí y se informa para el F22; la administradora devuelve a TGR el 15% retirado —o el saldo disponible si es menor— desde la cuenta de bonificaciones.
 
+### Fuentes adicionales de la revisión de cumplimiento (2026-12-12)
+
+- [DT, Ordinario N° 373/2017](https://www.dt.gob.cl/legislacion/1624/w3-article-111004.html): un bono de asistencia y puntualidad pactado es remuneración imponible por ser una contraprestación en dinero por causa del contrato.
+- [SII, Circular N° 42/2026](https://www.sii.cl/normativa_legislacion/circulares/2026/circu42.pdf): tabla IUSC de diciembre de 2026; regímenes especiales agrícolas (3,5% con cuota exenta de 10 UTM, $728.020) y taxis no propietarios (3,5% de 2 UTM, $5.096); reliquidación del art. 47 LIR.
+- [BCN, D.L. 830, art. 37](https://www.bcn.cl/leychile/navegar?idNorma=6374): aproximación a pesos de la determinación y giro de los tributos.
+- [BCN, Ley 19.728, art. 2](https://www.bcn.cl/leychile/navegar?idNorma=184979&idVersion=2026-06-01): exclusión de pensionados salvo pensión por invalidez parcial o trabajador de casa particular.
+
 ### Recalculo independiente de referencia
 
 Con UTM de diciembre `$72.802`:
