@@ -111,6 +111,7 @@ export function summarizeBody(body, maxLength = 280) {
       part.startsWith("<!--") ? " " : part
     )
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/^\s*\[([^\]]+)\]\([^)]*\)/, "$1")
     .replace(/\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/[#>*_`~|-]/g, " ")
     .replace(/\s+/g, " ")
