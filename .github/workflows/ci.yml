@@ -120,6 +120,8 @@ jobs:
         run: pnpm run check:workers
 
   build:
+    outputs:
+      proof: ${{ steps.dist-proof.outputs.proof }}
     name: Code standards & build
     runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-24.04' }}
     # 2026-10-27: raised 15 -> 30 for the same bootstrap cost described on
@@ -193,7 +195,6 @@ jobs:
         with:
           path: |
             .astro
-            dist
           key: astro-build-${{ runner.os }}-${{ hashFiles('src/data/**', 'src/pages/**', 'astro.config.ts') }}
           restore-keys: |
             astro-build-${{ runner.os }}-
@@ -224,6 +225,10 @@ jobs:
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         run: pnpm run check:editorial-timeliness
 
+      - name: Record verified output for this attempt
+        id: dist-proof
+        run: echo "proof=$(node scripts/ci-dist-handoff.mjs produce)" >> "$GITHUB_OUTPUT"
+
       - name: "💾 Save build output handoff cache"
         # Solo cuando existe consumidor downstream (a11y-audit /
         # external-url-check-pr) y tras los gates del job: un run fallido o
@@ -231,6 +236,7 @@ jobs:
         # Key exclusiva del intento: un rerun jamás puede restaurar el dist/
         # de un intento anterior (miss intencional en los consumidores).
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: dist/
@@ -340,11 +346,19 @@ jobs:
           node-version: 22
 
       - name: "⬇️ Restore build output handoff cache"
+        id: handoff
+        continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: dist/
           key: site-build-handoff-${{ github.run_id }}-${{ github.run_attempt }}
-          fail-on-cache-miss: true
+          fail-on-cache-miss: false
+
+      - name: Recover missing build and verify producer digest
+        env:
+          DIST_PROOF: ${{ needs.build.outputs.proof }}
+          CACHE_HIT: ${{ steps.handoff.outputs.cache-hit }}
+        run: bash scripts/ci-dist-consume.sh
 
       - name: "🔗 External URL check (blocking gate – CI mode)"
         id: urlcheck_external_ci
@@ -396,11 +410,19 @@ jobs:
         run: pnpm exec playwright install chromium
 
       - name: "⬇️ Restore build output handoff cache"
+        id: handoff
+        continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: dist/
           key: site-build-handoff-${{ github.run_id }}-${{ github.run_attempt }}
-          fail-on-cache-miss: true
+          fail-on-cache-miss: false
+
+      - name: Recover missing build and verify producer digest
+        env:
+          DIST_PROOF: ${{ needs.build.outputs.proof }}
+          CACHE_HIT: ${{ steps.handoff.outputs.cache-hit }}
+        run: bash scripts/ci-dist-consume.sh
 
       - name: "🎯 Run accessibility tests"
         run: pnpm exec playwright test tests/accessibility/
