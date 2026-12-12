@@ -75,6 +75,7 @@ export function extractFaqItems(
   declared: readonly { q: string; a: string }[] = []
 ): { question: string; answer: string }[] {
   const section = body
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^```[\s\S]*?^```[^\n]*/gm, "")
     .split(/^##[ \t]+Preguntas[ \t]+frecuentes\b[^\n]*/im)[1]
@@ -86,10 +87,12 @@ export function extractFaqItems(
   const headings = section.split(/^###[ \t]+/m).slice(1);
   const boldFallback = !headings.length && declared.length > 0;
   const blocks = boldFallback
-    ? section.split(/^(?=\*\*¿.+?\?\*\*\s*$)/m).slice(1)
+    ? ("\n" + section).split(/^(?=\*\*¿.+?\?\*\*\s*$)/m).slice(1)
     : headings;
   const items = new Map<string, string>();
   for (const block of blocks) {
+    // Skip markup whose visibility cannot be inferred from raw Markdown.
+    if (/<[a-z!/]|\{|!\[|\[\[/i.test(block)) continue;
     const [label, ...lines] = block.split("\n");
     const question = label.replaceAll("**", "").trim();
     if (!question.endsWith("?") || items.has(question)) continue;

@@ -101,3 +101,14 @@ describe("extractFaqItems", () => {
     ]);
   });
 });
+
+it("omits hidden markup, comments and image-only responses", () => {
+  const body = `## Preguntas frecuentes
+### ¿Una?
+<span hidden>Privado</span>
+### ¿Dos?
+{/* Interno */} Visible.
+### ¿Tres?
+![Imagen](/privado.png)`;
+  expect(extractFaqItems(body)).toEqual([{ question: "¿Dos?", answer: "Visible." }]);
+});
