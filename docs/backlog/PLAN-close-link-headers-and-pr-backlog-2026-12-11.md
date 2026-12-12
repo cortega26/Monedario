@@ -151,7 +151,7 @@ Started: 2026-12-11
   zero diagnostics), all three Worker typechecks, edge guard, source consistency,
   catalog drift, article registration, official-host registry, homepage
   freshness, and small-details (two pre-existing warnings, zero errors).
-  `pnpm run build` passed: 334 pages, 26 post-build checks, 10,702 links, zero
+  `pnpm run build` passed: 334 pages, 26 post-build checks, 9,788 links, zero
   internal or external failures; Pagefind indexed 53 pages.
 - Production recheck (2026-12-12 01:19–01:21 UTC, canonical URLs, no query
   parameters): root GET and HEAD both return 200 but still omit `Link`; Cloudflare

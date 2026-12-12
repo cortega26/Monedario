@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-11",
-  "capturedAt": "2026-12-12T01:24:34.916Z",
+  "capturedAt": "2026-12-12T01:35:17.294Z",
   "datasets": {
     "economic.uf.value": {
       "label": "Valor UF",
@@ -42,7 +42,7 @@
       "label": "Tope imponible AFC",
       "value": 135.2,
       "unit": "uf",
-      "lastObservedAt": "2026-12-06",
+      "lastObservedAt": "2026-11-22",
       "reviewTriggerDate": "2026-03-22",
       "sourceUrl": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html",
       "sourceLabel": "Superintendencia de Pensiones"
@@ -51,7 +51,7 @@
       "label": "Tope imponible AFP y salud",
       "value": 90,
       "unit": "uf",
-      "lastObservedAt": "2026-12-06",
+      "lastObservedAt": "2026-11-22",
       "reviewTriggerDate": "2026-03-22",
       "sourceUrl": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html",
       "sourceLabel": "Superintendencia de Pensiones"
@@ -60,7 +60,7 @@
       "label": "Ingreso Mínimo Mensual (IMM)",
       "value": 553553,
       "unit": "clp",
-      "lastObservedAt": "2026-12-06",
+      "lastObservedAt": "2026-11-22",
       "reviewTriggerDate": "2026-05-01",
       "sourceUrl": "https://www.dt.gob.cl/portal/1626/w3-channel.html",
       "sourceLabel": "Dirección del Trabajo"
@@ -69,7 +69,7 @@
       "label": "Cotización obligatoria trabajador AFP",
       "value": 10,
       "unit": "percent",
-      "lastObservedAt": "2026-12-06",
+      "lastObservedAt": "2026-11-22",
       "reviewTriggerDate": "2026-03-22",
       "sourceUrl": "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html",
       "sourceLabel": "Superintendencia de Pensiones"
@@ -78,7 +78,7 @@
       "label": "Comisión AFP Uno",
       "value": 0.46,
       "unit": "percent",
-      "lastObservedAt": "2026-12-06",
+      "lastObservedAt": "2026-11-22",
       "reviewTriggerDate": "2025-10-01",
       "effectiveDate": "2025-10-01",
       "previousValue": 0.49,
