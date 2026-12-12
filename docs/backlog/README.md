@@ -2,6 +2,10 @@
 
 > Generado el 2026-04-08. Última actualización: 2026-09-29.
 > Lectura obligatoria antes de ejecutar cualquier ticket: `AGENTS.md` y `context/INVARIANTS.md`.
+## Continuidad operativa del 12 de diciembre de 2026
+
+[Registro canónico de mantenimiento, agentes y evidencia por PR](DIAGNOSTICO-mantenimiento-2026-12-12.md). Consultar antes de retomar CI, vigencia, IPC, índice, FAQ o caché.
+
 
 ## Actualización 2026-10-19 (reconciliación)
 

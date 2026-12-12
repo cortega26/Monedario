@@ -2704,3 +2704,10 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
   de vigencia del próximo reajuste.
 - **Fecha de creación:** 2026-12-08
 - **Última actualización:** 2026-12-09
+
+## TD-0116 — El refresco económico desplaza el plazo de revisión normativa
+
+- **Severidad (1-5):** 3
+- **Estado:** Abierto. Corrección en revisión en #872.
+- **Impacto:** Cinco revisiones de agosto aparecen dentro del plazo al refrescar un snapshot. No se ha establecido un error normativo en el contenido.
+- **Resolución:** Separar el SLA y comprobar individualmente la vigencia con HumanEditor antes de integrar. Inventario y seguimiento en el [registro de mantenimiento](backlog/DIAGNOSTICO-mantenimiento-2026-12-12.md).
