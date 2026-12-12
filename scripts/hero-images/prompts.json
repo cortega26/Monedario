@@ -2063,13 +2063,13 @@
       "targetImagePath": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
-      "briefHash": "65bbd831a62572ef13a7f657ff48dc7e116b88a051efddd931fdb948352a7668",
+      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "briefHash": "7861a20226dfb15eea7c3663b1183696a7d91c1b9923073bcb20cea7d7eb47ed",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2163,13 +2163,13 @@
       "targetImagePath": "/images/hero/que-es-la-uf.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
-      "briefHash": "c2d2cc5e47b340b503d8e62837b212c8c7f8ffc43721d69032dd95e79a5410ab",
+      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "briefHash": "1fec55ea23b64b2a7b4bef431e47dadb3cb1b4a8d062b7141ad40252dd771846",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; initial generated candidate rejected for seal/signature and coin-stack ambiguity; scene revised by agent/source-review. Not YMYL compliance. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Revisión visual del texto y ejemplos en 6c43aca3. Contrato estable y papeles de ancho variable permiten mostrar alza, baja o estabilidad sin insinuar rentabilidad. Se conserva la escena. Sin dictamen YMYL."
       },
       "template": "C",
       "promptTrack": "C",
