@@ -76,7 +76,7 @@ export function extractFaqItems(
 ): { question: string; answer: string }[] {
   const section = body
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ")
-    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/^```[\s\S]*?^```[^\n]*/gm, "")
     .split(/^##[ \t]+Preguntas[ \t]+frecuentes\b[^\n]*/im)[1]
     ?.split(/^(?:#{1,2}[ \t]+|---\s*$)/m, 1)[0];

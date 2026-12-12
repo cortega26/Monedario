@@ -112,3 +112,8 @@ it("omits hidden markup, comments and image-only responses", () => {
 ![Imagen](/privado.png)`;
   expect(extractFaqItems(body)).toEqual([{ question: "¿Dos?", answer: "Visible." }]);
 });
+
+it("keeps visible fragments separate across HTML comments", () => {
+  const body = "## Preguntas frecuentes\n### ¿Una?\nUno<!-- oculto -->dos.";
+  expect(extractFaqItems(body)).toEqual([{ question: "¿Una?", answer: "Uno dos." }]);
+});
