@@ -72,7 +72,7 @@ Base 355d332bc1269d2b5691eb9f668b13b15e293262. Dirección técnica autorizada, s
 
 ### Evidencia de implementación y próximos pasos
 
-Corte 2026-12-12. La tabla siguiente actualiza las propuestas iniciales. Todos son borradores independientes sobre la base verificada. No se han integrado ni desplegado por este mandato. Consultar el enlace vivo antes de continuar, comparar headRefOid y repetir gates tras cualquier reconciliación. Los resultados anteriores a la revisión adversarial no sustituyen los del HEAD final.
+Corte inicial del 12 de diciembre. La tabla conserva los HEAD y pruebas de los borradores originales. Para el estado vigente y los SHA de integración consultar la sección final.
 
 | PR | Rama | HEAD | CI | Tests locales PASS |
 |---|---|---|---|---:|
@@ -94,3 +94,14 @@ Node 22.24.0 y pnpm 11.7.0. Una prueba omitida por suite. Se ejecutó pnpm run c
 - Agentes. [Anexo HTTP, diagnóstico, políticas y procedimientos](DIAGNOSTICO-agent-readiness-20261212.md). Mantener HTML y señales administradas actuales. Plan y reglas autenticadas pendientes. Pilotaje condicionado al cierre de TD-0116. Sin cambios en #857, #867, la contención de #862 ni el expediente de #836.
 
 La aprobación de integración, la confirmación de Pages y la verificación canónica posterior son hitos separados. No usar el resultado de un workflow para marcar un despliegue exitoso. Ante fallo, detener solo la rama afectada y aplicar el rollback indicado en su PR y ADR.
+
+## Integraciones verificadas desde 355d332b
+
+- #871 bd8cea7a8c0adda1d114b4e06c294548a7e9028f. Push 49035665114 y Pages 1c9f44f4 correctos. Portada 200 con Link y catálogo disponible. CI 49031112336 consumió caché. Accesibilidad 197 s y URLs 127 s frente a 900 s cada uno. Incluso añadiendo los 67 s del productor queda margen estimado. Reejecutar todo si cambia el intento. El digest rechaza pruebas corruptas o de otra ejecución. Deuda pendiente de evaluar builds deterministas para eliminar la restitución de CACHE en sw.js, generatedAt del JSON e ID del gradiente UF y sus referencias. Exigir dos builds idénticos antes de retirarla.
+- #874 0c698981ddaaadfe0991d4a4a814a3628808dbb9. 40 pruebas, Push 49035883603 y Pages 8af7cc92 correctos. Portada y API disponibles. #869 redundante por cambio exclusivo de actualizadoEl.
+- #875 4c17f9f2d0b210916c02b1176cf7274c8096a309. Push 49036180596 y Pages 849bc761 correctos. Portada y LLMS disponibles. Ocho resúmenes corregidos en ambos artefactos, ocho pruebas y regeneración estable. #870 cerrado.
+- #873 3438f508fc30bd7031358dc08b3169f3c5f647aa. CodeQL detectó concatenación al quitar comentarios. HEAD corregido 8813bb27aec68b6f891cdf785217790230562d0f, CI 49035763241, 15 pruebas. Push 49036395897 y Pages 8bdc7b80 correctos. 60 rutas comparadas, 45 pares FAQ iguales y cero diferencias. #860 cerrado.
+- #872 permanece en borrador, sin autorización de integración. Reproducción en 509eeb5f con cinco vencimientos al 2 de septiembre. Contraste preliminar del 12 de diciembre en output/validation/872-revision-12dic/evidencia.md (local, SHA256 854a3efe3fa30682cbf7aac91261f5bbf44ba57e4a4c1368ca0b5875b2afe386). Revisar por separado la excepción CMF y rentabilidad real de depósitos, límites por vía de aporte APV, IPC interanual frente a acumulado, supuestos históricos UF y alcance de la Ley 18.101 en arriendos. Requieren validación independiente y firma humana. Ningún cambio de fecha o cadencia.
+- Validación real de invalidación bloqueada. Se distinguieron 849bc761 y 8bdc7b80 por el JSON de indicadores servido en pages.dev (22:47:01 y 22:50:42 UTC). El inventario de 185 rutas indexables del 2 de agosto no certifica respuestas, redirecciones, assets, variantes ni cabeceras del dominio productivo. Obtener dos inventarios completos acreditados antes de ejecutar el simulador con datos reales. Sin purga.
+- #876 844f8f87d36472dc17e41196368b40825a8c356d. Tres pruebas sintéticas, Push 49036782929 y Pages c724802d correctos. Portada 200 con descubrimiento del catálogo.
+- [#877, registro y comprobantes de cierre](https://github.com/cortega26/Monedario/pull/877). Consultar el evento de integración y los checks del commit resultante para obtener el SHA final y el despliegue de este mismo documento.

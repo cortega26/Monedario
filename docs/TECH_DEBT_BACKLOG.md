@@ -2711,3 +2711,10 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
 - **Estado:** Abierto. Corrección en revisión en #872.
 - **Impacto:** Cinco revisiones de agosto aparecen dentro del plazo al refrescar un snapshot. No se ha establecido un error normativo en el contenido.
 - **Resolución:** Separar el SLA y comprobar individualmente la vigencia con HumanEditor antes de integrar. Inventario y seguimiento en el [registro de mantenimiento](backlog/DIAGNOSTICO-mantenimiento-2026-12-12.md).
+
+## TD-0117 — Evaluar reproducibilidad del build de CI
+
+- **Severidad (1-5):** 2
+- **Estado:** Abierto tras #871.
+- **Impacto:** La recuperación depende de tres valores variables del productor. Un cambio de formato puede impedir la comprobación de integridad.
+- **Resolución:** Comparar dos builds independientes del mismo intento, incluyendo archivos ocultos. Retirar la restitución solo si coinciden byte a byte y se preservan la semántica de generatedAt, la invalidación del service worker y la unicidad de los gradientes. Mantener el digest y los controles externos.
