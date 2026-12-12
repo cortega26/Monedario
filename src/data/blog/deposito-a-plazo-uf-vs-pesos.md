@@ -52,7 +52,7 @@ reviewPolicy:
   computedAt: "2026-05-14"
 ---
 
-La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.
+Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.
 
 > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
@@ -66,21 +66,21 @@ Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puede
 
 La diferencia estructural es simple:
 
-- **DAP en pesos:** el retorno nominal queda definido al pactar. Lo que ves es lo que recibes, sin sorpresas ni cálculos intermedios.
-- **DAP en UF:** el retorno se compone de dos partes: el reajuste por inflación (que varía) más la tasa real pactada. El número final depende de cuánto suba la UF durante el plazo.
+- **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio.
+- **DAP en UF:** el retorno se compone de dos partes: aplica la tasa pactada al capital en UF y convierte el saldo a pesos con la UF final, que puede subir o bajar.
 
 Según el Banco Central, la UF es una unidad reajustable por IPC que se actualiza diariamente. En períodos de inflación elevada, eso puede ser una ventaja considerable sobre una tasa nominal fija baja.
 
 ## Matriz de decisión
 
-| Variable                       | DAP en pesos                                   | DAP en UF                                                |
-| ------------------------------ | ---------------------------------------------- | -------------------------------------------------------- |
-| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales            |
-| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra                  |
-| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Puede no ser viable: plazo mínimo reajustable es 90 días |
-| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre            |
+| Variable                       | DAP en pesos                                   | DAP en UF                                     |
+| ------------------------------ | ---------------------------------------------- | --------------------------------------------- |
+| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales |
+| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra       |
+| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Mínimo de 90 días en UF                       |
+| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre |
 
-> **Dato clave (CMF Educa):** el plazo mínimo de pago de intereses no puede ser inferior a 7 días en depósitos no reajustables, ni a 90 días en depósitos reajustables. Si necesitas el dinero antes de 90 días, UF puede no ser opción.
+> **Dato clave (CMF Educa):** el plazo mínimo para el pago de intereses y reajustes es de 7 días en depósitos no reajustables y 90 días en UF o IVP. La regla de 90 días exceptúa otros sistemas de reajuste.
 
 ## Cómo decidir paso a paso
 
@@ -93,26 +93,14 @@ Según el Banco Central, la UF es una unidad reajustable por IPC que se actualiz
 
 ### Ejemplo completo: $1.000.000 por 180 días
 
-Dos opciones sobre la mesa:
+Supón tasas anuales simples de 8% en pesos y 2% en UF, sin capitalización intermedia ni impuestos. Usa f = 180/365 y redondea solo al final al peso más cercano. En estos dos escenarios hipotéticos, la inflación del período y la variación de la UF son idénticas e iguales a la tasa anual supuesta multiplicada por f. En la práctica pueden diferir por el desfase del reajuste.
 
-- **Opción A:** DAP en pesos, tasa 8,0% anual nominal.
-- **Opción B:** DAP en UF, tasa real 2,0% anual.
+En pesos obtienes $1.000.000 × (1 + 0,08 × f) = **$1.039.452**. Para obtener el rendimiento real divide el saldo por el capital inicial y por (1 + inflación del período), y resta 1.
 
-**Escenario 1: inflación anualizada 4,0%**
+- **Con 4% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,04 × f) = **$1.029.784**. En términos reales, pesos rinde 1,93% y UF 0,99%.
+- **Con 8% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,08 × f) = **$1.049.704**. UF rinde 0,99% real. En pesos el rendimiento iguala la inflación y el retorno real bruto es **0%**.
 
-- Opción A (pesos): retorno aprox. 3,95% en 180 días → **$1.039.500**
-- Opción B (UF): 0,99% real + 1,97% de reajuste → aprox. 2,98% → **$1.029.800**
-
-En inflación moderada, los pesos ganan por simplicidad y resultado nominal.
-
-**Escenario 2: inflación anualizada 8,0%**
-
-- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero pierde poder de compra real.
-- Opción B (UF): 0,99% real + 3,95% de reajuste → aprox. 4,97% → **$1.049.700**
-
-En inflación alta, UF supera en resultado nominal y protege mejor el poder de compra.
-
-**Conclusión:** el instrumento ganador cambia según la inflación del período. Elegir sin estimar ese escenario es apostar a ciegas.
+Comprueba la base de días de tu oferta antes de reproducir estos ejemplos.
 
 ## Cómo encaja esto según tu perfil
 
@@ -126,7 +114,7 @@ En inflación alta, UF supera en resultado nominal y protege mejor el poder de c
 
 1. **Comparar solo la tasa anual sin ajustar por el plazo real** del depósito.
 2. **Ignorar el efecto de la inflación esperada** en el resultado real final.
-3. **Elegir UF para un plazo menor a 90 días** sin verificar si el banco lo permite bajo esas condiciones.
+3. **Contar con los intereses de un depósito en UF antes de 90 días**.
 4. **Dejarse llevar por la oferta "de moda"** sin mirar el vencimiento ni las condiciones de rescate.
 5. **Confundir tasa nominal alta con mejor retorno real:** en inflación alta, la tasa nominal puede no compensar.
 6. **No considerar la tributación** de las rentas al momento de elegir, lo que cambia el resultado neto al declarar renta.
@@ -150,14 +138,14 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Depende del contrato y la institución. La lógica base del depósito a plazo es mantener hasta el vencimiento; salir antes puede implicar penalidades.
+Planifica mantenerlo hasta el vencimiento. Antes de contratar, comprueba si la institución ofrece alguna opción de salida anticipada y sus condiciones.
 
 </details>
 
 <details>
 <summary>¿Cuál es el plazo mínimo en un DAP reajustable?</summary>
 
-CMF Educa indica 90 días como plazo mínimo de referencia en depósitos reajustables.
+Para el pago de intereses y reajustes en UF o IVP, 90 días. La CMF exceptúa otros sistemas de reajuste.
 
 </details>
 

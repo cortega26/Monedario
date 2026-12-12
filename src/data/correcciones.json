@@ -1,6 +1,66 @@
 {
   "corrections": [
     {
+      "id": "reajuste-arriendo-uf-ipc-chile-precision-20261212",
+      "date": "2026-12-12",
+      "title": "Precisamos cuándo cambia el arriendo y cómo se trata la mora",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "Se asumía que la UF siempre sube, que el IPC se aplica cada año y que los locales comerciales quedan fuera del régimen urbano. Se presumía renovación por mera ocupación."
+      ],
+      "fixed": [
+        "La conversión depende de la fecha pactada y el IPC del período acordado. La mora tiene una regla específica. El uso comercial no basta para excluir un inmueble urbano y seguir ocupándolo no prueba por sí solo renovación."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 (https://www.bcn.cl/leychile/navegar?idNorma=29526); Código Civil (https://www.bcn.cl/leychile/navegar?idNorma=172986); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)",
+      "prevention": "Separar renta ordinaria, mora, renovación y exclusiones legales."
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-precision-20261212",
+      "date": "2026-12-12",
+      "title": "Corregimos los retornos a 180 días y el alcance del plazo mínimo",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o pesos"
+        }
+      ],
+      "wrong": [
+        "Se redondeaban tasas antes de calcular los saldos y se indicaba pérdida real cuando el rendimiento igualaba la inflación. Se generalizaba el mínimo de 90 días."
+      ],
+      "fixed": [
+        "Con tasa simple de 8% y la misma inflación prorrateada, el retorno real bruto es cero. Los 90 días corresponden a UF o IVP."
+      ],
+      "affected": "Ahorrantes que comparan plazos y rentabilidad.",
+      "sources": "CMF (https://www.cmfchile.cl/educa/621/w3-article-27170.html); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf); SII (https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm)",
+      "prevention": "Verificar unidad, base temporal y redondear solo al final."
+    },
+    {
+      "id": "que-es-el-apv-precision-20261212",
+      "date": "2026-12-12",
+      "title": "Distinguimos los topes del APV según la vía de aporte",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        }
+      ],
+      "wrong": [
+        "El resumen trataba 50 UF como límite mensual común y los equivalentes en pesos podían confundirse con los topes legales."
+      ],
+      "fixed": [
+        "Las 50 UF limitan la rebaja mensual por planilla. El límite conjunto anual es 600 UF. La bonificación del A depende del ahorro elegible, las cotizaciones y la UTM de cierre."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500, arts. 20 L y O (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); LIR, arts. 42 bis y 43 (https://www.bcn.cl/leychile/navegar?idNorma=6368); SII Circular 51 p. 16 (https://www.sii.cl/documentos/circulares/2008/circu51.pdf#page=16); SII Guía Renta pp. 30–31 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30); SP (https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9929.html)",
+      "prevention": "Distinguir aporte, descuento, reliquidación y fecha de valorización."
+    },
+    {
       "id": "sueldo-imponible-apv-a-bonificacion-retiro",
       "date": "2026-12-12",
       "title": "Precisamos las condiciones y devolución de la bonificación APV A",
