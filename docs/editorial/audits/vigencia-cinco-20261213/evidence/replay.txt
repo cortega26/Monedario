@@ -1,0 +1,3 @@
+Python 3.13.12
+42738bc90e6022865569ebea94c5d01fb1cc63303a4e2c1324494ab70bb074fb  calc.py.txt
+Coincidencia byte a byte

@@ -1,0 +1,888 @@
+{
+  "auditId": "vigencia-cinco-20261213",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "4cb7757dddf3ab6caaf034c0018c83d80057c989",
+    "base": "ee247c0d62adbb04dfaf6fe74e938f2b4060effb",
+    "articles": [
+      {
+        "slug": "deposito-a-plazo-uf-vs-pesos",
+        "file": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
+        "packet": "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "slug": "que-es-el-apv",
+        "file": "src/data/blog/que-es-el-apv.mdx",
+        "packet": "artifacts/editorial/que-es-el-apv/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      {
+        "slug": "que-es-el-ipc-chile-como-se-calcula",
+        "file": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
+        "packet": "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      {
+        "slug": "que-es-la-uf",
+        "file": "src/data/blog/que-es-la-uf.md",
+        "packet": "artifacts/editorial/que-es-la-uf/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ]
+      },
+      {
+        "slug": "reajuste-arriendo-uf-ipc-chile",
+        "file": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
+        "packet": "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      }
+    ],
+    "otherFiles": [
+      "src/data/correcciones.json",
+      "src/config/editorial-hub-model.mjs",
+      "src/pages/guias/uf-costo-de-vida/index.astro"
+    ]
+  },
+  "auditor": {
+    "role": "MathAuditAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "80fe8853-3d7a-4db4-8ded-7ef3ea650fc6",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "python3 -I evidence/calc.py.txt"
+    ],
+    "edgeCases": [
+      "Topes, signo, períodos, redondeo y origen de los datos. Ver dictámenes por artículo."
+    ]
+  },
+  "claims": [
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-1",
+      "claim": "No reajustable: mínimo 7 días para intereses (CMF)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable; norma fuera del alcance matemático)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-2",
+      "claim": "UF o IVP: mínimo 90 días",
+      "independentValue": "DAP-plazo89/90/91 solo ilustran saldos (1019507/1019726/1019945 en pesos); la regla no se verifica con cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|DAP-plazo89, DAP-plazo90, DAP-plazo91",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-3",
+      "claim": "La UF se reajusta diariamente (BCCh)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-4",
+      "claim": "Reajuste efectivo depende de fechas; se sustituye por hipótesis explícita",
+      "independentValue": "Hipótesis inflación = reajuste = tasa anual × f; consistente con DAP-signo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|DAP-signo0.04, DAP-signo0.08",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-5",
+      "claim": "El impuesto depende de la situación del inversionista (SII)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-6",
+      "claim": "Pesos 8 % simple 180/365 = 1.039.452",
+      "independentValue": "1039452 (crudo 1039452.054794520548)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-6",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-7",
+      "claim": "UF escenario 1 = 1.029.784",
+      "independentValue": "1029784 (crudo 1029783.599174329142)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-7",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-8",
+      "claim": "UF escenario 2 = 1.049.704",
+      "independentValue": "1049704 (crudo 1049704.184650028148)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-8",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-9",
+      "claim": "Real en pesos, escenario 1 = 1,93 %",
+      "independentValue": "1.93 (crudo 1.934443847394)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-9",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-10",
+      "claim": "Real en pesos, escenario 2 = 0 %",
+      "independentValue": "0 exacto (EDGE DAP-10x == 0 → True)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-10; EDGE|DAP-10x",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-11",
+      "claim": "Real en UF = 0,99 % con reajuste igual a inflación",
+      "independentValue": "0.99 en ambos escenarios (crudo 0.986301369863)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|DAP-11a, CHK|DAP-11b",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "que-es-el-apv-1",
+      "claim": "El APV complementa el ahorro obligatorio",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-2",
+      "claim": "Alternancia entre régimen A y B (DL 3500 art. 20 L)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-3",
+      "claim": "Límite conjunto de 600 UF por año calendario",
+      "independentValue": "Edge APV-cap600 es dependiente de interpretación; no verifica la norma",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-cap600",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-4",
+      "claim": "El régimen A no tiene rebaja inicial",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-5",
+      "claim": "Bonificación de 15 % con destino previsional",
+      "independentValue": "Factor K=0,15 usado como supuesto en bonoA",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-bonoA",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-6",
+      "claim": "Depósito anual en cuenta especial",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-7",
+      "claim": "Tope de 6 UTM valorado al cierre",
+      "independentValue": "Tope 6 UTM usado como supuesto; edges 40→6, 80→6",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-bonoA",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-8",
+      "claim": "Base limitada a 10 veces las cotizaciones",
+      "independentValue": "Modelada como min(aporte,10×cotización): cotización 3→4,5; 4→6; 0→0",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-bonoA",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-9",
+      "claim": "40 UTM elegibles dan 6 UTM",
+      "independentValue": "6 (crudo 6.000000000000)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|APV-9",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-10",
+      "claim": "Restitución: menor entre 15 % del retiro y el saldo",
+      "independentValue": "Edges: 100000, 150000, 150000, 0, 0 (regla implementada tal como el paquete la enuncia)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-10",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-11",
+      "claim": "Retiro A: capital sin impuesto y rentabilidad tributable",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-12",
+      "claim": "B por empleador hasta 50 UF de fin de mes",
+      "independentValue": "Modelado en APV-cap600 con 50 UF por mes",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-cap600",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-13",
+      "claim": "El depósito directo puede superar 50 UF",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-14",
+      "claim": "Reliquidación anual y descuento de lo usado",
+      "independentValue": "Resto 600 UF: +16,1487 / 0 / −16,8639 UF según UF +0,5 % / 0 / −0,5 % mensual",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-cap600",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-15",
+      "claim": "UF del día de inversión y de cierre para el tope",
+      "independentValue": "$10.000.000 = 251,256281 UF (UF 39.800) o 243,902439 UF (UF 41.000)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-directo",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-16",
+      "claim": "Retiro B no previsional sujeto a impuesto único",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-17",
+      "claim": "Retención a cuenta de 15 %",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-18",
+      "claim": "Marginal 23 % sobre 70 hasta 90 UTM",
+      "independentValue": "Edges en 70/70,01 coherentes (13,5 % y 23 %); umbrales 13,5/30/50 no anclados",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-mixB",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-19",
+      "claim": "Comparar la marginal con 15 % (solo incentivo inicial)",
+      "independentValue": "A=B=0,15 por peso; efectiva B en base 75: 23 / 18,25 / 15,875 / 14,1667 % para aportes 5/10/20/30; mixta 9,65 vs A 6 y B 7 (parámetros no anclados)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|APV-19, EDGE|APV-mixB, EDGE|APV-mixta",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-1",
+      "claim": "Canasta con ponderaciones de gasto (Laspeyres)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-2",
+      "claim": "Seguimiento mensual nacional",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-3",
+      "claim": "El gasto individual puede diferir del índice",
+      "independentValue": "Cualitativo; IPC-pesosDrift: 0,3750 % vs 0,3666 % con deriva de ponderaciones",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|IPC-pesosDrift",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-4",
+      "claim": "Variación mensual frente al mes previo",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-5",
+      "claim": "Acumulado frente a diciembre previo",
+      "independentValue": "Ver vector 12 (aritmética de la fórmula)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:CHK|IPC-12",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-6",
+      "claim": "Anual frente al mismo mes del año previo",
+      "independentValue": "Ver vector 11 (aritmética de la fórmula)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:CHK|IPC-11",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-7",
+      "claim": "A doce meses y acumulada coinciden en diciembre",
+      "independentValue": "Edge tautológico: 4.500 = 4.500 (misma expresión)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|IPC-diciembre",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-8",
+      "claim": "Ponderaciones ficticias suman 100",
+      "independentValue": "100.0 (crudo 100.000000000000)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-8",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-9",
+      "claim": "Contribución de alimentos = 0,1584 pp",
+      "independentValue": "0.1584 (crudo 0.158400000000)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-9",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-10",
+      "claim": "Total ficticio = 0,3666 % (≈ 0,4 % a un decimal)",
+      "independentValue": "0.3666 y 0.4 (crudo 0.366600000000)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-10, CHK|IPC-10r",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-11",
+      "claim": "Variación anual simulada = 5 %",
+      "independentValue": "5.00 (crudo 5.000000000000)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-11",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-12",
+      "claim": "Acumulada simulada ≈ 2,94 %",
+      "independentValue": "2.94 (crudo 2.941176470588)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-12",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-13",
+      "claim": "Dos meses de 0,4 % y 0,2 % = 0,6008 %",
+      "independentValue": "0.6008 (crudo 0.600800000000); suma errada 0,6",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|IPC-13; EDGE|IPC-suma",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-14",
+      "claim": "El INE informa a más tardar el día 8",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-15",
+      "claim": "Reajuste diario del día 10 al 9",
+      "independentValue": "EDGE UF-9 asume la regla; no es verificación independiente",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|UF-9",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-16",
+      "claim": "Menor poder de compra con ingreso fijo",
+      "independentValue": "Cualitativo; sin cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-17",
+      "claim": "Cuota fija en UF cambia con el valor en pesos",
+      "independentValue": "12 UF: 480000 (UF 40000) vs 482400 (UF 40200); valores ilustrativos del auditor",
+      "status": "OK",
+      "evidenceRef": "math.txt:EDGE|IPC-17",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-la-uf-1",
+      "claim": "La UF es una unidad de cuenta en pesos",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-2",
+      "claim": "El BCCh calcula la UF para créditos en moneda nacional",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-3",
+      "claim": "El INE informa hasta el día 8",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-4",
+      "claim": "Publicación hasta el día 9",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-5",
+      "claim": "Período del 10 al 9 inclusive",
+      "independentValue": "UF-9 asume la regla (circular); no es verificación independiente",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|UF-9",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-6",
+      "claim": "Insumo IPC del mes calendario anterior al inicio",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-7",
+      "claim": "Reajuste por media geométrica",
+      "independentValue": "Consistencia aritmética: factor^30 = 1,005; la fuente no se verifica aquí",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:CHK|UF-8",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-8",
+      "claim": "Factor a 30 días con 0,5 % = 1,005^(1/30)",
+      "independentValue": "factor 1.00016627; factor^30 = 1.00500000000000000000",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-8; EDGE|UF-8f",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-9",
+      "claim": "Enero se aplica del 10 de febrero al 9 de marzo",
+      "independentValue": "Circular con la regla del claim 5; largo ejecutado: 28 días (2027) y 29 (2028); 2026 no ejecutado",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|UF-9",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-10",
+      "claim": "El signo del ajuste sigue el signo de la variación",
+      "independentValue": "+0,5 % sube; 0 igual; −0,5 % baja",
+      "status": "OK",
+      "evidenceRef": "math.txt:EDGE|UF-10",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-11",
+      "claim": "El valor diario aplicable depende de la fecha",
+      "independentValue": "No aplica cálculo; ver UF-13 y UF-8n",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-12",
+      "claim": "UF del 3 de agosto de 2026 = 40.844,79 (SII)",
+      "independentValue": "Dato no accesible a esta sesión; usado solo como entrada aritmética",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:CHK|UF-17",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-13",
+      "claim": "El 4 de agosto la UF sigue en 40.844,79",
+      "independentValue": "Constancia exige IPC del período < 0,00075897 % (≈ 0,0 %); serie SII no verificada",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|UF-13",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-14",
+      "claim": "12 × 35.000 = 420.000",
+      "independentValue": "420000",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-14",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-15",
+      "claim": "12 × 40.000 = 480.000",
+      "independentValue": "480000",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-15",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-16",
+      "claim": "12 × 41.000 = 492.000",
+      "independentValue": "492000",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-16",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-17",
+      "claim": "12 × 40.844,79 = 490.137,48",
+      "independentValue": "490137.48 (el dato 40.844,79 no se verificó)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-17",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-18",
+      "claim": "40.844,79 × 1,005 = 41.049,01395",
+      "independentValue": "41049.01395",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-18",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-19",
+      "claim": "Cuota ajustada = 492.588,1674 (≈ 492.588,17)",
+      "independentValue": "492588.1674 y 492588.17",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-19a, CHK|UF-19b",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-20",
+      "claim": "Diferencia = 2.450,6874 (≈ 2.450,69)",
+      "independentValue": "2450.6874 y 2450.69; resta de redondeados también 2450.69",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-20a, CHK|UF-20b, CHK|UF-20c",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-21",
+      "claim": "1.000.000 / 40.844,79 ≈ 24,48 UF",
+      "independentValue": "24.48 (crudo 24.482926708645)",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-21",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-22",
+      "claim": "15 × 40.844,79 = 612.671,85",
+      "independentValue": "612671.85",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|UF-22",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-1",
+      "claim": "Ámbito urbano de la Ley 18.101 (art. 1)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-2",
+      "claim": "El uso comercial no excluye por sí solo (art. 2)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-3",
+      "claim": "Estacionamiento como excepción (art. 2 N.º 5)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-4",
+      "claim": "Mora: variación de la UF entre exigibilidad y pago (art. 21)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-5",
+      "claim": "Reajuste ordinario según pacto (CC 1545)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-6",
+      "claim": "La ocupación sola no acredita renovación (CC 1956)",
+      "independentValue": "No aplica cálculo",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt (sin línea aplicable)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-7",
+      "claim": "La UF puede variar en ambos sentidos",
+      "independentValue": "Factor sube (+0,5 %), igual (0), baja (−0,5 %); solo consecuencia aritmética, fuente no verificada",
+      "status": "OK",
+      "evidenceRef": "math.txt:EDGE|UF-10",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-8",
+      "claim": "UF y período IPC del contrato son hipótesis sin serie real",
+      "independentValue": "Hipótesis; ARR-fecha: 12 UF = 480000,00 (día 1) vs 481919,04 (día 24)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "math.txt:EDGE|ARR-fecha",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-9",
+      "claim": "12 × 38.500 = 462.000",
+      "independentValue": "462000",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|ARR-9",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-10",
+      "claim": "12 × 40.425 = 485.100 (UF 5 % mayor)",
+      "independentValue": "485100; 38500 × 1,05 = 40425",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|ARR-10, CHK|ARR-10b",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-11",
+      "claim": "Diferencia = 23.100",
+      "independentValue": "23100",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|ARR-11",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-12",
+      "claim": "480.000 × 5,8 % = 27.840",
+      "independentValue": "27840",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|ARR-12",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-13",
+      "claim": "480.000 + 27.840 = 507.840",
+      "independentValue": "507840; con IPC 5,75 % sin redondear: 507600",
+      "status": "OK",
+      "evidenceRef": "math.txt:CHK|ARR-13; EDGE|ARR-5,75",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    }
+  ],
+  "defects": [
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia pendiente: el paquete no incluye salidas de calculadora, HTML, JSON-LD ni LLMS (matriz de seis superficies, R3). Tampoco se registró versión de Python ni hash de calc.py (R7). No se afirma coincidencia con ningún motor. Los vectores 1–5 quedan para ComplianceAgent.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-D2",
+      "severity": "baja",
+      "surface": "product",
+      "description": "El paso 3, «Convierte las tasas a una misma base temporal», no indica si la conversión es simple o compuesta. EDGE|DAP-compuesto muestra 3,8683 % compuesto frente a 3,9452 % simple sobre 180/365, y eso cambia el resultado real. El ejemplo sí declara tasas simples. Falta decidirlo en el cuerpo del texto.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "que-es-el-apv-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia pendiente: el paquete no incluye salidas de calculadora APV, HTML, JSON-LD ni LLMS (seis superficies, R3). No se registró versión de Python ni hash de calc.py (R7). No se compara con ningún motor. Los vectores normativos quedan para ComplianceAgent.",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-D2",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Los umbrales de 13,5, 30 y 50 UTM no están anclados a fuente (R2) y se marcaron PARAMETRO_NO_VERIFICADO en calc.py. Los resultados APV-mixB y APV-mixta dependen de ellos. tax() no cubre bases sobre 90 UTM. Esos edges no sustentan por sí solos las afirmaciones 18 y 19.",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-D3",
+      "severity": "baja",
+      "surface": "product",
+      "description": "Posible ambigüedad en el cuerpo del texto: «600 UF al 31 de diciembre menos lo ya acogido por planilla» no indica en qué unidad se resta. En el modelo en pesos el resto es +16,1487 UF con UF creciente y −16,8639 UF con UF decreciente, y este último debería acotarse a 0. ComplianceAgent debe confirmar la lectura contra LIR 42 bis N.º 2.",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia pendiente: el paquete no incluye salidas del actualizador por inflación, HTML, JSON-LD ni LLMS (seis superficies, R3). No se registró versión de Python ni hash de calc.py (R7). No se compara con ningún motor.",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-D2",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "El edge IPC-diciembre compara una expresión consigo misma ((104,5/100−1)×100 en ambos lados) y no puede fallar. No evidencia el vector 7, que depende de la fuente INE.",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-la-uf-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia pendiente: el paquete no incluye salidas del conversor, HTML, JSON-LD ni LLMS (seis superficies, R3). No se registró versión de Python ni hash de calc.py (R7). Los datos históricos de los vectores 12–13 no se verificaron contra la serie SII y quedan para ComplianceAgent. No se compara con ningún motor.",
+      "status": "open",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia pendiente: el paquete no incluye salidas de la calculadora de reajuste de arriendo, HTML, JSON-LD ni LLMS (seis superficies, R3). No se registró versión de Python ni hash de calc.py (R7). No se compara con ningún motor. Los vectores 1–6 quedan para ComplianceAgent.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-D2",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "EDGE|ARR-ventana no discrimina: las ventanas ene–dic y jul–jun usan el mismo multiconjunto de tasas mensuales y dan el mismo resultado compuesto (4,2806 %), frente a una suma de 4,2. No evidencia que «IPC del año anterior» y «últimos 12 meses» difieran. Falta una serie no permutable para sustentar esa afirmación del texto.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    }
+  ],
+  "verdict": "CONDITIONAL",
+  "humanSignoff": null
+}

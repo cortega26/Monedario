@@ -1,7 +1,7 @@
 {
   "auditId": "vigencia-cinco-20261213",
   "protocolVersion": "v1",
-  "status": "blocked-awaiting-independent-audits",
+  "status": "blocked-math-conditional",
   "scope": {
     "commit": "4cb7757dddf3ab6caaf034c0018c83d80057c989",
     "base": "ee247c0d62adbb04dfaf6fe74e938f2b4060effb",
