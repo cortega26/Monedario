@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "que-es-el-ipc-chile-como-se-calcula-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Faltaba explicar la diferencia entre períodos y el alcance del ejemplo de canasta."
+      ],
+      "fixed": [
+        "Se documentan los índices de referencia y la composición de las variaciones de períodos diferentes."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
       "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
       "date": "2026-12-13",
       "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",

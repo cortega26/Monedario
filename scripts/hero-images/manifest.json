@@ -1411,7 +1411,7 @@
     },
     {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
       "title": "Qué es el IPC en Chile: cómo se calcula y por qué afecta tu bolsillo",
       "tags": [
         "ipc",
@@ -1424,9 +1424,9 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
       "heroImage": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
-      "summary": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? Inf...",
+      "summary": "Respuesta rápida. El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: ....",
       "leadParagraphs": [
-        "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida?",
+        "**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: [INE, metodología del IPC base anual 2023 = 100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf).",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
         "Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si lo que te interesa es el efecto específico sobre la UF, complementa con [qué es la UF y cómo impacta tu arriendo](/posts/que-es-la-uf/). Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a [reajuste de arriendo UF vs IPC](/posts/reajuste-arriendo-uf-ipc-chile/)."
       ],
@@ -1440,8 +1440,8 @@
         "Sueldo y poder de compra",
         "Deudas y obligaciones en UF"
       ],
-      "bodyExcerpt": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. No mide el precio de todo lo que existe — mide la variación de lo que compra una familia \"tipo\" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio. Lo calcula y publica c",
-      "wordCount": 1025,
+      "bodyExcerpt": "**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: . > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. Representa el gasto de referencia de los hogares urbanos. Por ejemplo, la división de alimentos y bebidas no alcohólicas pesa 22,15348% en la . Los pesos del ejercicio siguiente son ficticios. Lo calcula ",
+      "wordCount": 1092,
       "sourceFile": "que-es-el-ipc-chile-como-se-calcula.md"
     },
     {

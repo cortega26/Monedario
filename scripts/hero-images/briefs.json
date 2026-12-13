@@ -1169,15 +1169,15 @@
         "El índice siempre aumenta"
       ],
       "alt": "",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Canasta y bienes ilustrativos sin cifras de ponderación oficial."
       }
     },
     {

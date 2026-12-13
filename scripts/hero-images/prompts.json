@@ -2063,13 +2063,13 @@
       "targetImagePath": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
-      "briefHash": "7861a20226dfb15eea7c3663b1183696a7d91c1b9923073bcb20cea7d7eb47ed",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
+      "briefHash": "a005fb6fde19a73ecdea2a5d29e2670532cf65af931c7325547adc39ad626ba6",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Canasta y bienes ilustrativos sin cifras de ponderación oficial."
       },
       "template": "C",
       "promptTrack": "C",

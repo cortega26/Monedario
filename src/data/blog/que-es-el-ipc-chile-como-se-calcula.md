@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Explicación práctica del IPC chileno: cómo lo calcula el INE, para qué sirve, cómo impacta tu arriendo, sueldo y deudas, y cómo leerlo sin confundirte."
 slug: que-es-el-ipc-chile-como-se-calcula
 pubDate: 2026-03-03T23:30:00Z
-updatedDate: 2026-08-03T00:00:00Z
+updatedDate: 2026-12-13T16:08:28Z
 tags:
   - ipc
   - inflacion
@@ -52,7 +52,7 @@ articleLead:
     - "El dato mensual se actualiza; verifica el último publicado por el INE."
 ---
 
-Cuando sale el dato del IPC cada mes, los medios hablan de "inflación" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida?
+**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: [INE, metodología del IPC base anual 2023 = 100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf).
 
 > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
@@ -62,7 +62,7 @@ Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facu
 
 El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos.
 
-No mide el precio de todo lo que existe — mide la variación de lo que compra una familia "tipo" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio.
+Representa el gasto de referencia de los hogares urbanos. Por ejemplo, la división de alimentos y bebidas no alcohólicas pesa 22,15348% en la [tabla 4 del INE, página 28](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=28). Los pesos del ejercicio siguiente son ficticios.
 
 Lo calcula y publica cada mes el **Instituto Nacional de Estadísticas (INE)**.
 
@@ -94,7 +94,7 @@ La [metodología del INE, sección 8.1.4](https://www.ine.gob.cl/docs/default-so
 - **Acumulada en el año** compara con diciembre del año anterior.
 - **A doce meses** compara con el mismo mes del año anterior. En diciembre coincide con la acumulada del año.
 
-Imagina que en septiembre el índice era 100 y en septiembre del año siguiente llegó a 105. La variación a doce meses es (105 ÷ 100 − 1) × 100 = **5%**. Si en diciembre intermedio era 102, el acumulado del año hasta septiembre es (105 ÷ 102 − 1) × 100 ≈ **2,94%**. Para combinar tasas mensuales se multiplican factores. Dos alzas de 0,4% y 0,2% dan (1,004 × 1,002 − 1) × 100 = 0,6008% en esos dos meses.
+Imagina que en septiembre el índice era 100 y en septiembre del año siguiente llegó a 105. La variación a doce meses es (105 ÷ 100 − 1) × 100 = **5%**. Si en diciembre intermedio era 102, el acumulado del año hasta septiembre es (105 ÷ 102 − 1) × 100 ≈ **2,94%**. Para combinar tasas mensuales se multiplican factores. Dos alzas de 0,4% y 0,2% dan (1,004 × 1,002 − 1) × 100 = 0,6008% en esos dos meses. Al llegar a diciembre, si el índice alcanza 107,1 frente a 102 en diciembre anterior, ambas variaciones dan 5%. La comparación mensual todavía necesita el dato de noviembre.
 
 ## Por qué el IPC puede bajar pero igual sentirlo más caro
 
@@ -124,14 +124,14 @@ Para entender cómo se calcula la [PGU (Pensión Garantizada Universal)](/posts/
 
 ## Cómo leer el informe IPC del INE
 
-El INE publica el IPC mensual en [ine.gob.cl](https://www.ine.gob.cl). El informe incluye:
+Al revisar la publicación mensual en [el portal del INE](https://www.ine.gob.cl), busca estos datos para interpretar el resultado:
 
 - Variación mensual total (%): el "IPC del mes".
 - Variación acumulada en el año (%).
 - Variación a 12 meses (%): la "inflación".
 - Desglose por división (alimentos, vivienda, transporte, etc.).
 
-Para comparar septiembre con el septiembre anterior, usa la variación a doce meses. Si quieres traducir esa variación a pesos, el [actualizador por inflación](/calculadoras/actualizador-inflacion/) ajusta un monto histórico entre los meses disponibles.
+Para comparar septiembre con el septiembre anterior, usa la variación a doce meses. Si quieres traducir esa variación a pesos, el [actualizador por inflación](/calculadoras/actualizador-inflacion/) ajusta un monto histórico entre los meses disponibles. El simulador encadena las tasas mensuales disponibles desde el mes elegido, inclusive. Para ajustar desde el cierre de enero, comienza con la tasa de febrero. El redondeo de tasas puede generar diferencias frente al cociente de índices.
 
 ---
 

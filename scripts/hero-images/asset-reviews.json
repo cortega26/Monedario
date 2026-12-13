@@ -204,7 +204,7 @@
     "que-es-el-ipc-chile-como-se-calcula": {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender un índice de precios y por qué difiere de la experiencia personal.\nEditorial promise: Explicar canasta, variaciones y promedios sin convertir el IPC en un precio individual.\nVisual message: Los gastos cotidianos cambian de manera distinta dentro de una canasta.\nScene: An editorial still life of a grocery basket with bread, vegetables and a plain household bottle. Beside it are small transport and home-service cards, with understated unlettered price tags tilted at different heights. No upward arrow dominates; the variety of everyday costs, not a precise graph, is the central idea.\nEssential elements: Canasta cotidiana; Bienes y servicios; Variaciones distintas.\nAvoid these interpretations: Todos los precios suben igual; El IPC mide la inflación personal exacta; El índice siempre aumenta.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "73e83b49343ded719cc1ca13c15e323934195ca9a2a9aacff977a68ca03651ab",
       "source": {
@@ -232,7 +232,7 @@
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Inspección de original: situación pertinente; sin montos, sellos, aprobaciones ni rendimientos garantizados. Revisión final del conjunto pendiente. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
-        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Canasta ilustrativa con bienes y servicios sin pesos oficiales."
+        "sourceRereview": "2026-12-13 · Codex · Canasta y bienes ilustrativos sin cifras de ponderación oficial. Sin cambio de activo ni aprobación YMYL."
       }
     },
     "fondos-afp-a-b-c-d-e": {
@@ -2591,6 +2591,40 @@
         "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas.",
         "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato de vivienda, llave y calendario sin plazo universal."
+      }
+    },
+    {
+      "slug": "que-es-el-ipc-chile-como-se-calcula",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender un índice de precios y por qué difiere de la experiencia personal.\nEditorial promise: Explicar canasta, variaciones y promedios sin convertir el IPC en un precio individual.\nVisual message: Los gastos cotidianos cambian de manera distinta dentro de una canasta.\nScene: An editorial still life of a grocery basket with bread, vegetables and a plain household bottle. Beside it are small transport and home-service cards, with understated unlettered price tags tilted at different heights. No upward arrow dominates; the variety of everyday costs, not a precise graph, is the central idea.\nEssential elements: Canasta cotidiana; Bienes y servicios; Variaciones distintas.\nAvoid these interpretations: Todos los precios suben igual; El IPC mide la inflación personal exacta; El índice siempre aumenta.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "73e83b49343ded719cc1ca13c15e323934195ca9a2a9aacff977a68ca03651ab",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-el-ipc-chile-como-se-calcula.webp",
+        "hash": "e9424d300bb4ffe6229e342fc6133935ba9eb25fa4d5f9b82cddcc46231fc89a"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
+        "hash": "dcaa9f0926fc3a34c7aa70cf1cf7fe6b73043af59b417b51e221e499db449113"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-el-ipc-chile-como-se-calcula-856a6c6204c8082c.png",
+        "hash": "856a6c6204c8082c1de5d85bfb0e3b090315daf2de1429e01c835820d5121853"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Inspección de original: situación pertinente; sin montos, sellos, aprobaciones ni rendimientos garantizados. Revisión final del conjunto pendiente. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Canasta ilustrativa con bienes y servicios sin pesos oficiales."
       }
     }
   ]
