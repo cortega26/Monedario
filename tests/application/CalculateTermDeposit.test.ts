@@ -69,3 +69,17 @@ describe("calculateTermDeposit", () => {
     });
   });
 });
+
+describe("DAP en pesos con base 365", () => {
+  it.each([
+    [1000000,180,8,39452,1039452],
+    [5000000,90,6,73973,5073973],
+    [36500,1,0.5,1,36501],
+    [100000,365,2,2000,102000],
+    [100000,1095,50,150000,250000],
+  ])("capital %i, días %i, porcentaje %f",(amount,termDays,annualRatePercent,interest,total)=>{
+    const result=calculateTermDeposit({amount,termDays,annualRatePercent});
+    expect(Math.round(result.grossInterest)).toBe(interest);
+    expect(Math.round(result.finalAmount)).toBe(total);
+  });
+});
