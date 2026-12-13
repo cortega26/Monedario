@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
-      "briefHash": "ac96a73d2c7d240bfd7b635a29b373ded1594e5781ec5257078860b99f9ccb08",
+      "sourceContentHash": "680b1de5a2ab39943de1e32de6cca7bc2c92f8e52060d52bfcd318ae814f30c7",
+      "briefHash": "218c8b10b410e3c98ad8f1c0ab1481609d871ab0519849f41cf0c629d66f9b11",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Los certificados mantienen igual horizonte y distinta reajustabilidad. Los saldos corregidos no aparecen en la escena. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Dos ofertas y un calendario, sin ganador predeterminado."
       },
       "template": "C",
       "promptTrack": "C",

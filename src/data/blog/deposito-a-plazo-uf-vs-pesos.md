@@ -4,7 +4,7 @@ description: "Comparativa práctica para elegir depósito a plazo en UF o pesos 
 slug: deposito-a-plazo-uf-vs-pesos
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:10:00Z
-updatedDate: 2026-03-30T00:00:00Z
+updatedDate: 2026-12-13T12:24:32Z
 tags:
   - deposito-a-plazo
   - uf
@@ -24,9 +24,9 @@ volatileData:
   - id: "economic.ipc.monthly_variation"
     sync: reference
 articleLead:
-  answer: "En depósito a plazo no conviene mirar solo la tasa publicada. La decisión entre UF y pesos depende de inflación esperada, plazo real y resultado neto después de impuestos."
+  answer: "Con igual plazo y capital, divide el factor de pago en pesos por el factor en UF y resta uno. Si la UF sube más que ese umbral, el depósito en UF paga más pesos antes de impuestos. Con tasas simples de 8% y 2% a 180 días sobre 365, el equilibrio es aproximadamente 2,93% de reajuste en esos 180 días."
   calculatorHref: "/calculadoras/deposito-a-plazo/"
-  calculatorLabel: "Calcular interés neto de un DAP"
+  calculatorLabel: "Calcular el monto bruto en pesos"
   nextStepHref: "/calculadoras/interes-compuesto/"
   nextStepLabel: "Comparar con interés compuesto"
   validAsOf: 2026-08-03
@@ -36,9 +36,9 @@ articleLead:
     - label: "SII — Preguntas frecuentes renta"
       href: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm"
   covers:
-    - "Cómo comparar DAP UF vs pesos según inflación esperada."
+    - "Cómo calcular el reajuste de equilibrio de la UF."
     - "Cómo cambia el resultado cuando ajustas plazo y tasa."
-    - "Qué revisar para estimar retorno neto en tu caso."
+    - "Qué impuestos y restricciones revisar antes de contratar."
   limits:
     - "No compara ofertas específicas entre bancos."
     - "No proyecta portafolios con reinversión de largo plazo."
@@ -52,9 +52,9 @@ reviewPolicy:
   computedAt: "2026-05-14"
 ---
 
-Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.
+**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación.
 
-> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
+> Ejemplo hipotético calculado el 13 de diciembre de 2026. El [Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf) explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la [CMF](https://www.cmfchile.cl/educa/621/w3-article-27170.html). Última revisión normativa registrada el 3 de agosto de 2026.
 
 Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/).
 
@@ -69,27 +69,24 @@ La diferencia estructural es simple:
 - **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio.
 - **DAP en UF:** el retorno se compone de dos partes: aplica la tasa pactada al capital en UF y convierte el saldo a pesos con la UF final, que puede subir o bajar.
 
-Según el Banco Central, la UF es una unidad reajustable por IPC que se actualiza diariamente. En períodos de inflación elevada, eso puede ser una ventaja considerable sobre una tasa nominal fija baja.
+La UF distribuye geométricamente la variación del IPC del mes anterior entre el día 10 y el 9 siguiente. Puede bajar, subir o mantenerse. Para un depósito en UF necesitas sus valores en las dos fechas de conversión pactadas. La inflación que uses para medir poder adquisitivo puede ser distinta de esa variación.
 
 ## Matriz de decisión
 
-| Variable                       | DAP en pesos                                   | DAP en UF                                     |
-| ------------------------------ | ---------------------------------------------- | --------------------------------------------- |
-| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales |
-| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra       |
-| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Mínimo de 90 días en UF                       |
-| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre |
+| Pregunta                                           | Pesos a tasa fija                       | UF a tasa fija                          |
+| -------------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| ¿Conozco el saldo bruto desde el inicio?           | Sí, en pesos                            | En UF. En pesos depende del valor final |
+| ¿Cuándo supera a la otra oferta?                   | Con una variación de UF menor al umbral | Con una variación mayor al umbral       |
+| ¿Qué mínimo rige para pagar intereses y reajustes? | 7 días si no es reajustable             | 90 días si se reajusta por UF o IVP     |
 
-> **Dato clave (CMF Educa):** el plazo mínimo para el pago de intereses y reajustes es de 7 días en depósitos no reajustables y 90 días en UF o IVP. La regla de 90 días exceptúa otros sistemas de reajuste.
+La CMF exceptúa del mínimo de 90 días los sistemas de reajuste distintos de UF o IVP. Es una regla sobre el plazo de pago de intereses y reajustes. No garantiza que exista una oferta por ese plazo ni que puedas retirar antes.
 
 ## Cómo decidir paso a paso
 
-1. **Define el plazo exacto** del objetivo: 4, 8 o 12 meses no es lo mismo para este cálculo.
-2. **Estima la inflación del período** en tres escenarios: baja, base y alta. No necesita ser preciso, solo orientador.
-3. **Convierte las tasas a una misma base temporal** para poder compararlas en igualdad de condiciones.
-4. **Calcula el resultado nominal y el resultado real** en cada escenario y compara.
-5. **Evalúa liquidez:** ¿puedes llegar al vencimiento sin necesitar ese dinero? Si la respuesta es "no estoy seguro", eso cambia la decisión.
-6. **Elige la alternativa que mejor protege tu objetivo,** no la que tiene el número más llamativo en el aviso.
+1. Fija el mismo vencimiento y capital inicial. Si una oferta vence antes, necesitarías conocer las condiciones de reinversión para compararlas sin supuestos.
+2. Pide la convención de la tasa, la base de días y el monto al vencimiento. Si la tasa anual en forma decimal es r y la fracción de año es f, el factor simple es **1 + r × f**. Con tasa efectiva anual y equivalencia compuesta es **(1 + r) elevado a f**. A 180/365, un 8% simple rinde 3,9452% y uno efectivo, 3,8683%. Comprueba cuál usó la institución.
+3. Calcula el **reajuste de equilibrio = factor en pesos ÷ factor en UF − 1**. El factor en UF incluye solo el interés pactado en esa unidad. La fórmula sale de igualar el saldo en pesos con el saldo reajustado. Si ambos factores son iguales, el umbral es cero.
+4. Prueba valores de UF por encima y por debajo del umbral. Para valorar poder de compra, compara ambos saldos con la misma inflación del período.
 
 ### Ejemplo completo: $1.000.000 por 180 días
 
@@ -102,13 +99,13 @@ En pesos obtienes $1.000.000 × (1 + 0,08 × f) = **$1.039.452**. Para obtener e
 
 Comprueba la base de días de tu oferta antes de reproducir estos ejemplos.
 
-## Cómo encaja esto según tu perfil
+## Liquidez y tributación
 
-**Si priorizas previsibilidad** (perfil conservador): en plazos cortos y con inflación esperada contenida, los pesos simplifican el cálculo y suelen ser competitivos. Sabes exactamente cuánto recibirás.
+Si necesitarás el dinero antes del vencimiento, comprueba la cláusula de rescate antes de contratar. Por ejemplo, [BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html) indica que no permite el retiro anticipado en ese producto. No extrapoles esa condición a otro contrato.
 
-**Si quieres cubrirte de distintos escenarios** (perfil balanceado): puedes dividir el objetivo en dos tramos, uno en pesos y otro en UF, sin quedar totalmente expuesto a un solo escenario inflacionario.
+**Resumen orientativo para personas naturales en Chile.** El SII explica para el [año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm) que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368), las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM de diciembre y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. No hay un límite separado por banco. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas.
 
-**Si buscas optimizar el retorno real** (perfil agresivo): en contextos de inflación elevada o incierta, la UF protege mejor el poder adquisitivo, aunque requiere más atención al momento de calcular el resultado efectivo.
+Compara el certificado tributario y las instrucciones del SII del año que te corresponde. No apliques automáticamente una FAQ del año tributario 2026 a un vencimiento posterior. Los saldos del ejemplo no descuentan impuestos ni costos. El rendimiento real calculado con inflación tampoco equivale a la base tributaria.
 
 ## Errores frecuentes
 
@@ -165,9 +162,9 @@ Si quieres integrar esta decisión en una estrategia más amplia de instrumentos
 - Banco Central, valor diario de la UF: https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx
 - Banco Central, metodología oficial de la UF (mecanismo de reajuste): https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf
 - CMF Educa, Depósitos a plazo (definiciones y plazos mínimos): <https://www.cmfchile.cl/educa/621/w3-article-27170.html>
-- SII FAQ, obligación de declarar rentas de inversiones: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
+- SII FAQ, obligación de declarar rentas de inversiones (año tributario 2026): https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
 
 ## Información de vigencia
 
-- Revisado el: 2026-08-03.
+- Última revisión normativa registrada el 3 de agosto de 2026.
 - Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables.

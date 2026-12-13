@@ -525,7 +525,7 @@
     },
     {
       "slug": "deposito-a-plazo-uf-vs-pesos",
-      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
+      "sourceContentHash": "680b1de5a2ab39943de1e32de6cca7bc2c92f8e52060d52bfcd318ae814f30c7",
       "title": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
       "tags": [
         "deposito-a-plazo",
@@ -537,10 +537,10 @@
       "cluster": "ahorro-e-inversion",
       "sourcePath": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
       "heroImage": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
-      "summary": "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con...",
+      "summary": "Respuesta rápida. Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aprox...",
       "leadParagraphs": [
-        "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.",
-        "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
+        "**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación.",
+        "> Ejemplo hipotético calculado el 13 de diciembre de 2026. El [Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf) explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la [CMF](https://www.cmfchile.cl/educa/621/w3-article-27170.html). Última revisión normativa registrada el 3 de agosto de 2026.",
         "Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/)."
       ],
       "headings": [
@@ -549,12 +549,12 @@
         "Matriz de decisión",
         "Cómo decidir paso a paso",
         "Ejemplo completo: $1.000.000 por 180 días",
-        "Cómo encaja esto según tu perfil",
+        "Liquidez y tributación",
         "Errores frecuentes",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La diferencia estructural es simple: - **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio. - **DAP en UF:** el retorno se compone",
-      "wordCount": 1154,
+      "bodyExcerpt": "**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación. > Ejemplo hipotético calculado el 13 de diciembre de 2026. El explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la . Última revisión normativa registrada el 3 de agosto de 2026. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La",
+      "wordCount": 1356,
       "sourceFile": "deposito-a-plazo-uf-vs-pesos.md"
     },
     {
