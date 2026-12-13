@@ -8,13 +8,19 @@
         {
           "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
           "label": "Depósito a plazo en UF o pesos"
+        },
+        {
+          "href": "/calculadoras/deposito-a-plazo/",
+          "label": "Calculadora de depósito a plazo"
         }
       ],
       "wrong": [
-        "La tabla no distinguía el mínimo de pago del plazo de contratación. Faltaba el punto de equilibrio y la diferencia entre tasa simple y efectiva."
+        "La tabla no distinguía el mínimo de pago del plazo de contratación. Faltaba el punto de equilibrio y la diferencia entre tasa simple y efectiva.",
+        "La calculadora mostraba una tasa simple anualizada como efectiva y describía el saldo bruto como neto."
       ],
       "fixed": [
-        "A igual horizonte se comparan factores brutos. Se precisa el mínimo para el pago, el umbral de la UF, la liquidez contractual y la exención condicionada del artículo 57."
+        "A igual horizonte se comparan factores brutos. Se precisa el mínimo para el pago, el umbral de la UF, la liquidez contractual y la exención condicionada del artículo 57.",
+        "La calculadora identifica la tasa anual simple sobre 365 días y el saldo antes de impuestos. No cambian la fórmula ni los montos."
       ],
       "affected": "Ahorrantes que comparan plazos y rentabilidad.",
       "sources": "LIR art. 57 https://www.bcn.cl/leychile/navegar?idNorma=6368 y SII https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
