@@ -1377,7 +1377,7 @@
     },
     {
       "slug": "que-es-el-apv",
-      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
+      "sourceContentHash": "5e128541d312c46a4aa8721d00aee9b89730be627b2e19902601b6370eb76016",
       "title": "APV en Chile: beneficio tributario, regímenes A y B, y cuándo conviene",
       "tags": [
         "apv",
@@ -1406,7 +1406,7 @@
         "¿Cuándo suele ganar el Régimen B?"
       ],
       "bodyExcerpt": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obligatoria. En esta guía te explicamos qué es el APV, cómo funciona el beneficio real y qué mirar para escoger entre Régimen A, Régimen B o una combinación. Si tu duda principal es AFP obligatoria, fondos o traspasos dentro del sistema previsional, cambia de tema. Si el foco es liquidez versus beneficio tributario, compara después con una alternativa previsional más flexible. > **En resumen:** Compara el bono del A con la rebaja de impuesto del B por cada tramo de tu aporte. El límite conjunto es 600 UF al año. Las 50 UF mensuales limitan la rebaja por planilla, no todos los depósitos. ## Tabla de contenidos ## Respuesta rápida: cuándo suele convenir A, B o mixta **Respuesta rápida (regla general):** no uses bandas fijas de sueldo bruto como regla central. Si el peso que quieres ahorrar cae en una **tasa marginal efectiva de 15% o menos** en tu renta líquida imponible mensual, el **Régimen A** suele ser más c",
-      "wordCount": 1718,
+      "wordCount": 1912,
       "sourceFile": "que-es-el-apv.mdx"
     },
     {

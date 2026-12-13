@@ -2013,13 +2013,13 @@
       "targetImagePath": "/images/hero/que-es-el-apv.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
-      "briefHash": "243266b3d83e4583a52e143cc1195eb46b39f332e2cd999a7b4da385a27413a0",
+      "sourceContentHash": "5e128541d312c46a4aa8721d00aee9b89730be627b2e19902601b6370eb76016",
+      "briefHash": "ffddb97764ec5a0f6e71980f080b335a8340e5e3fe722e2f6baac026b22a4b49",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Las dos carpetas siguen mostrando regímenes alternativos sin ganador. La distinción entre planilla y depósito directo no altera esa comparación. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Comparación entre dos opciones sin prometer beneficios."
       },
       "template": "A",
       "promptTrack": "A",

@@ -1,6 +1,31 @@
 {
   "corrections": [
     {
+      "id": "que-es-el-apv-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre APV en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        },
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "El límite de cotizaciones podía interpretarse como exclusión total. Faltaban excepciones del retiro y distinción entre valorizaciones."
+      ],
+      "fixed": [
+        "Se distingue la parte bonificable, la rebaja por vía de aporte y la tributación de retiros según requisitos.",
+        "La calculadora explicita el supuesto de elegibilidad y el uso de valores de referencia."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500 arts. 20 L y 20 O https://www.bcn.cl/leychile/navegar?idNorma=7147 y LIR 42 bis https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
       "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
       "date": "2026-12-13",
       "title": "Precisiones sobre Depósito a plazo en UF o pesos",

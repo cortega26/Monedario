@@ -61,7 +61,7 @@ const apvFaqs = [
   {
     question: "¿Cuánto es el monto máximo de APV que puedo aportar al año?",
     answer:
-      "El tope con beneficio tributario es 600 UF anuales en Régimen B. En Régimen A, el bono estatal se topa en 6 UTM anuales (15% sobre lo aportado hasta ese límite).",
+      "El límite conjunto A y B es 600 UF anuales. En A se bonifica el 15% del ahorro elegible hasta 10 veces las cotizaciones obligatorias computables del año, con un bono máximo de 6 UTM.",
   },
   {
     question: "¿El APV reduce mi impuesto en la Operación Renta?",
@@ -442,7 +442,11 @@ const calculatorNextStepItems = [
       <p class="text-sm text-muted">
         Valores referenciales. Parámetros económicos vigentes al momento del
         build. Si no ingresas el imponible, este simulador usa tu sueldo bruto
-        como aproximación. En Régimen B trata el tope de 50 UF mensuales para
+        como aproximación. El cálculo supone aportes elegibles. Verifica por
+        separado el límite del ahorro bonificable de 10 veces las cotizaciones
+        obligatorias computables del año y el máximo conjunto de 600 UF entre A
+        y B. La UF de referencia no reproduce la valorización de cada depósito
+        ni el cierre anual. En Régimen B trata el tope de 50 UF mensuales para
         aportes por planilla y el tope conjunto anual de 600 UF como referencias
         normativas para estimar beneficio tributario. Para información oficial
         visita la{" "}
