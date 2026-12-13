@@ -5,6 +5,7 @@ allowBuilds:
 overrides:
   fast-xml-parser@5: 5.12.1
   "@astrojs/rss>zod": 4.6.7
+  cross-spawn@7: 7.1.1
   # Astro 7.4.7's @astrojs/check resolves @emnapi/runtime 2.0.0-beta.2,
   # which crashes `astro check` (deleteEnv is not a function). Pin the
   # stable 1.11.3 used by the current lockfile until upstream fixes it.
@@ -12,7 +13,7 @@ overrides:
   # Mantener separadas las líneas mayores de undici: Miniflare/Wrangler usa
   # 7.x; los consumidores 8.x se fijan después de la regresión HTTP/2 de
   # 8.11.0 (nodejs/undici#5858; workers-sdk#15811).
-  'undici@>=8 <9': 8.11.2
+  'undici@>=8 <9': 8.12.2
   tmp: '>=0.2.6'
   yaml: '>=2.8.3'
   qs: '>=6.16.0'
