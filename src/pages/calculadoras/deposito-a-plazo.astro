@@ -340,6 +340,10 @@ const dapFaqs = [
   let scenarioLastResult: ReturnType<typeof calculateTermDeposit> | null = null;
   let scenarioLastInputs: Record<string, string> | null = null;
 
+  function duration(days: number): string {
+    return days === 1 ? "1 día" : days.toLocaleString("es-CL") + " días";
+  }
+
   function percentage(value: number, digits: number): string {
     return (
       value.toLocaleString("es-CL", {
@@ -394,7 +398,7 @@ const dapFaqs = [
     headlineValue.textContent = fmt(result.finalAmount);
     const headlineSub = document.createElement("p");
     headlineSub.className = "mt-1.5 text-xs text-muted";
-    headlineSub.textContent = `${result.termDays} días · Tasa anual simple ${percentage(result.annualRatePercent, 2)}`;
+    headlineSub.textContent = `${duration(result.termDays)} · Tasa anual simple ${percentage(result.annualRatePercent, 2)}`;
     headline.append(headlineLabel, headlineValue, headlineSub);
 
     const delta = renderHeadlineDelta(
@@ -478,16 +482,23 @@ const dapFaqs = [
     const tirPct = parseFloat(
       (document.getElementById("tasa-tir") as HTMLInputElement).value
     );
-    if (!Number.isFinite(monto) || monto < 1) {
-      showError("Ingresa un monto válido de al menos $1.");
+    if (!Number.isSafeInteger(monto) || monto < 1) {
+      showError("Ingresa un monto en pesos enteros de al menos $1.");
       return;
     }
     if (!Number.isInteger(plazo) || plazo < 1 || plazo > 1095) {
       showError("El plazo debe estar entre 1 y 1.095 días.");
       return;
     }
-    if (!Number.isFinite(tirPct) || tirPct < 0.01 || tirPct > 50) {
-      showError("Ingresa una tasa anual simple entre 0,01% y 50%.");
+    if (
+      !Number.isFinite(tirPct) ||
+      tirPct < 0.01 ||
+      tirPct > 50 ||
+      Number(tirPct.toFixed(2)) !== tirPct
+    ) {
+      showError(
+        "Ingresa una tasa anual simple entre 0,01% y 50% con hasta dos decimales."
+      );
       return;
     }
 
@@ -508,7 +519,7 @@ const dapFaqs = [
     document.dispatchEvent(
       new CustomEvent("calculator:result", {
         detail: {
-          summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${plazo} días → ${fmt(result.finalAmount)} (bruto)`,
+          summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${duration(plazo)} → ${fmt(result.finalAmount)} (bruto)`,
         },
       })
     );
