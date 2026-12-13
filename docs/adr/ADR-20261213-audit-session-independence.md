@@ -1,7 +1,9 @@
 # ADR-20261213-audit-session-independence
 
 Date: 2026-12-13
-Status: Proposed
+Status: Accepted
+
+Aceptación expresa del owner el 2026-12-13 en la conversación de coordinación de [#890](https://github.com/cortega26/Monedario/pull/890) sobre `8e188ef3968fce0051d6ab390c91ef3d7ee3f390`.
 
 ## Context
 
@@ -13,7 +15,7 @@ dentro de una conversación no garantiza independencia.
 
 ## Decision
 
-Se propone aclarar el ADR aceptado y conservar su vigencia. Conforme a
+Se aclara el ADR aceptado y se conserva su vigencia. Conforme a
 [la jerarquía de autoridad](../governance/AUTHORITY_MODEL.md), el
 [pipeline §§2 y 4](../../context/EDITORIAL_AI_PIPELINE.md) establece los
 requisitos de aislamiento y prueba. El [protocolo §§1–3](../editorial/AI_AUDIT_PROTOCOL.md)
@@ -26,7 +28,7 @@ Si la familia coincide con la del redactor, se documentan expresamente el
 aislamiento, la reimplementación de cálculos aplicables y la verificación
 adversarial de fuentes primarias. Una sesión nueva por sí sola es insuficiente.
 
-Aplicación prospectiva tras aprobación expresa del owner e integración.
+Aplicación prospectiva desde la integración.
 No cambia la validez de auditorías anteriores ni exige reescribir expedientes.
 
 ## Consequences
