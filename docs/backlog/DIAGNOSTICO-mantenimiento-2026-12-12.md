@@ -119,3 +119,17 @@ La aprobación de integración, la confirmación de Pages y la verificación can
 Medir dos ciclos de 30 días con la política actual y los expedientes existentes. En las 82 filas preliminares hay 12 estructurales, 31 normativas, 4 dinámicas, 33 derivadas y 2 históricas. Conservar los identificadores de fila y vincular las fuentes repetidas una vez por versión y fecha en sources.yaml. Comparar el hash del pasaje y la versión de la fuente en cada revisión. La ausencia de diferencias solo facilita el cotejo. Verificar las normas y su vigencia expresamente, usar snapshots para observaciones, repetir cálculos cuando cambien entradas o motor y preservar la fecha de cada ejemplo histórico. No propagar aprobaciones.
 
 Registrar por ciclo minutos de revisión, cotejos duplicados, filas modificadas por clase y defectos omitidos detectados en segunda lectura. Objetivo exploratorio de reducir 20 % los cotejos repetidos sin aumentar omisiones. Suspender la reutilización si oculta un cambio material. Todavía no hay serie suficiente para proponer otra periodicidad. Sin cambios de riesgos, puertas o cadencias.
+
+### Actualización tras auditoría independiente · 13 de diciembre
+
+Esta entrada sustituye el estado de espera del apartado anterior. [#886, expediente matemático](https://github.com/cortega26/Monedario/tree/f8cb602c44f4514552494db8cbb8d6ce6c44a004/docs/editorial/audits/vigencia-cinco-20261213) y [dictamen de Compliance](https://github.com/cortega26/Monedario/tree/f8cb602c44f4514552494db8cbb8d6ce6c44a004/docs/editorial/audits/vigencia-cinco-20261213-compliance) sobre el mismo producto 4cb7757d. No solicitar firma. Los 05 y 06 están en los expedientes por slug. Claude revisó en sesiones separadas de la redacción GPT. 34 comparaciones aritméticas reproducidas sin divergencia, 31 filas OK y 51 sin verificar en el alcance matemático. Cinco CONDITIONAL en MathAudit. Compliance registró 20 observaciones de producto y cinco de paquete. No sumar como defectos independientes los dos informes.
+
+| Orden sugerido | Compliance | Siguiente ciclo |
+|---|---|---|
+| Depósitos | FAIL | Regla de decisión, alcance de los 90 días, retorno bruto y tributación |
+| APV | CONDITIONAL | Límites y excepciones en retiros, fechas contradictorias, vía de aporte |
+| Arriendo | CONDITIONAL | Inferencias contractuales, renovación y mora |
+| IPC | CONDITIONAL | Canasta y metodología INE, ejemplo de diciembre |
+| UF | CONDITIONAL | Regla de reajuste, alcance contractual y serie histórica |
+
+Las pruebas de cinco herramientas, HTML, JSON-LD y LLMS son parciales y no modifican los dictámenes. Axe en 375 y 1366 px sin infracciones detectadas. Contraste de color requiere revisión manual. Faltan remediación separada, nuevas auditorías y resolución humana de los puntos reservados. Mantener #872 y #886 bloqueados. #872 y #885 tuvieron 15 éxitos remotos cada uno, y #886 tuvo 15 antes de añadir los informes. Consultar de nuevo los checks por SHA.
