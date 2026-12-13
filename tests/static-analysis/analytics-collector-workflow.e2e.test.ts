@@ -115,10 +115,10 @@ describe("deploy-analytics-collector workflow — deployment parity", () => {
 
   it("mantiene undici 7.x aislado para Miniflare y evita el 8.11.0 regresivo", () => {
     expect(workspaceConfig.overrides?.undici).toBeUndefined();
-    expect(workspaceConfig.overrides?.["undici@>=8 <9"]).toBe("8.11.2");
+    expect(workspaceConfig.overrides?.["undici@>=8 <9"]).toBe("8.12.2");
 
     expect(pnpmLock).toContain("undici@7.30.1:");
-    expect(pnpmLock).toContain("undici@8.11.2:");
+    expect(pnpmLock).toContain("undici@8.12.2:");
     expect(pnpmLock).not.toContain("undici@8.11.0:");
   });
 
