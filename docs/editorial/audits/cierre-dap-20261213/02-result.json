@@ -1,0 +1,454 @@
+{
+  "auditId": "cierre-dap-20261213",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "525abc8694d3b298bcd83c1616a6800214d1879c",
+    "files": {
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/01-brief.yaml": "bb484e3c56fd157e376bdec1df6bb2f35eaab4c41b9e863350b3ff51c1162a45",
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/02-dossier.md": "8dad566474164e245565adf44865eaba69b56f8b00136c898947e50a0e6ec7fc",
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/03-outline.md": "ded3db7cdff889686673e597e8f5ce38d7de6d112f7fc75b126e39144ad84911",
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/04-draft.md": "1ef47374b0f647e2af6f5f15fc23c931a49eb2939b7135e43c6084bd8f4ae9f4",
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/07-publish-packet.md": "f879bfc42152e680f57e43ff7b28238d07f1f30f570e1ff05a158d4cbaea7115",
+      "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/sources.yaml": "e672e6bcf0a5f2ca1e3addfbc1dcc37d52d68f9c78e9558f45bd7889307e3d84",
+      "dist/calculadoras/deposito-a-plazo/index.html": "2707bb1ad13a05ee9a75a3477359fe2daacb7e110457c20eaf3a1779c9ef4aa7",
+      "dist/llms-full.txt": "a701af3c9288f0b828c2ca440ebd225996413d724d42afec151ced052f21dfa5",
+      "dist/llms.txt": "3087fd2c219c01e75950f7bdfc8c94849a7e5078d4f14b08930f56f484d4c441",
+      "dist/posts/deposito-a-plazo-uf-vs-pesos/index.html": "7d0fdce93e1580a35a0d7a22e8cbfc55d63ed52ebb69ab852f18d03735184094",
+      "dist/rss.xml": "0c054f537bd3404efcf1bde3910abe1879fe57ea195055b9033af65b20a3ebcd",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/axe.txt": "9859fa01ed7f5666c1cf2e133707656c86aee2bf55369176fb2f56b12cd02ad4",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/calc.py.txt": "9e407cd08a13aa16add35d4df5d1a997da6fe15e00bb0f8d514e986fac179bcc",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/calc.txt": "9e59b1ab9abceeda6fe36162b4b130d84ae9953402545a8a4be24e01d2ce2054",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/corrections.txt": "37ee80bd71282d015cdae167f11a40f704f38ad2b7d2ff4b91a9f4d416a3557c",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/html.txt": "8f2adf5ab3ec689d794fed6ac183d1a7fca31e1dcaece742b4bd1d9230ae6edc",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/llms.txt": "3a8ac428e801848e90b67c32c1d24e3e673dc6aee3957e763a4e50ab684dc32d",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/motor.txt": "d9d89436768b18293792fcc7de7c6a6d77d85960980af8c258487e6cbb02f7b8",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/schema.txt": "b690c430025a816eaeb053bd0e7e30438fc84c31fd74eb26fd70cea5f8567bd4",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/tool.txt": "c401b839d770b8aa8ecd8fd292fb95f677c4c0f28e4f791168577f841225d440",
+      "src/application/use-cases/CalculateTermDeposit.methodology.ts": "c8b1334611fcc058f41745db7fc5f35f04c2da63662e0c49a4589bcedb0b6823",
+      "src/config/calculatorPortfolio.ts": "87abf9509229ba36fea0a22e71f36316d291f231ad1f89d526385ffd44392b9b",
+      "src/data/blog/deposito-a-plazo-uf-vs-pesos.md": "1ef47374b0f647e2af6f5f15fc23c931a49eb2939b7135e43c6084bd8f4ae9f4",
+      "src/data/correcciones.json": "c52daa291c01fbca997fe3da1bf23b6827908314ac1dbc9fab4f446ab991d2f6",
+      "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
+      "src/pages/calculadoras/deposito-a-plazo.astro": "459db260e2c371d6048f007cc9fe0f9bdd66f66df42f87e3872031fe7d77c059",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/independent.py.txt": "00d01ce4a81559edfa809eed1941a5a2e8aa1e8d21838b27be794d0c08445164",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/original.py.txt": "95cad91fe53fc4eebdb3721005ec73e518b0c719615c81437e09f11e81448a49",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/independent.txt": "f7aaa8acae6d8803defff072a04ac2789d6cb55f11ec72a354756da723ccb13f",
+      "docs/editorial/audits/cierre-dap-20261213/evidence/runtime-independent.txt": "5b9321db1857204e804820c807046d2336873269f1fd7a193154141923ea67fa"
+    },
+    "vectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "slug": "deposito-a-plazo-uf-vs-pesos",
+    "packet": "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "node": "v22.24.0",
+    "pnpm": "11.7.0"
+  },
+  "status": "blocked-until-audited",
+  "auditor": {
+    "role": "MathAuditAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "46ebe862-29ff-4ddd-a287-a442626af294",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "python3 -I evidence/independent.py.txt"
+    ],
+    "edgeCases": [
+      "Véase 03-report.md y evidencia del artículo"
+    ]
+  },
+  "humanSignoff": null,
+  "verdict": "CONDITIONAL",
+  "claims": [
+    {
+      "id": "1",
+      "claim": "Depósito no reajustable: mínimo de 7 días para el pago de intereses",
+      "source": {
+        "url": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+        "quote": "«7 días para depósitos no reajustables o a 90 días para depósitos reajustables»",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (Fuentes y extractos); evidence/html.txt (matriz de decisión)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "2",
+      "claim": "Depósito reajustable por UF o IVP: mínimo de 90 días para el pago de intereses y reajustes; otros sistemas exceptuados",
+      "source": {
+        "url": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+        "quote": "«salvo aquellos depósitos que no se rijan por el sistema de reajustabilidad en UF o IVP»",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (fila 2); evidence/html.txt",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "3",
+      "claim": "La UF distribuye geométricamente la variación del IPC mensual precedente entre el día 10 y el 9 siguiente",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "«diez de cada mes y hasta el día nueve del mes siguiente»",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md (BCCh pp. 1–3); evidence/html.txt",
+      "independentValue": "Coincide con el extracto",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "4",
+      "claim": "El reajuste efectivo depende de las fechas; el ejemplo lo sustituye por una hipótesis explícita (inflación = variación de UF = tasa × f)",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": null,
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "evidence/html.txt (Ejemplo completo)",
+      "independentValue": "Hipótesis declarada en el texto",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "5",
+      "claim": "El impuesto depende de la situación del inversionista; el artículo y la calculadora no estiman un neto",
+      "source": {
+        "url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "evidence/html.txt; evidence/tool.txt ('El saldo es bruto')",
+      "independentValue": "Sin promesa de neto en lead, cuerpo ni calculadora",
+      "engineValue": "motor.txt: 'El saldo es bruto'",
+      "status": "OK"
+    },
+    {
+      "id": "6",
+      "claim": "Pesos: $1.000.000 × (1 + 0,08 × 180/365) = $1.039.452",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V6; evidence/calc.txt; evidence/motor.txt",
+      "independentValue": "1039452",
+      "engineValue": "$1.039.452",
+      "status": "OK"
+    },
+    {
+      "id": "7",
+      "claim": "UF escenario 1 (4 % anual supuesto): $1.029.784",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V7; evidence/calc.txt",
+      "independentValue": "1029784",
+      "engineValue": "n/a (la calculadora no calcula UF); calc.txt del redactor: 1029784",
+      "status": "OK"
+    },
+    {
+      "id": "8",
+      "claim": "UF escenario 2 (8 % anual supuesto): $1.049.704",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V8; evidence/calc.txt",
+      "independentValue": "1049704",
+      "engineValue": "n/a; calc.txt del redactor: 1049704",
+      "status": "OK"
+    },
+    {
+      "id": "9",
+      "claim": "Rendimiento real en pesos, escenario 1: 1,93 %",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V9; evidence/calc.txt",
+      "independentValue": "1,93 %",
+      "engineValue": "n/a; calc.txt del redactor: 0,019344 (1,93 %)",
+      "status": "OK"
+    },
+    {
+      "id": "10",
+      "claim": "Rendimiento real en pesos, escenario 2: 0 %",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V10; evidence/calc.txt",
+      "independentValue": "0,00 %",
+      "engineValue": "n/a; calc.txt del redactor: 0",
+      "status": "OK"
+    },
+    {
+      "id": "11",
+      "claim": "Rendimiento real en UF: 0,99 % en ambos escenarios",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V11 y V11b; evidence/calc.txt",
+      "independentValue": "0,99 %",
+      "engineValue": "n/a; calc.txt del redactor: 0,0098630 (0,99 %)",
+      "status": "OK"
+    },
+    {
+      "id": "12",
+      "claim": "Reajuste de equilibrio = factor pesos ÷ factor UF − 1 ≈ 2,93 % en 180 días (8 % vs 2 % simples, base 365)",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V12; evidence/calc.txt",
+      "independentValue": "2,93 % (exacto 2,9300054 %)",
+      "engineValue": "n/a; calc.txt del redactor: 0,0293000543",
+      "status": "OK"
+    },
+    {
+      "id": "13",
+      "claim": "A 180/365, 8 % simple equivale a 3,9452 % y 8 % efectivo a 3,8683 %",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V13 y V13b; evidence/calc.txt",
+      "independentValue": "3,9452 % / 3,8683 %",
+      "engineValue": "n/a; calc.txt del redactor: 0,0394521 / 0,0386828",
+      "status": "OK"
+    },
+    {
+      "id": "14",
+      "claim": "DAP de tasa fija con vencimiento pactado: el monto bruto en pesos se conoce desde el inicio",
+      "source": {
+        "url": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+        "quote": "«la institución se obliga a pagar en un día prefijado»",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (fila 14); evidence/html.txt",
+      "independentValue": "Coincide con el extracto",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "15",
+      "claim": "BancoEstado indica que su producto no permite retiro anticipado (sin extrapolar a otros contratos)",
+      "source": {
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html",
+        "quote": "«No, Banco Estado no permite retiro anticipado»",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (BancoEstado); el cliente HTTP directo recibió una página de error, sin captura en evidence/",
+      "independentValue": "Coincide con el extracto literal del expediente",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "16",
+      "claim": "El SII indica para el AT 2026 que los intereses del depósito se consideran para el Impuesto Global Complementario",
+      "source": {
+        "url": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (solo paráfrasis; sin extracto textual)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "17",
+      "claim": "Art. 57 LIR: umbral de 20 UTM de diciembre, evaluado en conjunto y no por depósito",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+        "quote": "«no exceda en conjunto de veinte unidades tributarias mensuales vigentes en el mes de diciembre de cada año»",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (fila 17); evidence/calc.txt (comparación trivial con 20, no verifica la ley)",
+      "independentValue": "20 UTM; coincide con el extracto literal",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "18",
+      "claim": "La exención exige que las demás rentas del contribuyente sean solo de los arts. 22 y/o 42 N.º 1, y que los 20 UTM se refieran al total de rentas del art. 20 N.º 2",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md (paráfrasis; el extracto literal «en conjunto» es ambiguo sobre qué rentas se suman)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "19",
+      "claim": "Monto bruto simulado $1.039.452; interés $39.452; rentabilidad del período 3,945 %",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V19 y V19b; evidence/motor.txt",
+      "independentValue": "1.039.452 / 39.452 / 3,945 %",
+      "engineValue": "$1.039.452 / $39.452 / 3.945%",
+      "status": "OK"
+    },
+    {
+      "id": "20",
+      "claim": "Comparar plazos distintos exige un supuesto de reinversión; el ejemplo excluye comisiones y capitalización intermedia",
+      "source": null,
+      "evidenceRef": "evidence/html.txt (paso 1 y ejemplo completo)",
+      "independentValue": "Identidad de factores sobre el mismo horizonte",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "21",
+      "claim": "El simulador prorratea sobre 365 y no admite tasa efectiva como entrada equivalente",
+      "source": null,
+      "evidenceRef": "evidence/motor.txt; evidence/tool.txt; evidence/independent.txt (casos borde de base)",
+      "independentValue": "Simple/365: 1.039.452; base 366: 1.039.344; base 360: 1.040.000; compuesto: 1.038.683",
+      "engineValue": "1.039.452 (un solo vector; no se entregó el código del motor)",
+      "status": "OK"
+    },
+    {
+      "id": "X1",
+      "claim": "Las cifras son idénticas entre frontmatter (lead), cuerpo, HTML, LLMS y FAQ de la calculadora (2,93 %, 3,9452 %, 3,8683 %, saldos, 1,93 %, 0,99 %, 0 %)",
+      "source": null,
+      "evidenceRef": "evidence/html.txt; evidence/llms.txt; evidence/tool.txt; 04-draft.md (lectura manual, no automatizada)",
+      "independentValue": "Sin discrepancias entre superficies entregadas",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "X2",
+      "claim": "De 2026-08-03 a 2026-12-13 pasan 132 días; 102 sobre el máximo de 30",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (Fechas / Exceso sobre maxDays)",
+      "independentValue": "132 / 102",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "X3",
+      "claim": "Ejemplo de la calculadora: $5.000.000 al 5 % simple por 180 días da interés $123.288 y monto $5.123.288",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (Calc FAQ 5M); evidence/tool.txt",
+      "independentValue": "123.288 / 5.123.288",
+      "engineValue": "Texto renderizado igual; no es una corrida del motor",
+      "status": "OK"
+    },
+    {
+      "id": "X4",
+      "claim": "Paso a paso de la calculadora: $5.000.000 al 6 % simple por 90 días da interés $73.973 y monto $5.073.973",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (Calc paso 5M); evidence/tool.txt",
+      "independentValue": "73.973 / 5.073.973",
+      "engineValue": "Texto renderizado igual; no es una corrida del motor",
+      "status": "OK"
+    },
+    {
+      "id": "X5",
+      "claim": "La calculadora presenta porcentajes con formato es-CL coherente con el artículo (coma decimal) y con los montos de la misma pantalla",
+      "source": null,
+      "evidenceRef": "evidence/motor.txt ('Rentabilidad del período 3.945%', 'Tasa anual simple 8.00%' junto a '$1.039.452'); evidence/html.txt (3,9452 %)",
+      "independentValue": "3,945 % y 8,00 %",
+      "engineValue": "3.945% y 8.00%",
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "X6",
+      "claim": "updatedDate coincide con «Última revisión» y la revisión está dentro de maxDays (NORMA §1.1.9; reviewPolicy mensual)",
+      "source": null,
+      "evidenceRef": "04-draft.md (updatedDate, validAsOf, 'Última revisión normativa registrada el 3 de agosto de 2026'); evidence/schema.txt (dateModified 2026-12-13); evidence/independent.txt X2",
+      "independentValue": "updatedDate 2026-12-13 vs revisión 2026-08-03; 102 días sobre el máximo",
+      "engineValue": null,
+      "status": "DIVERGENT"
+    },
+    {
+      "id": "X7",
+      "claim": "Casos borde (plazo 0, 1 y 365 días, tasas iguales o nulas, UF > pesos, empate en .5, redondeo anticipado, bases 360/366) coinciden con el motor",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (sección casos borde): sin valores del motor para contrastar",
+      "independentValue": "Umbral 365 d: 5,8824 %; 1 d: 0,016437 %; pesos 2 % vs UF 8 %: −2,8466 %; plazo 0: 0; tasas iguales: 0; empate .5: half-up 1 / half-even 0; redondeo anticipado: 1.039.500 vs 1.039.452; base 360, umbral: 2,9703 %",
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X8",
+      "claim": "Metadatos (title, meta description, noindex), JSON-LD de la calculadora, catálogo calculatorPortfolio.ts, rss.xml y contenido relacionado repiten los mismos hechos sin variantes",
+      "source": null,
+      "evidenceRef": "No entregado en evidence/: html.txt solo trae el canonical; schema.txt solo cubre el post; llms.txt solo cubre el post",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "defects": [
+    {
+      "id": "C-DAP-D3",
+      "severity": "media",
+      "surface": "product",
+      "description": "Vigencia normativa vencida y desalineada. validAsOf 2026-08-03 con cadencia mensual y maxDays 30 a 2026-12-13: 132 días de antigüedad, 102 sobre el máximo. El texto declara «Última revisión normativa registrada el 3 de agosto de 2026» mientras updatedDate es 2026-12-13 (NORMA §1.1.3 y §1.1.9 en lectura literal). reviewPolicy.computedAt sigue en 2026-05-14. updatedDate y el registro en correcciones.json sí existen; el dossier admite que la revisión normativa está pendiente.",
+      "status": "open"
+    },
+    {
+      "id": "C-DAP-D4",
+      "severity": "media",
+      "surface": "product",
+      "description": "Queda el deferral de rescate anticipado («comprueba la cláusula de rescate» y FAQ equivalente) sin TODO:SOURCE documentado (NORMA §2.4). 04-draft.md y el artículo del blog tienen el mismo hash 1ef47374…, por lo que el marcador no existe en ninguno. El dossier tampoco anexa el texto de la página CMF sobre rescate, que la observación 33870 menciona. La parte tributaria y la promesa de neto quedaron resueltas.",
+      "status": "open"
+    },
+    {
+      "id": "N-D1",
+      "severity": "media",
+      "surface": "product",
+      "description": "La calculadora muestra porcentajes con punto decimal («Rentabilidad del período 3.945%», «Tasa anual simple 8.00%») junto a montos con punto de miles («$1.039.452»). En es-CL «3.945%» puede leerse como 3945 %, y contradice el «3,9452 %» del artículo. El valor numérico es correcto; el defecto es de presentación y es material según NORMA §5.4. Evidencia: motor.txt.",
+      "status": "open"
+    },
+    {
+      "id": "N-D2",
+      "severity": "baja",
+      "surface": "product",
+      "description": "Incoherencia de fuentes entre superficies. El cuerpo cita BCN art. 57, SII FAQ 2738 y BancoEstado, pero officialSources, la sección «Fuentes y referencias primarias» y citation/isBasedOn del JSON-LD solo listan CMF, BCCh y SII 0597. El rol de la FAQ 0597 en las afirmaciones del artículo no está declarado (el dossier solo cita su leyenda «válida solo para el AT 2026»).",
+      "status": "open"
+    },
+    {
+      "id": "N-D3",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La FAQ «¿Cómo comparo dos tasas con plazos distintos?» sigue genérica («misma base temporal»). No define tasa simple o compuesta ni menciona el supuesto de reinversión que el paso 1 y la fila 20 sí exigen. Es el residuo de M-D2 y C-DAP-D5.",
+      "status": "open"
+    },
+    {
+      "id": "N-D4",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La calculadora muestra «Verificado: 2011-09 / 2026-03 / 2026-05» y lista el Oficio 2047 (art. 59, no residentes) y «Tasas de interés de referencia» del BCCh, que no sustentan ningún contenido visible de la página. Las fechas no reflejan la consulta del 2026-12-13 ni esta edición material.",
+      "status": "open"
+    },
+    {
+      "id": "N-D5",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La entrada 2026-12-13 de correcciones.json no menciona el retiro de la promesa de «neto después de impuestos» del lead, que C-DAP-D4 documenta, ni la corrección de la respuesta ancla. Según NORMA §5.4 un cambio de conclusión o alcance visible es material y debe registrarse. Además falta evidencia de la salida de check:correcciones.",
+      "status": "open"
+    },
+    {
+      "id": "M-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Matriz de seis superficies incompleta (NORMA/protocolo §5). Ya hay motor, HTML del post, JSON-LD del post, LLMS del post, corrections, SHA, Python y hash de calc.py. Faltan:\n- title/meta description/noindex del post y de la calculadora.\n- JSON-LD de la calculadora.\n- Salida de calculatorPortfolio.ts.\n- rss.xml.\n- Salida de check:correcciones, check:rss y check:routes.\n- Barrido de contenido relacionado con variantes ('90 días', 'neto', 'tasa efectiva').\n- Guarda de regresión.\n- Corrida del motor para casos borde y para los ejemplos 123.288 y 73.973.\n- method.commands en 00-scope.json.",
+      "status": "open"
+    },
+    {
+      "id": "C-DAP-A1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Los extractos del dossier aún no permiten verificar las filas 1, 2, 16 y 18. El extracto CMF carece de la cláusula rectora (plazo de pago vs plazo de contratación). SII 2738 y el alcance del art. 57 solo traen paráfrasis. sources.yaml no se entregó al auditor. El extracto de BancoEstado no es reproducible por HTTP directo y no hay captura en evidence/. Además, los archivos independent.*, original.py.txt y runtime-independent.txt no están en los hashes del scope, independent.py compara contra constantes escritas a mano, la referencia a TD-0117 no está explicada y el chequeo de umbral del art. 57 en calc.py es tautológico.",
+      "status": "open"
+    }
+  ]
+}

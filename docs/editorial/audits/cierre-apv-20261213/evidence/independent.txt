@@ -1,0 +1,67 @@
+== Motor: imponible 1.350.000, Habitat 11,27%, Fonasa 7%, cesantía 0,6%
+70 UTM | propio: 5096140.0000 | esperado/motor: 5096140 | OK
+6 UTM | propio: 436812.0000 | esperado/motor: 436812 | OK
+40 UTM | propio: 2912080.0000 | esperado/motor: 2912080 | OK
+40 UTM/12 | propio: 242673.0000 | esperado/motor: 242673 | OK
+50 UF | propio: 2076700.0000 | esperado/motor: 2076700 | OK
+600 UF | propio: 24920394.0000 | esperado/motor: 24920394 | OK
+base líquida | propio: 1095255.0000 | esperado/motor: 1095255 | OK
+impuesto sin APV | propio: 4497.0000 | esperado/motor: 4497 | OK
+A aporte elegible | propio: 2200000.0000 | esperado/motor: 2200000 | OK
+A bono anual | propio: 330000.0000 | esperado/motor: 330000 | OK
+A bono mensual | propio: 27500.0000 | esperado/motor: 27500 | OK
+B equiv. mensual | propio: 183333.0000 | esperado/motor: 183333 | OK
+B base reducida | propio: 911922.0000 | esperado/motor: 911922 | OK
+B impuesto con APV | propio: 0.0000 | esperado/motor: 0 | OK
+B ahorro mensual | propio: 4497.0000 | esperado/motor: 4497 | OK
+B ahorro anual | propio: 53965.0000 | esperado/motor: 53965 | OK
+tasa marginal % (motor 4.0) | propio: 4.0000 | esperado/motor: 4 | OK
+B anual: planilla mensual + directo anual | propio: 53965.0000 | esperado/motor: 53965 | OK
+ejemplo tool B anual | propio: 48000.0000 | esperado/motor: 48000 | OK
+ejemplo tool A anual | propio: 180000.0000 | esperado/motor: 180000 | OK
+ejemplo paso a paso A mensual | propio: 7500.0000 | esperado/motor: 7500 | OK
+== Bordes art. 43 (UTM)
+impuesto a 13.5 UTM | propio: 0.0000 | esperado/motor: 0 | OK
+impuesto a 30 UTM | propio: 0.6600 | esperado/motor: 0.66 | OK
+impuesto a 50 UTM | propio: 2.2600 | esperado/motor: 2.26 | OK
+impuesto a 70 UTM | propio: 4.9600 | esperado/motor: 4.96 | OK
+impuesto a 90 UTM | propio: 9.5600 | esperado/motor: 9.56 | OK
+marginal en 13,5 UTM | propio: 0.0400 | esperado/motor: 0.04 | OK
+marginal en 70 UTM | propio: 0.2300 | esperado/motor: 0.135 | DIV
+marginal en 70 UTM + $1 | propio: 0.2300 | esperado/motor: 0.23 | OK
+marginal en 90 UTM | propio: n/d (>90 UTM sin ancla) | esperado/motor: None | info
+impuesto a 91 UTM | propio: n/d (>90 UTM sin ancla) | esperado/motor: None | info
+rebaja 75->65 UTM cruza 70 | propio: 1.8250 | esperado/motor: 1.825 | OK
+== Bono A (UTM): 15% x min(aporte, 10 x cotizaciones), tope 6
+aporte 40 cotiz 100 | propio: 6.0000 | esperado/motor: 6 | OK
+aporte 40 cotiz 3 | propio: 4.5000 | esperado/motor: 4.5 | OK
+aporte 40 cotiz 0 | propio: 0.0000 | esperado/motor: 0 | OK
+aporte 100 cotiz 100 | propio: 6.0000 | esperado/motor: 6 | OK
+aporte 40 cotiz 4 | propio: 6.0000 | esperado/motor: 6 | OK
+aporte 39 cotiz 100 | propio: 5.8500 | esperado/motor: 5.85 | OK
+aporte 100 cotiz 3 | propio: 4.5000 | esperado/motor: 4.5 | OK
+aporte 20 cotiz 1 | propio: 1.5000 | esperado/motor: 1.5 | OK
+imponible mensual mínimo para que 10x no limite 40 UTM | propio: 242673.0000 | esperado/motor: None | info
+imponible mensual implícito en 3 UTM de cotizaciones anuales | propio: 182005.0000 | esperado/motor: None | info
+== Cupo directo = 600 UF - planilla
+UF creciente cupo homogéneo en UF | propio: 0.0000 | esperado/motor: 0 | OK
+UF creciente cupo restando pesos a UF 31-dic | propio: 13.4672 | esperado/motor: None | info
+UF decreciente cupo homogéneo en UF | propio: 0.0000 | esperado/motor: 0 | OK
+UF decreciente cupo restando pesos a UF 31-dic | propio: -14.1002 | esperado/motor: None | info
+cupo con 480 UF por planilla | propio: 120.0000 | esperado/motor: 120 | OK
+12 x 50 UF - 600 UF | propio: 0.0000 | esperado/motor: 0 | OK
+deducible planilla con 2.500.000 | propio: 2076700.0000 | esperado/motor: 2076700 | OK
+== Retiros
+B retiro tasa 10% -> 14% | propio: 14.0000 | esperado/motor: 14 | OK
+B tasa 0 -> 3% | propio: 3.0000 | esperado/motor: 3 | OK
+B tasa 30% -> 36% | propio: 36.0000 | esperado/motor: 36 | OK
+B pensionado 10% | propio: 10.0000 | esperado/motor: 10 | OK
+tasa incremental con tasa final = retención 15% | propio: 10.9091 | esperado/motor: None | info
+A restitución retiro 1.000.000 saldo 100000 | propio: 100000.0000 | esperado/motor: 100000 | OK
+A restitución retiro 1.000.000 saldo 500000 | propio: 150000.0000 | esperado/motor: 150000 | OK
+A restitución retiro 1.000.000 saldo 0 | propio: 0.0000 | esperado/motor: 0 | OK
+== Umbral 23% y estrategia mixta (UTM/año)
+imponible (UTM) para líquida = 70 UTM, sin topes | propio: 86.2813 | esperado/motor: None | info
+base 80 UTM/mes, aporte 100 | solo A 6.0000 | solo B 23.0000 | A40+B 19.8000
+base 80 UTM/mes, aporte 240 | solo A 6.0000 | solo B 43.8000 | A40+B 44.4000
+Divergencias vs motor/fuentes: 1

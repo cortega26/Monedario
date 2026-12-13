@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "actualizador-inflacion",
+    "inputs": {
+      "monto-input": 100000,
+      "from-year": 2025,
+      "from-month": 1
+    },
+    "values": [
+      [
+        "monto-input",
+        "100000"
+      ],
+      [
+        "from-year",
+        "2025"
+      ],
+      [
+        "from-month",
+        "1"
+      ]
+    ],
+    "results": [
+      "$108.834\n\nInflación acumulada: +8.8% (factor 1.0883)\n\n$100.000 de 2025/01 → $108.834 al 2026/11 · 23 meses encadenados"
+    ]
+  }
+]

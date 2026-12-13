@@ -1,0 +1,42 @@
+[
+  {
+    "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
+    "date": "2026-12-13",
+    "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",
+    "pages": [
+      {
+        "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+        "label": "Reajuste del arriendo en UF o IPC"
+      }
+    ],
+    "wrong": [
+      "No se diferenciaban todos los supuestos de renovación, intereses y cambio de renta."
+    ],
+    "fixed": [
+      "Se precisa el tratamiento de la mora y la renovación según contrato y conducta de las partes."
+    ],
+    "affected": "Personas que arriendan inmuebles urbanos.",
+    "sources": "Ley 18.101 art. 21 https://www.bcn.cl/leychile/navegar?idNorma=29526 y Código Civil https://www.bcn.cl/leychile/navegar?idNorma=172986",
+    "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+  },
+  {
+    "id": "reajuste-arriendo-uf-ipc-chile-precision-20261212",
+    "date": "2026-12-12",
+    "title": "Precisamos cuándo cambia el arriendo y cómo se trata la mora",
+    "pages": [
+      {
+        "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+        "label": "Reajuste del arriendo en UF o IPC"
+      }
+    ],
+    "wrong": [
+      "Se asumía que la UF siempre sube, que el IPC se aplica cada año y que los locales comerciales quedan fuera del régimen urbano. Se presumía renovación por mera ocupación."
+    ],
+    "fixed": [
+      "La conversión depende de la fecha pactada y el IPC del período acordado. La mora tiene una regla específica. El uso comercial no basta para excluir un inmueble urbano y seguir ocupándolo no prueba por sí solo renovación."
+    ],
+    "affected": "Personas que arriendan inmuebles urbanos.",
+    "sources": "Ley 18.101 (https://www.bcn.cl/leychile/navegar?idNorma=29526); Código Civil (https://www.bcn.cl/leychile/navegar?idNorma=172986); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)",
+    "prevention": "Separar renta ordinaria, mora, renovación y exclusiones legales."
+  }
+]

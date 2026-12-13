@@ -1,0 +1,74 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://monedario.cl/posts/que-es-el-apv/",
+    "headline": "APV en Chile: beneficio tributario, regímenes A y B, y cuándo conviene",
+    "description": "Guía para evaluar el APV en Chile: regímenes A y B, topes, retiros y cuándo conviene según tu base imponible y tasa marginal.",
+    "url": "https://monedario.cl/posts/que-es-el-apv/",
+    "image": "https://monedario.cl/images/editorial/que-es-el-apv/ec5550a1213330aae3e1e551504eafbe58106628035cf551ca3e2b23dbbd8be3.jpg",
+    "timeRequired": "PT11M",
+    "datePublished": "2026-02-23T14:00:00.000Z",
+    "dateModified": "2026-12-13T16:03:11.000Z",
+    "inLanguage": "es-CL",
+    "author": {
+      "@id": "https://monedario.cl/autor/",
+      "@type": "Organization",
+      "name": "Equipo Monedario",
+      "url": "https://monedario.cl/autor/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://monedario.cl/#organization",
+      "name": "Monedario",
+      "url": "https://monedario.cl",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monedario.cl/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://monedario.cl/posts/que-es-el-apv/"
+    },
+    "citation": [
+      "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+      "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9929.html"
+    ],
+    "isBasedOn": [
+      "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+      "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9929.html"
+    ],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "#article"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://monedario.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Ahorro e inversión",
+        "item": "https://monedario.cl/guias/ahorro-e-inversion/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Que es el apv",
+        "item": "https://monedario.cl/posts/que-es-el-apv/"
+      }
+    ]
+  }
+]

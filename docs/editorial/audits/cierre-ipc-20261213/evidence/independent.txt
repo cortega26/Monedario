@@ -1,0 +1,35 @@
+OK        V8 suma de ponderaciones | indep = 100.0 | artículo/motor = 100
+OK        V9 aporte alimentos | indep = 0.1584 | artículo/motor = 0.1584
+OK        V10 aporte transporte (negativo) | indep = -0.0615 | artículo/motor = -0.0615
+OK        V10 total ponderado | indep = 0.3666 | artículo/motor = 0.3666
+OK        V10 redondeo a 1 decimal | indep = 0.4 | artículo/motor = 0.4
+OK        V10 control: promedio simple != ponderado | a = 0.4833 | b = 0.3666
+OK        V11 anual sep | indep = 5.00 | artículo/motor = 5
+OK        V12 acumulado sep (2 dec) | indep = 2.94 | artículo/motor = 2.94
+OK        V12 control: anual != acumulado en septiembre | a = 5.00 | b = 2.94
+OK        V13 dos meses compuestos | indep = 0.600800 | artículo/motor = 0.6008
+OK        V13 control: suma ingenua 0,6 != compuesto | a = 0.6 | b = 0.6008
+OK        V19 107,1/102 = 1,05 exacto | indep = 1.05 | artículo/motor = 1.05
+OK        V7 cadena 12 meses llega a 107,1 | indep = True | artículo/motor = True
+OK        V7 acum dic == anual dic | indep = 5.000000 | artículo/motor = 5.000000
+OK        V7 control: corte en sep != 5% | a = 3.7270 | b = 5
+OK        V15 días periodo 10->9 2027-02 | indep = (28, 28) | artículo/motor = (28, 28)
+OK        V15 factor diario compone 1,004 (28 días) | indep = True | artículo/motor = True
+OK        V15 días periodo 10->9 2028-02 | indep = (29, 29) | artículo/motor = (29, 29)
+OK        V15 factor diario compone 1,004 (29 días) | indep = True | artículo/motor = True
+OK        V15 días periodo 10->9 2026-12 | indep = (31, 31) | artículo/motor = (31, 31)
+OK        V15 factor diario compone 1,004 (31 días) | indep = True | artículo/motor = True
+OK        V15 días periodo 10->9 2026-11 | indep = (30, 30) | artículo/motor = (30, 30)
+OK        V15 factor diario compone 1,004 (30 días) | indep = True | artículo/motor = True
+OK        V21 meses inclusive desde 2025-01 | indep = 23 | artículo/motor = 23
+OK        V21 meses excluyendo enero | indep = 22 | artículo/motor = 22
+OK        V20 entradas del dataset 2000-01..2026-11 | indep = 323 | artículo/motor = 323
+OK        V20 factor mostrado 4 dec | indep = 1.0883 | artículo/motor = 1.0883
+OK        V20 inflación acumulada 1 dec | indep = 8.8 | artículo/motor = 8.8
+OK        V20 control: redondear factor antes de multiplicar da $108.830 | a = 108830.0000 | b = 108834
+tasa mensual media implícita (23 m, %): 0.3687
+UNVERIFIED V20: las 23 tasas mensuales no están en el paquete; solo se verifica coherencia del resultado
+UNVERIFIED V18/V1-6/V14: peso 22,15348% y texto INE/BCCh requieren extracto de fuente, no cálculo
+OK        D1 días desde validAsOf al corte | indep = 132 | artículo/motor = 132
+OK        D1 exceso sobre maxDays=30 | indep = 102 | artículo/motor = 102
+Divergencias/tautologías: 0 []

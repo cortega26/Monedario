@@ -1,0 +1,5 @@
+Adaptación técnica del coordinador en línea 15 por decimal.InvalidOperation al convertir True. Comparación directa de booleanos. Fórmulas intactas.
+Python 3.13.12
+00d01ce4a81559edfa809eed1941a5a2e8aa1e8d21838b27be794d0c08445164  independent.py.txt
+f7aaa8acae6d8803defff072a04ac2789d6cb55f11ec72a354756da723ccb13f  independent.txt
+95cad91fe53fc4eebdb3721005ec73e518b0c719615c81437e09f11e81448a49  original.py.txt
