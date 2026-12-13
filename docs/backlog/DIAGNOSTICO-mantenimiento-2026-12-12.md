@@ -133,3 +133,11 @@ Esta entrada sustituye el estado de espera del apartado anterior. [#886, expedie
 | UF | CONDITIONAL | Regla de reajuste, alcance contractual y serie histórica |
 
 Las pruebas de cinco herramientas, HTML, JSON-LD y LLMS son parciales y no modifican los dictámenes. Axe en 375 y 1366 px sin infracciones detectadas. Contraste de color requiere revisión manual. Faltan remediación separada, nuevas auditorías y resolución humana de los puntos reservados. Mantener #872 y #886 bloqueados. #872 y #885 tuvieron 15 éxitos remotos cada uno, y #886 tuvo 15 antes de añadir los informes. Consultar de nuevo los checks por SHA.
+
+## Actualización del 13 de diciembre de 2026
+
+Prevalece sobre los estados históricos. #878 a #885 integrados secuencialmente. Véanse SHA, ejecuciones, despliegues y comprobación de 23 fixed y #277 open en [el corte de Dependabot](DIAGNOSTICO-dependabot-20261212.md). Reversión mediante PR inverso en orden inverso con revisión de rangos y pruebas. No revertir aisladamente el lock acumulado.
+
+#885 conserva el simulador offline, complete=false y la evidencia HTTP separada. Para futuros despliegues de Pages, capturar al terminar el build real el directorio exacto de salida y su manifiesto fuera de dist. Registrar CF_PAGES_COMMIT_SHA, CF_PAGES_BRANCH y CF_PAGES_URL según [Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/). Vincular luego URL única, SHA y UUID del despliegue exitoso. El alias de producción puede cambiar. Conservar archivo comprimido y suma SHA-256 en almacenamiento privado aprobado con retención y verificación de extracción. Sin exportador aprobado solo se puede registrar la huella en el log del build, insuficiente para recuperar los bytes. Un artefacto de CI paralelo no demuestra identidad. Contrastar cabeceras, variantes y redirecciones con observaciones HTTP fechadas. Sin reconstrucción retrospectiva, nuevas rutas, purgas ni cambios de infraestructura.
+
+#872 y #886 continúan bloqueados en Draft. Se conserva #886 como base histórica. Candidato aislado de depósitos 525abc8694d3b298bcd83c1616a6800214d1879c con correcciones de equilibrio y presentación de tasas, pruebas y expediente separado. Ninguno de los cinco artículos habilitado para firma. Mantener TD-0116, TD-0117 y automatización condicionada sin alterar cadencias ni políticas de Agent Readiness.

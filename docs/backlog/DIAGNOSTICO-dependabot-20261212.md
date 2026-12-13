@@ -66,3 +66,24 @@ Base común dca4264aabee5fdcde50e8786e6f910053efe0d4. Confirmadas de nuevo las 2
 En Node 22.24.0 y pnpm 11.7.0 cada rama pasó 2355 pruebas con una omisión. En #883 y #884 se usaron tres workers en la ejecución inicial. #880 y #884 pasaron build y check:rss sin bajas. Ensayo combinado aislado en ee247c0d con los siete cambios de configuración, package.json y la expectativa de versión de #879. Se regeneró un único lock con pnpm install --offline --ignore-scripts --no-frozen-lockfile, seguido de pnpm install --offline --frozen-lockfile --ignore-scripts y pnpm run test --maxWorkers=4. 232 archivos verdes, 2355 pruebas aprobadas y una omitida. Simulación local sin integración. Al combinar ramas resolver cambios concurrentes de pnpm-workspace.yaml y regenerar el lock sin perder parches. Revisar ambos saltos mayores en #883 y #884 antes de integrar.
 
 23 de 24 rangos sin coincidencias al combinar. Para 277 permanece glob 7.2.3. chrome-launcher 0.13.4 llama rimraf sobre userDataDir con callback. rimraf 3.0.2 usa glob como función con callback y sin exclusión absoluta personalizada en esta ruta. No se acreditó la condición del aviso en esa cadena. Forzar glob 14 rompería la API. Vigilar una actualización compatible de @lhci/cli y probar arranque y limpieza de perfil en Lighthouse antes de retirar la copia. No descartar la alerta.
+
+## Corte verificado del 13 de diciembre de 2026
+
+Este corte sustituye las previsiones de integración anteriores. La lectura inicial de mergeable=false no se reprodujo sobre ee247c0d con REST y merge-tree. Draft impedía integrar. Al acumular cambios hubo conflictos de lockfile y overrides en #880, #882, #883 y #884. Se regeneró el lock con la configuración acumulada y se controló el conjunto de paquetes.
+
+| PR | HEAD probado | Squash en main | CI PR | Push on main | Pages producción |
+| --- | --- | --- | --- | --- | --- |
+| #878 | d77e5be1489e9e9d2175ac51c0f517d59e09f523 | fc4b0ee82a847e8fd2ca78f8d7f9da9ec8ef2f92 | 49108536746 | 49108987183 | ed7a3860-d5db-42a3-8637-d2a3cf49fdec |
+| #879 | d4c93a3f9d3307c25b792d558f7a71652b093e43 | f0f0557296dbfc443050ac505f5c32bff8339f8c | 49109300254 | 49109807906 | 3c95875b-6105-496a-bf5a-f957aece8f68 |
+| #880 | a621b55953d4eb715108d4aff409eb92d7b1f259 | 55a47a818fe5b9ed6f2b856c85ce06c1c391682a | 49110026821 | 49110448349 | 58cc28e2-f80a-4893-bf60-5f9015872939 |
+| #881 | ccf280059667fc7dc859c41bd8468a2854b478fb | b3a0b506781ad73ceec4feb20a85300758f10b92 | 49110734253 | 49111148690 | b0c67808-d50e-48ca-b189-1e5745ac42ef |
+| #882 | 9829082dc85b778906897dd2c45890be6eb8cc19 | ca90dcb7c849a10db012676f45bdcb1e6475416c | 49111362629 | 49111831854 | 3bea4894-c0e4-4483-8056-8ee839365c47 |
+| #883 | f952ebaf6a2985dee254f4f0a8ceebecfd010668 | e54921c472d752137728b2ebb20da1323f94f584 | 49112041516 | 49112538918 | c2162bf9-8ccd-43cb-97a5-81b6e9b43bab |
+| #884 | a6998f054e52ef941564a2d3678ff51f11ef2af0 | c0ebd4672c5170ec7121fc299a4ac66f48510b89 | 49112898248 | 49113455607 | dc1d0abc-40ab-4ea8-8fad-4fe8fd17f203 |
+| #885 | 5bfea640547343b4042a945b326719189ebcf54d | 78f5fbd04a46b114606c362176eb1dd9d41a5183 | 49113654914 | 49114143829 | 0189af27-e188-4c16-8f72-016a3c778251 |
+
+Cada fila parte del squash anterior salvo #878, desde ee247c0d62adbb04dfaf6fe74e938f2b4060effb. Instalación congelada y check:ci locales, CI y Push on main satisfactorios. Muestra HTTP en el despliegue y monedario.cl de deploy-health, portada, RSS, calculadora de depósito y artículo UF. Pages acredita el build estático. No implica despliegue de Workers ni ejecución en producción de paquetes de desarrollo. Cross-spawn probado en Linux, falta Windows. Undici comprobado con TLS, HTTP/2, rechazo de confianza inválida y redirección. Miniflare mantiene 7.30.1.
+
+Recuento independiente en 78f5fbd0 con semver 7.8.6 sobre packages de pnpm-lock.yaml y rangos de security_vulnerability de las 24 alertas originales, separando comparadores por espacios. Sin coincidencias y con estado fixed en la API autenticada de Dependabot para #219, #220, #224, #232, #234, #236, #241, #243, #245, #247, #249, #252, #253, #270, #271, #272, #273, #275, #276, #278, #279, #280 y #281. Ningún descarte.
+
+#277 permanece open. LHCI 0.16.1 → chrome-launcher 0.13.4 → rimraf 3.0.2 → glob 7.2.3. El borrado temporal del navegador usa callbacks. No se observó entrada externa que controle root/cwd con llaves y patrones ignore absolutos en ese flujo. Riesgo residual de CI si cambian esas entradas. Mantener aislamiento y evitar patrones externos. No forzar glob 14. LHCI 0.17.0 usa chrome-launcher ^1.2.3 sin esa cadena. La prueba aislada topó con minimumReleaseAge de siete días. Reevaluar desde el 16 de diciembre a las 23:20:18 UTC y comprobar la antigüedad de todas las transitivas. Exigir Node compatible, arranque y limpieza, cinco rutas en móvil y escritorio con tres repeticiones, mismos umbrales, sin subir resultados, auditoría del lock y confirmación de GitHub.
