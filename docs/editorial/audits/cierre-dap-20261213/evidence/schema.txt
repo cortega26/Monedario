@@ -1,0 +1,74 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "headline": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
+    "description": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.",
+    "url": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "image": "https://monedario.cl/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg",
+    "timeRequired": "PT8M",
+    "datePublished": "2026-02-28T16:10:00.000Z",
+    "dateModified": "2026-12-13T12:24:32.000Z",
+    "inLanguage": "es-CL",
+    "author": {
+      "@id": "https://monedario.cl/autor/",
+      "@type": "Organization",
+      "name": "Equipo Monedario",
+      "url": "https://monedario.cl/autor/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://monedario.cl/#organization",
+      "name": "Monedario",
+      "url": "https://monedario.cl",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monedario.cl/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    "citation": [
+      "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+      "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm"
+    ],
+    "isBasedOn": [
+      "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+      "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm"
+    ],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "#article"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://monedario.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Ahorro e inversión",
+        "item": "https://monedario.cl/guias/ahorro-e-inversion/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Deposito a plazo uf vs pesos",
+        "item": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+      }
+    ]
+  }
+]

@@ -1,6 +1,117 @@
 {
   "corrections": [
     {
+      "id": "que-es-la-uf-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre Unidad de Fomento",
+      "pages": [
+        {
+          "href": "/posts/que-es-la-uf/",
+          "label": "Unidad de Fomento"
+        }
+      ],
+      "wrong": [
+        "Podían confundirse conversiones de fechas distintas y ejemplos con observaciones reales."
+      ],
+      "fixed": [
+        "Se identifican la fecha de la serie, los supuestos de conversión y el valor que corresponde a cada operación."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "SII https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y BCCh https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Faltaba explicar la diferencia entre períodos y el alcance del ejemplo de canasta."
+      ],
+      "fixed": [
+        "Se documentan los índices de referencia y la composición de las variaciones de períodos diferentes."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "No se diferenciaban todos los supuestos de renovación, intereses y cambio de renta."
+      ],
+      "fixed": [
+        "Se precisa el tratamiento de la mora y la renovación según contrato y conducta de las partes."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 art. 21 https://www.bcn.cl/leychile/navegar?idNorma=29526 y Código Civil https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-apv-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre APV en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        },
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "El límite de cotizaciones podía interpretarse como exclusión total. Faltaban excepciones del retiro y distinción entre valorizaciones."
+      ],
+      "fixed": [
+        "Se distingue la parte bonificable, la rebaja por vía de aporte y la tributación de retiros según requisitos.",
+        "La calculadora explicita el supuesto de elegibilidad y el uso de valores de referencia."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500 arts. 20 L y 20 O https://www.bcn.cl/leychile/navegar?idNorma=7147 y LIR 42 bis https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre Depósito a plazo en UF o pesos",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o pesos"
+        },
+        {
+          "href": "/calculadoras/deposito-a-plazo/",
+          "label": "Calculadora de depósito a plazo"
+        }
+      ],
+      "wrong": [
+        "La tabla no distinguía el mínimo de pago del plazo de contratación. Faltaba el punto de equilibrio y la diferencia entre tasa simple y efectiva.",
+        "La calculadora mostraba una tasa simple anualizada como efectiva y describía el saldo bruto como neto."
+      ],
+      "fixed": [
+        "A igual horizonte se comparan factores brutos. Se precisa el mínimo para el pago, el umbral de la UF, la liquidez contractual y la exención condicionada del artículo 57.",
+        "La calculadora identifica la tasa anual simple sobre 365 días y el saldo antes de impuestos. No cambian la fórmula ni los montos."
+      ],
+      "affected": "Ahorrantes que comparan plazos y rentabilidad.",
+      "sources": "LIR art. 57 https://www.bcn.cl/leychile/navegar?idNorma=6368 y SII https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
       "id": "reajuste-arriendo-uf-ipc-chile-precision-20261212",
       "date": "2026-12-12",
       "title": "Precisamos cuándo cambia el arriendo y cómo se trata la mora",

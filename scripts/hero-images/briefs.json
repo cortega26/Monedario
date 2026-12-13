@@ -435,15 +435,15 @@
         "Retiro inmediato sin condiciones"
       ],
       "alt": "",
-      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
+      "sourceContentHash": "680b1de5a2ab39943de1e32de6cca7bc2c92f8e52060d52bfcd318ae814f30c7",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Los certificados mantienen igual horizonte y distinta reajustabilidad. Los saldos corregidos no aparecen en la escena. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Dos ofertas y un calendario, sin ganador predeterminado."
       }
     },
     {
@@ -1142,14 +1142,14 @@
         "El APV garantiza crecimiento"
       ],
       "alt": "",
-      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
+      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Las dos carpetas siguen mostrando regímenes alternativos sin ganador. La distinción entre planilla y depósito directo no altera esa comparación. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Comparación entre dos opciones sin prometer beneficios."
       }
     },
     {
@@ -1169,15 +1169,15 @@
         "El índice siempre aumenta"
       ],
       "alt": "",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Canasta y bienes ilustrativos sin cifras de ponderación oficial."
       }
     },
     {
@@ -1227,14 +1227,14 @@
         "Una firma o sello aparenta validación oficial"
       ],
       "alt": "",
-      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. Contrato estable y papeles de ancho variable permiten mostrar alza, baja o estabilidad sin insinuar rentabilidad. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Contrato y fechas sin tendencia de precio presupuesta."
       }
     },
     {
@@ -1254,15 +1254,15 @@
         "El arrendador puede reajustar cuando quiera"
       ],
       "alt": "",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. La cláusula y el calendario representan el reajuste ordinario. No sugieren que la UF siempre suba ni que el contrato determine el reajuste por mora. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Llave y contrato de vivienda sin imponer plazo."
       }
     },
     {

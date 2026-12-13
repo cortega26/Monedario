@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "deposito-a-plazo",
+    "inputs": {
+      "monto-dap": 1000000,
+      "plazo-dias": 180,
+      "tasa-tir": 8
+    },
+    "values": [
+      [
+        "monto-dap",
+        "1000000"
+      ],
+      [
+        "plazo-dias",
+        "180"
+      ],
+      [
+        "tasa-tir",
+        "8"
+      ]
+    ],
+    "results": [
+      "",
+      "Resultado\n\nMONTO AL VENCIMIENTO\n\n$1.039.452\n\n180 días · Tasa anual simple 8.00%\n\nMonto depositado\n$1.000.000\nInterés pagado al vencimiento\n$39.452\nRentabilidad del período\n3.945%\nTasa anual simple\n8.00%\n\nEl saldo es bruto. Revisa las exenciones y tu situación tributaria antes de estimar el rendimiento neto.\n\nEstimación referencial. No es una cotización ni una liquidación oficial.",
+      "MONTO AL VENCIMIENTO\n\n$1.039.452\n\n180 días · Tasa anual simple 8.00%\n\nMonto depositado\n$1.000.000\nInterés pagado al vencimiento\n$39.452\nRentabilidad del período\n3.945%\nTasa anual simple\n8.00%\n\nEl saldo es bruto. Revisa las exenciones y tu situación tributaria antes de estimar el rendimiento neto."
+    ]
+  }
+]

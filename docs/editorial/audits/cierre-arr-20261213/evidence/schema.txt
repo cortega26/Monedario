@@ -1,0 +1,74 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/",
+    "headline": "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC",
+    "description": "¿Cuánto puede subir tu arriendo? Depende del contrato. Explicamos UF vs IPC, cuándo aplica cada uno y cómo calcular el nuevo monto sin confundirte.",
+    "url": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/",
+    "image": "https://monedario.cl/images/editorial/reajuste-arriendo-uf-ipc-chile/c1bd76f1a9efdbc27f033f8af7ec6ffe545d8e399e07374167134fc7e1929e92.jpg",
+    "timeRequired": "PT8M",
+    "datePublished": "2026-03-12T12:00:00.000Z",
+    "dateModified": "2026-12-13T16:06:03.000Z",
+    "inLanguage": "es-CL",
+    "author": {
+      "@id": "https://monedario.cl/autor/",
+      "@type": "Organization",
+      "name": "Equipo Monedario",
+      "url": "https://monedario.cl/autor/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://monedario.cl/#organization",
+      "name": "Monedario",
+      "url": "https://monedario.cl",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monedario.cl/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/"
+    },
+    "citation": [
+      "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+      "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
+    ],
+    "isBasedOn": [
+      "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+      "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
+    ],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "#article"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://monedario.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "UF, inflación y costo de vida",
+        "item": "https://monedario.cl/guias/uf-costo-de-vida/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Reajuste arriendo uf ipc chile",
+        "item": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/"
+      }
+    ]
+  }
+]

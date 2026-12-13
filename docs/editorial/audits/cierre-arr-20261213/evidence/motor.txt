@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "reajuste-arriendo",
+    "inputs": {
+      "arriendo-uf": 12,
+      "uf-antes": 38500,
+      "uf-hoy": 40425
+    },
+    "values": [
+      [
+        "",
+        "uf"
+      ],
+      [
+        "",
+        "ipc"
+      ],
+      [
+        "",
+        "pesos"
+      ],
+      [
+        "arriendo-uf",
+        "12"
+      ],
+      [
+        "uf-antes",
+        "38500"
+      ],
+      [
+        "uf-hoy",
+        "40425"
+      ]
+    ],
+    "results": [
+      "ARRIENDO ESTE MES\n\n$485.100\n\n12,00 UF × $40.425\n\nArriendo mes anterior\n$462.000\nDiferencia\n+ $23.100\nVariación UF del período\n5.00%\n\nEl arriendo en UF no \"sube\" - siempre son 12 UF. Lo que varía es el equivalente en pesos según el valor diario de la UF."
+    ]
+  },
+  {
+    "slug": "reajuste-arriendo",
+    "inputs": {
+      "arriendo-pesos-ipc": 480000,
+      "ipc-variacion": 5.8
+    },
+    "values": [
+      [
+        "",
+        "uf"
+      ],
+      [
+        "",
+        "ipc"
+      ],
+      [
+        "",
+        "pesos"
+      ],
+      [
+        "arriendo-pesos-ipc",
+        "480000"
+      ],
+      [
+        "ipc-variacion",
+        "5.8"
+      ]
+    ],
+    "results": [
+      "ARRIENDO REAJUSTADO\n\n$507.840\n\nCon IPC +5.8%\n\nArriendo antes del reajuste\n$480.000\nAumento mensual\n+ $27.840\nAumento anual\n+ $334.080\nFactor aplicado\n×1.0580\n\nEl reajuste por IPC aplica sobre el monto en pesos pactado. Solo puede hacerse en la fecha de renovación anual indicada en el contrato."
+    ]
+  }
+]

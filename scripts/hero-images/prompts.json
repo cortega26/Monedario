@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
-      "briefHash": "ac96a73d2c7d240bfd7b635a29b373ded1594e5781ec5257078860b99f9ccb08",
+      "sourceContentHash": "680b1de5a2ab39943de1e32de6cca7bc2c92f8e52060d52bfcd318ae814f30c7",
+      "briefHash": "218c8b10b410e3c98ad8f1c0ab1481609d871ab0519849f41cf0c629d66f9b11",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Los certificados mantienen igual horizonte y distinta reajustabilidad. Los saldos corregidos no aparecen en la escena. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Dos ofertas y un calendario, sin ganador predeterminado."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2013,13 +2013,13 @@
       "targetImagePath": "/images/hero/que-es-el-apv.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
-      "briefHash": "243266b3d83e4583a52e143cc1195eb46b39f332e2cd999a7b4da385a27413a0",
+      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
+      "briefHash": "fa8f20f2fa9fd512e5c5838b72ede3be23dfc463f0e74e4c54a19c073fed4715",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. Las dos carpetas siguen mostrando regímenes alternativos sin ganador. La distinción entre planilla y depósito directo no altera esa comparación. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Comparación entre dos opciones sin prometer beneficios."
       },
       "template": "A",
       "promptTrack": "A",
@@ -2063,13 +2063,13 @@
       "targetImagePath": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
-      "briefHash": "7861a20226dfb15eea7c3663b1183696a7d91c1b9923073bcb20cea7d7eb47ed",
+      "sourceContentHash": "24abe871db553f6e08097243b9b3bf5865d65318e49ce115fe543a78a92f3401",
+      "briefHash": "a005fb6fde19a73ecdea2a5d29e2670532cf65af931c7325547adc39ad626ba6",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Canasta y bienes ilustrativos sin cifras de ponderación oficial."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2163,13 +2163,13 @@
       "targetImagePath": "/images/hero/que-es-la-uf.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
-      "briefHash": "1fec55ea23b64b2a7b4bef431e47dadb3cb1b4a8d062b7141ad40252dd771846",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
+      "briefHash": "a684f1a38565f3a1490e0b8c650a2efec082c6543e910f8dffa358ca2840e67b",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. Contrato estable y papeles de ancho variable permiten mostrar alza, baja o estabilidad sin insinuar rentabilidad. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Contrato y fechas sin tendencia de precio presupuesta."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2213,13 +2213,13 @@
       "targetImagePath": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
-      "briefHash": "ea709dedee654411151c6270b657b8ea29e5cd7e990b20e999272dd225e9b42a",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
+      "briefHash": "52d8f42116801ec7566e4706dc2f24f0071cd608ba72fbe9f4666a021f17babd",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. La cláusula y el calendario representan el reajuste ordinario. No sugieren que la UF siempre suba ni que el contrato determine el reajuste por mora. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Llave y contrato de vivienda sin imponer plazo."
       },
       "template": "B",
       "promptTrack": "B",

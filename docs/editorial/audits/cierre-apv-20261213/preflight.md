@@ -1,0 +1,5 @@
+# Evidencia local
+
+Build congelado y revisión de entradas sintéticas. Reproducir con pnpm run build, pnpm run check:rss y pnpm run check:routes. Recalcular con python3 -I evidence/calc.py.txt. Los hashes identifican este build, sin asumir reproducibilidad de los tres valores de TD-0117. Los archivos html.txt y tool.txt conservan texto renderizado y el primero incluye el canonical. Comparación con JSON-LD, LLMS, ausencia de noindex y enlaces. Herramienta observada en Chromium, red externa bloqueada. La fecha de observación económica se conserva en el snapshot del SHA.
+
+Axe WCAG A/AA a 375 y 1366 px. Para el contraste que axe no determina, se muestreó el centro de cada línea del artículo en pantalla con relleno transparente y se comparó el fondo con el color computado convertido a sRGB. Umbrales 4,5 o 3 según tamaño. Se excluyen elementos decorativos ocultos a tecnologías de asistencia. El muestreo no certifica temas alternativos, estados o toda la página. Sin firma ni veredicto del redactor.
