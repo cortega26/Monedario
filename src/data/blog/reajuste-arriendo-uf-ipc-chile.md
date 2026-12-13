@@ -2,7 +2,7 @@
 title: "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC"
 author: "Equipo Monedario"
 pubDate: 2026-03-12T12:00:00Z
-updatedDate: 2026-08-03T00:00:00Z
+updatedDate: 2026-12-13T16:06:03Z
 slug: reajuste-arriendo-uf-ipc-chile
 featured: false
 lang: es-CL
@@ -51,11 +51,11 @@ articleLead:
     - "El valor de la UF y el IPC cambian; usa los datos vigentes al momento del reajuste."
 ---
 
-Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora.
+En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte.
 
 > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
-En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto.
+> **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso.
 
 Si ya tienes la cláusula en la mano y solo necesitas el número, usa la [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/). Si quieres entender primero por qué la UF cambia todos los meses, complementa con [qué es la UF](/posts/que-es-la-uf/). Para entender qué es el IPC y cómo lo mide el INE, lee [qué es el IPC en Chile](/posts/que-es-el-ipc-chile-como-se-calcula/). Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa [cómo ordenar tus finanzas siendo migrante en Chile](/posts/finanzas-para-migrantes-chile/).
 
@@ -72,7 +72,7 @@ Si necesitas pasar de inmediato a números, usa la [calculadora de reajuste de a
 
 Para la renta ordinaria de un contrato urbano vigente, revisa lo pactado y las normas aplicables ([Código Civil, art. 1545](https://www.bcn.cl/leychile/navegar?idNorma=172986)). La [Ley 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526) distingue otro supuesto en su artículo 21. En mora, los pagos o devoluciones entre las partes se reajustan según la variación de la UF desde la fecha en que debieron hacerse hasta la fecha efectiva, incluso en arriendos no regidos por esa ley.
 
-Esto tiene una consecuencia práctica importante: el mismo "reajuste por inflación" puede funcionar de maneras muy distintas según cómo quedó redactado el contrato.
+Si además se deben intereses, su base es la suma original más el reajuste por mora (artículo 21, inciso segundo). Esa regla no fija por sí sola una tasa. La calculadora compara rentas ordinarias y no liquida deudas en mora.
 
 ## Arriendo pactado en UF
 
@@ -116,7 +116,7 @@ El arrendador no puede aplicar este reajuste antes de que se cumpla el período 
 
 Si el contrato fija un monto en pesos sin establecer ningún mecanismo de reajuste, ese monto no cambia durante la vigencia del contrato. El arrendador no puede subir el arriendo unilateralmente mientras el contrato esté vigente.
 
-Al renovar, las partes pueden acordar otro monto dentro de los límites legales. Seguir ocupando el inmueble no basta por sí solo para acreditar la renovación. El artículo 1956 del Código Civil contempla, por ejemplo, el pago de renta por un período posterior al término con el consentimiento del arrendador.
+Al renovar, las partes pueden acordar otro monto dentro de los límites legales. Seguir ocupando el inmueble no basta por sí solo para acreditar la renovación. El artículo 1956 del Código Civil contempla, por ejemplo, el pago de renta por un período posterior al término con el consentimiento del arrendador. También puede haber otro acto de ambas partes que revele de manera igualmente inequívoca la intención de seguir. En estos casos la renovación mantiene las condiciones anteriores por un máximo de tres meses para predios urbanos y puede repetirse del mismo modo. Un acuerdo expreso de nueva renta es un supuesto distinto.
 
 Esto protege al arrendatario de aumentos arbitrarios, pero también puede crear tensión al momento de renovar si la inflación acumulada fue alta y el arrendador quiere ajustar.
 
@@ -138,7 +138,7 @@ Para contratos **en UF:** multiplica las UF pactadas por el valor de la UF de la
 
 Para contratos con reajuste **por IPC:** multiplica el arriendo actual por (1 + variación IPC del período). La variación la publica el INE en [ine.gob.cl](https://www.ine.gob.cl).
 
-Para contratos en **pesos fijos:** el monto no cambia. No hay cálculo que hacer hasta que se negocie una renovación.
+Para contratos en **pesos fijos** sin ajuste pactado, conserva el importe ordinario mientras sigan las mismas condiciones.
 
 La [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/) tiene los tres modos y te permite ingresar los datos específicos de tu contrato para obtener el monto estimado.
 
@@ -154,7 +154,7 @@ Depende de cuánto varió la UF en ese período. La UF sigue la inflación, así
 Sí. Al renovar el contrato, las partes pueden acordar cambios dentro de los límites legales. Si ambos están de acuerdo, pueden eliminar el reajuste, cambiar la referencia o fijar un tope.
 
 **Si hay disputa sobre el reajuste, ¿a quién acudo?**
-Reúne el contrato, los comprobantes y el detalle del cálculo. Busca orientación jurídica para determinar el procedimiento aplicable a tu caso.
+Ordena el contrato, los comprobantes y el detalle del cálculo antes de consultar a un profesional del derecho. Esta guía no determina el tribunal ni el procedimiento aplicable a una disputa concreta.
 
 **¿Los locales comerciales tienen las mismas reglas?**
 Los artículos 1 y 2 de la Ley 18.101 atienden a la ubicación del inmueble y a exclusiones específicas, como los estacionamientos de vehículos. El uso comercial por sí solo no excluye a un local urbano. Revisa el destino, las excepciones y la cláusula aplicable.

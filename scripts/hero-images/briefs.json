@@ -1254,15 +1254,15 @@
         "El arrendador puede reajustar cuando quiera"
       ],
       "alt": "",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. La cláusula y el calendario representan el reajuste ordinario. No sugieren que la UF siempre suba ni que el contrato determine el reajuste por mora. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Llave y contrato de vivienda sin imponer plazo."
       }
     },
     {

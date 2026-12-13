@@ -1515,7 +1515,7 @@
     },
     {
       "slug": "reajuste-arriendo-uf-ipc-chile",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "title": "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC",
       "tags": [
         "arriendos",
@@ -1528,11 +1528,11 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
       "heroImage": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
-      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora. Información vigente al 2026...",
+      "summary": "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte. Información vigente al 2026 08 03. Ante cambios normativos...",
       "leadParagraphs": [
-        "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora.",
+        "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte.",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
-        "En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto."
+        "> **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso."
       ],
       "headings": [
         "Dato clave hoy antes de recalcular",
@@ -1544,8 +1544,8 @@
         "Cómo estimar el nuevo monto",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referencia vigente: - Si tu contrato está en **UF**, confirma el valor del día en el . - Si tu cont",
-      "wordCount": 1320,
+      "bodyExcerpt": "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. > **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referenc",
+      "wordCount": 1405,
       "sourceFile": "reajuste-arriendo-uf-ipc-chile.md"
     },
     {

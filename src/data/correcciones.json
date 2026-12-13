@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
+      "date": "2026-12-13",
+      "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "No se diferenciaban todos los supuestos de renovación, intereses y cambio de renta."
+      ],
+      "fixed": [
+        "Se precisa el tratamiento de la mora y la renovación según contrato y conducta de las partes."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 art. 21 https://www.bcn.cl/leychile/navegar?idNorma=29526 y Código Civil https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
       "id": "que-es-el-apv-alcance-20261213",
       "date": "2026-12-13",
       "title": "Precisiones sobre APV en Chile",

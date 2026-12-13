@@ -2213,13 +2213,13 @@
       "targetImagePath": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
-      "briefHash": "ea709dedee654411151c6270b657b8ea29e5cd7e990b20e999272dd225e9b42a",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
+      "briefHash": "52d8f42116801ec7566e4706dc2f24f0071cd608ba72fbe9f4666a021f17babd",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Lectura del artículo y contraste del brief visual. La cláusula y el calendario representan el reajuste ordinario. No sugieren que la UF siempre suba ni que el contrato determine el reajuste por mora. Sin evaluación de cumplimiento YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Llave y contrato de vivienda sin imponer plazo."
       },
       "template": "B",
       "promptTrack": "B",

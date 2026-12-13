@@ -1638,7 +1638,7 @@
     "reajuste-arriendo-uf-ipc-chile": {
       "slug": "reajuste-arriendo-uf-ipc-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Verificar si el reajuste del arriendo coincide con lo pactado.\nEditorial promise: Separar UF, IPC y pesos fijos revisando cláusula y período.\nVisual message: El contrato determina qué cálculo corresponde.\nScene: A renter's hand holds a home key while the other follows one highlighted clause on a lease. An unnumbered calendar and a prior payment slip lie beside the contract, allowing the reader to recognize a date-and-clause comparison. No rising staircase inside a house and no landlord demanding cash.\nEssential elements: Cláusula de contrato; Período de calendario; Pago anterior para comparar.\nAvoid these interpretations: Todos los arriendos suben automáticamente; UF e IPC son el mismo mecanismo; El arrendador puede reajustar cuando quiera.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "515e71b8fc5050cfbe3e8e167e7a7ecba5e91f941a64bb135130afbf29d87b1d",
       "source": {
@@ -1666,7 +1666,7 @@
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas.",
-        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato de vivienda, llave y calendario sin plazo universal."
+        "sourceRereview": "2026-12-13 · Codex · Llave y contrato de vivienda sin imponer plazo. Sin cambio de activo ni aprobación YMYL."
       }
     },
     "rentas-mixtas-sueldo-honorarios": {
@@ -2557,6 +2557,40 @@
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px.",
         "sourceRereview": "2026-12-13 · Codex · Comparación entre dos opciones sin prometer beneficios. Sin cambio de activo ni aprobación YMYL."
+      }
+    },
+    {
+      "slug": "reajuste-arriendo-uf-ipc-chile",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Verificar si el reajuste del arriendo coincide con lo pactado.\nEditorial promise: Separar UF, IPC y pesos fijos revisando cláusula y período.\nVisual message: El contrato determina qué cálculo corresponde.\nScene: A renter's hand holds a home key while the other follows one highlighted clause on a lease. An unnumbered calendar and a prior payment slip lie beside the contract, allowing the reader to recognize a date-and-clause comparison. No rising staircase inside a house and no landlord demanding cash.\nEssential elements: Cláusula de contrato; Período de calendario; Pago anterior para comparar.\nAvoid these interpretations: Todos los arriendos suben automáticamente; UF e IPC son el mismo mecanismo; El arrendador puede reajustar cuando quiera.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "515e71b8fc5050cfbe3e8e167e7a7ecba5e91f941a64bb135130afbf29d87b1d",
+      "source": {
+        "path": "scripts/hero-images/sources/reajuste-arriendo-uf-ipc-chile.webp",
+        "hash": "70dfe7171759517c17620bde5adf9e86f6f319e4032fb1822059e20ae65bd93e"
+      },
+      "asset": {
+        "path": "public/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
+        "hash": "4e28d380c820bca4a604a0c61c084f35810e6a2a00b3159104ed3530d91ee699"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5-extension/originals/reajuste-arriendo-uf-ipc-chile-ab1da121988c76c5.png",
+        "hash": "ab1da121988c76c5b5a620f9c729d770912048b0fa20dbfb28e728e73e29ebe0"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-10-12",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato de vivienda, llave y calendario sin plazo universal."
       }
     }
   ]
