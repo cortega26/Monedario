@@ -12,10 +12,14 @@
         {
           "href": "/calculadoras/deposito-a-plazo/",
           "label": "Calculadora de depósito a plazo"
+        },
+        {
+          "href": "/guias/ahorro-e-inversion/",
+          "label": "Guía de ahorro e inversión"
         }
       ],
       "wrong": [
-        "La respuesta y el catálogo prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención."
+        "La respuesta, el catálogo y la tarjeta de la guía de ahorro prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención."
       ],
       "fixed": [
         "La comparación usa factores a igual horizonte y separa rendimiento nominal, real y saldo bruto. El simulador usa interés simple sobre 365 días y coma decimal. Se explican los plazos, la autorización de retiro y el límite conjunto del artículo 57."
