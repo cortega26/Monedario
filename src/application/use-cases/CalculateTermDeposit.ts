@@ -24,6 +24,7 @@ export interface TermDepositOutput {
   annualRatePercent: number;
   grossInterest: number;
   finalAmount: number;
+  /** TEA compuesta equivalente. Para la anualización lineal use annualRatePercent. */
   effectiveAnnualRatePercent: number;
 }
 
@@ -48,19 +49,58 @@ function assertInput(input: TermDepositInput): void {
   }
 }
 
+// Pesos enteros, tasa en puntos básicos y días sobre 365.
+const scale = BigInt(DAYS_PER_YEAR * PERCENT_DENOMINATOR ** 2);
+
+function exactAmounts(input: TermDepositInput) {
+  const bp = Math.round(input.annualRatePercent * PERCENT_DENOMINATOR);
+  if (
+    !Number.isSafeInteger(input.amount) ||
+    !Number.isSafeInteger(bp) ||
+    bp / PERCENT_DENOMINATOR !== input.annualRatePercent
+  )
+    return null;
+  const principal = BigInt(input.amount);
+  const interest = principal * BigInt(bp) * BigInt(input.termDays);
+  return { interest, total: principal * scale + interest };
+}
+
+export function depositUnits(input: TermDepositInput) {
+  assertInput(input);
+  const amounts = exactAmounts(input);
+  if (!amounts)
+    throw new RangeError("Expected integer pesos and basis points.");
+  return amounts;
+}
+
+export function formatDepositCLP(units: bigint): string {
+  const pesos = (units + scale / 2n) / scale;
+  return "$" + pesos.toLocaleString("es-CL");
+}
+
+function approximatePesos(units: bigint): number {
+  return Number(units / scale) + Number(units % scale) / Number(scale);
+}
+
 export function calculateTermDeposit(
   input: TermDepositInput
 ): TermDepositOutput {
   assertInput(input);
 
   const annualRateDecimal = input.annualRatePercent / PERCENT_DENOMINATOR;
-  const grossInterest =
-    input.amount * annualRateDecimal * (input.termDays / DAYS_PER_YEAR);
-  const finalAmount = input.amount + grossInterest;
+  const fraction = input.termDays / DAYS_PER_YEAR;
+  const periodRate = annualRateDecimal * fraction;
+  const exact = exactAmounts(input);
+  const grossInterest = exact
+    ? approximatePesos(exact.interest)
+    : input.amount * periodRate;
+  const finalAmount = exact
+    ? approximatePesos(exact.total)
+    : input.amount + grossInterest;
   const effectiveAnnualRatePercent =
-    (grossInterest / input.amount) *
-    (DAYS_PER_YEAR / input.termDays) *
-    PERCENT_DENOMINATOR;
+    fraction === 1
+      ? input.annualRatePercent
+      : Math.expm1(Math.log1p(periodRate) / fraction) * PERCENT_DENOMINATOR;
 
   return {
     amount: input.amount,

@@ -29,3 +29,8 @@ it("mantiene el alcance bruto del DAP en sus puntos de entrada", () => {
     expect(text).toMatch(/reinviertes/i);
   }
 });
+
+it("incluye la modificación material del DAP en el índice usado por sitemap y JSON-LD",()=>{
+ const index=JSON.parse(readFileSync("context/page-lastmod-index.json","utf8"))
+ expect(index.pages["/calculadoras/deposito-a-plazo/"] >= "2026-12-13").toBe(true)
+})

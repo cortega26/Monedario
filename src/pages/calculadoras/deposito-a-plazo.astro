@@ -314,10 +314,11 @@ const dapFaqs = [
 <script>
   import {
     calculateTermDeposit,
-    type TermDepositOutput,
+    depositUnits,
+    formatDepositCLP,
   } from "@/application/use-cases/CalculateTermDeposit";
   import { trackAnalyticsEvent } from "@/utils/analytics";
-  import { renderHeadlineDelta } from "@/utils/calculatorDelta";
+  import { createDeltaBadge } from "@/utils/calculatorDelta";
   import { saveCalculatorResult } from "@/utils/resumeState";
   import { formatCLP } from "@/utils/formatCLP";
   import {
@@ -337,7 +338,7 @@ const dapFaqs = [
     }
   }
 
-  let scenarioLastResult: ReturnType<typeof calculateTermDeposit> | null = null;
+  let scenarioLastResult: DapResult | null = null;
   let scenarioLastInputs: Record<string, string> | null = null;
 
   function duration(days: number): string {
@@ -380,7 +381,9 @@ const dapFaqs = [
     }
   }
 
-  type DapResult = TermDepositOutput;
+  type DapResult = ReturnType<typeof calculateTermDeposit> &
+    ReturnType<typeof depositUnits>;
+  let previousTotal: bigint | undefined;
 
   function renderResultado(result: DapResult) {
     const contenido = document.getElementById("resultado-contenido");
@@ -395,18 +398,22 @@ const dapFaqs = [
     headlineLabel.textContent = "Monto al vencimiento";
     const headlineValue = document.createElement("p");
     headlineValue.className = "text-4xl font-bold";
-    headlineValue.textContent = fmt(result.finalAmount);
+    headlineValue.textContent = formatDepositCLP(result.total);
     const headlineSub = document.createElement("p");
     headlineSub.className = "mt-1.5 text-xs text-muted";
     headlineSub.textContent = `${duration(result.termDays)} · Tasa anual simple ${percentage(result.annualRatePercent, 2)}`;
     headline.append(headlineLabel, headlineValue, headlineSub);
 
-    const delta = renderHeadlineDelta(
-      window.location.pathname,
-      result.finalAmount,
-      fmt
-    );
-    if (delta) headline.append(delta);
+    if (previousTotal !== undefined) {
+      const diff = result.total - previousTotal;
+      headline.append(
+        createDeltaBadge(
+          diff > 0n ? "up" : diff < 0n ? "down" : "same",
+          formatDepositCLP(diff < 0n ? -diff : diff)
+        )
+      );
+    }
+    previousTotal = result.total;
 
     const mkRow = (label: string, value: string, colorClass = "") => {
       const row = document.createElement("div");
@@ -442,7 +449,7 @@ const dapFaqs = [
       mkRow("Monto depositado", fmt(result.amount), "text-secondary"),
       mkRow(
         "Interés pagado al vencimiento",
-        fmt(result.grossInterest),
+        formatDepositCLP(result.interest),
         "text-success"
       )
     );
@@ -502,11 +509,12 @@ const dapFaqs = [
       return;
     }
 
-    const result = calculateTermDeposit({
+    const input = {
       amount: monto,
       termDays: plazo,
       annualRatePercent: tirPct,
-    });
+    };
+    const result = { ...calculateTermDeposit(input), ...depositUnits(input) };
     scenarioLastResult = result;
     renderResultado(result);
     scenarioLastInputs = scenarioCandidateInputs;
@@ -519,7 +527,7 @@ const dapFaqs = [
     document.dispatchEvent(
       new CustomEvent("calculator:result", {
         detail: {
-          summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${duration(plazo)} → ${fmt(result.finalAmount)} (bruto)`,
+          summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${duration(plazo)} → ${formatDepositCLP(result.total)} (bruto)`,
         },
       })
     );
@@ -550,10 +558,10 @@ const dapFaqs = [
         if (!scenarioLastInputs || !scenarioLastResult) return null;
         const r = scenarioLastResult;
         return [
-          { label: "Monto al vencimiento", value: fmt(r.finalAmount) },
+          { label: "Monto al vencimiento", value: formatDepositCLP(r.total) },
           {
             label: "Interés pagado al vencimiento",
-            value: fmt(r.grossInterest),
+            value: formatDepositCLP(r.interest),
           },
         ];
       },
