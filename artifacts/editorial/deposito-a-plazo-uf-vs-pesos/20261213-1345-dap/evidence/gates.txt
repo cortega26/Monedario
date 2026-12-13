@@ -87,3 +87,9 @@ check:ci
 [check-editorial-timeliness] OK.
 [check-small-details] WARN src/pages/calculadoras/sueldo-liquido.astro:474 ASD-101/error-node-without-selector - Error container "calc-error" is not referenced by document.getElementById.
 [check-small-details] WARN output/validation/urlcheck/external-summary.json:1 ASD-002/external-url-summary-missing - External URL audit summary is missing; run pnpm run check:urls:external:audit before trust-detail triage.
+
+Validación estricta del expediente tras normalizar editor y fecha de las fuentes
+[check-editorial-artifacts] mode=strict enforce=1 min_sources=1 allowlist_entries=0 scope=changed diff_range=origin/main...HEAD
+[check-editorial-artifacts] SUMMARY total_posts=1 ymyl_posts=1 compliant=1 non_compliant=0
+[check-editorial-artifacts] OK: strict mode passed.
+[check-prompt-injection-guardrails] OK: 4 guardrail group(s) validated.

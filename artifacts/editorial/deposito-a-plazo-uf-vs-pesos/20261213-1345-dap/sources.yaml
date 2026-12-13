@@ -10,6 +10,8 @@
     a plazo fijo la institución se obliga a pagar en un día prefijado, debiéndose devengar los reajustes e intereses
     sólo hasta esa fecha.'
   captureSHA256: a45b2cf7d2f3f67d0273d7df6c5463f797b24fbb2f14c48dd87a55cd35b9deb6
+  publisher: www.cmfchile.cl
+  date: '2026-12-13'
 - id: S2
   title: CMF — RAN 2-1, plazos mínimos
   url: https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf
@@ -23,6 +25,8 @@
     contar de la fecha de la vista o aviso del cliente. Las cuentas de ahorro a plazo se rigen por sus propias normas
     en esta materia.
   captureSHA256: 7b49b458b2cc78ea0071a53b7941ebf89dc29e6a6086b3e0bf1e7ded1760dc2a
+  publisher: www.cmfchile.cl
+  date: '2026-12-13'
 - id: S3
   title: Banco Central — Compendio III.B.1, captaciones y retiro
   url: https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2
@@ -55,6 +59,8 @@
     en los términos que establezca la Comisión.
   provenance: Transcripción normalizada cotejada con S3 p. 2. El acuerdo original usa Superintendencia en la última
     frase y el compendio dice Comisión. No se obtuvo el binario del PDF por consola.
+  publisher: www.bcentral.cl
+  date: '2026-12-13'
 - id: S4
   title: Banco Central — Metodología UF
   url: https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf
@@ -65,6 +71,8 @@
     correspondiente a la variación que haya experimentado el IPC que determina el INE o el organismo que lo reemplace,
     en el mes calendario inmediatamente anterior al periodo para el cual se calcule la UF.
   captureSHA256: ee6f825de1e0119c4c32b61957b1ef503c70ad60a6610e1018713204386d46b5
+  publisher: si3.bcentral.cl
+  date: '2026-12-12'
 - id: S5
   title: Banco Central — Indicadores diarios
   url: https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx
@@ -72,6 +80,8 @@
   locator: Panel diario, acceso contextual. Ninguna cifra diaria se usa en la simulación.
   quote: Unidad de fomento
   captureSHA256: null
+  publisher: si3.bcentral.cl
+  date: '2026-12-13'
 - id: S6
   title: BCN — Ley sobre Impuesto a la Renta, artículo 57
   url: https://www.bcn.cl/leychile/navegar?idNorma=6368
@@ -89,6 +99,8 @@
     estarán exentas del impuesto de primera categoría y del impuesto global complementario las rentas provenientes
     de mayor valor en la enajenación de acciones de sociedades anónimas o derechos en sociedades de personas.'
   captureSHA256: a95e046a22047b43f6e067b481ce2f7e8851f54f397c24c2e5c1cd2e5763aa0e
+  publisher: www.bcn.cl
+  date: '2026-12-13'
 - id: S7
   title: SII — Intereses de depósitos, AT 2026
   url: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm
@@ -100,6 +112,8 @@
     en el cado de que la persona natural obtenga únicamente rentas gravadas como sueldos o pequeños contribuyentes,
     son rentas exentas si no superan las 20 UTM, límite que no supera, además, las rentas por dividendos
   captureSHA256: 9a4049e47a493280c941fc44fbe76e304543d7ade047d1744a683ce6b943c3bd
+  publisher: www.sii.cl
+  date: '2026-12-13'
 - id: S8
   title: SII — Declaración de inversiones, AT 2026
   url: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
@@ -109,6 +123,8 @@
     sin perjuicio de las excepciones establecidas en la Ley, están obligadas a declarar las rentas obtenidas por concepto
     de inversiones.
   captureSHA256: 3e542c9bec259cec421aea7669eed2178bdbc0f1157ba1be5540930dc26a1a80
+  publisher: www.sii.cl
+  date: '2026-12-13'
 - id: S9
   title: BancoEstado — Condiciones de su depósito a plazo
   url: https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html
@@ -117,3 +133,5 @@
     contenido utilizable.
   quote: No, Banco Estado no permite retiro anticipado. Se debe esperar al vencimiento.
   captureSHA256: null
+  publisher: nwm.bancoestado.cl
+  date: '2026-12-13'

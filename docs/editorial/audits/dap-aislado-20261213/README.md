@@ -23,6 +23,7 @@ pnpm install --frozen-lockfile
 pnpm exec vitest run tests/application/CalculateTermDeposit.test.ts tests/application/TermDepositSurfaces.test.ts tests/static-analysis/dap-no-retention-surfaces.test.ts
 export URLCHECK_PORT=48573
 pnpm run build
+EDITORIAL_ENFORCE=1 EDITORIAL_SCOPE=changed EDITORIAL_DIFF_BASE_REF=main pnpm run check:editorial
 for gate in check:rss check:routes check:correcciones check:editorial-guard check:toc-i18n check:indexable-url-freeze check:economic-snapshot-freshness check:urls:ci check:frontmatter check:hero-images check:hero-prompts check:ci; do pnpm run "$gate"; done
 OUT=$(mktemp -d)
 bash "$P/capture.sh" "$OUT/dap"
