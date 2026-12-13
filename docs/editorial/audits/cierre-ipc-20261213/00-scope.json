@@ -27,7 +27,10 @@
       "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md": "c918257173a10171f7077430c1f7fc0933dc9cdfcf2b18fe659ff09428471fdf",
       "src/data/correcciones.json": "3c2dfc468e25727d3cd91a787d4a5b6aa4c0381b62e4629ca404831155af35a6",
       "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
-      "src/pages/calculadoras/actualizador-inflacion.astro": "a8809167e070ab04e5f5156c85bf00e8ad2bd623d41a34b1f2d49369447fa178"
+      "src/pages/calculadoras/actualizador-inflacion.astro": "a8809167e070ab04e5f5156c85bf00e8ad2bd623d41a34b1f2d49369447fa178",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/independent.py.txt": "e90278dd59d55d5241578b844edf3e08b99991395cb69c4f093ef9f4ef5efa30",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/independent.txt": "b7a2b218b62872a4d21263498834b813847a23373a7ed6c0539a5f27c8c76b1f",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/runtime-independent.txt": "dc7c08e45b3334242d3b145de51228931f91ac678d1aa517158eede0c3008ec5"
     },
     "vectors": [
       1,

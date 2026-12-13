@@ -1,0 +1,16 @@
+TRIAGE REPORT — reajuste-arriendo-uf-ipc-chile — 2026-12-13
+
+Artifact folder: artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/
+Compliance status (06-compliance.md): no emitido para este SHA. Antecedente en artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261212-2010-revision/
+Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): Status: BLOCKED — pending independent review
+
+BUCKET A — Human-only (do not touch):
+  - Resolución de TODO:SOURCE reservados, aprobación y publicación. Sin solicitud.
+BUCKET B — Fresh-session re-audit required:
+  - Observaciones del 05 (FAIL): MA-D1, C-ARR-D4, C-ARR-D5, C-ARR-D1, MA-D2, MA-D5, M-D1, MA-D3, MA-D4. Detalle y superficie en 02-result.json.
+  - Mantener los antecedentes M y C de la matriz 02-dossier.md. Su cierre requiere revisión independiente y un 06 del nuevo candidato.
+BUCKET C — Resolvable this session:
+  - Identificación de las sesiones de cálculo y dictamen y comprobación de integridad del paquete.
+
+Action this session: registrar procedencia y ejecutar controles técnicos. No modificar el producto auditado.

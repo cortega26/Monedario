@@ -27,7 +27,10 @@
       "src/data/blog/que-es-la-uf.md": "0d1c4e8470de88f5dcd49783265f81c80f75b13db6401e00777ff92205b5f093",
       "src/data/correcciones.json": "da667dd62472b1366f9cb3cf47f5f6d506e4d2a48aad7672d0b20aee157bc9b0",
       "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
-      "src/pages/calculadoras/conversor-uf.astro": "5512a8add56c2875b295760e29aa69146422b49f022f7134aae6e41e5e52a9a2"
+      "src/pages/calculadoras/conversor-uf.astro": "5512a8add56c2875b295760e29aa69146422b49f022f7134aae6e41e5e52a9a2",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/independent.py.txt": "78caee689b13386e4e6c553976217f84fe678452cfd087efbfafe1e51cea62c6",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/independent.txt": "4de3d8bd82f41d96580890ed0f795bbad44a427239099d47687df1e3aea08514",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/runtime-independent.txt": "67f8e9972f5ffd98b1fb2aaaeecc3038156035f38c866b006000e3cc1d6e1efa"
     },
     "vectors": [
       1,

@@ -27,7 +27,10 @@
       "src/data/blog/reajuste-arriendo-uf-ipc-chile.md": "298ec726cb9ce77ee1810a7d44e3a5da8a15d110e382ecdf1f3e8ce5a853be74",
       "src/data/correcciones.json": "a3e5515f0d51ae0cfa75959a199485b0357cf44c3a6791c9217f43b94c464962",
       "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
-      "src/pages/calculadoras/reajuste-arriendo.astro": "031abf7fd8859c4267dc10ed9aa437f1ab40bf46c184f42e0bcf19bcfb3a3cbc"
+      "src/pages/calculadoras/reajuste-arriendo.astro": "031abf7fd8859c4267dc10ed9aa437f1ab40bf46c184f42e0bcf19bcfb3a3cbc",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/independent.py.txt": "4c1d2001726bdd71c332b6cd588f9afa961ac39c5b1ed3883f90dcf3415309ef",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/independent.txt": "eddcb1ffd51880fd30842193641f956f95f680f6a5f7911ea80ea74df4f7cfc6",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/runtime-independent.txt": "b3d7178161f69333edc9d7f8d921dd2054a04765f9fafa1e4c9452c52e61eb98"
     },
     "vectors": [
       1,

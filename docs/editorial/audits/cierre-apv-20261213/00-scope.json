@@ -27,7 +27,10 @@
       "src/data/blog/que-es-el-apv.mdx": "472f8ed7505316f0db162283ab44aa7f0ecbd17e8e4688594f8a062d75b64dc3",
       "src/data/correcciones.json": "bbce21c41215929bedef5264876fc0ff4c8f07d5f1098622ccba83ad722af14c",
       "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
-      "src/pages/calculadoras/apv.astro": "7548559672815ab2ba484b5dba0daa119f187072164cff6daef08295b7557bf5"
+      "src/pages/calculadoras/apv.astro": "7548559672815ab2ba484b5dba0daa119f187072164cff6daef08295b7557bf5",
+      "docs/editorial/audits/cierre-apv-20261213/evidence/independent.py.txt": "d558efc89b66d0bb295d1cb1adee138f5a5bea2c815727828b51b2acb7819b86",
+      "docs/editorial/audits/cierre-apv-20261213/evidence/independent.txt": "438457ddb4456494a251c573d20c9e1db65fc8e6dde148eda803106b589a0b95",
+      "docs/editorial/audits/cierre-apv-20261213/evidence/runtime-independent.txt": "613bfd15a372eaf471f95492b01889bb0e59ee41f493ec301dd7c32c2a246f97"
     },
     "vectors": [
       1,
