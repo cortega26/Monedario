@@ -70,7 +70,7 @@
     "que-es-el-apv": {
       "slug": "que-es-el-apv",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "5e128541d312c46a4aa8721d00aee9b89730be627b2e19902601b6370eb76016",
+      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar alternativas de ahorro previsional voluntario y sus beneficios tributarios condicionados.\nEditorial promise: Ayudar a entender los regímenes A y B, sus límites y las consecuencias de retirar fondos.\nVisual message: Ahorrar para la jubilación requiere elegir condiciones, no perseguir un premio universal.\nScene: Three-quarter home-table view of a thoughtful adult comparing two equally sized, equally dignified folders, one teal and one navy, both open toward them. A neutral savings envelope sits between the folders in the foreground, linking both choices to the same retirement goal. A hand pauses between the folders rather than selecting a winner. Natural posture, warm daylight and understated facial features.\nEssential elements: Dos alternativas de igual jerarquía; Sobre de ahorro compartido; Gesto de comparación pausada.\nAvoid these interpretations: Un régimen es siempre superior; El ahorro se retira sin condiciones; El APV garantiza crecimiento.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "80e925959dc5190e3a52d9ac899e4c9b0cdb6c71e36461b1f4a302514838175e",
       "source": {
@@ -2523,6 +2523,40 @@
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px.",
         "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Comparación entre dos alternativas sin topes ni beneficios prometidos."
+      }
+    },
+    {
+      "slug": "que-es-el-apv",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "5e128541d312c46a4aa8721d00aee9b89730be627b2e19902601b6370eb76016",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar alternativas de ahorro previsional voluntario y sus beneficios tributarios condicionados.\nEditorial promise: Ayudar a entender los regímenes A y B, sus límites y las consecuencias de retirar fondos.\nVisual message: Ahorrar para la jubilación requiere elegir condiciones, no perseguir un premio universal.\nScene: Three-quarter home-table view of a thoughtful adult comparing two equally sized, equally dignified folders, one teal and one navy, both open toward them. A neutral savings envelope sits between the folders in the foreground, linking both choices to the same retirement goal. A hand pauses between the folders rather than selecting a winner. Natural posture, warm daylight and understated facial features.\nEssential elements: Dos alternativas de igual jerarquía; Sobre de ahorro compartido; Gesto de comparación pausada.\nAvoid these interpretations: Un régimen es siempre superior; El ahorro se retira sin condiciones; El APV garantiza crecimiento.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "80e925959dc5190e3a52d9ac899e4c9b0cdb6c71e36461b1f4a302514838175e",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-el-apv.webp",
+        "hash": "c646b23133f1a44293b2767fdc5c35b0c35e1a25fe83b07db133ef1f63ae47b8"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-el-apv.avif",
+        "hash": "183ffb3fc7dfaf8589a18688dd13bb60ef630b73d12468e09b289cccfefe8a2c"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-el-apv-6426f4db509b0b6b.png",
+        "hash": "6426f4db509b0b6b50817a3dbb8169787b75edc117db676a72bddd62904a58ab"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px.",
+        "sourceRereview": "2026-12-13 · Codex · Comparación entre dos opciones sin prometer beneficios. Sin cambio de activo ni aprobación YMYL."
       }
     }
   ]
