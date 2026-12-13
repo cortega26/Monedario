@@ -11,12 +11,22 @@ Base: `docs/adr/ADR-20260929-ai-independent-audit-protocol.md`,
 
 ## 1. Independencia (separación de funciones)
 
-- El agente que redactó/implementó **no puede** auditar la misma pieza, en la
-  misma sesión ni en la misma familia de modelo (preferencia: otra familia).
-- La sesión auditora arranca **fresca**, sin historial del draft; solo recibe
-  el paquete de auditoría (`00-scope`, packet, fuentes).
-- Roles: `MathAuditAgent` (adversarial numérico) y `ComplianceAgent`
-  (adversarial normativo/YMYL), según `EDITORIAL_AI_PIPELINE.md`.
+- Quien redactó o implementó la pieza no puede auditarla. Redacción,
+  MathAuditAgent (ChatGPT) y ComplianceAgent (Claude Code) requieren tres
+  instancias distintas, según `context/EDITORIAL_AI_PIPELINE.md` §2.
+- Cada auditor inicia una sesión nueva sin acceso al historial, al estado
+  conversacional ni al razonamiento previo del redactor. Recibe solo los
+  insumos de su etapa y el paquete de auditoría del SHA examinado. Cambiar
+  el nombre del rol o el modelo en la misma sesión incumple esta regla.
+- Se prefiere otra familia de modelos. Si coincide con la del redactor,
+  el auditor debe acreditar expresamente el aislamiento de su sesión,
+  la reimplementación independiente de los cálculos y el contraste
+  adversarial con las fuentes primarias. Debe adjuntar comandos, resultados
+  y pasajes comprobados. Si no hay cálculos en el alcance, debe justificarlo.
+  La preferencia no altera las asignaciones ni exime a ningún auditor de R1–R8.
+- Registrar rol, familia, modelo y versión, sesión, SHA y método en los
+  artefactos del §3 y referenciarlos desde el mapa de roles del paquete
+  de publicación. El auditor registra hallazgos sin modificar el producto.
 
 ## 2. Reglas anti-alucinación (R1–R8)
 
@@ -85,12 +95,16 @@ defecto del propio paquete de auditoría (scope, prompts, evidencia,
 versionado). Ausente ⇒ `product` (default conservador: lo no clasificado
 bloquea).
 
-Reglas de cierre: `PASS` exige **0 defectos abiertos de `product`**; los
-`audit-package` abiertos se corrigen y quedan listados sin bloquear la
-publicación (un typo del alcance no debe costar una ronda CONDITIONAL).
-`CONDITIONAL` bloquea mientras haya defectos de producto abiertos;
-`humanSignoff` se completa con la revisión humana (fecha + responsable) antes
-de cualquier divulgación pública.
+`PASS` exige **0 defectos abiertos de `product`** y evidencia suficiente para
+verificar las afirmaciones y la independencia. Un defecto exclusivamente
+documental de `audit-package`, como una errata que no impide identificar el
+SHA, se registra y corrige sin bloquear por sí solo la publicación.
+Si falta una fuente material, un recálculo exigible o la prueba de independencia,
+clasificar la incidencia como `audit-package` no acredita el requisito pendiente.
+No procede `PASS`. Aplicar el criterio de la etapa correspondiente.
+
+`FAIL` y `CONDITIONAL` bloquean la publicación. La revisión humana completa
+`humanSignoff` con fecha y responsable antes de cualquier divulgación pública.
 
 ## 4. Divulgación pública (plantilla aprobada)
 

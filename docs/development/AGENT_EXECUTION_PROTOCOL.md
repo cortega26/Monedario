@@ -58,9 +58,9 @@ Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence a
 ## Rule 2.9 - Separation of duties in editorial verification
 
 - Rationale: Self-auditing degrades reliability in YMYL content.
-- Enforcement: `DraftAgent` cannot be the same role identity as `MathAuditAgent` or `ComplianceAgent` in one run; evidence must be recorded in publish packet.
-- Compliant behavior: Distinct role identities across draft/audit/compliance stages.
-- Violation: Same role signs draft and math/compliance verification.
+- Enforcement: Apply `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` and record the evidence required by `context/EDITORIAL_AI_PIPELINE.md` §§2 and 4 in the publish packet.
+- Compliant behavior: Distinct instances with isolated audit sessions and documented independent verification.
+- Violation: Changing role labels while reusing the drafting session.
 
 ## Rule 2.10 - Every new article requires a manually created hero image
 
