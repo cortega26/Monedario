@@ -1227,14 +1227,14 @@
         "Una firma o sello aparenta validación oficial"
       ],
       "alt": "",
-      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión visual del texto y ejemplos en 6c43aca3. Contrato estable y papeles de ancho variable permiten mostrar alza, baja o estabilidad sin insinuar rentabilidad. Se conserva la escena. Sin dictamen YMYL."
+        "method": "Contraste del texto con la ilustración conservada. Contrato y fechas sin tendencia de precio presupuesta."
       }
     },
     {

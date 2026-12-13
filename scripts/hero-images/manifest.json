@@ -1480,7 +1480,7 @@
     },
     {
       "slug": "que-es-la-uf",
-      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
       "title": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
       "tags": [
         "uf",
@@ -1493,10 +1493,10 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/que-es-la-uf.md",
       "heroImage": "/images/hero/que-es-la-uf.avif",
-      "summary": "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . Tabla de co...",
+      "summary": "Respuesta rápida. La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. . Referencia de esta guía al 3 de agosto de 2026. Si quieres ver...",
       "leadParagraphs": [
-        "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
-        "La **Unidad de Fomento (UF)** es una unidad de cuenta reajustable. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.",
+        "**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
+        "La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.",
         "El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo."
       ],
       "headings": [
@@ -1509,8 +1509,8 @@
         "Cómo te afecta la UF en la vida cotidiana",
         "Arriendo en UF"
       ],
-      "bodyExcerpt": "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es una unidad de cuenta reajustable. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC. El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo. > **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos. --- ## Cuánto vale la UF hoy Para consultar la UF de una fecha, revisa los indicadores diarios del Banco Central. → El . --- ## Cómo se reajusta la UF La UF no sube de forma arbitraria. Sigue una regla fija, basada en el **IPC (Índice de Precios al Consumidor)** que mide el INE cada mes. El mecanismo funciona así: 1. El INE informa cuánto variaron los precios en promedio a más tardar el día 8 del mes siguiente. 2. El Banco Central calcula un factor diario mediante la media geométrica. Si hay 30 días de reajuste y la variación fue 0,5%,",
-      "wordCount": 1120,
+      "bodyExcerpt": "**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. . Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC. El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo. > **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos. --- ## Cuánto vale la UF hoy Consulta el valor en pesos y su fecha en el . El resultado principal usa la fecha que muestra la herramienta. Elegir otra fecha permite comparar la UF histórica con la de referencia, pero no cambia la conversión principal. Para un pago pasado, multiplica la cantidad de UF por el valor histórico de la fecha pactada. → E",
+      "wordCount": 1241,
       "sourceFile": "que-es-la-uf.md"
     },
     {

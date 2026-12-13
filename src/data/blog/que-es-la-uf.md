@@ -3,7 +3,7 @@ title: "UF en simple: qué es, cómo se reajusta y cómo te afecta"
 seoTitle: "Qué Es la UF: Guía Simple | Monedario"
 author: "Equipo Monedario"
 pubDate: 2026-02-24T12:00:00Z
-updatedDate: 2026-08-03T00:00:00Z
+updatedDate: 2026-12-13T16:09:56Z
 slug: que-es-la-uf
 featured: false
 lang: es-CL
@@ -51,13 +51,13 @@ articleLead:
     - "La conversión depende de la fecha aplicable."
 ---
 
-¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
+**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
 
 ## Tabla de contenidos
 
 ## Qué es la UF
 
-La **Unidad de Fomento (UF)** es una unidad de cuenta reajustable. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.
+La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.
 
 El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo.
 
@@ -67,7 +67,7 @@ El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ri
 
 ## Cuánto vale la UF hoy
 
-Para consultar la UF de una fecha, revisa los indicadores diarios del Banco Central.
+Consulta el valor en pesos y su fecha en el [conversor de UF](/calculadoras/conversor-uf/). El resultado principal usa la fecha que muestra la herramienta. Elegir otra fecha permite comparar la UF histórica con la de referencia, pero no cambia la conversión principal. Para un pago pasado, multiplica la cantidad de UF por el valor histórico de la fecha pactada.
 
 → [si3.bcentral.cl/Indicadoressiete](https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx)
 
@@ -190,7 +190,7 @@ Sí. Hay un único valor de UF para todo el país en cada día. No hay UF region
 <details>
 <summary>¿Puedo pactar cualquier contrato en UF?</summary>
 
-La metodología del Banco Central describe la UF como sistema de reajuste para operaciones de crédito en moneda nacional. Por sí sola no determina qué puedes pactar en otro tipo de contrato.
+Para créditos de dinero en moneda nacional, el Banco Central describe sistemas autorizados para bancos y cooperativas y menciona también a otros colocadores, como cajas de compensación y aseguradoras. En operaciones de esa clase sin intervención de las entidades señaladas, su ficha indica que las partes pueden acordar libremente la forma de reajuste. Esta distinción se refiere a operaciones de crédito. Para un arriendo, revisa la cláusula de renta y la fecha de conversión pactada.
 
 </details>
 

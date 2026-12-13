@@ -170,7 +170,7 @@
     "que-es-la-uf": {
       "slug": "que-es-la-uf",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comprender por qué un compromiso expresado en UF puede cambiar en pesos con el tiempo.\nEditorial promise: Explicar la UF como unidad reajustable y su relación con la inflación sin tratarla como moneda o inversión.\nVisual message: El contrato puede ser el mismo mientras cambia su equivalencia en pesos.\nScene: A restrained editorial still life: one large stable navy contract sheet folded at its top into a subtle house-roof silhouette rests beside three unnumbered calendar leaves. Beneath each leaf sits ONE flat paper rectangle: first modestly wide, second narrower, third intermediate in width. These three single-layer rectangular paper swatches vary in width, never height, and represent changing peso equivalents while the contract remains unchanged. No coins, no counters, no stacks, no money piles, no circular tokens, no signatures and no seals. The contract has only a few abstract lines and no signature area. Generous warm-paper space and soft overlapping shadows.\nEssential elements: Contrato estable sin firma ni sello; Tres hojas de calendario sin fechas; Tres rectángulos planos de papel de anchos variables, una capa cada uno.\nAvoid these interpretations: La UF es una moneda que se guarda; La UF siempre sube; Todos los arriendos se pactan en UF; Fichas apiladas o monedas sugieren inversión o riqueza; Una firma o sello aparenta validación oficial.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b5315c6eefe18b2427d54a100db9623463c6be47bf92b4ddfa78d89caa7c4c2b",
       "source": {
@@ -198,7 +198,7 @@
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Revisada: equivalencia variable sin pilas, monedas, firma ni sello. Contrato estable y tiempo distinguibles. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
-        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato y calendarios sin trayectoria ascendente obligatoria."
+        "sourceRereview": "2026-12-13 · Codex · Contrato y fechas sin tendencia de precio presupuesta. Sin cambio de activo ni aprobación YMYL."
       }
     },
     "que-es-el-ipc-chile-como-se-calcula": {
@@ -2625,6 +2625,40 @@
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Inspección de original: situación pertinente; sin montos, sellos, aprobaciones ni rendimientos garantizados. Revisión final del conjunto pendiente. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
         "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Canasta ilustrativa con bienes y servicios sin pesos oficiales."
+      }
+    },
+    {
+      "slug": "que-es-la-uf",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comprender por qué un compromiso expresado en UF puede cambiar en pesos con el tiempo.\nEditorial promise: Explicar la UF como unidad reajustable y su relación con la inflación sin tratarla como moneda o inversión.\nVisual message: El contrato puede ser el mismo mientras cambia su equivalencia en pesos.\nScene: A restrained editorial still life: one large stable navy contract sheet folded at its top into a subtle house-roof silhouette rests beside three unnumbered calendar leaves. Beneath each leaf sits ONE flat paper rectangle: first modestly wide, second narrower, third intermediate in width. These three single-layer rectangular paper swatches vary in width, never height, and represent changing peso equivalents while the contract remains unchanged. No coins, no counters, no stacks, no money piles, no circular tokens, no signatures and no seals. The contract has only a few abstract lines and no signature area. Generous warm-paper space and soft overlapping shadows.\nEssential elements: Contrato estable sin firma ni sello; Tres hojas de calendario sin fechas; Tres rectángulos planos de papel de anchos variables, una capa cada uno.\nAvoid these interpretations: La UF es una moneda que se guarda; La UF siempre sube; Todos los arriendos se pactan en UF; Fichas apiladas o monedas sugieren inversión o riqueza; Una firma o sello aparenta validación oficial.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "b5315c6eefe18b2427d54a100db9623463c6be47bf92b4ddfa78d89caa7c4c2b",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-la-uf.webp",
+        "hash": "2ca3b2a8facb576de71f4716e494cfc19b56fe25a7d366b073cd3e4ab3ecaa27"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-la-uf.avif",
+        "hash": "dd245073f2bbcff0db1148aa7fcfd07a4515705ebdb23e64c4c8b9cda53f13d5"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-la-uf-93a08216bc9791ff.png",
+        "hash": "93a08216bc9791ffdfc84b43c0bd5682c98eb4796fd2dd039be259beb6f91f65"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Revisada: equivalencia variable sin pilas, monedas, firma ni sello. Contrato estable y tiempo distinguibles. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato y calendarios sin trayectoria ascendente obligatoria."
       }
     }
   ]
