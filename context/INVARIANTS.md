@@ -1,6 +1,6 @@
 # Context Invariants Registry
 
-Last updated: 2026-04-25
+Last updated: 2026-12-13
 Status: Active
 
 ## 1. Introduction
@@ -27,6 +27,7 @@ Change proposal protocol:
 4. If architectural semantics change, create ADR in `docs/adr/`.
 
 Change log:
+- 2026-12-13: clarified isolation and evidence for `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` in new audits.
 - 2026-03-01: initial minimum viable registry for routing/URL/RSS/frontmatter guards.
 - 2026-03-01: added enforceable editorial invariants and gates (`check:editorial-structure`, `check:dialect`).
 - 2026-03-01: editorial hardening v2 (`NO_EMPTY_SECTIONS` raised to 8 real words, substantive H2 filtering, dialect exceptions).
@@ -666,21 +667,21 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`
 
-- Statement: `DraftAgent` must not be the same agent instance as `MathAuditAgent` or `ComplianceAgent` for the same editorial run. When the DraftAgent and an audit role share the same model family, the auditor must operate in a fresh session with zero exposure to the draft context or conversation history.
+- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`.
 - Rationale:
   - Reduces self-verification bias in sensitive YMYL content.
   - Enforces independent control points before publication.
   - Makes review accountability explicit and auditable.
-  - A fresh-session same-family auditor (e.g. Claude Code with no prior draft context) is genuinely independent because it cannot unconsciously confirm what it generated.
+  - Session isolation limits shared context. Independent calculations and source checks expose shared assumptions.
 - Enforcement: Manual review-enforced (role and session declaration in artifact bundle).
 - Detection:
   - `07-publish-packet.md` must include a role identity map declaring the tool and session for each stage, and an explicit statement that DraftAgent ≠ MathAuditAgent ≠ ComplianceAgent by agent instance.
-  - For same-family auditors, the fresh-session requirement must be documented (e.g. "new Claude Code terminal session, no prior draft context loaded").
-  - Any undeclared role collision blocks publication.
+  - Verify the evidence required by `context/EDITORIAL_AI_PIPELINE.md` §2, including explicit isolation, independent reimplementation where applicable and adversarial source verification for same-family auditors.
+  - Any instance collision or missing proof of independence blocks publication.
 - Examples:
-  - Compliant: `draft_agent=claude`, `math_audit_agent=chatgpt`, `compliance_agent=claude-code-fresh-session`.
-  - Compliant: `draft_agent=claude`, `compliance_agent=claude-code-fresh-session` (same family, but fresh session documented).
+  - Compliant: three isolated instances with §2 evidence, including a Claude Code compliance session documenting isolation from the Claude draft, its own calculation trace and primary-source challenges.
+  - Violation: a new session is declared but the same-family auditor only repeats the author's results.
   - Violation: `draft_agent=claude` and `compliance_agent=claude` in the same continuous session.
   - Violation: `draft_agent` and `math_audit_agent` produced in the same ChatGPT conversation thread.
 
