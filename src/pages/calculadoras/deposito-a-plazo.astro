@@ -110,28 +110,28 @@ const dapFaqs = [
 
         <CalculatorField
           id="monto-dap"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Monto del depósito ($)"
-          placeholder="Ej: 5.000.000"
-          min="1"
+          hint="Sin separadores de miles. Usa punto o coma solo para decimales."
+          placeholder="Ej: 5000000"
         />
 
         <CalculatorField
           id="plazo-dias"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Plazo (días)"
           placeholder="Ej: 180"
-          min="1"
-          max="1095"
-          step="1"
           hint="El cálculo permite simular desde un día. Un DAP bancario sin reajuste requiere al menos 7 días corridos."
         />
 
         <CalculatorField
           id="tasa-tir"
+          type="text"
+          inputAttrs={{ inputmode: "decimal" }}
           label="Tasa anual simple (%)"
           placeholder="Ejemplo: 4,5"
-          min="0.01"
-          max="50"
-          step="0.01"
           hint="Usa la tasa simple con base 365 para el plazo contratado."
         />
 
@@ -315,6 +315,8 @@ const dapFaqs = [
   import {
     calculateTermDeposit,
     depositUnits,
+    parseDepositField,
+    visiblePesos,
     formatDepositCLP,
   } from "@/application/use-cases/CalculateTermDeposit";
   import { trackAnalyticsEvent } from "@/utils/analytics";
@@ -405,15 +407,15 @@ const dapFaqs = [
     headline.append(headlineLabel, headlineValue, headlineSub);
 
     if (previousTotal !== undefined) {
-      const diff = result.total - previousTotal;
+      const diff = visiblePesos(result.total) - previousTotal;
       headline.append(
         createDeltaBadge(
           diff > 0n ? "up" : diff < 0n ? "down" : "same",
-          formatDepositCLP(diff < 0n ? -diff : diff)
+          "$" + (diff < 0n ? -diff : diff).toLocaleString("es-CL")
         )
       );
     }
-    previousTotal = result.total;
+    previousTotal = visiblePesos(result.total);
 
     const mkRow = (label: string, value: string, colorClass = "") => {
       const row = document.createElement("div");
@@ -480,29 +482,28 @@ const dapFaqs = [
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const monto = parseFloat(
-      (document.getElementById("monto-dap") as HTMLInputElement).value
+    scenarioLastResult = null;
+    const monto = parseDepositField(
+      "amount",
+      scenarioCandidateInputs?.["monto-dap"] ?? ""
     );
-    const plazo = Number(
-      (document.getElementById("plazo-dias") as HTMLInputElement).value
+    const plazo = parseDepositField(
+      "termDays",
+      scenarioCandidateInputs?.["plazo-dias"] ?? ""
     );
-    const tirPct = parseFloat(
-      (document.getElementById("tasa-tir") as HTMLInputElement).value
+    const tirPct = parseDepositField(
+      "annualRatePercent",
+      scenarioCandidateInputs?.["tasa-tir"] ?? ""
     );
-    if (!Number.isSafeInteger(monto) || monto < 1) {
+    if (monto === null) {
       showError("Ingresa un monto en pesos enteros de al menos $1.");
       return;
     }
-    if (!Number.isInteger(plazo) || plazo < 1 || plazo > 1095) {
+    if (plazo === null) {
       showError("El plazo debe estar entre 1 y 1.095 días.");
       return;
     }
-    if (
-      !Number.isFinite(tirPct) ||
-      tirPct < 0.01 ||
-      tirPct > 50 ||
-      Number(tirPct.toFixed(2)) !== tirPct
-    ) {
+    if (tirPct === null) {
       showError(
         "Ingresa una tasa anual simple entre 0,01% y 50% con hasta dos decimales."
       );
@@ -548,12 +549,20 @@ const dapFaqs = [
 
   const scenarioFormCard = document.getElementById("calculator-form-card");
   if (scenarioFormCard) {
+    const adapter = createScenarioSaveAdapter({
+      getLastInputs: () => scenarioLastInputs,
+      getLastResult: () => scenarioLastResult,
+      formCard: scenarioFormCard,
+    });
     initScenarioPanel({
-      ...createScenarioSaveAdapter({
-        getLastInputs: () => scenarioLastInputs,
-        getLastResult: () => scenarioLastResult,
-        formCard: scenarioFormCard,
-      }),
+      ...adapter,
+      applyInputs: inputs =>
+        adapter.applyInputs({
+          "monto-dap": "",
+          "plazo-dias": "",
+          "tasa-tir": "",
+          ...inputs,
+        }),
       buildSummary: () => {
         if (!scenarioLastInputs || !scenarioLastResult) return null;
         const r = scenarioLastResult;

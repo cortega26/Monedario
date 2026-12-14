@@ -19,10 +19,10 @@
         }
       ],
       "wrong": [
-        "El redondeo podía restar pesos al interés, saldo y diferencia entre simulaciones. La respuesta, el catálogo y la tarjeta de la guía de ahorro prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención."
+        "La conversión numérica podía ocultar fracciones inválidas. El redondeo podía restar pesos al interés, saldo y diferencia entre simulaciones. La respuesta, el catálogo y la tarjeta de la guía de ahorro prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención."
       ],
       "fixed": [
-        "Los importes se calculan con fracciones exactas hasta redondear al peso. La comparación usa factores a igual horizonte y separa rendimiento nominal, real y saldo bruto. El simulador usa interés simple sobre 365 días y coma decimal. Se explican los plazos, la autorización de retiro y el límite conjunto del artículo 57."
+        "Se valida la escritura original y se comparan los saldos visibles. Los importes se calculan con fracciones exactas hasta redondear al peso. La comparación usa factores a igual horizonte y separa rendimiento nominal, real y saldo bruto. El simulador usa interés simple sobre 365 días y coma decimal. Se explican los plazos, la autorización de retiro y el límite conjunto del artículo 57."
       ],
       "affected": "Personas que comparan ofertas de depósitos bancarios a plazo fijo.",
       "sources": "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2 https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",

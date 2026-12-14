@@ -9,7 +9,7 @@ MathAudit #889, D1/D2/D4. Constitución §2. La interfaz admite pesos enteros se
 
 ## Decision
 
-Conservar los campos numéricos y las entradas positivas del caso de uso. Para pesos y centésimas representar los importes exactos en unidades de 1/3650000 de peso y redondear al peso al presentar, incluidos escenarios y diferencias absolutas. Los campos Number son aproximaciones. El contrato de effectiveAnnualRatePercent cambia explícitamente a la tasa compuesta anual equivalente al factor del período. Para recuperar la cifra lineal anterior usar annualRatePercent.
+Conservar los campos numéricos y las entradas positivas del caso de uso. Para pesos y centésimas representar los importes exactos en unidades de 1/3650000 de peso y redondear al peso al presentar, incluidos escenarios, con diferencias sobre saldos ya presentados. Los campos Number son aproximaciones. El contrato de effectiveAnnualRatePercent cambia explícitamente a la tasa compuesta anual equivalente al factor del período. Para recuperar la cifra lineal anterior usar annualRatePercent.
 
 ## Consequences
 
@@ -22,3 +22,13 @@ Un ajuste fijo de coma flotante depende de la escala. Limitar el capital reducir
 ## Verification
 
 Vitest de CalculateTermDeposit y TermDepositSurfaces, Chromium y contraste racional del expediente DAP 889.
+
+## Propuesta de cierre N1–N4 (Constitución §§2 y 4)
+
+Caso de uso y vista comparten dominio. Capital entero de 1 a 9007199254740991 CLP, días enteros de 1 a 1095, tasa simple anual de 1 a 5000 puntos básicos. No hay consumidor que requiera el dominio anterior sin límites. Cambio incompatible para llamadas fuera de rango. Number ya convertido no conserva la escritura original. Los consumidores textuales deben pasar por parseDepositField.
+
+Entrada decimal en dígitos ASCII sin agrupación, con punto o coma decimal, signo positivo opcional, espacios exteriores y ceros no significativos permitidos. Se admite omitir la parte entera en fracciones. Se rechazan separador final, signos negativos, exponentes, espacios interiores, valores vacíos o no finitos y todo residuo distinto de cero fuera de escala. Se valida la cadena antes de convertir los dígitos escalados. La restauración debe repetir esa validación sin reutilizar campos ausentes. Los resúmenes históricos son instantáneas, sin migración destructiva.
+
+La fracción exacta se conserva hasta mostrar pesos. El indicador resta saldos visibles enteros BigInt. Igualdad visible implica Sin cambios. Los Number aproximados quedan acotados, positivos y finitos, incluida la TEA equivalente. No usar esos importes para presentar dinero.
+
+Aceptación mediante Vitest determinista, navegador, contraste racional, seis superficies y CI. Riesgos de compatibilidad en clientes externos y formatos antiguos. Revertir el commit de producto en rama aislada y mantener bloqueo si hay regresión. Pendiente de decisión humana y auditoría independiente.
