@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /tmp/opencode/monedario-889-cierre
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:58:58
+   Duration  161ms (transform 27ms, setup 0ms, import 36ms, tests 16ms, environment 0ms)
+
