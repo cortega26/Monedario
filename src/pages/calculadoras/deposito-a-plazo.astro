@@ -327,6 +327,12 @@ const dapFaqs = [
     initScenarioPanel,
     snapshotInputs,
   } from "@/utils/calculatorScenariosUI";
+  import {
+    depositFields,
+    parseDepositScenario,
+    currentDepositSummary,
+    depositSummary,
+  } from "@/utils/depositScenario";
   import { createScenarioSaveAdapter } from "@/utils/calculatorScenarioSave";
   import {
     markResultState,
@@ -475,7 +481,7 @@ const dapFaqs = [
     markResultState(contenido, "result");
   }
 
-  document.getElementById("calcBtn")?.addEventListener("click", () => {
+  function calculateCurrent() {
     hideError();
     scenarioLastInputs = null;
     const scenarioForm = document.getElementById("calculator-form-card");
@@ -538,8 +544,11 @@ const dapFaqs = [
       calculator_name: "Calculadora Deposito a Plazo",
       outcome: "success",
     });
-  });
-
+    return true;
+  }
+  document
+    .getElementById("calcBtn")
+    ?.addEventListener("click", calculateCurrent);
   document
     .getElementById("monto-dap")
     ?.addEventListener("keydown", (e: KeyboardEvent) => {
@@ -556,24 +565,28 @@ const dapFaqs = [
     });
     initScenarioPanel({
       ...adapter,
-      applyInputs: inputs =>
-        adapter.applyInputs({
-          "monto-dap": "",
-          "plazo-dias": "",
-          "tasa-tir": "",
-          ...inputs,
-        }),
-      buildSummary: () => {
-        if (!scenarioLastInputs || !scenarioLastResult) return null;
-        const r = scenarioLastResult;
-        return [
-          { label: "Monto al vencimiento", value: formatDepositCLP(r.total) },
-          {
-            label: "Interés pagado al vencimiento",
-            value: formatDepositCLP(r.interest),
-          },
-        ];
+      currentSummary: currentDepositSummary,
+      tryRestore: inputs => {
+        const fields = depositFields.map(id =>
+          scenarioFormCard.querySelector<HTMLInputElement>("#" + id)
+        );
+        if (!parseDepositScenario(inputs) || fields.some(field => !field)) {
+          scenarioLastInputs = null;
+          scenarioLastResult = null;
+          showError(
+            "No se pudo restaurar el escenario. Revisa el monto, el plazo y la tasa."
+          );
+          return false;
+        }
+        fields.forEach((field, i) => {
+          if (field) field.value = inputs[depositFields[i]];
+        });
+        return calculateCurrent() === true;
       },
+      buildSummary: () =>
+        scenarioLastInputs && scenarioLastResult
+          ? depositSummary(scenarioLastResult)
+          : null,
     });
   }
 </script>

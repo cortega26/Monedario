@@ -7,6 +7,7 @@
 
 import {
   deleteScenario,
+  scenarioCandidates,
   listScenarios,
   saveScenario,
   scenariosAtCapacity,
@@ -21,6 +22,10 @@ export interface ScenarioPanelOptions {
   readInputs: () => Record<string, string> | null;
   /** Writes saved values back into the form and recalculates. */
   applyInputs: (inputs: Record<string, string>) => void;
+  currentSummary?: (
+    inputs: Record<string, string>
+  ) => ScenarioSummaryRow[] | null;
+  tryRestore?: (inputs: Record<string, string>) => boolean;
   /** Builds the result summary; null when there is no current result. */
   buildSummary: () => ScenarioSummaryRow[] | null;
 }
@@ -123,8 +128,21 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     feedback.classList.remove("hidden");
   };
 
+  const projected = () =>
+    (options.currentSummary ? scenarioCandidates : listScenarios)(
+      calculatorId
+    ).map(scenario =>
+      options.currentSummary
+        ? {
+            ...scenario,
+            summary: options.currentSummary(scenario.inputs) ?? [],
+          }
+        : scenario
+    );
+  const comparable = (items: CalculatorScenario[]) =>
+    items.filter(s => !options.currentSummary || s.summary.length);
   const renderList = (): void => {
-    const scenarios = listScenarios(calculatorId);
+    const scenarios = projected();
     list.replaceChildren();
 
     if (scenarios.length === 0) {
@@ -144,7 +162,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     }
 
     // Keep the comparison view in sync with the (possibly changed) list.
-    if (scenarios.length < 2) {
+    if (comparable(scenarios).length < 2) {
       compareToggle.classList.add("hidden");
       compare.classList.add("hidden");
       compare.replaceChildren();
@@ -174,7 +192,9 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     });
     headline.textContent = firstRow
       ? `${firstRow.label}: ${firstRow.value} · ${date}`
-      : date;
+      : options.currentSummary
+        ? "Datos incompatibles · excluido de la comparación"
+        : date;
     info.append(name, headline);
 
     const actions = document.createElement("div");
@@ -186,7 +206,14 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
       "rounded-md border border-accent/40 px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent/10";
     loadBtn.textContent = "Cargar";
     loadBtn.addEventListener("click", () => {
-      options.applyInputs(scenario.inputs);
+      if (options.tryRestore) {
+        if (!options.tryRestore(scenario.inputs)) {
+          showFeedback(
+            "Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo."
+          );
+          return;
+        }
+      } else options.applyInputs(scenario.inputs);
       showFeedback(`Escenario "${scenario.name}" cargado.`);
     });
 
@@ -208,7 +235,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
   };
 
   const renderCompare = (): void => {
-    const scenarios = listScenarios(calculatorId).slice(0, MAX_COMPARE_COLUMNS);
+    const scenarios = comparable(projected()).slice(0, MAX_COMPARE_COLUMNS);
     compare.replaceChildren();
     if (scenarios.length < 2) return;
 
@@ -278,7 +305,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     feedback.classList.add("hidden");
     saveBtn.classList.add("hidden");
     nameForm.classList.remove("hidden");
-    nameInput.value = `Escenario ${listScenarios(calculatorId).length + 1}`;
+    nameInput.value = `Escenario ${projected().length + 1}`;
     nameInput.focus();
     nameInput.select();
   });

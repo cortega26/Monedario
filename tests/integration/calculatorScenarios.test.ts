@@ -4,6 +4,7 @@ import {
   MAX_PER_CALCULATOR,
   deleteScenario,
   listScenarios,
+  scenarioCandidates,
   saveScenario,
   scenariosAtCapacity,
 } from "@/utils/calculatorScenarios";
@@ -137,5 +138,22 @@ describe("calculatorScenarios", () => {
       JSON.stringify({ [CALC]: [good, { id: 42 }, "nope", null] })
     );
     expect(listScenarios(CALC)).toEqual([good]);
+  });
+  it("projects incompatible inputs without rewriting the historical record", () => {
+    const key = "monedario_scenarios";
+    const row = {
+      name: "old",
+      id: "x",
+      ts: 1,
+      inputs: { "tasa-tir": 42 },
+      summary: [{ label: "old", value: "$1" }],
+    };
+    localStorage.setItem(key, JSON.stringify({ [CALC]: [row] }));
+    expect(listScenarios(CALC)).toEqual([]);
+    expect(scenarioCandidates(CALC)).toEqual([
+      { ...row, inputs: {}, summary: [] },
+    ]);
+    saveScenario(CALC, { name: "new", inputs: {}, summary: [] });
+    expect(JSON.parse(localStorage.getItem(key)!)[CALC][1]).toEqual(row);
   });
 });

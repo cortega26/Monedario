@@ -32,3 +32,9 @@ Entrada decimal en dígitos ASCII sin agrupación, con punto o coma decimal, sig
 La fracción exacta se conserva hasta mostrar pesos. El indicador resta saldos visibles enteros BigInt. Igualdad visible implica Sin cambios. Los Number aproximados quedan acotados, positivos y finitos, incluida la TEA equivalente. No usar esos importes para presentar dinero.
 
 Aceptación mediante Vitest determinista, navegador, contraste racional, seis superficies y CI. Riesgos de compatibilidad en clientes externos y formatos antiguos. Revertir el commit de producto en rama aislada y mantener bloqueo si hay regresión. Pendiente de decisión humana y auditoría independiente.
+
+## Escenarios DAP y compatibilidad (P1–P3, propuesta)
+
+Solo DAP activa las opciones tryRestore y currentSummary. Los adaptadores existentes conservan applyInputs. Cada registro con identidad reconocible se presenta desde sus tres cadenas originales, sin claves adicionales ni controles. Si hay incompatibilidad se excluye de la comparación. Se conservan las instantáneas sin migración. Los registros almacenados cuentan para el límite existente incluso si sus datos no son utilizables.
+
+Antes de escribir se valida la terna completa y la presencia de los tres campos. Un rechazo deja los campos y la referencia del diferencial intactos, invalida el resultado guardable y oculta las acciones. Solo el cálculo completado confirma la carga. La proyección de importes usa unidades vigentes sin ejecutar acciones de interfaz. Revertir el cambio conjunto restablecería los riesgos de P1–P3.

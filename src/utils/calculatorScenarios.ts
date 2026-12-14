@@ -22,23 +22,23 @@ export interface CalculatorScenario {
   summary: ScenarioSummaryRow[];
 }
 
-type ScenarioStore = Record<string, CalculatorScenario[]>;
+type ScenarioStore = Record<string, unknown[]>;
 
-function isScenarioShape(value: unknown): value is CalculatorScenario {
+function hasIdentity(
+  value: unknown
+): value is Pick<CalculatorScenario, "id" | "name" | "ts"> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const entry = value as Record<string, unknown>;
   if (typeof entry.id !== "string" || typeof entry.name !== "string") {
     return false;
   }
   if (typeof entry.ts !== "number" || !Number.isFinite(entry.ts)) return false;
-  if (!entry.inputs || typeof entry.inputs !== "object") return false;
-  if (
-    !Object.values(entry.inputs as Record<string, unknown>).every(
-      v => typeof v === "string"
-    )
-  ) {
-    return false;
-  }
+  return true;
+}
+function isScenarioShape(value: unknown): value is CalculatorScenario {
+  if (!hasIdentity(value)) return false;
+  const entry = value as Record<string, unknown>;
+  if (!isStringMap(entry.inputs)) return false;
   if (!Array.isArray(entry.summary)) return false;
   return entry.summary.every(
     row =>
@@ -57,11 +57,10 @@ function loadStore(): ScenarioStore {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return {};
     }
-    const clean: ScenarioStore = {};
+    const clean: ScenarioStore = Object.create(null);
     for (const [key, value] of Object.entries(parsed)) {
       if (!Array.isArray(value)) continue;
-      const entries = value.filter(isScenarioShape);
-      if (entries.length > 0) clean[key] = entries;
+      if (value.length > 0) clean[key] = value;
     }
     return clean;
   } catch {
@@ -89,7 +88,31 @@ function newId(): string {
 
 /** Scenarios for a calculator, newest first. */
 export function listScenarios(calculatorId: string): CalculatorScenario[] {
-  return loadStore()[calculatorId] ?? [];
+  return (loadStore()[calculatorId] ?? []).filter(isScenarioShape);
+}
+
+/** Read-only view for calculators that derive summaries from original inputs. */
+export function scenarioCandidates(calculatorId: string): CalculatorScenario[] {
+  return (loadStore()[calculatorId] ?? [])
+    .filter(hasIdentity)
+    .map(({ id, name, ts, ...data }) => {
+      const inputs = (data as Record<string, unknown>).inputs;
+      return {
+        id,
+        name,
+        ts,
+        inputs: isStringMap(inputs) ? inputs : {},
+        summary: [],
+      };
+    });
+}
+function isStringMap(value: unknown): value is Record<string, string> {
+  return (
+    !!value &&
+    typeof value === "object" &&
+    !Array.isArray(value) &&
+    Object.values(value).every(v => typeof v === "string")
+  );
 }
 
 /**
@@ -122,13 +145,13 @@ export function deleteScenario(calculatorId: string, id: string): void {
   const store = loadStore();
   const existing = store[calculatorId];
   if (!existing) return;
-  store[calculatorId] = existing.filter(s => s.id !== id);
+  store[calculatorId] = existing.filter(s => !hasIdentity(s) || s.id !== id);
   saveStore(store);
 }
 
 /** True once the per-calculator cap is reached. */
 export function scenariosAtCapacity(calculatorId: string): boolean {
-  return listScenarios(calculatorId).length >= MAX_PER_CALCULATOR;
+  return (loadStore()[calculatorId]?.length ?? 0) >= MAX_PER_CALCULATOR;
 }
 
 export { MAX_PER_CALCULATOR };
