@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -17,21 +18,54 @@ const layoutTag = page.match(/<Layout[\s\S]*?>/)?.[0] ?? "";
 const jsonLdTag = page.match(/<CalculatorJsonLd[\s\S]*?\/>/)?.[0] ?? "";
 
 const portfolio = readFileSync("src/config/calculatorPortfolio.ts", "utf8");
-const dapEntry =
-  portfolio.match(
-    /href: "\/calculadoras\/deposito-a-plazo\/",[\s\S]*?\n  },/
-  )?.[0] ?? "";
+const dapHref = "/calculadoras/deposito-a-plazo/";
 
 describe("DAP: superficies sin retención del 4%", () => {
+  it("CAT1: la ficha principal conserva el alcance bruto revisado", () => {
+    const entries = CALCULATOR_PORTFOLIO.filter(
+      entry => entry.slug === "deposito-a-plazo"
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({
+      href: dapHref,
+      title: "Calculadora Depósito a Plazo",
+      description:
+        "Calcula el interés bruto y el saldo bruto de tu DAP en pesos al vencimiento.",
+      tag: "Ahorro",
+      primaryJtbd: "Saber cuánto recibes antes de impuestos en un DAP en pesos.",
+      whenToUse:
+        "Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.",
+      notFor:
+        "No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa anual simple con base 365.",
+    });
+    expect(JSON.stringify(entries[0].related)).not.toMatch(
+      /(?:interés|saldo|monto|resultado) neto|tasa TIR/i
+    );
+  });
+
+  it("CAT1: conserva los enlaces revisados que apuntan al DAP", () => {
+    const incoming = CALCULATOR_PORTFOLIO.flatMap(({ slug, related }) =>
+      related
+        .filter(link => link.href === dapHref)
+        .map(link => ({ slug, ...link }))
+    );
+    expect(incoming).toStrictEqual([
+      {
+        slug: "interes-compuesto",
+        href: dapHref,
+        label: "Depósito a plazo",
+        when: "si tu inversión concreta es un DAP y necesitas calcular el interés simple y el monto bruto.",
+      },
+    ]);
+  });
+
   it("las superficies existen y no prometen impuesto/retención del 4%", () => {
     expect(layoutTag).not.toBe("");
     expect(jsonLdTag).not.toBe("");
-    expect(dapEntry).not.toBe("");
 
     for (const [name, surface] of [
       ["layout", layoutTag],
       ["jsonld", jsonLdTag],
-      ["portfolio", dapEntry],
     ] as const) {
       expect(surface, `${name}: no debe citar 4%`).not.toMatch(/4\s*%/);
       expect(surface, `${name}: no debe prometer impuesto/retención`).not.toMatch(
