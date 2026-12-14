@@ -101,3 +101,19 @@ describe("DAP: retención del 4% solo no residentes en contenido relacionado", (
     }
   });
 });
+
+it("C8: la residencia por sí sola no obliga a declarar intereses DAP", () => {
+  const guide = readFileSync(path.join(BLOG_DIR, "fondo-emergencia-chile.md"), "utf8");
+  const answer = guide.split("¿El fondo de emergencia paga impuestos?**")[1]?.split("\n**¿")[0] ?? "";
+  // 12 + 8 UTM entre bancos alcanza el límite inclusivo, 12 + 9 lo supera.
+  expect(answer).toContain("en conjunto no superan 20 UTM de diciembre");
+  expect(answer).toContain("artículo 20 N.º 2");
+  expect(answer).toContain("artículo 57");
+  expect(answer).toContain("artículo 22");
+  expect(answer).toContain("42 N.º 1");
+  expect(answer).toMatch(/dependiente[^\n]*no tienes que declarar esos intereses en el Formulario 22/);
+  const registry = readFileSync("src/data/correcciones.json", "utf8");
+  for (const text of [guide, registry, page, portfolio]) {
+    expect(text).not.toMatch(/(?:intereses|residente)[^.\n]{0,160}\b(?:se declaran|debes declararlos|siempre hay que declarar)\b/i);
+  }
+});

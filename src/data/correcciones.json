@@ -1,6 +1,30 @@
 {
   "corrections": [
     {
+      "id": "fondo-emergencia-chile-intereses-dap-20261214",
+      "date": "2026-12-14",
+      "title": "Cuándo declarar los intereses de un depósito a plazo",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/correcciones/",
+          "label": "Aclaración sobre la retención del 29 de septiembre"
+        }
+      ],
+      "wrong": [
+        "La guía y la explicación de la corrección sobre retención daban a entender que residir en Chile bastaba para tener que declarar los intereses."
+      ],
+      "fixed": [
+        "Si mantienes tu condición de trabajador dependiente y solo recibes sueldo e intereses bancarios, no tienes que declarar esos intereses en el Formulario 22 si juntos no superan 20 UTM de diciembre. La guía detalla los requisitos del artículo 57 y distingue declarar de pagar."
+      ],
+      "affected": "Personas que mantienen su fondo de emergencia en depósitos a plazo.",
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1289.htm https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar la regla general con la excepción para trabajadores dependientes y comprobar el límite conjunto en la guía."
+    },
+    {
       "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
       "date": "2026-12-13",
       "title": "Depósitos a plazo en UF y pesos, rendimiento bruto y retiro",
@@ -984,7 +1008,7 @@
         "La calculadora descontaba de los intereses una retención del 4% y el título, la descripción y otras páginas hablaban de un «impuesto del 4%» para cualquier persona."
       ],
       "fixed": [
-        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se declaran en el impuesto global complementario anual, con el tramo exento y, cuando corresponde, la exención de hasta 20 UTM. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos."
+        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se consideran para el Impuesto Global Complementario, con las excepciones del artículo 57. Consulta la aclaración del 14 de diciembre de 2026 sobre cuándo declararlos. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos."
       ],
       "affected": "Quienes compararon depósitos a plazo con la calculadora o con las guías de ahorro: el interés neto se mostraba menor que el real.",
       "sources": "SII, pregunta frecuente 001.140.2738 y Oficio N° 2047; Ley sobre Impuesto a la Renta, art. 59.",
