@@ -12,7 +12,7 @@ stage = sys.argv[1]
 assert stage in ("before", "after")
 test = Path("tests/static-analysis/dap-no-retention-surfaces.test.ts")
 file = Path("src/data/correcciones.json")
-key = "fondo-emergencia-chile-intereses-dap-20261214"
+entry_id = "fondo-emergencia-chile-intereses-dap-20261214"
 base = json.loads(file.read_text())
 cases = {"control": None}
 for i, s in enumerate(
@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for case, s in cases.items():
         data = copy.deepcopy(base)
         rows = data["corrections"]
-        (entry,) = [r for r in rows if r["id"] == key]
+        (entry,) = [r for r in rows if r["id"] == entry_id]
         f = entry["fixed"]
         if case.endswith("-suffix"):
             f[0] += " " + s
