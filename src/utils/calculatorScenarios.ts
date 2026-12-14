@@ -6,7 +6,7 @@
  * browser; this is the same privacy posture as the rest of the calculators.
  */
 
-const STORAGE_KEY = "monedario_scenarios";
+export const STORAGE_KEY = "monedario_scenarios";
 const MAX_PER_CALCULATOR = 6;
 
 export interface ScenarioSummaryRow {
@@ -49,31 +49,29 @@ function isScenarioShape(value: unknown): value is CalculatorScenario {
   );
 }
 
-function loadStore(): ScenarioStore {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as ScenarioStore | null;
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {};
-    }
-    const clean: ScenarioStore = Object.create(null);
-    for (const [key, value] of Object.entries(parsed)) {
-      if (!Array.isArray(value)) continue;
-      if (value.length > 0) clean[key] = value;
-    }
-    return clean;
-  } catch {
-    return {};
-  }
+function readStore() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const store: ScenarioStore = raw === null ? {} : JSON.parse(raw);
+  if (
+    !store ||
+    typeof store !== "object" ||
+    Array.isArray(store) ||
+    !Object.values(store).every(Array.isArray)
+  )
+    throw new Error("invalid store");
+  return { raw, store };
 }
 
-function saveStore(store: ScenarioStore): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-  } catch {
-    // Ignore storage errors (private mode, quota exceeded).
-  }
+function persist(raw: string | null, store: ScenarioStore) {
+  const next = JSON.stringify(store);
+  if (localStorage.getItem(STORAGE_KEY) !== raw) throw new Error("stale store");
+  localStorage.setItem(STORAGE_KEY, next);
+  if (localStorage.getItem(STORAGE_KEY) !== next)
+    throw new Error("unconfirmed write");
+}
+
+function matchesId(row: unknown, id: string) {
+  return !!row && typeof row === "object" && "id" in row && row.id === id;
 }
 
 function newId(): string {
@@ -86,25 +84,34 @@ function newId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Scenarios for a calculator, newest first. */
-export function listScenarios(calculatorId: string): CalculatorScenario[] {
-  return (loadStore()[calculatorId] ?? []).filter(isScenarioShape);
+export function readScenarios(calculatorId: string, project = false) {
+  const { raw, store } = readStore();
+  const rows = store[calculatorId] ?? [];
+  const items = project
+    ? rows.filter(hasIdentity).map(({ id, name, ts, ...data }) => {
+        const inputs = (data as Record<string, unknown>).inputs;
+        return {
+          id,
+          name,
+          ts,
+          inputs: isStringMap(inputs) ? inputs : {},
+          summary: [],
+        };
+      })
+    : rows.filter(isScenarioShape);
+  return { raw, items, full: rows.length >= MAX_PER_CALCULATOR };
 }
 
-/** Read-only view for calculators that derive summaries from original inputs. */
+// Compatibility views only. Mutations always require a successful strict read.
+export function listScenarios(calculatorId: string): CalculatorScenario[] {
+  try {
+    return readScenarios(calculatorId).items;
+  } catch {
+    return [];
+  }
+}
 export function scenarioCandidates(calculatorId: string): CalculatorScenario[] {
-  return (loadStore()[calculatorId] ?? [])
-    .filter(hasIdentity)
-    .map(({ id, name, ts, ...data }) => {
-      const inputs = (data as Record<string, unknown>).inputs;
-      return {
-        id,
-        name,
-        ts,
-        inputs: isStringMap(inputs) ? inputs : {},
-        summary: [],
-      };
-    });
+  return readScenarios(calculatorId, true).items;
 }
 function isStringMap(value: unknown): value is Record<string, string> {
   return (
@@ -125,33 +132,47 @@ export function saveScenario(
     name: string;
     inputs: Record<string, string>;
     summary: ScenarioSummaryRow[];
-  }
+  },
+  expected?: string | null
 ): CalculatorScenario {
-  const store = loadStore();
+  const { raw, store } = readStore();
+  if (expected !== undefined && expected !== raw)
+    throw new Error("stale selection");
+  const existing = store[calculatorId] ?? [];
+  if (existing.length > MAX_PER_CALCULATOR) throw new Error("oversized store");
+  const id = newId();
+  if (!id.trim() || existing.some(row => matchesId(row, id)))
+    throw new Error("duplicate id");
   const entry: CalculatorScenario = {
-    id: newId(),
+    id,
     name: scenario.name.trim() || "Escenario sin nombre",
     ts: Date.now(),
     inputs: scenario.inputs,
     summary: scenario.summary,
   };
-  const existing = store[calculatorId] ?? [];
+
   store[calculatorId] = [entry, ...existing].slice(0, MAX_PER_CALCULATOR);
-  saveStore(store);
+  persist(raw, store);
   return entry;
 }
 
-export function deleteScenario(calculatorId: string, id: string): void {
-  const store = loadStore();
-  const existing = store[calculatorId];
-  if (!existing) return;
-  store[calculatorId] = existing.filter(s => !hasIdentity(s) || s.id !== id);
-  saveStore(store);
+export function deleteScenario(
+  calculatorId: string,
+  id: string,
+  expected?: string | null
+): void {
+  const { raw, store } = readStore();
+  if (expected !== undefined && expected !== raw)
+    throw new Error("stale selection");
+  const rows = store[calculatorId] ?? [];
+  const found = rows.filter(row => matchesId(row, id));
+  if (!id.trim() || found.length !== 1 || !hasIdentity(found[0]))
+    throw new Error("ambiguous identity");
+  store[calculatorId] = rows.filter(row => row !== found[0]);
+  persist(raw, store);
 }
 
-/** True once the per-calculator cap is reached. */
 export function scenariosAtCapacity(calculatorId: string): boolean {
-  return (loadStore()[calculatorId]?.length ?? 0) >= MAX_PER_CALCULATOR;
+  return readScenarios(calculatorId).full;
 }
-
 export { MAX_PER_CALCULATOR };

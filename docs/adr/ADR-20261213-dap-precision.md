@@ -38,3 +38,11 @@ Aceptación mediante Vitest determinista, navegador, contraste racional, seis su
 Solo DAP activa las opciones tryRestore y currentSummary. Los adaptadores existentes conservan applyInputs. Cada registro con identidad reconocible se presenta desde sus tres cadenas originales, sin claves adicionales ni controles. Si hay incompatibilidad se excluye de la comparación. Se conservan las instantáneas sin migración. Los registros almacenados cuentan para el límite existente incluso si sus datos no son utilizables.
 
 Antes de escribir se valida la terna completa y la presencia de los tres campos. Un rechazo deja los campos y la referencia del diferencial intactos, invalida el resultado guardable y oculta las acciones. Solo el cálculo completado confirma la carga. La proyección de importes usa unidades vigentes sin ejecutar acciones de interfaz. Revertir el cambio conjunto restablecería los riesgos de P1–P3.
+
+## Integridad de escenarios A1–A3 (propuesta, Constitución §§2 y 4)
+
+DAP guarda la representación decimal de los tres números después de validar el texto original. Los enteros seguros y centésimas en este dominio tienen representación decimal reversible sin exponente. No se recortan controles de registros históricos al restaurar.
+
+El panel compartido guarda y elimina contra la lectura de su vista. La identidad debe ser única en la calculadora incluso frente a filas dañadas. ID vacío, colisión, revisión distinta o lectura inválida bloquean la operación. Se conserva el orden de inserción y el séptimo desplaza solo la última fila. Un exceso previo de seis impide agregar. Sin migración ni limpieza automática.
+
+readScenarios es la lectura estricta. listScenarios conserva la vista tolerante para consultas. Las mutaciones conservan su retorno de éxito pero ahora lanzan excepción ante fallo o incertidumbre. Se contrasta el almacén antes de escribir y se exige relectura idéntica para confirmar. Una excepción posterior a setItem no prueba que no se escribió. Revisar la lista antes de reintentar. No hay rollback automático ni exclusión entre pestañas simultáneas en localStorage. Revertir conjuntamente los cambios de código reabre A1–A3 sin migrar datos.

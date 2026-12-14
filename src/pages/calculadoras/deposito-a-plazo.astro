@@ -524,7 +524,11 @@ const dapFaqs = [
     const result = { ...calculateTermDeposit(input), ...depositUnits(input) };
     scenarioLastResult = result;
     renderResultado(result);
-    scenarioLastInputs = scenarioCandidateInputs;
+    scenarioLastInputs = {
+      "monto-dap": String(monto),
+      "plazo-dias": String(plazo),
+      "tasa-tir": String(tirPct),
+    };
     focusResultado();
     saveCalculatorResult(
       window.location.pathname,

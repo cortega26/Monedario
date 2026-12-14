@@ -80,3 +80,46 @@ test("DAP restaura todo o nada y compara sin usar cifras guardadas", async ({
   await expect(page.locator("#scenario-feedback")).toContainText("cargado");
   expect(await storage()).toBe(before);
 });
+
+test("DAP guarda la terna validada y solo confirma escrituras verificadas", async ({
+  page,
+}) => {
+  await page.goto("/calculadoras/deposito-a-plazo/");
+  await page.fill("#monto-dap", "+638750.00");
+  await page.fill("#plazo-dias", "\t180");
+  await page.fill("#tasa-tir", "1,1300 ");
+  await page.click("#calcBtn");
+  const result = page.locator("#resultado-contenido");
+  const original = await result.innerText();
+  await page.click("#scenario-save");
+  const submit = () => page.press("#scenario-name-input", "Enter");
+  await submit();
+  const storage = () => page.evaluate(() => localStorage.monedario_scenarios);
+  const before = await storage();
+  await page.reload();
+  await page.getByText("Cargar", { exact: true }).click();
+  expect(await result.innerText()).toBe(original);
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("denied", "SecurityError");
+    };
+  });
+  const feedback = page.locator("#scenario-feedback");
+  await page.getByText("Eliminar", { exact: true }).click();
+  await expect(feedback).toContainText("No se pudo confirmar");
+  await page.click("#scenario-save");
+  await submit();
+  await expect(feedback).toContainText("No se pudo confirmar");
+  expect(await storage()).toBe(before);
+  await page.reload();
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.monedario_scenarios);
+    data[location.pathname][0].name = "Otro";
+    localStorage.monedario_scenarios = JSON.stringify(data);
+  });
+  await page.getByText("Eliminar", { exact: true }).click();
+  await expect(feedback).toContainText("No se pudo confirmar");
+  await expect(page.locator("#scenario-list")).toContainText("Otro");
+  await page.getByText("Eliminar", { exact: true }).click();
+  await expect(feedback).toContainText("eliminado");
+});
