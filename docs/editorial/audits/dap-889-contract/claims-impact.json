@@ -1,0 +1,294 @@
+{
+  "1": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "2": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "3": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "14": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "15": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "16": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "16b": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "17": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "18": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "22": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "23": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "24": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "25": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "S5a": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "4": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "5": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "6": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "7": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "8": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "9": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "10": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "11": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "12": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "13a": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "13b": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "20": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "21": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "X7": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "NOM": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "REAL": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "FISC": {
+    "anterior": "OK",
+    "control": "contrastar equivalencia editorial y ejemplo B1"
+  },
+  "B1": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B2": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B3": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B4": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B5": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B6": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B7": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B8": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B9": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B10": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B11": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B12": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B13": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B14": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B15": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B16": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B17": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B18": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "B19": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E1": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E2": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E3": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E4": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E5": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E6": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E7": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E8": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E9": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "X1": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "X2": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "X5": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "X6": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "X8": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "M": {
+    "anterior": "OK",
+    "control": "reconstruir superficies"
+  },
+  "TEA": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "E10": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "R": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "T": {
+    "anterior": "OK",
+    "control": "recalcular motor y repetir UI"
+  },
+  "N1": {
+    "anterior": "DIVERGENT",
+    "control": "recalcular motor y repetir UI"
+  },
+  "N2": {
+    "anterior": "DIVERGENT",
+    "control": "recalcular motor y repetir UI"
+  },
+  "N3": {
+    "anterior": "DIVERGENT",
+    "control": "recalcular motor y repetir UI"
+  },
+  "N4": {
+    "anterior": "DIVERGENT",
+    "control": "recalcular motor y repetir UI"
+  }
+}
