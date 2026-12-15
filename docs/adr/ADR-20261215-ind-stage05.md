@@ -1,14 +1,20 @@
 # ADR-20261215-ind-stage05
 
 Date: 2026-12-15
-Status: Proposed
+Status: Accepted
 
-## Decisión solicitada
+Aceptación expresa del propietario el 2026-12-15 en la conversación de
+coordinación de [#897](https://github.com/cortega26/Monedario/pull/897)
+sobre `8b98ae90367f89a254e928f147d91ab56c751923`.
+Vigencia prospectiva desde la integración. No acredita un entorno ni
+autoriza la transición del #889, auditorías o publicación.
+
+## Decisión
 
 Conforme a Constitución §§9–10 y al [orden de autoridad](../governance/AUTHORITY_MODEL.md),
-proponemos cambiar únicamente la asignación de 05 del [pipeline §2](../../context/EDITORIAL_AI_PIPELINE.md)
-y precisar cómo probarla. Requiere aceptación expresa del propietario e integración.
-Hasta entonces solo ChatGPT puede asumir 05. Después podrá hacerlo también
+se cambia únicamente la asignación de 05 del [pipeline §2](../../context/EDITORIAL_AI_PIPELINE.md)
+y se precisa cómo probarla. Hasta la integración,
+solo ChatGPT puede asumir 05. Después podrá hacerlo también
 Codex CLI con modelo GPT de OpenAI identificado y los controles siguientes.
 No incluye IDE, otros agentes, proveedores compatibles ni delegación.
 
