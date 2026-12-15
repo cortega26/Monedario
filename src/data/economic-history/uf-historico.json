@@ -2,10 +2,10 @@
   "fuente": "Banco Central de Chile (F073.UFF.PRE.Z.D)",
   "indicador": "uf",
   "granularidad": "diaria",
-  "actualizadoEl": "2026-12-09",
+  "actualizadoEl": "2026-12-15",
   "desdeFecha": "2000-01-01",
-  "hastaFecha": "2027-01-08",
-  "totalEntradas": 9870,
+  "hastaFecha": "2027-01-09",
+  "totalEntradas": 9871,
   "nota": "Valor diario de la Unidad de Fomento en pesos chilenos. Fuente oficial: Banco Central de Chile (serie F073.UFF.PRE.Z.D); mindicador.cl solo como respaldo y control de reconciliación.",
   "serie": [
     {
@@ -39487,6 +39487,10 @@
     {
       "fecha": "2027-01-08",
       "valor": 41742.9
+    },
+    {
+      "fecha": "2027-01-09",
+      "valor": 41750.95
     }
   ]
 }
