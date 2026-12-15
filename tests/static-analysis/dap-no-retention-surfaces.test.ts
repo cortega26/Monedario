@@ -26,7 +26,14 @@ describe("DAP: superficies sin retención del 4%", () => {
       entry => entry.slug === "deposito-a-plazo"
     );
     expect(entries).toHaveLength(1);
-    expect(entries[0]).toMatchObject({
+    // El icono, la familia y la posición del atajo no son texto editorial.
+    const editorial = Object.fromEntries(
+      Object.entries(entries[0]).filter(
+        ([key]) => !["icon", "family", "footerShortcutRank"].includes(key)
+      )
+    );
+    expect(editorial).toStrictEqual({
+      slug: "deposito-a-plazo",
       href: dapHref,
       title: "Calculadora Depósito a Plazo",
       description:
@@ -37,10 +44,14 @@ describe("DAP: superficies sin retención del 4%", () => {
         "Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.",
       notFor:
         "No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa anual simple con base 365.",
+      related: [
+        {
+          href: "/calculadoras/interes-compuesto/",
+          label: "Interés compuesto",
+          when: "si quieres proyectar un ahorro en el largo plazo con reinversión, no un DAP de plazo fijo.",
+        },
+      ],
     });
-    expect(JSON.stringify(entries[0].related)).not.toMatch(
-      /(?:interés|saldo|monto|resultado) neto|tasa TIR/i
-    );
   });
 
   it("CAT1: conserva los enlaces revisados que apuntan al DAP", () => {
