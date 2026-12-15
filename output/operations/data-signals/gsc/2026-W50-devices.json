@@ -1,0 +1,33 @@
+{
+  "fetchedAt": "2026-12-15T00:25:41Z",
+  "schemaVersion": 1,
+  "source": "gsc",
+  "week": "2026-W50",
+  "window": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+  },
+  "data": [
+    {
+      "clicks": 190,
+      "ctr": 0.0023,
+      "impressions": 84256,
+      "key": "MOBILE",
+      "position": 8.98
+    },
+    {
+      "clicks": 141,
+      "ctr": 0.0029,
+      "impressions": 48667,
+      "key": "DESKTOP",
+      "position": 9.91
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.0033,
+      "impressions": 302,
+      "key": "TABLET",
+      "position": 8.85
+    }
+  ]
+}
