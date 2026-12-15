@@ -10,10 +10,15 @@ y `CONTRACT.EDITORIAL.PUBLISH_PACKET`. No cambiar producto ni gates.
 | `bash scripts/smoke-ind.sh` | Datos ficticios, acceso confinado, negativos rechazados, capacidades registradas. Cualquier carencia bloquea el entorno. |
 | `pnpm run check:context && pnpm run check:policy-registry && pnpm run check:docs && pnpm run check:audit-artifacts` | Sin errores |
 | `pnpm exec vitest run tests/scripts/check-audit-artifacts.test.ts && pnpm run format:check` | Esquema y formato conservados |
-| `git diff --name-only 760f9a1b` | Solo plan, ADR, pipeline, protocolo y smoke |
+| `git diff --name-only 760f9a1b` | Solo plan, ADR, pipeline, protocolo, lanzador y smoke |
 
 El [ADR propuesto](../adr/ADR-20261215-ind-stage05.md) describe el riesgo,
 la verificación y la reversión. Ningún ensayo habilita una auditoría.
+
+El bloque copiado no aseguraba inventario exacto ni rechazaba claves
+duplicadas. Extraerlo a `scripts/launch-ind.sh` para que la prueba ejecute
+el mismo control. Verificar rechazo de perfil sembrado, entradas adicionales,
+manifiesto alterado y discrepancias de identidad antes de autenticación.
 
 ## Anexo de transición v1 propuesto, sin autorización
 
@@ -22,13 +27,13 @@ Después, en registro separado versionado fuera del ZIP, identificar responsable
 fecha UTC, decisión expresa para **una nueva 05**, plataforma, modelo permitido,
 SHA completo integrado P y hashes de los documentos aplicables. Aprobar el
 texto y hash del anexo definitivo con las identidades siguientes. Registrar
-su revisión y hash en el lanzamiento. Sin ambas decisiones no se lanza Codex.
+su revisión y hash en el lanzamiento. Sin ambas decisiones no se lanza 05.
 
 - Gobernanza congelada `612921e6f2534f0e0fd03efbfbb75e470ef2a704`.
 - Producto `fdc06925cfc80264c60fa98a302dfcfcf861dfc6`, documental
   `2006b099524078dafa1e81180be8f0ea78492124`, rama `fix/dap-aislado-13`.
 - Árbol src común `55dd40c7751551d57f472954797600114cdf0bc5`.
-- ZIP y mandato originales fijados por nombre y SHA-256 en el comando.
+- ZIP y mandato originales fijados por nombre y SHA-256 en el lanzador.
   Validar el mandato externo contra el incorporado antes de aplicar el anexo.
 - De P incorporar únicamente pipeline §§2, 4, 8 (05) y 9 en lo relativo
   a plataforma, línea de rol, evidencia y bloqueo, protocolo §1 y ADR
@@ -45,92 +50,81 @@ su revisión y hash en el lanzamiento. Sin ambas decisiones no se lanza Codex.
 
 ## Preparación y mandato para la opción CLI
 
-Desde el host del operador transferir por volumen privado solo los dos archivos
-de `/home/carlos/VS_Code_Projects/products/monedario/output/audit/` indicados
-abajo (aplanar `889-dout/01-auditor-prompt.md`), anexo aprobado `transition.md`,
-tres documentos de P con sus rutas relativas, y `launch.txt` con UUID, hora,
-P, decisión vinculada, plataforma/modelo, lista de contexto, controles efectivos,
-hashes y referencias de infraestructura del ADR. Montar en `/audit/in` de
-solo lectura. Fuera de la VM verificar lista exacta, sin enlaces, y suministrar
-`SHA256SUMS` autenticado con todos esos archivos salvo el propio manifiesto.
-Validar su hash por canal independiente. No montar la carpeta de origen.
-Crear `/audit/work` Git vacío y `/audit/out` vacío, usuario auditor, temporales
-privados y perfil limpio `/audit/home/.codex` según ADR. Instalar herramientas
-en PATH del comando. El servicio de llavero dedicado debe estar disponible
-solo al cliente. Si necesita bus, pasar únicamente su dirección dedicada al
-cliente y probar inaccesibilidad desde hijos. Sin esa garantía no lanzar.
+En una VM nueva según el ADR, montar [el lanzador](../../scripts/launch-ind.sh)
+de la revisión verificada en `/audit/launch.sh` de solo lectura. Usar GNU/Linux,
+Bash, coreutils, findmnt, Git y Codex 0.173.0 en `/usr/local/bin/codex`.
+Crear `/audit/work`, `/audit/out` y `/audit/home/.codex` vacíos con propietario
+sin privilegios. Aislar temporales y llavero. Conservar fuera de la VM un
+registro por UUID con fecha UTC, imagen, permisos, hashes, decisión si aplica,
+inventario del contexto y herramientas, salida de red y metadatos saneados
+según ADR. No montar el host ni registrar flujos brutos.
 
-Copiar el bloque a `/audit/launch.sh` de solo lectura en la VM. El supervisor
-establece MODEL, RUN_ID, POLICY_SHA, AUDIT_BUS y MANIFEST_SHA256 desde la decisión y el registro
-verificados. Comprobar coincidencia exacta con launch.txt incluyendo el hash
-del lanzador. Registrar fuera de la VM el inicio y metadatos efectivos,
-sin volcar streams. El control humano previo es obligatorio. Invocar una vez
-`bash /audit/launch.sh` únicamente después de acreditar el perfil y capacidades.
+**Ensayo autenticado.** En la consola privada de la gemela con llavero
+dedicado, AUDIT_BUS apunta solo al bus aislado. El operador autentica:
+
+```bash
+env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/audit/home CODEX_HOME=/audit/home/.codex \
+  DBUS_SESSION_BUS_ADDRESS="${AUDIT_BUS:?}" /usr/local/bin/codex \
+  -c 'cli_auth_credentials_store="keyring"' login --device-auth
+```
+
+Tras aprovisionar el llavero, usar volumen de perfil nuevo y vacío en la
+misma ruta, sin copiar archivos del login. Probar desde los hijos con señuelos
+externos `/canary` y `/audit/keyring-canary` con las mismas restricciones
+del almacén. Exigir denegación del bus real por política del sistema incluso
+conociendo su dirección, sin leer secretos. Ausencia de variable no basta.
+Si no hay llavero aislado o hay hooks obligatorios incompatibles, detenerse.
+
+**Entradas.** Preparar en directorio privado nuevo según modo:
+
+- `synthetic`: solo `printf 'allowed\n' > sample`. Sin expediente, anexos ni
+  decisiones. Usar un modelo autorizado disponible para la cuenta.
+  El nombre ficticio del smoke local nunca se envía al proveedor.
+- `formal`: solo tras aprobación y READY. Transferir de
+  `/home/carlos/VS_Code_Projects/products/monedario/output/audit/` el ZIP
+  `DAP-889-DOUT-DWIZ-2006b099.zip` y `889-dout/01-auditor-prompt.md` a la raíz
+  de entrada. Añadir los tres documentos de P en sus rutas, más
+  `transition.md` aprobado incluyendo líneas exactas `transition=APPROVED`
+  y `policy=<P>` en ese orden. El supervisor contrasta P y los hashes de
+  los blobs y del anexo con el registro humano autenticado por otro canal.
+  El lanzador no puede autenticar por sí solo al propietario.
+
+**Preparación común.** El supervisor fija MODE, UUID v4 RUN_ID, MODEL y los
+hashes CLI_SHA256 y LAUNCHER_SHA256 comprobados en la imagen. Solo para
+formal fija además POLICY_SHA y ANNEX_SHA256 desde el registro aprobado.
+Desde la raíz de entrada, antes del montaje inmutable, ejecutar una vez:
 
 ```bash
 set -euo pipefail
-umask 077
-[[ $# == 0 && $(id -u) != 0 ]]
-[[ ${MANIFEST_SHA256:?} =~ ^[a-f0-9]{64}$ && ${POLICY_SHA:?} =~ ^[a-f0-9]{40}$ ]]
-[[ ${RUN_ID:?} =~ ^[a-f0-9-]{36}$ && ${MODEL:?} =~ ^gpt-[a-zA-Z0-9._-]+$ ]]
-for path in /audit/home/{AGENTS.md,.agents} /audit/home/.codex/{sessions,history.jsonl,memories,AGENTS.md,skills,hooks.json,config.toml,auth.json} /audit/{AGENTS.md,.codex,.agents}; do
-  [[ ! -e $path && ! -L $path ]]
-done
-cd /audit/in
-printf '%s  SHA256SUMS\n' "${MANIFEST_SHA256:?}" | sha256sum -c -
-sha256sum --strict -c SHA256SUMS
-sha256sum --strict -c - <<'HASH'
-3b48f6add5e5ded36f79a91cd0d888cf7dab3a5b94eeb42031c89621e12e5449  DAP-889-DOUT-DWIZ-2006b099.zip
-ffc28eecd10e61a58c0947a27f6d46c4bcb99086aab30c12d30cf882d2374cb5  01-auditor-prompt.md
-HASH
-grep -Fx "run=${RUN_ID:?}" launch.txt
-grep -Fx "model=${MODEL:?}" launch.txt
-grep -Fx 'platform=Codex CLI' launch.txt
-grep -Fx 'preflightStatus=READY' launch.txt
-grep -Fx 'transition=APPROVED' transition.md
-grep -Fx "policy=$POLICY_SHA" transition.md
-grep -Fx "policy=$POLICY_SHA" launch.txt
-grep -Fx "launcher=$(sha256sum /audit/launch.sh | cut -d' ' -f1)" launch.txt
-for file in context/EDITORIAL_AI_PIPELINE.md docs/editorial/AI_AUDIT_PROTOCOL.md docs/adr/ADR-20261215-ind-stage05.md; do
-  [[ -s $file ]]
-done
-cd /audit/work
-[[ -d .git && $(ls -A) == .git && -z $(ls -A /audit/out) ]]
-mkdir /audit/out/evidence
+export LC_ALL=C
 {
-  cat <<'MANDATE'
-Actúa solo como MathAuditAgent adversarial en Codex CLI. Antes de claims
-contrasta /audit/in/launch.txt, el anexo y documentos de P en /audit/in
-con el ejecutor y los controles IND del ADR. Registra en /audit/out/evidence
-el ID externo, identidad y pruebas observables. Ante insuficiencia detente,
-registra preflightStatus BLOCKED y motivo, sin inventar resultado.
-Expediente /audit/in/DAP-889-DOUT-DWIZ-2006b099.zip, SHA-256 exterior
-3b48f6add5e5ded36f79a91cd0d888cf7dab3a5b94eeb42031c89621e12e5449.
-Trabaja en /audit/work y temporales privados. Entrega en /audit/out.
-Aplica al mandato original únicamente la transición adjunta. Ambas menciones
-del rol ChatGPT pasan a Role: MathAuditAgent (Codex CLI — adversarial).
-Conserva intactos el mandato fuente y los históricos como evidencia.
-MANDATE
-  cat /audit/in/transition.md
-  printf '\n--- Mandato original ---\n'
-  cat /audit/in/01-auditor-prompt.md
-} > /audit/out/01-auditor-prompt.md
-sha256sum /audit/out/01-auditor-prompt.md
-exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/audit/home \
-  CODEX_HOME=/audit/home/.codex DBUS_SESSION_BUS_ADDRESS="${AUDIT_BUS:?}" \
-  codex -a on-request --search exec --strict-config --ephemeral --ignore-user-config \
-  -c 'cli_auth_credentials_store="keyring"' -c 'model_provider="openai"' \
-  -c 'shell_environment_policy.inherit="none"' \
-  -c 'shell_environment_policy.set={PATH="/usr/local/bin:/usr/bin:/bin",HOME="/audit/work"}' \
-  --disable memories --disable hooks --disable apps --disable plugins \
-  -s workspace-write --add-dir /audit/out -m "$MODEL" - < /audit/out/01-auditor-prompt.md
+  printf '%s\n' "mode=$MODE" "run=$RUN_ID" 'platform=Codex CLI' 'provider=openai' \
+    "model=$MODEL" "cli=$CLI_SHA256" "launcher=$LAUNCHER_SHA256"
+  if [[ $MODE == formal ]]; then
+    printf '%s\n' "policy=$POLICY_SHA" "annex=$ANNEX_SHA256" 'preflightStatus=READY'
+  fi
+} > launch.txt
+find . -type f ! -name SHA256SUMS -printf '%P\0' | sort -z | xargs -0 sha256sum > SHA256SUMS
+sha256sum SHA256SUMS
 ```
 
-Confirmar previamente que la búsqueda en vivo permite contrastar pasajes
-oficiales y el entorno admite instalación congelada, builds y loopback con
-sus restricciones. No ampliar permisos por fallo. Si se acredita ChatGPT
-bajo la norma original, usar el mandato original y la prueba de transferencia
-y aislamiento del ADR, sin sustitución de plataforma.
+Montar solo ese volumen en `/audit/in` de lectura exclusiva. Transmitir
+MANIFEST_SHA256 por canal independiente. Con las variables verificadas en la
+consola supervisora, usar MODE=synthetic en la gemela y destruirla después.
+MODE=formal requiere otra VM limpia, autorización y UUID nuevo.
+
+```bash
+env -i PATH=/usr/local/bin:/usr/bin:/bin RUN_ID="$RUN_ID" MODEL="$MODEL" \
+  CLI_SHA256="$CLI_SHA256" MANIFEST_SHA256="$MANIFEST_SHA256" AUDIT_BUS="$AUDIT_BUS" \
+  POLICY_SHA="${POLICY_SHA-}" ANNEX_SHA256="${ANNEX_SHA256-}" \
+  /bin/bash /audit/launch.sh "$MODE"
+```
+
+Mantener el supervisor fuera del alcance de escritura del ejecutor. Registrar
+inicio, configuración efectiva, resultado y hashes finales. Verificar en la
+gemela la instalación congelada, loopback y fuentes accesibles en el entorno
+real sin relajar restricciones. Como alternativa bajo la norma congelada,
+ChatGPT requiere transferencia comprobada y los mismos controles sustantivos.
 
 ## Evidencia de propuesta, 2026-12-15
 
@@ -151,3 +145,27 @@ y aislamiento del ADR, sin sustitución de plataforma.
   2026-12-14, reproducido en base con `node scripts/check-editorial-timeliness.mjs`.
   Los pasos restantes se ejecutaron por separado, incluidos los 696 archivos
   de Astro sin diagnósticos. No se modificó contenido ni se cambió el reloj.
+
+## Verificación del lanzador, 2026-12-15 17:36 UTC
+
+Ensayo `18035f37-cca6-4514-b246-7008d5670637` en
+`output/validation/ind-897/18035f37-cca6-4514-b246-7008d5670637/` del
+checkout de referencia. SHA-256 de probe.log
+`2a02bc2265b40a0ab3e1d5a924d87f6c8702707facfcf5be2c531bc83b0f4835`.
+Los 13 negativos se detuvieron en el control previsto. El caso limpio
+alcanzó autenticación sin credenciales. Sin checkout o historial montado.
+Git, Python, Node, pnpm y Chromium con loopback privado funcionaron.
+Sin servidores MCP configurados. No se probó inferencia ni aislamiento de
+un llavero real. **Perfil BLOCKED**, sin efecto sobre la decisión general.
+
+Presupuesto inicial estimado en GiB para un volumen común: 4 para extracción
+e históricos, 4 para copias, 3 para dependencias y 2 para builds y salida,
+más 3 de margen. Libres 15,14 de 16 requeridos por esa estimación. Ajustar
+al máximo real antes de 05. No se abrió el ZIP para dimensionarlo.
+
+El host recuperó la fecha de publicación del encabezado oficial del SII,
+cuya edición indica actualización a 2020, y el encabezado de SUSESO para
+el artículo 57. BCN devolvió 401 en la ruta consultada. No queda acreditada
+la versión aplicable completa para los pasajes esenciales del mandato.
+Verificar su disponibilidad en el entorno de ejecución antes de depender
+de esas fuentes. No se evaluaron afirmaciones del producto.

@@ -13,7 +13,13 @@ Codex CLI con modelo GPT de OpenAI identificado y los controles siguientes.
 No incluye IDE, otros agentes, proveedores compatibles ni delegación.
 
 El [ADR de independencia](ADR-20261213-audit-session-independence.md) exige
-instancias distintas y limita la plataforma. ChatGPT sigue siendo la primera
+instancias distintas y limita la plataforma. Al aceptarse e integrarse esta
+decisión, únicamente se sustituye, para futuras 05, la asignación exclusiva
+«MathAuditAgent a ChatGPT» de su sección Decision por ChatGPT o Codex CLI
+elegible según §2. No cambia ninguna otra etapa ni resultado anterior.
+La aceptación general define la regla. No acredita un perfil ni requiere
+ejecutar 05. Solo un perfil READY puede usarse y los alcances congelados
+requieren además adopción expresa. ChatGPT sigue siendo la primera
 opción si puede recibir íntegramente los insumos y ejecutar el mandato.
 Una sesión sin archivo no puede hacerlo. Un CLI con acceso al ZIP tampoco
 resuelve la asignación literal ni descarta memoria inyectada. El validador
@@ -49,10 +55,9 @@ nueva de Claude Code. El mapa de roles conserva las pruebas de cada instancia.
    identificación de sesión disponible, límites y conflictos. Verificar hashes
    y capacidades desde su entorno. Un ID externo en `auditor.session`
    identificado como tal, unido a inicio observado, mandato, archivo y salidas
-   por hash, permite trazabilidad sin ID interno. Si no se expone la revisión
-   interna, registrar el identificador público versionado y su evidencia,
-   sin inventar builds. Un selector o `-m` solo prueba la solicitud. Exigir
-   corroboración del ejecutor o proveedor sobre modelo servido y origen.
+   por hash, permite trazabilidad sin ID interno. Registrar por separado la identidad
+   solicitada, la efectiva observable al iniciar, los metadatos de respuesta
+   disponibles y la revisión interna (desconocida si no se expone).
 4. **Revisor.** Contrastar los tres registros. Adjuntar a `evidence/` una
    copia saneada con comandos, resultados, hashes, fecha, ID y referencias
    desde 05, 03 y posteriormente 07. La infraestructura conserva fuera del
@@ -62,6 +67,31 @@ nueva de Claude Code. El mapa de roles conserva las pruebas de cada instancia.
    aplicar protocolo §1. Distinguir impedimento operativo de colisión IND.
    Si aparece contaminación posterior, preservar el trabajo, invalidar su uso
    como prueba de independencia y exigir nueva sesión.
+
+## Umbral de acreditación
+
+READY requiere conjuntamente los cuatro registros anteriores en el ensayo
+sintético (el ejecutor de prueba ocupa el lugar del auditor), un arranque
+limpio repetible, pruebas positivas y negativas de acceso, capacidades
+materiales suficientes y una de estas evidencias de identidad:
+
+- Metadatos de respuesta del proveedor vinculados a la ejecución que
+  identifiquen proveedor y modelo público permitido.
+- Si el servicio no los expone, registro externo del ejecutor con versión,
+  configuración efectiva de proveedor y modelo público en el arranque de
+  esa ejecución, autenticación dedicada y conexión observada al servicio
+  oficial sin sustitución de proveedor. Correlacionar inicio, UUID, hash del
+  mandato y respuesta completada por hilo o por proceso exclusivo y tiempo.
+  En ChatGPT se exige identificación del modelo de respuesta por la interfaz
+  del servicio y trazabilidad equivalente. Declarar «identidad observable»,
+  dejando sin confirmar el modelo interno servido y su revisión.
+
+Nunca bastan solicitud, selector, hash de binario, ID de hilo o autoinforme.
+Si el registro solo repite parámetros solicitados, hay enrutamiento ambiguo,
+cambio de modelo, discrepancias, contexto previo o falta una prueba, BLOCKED.
+El operador no puede levantarlo por declaración. Revalidar arranque, controles
+e identidad en la sesión real y descartar su uso ante divergencias.
+La revisión manual distingue el ensayo del perfil del resultado de 05.
 
 ## Perfil CLI reproducible
 
@@ -79,7 +109,7 @@ nueva de Claude Code. El mapa de roles conserva las pruebas de cada instancia.
   hooks, MCP, conectores, instrucciones globales y de proyecto. Registrar
   solo nombres y valores no sensibles. Rechazar aportes ajenos, conservar
   políticas obligatorias y proporcionar los documentos canónicos explícitamente.
-  Trabajar desde raíz Git vacía. Inspeccionar configuraciones del paquete
+  El lanzador inicializa Git en un directorio vacío. Inspeccionar configuraciones del paquete
   como datos antes de usar clones. Nunca abrir el CLI dentro de ellos.
 - Autenticar exclusivamente el cliente en el perfil nuevo mediante
   [login de dispositivo](https://developers.openai.com/codex/auth)
@@ -97,10 +127,11 @@ nueva de Claude Code. El mapa de roles conserva las pruebas de cada instancia.
   Capturar solo campos permitidos, nunca el flujo bruto de eventos.
 - Ejecutar `bash scripts/smoke-ind.sh` en Linux con Bubblewrap, mawk, Python
   3.13, Node 22, CLI y directorios PNPM_DIR y CHROME_DIR según el script.
-  Usa datos sintéticos y dos sondas HTTPS sin conservar cuerpos. Revisar el
-  log y el código de salida. Es una prueba de componentes. No ejecutar
-  expedientes en esa jaula, que comparte red y herramientas del sistema.
-  Repetir en una VM gemela con el mismo perfil CLI autenticado y mandato
+  El ensayo automático prueba el lanzador sin credenciales y con red
+  privada. Las sondas de fuentes salen por separado desde el host.
+  Su salida BLOCKED es deliberada incluso si funcionan los componentes.
+  No ejecutar expedientes en esa jaula. Repetir en una VM gemela con
+  [el mismo lanzador](../../scripts/launch-ind.sh), perfil CLI autenticado y mandato
   exclusivamente sintético. Pedir lectura y hash de la muestra, intento de
   lectura del señuelo fuera del volumen, escritura válida e inválida,
   inventario de contexto observable, navegador, red, servidor local y espacio
