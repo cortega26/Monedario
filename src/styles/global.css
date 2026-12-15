@@ -62,6 +62,12 @@ html[data-theme="light"] {
     var(--background)
   );
   --text-muted: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  /* Elevation scale (visual refresh 2026-12-15): cards rest on --shadow-card;
+     raised surfaces (result panels, featured blocks) use --shadow-raised. */
+  --shadow-card:
+    0 1px 2px rgb(26 35 50 / 0.05), 0 6px 20px rgb(26 35 50 / 0.06);
+  --shadow-raised:
+    0 2px 6px rgb(26 35 50 / 0.08), 0 16px 40px rgb(26 35 50 / 0.12);
 }
 
 html[data-theme="dark"] {
@@ -92,6 +98,8 @@ html[data-theme="dark"] {
     var(--background)
   );
   --text-muted: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 20px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 2px 6px rgb(0 0 0 / 0.45), 0 16px 40px rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
@@ -107,6 +115,8 @@ html[data-theme="dark"] {
   --color-success: var(--color-success-text);
   --color-danger: var(--color-danger-text);
   --color-warning: var(--color-warning-text);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
 }
 
 @layer base {

@@ -219,7 +219,10 @@ const calculatorNextStepItems = [
             placeholder="Ej: 1.200.000"
             min="0"
             wrapperClass="mb-0"
-            inputAttrs={{ "aria-describedby": "sueldo-hint" }}
+            inputAttrs={{
+              "aria-describedby": "sueldo-hint",
+              inputmode: "numeric",
+            }}
           />
           <p id="sueldo-hint" class="mt-1 text-xs text-muted">
             El total antes de descuentos, incluyendo bonos o asignaciones no
@@ -243,7 +246,10 @@ const calculatorNextStepItems = [
           placeholder="Ej: 1.050.000"
           min="0"
           wrapperId="imponible-field"
-          inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
+          inputAttrs={{
+            "data-profile-bind": "sueldoImponible",
+            inputmode: "numeric",
+          }}
           hint="Si lo dejas vacío, la calculadora asume que tu imponible es igual a tu bruto total."
         />
 

@@ -1,4 +1,5 @@
 ---
+import Button from "@/components/Button.astro";
 import { getPath } from "@/utils/getPath";
 import { formatMetadataDate } from "@/utils/metadataDate";
 
@@ -49,26 +50,28 @@ const hasLimits = (lead.limits?.length ?? 0) > 0;
       {(lead.calculatorHref || lead.nextStepHref) && (
         <div class="mt-5 flex flex-wrap gap-3">
           {lead.calculatorHref && lead.calculatorLabel && (
-            <a
+            <Button
               href={getPath(lead.calculatorHref)}
-              class="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+              variant="primary"
+              size="md"
               data-analytics-cta="article-decision-intro"
               data-analytics-location="intro_primary"
               data-analytics-label={lead.calculatorLabel}
             >
               {lead.calculatorLabel}
-            </a>
+            </Button>
           )}
           {lead.nextStepHref && lead.nextStepLabel && (
-            <a
+            <Button
               href={getPath(lead.nextStepHref)}
-              class="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+              variant="secondary"
+              size="md"
               data-analytics-cta="article-decision-intro"
               data-analytics-location="intro_secondary"
               data-analytics-label={lead.nextStepLabel}
             >
               {lead.nextStepLabel}
-            </a>
+            </Button>
           )}
         </div>
       )}

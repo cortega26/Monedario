@@ -1,4 +1,5 @@
 ---
+import Button from "@/components/Button.astro";
 import { getPath } from "@/utils/getPath";
 import type { CalculatorPortfolioEntry } from "@/config/calculatorPortfolio";
 import IconMoneybag from "@/assets/icons/IconMoneybag.svg";
@@ -44,7 +45,7 @@ const { calc, familyId, tagClass, showAlternative = true } = Astro.props;
 const CalcIcon = iconMap[calc.icon];
 ---
 
-<article class="rounded-xl border border-border bg-background p-5 transition-colors duration-150 hover:border-accent hover:bg-accent/5">
+<article class="rounded-xl border border-border bg-background p-5 shadow-card transition-colors duration-150 hover:border-accent hover:bg-accent/5">
   <div class="flex items-start justify-between gap-3">
     {CalcIcon ? (
       <CalcIcon class="size-7 shrink-0 text-foreground" aria-hidden="true" />
@@ -96,14 +97,15 @@ const CalcIcon = iconMap[calc.icon];
   )}
 
   <div class="mt-5">
-    <a
+    <Button
       href={getPath(calc.href)}
-      class="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+      variant="primary"
+      size="sm"
       data-analytics-cta="calculator-index"
       data-analytics-label={calc.title}
       data-analytics-location={`calculator_family_${familyId}_button`}
     >
       Usar calculadora →
-    </a>
+    </Button>
   </div>
 </article>

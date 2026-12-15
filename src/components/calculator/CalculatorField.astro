@@ -21,6 +21,12 @@ interface Props {
   inputAttrs?: Record<string, string>;
   /** Extra classes appended to the input (e.g. text-lg for prominent fields). */
   inputClass?: string;
+  /** Adornment shown inside the input, left (e.g. "$"). Decorative. */
+  prefix?: string;
+  /** Adornment shown inside the input, right (e.g. "%", "UF"). Decorative. */
+  suffix?: string;
+  /** Error message under the field; sets aria-invalid + role="alert". */
+  error?: string;
   [key: string]: unknown;
 }
 
@@ -41,11 +47,25 @@ const {
   wrapperId,
   inputAttrs,
   inputClass,
+  prefix,
+  suffix,
+  error,
   ...rest
 } = Astro.props;
 
 const hasSlot = Astro.slots.has("default");
 const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
+const errorId = error ? `${id}-error` : undefined;
+// Merge hint/error ids with any consumer-provided aria-describedby so the
+// anchor test (aria-describedby resolves to a visible hint) keeps passing.
+const describedBy =
+  [hintId, errorId, inputAttrs?.["aria-describedby"]]
+    .filter(Boolean)
+    .join(" ") || undefined;
+const inputAttrsRest = { ...(inputAttrs ?? {}) };
+delete inputAttrsRest["aria-describedby"];
+const adornmentClass =
+  "pointer-events-none absolute inset-y-0 flex items-center text-secondary select-none";
 ---
 
 <div id={wrapperId} class:list={[wrapperClass ?? "mb-4", extraClass]} {...rest}>
@@ -55,9 +75,59 @@ const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
     class="mb-1 block text-sm font-medium text-secondary"
   >
     {label}
+    {required && (
+      <span aria-hidden="true" class="text-danger">
+        {" "}
+        *
+      </span>
+    )}
   </label>
   {hasSlot ? (
     <slot />
+  ) : prefix || suffix ? (
+    <div class="relative">
+      {prefix && (
+        <span class:list={[adornmentClass, "left-3"]} aria-hidden="true">
+          {prefix}
+        </span>
+      )}
+      <input
+        type={
+          type as
+            | "text"
+            | "number"
+            | "email"
+            | "tel"
+            | "url"
+            | "password"
+            | "search"
+            | "date"
+            | "time"
+        }
+        id={id}
+        placeholder={placeholder}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        class:list={[
+          "min-h-11 w-full rounded-lg border border-border bg-background py-2 text-base text-foreground focus:border-accent focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-accent focus-visible:outline-offset-2",
+          prefix ? "pl-10" : "px-3",
+          suffix ? "pr-10" : "pr-3",
+          error && "border-danger",
+          inputClass,
+        ]}
+        {...inputAttrsRest}
+      />
+      {suffix && (
+        <span class:list={[adornmentClass, "right-3"]} aria-hidden="true">
+          {suffix}
+        </span>
+      )}
+    </div>
   ) : (
     <input
       type={
@@ -79,17 +149,24 @@ const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
       step={step}
       value={value}
       required={required}
-      aria-describedby={hintId}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
       class:list={[
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none",
+        "min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2 text-base text-foreground focus:border-accent focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-accent focus-visible:outline-offset-2",
+        error && "border-danger",
         inputClass,
       ]}
-      {...(inputAttrs ?? {})}
+      {...inputAttrsRest}
     />
   )}
   {hint && (
     <p id={hintId} class="mt-1 text-xs text-muted">
       {hint}
+    </p>
+  )}
+  {error && (
+    <p id={errorId} role="alert" class="mt-1 text-xs font-medium text-danger">
+      {error}
     </p>
   )}
 </div>
