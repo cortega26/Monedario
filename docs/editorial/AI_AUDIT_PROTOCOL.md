@@ -12,7 +12,7 @@ Base: `docs/adr/ADR-20260929-ai-independent-audit-protocol.md`,
 ## 1. Independencia (separación de funciones)
 
 - Quien redactó o implementó la pieza no puede auditarla. Redacción,
-  MathAuditAgent (ChatGPT) y ComplianceAgent (Claude Code) requieren tres
+  MathAuditAgent (plataforma habilitada por el pipeline §2) y ComplianceAgent (Claude Code) requieren tres
   instancias distintas, según `context/EDITORIAL_AI_PIPELINE.md` §2.
 - Cada auditor inicia una sesión nueva sin acceso al historial, al estado
   conversacional ni al razonamiento previo del redactor. Recibe solo los
@@ -27,6 +27,22 @@ Base: `docs/adr/ADR-20260929-ai-independent-audit-protocol.md`,
 - Registrar rol, familia, modelo y versión, sesión, SHA y método en los
   artefactos del §3 y referenciarlos desde el mapa de roles del paquete
   de publicación. El auditor registra hallazgos sin modificar el producto.
+
+### Acreditación previa de 05
+
+Conservar en `evidence/` de un alcance nuevo el ID externo de ejecución,
+plataforma, proveedor, modelo y versión observables, fecha, SHA, inventario
+con hashes, mandato, controles de acceso y evidencia de lanzamiento vinculada
+al informe. Identificar los datos no expuestos y el respaldo alternativo
+según el [procedimiento IND](../adr/ADR-20261215-ind-stage05.md).
+La declaración del auditor o del operador por sí sola es insuficiente.
+
+Si no se inició la auditoría, registrar `preflightStatus: BLOCKED`, causa IND,
+evidencia y siguiente acción en el registro de preflight de `evidence/`.
+Aplicar Bucket B del pipeline §9 y su triaje cuando corresponda.
+No emitir 05 ni resultado técnico. Si ya existe una plantilla pendiente
+conservar `verdict: null`. No trasladar esta salida a una auditoría iniciada
+para omitir defectos o el veredicto exigido por R6.
 
 ## 2. Reglas anti-alucinación (R1–R8)
 

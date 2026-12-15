@@ -1,6 +1,6 @@
 # Editorial AI Pipeline (Quality-First, Canonical)
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 Status: Active (mixed enforcement: scripts + manual review)
 
 Authority order:
@@ -32,11 +32,13 @@ Authority order:
 | Research | `ResearchAgent` | ChatGPT | Fact-gathering; no prose |
 | Outline | `OutlineAgent` | Claude | Structure + voice planning |
 | Draft | `DraftAgent` | Claude | Primary writing |
-| Math audit | `MathAuditAgent` | ChatGPT | Adversarial — find errors |
+| Math audit | `MathAuditAgent` | ChatGPT or eligible Codex CLI (§2) | Adversarial — find errors |
 | Compliance (Chile) | `ComplianceAgent` | Claude Code (fresh session) | Adversarial — find defects |
 | Final proofreading | `CopyEditAgent` | Claude | Prose refinement |
 | SEO structural pass | `SEOStructureAgent` | Claude | Metadata + structure pass |
 | Final publication decision | `HumanEditor` | Human | Sign-off gate |
+
+Stage 05 eligibility: ChatGPT remains assigned. Only after owner acceptance and integration of [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md), an isolated OpenAI GPT run in Codex CLI meeting that decision may also perform 05. No other client is implied. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
 
 Hard rules:
 
@@ -224,7 +226,7 @@ For remediation runs, also provide: `05-math-audit.md`
 
 ---
 
-### Stage 05 — `MathAuditAgent` (ChatGPT — adversarial)
+### Stage 05 — `MathAuditAgent` (§2 — adversarial)
 
 **Input files to provide:** `04-draft.md` and `02-research.md`
 
@@ -247,7 +249,7 @@ For remediation runs, also provide: `05-math-audit.md`
 >
 > Output: produce `05-math-audit.md` with:
 > - Status line: `Status: DRAFT — pending ComplianceAgent review`
-> - Role line: `Role: MathAuditAgent (ChatGPT — adversarial)`
+> - Role line: `Role: MathAuditAgent (<actual platform> — adversarial)` per §2
 > - Audit table: Claim | Source in 02-research | Status (VERIFIED / TODO:SOURCE / ERROR) | Notes
 > - Summary: total claims audited, VERIFIED count, TODO:SOURCE count, ERROR count
 > - Verdict (mandatory, one of):
@@ -329,7 +331,7 @@ When you encounter a blocked artifact, classify each defect or open item into ex
 | Bucket | Owner | Examples |
 |---|---|---|
 | **A — Human-only** | Human editor | Resolving `TODO:SOURCE` items (requires live SII/TGR verification); signing off `07-publish-packet.md` gates; authorising publication. No agent may perform these actions. |
-| **B — Fresh-session re-audit** | ChatGPT (MathAuditAgent) + Claude Code fresh session (ComplianceAgent) | SoD defects where draft agent = audit agent; arithmetic errors requiring independent recalculation; compliance defects in `06-compliance.md` that require a clean re-audit. |
+| **B — Fresh-session re-audit** | Eligible §2 platform (MathAuditAgent) + Claude Code fresh session (ComplianceAgent) | SoD defects where draft agent = audit agent; arithmetic errors requiring independent recalculation; compliance defects in `06-compliance.md` that require a clean re-audit. |
 | **C — This session** | Current Claude Code session | Missing artifact files (create scaffold); malformed frontmatter; build errors; structural lint failures; missing cut-off date header in draft. |
 
 **Hard rule:** An agent in this session must never resolve Bucket A items or mark gates in `07-publish-packet.md`. Attempting to do so violates `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` and `AGENTS.md` Rule 2.8.
@@ -385,7 +387,7 @@ When Bucket B items exist (SoD defect or arithmetic error requiring re-audit):
 
 1. Inform the human that a fresh-session re-audit is required.
 2. Provide the exact steps:
-   - For MathAuditAgent: start a new ChatGPT session under §2, paste Stage 05 playbook from §8 of this file, provide `04-draft.md` and `02-research.md`.
+   - For MathAuditAgent: start a new eligible session under §2, paste Stage 05 playbook from §8 of this file, provide `04-draft.md` and `02-research.md`.
    - For ComplianceAgent: open a **new** Claude Code terminal session, paste Stage 06 playbook from §8 of this file, read the four input files listed there.
 3. The re-audit output replaces `05-math-audit.md` and/or `06-compliance.md` in the artifact folder.
 4. After re-audit, re-run the blocked pipeline protocol from §9.3 step 1.
