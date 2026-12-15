@@ -21,14 +21,14 @@
     "dolar": "2026-12-15"
   },
   "lastUpdated": "2026-12-15",
-  "capturedAt": "2026-12-15T10:15:29.214Z",
-  "source": "mindicador.cl/api",
+  "capturedAt": "2026-12-15T14:15:15.963Z",
+  "source": "snapshot.carry-forward",
   "provenance": {
     "utm": {
       "primarySource": "BCCh",
       "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M",
       "status": "primary",
-      "verifiedAt": "2026-12-15T10:15:29.214Z"
+      "verifiedAt": "2026-12-15T14:15:15.963Z"
     },
     "uta": {
       "status": "primary",
