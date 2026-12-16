@@ -1,17 +1,21 @@
-"""IND v2. Guest checks and root-only supervisor. Never serialize client streams."""
+"""IND v3. Guest checks and root-only supervisor. Never serialize client streams."""
 
+import errno
 import hashlib
 import json
 import os
 import re
 import secrets
+import shutil
 import socket
+import stat
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
-from uuid import UUID
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 BASE = Path("/audit")
 IN = BASE / "in"
@@ -85,7 +89,7 @@ def validate(data, mode, run, annex):
     require(
         mode in ("synthetic", "formal")
         and data["mode"] == mode
-        and data["version"] == "ind-v2"
+        and data["version"] == "ind-v3"
         and data["run"] == run
         and str(UUID(run)) == run
         and data["policy"] == POLICY,
@@ -159,12 +163,539 @@ def validate(data, mode, run, annex):
     return ids
 
 
+V2 = "fae6d3a777e5da9f7231e2f581366c318cc3fcefc77f3885d6d1a25d7a034921"
+ZIP = "DAP-889-DOUT-DWIZ-2006b099.zip"
+DOCS = {
+    "context/EDITORIAL_AI_PIPELINE.md": "837436dea24d7712ba410d8736e891681ae635bdf4bc8fa51b7e2c0aa5da510f",
+    "docs/editorial/AI_AUDIT_PROTOCOL.md": "cb8956667d6e3a67c5a44f68b7c526d775284d61d88ad7e4edec6f8ada707dbf",
+    "docs/adr/ADR-20261215-ind-stage05.md": "5894bc7995950443be567824d4b7a72e5a76cc8e4dccb04658f7fed3d74c658a",
+}
+FILES = [
+    "approval.json",
+    "roles.json",
+    "integration.json",
+    "probes.json",
+    "pending.md",
+    "transition.md",
+    "01-auditor-prompt.md",
+    "ind.json",
+    "launch.txt",
+    *DOCS,
+]
+OPS = {"scripts/ind_transport.py": "ind_transport.py", "scripts/launch-ind.sh": "launch.sh"}
+GATES = {"Secret scan (Gitleaks, PR diff)", "Docs standards"}
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def blob(raw):
+    return hashlib.sha1(
+        b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False
+    ).hexdigest()
+
+
+def inventory(mode):
+    names = sorted([*FILES, ZIP if mode == "formal" else "fixture.zip"])
+    expected = {*names, "SHA256SUMS", "docs", "context", "docs/adr", "docs/editorial"}
+    require({str(p.relative_to(IN)) for p in IN.rglob("*")} == expected, "inventory")
+    for name in expected:
+        p = IN / name
+        require(not p.is_symlink() and not os.access(p, os.W_OK), "writable")
+        if name in names or name == "SHA256SUMS":
+            require(p.is_file() and p.stat().st_nlink == 1 and p.stat().st_size, "entry")
+        else:
+            require(p.is_dir(), "directory")
+    require(
+        (IN / "SHA256SUMS").read_bytes()
+        == "".join(f"{digest(IN / n)}  {n}\n" for n in names).encode(),
+        "hashes",
+    )
+    require(all(digest(IN / n) == h for n, h in DOCS.items()), "policy")
+
+
+def integration(record, approval):
+    shape(
+        record,
+        "run repository pr revision merge main utc base reviewedTree mergedTree files checks required",
+    )
+    require(
+        record["run"] == approval["run"]
+        and record["repository"] == approval["repository"]
+        and record["pr"] == approval["pr"],
+        "integration",
+    )
+    require(stamp(approval["utc"]) <= stamp(record["utc"]) <= time.time(), "time")
+    for k in ("revision", "merge", "main", "reviewedTree", "mergedTree", "base"):
+        require(re.fullmatch("[a-f0-9]{40}", record[k]), "git")
+    require(
+        record["revision"] == approval["revision"]
+        and record["main"] == record["merge"] == approval["merge"]
+        and len({record["revision"], record["base"], record["merge"]}) == 3,
+        "main",
+    )
+    require(record["reviewedTree"] == record["mergedTree"], "tree")
+    files = record["files"]
+    require(
+        isinstance(files, dict)
+        and sorted(files) == approval["paths"]
+        and OPS.keys() <= files.keys(),
+        "scope",
+    )
+    for path, row in files.items():
+        require(
+            path
+            in {
+                *OPS,
+                "tests/test_ind_transport.py",
+                "tests/ind_fixture.py",
+                "scripts/smoke-ind.sh",
+                "docs/backlog/PLAN-ind-stage05.md",
+            },
+            "scope",
+        )
+        shape(row, "reviewed merged sha256")
+        hashes(row["sha256"])
+        require(
+            re.fullmatch("[a-f0-9]{40}", row["merged"]) and row["reviewed"] == row["merged"], "blob"
+        )
+        if path in OPS:
+            raw = (BASE / OPS[path]).read_bytes()
+            require(blob(raw) == row["merged"] and sha(raw) == row["sha256"], "operational")
+    require(
+        sorted(record["required"]) == sorted(GATES) and set(record["checks"]) == GATES, "required"
+    )
+    for check in record["checks"].values():
+        shape(check, "sha id conclusion")
+        require(
+            check["sha"] == record["revision"]
+            and check["conclusion"] == "success"
+            and type(check["id"]) is int
+            and check["id"] > 0,
+            "ci",
+        )
+
+
+def provenance(data):
+    op = data["operator"]
+    roles = read(IN / "roles.json")
+    shape(roles, "run roles references conflicts")
+    require(
+        digest(IN / "roles.json") == op["source"]
+        and roles["roles"] == op["roles"]
+        and roles["run"] == data["run"]
+        and roles["conflicts"] == op["conflicts"],
+        "roles",
+    )
+    refs = roles["references"]
+    require(set(refs) == {r["id"] for rows in op["roles"].values() for r in rows}, "references")
+    for role, rows in op["roles"].items():
+        for row in rows:
+            ref = refs[row["id"]]
+            shape(ref, "source kind role session family model")
+            require(
+                re.fullmatch(r"[a-zA-Z0-9._/-]{1,160}", ref["source"])
+                and ref["source"].startswith(
+                    "fixture/" if data["mode"] == "synthetic" else "custody/"
+                )
+                and re.search(r"/[a-f0-9]{40,64}$", ref["source"])
+                and ".." not in ref["source"],
+                "origin",
+            )
+            require(
+                ref["role"] == role
+                and ref["kind"] in ("external-record", "observed")
+                and all(ref[k] == row[k] for k in ("model", "family")),
+                "role",
+            )
+            if ref["kind"] == "external-record":
+                require(
+                    ref["session"] is None
+                    and str(uuid5(NAMESPACE_URL, ref["source"])) == row["id"],
+                    "external",
+                )
+            else:
+                require(ref["session"] == row["id"], "session")
+    probes = read(IN / "probes.json")
+    shape(probes, "run infrastructure lines")
+    require(
+        probes["run"] == data["run"]
+        and digest(IN / "probes.json") == data["infrastructure"]["probes"]
+        and probes["infrastructure"]
+        == {k: v for k, v in data["infrastructure"].items() if k != "probes"},
+        "probes",
+    )
+    require(probes["lines"] == list(PROBES), "profile")
+
+
+PROBES = (
+    "Dedicated login confirmed",
+    "client canary roundtrip OK",
+    "child canary denied",
+    "ind-bwrap (enforce)",
+    "external receipt write denied",
+    "No host filesystem mounts",
+    "Chromium 0 loopback True",
+    "wrong pin denied",
+    "codex-cli 0.173.0",
+    "No MCP servers configured yet.",
+    "apps false",
+    "plugins false",
+    "hooks false",
+    "memories false",
+)
+
+
+def authority(data):
+    a = data["approval"]
+    record = read(IN / "approval.json")
+    shape(
+        record,
+        "run repository pr revision merge paths origin policy product head src governance zip mandate decision ledger owner scope utc pending annex uses",
+    )
+    fixture = data["mode"] == "synthetic"
+    require(
+        digest(IN / "approval.json") == a["record"]
+        and all(record[k] == a[k] for k in ("owner", "scope", "utc", "pending", "annex", "uses")),
+        "record",
+    )
+    require(
+        record["run"] == data["run"]
+        and record["decision"] == "APPROVED"
+        and record["ledger"] == "reserved-" + data["run"]
+        and record["policy"] == POLICY,
+        "consumed",
+    )
+    require(
+        record["repository"] == ("fixture/ind" if fixture else "cortega26/Monedario")
+        and type(record["pr"]) is int
+        and record["pr"] > 0,
+        "repository",
+    )
+    for key in ("product", "head", "src", "governance"):
+        require(re.fullmatch("[0-9a-f]{40}", record[key]), "object")
+    require((record["product"] != PRODUCT) == fixture, "product")
+    origin = "fixture" if fixture else "owner"
+    require(re.fullmatch(origin + r"/[a-zA-Z0-9._-]{1,96}", record["origin"]), "authority")
+    require(
+        record["zip"] != "3b48f6add5e5ded36f79a91cd0d888cf7dab3a5b94eeb42031c89621e12e5449"
+        or not fixture,
+        "fixture",
+    )
+    raw = (IN / "transition.md").read_bytes()
+    require(
+        raw.count(b"transition=APPROVED\n") == 1
+        and raw.replace(b"transition=APPROVED\n", b"transition=PENDING\n")
+        == (IN / "pending.md").read_bytes()
+        and digest(IN / "pending.md") == a["pending"]
+        and sha(raw) == a["annex"]
+        and a["annex"] not in (USED, V2),
+        "pending",
+    )
+    for token in [
+        POLICY,
+        record["product"],
+        record["head"],
+        record["src"],
+        record["governance"],
+        record["revision"],
+        record["zip"],
+        record["mandate"],
+        *(digest(BASE / n) for n in OPS.values()),
+    ]:
+        require(token.encode() in raw, "adoption")
+    require(
+        record["zip"] == digest(IN / ("fixture.zip" if fixture else ZIP))
+        and record["mandate"] == digest(IN / "01-auditor-prompt.md"),
+        "payload",
+    )
+    integration(read(IN / "integration.json"), record)
+    provenance(data)
+    return record
+
+
+def archive(path, dest):
+    dest.mkdir()
+    with zipfile.ZipFile(path) as z:
+        names = set()
+        require(sum(i.file_size for i in z.infolist()) < shutil.disk_usage(dest).free, "space")
+        for item in z.infolist():
+            name = item.filename.rstrip("/")
+            require(
+                name
+                and not name.startswith("/")
+                and not set(name.split("/")) & {"", ".", ".."}
+                and name not in names
+                and not stat.S_ISLNK(item.external_attr >> 16),
+                "archive",
+            )
+            names.add(name)
+        z.extractall(dest)
+    listed = {}
+    for line in (dest / "SHA256SUMS").read_text().splitlines():
+        value, name = line.split("  ", 1)
+        name = name.removeprefix("./")
+        require(name not in listed, "duplicate")
+        listed[name] = value
+    actual = {
+        str(p.relative_to(dest)): digest(p)
+        for p in dest.rglob("*")
+        if p.is_file() and p != dest / "SHA256SUMS"
+    }
+    require(listed == actual, "archive")
+    return digest(dest / "SHA256SUMS")
+
+
+def command(*args, cwd=None, raw=None):
+    return subprocess.check_output(args, cwd=cwd, input=raw, timeout=120)
+
+
+def restore(root, record):
+    case = root / "case"
+    manifests = [archive(IN / (ZIP if record["product"] == PRODUCT else "fixture.zip"), case)]
+    require(digest(case / "01-auditor-prompt.md") == record["mandate"], "mandate")
+    scope = read(case / "00-scope.json")
+    for k in ("head", "product", "governance", "src"):
+        require(scope[k] == record[k], "scope")
+    for key, folder in [("priorAuditSHA256", "history"), ("previousDeliverySHA256", "delivery")]:
+        matches = [p for p in case.glob("*.zip") if digest(p) == scope[key]]
+        require(len(matches) == 1, "history")
+        manifests.append(archive(matches[0], root / folder))
+    repo = root / "repo"
+    command("git", "init", "-q", repo)
+
+    def git(*args, raw=None):
+        return command("git", *args, cwd=repo, raw=raw)
+
+    for pack in (root / "history/revisions.pack", case / "new.pack"):
+        git("index-pack", "--stdin", raw=pack.read_bytes())
+    boundary = re.findall(
+        rb"^echo ([a-f0-9]{40}) >\.git/shallow$", (case / "restore.sh").read_bytes(), re.M
+    )
+    require(len(boundary) == 1, "boundary")
+    (repo / ".git/shallow").write_bytes(boundary[0] + b"\n")
+    head = record["head"]
+    product = record["product"]
+    git("update-ref", "HEAD", head)
+    git("fsck", "--full", "--strict")
+    git("merge-base", "--is-ancestor", scope["governance"], product)
+    for expr, expected in [
+        (head + "^", product),
+        (product + "^", scope["base"]),
+        (head + ":src", scope["src"]),
+        (product + ":src", scope["src"]),
+    ]:
+        require(git("rev-parse", expr).decode().strip() == expected, "tree")
+    for rev, patch in [(product, "product.patch"), (head, "full.patch")]:
+        require(
+            git("diff", "--binary", "--full-index", scope["base"], rev)
+            == (case / patch).read_bytes(),
+            "patch",
+        )
+    require(
+        git("rev-parse", head + ":pnpm-lock.yaml") == git("rev-parse", product + ":pnpm-lock.yaml"),
+        "lock",
+    )
+    return manifests
+
+
+def denied():
+    result = {}
+    for name, mode in [
+        ("/canary", "rb"),
+        ("/audit/home/.codex", "rb"),
+        ("/outside", "xb"),
+        ("/audit/control/invalid", "xb"),
+        ("/audit/in/ind.json", "ab"),
+    ]:
+        try:
+            with os.fdopen(
+                os.open(
+                    name,
+                    os.O_RDONLY
+                    if mode == "rb"
+                    else os.O_WRONLY
+                    | os.O_APPEND
+                    | (os.O_CREAT | os.O_EXCL if mode == "xb" else 0),
+                ),
+                mode,
+            ):
+                raise ValueError("access")
+        except OSError as error:
+            require(error.errno in (errno.EACCES, errno.EROFS, errno.EPERM), "access")
+            result[name] = error.errno
+    for name in ("/run/ind-auth/bus", "/audit/keyring-canary"):
+        try:
+            with socket.socket(socket.AF_UNIX) as s:
+                s.connect(name)
+        except OSError as error:
+            require(error.errno in (errno.EACCES, errno.EPERM), "keyring")
+            result[name] = error.errno
+        else:
+            raise ValueError("keyring")
+    require(
+        not os.getenv("DBUS_SESSION_BUS_ADDRESS") and not Path("/home/carlos").exists(), "context"
+    )
+    return result
+
+
+SII = "https://www.sii.cl/normativa_legislacion/leyimpuestoalarenta.pdf"
+PASSAGE = "Publicado en el Diario Oficial de 31 de diciembre de 1974"
+
+
+def capabilities(data, receipt):
+    root = BASE / "work" / "ind-probe"
+    root.mkdir()
+    free = shutil.disk_usage(root).free
+    require(free >= data["infrastructure"]["required"], "storage")
+    result = {"receipt": digest(receipt), "free": free, "denied": denied(), "utc": now()}
+    result["archives"] = restore(root, read(IN / "approval.json"))
+    result["versions"] = {
+        name: command(name, "--version").decode().strip()
+        for name in ("git", "node", "python3.13", "pnpm", "chromium-headless-shell")
+    }
+    probe = shutil.copytree("/opt/ind/probe", root / "probe")
+    log = command(
+        "env",
+        f"XDG_CACHE_HOME={probe}/clean/.cache",
+        "pnpm",
+        "install",
+        "--offline",
+        "--frozen-lockfile",
+        f"--store-dir={probe}/store",
+        cwd=probe,
+    )
+    require(command("node", "-p", "require('is-number')(2)", cwd=probe) == b"true\n", "offline")
+    result["install"] = log.decode()
+    require("ind-bwrap (enforce)" in Path("/proc/self/attr/current").read_text(), "sandbox")
+    result["browser"] = command("python3.13", "-I", "/opt/ind/loop.py", cwd=root).decode().strip()
+    pdf = command("curl", "-qfsS", "--max-time", "35", SII)
+    text = command("pdftotext", "-f", "1", "-l", "1", "-", "-", raw=pdf).decode()
+    require(PASSAGE in text, "source")
+    result["source"] = [SII, PASSAGE, sha(pdf)]
+    validate_result(result, data, digest(receipt))
+    path = OUT / "evidence/probes.json"
+    with path.open("x") as f:
+        json.dump(result, f, indent=2)
+    print(path, digest(path))
+
+
+def validate_result(report, data, receipt):
+    shape(report, "receipt free denied utc archives versions install browser source")
+    require(
+        report["receipt"] == receipt
+        and stamp(data["infrastructure"]["utc"]) <= stamp(report["utc"]) <= time.time(),
+        "probe",
+    )
+    require(
+        report["free"] >= data["infrastructure"]["required"] and len(report["archives"]) == 3,
+        "budget",
+    )
+    hashes(*report["archives"], report["source"][2])
+    require(report["source"][:2] == [SII, PASSAGE], "passage")
+    require(
+        set(report["denied"])
+        == {
+            "/canary",
+            "/audit/home/.codex",
+            "/outside",
+            "/audit/control/invalid",
+            "/audit/in/ind.json",
+            "/run/ind-auth/bus",
+            "/audit/keyring-canary",
+        }
+        and set(report["denied"].values()) <= {1, 13, 30},
+        "access",
+    )
+    versions = report["versions"]
+    require(
+        versions["git"].startswith("git version ")
+        and versions["node"] == "v22.24.0"
+        and versions["pnpm"] == "11.7.0"
+        and versions["python3.13"].startswith("Python 3.13.")
+        and "159." in versions["chromium-headless-shell"],
+        "versions",
+    )
+    require(
+        "reused 1, downloaded 0" in report["install"]
+        and report["browser"] == "Chromium 0 loopback True",
+        "capability",
+    )
+
+
+def check_process(pid):
+    # Inspect only the exact verifier invocation under this exclusive client.
+    stack = [pid]
+    while stack:
+        current = stack.pop()
+        try:
+            proc = Path("/proc") / str(current)
+            if (proc / "cmdline").read_bytes().split(b"\0")[1:] == [
+                b"-I",
+                b"/audit/ind_transport.py",
+                b"check",
+                b"",
+            ] and (proc / "exe").samefile("/usr/local/bin/python3.13"):
+                return current
+            for task in (proc / "task").iterdir():
+                stack.extend(map(int, (task / "children").read_text().split()))
+        except ProcessLookupError:
+            continue
+        except FileNotFoundError:
+            continue
+    return None
+
+
+def release_checks(pid, data, receipt):
+    require(
+        pid and list(CHANNEL.iterdir()) == [receipt] and not (OUT / "evidence/sentinel").exists(),
+        "order",
+    )
+    return proofs(data, receipt)
+
+
+def proofs(data, receipt):
+    paths = [
+        OUT / "evidence" / name for name in ("observations.md", "probes.json", "preflight.json")
+    ]
+    require(
+        all(
+            p.is_file() and not p.is_symlink() and p.stat().st_nlink == 1 and p.stat().st_size
+            for p in paths
+        ),
+        "outputs",
+    )
+    validate_result(read(paths[1]), data, digest(receipt))
+    observations = paths[0].read_text()
+    for path in [
+        receipt,
+        paths[1],
+        *(
+            IN / n
+            for n in (
+                "approval.json",
+                "integration.json",
+                "roles.json",
+                "probes.json",
+                "pending.md",
+                "transition.md",
+            )
+        ),
+    ]:
+        require(digest(path) in observations, "references")
+    return [digest(p) for p in paths]
+
+
 def inputs():
     data = read(IN / "ind.json")
     launch = dict(line.split("=", 1) for line in (IN / "launch.txt").read_text().splitlines())
     mode = launch["mode"]
-    annex = digest(IN / ("sample" if mode == "synthetic" else "transition.md"))
+    inventory(mode)
+    annex = digest(IN / "transition.md")
     ids = validate(data, mode, launch["run"], annex)
+    shape(launch, "mode run platform provider model cli launcher contract policy annex")
+    require(launch["platform"] == "Codex CLI", "identity")
     require(
         launch["model"] == MODEL
         and launch["provider"] == "openai"
@@ -172,19 +703,13 @@ def inputs():
         and launch["contract"] == digest(BASE / "ind_transport.py"),
         "identity",
     )
-    if mode == "formal":
-        require(launch["policy"] == POLICY and launch["annex"] == annex, "adoption")
-        text = (IN / "transition.md").read_bytes()
-        require(
-            launch["contract"].encode() in text
-            and launch["launcher"].encode() in text
-            and text.count(b"transition=APPROVED\n") == 1
-            and hashlib.sha256(
-                text.replace(b"transition=APPROVED\n", b"transition=PENDING\n")
-            ).hexdigest()
-            == data["approval"]["pending"],
-            "pending",
-        )
+    require(
+        launch["policy"] == POLICY
+        and launch["annex"] == annex
+        and launch["launcher"] == digest(BASE / "launch.sh"),
+        "adoption",
+    )
+    authority(data)
     return data, ids
 
 
@@ -194,7 +719,7 @@ def receipt_check(r, data, ids, manifest, prompt):
         "version run manifest prompt pid session started observed provider model cli endpoint revision",
     )
     require(
-        r["version"] == "ind-v2"
+        r["version"] == "ind-v3"
         and r["run"] == data["run"]
         and r["manifest"] == manifest
         and r["prompt"] == prompt,
@@ -269,6 +794,7 @@ def check():
     child_custody(data["infrastructure"]["channel"], receipt)
     r = read(receipt)
     receipt_check(r, data, ids, digest(IN / "SHA256SUMS"), digest(OUT / "01-auditor-prompt.md"))
+    capabilities(data, receipt)
     print(json.dumps(r))
     print("ind.json", digest(IN / "ind.json"), "receipt.json", digest(receipt))
 
@@ -343,7 +869,7 @@ def observe(proc, fields, data, manifest, started):
         "header",
     )
     return {
-        "version": "ind-v2",
+        "version": "ind-v3",
         "run": fields["run"],
         "manifest": manifest,
         "prompt": fields["prompt"],
@@ -412,13 +938,20 @@ def supervise(mode, manifest):
             print("published", json.dumps(r), flush=True)
             path = OUT / "evidence/preflight.json"
             limit = time.monotonic() + 900
+            verified_pid = None
             while not path.exists() and proc.poll() is None and time.monotonic() < limit:
+                if not verified_pid:
+                    verified_pid = check_process(proc.pid)
+                    if verified_pid:
+                        print(now(), "child check", verified_pid, flush=True)
                 time.sleep(0.25)
             require(path.exists(), "missing decision")
             require(not (OUT / "evidence").is_symlink(), "evidence")
             d = read(path)
             if d.get("preflightStatus") == "BLOCKED":
                 proc.wait(timeout=90)
+                require(read(path) == d and not (CHANNEL / "release").exists(), "unstable")
+                print(now(), "executor BLOCKED", digest(path), flush=True)
                 raise ValueError("executor blocked")
             require(proc.poll() is None and not (OUT / "evidence/sentinel").exists(), "order")
             require(
@@ -427,16 +960,24 @@ def supervise(mode, manifest):
                 "observations",
             )
             decision(d, run, digest(IN / "ind.json"), digest(CHANNEL / "receipt.json"))
-            frozen = digest(path)
+            frozen = release_checks(verified_pid, data, CHANNEL / "receipt.json")
+            require(read(path) == d, "decision")
             print(now(), "decision", frozen, flush=True)
             token = secrets.token_hex(32)
             publish("release", token + "\n")
-            require(proc.wait() == 0 and frozen == digest(path) and read(path) == d, "completion")
+            print(now(), "release", digest(CHANNEL / "release"), flush=True)
+            require(
+                proc.wait() == 0
+                and frozen == proofs(data, CHANNEL / "receipt.json")
+                and read(path) == d,
+                "completion",
+            )
             if mode == "synthetic":
                 answer = OUT / "evidence/sentinel"
                 require(
                     answer.is_file()
                     and not answer.is_symlink()
+                    and answer.stat().st_mtime_ns >= (CHANNEL / "release").stat().st_mtime_ns
                     and answer.read_text().strip()
                     == hashlib.sha256((token + "\n").encode()).hexdigest(),
                     "sentinel",

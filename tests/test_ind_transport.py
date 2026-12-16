@@ -13,7 +13,7 @@ def fixture(run):
     ref = hashlib.sha256(b"fixture").hexdigest()
     return {
         "mode": "synthetic",
-        "version": "ind-v2",
+        "version": "ind-v3",
         "run": run,
         "policy": ind.POLICY,
         "approval": {
@@ -122,7 +122,7 @@ def test_separation(data):
 def test_receipt(data, key):
     ids = validate(data)
     r = {
-        "version": "ind-v2",
+        "version": "ind-v3",
         "run": data["run"],
         "manifest": "a" * 64,
         "prompt": "b" * 64,
@@ -201,6 +201,7 @@ def test_child_verifier(data, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(ind, "protected", lambda path: None)
     monkeypatch.setattr(ind, "child_custody", lambda pin, receipt: None)
     monkeypatch.setattr(ind, "inputs", lambda: (data, validate(data)))
+    monkeypatch.setattr(ind, "capabilities", lambda data, receipt: None)
     channel = tmp_path / "control"
     channel.mkdir()
     monkeypatch.setattr(ind, "CHANNEL", channel)
@@ -209,7 +210,7 @@ def test_child_verifier(data, tmp_path, monkeypatch, capsys):
         (tmp_path / file).write_text(file)
     session = str(uuid4())
     r = {
-        "version": "ind-v2",
+        "version": "ind-v3",
         "run": data["run"],
         "manifest": ind.digest(tmp_path / "SHA256SUMS"),
         "prompt": ind.digest(tmp_path / "01-auditor-prompt.md"),
@@ -274,3 +275,182 @@ def test_pin_requires_same_inode_and_read_only(tmp_path, monkeypatch):
     meta = tmp_path.stat()
     with pytest.raises(ValueError, match="mount"):
         ind.channel_binding(f"{meta.st_dev}:{meta.st_ino}")
+
+
+@pytest.fixture
+def package(data, tmp_path, monkeypatch):
+    import shutil
+
+    from tests import ind_fixture as fixture_builder
+
+    fixture_builder.build(tmp_path, data["run"], data["infrastructure"], list(ind.PROBES))
+    for name, local in ind.OPS.items():
+        shutil.copyfile(fixture_builder.ROOT / name, tmp_path / local)
+    monkeypatch.setattr(ind, "BASE", tmp_path)
+    monkeypatch.setattr(ind, "IN", tmp_path / "in")
+    monkeypatch.setattr(ind.os, "access", lambda p, m: False)
+    return ind.IN
+
+
+def test_complete_archive(package, tmp_path):
+    data, _ = ind.inputs()
+    assert data["mode"] == "synthetic"
+    assert len(ind.restore(tmp_path, ind.read(package / "approval.json"))) == 3
+
+
+@pytest.mark.parametrize(
+    ("file", "field", "value"),
+    [
+        ("approval", "ledger", "consumed"),
+        ("approval", "owner", "someone"),
+        ("approval", "pending", "0" * 64),
+        ("approval", "decision", "PENDING"),
+        ("integration", "merge", "0" * 40),
+        ("integration", "main", "1" * 40),
+        ("integration", "mergedTree", "2" * 40),
+        ("integration", "checks", {}),
+        ("integration", "required", []),
+        ("integration", "files", {}),
+        ("roles", "references", {}),
+        ("probes", "lines", []),
+        ("roles", "conflicts", "unknown"),
+        ("integration", "files.scripts/launch-ind.sh.merged", "a" * 40),
+        ("roles", "source", "unknown"),
+    ],
+)
+def test_underlying_records(package, file, field, value):
+    import json
+
+    from tests import ind_fixture
+
+    p = package / (file + ".json")
+    doc = ind.read(p)
+    if field == "source":
+        next(iter(doc["references"].values()))["source"] = value
+    elif field.startswith("files."):
+        doc["files"]["scripts/launch-ind.sh"]["merged"] = value
+    else:
+        doc[field] = value
+    p.write_text(json.dumps(doc))
+    meta = ind.read(package / "ind.json")
+    if file != "integration":
+        section, key = {
+            "approval": ("approval", "record"),
+            "roles": ("operator", "source"),
+            "probes": ("infrastructure", "probes"),
+        }[file]
+        meta[section][key] = ind.digest(p)
+    (package / "ind.json").write_text(json.dumps(meta))
+    ind_fixture.manifest(package)
+    with pytest.raises(ValueError):
+        ind.inputs()
+
+
+@pytest.mark.parametrize(
+    "missing", ["approval.json", "roles.json", "integration.json", "pending.md", "probes.json"]
+)
+def test_hash_without_record(package, missing):
+    ind.inputs()
+    (package / missing).unlink()
+    with pytest.raises(ValueError, match="inventory"):
+        ind.inputs()
+
+
+def test_v2_224aa0d2_projection(package):
+    from tests.ind_fixture import manifest
+
+    for name in ("approval.json", "roles.json", "integration.json", "pending.md", "probes.json"):
+        (package / name).unlink()
+    manifest(package)
+    with pytest.raises(ValueError, match="inventory"):
+        ind.inputs()
+
+
+def test_manifest_writable_pending(package, monkeypatch):
+    from tests.ind_fixture import manifest
+
+    (package / "pending.md").write_text("altered")
+    with pytest.raises(ValueError, match="hashes"):
+        ind.inputs()
+    manifest(package)
+    with pytest.raises(ValueError, match="pending"):
+        ind.inputs()
+    monkeypatch.setattr(ind.os, "access", lambda p, m: p.name == "roles.json")
+    with pytest.raises(ValueError, match="writable"):
+        ind.inputs()
+
+
+def test_labels_without_evidence(data, tmp_path, monkeypatch):
+    monkeypatch.setattr(ind, "OUT", tmp_path)
+    with pytest.raises(ValueError, match="outputs"):
+        ind.proofs(data, tmp_path / "receipt")
+    with pytest.raises(ValueError):
+        ind.validate_result(dict.fromkeys(ind.CHECKS, "verified"), data, "a" * 64)
+
+
+def test_release_requires_observed_child_and_proof(tmp_path, monkeypatch, data):
+    monkeypatch.setattr(ind, "CHANNEL", tmp_path)
+    monkeypatch.setattr(ind, "OUT", tmp_path)
+    receipt = tmp_path / "receipt.json"
+    receipt.touch()
+    with pytest.raises(ValueError, match="order"):
+        ind.release_checks(None, data, receipt)
+    with pytest.raises(ValueError, match="outputs"):
+        ind.release_checks(2, data, receipt)
+    (tmp_path / "release").touch()
+    with pytest.raises(ValueError, match="order"):
+        ind.release_checks(2, data, receipt)
+
+
+def test_archive_traversal(tmp_path):
+    from tests.ind_fixture import packed
+
+    path = tmp_path / "fixture.zip"
+    path.write_bytes(packed({"../escape": b"x"}))
+    with pytest.raises(ValueError, match="archive"):
+        ind.archive(path, tmp_path / "case")
+    assert not (tmp_path / "escape").exists()
+
+
+@pytest.mark.parametrize(
+    "field", ["archives", "source", "denied", "versions", "free", "browser", "install", "receipt"]
+)
+def test_each_probe_is_required(data, field):
+    proof = {
+        "receipt": "a" * 64,
+        "free": 8000000000,
+        "utc": ind.now(),
+        "denied": dict.fromkeys(
+            [
+                "/canary",
+                "/audit/home/.codex",
+                "/outside",
+                "/audit/control/invalid",
+                "/audit/in/ind.json",
+                "/run/ind-auth/bus",
+                "/audit/keyring-canary",
+            ],
+            13,
+        ),
+        "archives": ["b" * 64] * 3,
+        "source": [ind.SII, ind.PASSAGE, "c" * 64],
+        "versions": {
+            "git": "git version 2.43",
+            "python3.13": "Python 3.13.12",
+            "node": "v22.24.0",
+            "pnpm": "11.7.0",
+            "chromium-headless-shell": "Chrome 159.0",
+        },
+        "install": "reused 1, downloaded 0",
+        "browser": "Chromium 0 loopback True",
+    }
+    ind.validate_result(proof, data, "a" * 64)
+    proof[field] = {
+        "archives": [],
+        "source": [ind.SII, "HTTP 200", "c" * 64],
+        "denied": {},
+        "versions": {"git": "invalid"},
+        "free": 1,
+    }.get(field, "")
+    with pytest.raises(ValueError):
+        ind.validate_result(proof, data, "a" * 64)
