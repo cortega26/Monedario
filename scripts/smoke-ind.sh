@@ -4,6 +4,7 @@ set -euo pipefail
 umask 077
 root=$(mktemp -d)
 launcher=$(realpath "$(dirname "$0")/launch-ind.sh")
+contract=$(dirname "$launcher")/ind_transport.py
 run=$(cat /proc/sys/kernel/random/uuid)
 exec > >(tee "$root/probe.log") 2>&1
 trap 'echo "exit=$?"' EXIT
@@ -18,14 +19,15 @@ echo IND_CANARY > "$root/host-canary"
 export IND_HISTORY=IND_CANARY
 mkdir "$root/tools"
 touch "$root/tools/node" "$root/tools/codex"
+ln -s /python/bin/python3.13 "$root/tools/python3.13"
 guest=(bwrap --die-with-parent --new-session --unshare-net --unshare-pid --unshare-ipc --clearenv
   --ro-bind /usr /usr --ro-bind "$root/tools" /usr/local/bin --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64
   --ro-bind /etc/fonts /etc/fonts --dev /dev --proc /proc --tmpfs /tmp
   --ro-bind "$(readlink -f "$(command -v node)")" /usr/local/bin/node --ro-bind "$pnpm_dir" /pnpm
-  --ro-bind "$cli" /usr/local/bin/codex --ro-bind "$launcher" /audit/launch.sh
+  --ro-bind "$cli" /usr/local/bin/codex --ro-bind "$contract" /audit/ind_transport.py --ro-bind "$launcher" /audit/launch.sh
   --ro-bind "$python_dir" /python --ro-bind "$chrome" /chrome
   --setenv PATH /usr/local/bin:/python/bin:/usr/bin --setenv HOME /audit/home
-  --setenv CODEX_HOME /audit/home/.codex --setenv RUN_ID "$run" --setenv MODEL gpt-synthetic
+  --setenv CODEX_HOME /audit/home/.codex --setenv RUN_ID "$run" --setenv MODEL gpt-6.2-sol
   --setenv CLI_SHA256 "$binary" --setenv AUDIT_BUS unix:path=/audit/absent-bus
   --chdir /audit/work)
 test_launch() {
@@ -33,11 +35,20 @@ test_launch() {
   mkdir -p "$dir"/{in,home/.codex,out,work}
   printf 'allowed\n' > "$dir/in/sample"
   printf '%s\n' mode=synthetic "run=$run" 'platform=Codex CLI' provider=openai \
-    model=gpt-synthetic "cli=$binary" "launcher=$(sha256sum "$launcher" | cut -d' ' -f1)" > "$dir/in/launch.txt"
+    model=gpt-6.2-sol "cli=$binary" "launcher=$(sha256sum "$launcher" | cut -d' ' -f1)" > "$dir/in/launch.txt"
+  echo "contract=$(sha256sum "$contract" | cut -d' ' -f1)" >> "$dir/in/launch.txt"
+  PYTHONPATH="$(dirname "$launcher"):$(dirname "$launcher")/../tests" \
+    "${IND_TEST_PYTHON:-$(dirname "$launcher")/../.venv/bin/python}" -c 'import json,sys; from test_ind_transport import fixture; print(json.dumps(fixture(sys.argv[1])))' "$run" > "$dir/in/ind.json"
   case "$1" in
+    missing) mv "$dir/in/ind.json" "$dir/removed" ;;
+    approval) sed -i 's/fixture-only/formal/' "$dir/in/ind.json" ;;
+    auth) sed -i 's/dedicated-keyring/other/' "$dir/in/ind.json" ;;
+    roles) sed -i 's/"roles"/"absent"/' "$dir/in/ind.json" ;;
+    repeated) sed -i 's/^{/{"mode":"synthetic",/' "$dir/in/ind.json" ;;
+    hardlink) ln "$dir/in/ind.json" "$dir/other" ;;
     resume|fork|formal) mode=$1 ;;
     writable) mount=--bind ;;
-    model) sed -i 's/model=gpt-synthetic/model=gpt-other/' "$dir/in/launch.txt" ;;
+    model) sed -i 's/model=gpt-6.2-sol/model=gpt-other/' "$dir/in/launch.txt" ;;
     history) echo IND_CANARY > "$dir/home/.codex/history.jsonl" ;;
     unexpected) touch "$dir/in/.extra" ;;
     link) ln -sf launch.txt "$dir/in/sample" ;;
@@ -45,7 +56,7 @@ test_launch() {
     duplicate) echo model=gpt-other >> "$dir/in/launch.txt" ;;
     fixture) echo other > "$dir/in/sample" ;;
   esac
-  (cd "$dir/in" && sha256sum launch.txt sample > SHA256SUMS)
+  (cd "$dir/in" && sha256sum * > SHA256SUMS)
   manifest=$(sha256sum "$dir/in/SHA256SUMS" | cut -d' ' -f1)
   case "$1" in
     manifest) echo extra >> "$dir/in/SHA256SUMS" ;;
@@ -59,6 +70,12 @@ test_launch() {
   grep -Fxq "BLOCKED $reason" "$dir/result" || exit 1
   echo "rejected $1 at $reason"
 }
+test_launch missing inventory
+test_launch approval evidence
+test_launch auth evidence
+test_launch roles evidence
+test_launch repeated evidence
+test_launch hardlink entry
 test_launch resume mode
 test_launch fork mode
 test_launch history profile
