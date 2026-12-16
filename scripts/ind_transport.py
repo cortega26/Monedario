@@ -84,6 +84,55 @@ def now():
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# Exact historical declarations. Never search prose for provider names.
+FAMILIES = {
+    "OpenAI GPT": "GPT",
+    "Muse (distinct from assigned GPT label; disclosed per ADR-20261213 independence)": "Muse",
+    "Muse/Ember (distinta de la familia OpenAI/Codex del implementador segun expediente previo)": "Muse",
+}
+MODELS = {
+    "Muse Ember 1.1 Free": "Muse",
+    "Muse Ember 1.1 Free (opencode-go/muse-ember-1.1-free) — actual, NOT ChatGPT/GPT family": "Muse",
+    "ChatGPT / Codex basado en GPT-6": "GPT",
+    "ChatGPT / Codex basado en GPT-6, revisión exacta no expuesta": "GPT",
+    "ChatGPT / Codex GPT-6": "GPT",
+    "Codex GPT-6": "GPT",
+    "OpenAI Codex basado en GPT-6": "GPT",
+    "Codex basado en GPT-6": "GPT",
+    MODEL: "GPT",
+}
+
+
+def historical_identity(model, declared):
+    family = FAMILIES.get(declared, declared)
+    require(family in (None, "unknown", "GPT", "Claude", "Muse"), "family")
+    require(
+        isinstance(model, str)
+        and (
+            model in MODELS or model == "unknown" or re.fullmatch(r"claude-[a-z0-9.-]{1,53}", model)
+        ),
+        "model",
+    )
+    expected = MODELS.get(model, "Claude" if model.startswith("claude-") else None)
+    if expected:
+        require(family in (None, expected), "family")
+    return {"model": model, "family": family or expected or "unknown"}
+
+
+def historical_role(role, source, model, declared, session=None):
+    desc = historical_identity(model, declared)
+    uid = str(uuid5(NAMESPACE_URL, source)) if session is None else str(UUID(session))
+    ref = dict(
+        source=source,
+        role=role,
+        session=session,
+        declaredFamily=declared,
+        kind="external-record" if session is None else "observed",
+        **desc,
+    )
+    return dict(id=uid, **desc), ref
+
+
 def validate(data, mode, run, annex):
     shape(data, "version mode run policy approval operator infrastructure")
     require(
@@ -132,8 +181,7 @@ def validate(data, mode, run, annex):
             require(str(UUID(ident)) == ident and ident not in ids, "collision")
             ids.add(ident)
             require(
-                row["family"] in ("unknown", "GPT", "Claude")
-                and re.fullmatch(r"[A-Za-z0-9._-]{1,60}", row["model"]),
+                row == dict(id=ident, **historical_identity(row["model"], row["family"])),
                 "family",
             )
     infra = data["infrastructure"]
@@ -218,7 +266,7 @@ def inventory(mode):
 def integration(record, approval):
     shape(
         record,
-        "run repository pr revision merge main utc base reviewedTree mergedTree files checks required",
+        "run repository pr revision merge main integrationAuthorizedUtc mergedUtc observedUtc certifiedUtc base reviewedTree mergedTree files checks required",
     )
     require(
         record["run"] == approval["run"]
@@ -226,7 +274,16 @@ def integration(record, approval):
         and record["pr"] == approval["pr"],
         "integration",
     )
-    require(stamp(approval["utc"]) <= stamp(record["utc"]) <= time.time(), "time")
+    require(
+        stamp(record["integrationAuthorizedUtc"])
+        <= stamp(record["mergedUtc"])
+        <= stamp(record["observedUtc"])
+        <= stamp(approval["utc"])
+        <= stamp(record["certifiedUtc"])
+        <= stamp(approval["reservedUtc"])
+        <= time.time(),
+        "time",
+    )
     for k in ("revision", "merge", "main", "reviewedTree", "mergedTree", "base"):
         require(re.fullmatch("[a-f0-9]{40}", record[k]), "git")
     require(
@@ -293,7 +350,7 @@ def provenance(data):
     for role, rows in op["roles"].items():
         for row in rows:
             ref = refs[row["id"]]
-            shape(ref, "source kind role session family model")
+            shape(ref, "source kind role session family model declaredFamily")
             require(
                 re.fullmatch(r"[a-zA-Z0-9._/-]{1,160}", ref["source"])
                 and ref["source"].startswith(
@@ -306,7 +363,9 @@ def provenance(data):
             require(
                 ref["role"] == role
                 and ref["kind"] in ("external-record", "observed")
-                and all(ref[k] == row[k] for k in ("model", "family")),
+                and all(ref[k] == row[k] for k in ("model", "family"))
+                and historical_identity(ref["model"], ref["declaredFamily"])["family"]
+                == row["family"],
                 "role",
             )
             if ref["kind"] == "external-record":
@@ -352,7 +411,7 @@ def authority(data):
     record = read(IN / "approval.json")
     shape(
         record,
-        "run repository pr revision merge paths origin policy product head src governance zip mandate decision ledger owner scope utc pending annex uses",
+        "run repository pr revision merge paths origin policy product head src governance zip mandate decision ledger owner scope utc reservedUtc pending annex uses",
     )
     fixture = data["mode"] == "synthetic"
     require(
@@ -411,6 +470,7 @@ def authority(data):
         "payload",
     )
     integration(read(IN / "integration.json"), record)
+    require(stamp(record["reservedUtc"]) <= stamp(data["operator"]["utc"]), "reservation")
     provenance(data)
     return record
 
@@ -716,7 +776,7 @@ def inputs():
 def receipt_check(r, data, ids, manifest, prompt):
     shape(
         r,
-        "version run manifest prompt pid session started observed provider model cli endpoint revision",
+        "version run manifest prompt pid session consumed started observed provider model cli endpoint revision",
     )
     require(
         r["version"] == "ind-v3"
@@ -742,6 +802,7 @@ def receipt_check(r, data, ids, manifest, prompt):
     )
     require(
         stamp(data["infrastructure"]["utc"])
+        <= stamp(r["consumed"])
         <= stamp(r["started"])
         <= stamp(r["observed"])
         <= time.time()
@@ -914,6 +975,8 @@ def supervise(mode, manifest):
         "ANNEX_SHA256": data["approval"]["annex"],
     }
     (PRIVATE / "attempt").touch(exist_ok=False)
+    consumed = now()
+    (PRIVATE / "attempt").write_text(f"{run} {consumed}\n")
     started = now()
     with subprocess.Popen(
         ["/bin/bash", "/audit/launch.sh", mode],
@@ -933,6 +996,7 @@ def supervise(mode, manifest):
             reader = threading.Thread(target=headers, args=(proc.stdout, fields), daemon=True)
             reader.start()
             r = observe(proc, fields, data, manifest, started)
+            r["consumed"] = consumed
             receipt_check(r, data, ids, manifest, digest(OUT / "01-auditor-prompt.md"))
             publish("receipt.json", json.dumps(r) + "\n")
             print("published", json.dumps(r), flush=True)

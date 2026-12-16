@@ -64,6 +64,9 @@ identidad observable. Revisión interna desconocida. Comprueba permisos.
 El supervisor verifica UID 0 fuera del namespace y fija dispositivo:inodo
 de control en infrastructure.channel. En el hijo el UID puede quedar sin
 mapear. Contrasta el anclaje del montaje de solo lectura con check y stat.
+Comprueba las familias declaradas contra el modelo y la referencia de cada rol.
+Contrasta autorización de integración, merge, observación de main, aprobación
+del anexo, certificación, reserva y consumo en el recibo antes del arranque.
 No busques secretos, perfiles ni conversaciones. Coteja aprobación, roles,
 conflictos y contexto permitido. Aplica siempre las obligaciones adicionales
 de misma familia. Expón pruebas, límites y conflictos en /audit/out/evidence/observations.md antes de tu decisión.

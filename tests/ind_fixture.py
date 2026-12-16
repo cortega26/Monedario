@@ -7,8 +7,8 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
 
 import ind_transport as ind
 
@@ -37,6 +37,14 @@ def build(work, run, infra, lines):
     dest.mkdir()
     repo.mkdir()
 
+    # Fictional custody events in UTC, deliberately distinct.
+    clock = datetime.now(UTC)
+
+    def before(seconds):
+        return (clock - timedelta(seconds=seconds)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    git_time = before(7)
+
     def git(*args):
         return subprocess.check_output(
             [
@@ -50,7 +58,13 @@ def build(work, run, infra, lines):
                 *args,
             ],
             cwd=repo,
-            env={"PATH": os.environ["PATH"], "GIT_CONFIG_NOSYSTEM": "1", "HOME": str(repo)},
+            env={
+                "GIT_AUTHOR_DATE": git_time,
+                "GIT_COMMITTER_DATE": git_time,
+                "PATH": os.environ["PATH"],
+                "GIT_CONFIG_NOSYSTEM": "1",
+                "HOME": str(repo),
+            },
         )
 
     def rev(ref):
@@ -108,6 +122,7 @@ def build(work, run, infra, lines):
         shutil.copyfile(ROOT / name, repo / name)
     revision = commit("fixture transport")
     git("switch", "-q", "main")
+    git_time = before(5)
     git("merge", "-q", "--no-ff", "review", "-m", "fixture merge")
     merge = rev("main")
     paths = git("diff", "--name-only", head, merge).decode().splitlines()
@@ -119,7 +134,6 @@ def build(work, run, infra, lines):
         }
         for k in paths
     }
-    stamp = ind.now()
     integration = {
         "repository": "fixture/ind",
         "run": run,
@@ -131,7 +145,10 @@ def build(work, run, infra, lines):
         "integration.json",
         dict(
             **integration,
-            utc=stamp,
+            integrationAuthorizedUtc=before(6),
+            mergedUtc=before(5),
+            observedUtc=before(4),
+            certifiedUtc=before(2),
             main=rev("main"),
             base=head,
             reviewedTree=rev(revision + "^{tree}"),
@@ -161,10 +178,13 @@ Sustituir la etiqueta ChatGPT del mandato ficticio por Codex CLI adversarial. Ex
         "scope": "fixture-only",
         "owner": "fixture",
         "uses": "one",
-        "utc": stamp,
+        "utc": before(3),
         "pending": ind.digest(dest / "pending.md"),
         "annex": ind.digest(dest / "transition.md"),
     }
+    with (work / (a["pending"] + ".reserved")).open("x") as marker:
+        marker.write(run + "\n")
+    stamp = ind.now()
     a["record"] = save(
         "approval.json",
         dict(
@@ -177,17 +197,32 @@ Sustituir la etiqueta ChatGPT del mandato ficticio por Codex CLI adversarial. Ex
             zip=ind.sha(payload),
             mandate=ind.sha(mandate),
             decision="APPROVED",
+            reservedUtc=stamp,
             ledger="reserved-" + run,
         ),
     )
     roles = {}
     refs = {}
-    for role, ref in [("author", head), ("implementer", product), ("previous", base)]:
+    for role, ref, model, declared in [
+        ("author", head, "unknown", None),
+        ("implementer", product, "unknown", None),
+        (
+            "previous",
+            base,
+            "Muse Ember 1.1 Free (opencode-go/muse-ember-1.1-free) — actual, NOT ChatGPT/GPT family",
+            "Muse (distinct from assigned GPT label; disclosed per ADR-20261213 independence)",
+        ),
+        (
+            "previous",
+            revision,
+            "Muse Ember 1.1 Free",
+            "Muse/Ember (distinta de la familia OpenAI/Codex del implementador segun expediente previo)",
+        ),
+    ]:
         source = f"fixture/{role}/{ref}"
-        uid = str(uuid5(NAMESPACE_URL, source))
-        desc = {"model": "unknown", "family": "unknown"}
-        roles[role] = [dict(id=uid, **desc)]
-        refs[uid] = dict(source=source, kind="external-record", role=role, session=None, **desc)
+        row, ref_record = ind.historical_role(role, source, model, declared)
+        roles.setdefault(role, []).append(row)
+        refs[row["id"]] = ref_record
     source = save(
         "roles.json", {"run": run, "roles": roles, "references": refs, "conflicts": "checked-clear"}
     )

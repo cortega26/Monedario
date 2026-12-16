@@ -233,13 +233,24 @@ canal externo de S. La VM puede contrastar su contenido y los objetos entregados
 El custodio comprueba la identidad del propietario, CI y pertenencia a main
 en origen. La VM no accede a cuentas ni al checkout. Conservar PR, SHA de
 revisión, respuesta de merge, refs, hora y comparación de árboles y blobs.
-Tomar la instantánea de main al integrar. Validar otra vez la ascendencia al
-lanzar. Reservar en custodia externa por hash pendiente mediante creación
-exclusiva antes de arrancar. Marcar consumida al iniciar, incluso ante bloqueo.
+En integration.json distinguir la autorización humana de integración
+(`integrationAuthorizedUtc`), el merge efectivo (`mergedUtc`) y la captura de
+main y equivalencia (`observedUtc`). Conservar esa captura original. Tras la
+aprobación independiente del anexo (`approval.json.utc`), certificar de nuevo
+ascendencia, blobs y controles para ese UUID (`certifiedUtc`). Reservar en custodia externa por hash pendiente mediante creación
+exclusiva y registrar `reservedUtc` en approval.json antes de cerrar operador
+e infraestructura. Consumir al iniciar, incluso ante bloqueo. Contrastar el
+marcador exclusivo de intento con `consumed`, `started` y `observed` del recibo.
+Respetar este orden UTC, admitiendo coincidencias por resolución de segundos.
 Una VM nueva no detecta por sí sola la reutilización en otra VM. No aceptar
 v1 ni v2. Un identificador externo UUIDv5 de NAMESPACE_URL sobre la referencia
 custody/rol/hash identifica el registro, nunca una sesión interna. Exigir la
-fuente original en custodia. Familia desconocida obliga al criterio conservador.
+fuente original en custodia. Generar filas y referencias con `historical_role`
+desde el modelo literal, la familia declarada (`declaredFamily`, null si falta)
+y la sesión observada si consta. Comprobar los originales y su correspondencia
+con cada referencia. Usar solo identificaciones explícitas, sin buscar siglas
+en prosa. Muse identifica antecedentes y no habilita otro ejecutor. Conservar
+unknown ante indeterminación y aplicar siempre las medidas de misma familia.
 
 **Cierre estable.** Esperar salida de la unidad y ausencia de escritores.
 Contrastar el registro congelado y los hashes de out y control con dos lecturas

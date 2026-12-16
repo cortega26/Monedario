@@ -112,6 +112,8 @@ def test_separation(data):
         "provider",
         "prompt",
         "manifest",
+        "consumed",
+        "started",
         "observed",
         "endpoint",
         "revision",
@@ -128,6 +130,7 @@ def test_receipt(data, key):
         "prompt": "b" * 64,
         "pid": 32,
         "session": str(uuid4()),
+        "consumed": ind.now(),
         "started": ind.now(),
         "observed": ind.now(),
         "provider": "openai",
@@ -143,6 +146,8 @@ def test_receipt(data, key):
     check()
     r[key] = {
         "session": data["operator"]["roles"]["previous"][0]["id"],
+        "consumed": "2099-01-01T00:00:00Z",
+        "started": "2000-01-01T00:00:00Z",
         "observed": "2099-01-01T00:00:00Z",
         "pid": 0,
     }.get(key, "invalid")
@@ -216,6 +221,7 @@ def test_child_verifier(data, tmp_path, monkeypatch, capsys):
         "prompt": ind.digest(tmp_path / "01-auditor-prompt.md"),
         "pid": 42,
         "session": session,
+        "consumed": ind.now(),
         "started": ind.now(),
         "observed": ind.now(),
         "provider": "openai",
@@ -454,3 +460,107 @@ def test_each_probe_is_required(data, field):
     }.get(field, "")
     with pytest.raises(ValueError):
         ind.validate_result(proof, data, "a" * 64)
+
+
+def test_historical_muse(package):
+    data, _ = ind.inputs()
+    previous = data["operator"]["roles"]["previous"]
+    refs = ind.read(package / "roles.json")["references"]
+    assert [
+        (row["model"], row["family"], refs[row["id"]]["declaredFamily"]) for row in previous
+    ] == [
+        (
+            "Muse Ember 1.1 Free (opencode-go/muse-ember-1.1-free) — actual, NOT ChatGPT/GPT family",
+            "Muse",
+            "Muse (distinct from assigned GPT label; disclosed per ADR-20261213 independence)",
+        ),
+        (
+            "Muse Ember 1.1 Free",
+            "Muse",
+            "Muse/Ember (distinta de la familia OpenAI/Codex del implementador segun expediente previo)",
+        ),
+    ]
+    assert ind.historical_identity("Codex GPT-6", None)["family"] == "GPT"
+    assert ind.historical_identity("unknown", None)["family"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("model", "family"),
+    [
+        ("Muse Ember 1.1 Free", "GPT"),
+        ("Muse Ember 1.1 Free", "unknown"),
+        ("Muse Ember 1.1 Free", "Claude"),
+        ("Codex GPT-6", "Muse"),
+        ("unknown", "different from GPT"),
+        ("not GPT", "GPT"),
+    ],
+)
+def test_reject_ambiguous_identity(model, family):
+    with pytest.raises(ValueError):
+        ind.historical_identity(model, family)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("declaredFamily", "GPT"),
+        ("source", ""),
+        ("session", str(uuid4())),
+        ("model", "unknown"),
+        ("family", "unknown"),
+    ],
+)
+def test_reject_false_muse_reference(package, field, value):
+    import json
+
+    path = package / "roles.json"
+    roles = ind.read(path)
+    uid = roles["roles"]["previous"][0]["id"]
+    roles["references"][uid][field] = value
+    path.write_text(json.dumps(roles))
+    data = ind.read(package / "ind.json")
+    data["operator"]["source"] = ind.digest(path)
+    with pytest.raises(ValueError):
+        ind.provenance(data)
+
+
+def test_later_authorization(package):
+    data, _ = ind.inputs()
+    g = ind.read(package / "integration.json")
+    a = ind.read(package / "approval.json")
+    times = [
+        g["integrationAuthorizedUtc"],
+        g["mergedUtc"],
+        g["observedUtc"],
+        a["utc"],
+        g["certifiedUtc"],
+        a["reservedUtc"],
+    ]
+    assert times == sorted(set(times))
+    assert ind.stamp(a["utc"]) - ind.stamp(g["observedUtc"]) == 1
+    assert times[-1] <= data["operator"]["utc"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("integrationAuthorizedUtc", "2099-01-01T00:00:00Z"),
+        ("mergedUtc", "2000-01-01T00:00:00Z"),
+        ("observedUtc", "2000-01-01T00:00:00Z"),
+        ("observedUtc", "2099-01-01T00:00:00Z"),
+        ("certifiedUtc", "2000-01-01T00:00:00Z"),
+        ("certifiedUtc", "2099-01-01T00:00:00Z"),
+        ("reservedUtc", "2000-01-01T00:00:00Z"),
+        ("reservedUtc", "2099-01-01T00:00:00Z"),
+        ("run", str(uuid4())),
+    ],
+)
+def test_invalid_timeline(package, field, value):
+    g = ind.read(package / "integration.json")
+    a = ind.read(package / "approval.json")
+    if field == "reservedUtc":
+        a[field] = value
+    else:
+        g[field] = value
+    with pytest.raises(ValueError, match=r"time|integration"):
+        ind.integration(g, a)
