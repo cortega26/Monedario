@@ -135,8 +135,9 @@ def validate(data, mode, run, annex):
     infra = data["infrastructure"]
     shape(
         infra,
-        "image profile probes free required cli auth sandbox network canaries context tools utc",
+        "channel image profile probes free required cli auth sandbox network canaries context tools utc",
     )
+    require(re.fullmatch(r"[0-9]+:[1-9][0-9]*", infra["channel"]), "channel")
     hashes(infra["image"], infra["profile"], infra["probes"])
     require(
         stamp(op["utc"]) <= stamp(infra["utc"]) <= time.time()
@@ -236,14 +237,36 @@ def protected(path):
     require(meta.st_uid == 0 and not meta.st_mode & 0o022 and not path.is_symlink(), "custody")
 
 
+def channel_binding(pin):
+    # Root pins the actual directory before launch. UID values can be unmapped
+    # inside bwrap, while the bind mount preserves device and inode.
+    meta = CHANNEL.lstat()
+    require(f"{meta.st_dev}:{meta.st_ino}" == pin and not CHANNEL.is_symlink(), "channel")
+    require(os.statvfs(CHANNEL).f_flag & os.ST_RDONLY, "mount")
+
+
+def child_custody(pin, receipt):
+    channel_binding(pin)
+    anchor = (BASE / "ind_transport.py").lstat().st_uid
+    require(anchor != os.getuid(), "self")
+    for path in (BASE, CHANNEL, receipt):
+        meta = path.lstat()
+        require(
+            meta.st_uid == anchor
+            and not meta.st_mode & 0o022
+            and not path.is_symlink()
+            and not os.access(path, os.W_OK),
+            "custody",
+        )
+    require(receipt.lstat().st_mode & 0o777 == 0o444, "receipt")
+
+
 def check():
     data, ids = inputs()
-    protected(BASE)
-    protected(CHANNEL)
     receipt = CHANNEL / "receipt.json"
     wait_for(receipt, DEADLINE)
     require(list(CHANNEL.iterdir()) == [receipt], "inventory")
-    protected(receipt)
+    child_custody(data["infrastructure"]["channel"], receipt)
     r = read(receipt)
     receipt_check(r, data, ids, digest(IN / "SHA256SUMS"), digest(OUT / "01-auditor-prompt.md"))
     print(json.dumps(r))
@@ -271,6 +294,7 @@ def publish(name, content):
     with tmp.open("x") as f:
         f.write(content)
     tmp.chmod(0o444)
+    protected(tmp)
     tmp.rename(target)
 
 
@@ -349,6 +373,7 @@ def supervise(mode, manifest):
         require(os.statvfs(path).f_flag & os.ST_RDONLY, "mount")
     require(digest(IN / "SHA256SUMS") == manifest, "manifest")
     data, ids = inputs()
+    channel_binding(data["infrastructure"]["channel"])
     require(mode == data["mode"], "mode")
     run = data["run"]
     acct = pwd.getpwnam("auditor")

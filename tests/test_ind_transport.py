@@ -36,6 +36,7 @@ def fixture(run):
             "source": ref,
         },
         "infrastructure": {
+            "channel": "1:2",
             "image": ref,
             "profile": ref,
             "probes": ref,
@@ -151,6 +152,7 @@ def test_receipt(data, key):
 
 def test_replay_and_timeout(tmp_path, monkeypatch):
     monkeypatch.setattr(ind, "PRIVATE", tmp_path)
+    monkeypatch.setattr(ind, "protected", lambda path: None)
     (tmp_path / "control").mkdir()
     receipt = tmp_path / "control/receipt.json"
     with pytest.raises(ValueError):
@@ -160,6 +162,7 @@ def test_replay_and_timeout(tmp_path, monkeypatch):
         ind.read(receipt)
     with pytest.raises(ValueError):
         ind.publish("receipt.json", "{}")
+    monkeypatch.undo()
     receipt.chmod(0o666)
     with pytest.raises(ValueError):
         ind.protected(receipt)
@@ -195,7 +198,8 @@ def test_child_verifier(data, tmp_path, monkeypatch, capsys):
 
     for name in ("BASE", "IN", "OUT", "CHANNEL"):
         monkeypatch.setattr(ind, name, tmp_path)
-    monkeypatch.setattr(ind, "protected", lambda path: None)  # ownership checked separately in VM
+    monkeypatch.setattr(ind, "protected", lambda path: None)
+    monkeypatch.setattr(ind, "child_custody", lambda pin, receipt: None)
     monkeypatch.setattr(ind, "inputs", lambda: (data, validate(data)))
     channel = tmp_path / "control"
     channel.mkdir()
@@ -261,3 +265,12 @@ def test_socket_is_bound_to_client(data, monkeypatch):
     with pytest.raises(StopIteration):
         observe(iter([valid.replace("421", "422")]))
     assert observe(iter([valid]))["pid"] == 421
+
+
+def test_pin_requires_same_inode_and_read_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(ind, "CHANNEL", tmp_path)
+    with pytest.raises(ValueError, match="channel"):
+        ind.channel_binding("1:2")
+    meta = tmp_path.stat()
+    with pytest.raises(ValueError, match="mount"):
+        ind.channel_binding(f"{meta.st_dev}:{meta.st_ino}")

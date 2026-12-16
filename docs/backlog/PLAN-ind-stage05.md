@@ -123,6 +123,13 @@ para fixtures). No copiar valores ficticios a una sesión real.
   los blobs y del anexo con el registro humano autenticado por otro canal.
   El lanzador no puede autenticar por sí solo al propietario.
 
+Antes de preparar el manifiesto crear el canal de la consola root que figura
+abajo. Registrar en `infrastructure.channel` la salida de
+`stat -c '%d:%i' /audit/control`. El supervisor comprueba propietario root
+y montaje original. El hijo coteja dispositivo e inodo fijados, solo lectura
+y propietario común con el módulo protegido. Un UID de desbordamiento por
+sí solo no acredita propiedad. Probar el cotejo dentro del sandbox real.
+
 **Preparación común.** El supervisor fija MODE, UUID v4 RUN_ID, MODEL y los
 hashes CLI_SHA256 y LAUNCHER_SHA256 comprobados en la imagen. Fijar además CONTRACT_SHA256 del módulo Python. Solo para
 formal fija además POLICY_SHA y ANNEX_SHA256 desde el registro aprobado.
