@@ -564,3 +564,178 @@ def test_invalid_timeline(package, field, value):
         g[field] = value
     with pytest.raises(ValueError, match=r"time|integration"):
         ind.integration(g, a)
+
+
+@pytest.mark.parametrize(
+    ("message", "hint"),
+    [
+        ("BLOCKED authentication", "authentication"),
+        ("ERROR: 401 Unauthorized", "authentication"),
+        ("ERROR: model_not_found", "model"),
+        ("ERROR: model is not supported", "model"),
+        ("ERROR: 429 usage_limit_reached", "quota"),
+        ("ERROR: HTTP 429", "throttled"),
+        ("ERROR: HTTP 503", "service"),
+        ("ERROR: stream disconnected", "connectivity"),
+        ("error: unexpected argument", "configuration"),
+        ("ERROR: sandbox failed to spawn", "tools"),
+        ("ERROR: connection timed out", "timeout"),
+        ("fictional private conversation", None),
+    ],
+)
+def test_client_exit_diagnostic(message, hint, capsys):
+    import json
+    import subprocess
+    import sys
+    import threading
+
+    with pytest.raises(ValueError, match="missing decision"), ind.client_trace() as trace:
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                "import sys; print('user'); print('PRIVATE'); print(sys.argv[1]+' SECRET',file=sys.stderr); sys.exit(23)"
+                if not message.startswith("BLOCKED")
+                else "import sys; print(sys.argv[1],file=sys.stderr); sys.exit(23)",
+                message,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        trace.update(proc=proc, phase="await-decision")
+        reader = threading.Thread(target=ind.headers, args=(proc.stdout, trace["fields"]))
+        reader.start()
+        trace["reader"] = reader
+        assert proc.wait(timeout=5) == 23
+        ind.require(False, "missing decision")
+    output = capsys.readouterr().out
+    assert "SECRET" not in output and "PRIVATE" not in output
+    assert json.loads(output.removeprefix("client-status ")) == {
+        "phase": "await-decision",
+        "reason": "missing decision",
+        "returncode": 23,
+        "supervisorStop": False,
+        "hint": hint,
+    }
+
+
+@pytest.mark.parametrize(
+    ("action", "code", "reason"),
+    [
+        ("exit 0", 0, "missing decision"),
+        ("kill -TERM $$", -15, "missing decision"),
+        ("exec sleep 20", -15, "timeout"),
+        (None, None, "process"),
+    ],
+)
+def test_client_stop(action, code, reason, capsys):
+    import json
+    import subprocess
+
+    with pytest.raises(ValueError, match=reason), ind.client_trace() as trace:
+        if action is None:
+            raise FileNotFoundError("SECRET")
+        proc = subprocess.Popen(["/bin/sh", "-c", action])
+        trace.update(proc=proc, phase="startup")
+        proc.wait(timeout=0.5)
+        ind.require(False, "missing decision")
+    report = json.loads(capsys.readouterr().out.removeprefix("client-status "))
+    assert report["returncode"] == code and report["reason"] == reason
+    assert report["supervisorStop"] == (reason == "timeout")
+    assert report["phase"] == ("launch" if action is None else "startup")
+
+
+def test_no_free_text_in_diagnostic(capsys):
+    with pytest.raises(ValueError, match="check failed"), ind.client_trace() as trace:
+        trace["fields"]["hint"] = "SECRET"
+        raise ValueError("SECRET")
+    assert "SECRET" not in capsys.readouterr().out
+
+
+def test_supervisor_early_exit(package, tmp_path, monkeypatch, capsys):
+    import json
+    import pwd
+    import subprocess
+    import sys
+    from types import SimpleNamespace
+
+    channel = tmp_path / "control"
+    channel.mkdir()
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "01-auditor-prompt.md").write_text("fixture")
+    monkeypatch.setattr(ind, "PRIVATE", tmp_path)
+    monkeypatch.setattr(ind, "OUT", out)
+    monkeypatch.setattr(ind, "CHANNEL", channel)
+    monkeypatch.setattr(ind.os, "getuid", lambda: 0)
+    monkeypatch.setattr(ind.os, "statvfs", lambda _: SimpleNamespace(f_flag=ind.os.ST_RDONLY))
+    monkeypatch.setattr(pwd, "getpwnam", lambda _: SimpleNamespace(pw_uid=1, pw_gid=1))
+    monkeypatch.setattr(ind, "protected", lambda _: None)
+    monkeypatch.setattr(ind, "channel_binding", lambda _: None)
+    popen = subprocess.Popen
+
+    def fake_client(*args, **kwargs):
+        return popen(
+            [
+                sys.executable,
+                "-c",
+                "print('user'); print('ERROR: usage_limit_reached SECRET'); raise SystemExit(7)",
+            ],
+            stdout=kwargs["stdout"],
+            stderr=kwargs["stderr"],
+            text=True,
+        )
+
+    def observed(proc, fields, data, manifest, started):
+        proc.wait(timeout=5)
+        return {
+            "version": "ind-v3",
+            "run": data["run"],
+            "manifest": manifest,
+            "prompt": ind.digest(out / "01-auditor-prompt.md"),
+            "pid": proc.pid,
+            "session": str(uuid4()),
+            "started": started,
+            "observed": ind.now(),
+            "provider": "openai",
+            "model": ind.MODEL,
+            "cli": "0.173.0",
+            "endpoint": "chatgpt.com",
+            "revision": None,
+        }
+
+    monkeypatch.setattr(ind.subprocess, "Popen", fake_client)
+    monkeypatch.setattr(ind, "observe", observed)
+    with pytest.raises(ValueError, match="missing decision"):
+        ind.supervise("synthetic", ind.digest(package / "SHA256SUMS"))
+    assert list(channel.iterdir()) == [channel / "receipt.json"]
+    output = capsys.readouterr().out
+    assert "SECRET" not in output
+    assert json.loads(output.split("client-status ")[1]) == {
+        "phase": "await-decision",
+        "reason": "missing decision",
+        "returncode": 7,
+        "supervisorStop": False,
+        "hint": "quota",
+    }
+
+
+def test_success_does_not_log_client_output(capsys):
+    import json
+    import subprocess
+
+    with ind.client_trace() as trace:
+        proc = subprocess.Popen(["/bin/true"])
+        trace.update(proc=proc, phase="final-prompt")
+        assert proc.wait(timeout=5) == 0
+    status = json.loads(capsys.readouterr().out.removeprefix("client-status "))
+    assert status["reason"] == "completed" and status["returncode"] == 0
+    assert status["hint"] is None and not status["supervisorStop"]
+
+
+def test_duplicate_header_does_not_publish(capsys):
+    fields = {}
+    ind.headers(StringIO("model: fixture\nmodel: SECRET\nuser\n"), fields)
+    assert fields["invalid"] and not fields.get("complete")
+    assert "SECRET" not in repr(fields) + str(capsys.readouterr())

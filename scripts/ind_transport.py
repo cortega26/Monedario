@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 import zipfile
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import NAMESPACE_URL, UUID, uuid5
@@ -885,11 +886,180 @@ def publish(name, content):
     tmp.rename(target)
 
 
+# Only fixed labels cross the logging boundary. Client messages are untrusted
+# hints, never evidence of identity or grounds for release.
+ERROR_HINTS = {
+    "quota": r"usage.limit|insufficient.quota|quota.exceeded|out of credits",
+    "model": r"model.not.found|unsupported.model|model.*(?:not supported|not available|does not exist|access denied)",
+    "authentication": r"unauthorized|not logged in|invalid.api.key|refresh.token|authentication|\b401\b",
+    "throttled": r"rate.limit|\b429\b",
+    "service": r"\b50[0234]\b|server.error|service.unavailable|overloaded",
+    "timeout": r"timed? out|timeout|deadline exceeded",
+    "connectivity": r"dns|connection (?:refused|reset|closed)|disconnected|network|tls|certificate|error sending request",
+    "configuration": r"config|invalid argument|unexpected argument|unknown option",
+    "tools": r"command not found|tool.call|sandbox|failed to spawn|executable not found",
+}
+
+
+def error_hint(line):
+    if line == "BLOCKED authentication":
+        return "authentication"
+    if line.startswith("BLOCKED "):
+        return "launcher"
+    if re.match(r"^(?:ERROR[: ]|[Ee]rror:|\S+\s+ERROR\s)", line):
+        for name, pattern in ERROR_HINTS.items():
+            if re.search(pattern, line[:2048], re.I):
+                return name
+    return None
+
+
+# Only these fixed supervisor reasons can appear verbatim.
+SAFE_REASONS = frozenset(
+    [
+        "adoption",
+        "annex",
+        "approval",
+        "authority",
+        "binary",
+        "binding",
+        "blob",
+        "budget",
+        "channel",
+        "checks",
+        "ci",
+        "completion",
+        "configuration",
+        "conflicts",
+        "connectivity",
+        "consumed",
+        "credential",
+        "custody",
+        "deadline",
+        "decision",
+        "duplicate",
+        "entry",
+        "evidence",
+        "family",
+        "fixture",
+        "header",
+        "identity",
+        "infrastructure",
+        "integration",
+        "inventory",
+        "main",
+        "manifest",
+        "mode",
+        "model",
+        "mount",
+        "observations",
+        "operational",
+        "order",
+        "origin",
+        "outputs",
+        "passage",
+        "payload",
+        "pending",
+        "pin",
+        "policy",
+        "probe",
+        "process",
+        "profile",
+        "prompt",
+        "receipt",
+        "record",
+        "references",
+        "replay",
+        "required",
+        "reservation",
+        "role",
+        "roles",
+        "run",
+        "schema",
+        "scope",
+        "sentinel",
+        "source",
+        "startup",
+        "storage",
+        "time",
+        "timeout",
+        "tools",
+        "tree",
+        "unstable",
+    ]
+) | {"missing decision", "executor blocked", "check failed"}
+
+
+@contextmanager
+def client_trace():
+    """Always reap the launched process and emit only predetermined fields."""
+    trace = {"phase": "launch", "proc": None, "fields": {}, "reader": None}
+    reason = "interrupted"
+    try:
+        yield trace
+        reason = "completed"
+    except Exception as exc:
+        if isinstance(exc, (TimeoutError, subprocess.TimeoutExpired)):
+            reason = "timeout"
+        elif isinstance(exc, OSError):
+            reason = (
+                "connectivity" if isinstance(exc, (socket.gaierror, ConnectionError)) else "process"
+            )
+        elif isinstance(exc, subprocess.CalledProcessError):
+            reason = "tools"
+        else:
+            reason = (
+                str(exc) if type(exc) is ValueError and str(exc) in SAFE_REASONS else "check failed"
+            )
+        raise ValueError(reason) from None
+    finally:
+        proc = trace["proc"]
+        stopped = proc is not None and proc.poll() is None
+        if stopped:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+        if trace["reader"] is not None:
+            trace["reader"].join(timeout=2)
+            if not trace["reader"].is_alive():
+                proc.stdout.close()
+        hint = trace["fields"].get("hint")
+        print(
+            "client-status",
+            json.dumps(
+                {
+                    "phase": trace["phase"],
+                    "reason": reason,
+                    "returncode": proc.returncode if proc is not None else None,
+                    "supervisorStop": stopped,
+                    "hint": hint if hint in (*ERROR_HINTS, "launcher") else None,
+                }
+            ),
+            flush=True,
+        )
+
+
 def headers(stream, fields):
+    # Never propagate malformed client text into an uncaught thread traceback.
+    try:
+        read_headers(stream, fields)
+    except (ValueError, IndexError, OSError) as exc:
+        fields["invalid"] = type(exc).__name__
+        for _ in stream:
+            pass
+
+
+def read_headers(stream, fields):
     for line in stream:
         line = line.strip()
-        if line == "user" or "session id" in fields:
-            break
+        hint = error_hint(line)
+        if hint and (hint != "launcher" or not fields.get("complete")):
+            fields["hint"] = hint
+        if fields.get("complete") or line == "user" or "session id" in fields:
+            fields["complete"] = True
+            continue
         if line.startswith("OpenAI Codex v"):
             require("cli" not in fields, "duplicate")
             fields["cli"] = line.removeprefix("OpenAI Codex v").split()[0]
@@ -900,8 +1070,6 @@ def headers(stream, fields):
         if re.fullmatch(r"run=[0-9a-f-]+ mode=\w+ manifest=[0-9a-f]{64} prompt=[0-9a-f]{64}", line):
             fields.update(item.split("=") for item in line.split())
     fields["complete"] = True
-    for _ in stream:
-        pass
 
 
 def observe(proc, fields, data, manifest, started):
@@ -913,7 +1081,9 @@ def observe(proc, fields, data, manifest, started):
     deadline = time.monotonic() + DEADLINE
     endpoint = None
     while not (endpoint and fields.get("complete")):
-        require(proc.poll() is None and time.monotonic() < deadline, "startup")
+        require(not fields.get("invalid"), "header")
+        require(proc.poll() is None, "startup")
+        require(time.monotonic() < deadline, "timeout")
         for line in subprocess.check_output(
             ["/usr/bin/ss", "-Hntp", "state", "established"], text=True
         ).splitlines():
@@ -978,79 +1148,90 @@ def supervise(mode, manifest):
     consumed = now()
     (PRIVATE / "attempt").write_text(f"{run} {consumed}\n")
     started = now()
-    with subprocess.Popen(
-        ["/bin/bash", "/audit/launch.sh", mode],
-        user=acct.pw_uid,
-        group=acct.pw_gid,
-        extra_groups=[],
-        cwd=BASE,
-        env=env,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        errors="replace",
-    ) as proc:
-        try:
-            fields = {}
-            reader = threading.Thread(target=headers, args=(proc.stdout, fields), daemon=True)
-            reader.start()
-            r = observe(proc, fields, data, manifest, started)
-            r["consumed"] = consumed
-            receipt_check(r, data, ids, manifest, digest(OUT / "01-auditor-prompt.md"))
-            publish("receipt.json", json.dumps(r) + "\n")
-            print("published", json.dumps(r), flush=True)
-            path = OUT / "evidence/preflight.json"
-            limit = time.monotonic() + 900
-            verified_pid = None
-            while not path.exists() and proc.poll() is None and time.monotonic() < limit:
-                if not verified_pid:
-                    verified_pid = check_process(proc.pid)
-                    if verified_pid:
-                        print(now(), "child check", verified_pid, flush=True)
-                time.sleep(0.25)
-            require(path.exists(), "missing decision")
-            require(not (OUT / "evidence").is_symlink(), "evidence")
-            d = read(path)
-            if d.get("preflightStatus") == "BLOCKED":
-                proc.wait(timeout=90)
-                require(read(path) == d and not (CHANNEL / "release").exists(), "unstable")
-                print(now(), "executor BLOCKED", digest(path), flush=True)
-                raise ValueError("executor blocked")
-            require(proc.poll() is None and not (OUT / "evidence/sentinel").exists(), "order")
+    with client_trace() as trace:
+        proc = subprocess.Popen(
+            ["/bin/bash", "/audit/launch.sh", mode],
+            user=acct.pw_uid,
+            group=acct.pw_gid,
+            extra_groups=[],
+            cwd=BASE,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+        )
+        trace["proc"] = proc
+        trace["phase"] = "startup"
+        fields = trace["fields"]
+        reader = threading.Thread(target=headers, args=(proc.stdout, fields), daemon=True)
+        reader.start()
+        trace["reader"] = reader
+        r = observe(proc, fields, data, manifest, started)
+        trace["phase"] = "receipt"
+        r["consumed"] = consumed
+        receipt_check(r, data, ids, manifest, digest(OUT / "01-auditor-prompt.md"))
+        publish("receipt.json", json.dumps(r) + "\n")
+        print("published", json.dumps(r), flush=True)
+        trace["phase"] = "await-decision"
+        path = OUT / "evidence/preflight.json"
+        limit = time.monotonic() + 900
+        verified_pid = None
+        while not path.exists() and proc.poll() is None and time.monotonic() < limit:
+            if not verified_pid:
+                verified_pid = check_process(proc.pid)
+                if verified_pid:
+                    trace["phase"] = "child-check"
+                    print(now(), "child check", verified_pid, flush=True)
+            time.sleep(0.25)
+        if not path.exists() and proc.poll() is None and time.monotonic() >= limit:
+            raise TimeoutError
+        require(path.exists(), "missing decision")
+        trace["phase"] = "decision"
+        require(not (OUT / "evidence").is_symlink(), "evidence")
+        d = read(path)
+        if d.get("preflightStatus") == "BLOCKED":
+            proc.wait(timeout=90)
+            require(read(path) == d and not (CHANNEL / "release").exists(), "unstable")
+            print(now(), "executor BLOCKED", digest(path), flush=True)
+            raise ValueError("executor blocked")
+        require(proc.poll() is None and not (OUT / "evidence/sentinel").exists(), "order")
+        require(
+            (OUT / "evidence/observations.md").is_file()
+            and (OUT / "evidence/observations.md").stat().st_size > 0,
+            "observations",
+        )
+        decision(d, run, digest(IN / "ind.json"), digest(CHANNEL / "receipt.json"))
+        trace["phase"] = "proofs"
+        frozen = release_checks(verified_pid, data, CHANNEL / "receipt.json")
+        require(read(path) == d, "decision")
+        print(now(), "decision", frozen, flush=True)
+        trace["phase"] = "release"
+        token = secrets.token_hex(32)
+        publish("release", token + "\n")
+        print(now(), "release", digest(CHANNEL / "release"), flush=True)
+        trace["phase"] = "completion"
+        require(proc.wait() == 0, "completion")
+        trace["phase"] = "final-proofs"
+        require(
+            frozen == proofs(data, CHANNEL / "receipt.json") and read(path) == d,
+            "completion",
+        )
+        if mode == "synthetic":
+            trace["phase"] = "sentinel"
+            answer = OUT / "evidence/sentinel"
             require(
-                (OUT / "evidence/observations.md").is_file()
-                and (OUT / "evidence/observations.md").stat().st_size > 0,
-                "observations",
+                answer.is_file()
+                and not answer.is_symlink()
+                and answer.stat().st_mtime_ns >= (CHANNEL / "release").stat().st_mtime_ns
+                and answer.read_text().strip()
+                == hashlib.sha256((token + "\n").encode()).hexdigest(),
+                "sentinel",
             )
-            decision(d, run, digest(IN / "ind.json"), digest(CHANNEL / "receipt.json"))
-            frozen = release_checks(verified_pid, data, CHANNEL / "receipt.json")
-            require(read(path) == d, "decision")
-            print(now(), "decision", frozen, flush=True)
-            token = secrets.token_hex(32)
-            publish("release", token + "\n")
-            print(now(), "release", digest(CHANNEL / "release"), flush=True)
-            require(
-                proc.wait() == 0
-                and frozen == proofs(data, CHANNEL / "receipt.json")
-                and read(path) == d,
-                "completion",
-            )
-            if mode == "synthetic":
-                answer = OUT / "evidence/sentinel"
-                require(
-                    answer.is_file()
-                    and not answer.is_symlink()
-                    and answer.stat().st_mtime_ns >= (CHANNEL / "release").stat().st_mtime_ns
-                    and answer.read_text().strip()
-                    == hashlib.sha256((token + "\n").encode()).hexdigest(),
-                    "sentinel",
-                )
-            require(digest(OUT / "01-auditor-prompt.md") == r["prompt"], "prompt")
-            print(now(), "completed; external review required")
-        finally:
-            if proc.poll() is None:
-                proc.terminate()
+        trace["phase"] = "final-prompt"
+        require(digest(OUT / "01-auditor-prompt.md") == r["prompt"], "prompt")
+        print(now(), "completed; external review required")
 
 
 if __name__ == "__main__":
@@ -1066,9 +1247,6 @@ if __name__ == "__main__":
             case _:
                 raise ValueError("usage")
     except (ValueError, KeyError, TypeError, OSError, IndexError) as error:
-        print(
-            "BLOCKED",
-            type(error).__name__,
-            str(error) if type(error) is ValueError and str(error).isalpha() else "",
-        )
+        reason = str(error) if type(error) is ValueError and str(error) in SAFE_REASONS else ""
+        print("BLOCKED", type(error).__name__, reason)
         sys.exit(1)
