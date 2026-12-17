@@ -594,7 +594,7 @@ def test_client_exit_diagnostic(message, hint, capsys):
             [
                 sys.executable,
                 "-c",
-                "import sys; print('user'); print('PRIVATE'); print(sys.argv[1]+' SECRET',file=sys.stderr); sys.exit(23)"
+                "import sys; print('user'); print('PRIVATE'); print(sys.argv[1]+' OUTPUT_CANARY',file=sys.stderr); sys.exit(23)"
                 if not message.startswith("BLOCKED")
                 else "import sys; print(sys.argv[1],file=sys.stderr); sys.exit(23)",
                 message,
@@ -610,7 +610,7 @@ def test_client_exit_diagnostic(message, hint, capsys):
         assert proc.wait(timeout=5) == 23
         ind.require(False, "missing decision")
     output = capsys.readouterr().out
-    assert "SECRET" not in output and "PRIVATE" not in output
+    assert "OUTPUT_CANARY" not in output and "PRIVATE" not in output
     assert json.loads(output.removeprefix("client-status ")) == {
         "phase": "await-decision",
         "reason": "missing decision",
@@ -635,7 +635,7 @@ def test_client_stop(action, code, reason, capsys):
 
     with pytest.raises(ValueError, match=reason), ind.client_trace() as trace:
         if action is None:
-            raise FileNotFoundError("SECRET")
+            raise FileNotFoundError("OUTPUT_CANARY")
         proc = subprocess.Popen(["/bin/sh", "-c", action])
         trace.update(proc=proc, phase="startup")
         proc.wait(timeout=0.5)
@@ -648,14 +648,13 @@ def test_client_stop(action, code, reason, capsys):
 
 def test_no_free_text_in_diagnostic(capsys):
     with pytest.raises(ValueError, match="check failed"), ind.client_trace() as trace:
-        trace["fields"]["hint"] = "SECRET"
-        raise ValueError("SECRET")
-    assert "SECRET" not in capsys.readouterr().out
+        trace["fields"]["hint"] = "OUTPUT_CANARY"
+        raise ValueError("OUTPUT_CANARY")
+    assert "OUTPUT_CANARY" not in capsys.readouterr().out
 
 
 def test_supervisor_early_exit(package, tmp_path, monkeypatch, capsys):
     import json
-    import pwd
     import subprocess
     import sys
     from types import SimpleNamespace
@@ -670,7 +669,7 @@ def test_supervisor_early_exit(package, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(ind, "CHANNEL", channel)
     monkeypatch.setattr(ind.os, "getuid", lambda: 0)
     monkeypatch.setattr(ind.os, "statvfs", lambda _: SimpleNamespace(f_flag=ind.os.ST_RDONLY))
-    monkeypatch.setattr(pwd, "getpwnam", lambda _: SimpleNamespace(pw_uid=1, pw_gid=1))
+    monkeypatch.setattr("pwd.getpwnam", lambda _: SimpleNamespace(pw_uid=1, pw_gid=1))
     monkeypatch.setattr(ind, "protected", lambda _: None)
     monkeypatch.setattr(ind, "channel_binding", lambda _: None)
     popen = subprocess.Popen
@@ -680,7 +679,7 @@ def test_supervisor_early_exit(package, tmp_path, monkeypatch, capsys):
             [
                 sys.executable,
                 "-c",
-                "print('user'); print('ERROR: usage_limit_reached SECRET'); raise SystemExit(7)",
+                "print('user'); print('ERROR: usage_limit_reached OUTPUT_CANARY'); raise SystemExit(7)",
             ],
             stdout=kwargs["stdout"],
             stderr=kwargs["stderr"],
@@ -711,7 +710,7 @@ def test_supervisor_early_exit(package, tmp_path, monkeypatch, capsys):
         ind.supervise("synthetic", ind.digest(package / "SHA256SUMS"))
     assert list(channel.iterdir()) == [channel / "receipt.json"]
     output = capsys.readouterr().out
-    assert "SECRET" not in output
+    assert "OUTPUT_CANARY" not in output
     assert json.loads(output.split("client-status ")[1]) == {
         "phase": "await-decision",
         "reason": "missing decision",
@@ -736,6 +735,6 @@ def test_success_does_not_log_client_output(capsys):
 
 def test_duplicate_header_does_not_publish(capsys):
     fields = {}
-    ind.headers(StringIO("model: fixture\nmodel: SECRET\nuser\n"), fields)
+    ind.headers(StringIO("model: fixture\nmodel: OUTPUT_CANARY\nuser\n"), fields)
     assert fields["invalid"] and not fields.get("complete")
-    assert "SECRET" not in repr(fields) + str(capsys.readouterr())
+    assert "OUTPUT_CANARY" not in repr(fields) + str(capsys.readouterr())
