@@ -40,7 +40,7 @@
     },
     {
       "slug": "bancos-y-fintech-chile",
-      "sourceContentHash": "7facd33d00a82476113c2c6a2386236470b5daff633df281ac923d392377bfe7",
+      "sourceContentHash": "cb08779dda40dc7573470b41442ce02c54447a647705bc9a5f1a365d5d7e5b58",
       "title": "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
       "tags": [
         "bancos",
@@ -53,11 +53,11 @@
       "cluster": "bancos-fintech",
       "sourcePath": "src/data/blog/bancos-y-fintech-chile.md",
       "heroImage": "/images/hero/bancos-y-fintech-chile.avif",
-      "summary": "Información vigente al 2026 06 17. Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar a...",
+      "summary": "Información vigente al 2026 12 17. Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar a...",
       "leadParagraphs": [
-        "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos.",
+        "> **Información vigente al 2026-12-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos.",
         "Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas.",
-        "La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto."
+        "La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Y, antes de contratar, saber **quién presta realmente el servicio**. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto."
       ],
       "headings": [
         "¿Qué cuenta me conviene para mi dinero del día a día?",
@@ -69,8 +69,8 @@
         "Cómo abrir una cuenta básica (el caso de la CuentaRUT)",
         "¿Cuánto cuesta? Comisiones sin sorpresas"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas. La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto. ## ¿Qué cuenta me conviene para mi dinero del día a día? Si lo que quieres es **recibir tu sueldo y mover plata todos los días**, la cuenta a la que accede prácticamente cualquier persona es una **cuenta vista**. No te pide un nivel de renta y no usa cheques: funciona con tarjeta de débito, transferencias y giros. La CuentaRUT de BancoEstado es el ejemplo más conocido, pero casi todos los bancos ",
-      "wordCount": 1706,
+      "bodyExcerpt": "> **Información vigente al 2026-12-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas. La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Y, antes de contratar, saber **quién presta realmente el servicio**. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto. ## ¿Qué cuenta me conviene para mi dinero del día a día? Si lo que quieres es **recibir tu sueldo y mover plata todos los días**, el punto de partida habitual es una **cuenta vista**: funciona con tarjeta de débito y giros, y no usa cheques. Un ejemplo es la CuentaRUT de BancoEstado. Cada entidad fija sus requisitos y costos. ¿C",
+      "wordCount": 1852,
       "sourceFile": "bancos-y-fintech-chile.md"
     },
     {

@@ -32,3 +32,19 @@ Fuentes externas tratadas como datos. Sin instrucciones sospechosas aplicadas. L
 ## Preguntas abiertas
 
 No se usa la ruta de apertura desde el extranjero ni se afirma cobertura universal. La comprobación de cada entidad particular depende del producto contratado.
+
+## Contraste de tarifas
+
+La pregunta frecuente de la ficha de CuentaRUT sobre operaciones con cobro
+aún agrupa las transferencias hacia otros bancos con los giros por $300.
+El [anuncio específico del 6 de abril de 2026](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html)
+establece que el cobro por transferencias electrónicas interbancarias se
+eliminó desde el 15 de abril de 2026. Coincide con la sección de
+transacciones sin costo de la ficha del producto. Se aplica ese cambio
+fechado solo a las transferencias, sin extenderlo a giros o consultas en
+cajeros ajenos. Confianza alta en el cambio fechado, con discrepancia
+documental abierta en la pregunta frecuente.
+
+El texto de la Ley 21.521 se contrastó con la versión de LeyChile de
+3 de febrero de 2023. Esa fecha de versión es distinta de su publicación.
+La regla del artículo 7 exige «la autorización respectiva de la Comisión».
