@@ -46,7 +46,7 @@
         "Una app sustituye automáticamente a un banco"
       ],
       "alt": "",
-      "sourceContentHash": "cb08779dda40dc7573470b41442ce02c54447a647705bc9a5f1a365d5d7e5b58",
+      "sourceContentHash": "2030b66306a51c6239f2acc1e7710ea349e2cfd837b24b38c693ac5020b934f8",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -54,7 +54,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-17",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión del título, bajada, respuesta, tabla, requisitos y FAQ. La tarjeta, el teléfono y el folleto siguen representando la comparación de productos y condiciones. La escena no atribuye autorización ni seguridad a una app. Se conserva el activo."
+        "method": "Revisión R2 del título, respuesta, verificación del prestador, calendario, requisitos y tarifas. La tarjeta, el teléfono y el folleto siguen representando la comparación de productos y condiciones. La escena no atribuye autorización ni seguridad a una app. Se conserva el activo."
       }
     },
     {

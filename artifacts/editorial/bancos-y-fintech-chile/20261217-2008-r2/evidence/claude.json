@@ -1,0 +1,52 @@
+[
+  {
+    "step": "outline",
+    "session": "74dc701f-5b72-4c45-9c43-bd5ebdb33a7c",
+    "response": "a49f3a30-95aa-4a3c-9a0c-e22b3c1d6b12",
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "inputSHA256": "64020b3de0852e1a1fa9fdc028cdfacd2efaf9cece72c2e4d96c0469fe817431",
+    "resultSHA256": "b1ab3c000f2e43b3daba60ee5ff837e9cb47858afd33f5786252c322a4739baf"
+  },
+  {
+    "step": "draft",
+    "session": "8a187a2c-c64d-46ea-a6b3-d97842a874f5",
+    "response": "16c1fc82-e466-457b-9235-f190d378fafa",
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "inputSHA256": "073c1d6f3336a59d8263edb2c1f30ec0db677d130e86a8b098e4dc05d3fd32ab",
+    "resultSHA256": "d91a005535febaf5985444148b226b6940ccf70f932267cb30dec3dc45f66888"
+  },
+  {
+    "step": "revise",
+    "session": "7629a0d6-25c1-4e7d-b978-d79159960a3c",
+    "response": "65a88d42-186a-4b2d-a015-c70c69d18842",
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "inputSHA256": "cb68c510d0180878f07d1cda3451828c0e18dca2f17eb538fb7e1b4bb41dd987",
+    "resultSHA256": "348006a1b146420b67525a27ab5da4e16d5f79b9b1d462beee360d3962aedebd"
+  },
+  {
+    "step": "final",
+    "session": "7a4872a4-2993-46b5-b15e-e912b6520164",
+    "response": "fdd75bb9-0a1f-4e53-9549-6c66b4e0b849",
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "inputSHA256": "ee8984cf00f43f5860d9a7ba931192261af1bcd57fd92b7ac9296eaa7887ef45",
+    "resultSHA256": "43fc96c1d3955837027a729a7f20b9191ddc7feef96c3d29c80a839a7b70b085"
+  },
+  {
+    "step": "cve",
+    "session": "e804005b-75fa-414d-96f0-f615b650deb6",
+    "response": "a731d30e-92ad-4b7c-9ab0-0076d4a122ce",
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "inputSHA256": "34e090872708a7d2b5b74300b2f6beff6da468da27e204360bd50b66f8d1a36d",
+    "resultSHA256": "50cfdbd357593bd53777f523061ffeca3be3efcb0f98fdbb74dd836033506748"
+  }
+]
