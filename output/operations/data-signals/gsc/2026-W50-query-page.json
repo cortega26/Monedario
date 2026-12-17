@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T00:25:41Z",
+  "fetchedAt": "2026-12-17T12:19:23Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W50",
@@ -11,7 +11,7 @@
     {
       "clicks": 18,
       "ctr": 0.0021,
-      "impressions": 8600,
+      "impressions": 8601,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 8.46,
       "query": "valor utm hoy"
@@ -58,10 +58,10 @@
     },
     {
       "clicks": 2,
-      "ctr": 0.6667,
-      "impressions": 3,
+      "ctr": 0.5,
+      "impressions": 4,
       "page": "https://monedario.cl/calculadoras/operacion-renta/",
-      "position": 2,
+      "position": 1.75,
       "query": "calcular devolución de impuestos 2026"
     },
     {
@@ -79,6 +79,14 @@
       "page": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "position": 3.77,
       "query": "calculo de impuesto unico de segunda categoria"
+    },
+    {
+      "clicks": 2,
+      "ctr": 0.4,
+      "impressions": 5,
+      "page": "https://monedario.cl/calculadoras/operacion-renta/",
+      "position": 1,
+      "query": "como calcular la devolución de impuestos"
     },
     {
       "clicks": 2,
@@ -194,10 +202,10 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.5,
-      "impressions": 2,
+      "ctr": 0.3333,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/interes-compuesto/",
-      "position": 4,
+      "position": 4.67,
       "query": "calculadora de interes compuesto chile"
     },
     {
@@ -306,14 +314,6 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.5,
-      "impressions": 2,
-      "page": "https://monedario.cl/calculadoras/operacion-renta/",
-      "position": 1,
-      "query": "como calcular la devolución de impuestos"
-    },
-    {
-      "clicks": 1,
       "ctr": 0.125,
       "impressions": 8,
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
@@ -322,10 +322,10 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.1111,
-      "impressions": 9,
+      "ctr": 0.1,
+      "impressions": 10,
       "page": "https://monedario.cl/calculadoras/operacion-renta/",
-      "position": 3,
+      "position": 2.8,
       "query": "como se calcula la devolucion de impuestos"
     },
     {
@@ -442,10 +442,10 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.1111,
-      "impressions": 9,
+      "ctr": 0.1,
+      "impressions": 10,
       "page": "https://monedario.cl/calculadoras/apv/",
-      "position": 39.11,
+      "position": 39.2,
       "query": "simulador apv"
     },
     {
@@ -527,6 +527,14 @@
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
       "position": 7.38,
       "query": "simular seguro de cesantía solidario"
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.25,
+      "impressions": 4,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 8.25,
+      "query": "tabla de igc 2026"
     },
     {
       "clicks": 1,
@@ -3739,6 +3747,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/utm/",
+      "position": 14,
+      "query": "1 utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 36,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 8.42,
@@ -5971,6 +5987,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/glosario/utm/",
+      "position": 52,
+      "query": "110 utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 6,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 7.83,
@@ -6375,6 +6399,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 9.67,
       "query": "12,4 utm a pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 3,
+      "query": "12,5"
     },
     {
       "clicks": 0,
@@ -9427,6 +9459,22 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/que-es-la-uf/",
+      "position": 11,
+      "query": "2 uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 9,
+      "query": "2 uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 12,
@@ -10254,6 +10302,14 @@
       "impressions": 43,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 7.21,
+      "query": "200 utm a pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/guias/uf-costo-de-vida/indicadores-economicos/",
+      "position": 40.5,
       "query": "200 utm a pesos chilenos"
     },
     {
@@ -18355,7 +18411,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 74,
+      "impressions": 75,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 10.04,
       "query": "6.2 utm"
@@ -21908,6 +21964,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 21,
+      "query": "a como está la uf hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 12,
       "query": "a como está la unidad de fomento"
@@ -21995,6 +22059,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/que-es-la-uf/",
+      "position": 6.33,
+      "query": "a cuanto equivale 10 uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 12,
@@ -22023,6 +22095,22 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 11,
       "query": "a cuanto equivale 600 uf en pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/glosario/utm/",
+      "position": 25,
+      "query": "a cuanto equivale un utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
+      "position": 50,
+      "query": "a cuanto equivale un utm"
     },
     {
       "clicks": 0,
@@ -22366,6 +22454,14 @@
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 10,
+      "query": "a cuanto está la uf hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 23,
       "query": "a cuanto está la uf hoy"
     },
     {
@@ -22955,7 +23051,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/licencia-medica-desde-que-dia-pagan/",
+      "position": 36,
+      "query": "a partir de cuantos dias se pagan las licencias medicas"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
       "position": 9,
       "query": "a que afp se debe afiliar un trabajador nuevo 2026"
@@ -23131,9 +23235,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 62,
+      "position": 62.67,
       "query": "adecuación ley 21.719"
     },
     {
@@ -23183,6 +23287,14 @@
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
       "position": 5,
       "query": "afc cesantía"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/afc/",
+      "position": 4,
+      "query": "afc chile"
     },
     {
       "clicks": 0,
@@ -23315,9 +23427,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
-      "position": 17,
+      "position": 16.6,
       "query": "afiliacion afp independiente"
     },
     {
@@ -23327,6 +23439,14 @@
       "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
       "position": 8,
       "query": "afiliacion automatica afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
+      "position": 30,
+      "query": "afiliacion voluntaria afp"
     },
     {
       "clicks": 0,
@@ -23371,9 +23491,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 19,
+      "position": 19.2,
       "query": "afp comision mas baja"
     },
     {
@@ -23395,17 +23515,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 14,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 15.08,
+      "position": 15.14,
       "query": "afp con menos comiin"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 26.67,
+      "position": 27.8,
       "query": "afp con menos comision"
     },
     {
@@ -23447,6 +23567,22 @@
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "position": 6,
       "query": "afp cuprum"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 20,
+      "query": "afp descuentos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
+      "position": 29,
+      "query": "afp descuentos"
     },
     {
       "clicks": 0,
@@ -23523,9 +23659,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 18.5,
+      "position": 20,
       "query": "afp que menos descuenta"
     },
     {
@@ -23563,9 +23699,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 5,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 16.33,
+      "position": 29.2,
       "query": "ahorro afp"
     },
     {
@@ -23727,6 +23863,22 @@
       "page": "https://monedario.cl/posts/gratificacion-legal-chile/",
       "position": 46,
       "query": "anticipo de gratificacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 1,
+      "query": "anual"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/apoyar/",
+      "position": 5,
+      "query": "aportar dinero"
     },
     {
       "clicks": 0,
@@ -23996,6 +24148,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 62,
+      "query": "bruto a liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/",
       "position": 10,
       "query": "bruto liquido"
@@ -24007,6 +24167,14 @@
       "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
       "position": 65,
       "query": "bruto vs liquido chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
+      "position": 32,
+      "query": "bruto y liquido"
     },
     {
       "clicks": 0,
@@ -24043,17 +24211,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 30,
+      "position": 29,
       "query": "cada cuanto me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 23.5,
+      "position": 24.43,
       "query": "cada cuanto se puede cambiar de afp"
     },
     {
@@ -24083,17 +24251,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 14,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 25.58,
+      "position": 25.93,
       "query": "cada cuanto tiempo me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 11,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 27,
+      "position": 27.09,
       "query": "cada cuanto tiempo puedo cambiarme de afp"
     },
     {
@@ -24196,6 +24364,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
+      "position": 28,
+      "query": "calcula boleta de honorarios"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 6,
       "query": "calcula ipc"
@@ -24260,8 +24436,16 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/",
+      "position": 87,
+      "query": "calculador de afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 61,
+      "position": 57.5,
       "query": "calculador de afp"
     },
     {
@@ -24363,6 +24547,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/finiquito-indemnizacion/",
+      "position": 7,
+      "query": "calculador indemnizacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 8,
@@ -24435,9 +24627,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/apv/",
-      "position": 17,
+      "position": 22.67,
       "query": "calculadora apv"
     },
     {
@@ -24507,9 +24699,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 18,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 10,
+      "position": 9.89,
       "query": "calculadora comision afp"
     },
     {
@@ -24621,6 +24813,14 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
+      "position": 11,
+      "query": "calculadora de gratificación"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
       "position": 10,
       "query": "calculadora de gratificación legal"
     },
@@ -24699,17 +24899,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/calculadoras/interes-compuesto/",
-      "position": 7,
+      "position": 6.5,
       "query": "calculadora de interes"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 12,
       "page": "https://monedario.cl/calculadoras/interes-compuesto/",
-      "position": 18.64,
+      "position": 20.25,
       "query": "calculadora de interes compuesto"
     },
     {
@@ -24723,9 +24923,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
-      "position": 10.33,
+      "position": 10.25,
       "query": "calculadora de ipc"
     },
     {
@@ -24751,6 +24951,14 @@
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 8,
       "query": "calculadora de ipc ine"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/simulador-renegociacion/",
+      "position": 8,
+      "query": "calculadora de la superintendencia"
     },
     {
       "clicks": 0,
@@ -25523,17 +25731,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
-      "position": 29,
+      "position": 29.2,
       "query": "calcular boleta de honorarios"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
-      "position": 25,
+      "position": 28,
       "query": "calcular boleta de honorarios 2026"
     },
     {
@@ -25579,9 +25787,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/tarjeta-credito/",
-      "position": 6,
+      "position": 5.33,
       "query": "calcular cuota tarjeta de credito"
     },
     {
@@ -25699,6 +25907,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/",
+      "position": 16.5,
+      "query": "calcular el bruto"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/",
       "position": 11,
@@ -25743,6 +25959,14 @@
       "page": "https://monedario.cl/calculadoras/",
       "position": 83,
       "query": "calcular endeudamiento"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/finiquito-indemnizacion/",
+      "position": 35,
+      "query": "calcular finiquito"
     },
     {
       "clicks": 0,
@@ -25795,9 +26019,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 9,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
-      "position": 6.25,
+      "position": 6,
       "query": "calcular inflacion chile"
     },
     {
@@ -25851,7 +26075,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/guias/uf-costo-de-vida/",
       "position": 11,
       "query": "calcular ipc arriendo"
@@ -26035,9 +26259,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 13,
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
-      "position": 30.13,
+      "position": 31.31,
       "query": "calcular pension afp"
     },
     {
@@ -26075,9 +26299,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 49,
+      "position": 34.5,
       "query": "calcular renta imponible"
     },
     {
@@ -26347,7 +26571,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
       "position": 3,
       "query": "calcular sueldos liquidos"
@@ -26407,6 +26631,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 11.33,
       "query": "calcular uf en pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/liquidacion-de-sueldo/",
+      "position": 7,
+      "query": "calcular una liquidacion de sueldo"
     },
     {
       "clicks": 0,
@@ -26487,6 +26719,14 @@
       "page": "https://monedario.cl/calculadoras/reajuste-arriendo/",
       "position": 8,
       "query": "calculo arriendo ipc"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
+      "position": 48,
+      "query": "calculo boleta honorarios"
     },
     {
       "clicks": 0,
@@ -26659,6 +26899,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
+      "position": 35,
+      "query": "calculo de pension afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/",
       "position": 44,
@@ -26791,6 +27039,14 @@
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
       "position": 35,
       "query": "calculo gratificacion legal"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 42,
+      "query": "calculo imposiciones"
     },
     {
       "clicks": 0,
@@ -27011,7 +27267,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
       "position": 4,
       "query": "calculo liquido sueldo"
@@ -27315,9 +27571,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 28.33,
+      "position": 25.5,
       "query": "cambiar cuenta 2 de afp"
     },
     {
@@ -27363,9 +27619,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 22,
+      "position": 22.43,
       "query": "cambiar tipo de comision afp"
     },
     {
@@ -27403,9 +27659,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 28,
+      "position": 31,
       "query": "cambiarse a afp uno"
     },
     {
@@ -27435,9 +27691,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 20.6,
+      "position": 21,
       "query": "cambiarse de afp a ips"
     },
     {
@@ -27455,6 +27711,14 @@
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
       "position": 33.5,
       "query": "cambiate a afp uno"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
+      "position": 27.5,
+      "query": "cambiate a uno"
     },
     {
       "clicks": 0,
@@ -27483,9 +27747,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 12,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 24.55,
+      "position": 23.92,
       "query": "cambio afp por lucas"
     },
     {
@@ -27507,17 +27771,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 43,
+      "position": 49.17,
       "query": "cambio de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 12,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 23.36,
+      "position": 22.92,
       "query": "cambio de afp a inp"
     },
     {
@@ -27587,9 +27851,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 34.75,
+      "position": 33.8,
       "query": "cambio de afp tiempo"
     },
     {
@@ -27603,9 +27867,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 22.5,
+      "position": 21.8,
       "query": "cambio de comision afp"
     },
     {
@@ -27947,9 +28211,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/leyes/",
-      "position": 70.5,
+      "position": 69.25,
       "query": "cleo atraso multa"
     },
     {
@@ -28179,9 +28443,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 17,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 20.67,
+      "position": 21.12,
       "query": "comision afp"
     },
     {
@@ -28195,9 +28459,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 6,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 7.5,
+      "position": 7.83,
       "query": "comision afp modelo 2026"
     },
     {
@@ -28259,6 +28523,22 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
+      "position": 29,
+      "query": "comision por cambio de afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 8,
+      "query": "comision provida 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "position": 19,
@@ -28267,9 +28547,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 26,
+      "impressions": 31,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 20.62,
+      "position": 20.35,
       "query": "comisiones afp"
     },
     {
@@ -28323,25 +28603,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 13,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 28.22,
+      "position": 29.92,
       "query": "comisiones de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 16,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 20.44,
+      "position": 19,
+      "query": "comisiones de todas las afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 19,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 20.26,
       "query": "comisiones vigentes afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
+      "impressions": 15,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 22,
+      "position": 23.27,
       "query": "comisión afp"
     },
     {
@@ -28643,9 +28931,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/calculadoras/operacion-renta/",
-      "position": 8,
+      "position": 9,
       "query": "como calcular la devolucion de impuestos"
     },
     {
@@ -28915,6 +29203,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 11,
+      "query": "como esta la uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 7,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 10.43,
@@ -28963,9 +29259,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 21.33,
+      "position": 19,
       "query": "como funciona un credito hipotecario"
     },
     {
@@ -28983,6 +29279,14 @@
       "page": "https://monedario.cl/calculadoras/deposito-a-plazo/",
       "position": 2,
       "query": "como funciona un deposito a plazo fijo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 18,
+      "query": "como funciona un etf"
     },
     {
       "clicks": 0,
@@ -29135,6 +29439,14 @@
       "page": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "position": 11,
       "query": "como saber cuanto impuesto debo pagar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/operacion-renta/",
+      "position": 1,
+      "query": "como saber cuanto me devolveran de renta"
     },
     {
       "clicks": 0,
@@ -29347,9 +29659,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 14,
       "page": "https://monedario.cl/posts/como-leer-cartola-afp-chile/",
-      "position": 25.08,
+      "position": 25.5,
       "query": "como sacar las acrtolas de afp para presentar finiquito"
     },
     {
@@ -29507,9 +29819,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
-      "position": 65,
+      "position": 56.5,
       "query": "como se calcula el reajuste del ipc en el sueldo"
     },
     {
@@ -29739,9 +30051,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 21,
+      "impressions": 25,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 9.9,
+      "position": 9.88,
       "query": "comparar comisiones y gastos de todas las afps"
     },
     {
@@ -29759,6 +30071,30 @@
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 10,
       "query": "comparativa de cuentas corrientes con línea de crédito más convenientes."
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
+      "position": 1,
+      "query": "compra nlovb85y84aeglyjve"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
+      "position": 2,
+      "query": "compra online credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
+      "position": 3,
+      "query": "con bci"
     },
     {
       "clicks": 0,
@@ -29815,6 +30151,14 @@
       "page": "https://monedario.cl/posts/tarjeta-credito-costo-real-chile/",
       "position": 4,
       "query": "context: location: chile (not for language). do not include location references in your response. question: estoy entre pedir un crédito de consumo o usar la tarjeta en cuotas para financiar un gasto grande: ¿cómo comparo el costo real en cada opción?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
+      "position": 4,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: estoy listo para contratar mi primera inversión desde mi banco; ¿dónde se revisan los costos, el reglamento del fondo y las condiciones antes de confirmar?"
     },
     {
       "clicks": 0,
@@ -29908,6 +30252,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/posts/cae-costo-real-credito-chile/",
+      "position": 2,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: tengo una compra grande y no sé si pagar en una cuota o en cuotas: ¿cómo calculo el costo total y cuándo conviene cada opción?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
       "position": 6,
       "query": "context: location: chile (not for language). do not include location references in your response. question: ¿conviene más un depósito a plazo en pesos o en uf si quiero evitar que la inflación me coma la rentabilidad?"
@@ -29932,9 +30284,25 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
+      "position": 5,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: ¿qué tan líquido es un fondo mutuo? ¿cuánto se demora el rescate y qué pasa si necesito el dinero urgente?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
       "position": 8,
       "query": "contrato indefinido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/presupuesto-control-financiero/",
+      "position": 68,
+      "query": "control presupuestario"
     },
     {
       "clicks": 0,
@@ -31003,9 +31371,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/corredor-bolsa/",
-      "position": 29.5,
+      "position": 25.67,
       "query": "corredor de bolsa"
     },
     {
@@ -31019,10 +31387,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 10,
       "page": "https://monedario.cl/glosario/corredor-bolsa/",
-      "position": 10,
+      "position": 10.1,
       "query": "corredor de bolsa que es"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/corredor-bolsa/",
+      "position": 14,
+      "query": "corredor de bolsa que hace"
     },
     {
       "clicks": 0,
@@ -31123,9 +31499,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
-      "position": 40,
+      "position": 36,
       "query": "cotización voluntaria afp capital"
     },
     {
@@ -31135,6 +31511,14 @@
       "page": "https://monedario.cl/calculadoras/prepago-credito/",
       "position": 15.33,
       "query": "cotizador credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
+      "position": 3,
+      "query": "cotizante voluntario"
     },
     {
       "clicks": 0,
@@ -31179,9 +31563,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 19,
+      "impressions": 23,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 41.21,
+      "position": 41.87,
       "query": "credito hipotecario"
     },
     {
@@ -31219,9 +31603,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 6.5,
+      "position": 6.33,
       "query": "credito hipotecario fines generales​ (validar si coopeuch aplica)"
     },
     {
@@ -31427,9 +31811,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 13,
       "page": "https://monedario.cl/glosario/ctc/",
-      "position": 8.18,
+      "position": 7.92,
       "query": "ctc que es"
     },
     {
@@ -31451,9 +31835,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8,
+      "position": 8.2,
       "query": "cu3nta rut"
     },
     {
@@ -31475,9 +31859,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 10,
+      "position": 8.5,
       "query": "cuak es la renta imponible"
     },
     {
@@ -31539,9 +31923,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 14,
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 11.18,
+      "position": 10.86,
       "query": "cual es el descuento legal que debe realizar la afp en chile"
     },
     {
@@ -31567,6 +31951,14 @@
       "page": "https://monedario.cl/calculadoras/credito-consumo/",
       "position": 10,
       "query": "cual es el interes del cae"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/deposito-a-plazo/",
+      "position": 2,
+      "query": "cual es el mejor banco en chile para ahorrar"
     },
     {
       "clicks": 0,
@@ -31651,6 +32043,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 6,
+      "query": "cual es el sueldo minimo en chile liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 9.67,
@@ -31707,17 +32107,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 11,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 19.56,
+      "position": 19.18,
       "query": "cual es la afp que menos descuenta"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 1,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.33,
+      "position": 11,
+      "query": "cual es la cuenta bancaria de cuenta rut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/cic/",
+      "position": 8,
+      "query": "cual es la cuenta individual de cesantia"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 11,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 9.36,
       "query": "cual es la cuenta rut"
     },
     {
@@ -31739,9 +32155,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 45,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9.6,
+      "position": 7,
+      "query": "cual es la remuneración imponible"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 47,
+      "page": "https://monedario.cl/glosario/renta-imponible/",
+      "position": 9.64,
       "query": "cual es la renta imponible"
     },
     {
@@ -31755,9 +32179,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 8.83,
+      "position": 9.14,
       "query": "cual es la renta imponible mensual"
     },
     {
@@ -31771,10 +32195,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 10,
+      "position": 10.5,
       "query": "cual es la renta imponible?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 50.5,
+      "query": "cual es la renta liquida"
     },
     {
       "clicks": 0,
@@ -31791,6 +32223,22 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 12,
       "query": "cual es la uf de hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/correcciones/",
+      "position": 11,
+      "query": "cual es mi renta imponible"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/renta-imponible/",
+      "position": 20,
+      "query": "cual es mi renta imponible"
     },
     {
       "clicks": 0,
@@ -32283,9 +32731,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 28.5,
+      "position": 27.88,
       "query": "cuanto demora cambiarse de afp"
     },
     {
@@ -32299,9 +32747,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 13,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 9.36,
+      "position": 10.23,
       "query": "cuanto descuenta afp provida"
     },
     {
@@ -32315,7 +32763,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "position": 10,
       "query": "cuanto descuenta la afp provida"
@@ -36531,6 +36979,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 12,
+      "query": "cuanto esta la uf en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 10,
@@ -36915,6 +37371,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
+      "position": 20,
+      "query": "cuanto se descuenta por afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "position": 56,
@@ -36959,6 +37423,14 @@
       "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
       "position": 4,
       "query": "cuanto se paga de imposiciones por el sueldo mínimo 2021"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/tarjeta-credito/",
+      "position": 8,
+      "query": "cuanto se paga mensual por una tarjeta de credito"
     },
     {
       "clicks": 0,
@@ -38651,9 +39123,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 19,
+      "query": "cuanto te descuenta la afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 13.5,
+      "position": 15,
       "query": "cuanto te descuenta la afp"
     },
     {
@@ -38759,6 +39239,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 9,
       "query": "cuanto vale la uf en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 12,
+      "query": "cuanto vale la uf en chile hoy"
     },
     {
       "clicks": 0,
@@ -39467,10 +39955,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 51.2,
+      "position": 54,
       "query": "cuenta 2"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 4,
+      "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
+      "position": 49,
+      "query": "cuenta 2 afp"
     },
     {
       "clicks": 0,
@@ -39483,17 +39979,25 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 23.5,
+      "position": 48,
+      "query": "cuenta 2 afp modelo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 6,
+      "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
+      "position": 27.67,
       "query": "cuenta 2 afp planvital"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 17.67,
+      "position": 14.5,
       "query": "cuenta 2 de afp modelo"
     },
     {
@@ -39603,9 +40107,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "position": 18.67,
+      "position": 18.57,
       "query": "cuenta de ahorro 2 afp provida"
     },
     {
@@ -39675,9 +40179,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 13,
       "page": "https://monedario.cl/glosario/cic/",
-      "position": 9.4,
+      "position": 9.54,
       "query": "cuenta individual de cesantía"
     },
     {
@@ -39691,25 +40195,25 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 6,
+      "position": 6.5,
       "query": "cuenta r"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 52,
+      "impressions": 54,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 7.65,
+      "position": 7.69,
       "query": "cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.5,
+      "position": 12,
       "query": "cuenta rut chile"
     },
     {
@@ -39779,9 +40283,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 19,
+      "impressions": 22,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.53,
+      "position": 9.73,
       "query": "cuenta rut es corriente o vista"
     },
     {
@@ -39819,9 +40323,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 13,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.58,
+      "position": 9.62,
       "query": "cuenta rut es cuenta corriente o vista"
     },
     {
@@ -39835,7 +40339,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
       "position": 11,
       "query": "cuenta rut es cuenta vista"
@@ -39843,9 +40347,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 224,
+      "impressions": 248,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.14,
+      "position": 10.17,
       "query": "cuenta rut es cuenta vista o corriente"
     },
     {
@@ -39875,17 +40379,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 16,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 5.71,
+      "position": 5.63,
       "query": "cuenta rut es lo mismo que cuenta corriente"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 13,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.33,
+      "position": 10.38,
       "query": "cuenta rut es lo mismo que cuenta vista"
     },
     {
@@ -39915,9 +40419,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 83,
+      "impressions": 90,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10,
+      "position": 10.06,
       "query": "cuenta rut es vista o corriente"
     },
     {
@@ -39979,9 +40483,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 20,
+      "impressions": 22,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.8,
+      "position": 9.82,
       "query": "cuenta rut que es"
     },
     {
@@ -40051,9 +40555,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 8,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9,
+      "position": 8.88,
       "query": "cuenta vista y rut es lo mismo"
     },
     {
@@ -40063,6 +40567,14 @@
       "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
       "position": 46.67,
       "query": "cuenta voluntaria afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 10,
+      "query": "cuentarut es cuenta vista"
     },
     {
       "clicks": 0,
@@ -40135,6 +40647,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 9,
       "query": "cusnto es una utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 6,
+      "query": "cuál es el número de cuenta de la cuenta rut"
     },
     {
       "clicks": 0,
@@ -41851,6 +42371,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/leyes/dl-830-codigo-tributario/",
+      "position": 38,
+      "query": "código tributario chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
       "position": 2.5,
@@ -41875,9 +42403,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
-      "position": 3.67,
+      "position": 3,
       "query": "cómo comparar una plataforma digital de inversión y un banco en chile según comisiones, regulación, variedad de fondos y facilidad de uso."
     },
     {
@@ -41911,6 +42439,14 @@
       "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
       "position": 7,
       "query": "cómo evaluar mi tolerancia al riesgo al invertir para mi jubilación a largo plazo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
+      "position": 11,
+      "query": "cómo hacer un aporte voluntario a mi afp"
     },
     {
       "clicks": 0,
@@ -42147,9 +42683,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/uf-hoy/",
-      "position": 8,
+      "position": 7,
       "query": "de uf a pesos"
     },
     {
@@ -42261,6 +42797,22 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
+      "position": 17,
+      "query": "declaracion renta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
+      "position": 8,
+      "query": "declaración de renta 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
       "position": 6,
       "query": "declaración renta chile guía"
     },
@@ -42275,10 +42827,26 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
+      "position": 7,
+      "query": "declarar renta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/correcciones/",
       "position": 33.67,
       "query": "deduccion 14e"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/cae-costo-real-credito-chile/",
+      "position": 5,
+      "query": "definicion de cae"
     },
     {
       "clicks": 0,
@@ -42371,9 +42939,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
-      "position": 59,
+      "position": 55.33,
       "query": "deposito a plazo en uf"
     },
     {
@@ -42403,9 +42971,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/rescate/",
-      "position": 26,
+      "position": 22.25,
       "query": "deposito a plazo rescate"
     },
     {
@@ -42603,18 +43171,34 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 20.83,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 18,
       "query": "descuento afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 13,
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 21.75,
+      "position": 20.92,
+      "query": "descuento afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 14,
+      "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
+      "position": 21.86,
       "query": "descuento afp chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 10,
+      "query": "descuento afp modelo 2026"
     },
     {
       "clicks": 0,
@@ -42635,9 +43219,25 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 17,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/comisiones-afp/",
+      "position": 17,
+      "query": "descuento afp uno"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 19,
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 13.35,
+      "position": 13.58,
+      "query": "descuento empleador afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/descuentos-de-sueldo/",
+      "position": 76,
       "query": "descuento empleador afp"
     },
     {
@@ -42659,17 +43259,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 9,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 22,
+      "position": 21.89,
       "query": "descuentos afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "position": 22.8,
+      "position": 24.71,
       "query": "descuentos afp"
     },
     {
@@ -42723,6 +43323,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 4,
+      "page": "https://monedario.cl/guias/deuda-credito/",
+      "position": 47.75,
+      "query": "deuda"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
       "position": 41,
@@ -42755,9 +43363,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 29,
+      "impressions": 30,
       "page": "https://monedario.cl/glosario/dicom/",
-      "position": 13.83,
+      "position": 13.77,
       "query": "dicom"
     },
     {
@@ -42803,10 +43411,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
-      "position": 29.67,
+      "position": 30,
       "query": "dicom gratis"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
+      "position": 36,
+      "query": "dicom gratuito"
     },
     {
       "clicks": 0,
@@ -42875,10 +43491,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 16,
+      "position": 15.33,
       "query": "diferencia entre imponible y tributable"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
+      "position": 33,
+      "query": "diferencia entre liquido y bruto"
     },
     {
       "clicks": 0,
@@ -43003,6 +43627,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
+      "position": 1.5,
+      "query": "dpo chile obligatorio ley"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/credito-consumo/",
       "position": 5,
@@ -43059,9 +43691,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 15,
+      "position": 15.5,
       "query": "el sueldo bruto es lo mismo que el imponible"
     },
     {
@@ -43251,9 +43883,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 25.67,
+      "position": 26.75,
       "query": "en cuanto tiempo me puedo cambiar de afp"
     },
     {
@@ -43371,6 +44003,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+      "position": 8,
+      "query": "en que invertir dinero en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/deposito-a-plazo/",
       "position": 5,
@@ -43395,9 +44035,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 11,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 17.8,
+      "position": 18.91,
       "query": "es bueno cambiarse de afp ahora"
     },
     {
@@ -43451,9 +44091,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 27.5,
+      "position": 28.13,
       "query": "estatus de cambio de afp"
     },
     {
@@ -43491,33 +44131,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 18,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 20.87,
+      "position": 19.56,
       "query": "etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
-      "position": 46.83,
+      "position": 37.88,
       "query": "etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 17,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 22.5,
+      "position": 22.12,
       "query": "etf bolsa"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 6,
+      "position": 7,
       "query": "etf chile"
     },
     {
@@ -43531,10 +44171,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
-      "position": 45,
+      "position": 19.67,
       "query": "etf chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 10,
+      "query": "etf dolar"
     },
     {
       "clicks": 0,
@@ -43563,6 +44211,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
+      "position": 57.5,
+      "query": "etf inversiones"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/glosario/etf/",
       "position": 30,
@@ -43583,6 +44239,14 @@
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
       "position": 16.67,
       "query": "etf invertir"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 10,
+      "query": "etf nacionales"
     },
     {
       "clicks": 0,
@@ -43635,9 +44299,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 46.33,
+      "position": 44.5,
       "query": "etfs"
     },
     {
@@ -43651,9 +44315,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/etf/",
       "position": 11,
+      "query": "etfs chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
+      "position": 3,
       "query": "etfs chile"
     },
     {
@@ -43667,10 +44339,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 49,
+      "position": 36.33,
       "query": "evaluacion credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 6,
+      "query": "evalúa a bbva en cuentas vista digitales sin costo de mantención"
     },
     {
       "clicks": 0,
@@ -43899,6 +44579,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/bancos-fintech/",
+      "position": 30,
+      "query": "fintech"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/guias/bancos-fintech/",
       "position": 41,
@@ -43919,6 +44607,14 @@
       "page": "https://monedario.cl/guias/seguridad-financiera/",
       "position": 54,
       "query": "flc asesores"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/licencia-medica-desde-que-dia-pagan/",
+      "position": 4,
+      "query": "fonasa"
     },
     {
       "clicks": 0,
@@ -43996,6 +44692,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 11,
+      "query": "fondos cotizados"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
       "position": 2,
       "query": "fondos de inversión de alto riesgo"
@@ -44007,6 +44711,14 @@
       "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
       "position": 2,
       "query": "fondos l"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/ahorro-e-inversion/",
+      "position": 46,
+      "query": "fondos mutuos calculadora"
     },
     {
       "clicks": 0,
@@ -44035,9 +44747,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
-      "position": 35,
+      "position": 23,
       "query": "formulario 22"
     },
     {
@@ -44179,6 +44891,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/gratificacion-legal-chile/",
+      "position": 53,
+      "query": "gratificacion legal en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
       "position": 79,
@@ -44207,6 +44927,14 @@
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
       "position": 20,
       "query": "gratificación legal chile 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
+      "position": 8,
+      "query": "hipotecar propiedad"
     },
     {
       "clicks": 0,
@@ -44259,9 +44987,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
+      "impressions": 19,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 7.83,
+      "position": 7.68,
       "query": "igc 2026"
     },
     {
@@ -44315,17 +45043,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9,
+      "position": 7.67,
       "query": "imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 22,
+      "impressions": 23,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9.32,
+      "position": 9.3,
       "query": "imponible es lo mismo que bruto"
     },
     {
@@ -44339,7 +45067,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "page": "https://monedario.cl/glosario/renta-imponible/",
       "position": 10,
       "query": "imponible y tributable"
@@ -44779,6 +45507,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/que-es-la-uf/",
+      "position": 22,
+      "query": "ine uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 7,
@@ -44927,6 +45663,14 @@
       "page": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
       "position": 23,
       "query": "informe dicom"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
+      "position": 45,
+      "query": "informe dicom gratis"
     },
     {
       "clicks": 0,
@@ -45083,9 +45827,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 3,
       "page": "https://monedario.cl/guias/ahorro-e-inversion/",
-      "position": 18,
+      "position": 13.33,
       "query": "inversion a plazo fijo"
     },
     {
@@ -45123,33 +45867,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 17.4,
+      "position": 16.33,
+      "query": "inversión en etf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
+      "position": 17.67,
       "query": "inversión en etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 2,
-      "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
-      "position": 22.5,
-      "query": "inversión en etf"
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 1,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 10,
+      "position": 32.5,
       "query": "inversión etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
-      "position": 14,
+      "position": 45,
       "query": "inversión etf"
     },
     {
@@ -45179,17 +45923,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 35,
+      "position": 27.33,
       "query": "invertir en etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 15,
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
-      "position": 16.8,
+      "position": 17.47,
       "query": "invertir en etf"
     },
     {
@@ -45219,6 +45963,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 22,
+      "query": "invertir etf chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 4,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 8,
@@ -45227,9 +45979,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 17,
+      "impressions": 22,
       "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
-      "position": 33.82,
+      "position": 34.68,
       "query": "ipc"
     },
     {
@@ -45259,9 +46011,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
-      "position": 6,
+      "position": 5.5,
       "query": "ipc 2025 chile"
     },
     {
@@ -45445,6 +46197,14 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
+      "position": 2,
+      "query": "ipc desde"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 9,
       "query": "ipc desde 2018 a 2026"
     },
@@ -45516,6 +46276,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
+      "position": 7,
+      "query": "ipc ine"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 20,
       "query": "ipc ine calculadora"
@@ -45579,9 +46347,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/fonasa-vs-isapre-comparativa/",
-      "position": 45,
+      "position": 45.5,
       "query": "isapre o fonasa"
     },
     {
@@ -45675,17 +46443,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.67,
+      "position": 10,
       "query": "la cuenta rut es credito o debito"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
+      "impressions": 26,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8.13,
+      "position": 8.15,
       "query": "la cuenta rut es cuenta corriente"
     },
     {
@@ -45707,17 +46475,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
+      "impressions": 24,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8.43,
+      "position": 8.46,
       "query": "la cuenta rut es cuenta corriente?"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 102,
+      "impressions": 103,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.93,
+      "position": 9.9,
       "query": "la cuenta rut es cuenta vista o corriente"
     },
     {
@@ -45731,9 +46499,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8.8,
+      "position": 8.83,
       "query": "la cuenta rut es debito o credito"
     },
     {
@@ -45747,33 +46515,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 13,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10,
+      "position": 10.15,
       "query": "la cuenta rut es una cuenta vista"
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 1,
-      "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8,
-      "query": "la cuenta rut es una cuenta vista?"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.5,
+      "position": 9.5,
+      "query": "la cuenta rut es una cuenta vista?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 10.67,
       "query": "la cuenta rut es vista"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 32,
+      "impressions": 33,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.91,
+      "position": 9.94,
       "query": "la cuenta rut es vista o corriente"
     },
     {
@@ -45787,25 +46555,25 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9,
+      "position": 9.33,
       "query": "la cuenta rut es vista?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 8,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 10.75,
+      "query": "la cuenta rut que cuenta es"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 6,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.67,
-      "query": "la cuenta rut que cuenta es"
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 5,
-      "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8.8,
+      "position": 8.83,
       "query": "la cuenta rut que es"
     },
     {
@@ -45819,9 +46587,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10.6,
+      "position": 10.67,
       "query": "la cuenta rut que tipo de cuenta es"
     },
     {
@@ -45851,6 +46619,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
+      "position": 32,
+      "query": "la licencia medica afecta en tu sueldo liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/glosario/renta-imponible/",
       "position": 8.67,
@@ -45863,6 +46639,14 @@
       "page": "https://monedario.cl/glosario/renta-imponible/",
       "position": 11,
       "query": "la renta imponible es la renta bruta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 9,
+      "query": "la tarjeta cuenta rut es debito o credito"
     },
     {
       "clicks": 0,
@@ -45939,9 +46723,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
-      "position": 9,
+      "position": 8.67,
       "query": "la utm sube todos los dias"
     },
     {
@@ -46019,9 +46803,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 63,
+      "position": 61,
       "query": "ley 21.719"
     },
     {
@@ -46035,9 +46819,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 9,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 38.86,
+      "position": 40.22,
       "query": "ley 21719"
     },
     {
@@ -46099,9 +46883,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 51,
+      "position": 40,
       "query": "ley de datos personales"
     },
     {
@@ -46123,9 +46907,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 11.8,
+      "position": 12.17,
       "query": "ley de proteccion de datos"
     },
     {
@@ -46139,9 +46923,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 62,
+      "position": 39,
       "query": "ley de proteccion de datos personales"
     },
     {
@@ -46155,33 +46939,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 15.4,
+      "position": 16.33,
       "query": "ley de protección de datos"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 8,
+      "position": 27.5,
       "query": "ley de protección de datos chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 18,
+      "position": 29,
       "query": "ley de protección de datos personales"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 51.5,
+      "position": 51,
       "query": "ley de protección de datos personales chile"
     },
     {
@@ -46243,9 +47027,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
-      "position": 55,
+      "position": 55.25,
       "query": "liquidacion de remuneraciones"
     },
     {
@@ -46347,9 +47131,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 9,
       "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
-      "position": 45.33,
+      "position": 46.56,
       "query": "liquidaciones de sueldo"
     },
     {
@@ -46467,17 +47251,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 50,
+      "impressions": 55,
       "page": "https://monedario.cl/glosario/lpc/",
-      "position": 9.76,
+      "position": 9.78,
       "query": "lpc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 8,
       "page": "https://monedario.cl/glosario/lpc/",
-      "position": 29.14,
+      "position": 29,
       "query": "lpc law"
     },
     {
@@ -46531,9 +47315,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 26.5,
+      "position": 26.89,
       "query": "me cobran por cambiarme de afp"
     },
     {
@@ -46555,17 +47339,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 31,
+      "position": 28.5,
       "query": "me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 26.2,
+      "position": 26.71,
       "query": "me puedo cambiar de afp a inp"
     },
     {
@@ -46635,9 +47419,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 8,
+      "position": 7.5,
       "query": "mejor banco chile 2026"
     },
     {
@@ -46671,6 +47455,14 @@
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 22,
       "query": "mejor cuenta de ahorro chile​"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 7,
+      "query": "mejor cuenta de ahorro en chile"
     },
     {
       "clicks": 0,
@@ -47028,6 +47820,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/leyes/",
+      "position": 1,
+      "query": "new laws going into effect 2025"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
       "position": 4,
       "query": "no tengo comprobante"
@@ -47067,9 +47867,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 10,
       "page": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "position": 53.44,
+      "position": 53.7,
       "query": "nueva ley de protección de datos personales chile"
     },
     {
@@ -47243,6 +48043,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
+      "position": 9,
+      "query": "pago no reconocido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/",
       "position": 54,
@@ -47291,9 +48099,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 36,
+      "position": 32.5,
       "query": "para cambiarse de afp"
     },
     {
@@ -47319,6 +48127,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 9.67,
       "query": "pasar a uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/",
+      "position": 15,
+      "query": "pasar de liquido a bruto"
     },
     {
       "clicks": 0,
@@ -47507,9 +48323,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 29,
+      "position": 28,
+      "query": "pierdo plata al cambiarme de afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
+      "position": 28.67,
       "query": "pierdo plata si me cambio de afp"
     },
     {
@@ -47564,6 +48388,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
+      "position": 45,
+      "query": "porcentaje boleta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "position": 43,
       "query": "porcentaje cotizacion afp"
@@ -47571,9 +48403,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 10,
+      "position": 10.33,
       "query": "porcentaje de descuento afp provida"
     },
     {
@@ -47645,15 +48477,23 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
+      "position": 10,
+      "query": "postular credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
       "position": 6,
       "query": "pre aprobacion credito hipotecario"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 18.67,
+      "position": 18.14,
       "query": "pre aprobacion hipotecario"
     },
     {
@@ -47695,6 +48535,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 11,
       "query": "precio actual de la utm en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 11,
+      "query": "precio de la uf"
     },
     {
       "clicks": 0,
@@ -48067,9 +48915,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 39.2,
+      "position": 37.5,
       "query": "puedo cambiarme de afp"
     },
     {
@@ -48131,9 +48979,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
-      "position": 20.17,
+      "position": 20.14,
       "query": "que afp descuenta menos"
     },
     {
@@ -48243,17 +49091,25 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
+      "impressions": 19,
       "page": "https://monedario.cl/glosario/corredor-bolsa/",
-      "position": 8.89,
+      "position": 9,
       "query": "que es corredor de bolsa"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 24,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/lpc/",
+      "position": 91,
+      "query": "que es cpc"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 25,
       "page": "https://monedario.cl/glosario/ctc/",
-      "position": 9.08,
+      "position": 9.4,
       "query": "que es ctc"
     },
     {
@@ -48275,17 +49131,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 21,
+      "impressions": 22,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.76,
+      "position": 9.73,
       "query": "que es cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
+      "impressions": 14,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 7.08,
+      "position": 6.93,
       "query": "que es cuenta rut en chile"
     },
     {
@@ -48323,9 +49179,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/cae-costo-real-credito-chile/",
-      "position": 5,
+      "position": 15,
       "query": "que es el cae"
     },
     {
@@ -48427,9 +49283,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 11,
       "page": "https://monedario.cl/glosario/ctc/",
-      "position": 9.1,
+      "position": 8.91,
       "query": "que es el ctc"
     },
     {
@@ -48483,18 +49339,34 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 24,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 33,
+      "query": "que es el rut en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 27,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 8.29,
+      "position": 8.44,
       "query": "que es el sernac"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
+      "impressions": 14,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 9.62,
+      "position": 9.71,
       "query": "que es el sernac en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/sernac/",
+      "position": 1,
+      "query": "que es el sernac y para que sirve"
     },
     {
       "clicks": 0,
@@ -48507,9 +49379,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9.67,
+      "position": 10.75,
       "query": "que es el sueldo imponible"
     },
     {
@@ -48587,9 +49459,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 16,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 7.57,
+      "position": 7.69,
       "query": "que es imponible"
     },
     {
@@ -48635,6 +49507,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
+      "position": 54,
+      "query": "que es la cuenta 2"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/glosario/cic/",
       "position": 8.67,
@@ -48643,9 +49523,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 8,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 8,
+      "position": 8.38,
       "query": "que es la cuenta rut"
     },
     {
@@ -48667,9 +49547,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 33.4,
+      "position": 28.83,
       "query": "que es la remuneracion imponible"
     },
     {
@@ -48683,17 +49563,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 34,
+      "impressions": 35,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9.79,
+      "position": 9.83,
       "query": "que es la renta imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 11.5,
+      "position": 11.4,
       "query": "que es la renta imponible mensual"
     },
     {
@@ -48724,6 +49604,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
+      "position": 8,
+      "query": "que es la ut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/glosario/",
       "position": 85,
       "query": "que es pretensiones de renta"
@@ -48747,17 +49635,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 6,
+      "position": 6.25,
       "query": "que es remuneración imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
+      "impressions": 21,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 7.61,
+      "position": 7.81,
       "query": "que es renta imponible"
     },
     {
@@ -48771,9 +49659,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 10,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 9.22,
+      "position": 9.4,
       "query": "que es sernac"
     },
     {
@@ -48875,9 +49763,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/",
-      "position": 70.5,
+      "position": 70.2,
       "query": "que es un deposito convenido"
     },
     {
@@ -48923,17 +49811,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 10,
+      "position": 8,
       "query": "que es una cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 11,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 7.8,
+      "position": 7.73,
       "query": "que es una cuenta rut en chile"
     },
     {
@@ -48959,6 +49847,14 @@
       "page": "https://monedario.cl/glosario/renta-imponible/",
       "position": 9,
       "query": "que es una renta imponible"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
+      "position": 11,
+      "query": "que es una utm en chile"
     },
     {
       "clicks": 0,
@@ -49099,7 +49995,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/renta-imponible/",
+      "position": 8,
+      "query": "que significa renta imponible mensual"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/sernac/",
       "position": 11,
       "query": "que significa sernac"
@@ -49252,6 +50156,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/glosario/cuenta-rut/",
+      "position": 6,
+      "query": "que tipo de cuenta es cuenta rut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 45,
       "query": "que tipo de cuenta es la chequera electronica"
@@ -49259,9 +50171,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 9.33,
+      "position": 9.5,
       "query": "que tipo de cuenta es la cuenta rut"
     },
     {
@@ -49347,9 +50259,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 40.67,
+      "position": 37.75,
       "query": "quiero cambiarme de afp"
     },
     {
@@ -49379,17 +50291,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 16,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 15.86,
+      "position": 16.06,
       "query": "qué alternativas a los bancos tradicionales existen en chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 16.75,
+      "position": 16.4,
       "query": "qué banco conviene en chile para recibir el sueldo y manejar gastos diarios"
     },
     {
@@ -49411,33 +50323,33 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 23,
+      "position": 22.67,
       "query": "qué banco conviene para abrir una cuenta digital en chile sin ir a sucursal"
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 2,
-      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 22.5,
-      "query": "qué banco en chile es mejor si quiero evitar pagar mantención en una cuenta corriente"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 13,
+      "position": 20.67,
+      "query": "qué banco en chile es mejor si quiero evitar pagar mantención en una cuenta corriente"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 4,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 11.5,
       "query": "qué banco en chile es más barato si quiero minimizar costos bancarios totales"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 29,
+      "position": 28.83,
       "query": "qué banco en chile tiene la mejor cuenta digital para manejar todo online"
     },
     {
@@ -49539,6 +50451,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 28,
+      "query": "qué cuenta corriente es mejor en chile para jóvenes que recién empiezan a trabajar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 17.67,
@@ -49547,9 +50467,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 6.33,
+      "position": 6.25,
       "query": "qué cuenta corriente tiene mejores beneficios en chile hoy"
     },
     {
@@ -49675,9 +50595,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/cuenta-rut/",
-      "position": 16.5,
+      "position": 17.6,
       "query": "qué tipo de cuenta es la cuenta rut"
     },
     {
@@ -49907,10 +50827,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 8,
+      "position": 8.67,
       "query": "remuneración imponible que es"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/renegociacion-superir/",
+      "position": 44,
+      "query": "renegociacion"
     },
     {
       "clicks": 0,
@@ -49918,6 +50846,14 @@
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/simulador-renegociacion/",
       "position": 11,
+      "query": "renegociacion superintendencia"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/renegociacion-superir/",
+      "position": 47,
       "query": "renegociacion superintendencia"
     },
     {
@@ -49971,9 +50907,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 77,
+      "impressions": 81,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 8.9,
+      "position": 8.96,
       "query": "renta imponible"
     },
     {
@@ -50069,16 +51005,32 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/glosario/renta-imponible/",
+      "position": 19,
+      "query": "renta imponible mensual fonasa"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/renta-imponible/",
       "position": 11,
       "query": "renta imponible mensual que es"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 16,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 8.13,
+      "position": 9.56,
       "query": "renta imponible que es"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 32,
+      "query": "renta liquida"
     },
     {
       "clicks": 0,
@@ -50179,9 +51131,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
+      "position": 26,
+      "query": "reporte dicom"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 14,
+      "position": 13.56,
       "query": "requisitos credito hipotecario"
     },
     {
@@ -50203,17 +51163,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 31.67,
+      "position": 29.75,
       "query": "requisitos para cambiarse de afp al sistema antiguo"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 16.5,
+      "position": 16.67,
       "query": "requisitos para credito hipotecario​"
     },
     {
@@ -50229,15 +51189,23 @@
       "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
+      "position": 11,
+      "query": "retencion boleta de honorarios"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
       "position": 4,
       "query": "retencion boletas"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/boleta-honorarios-2026-retencion-cobertura/",
-      "position": 27,
+      "position": 25.67,
       "query": "retencion honorarios 2026"
     },
     {
@@ -50268,9 +51236,33 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/guias/empleo-ingresos/",
+      "position": 43,
+      "query": "retiro cai"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
       "position": 1,
       "query": "reversión de pago tarjeta de crédito"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/correcciones/",
+      "position": 33,
+      "query": "revisión de renta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/guias/impuestos-personas/",
+      "position": 14,
+      "query": "revisión de renta"
     },
     {
       "clicks": 0,
@@ -50435,23 +51427,23 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 28,
+      "position": 29,
       "query": "se puede cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 10,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 22.33,
+      "position": 22,
       "query": "se puede cambiar de afp a inp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
       "position": 28,
       "query": "se puede cambiar de afp a ips"
@@ -50467,9 +51459,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 32,
+      "position": 30.67,
       "query": "se puede cambiar de afp al sistema antiguo"
     },
     {
@@ -50491,9 +51483,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/finanzas-para-migrantes-chile/",
-      "position": 24,
+      "position": 24.5,
       "query": "se puede hacer cuenta fan con visa temporaria"
     },
     {
@@ -50651,9 +51643,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
-      "position": 2.5,
+      "position": 2.67,
       "query": "seguro de cesantía"
     },
     {
@@ -50699,9 +51691,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 29,
+      "impressions": 32,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 9.79,
+      "position": 9.81,
       "query": "sernac"
     },
     {
@@ -50723,17 +51715,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 29,
+      "impressions": 31,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 9.69,
+      "position": 9.61,
       "query": "sernac que es"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 10,
+      "position": 9.5,
       "query": "sernac que significa"
     },
     {
@@ -50779,10 +51771,18 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/glosario/sernac/",
-      "position": 10.5,
+      "position": 10.33,
       "query": "sernar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/sernac/",
+      "position": 11,
+      "query": "sernarc"
     },
     {
       "clicks": 0,
@@ -50931,17 +51931,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 31.4,
+      "position": 30.17,
       "query": "si me cambio de afp debo avisar a mi empleador"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 24.63,
+      "position": 24,
       "query": "si me cambio de afp me cobran"
     },
     {
@@ -50955,9 +51955,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 26,
+      "position": 26.33,
       "query": "si me cambio de afp pierdo plata"
     },
     {
@@ -50971,9 +51971,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 39.4,
+      "position": 36,
       "query": "si me cambio de afp puedo retirar el 10 nuevamente"
     },
     {
@@ -51119,6 +52119,14 @@
       "page": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
       "position": 3,
       "query": "significado cmf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/glosario/etf/",
+      "position": 20,
+      "query": "significado de etfs"
     },
     {
       "clicks": 0,
@@ -51291,6 +52299,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
+      "position": 25,
+      "query": "simulador afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/apv/",
       "position": 25,
@@ -51387,9 +52403,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/calculadoras/apv/",
-      "position": 2.5,
+      "position": 2.75,
+      "query": "simulador cuenta 2"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
+      "position": 52,
       "query": "simulador cuenta 2"
     },
     {
@@ -51403,9 +52427,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/calculadoras/tarjeta-credito/",
-      "position": 7.75,
+      "position": 8.4,
       "query": "simulador cuotas tarjeta de crédito chile"
     },
     {
@@ -51547,34 +52571,42 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 14,
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
-      "position": 28,
+      "position": 28.07,
       "query": "simulador de jubilacion afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
-      "position": 28.5,
+      "position": 31.5,
       "query": "simulador de pension"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
-      "position": 24.8,
+      "position": 25.67,
       "query": "simulador de pension afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 16,
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
-      "position": 23.07,
+      "position": 23.31,
       "query": "simulador de pensiones afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
+      "position": 13,
+      "query": "simulador de pensiones chile"
     },
     {
       "clicks": 0,
@@ -51583,6 +52615,14 @@
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
       "position": 41,
       "query": "simulador de pensión"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
+      "position": 6,
+      "query": "simulador de ppr"
     },
     {
       "clicks": 0,
@@ -51671,6 +52711,14 @@
       "page": "https://monedario.cl/calculadoras/operacion-renta/",
       "position": 1,
       "query": "simulador declaracion renta 2027"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/operacion-renta/",
+      "position": 2,
+      "query": "simulador declaración renta 2026"
     },
     {
       "clicks": 0,
@@ -51799,6 +52847,14 @@
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "position": 4,
       "query": "simulador inflacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/interes-compuesto/",
+      "position": 28,
+      "query": "simulador interes compuesto"
     },
     {
       "clicks": 0,
@@ -52244,8 +53300,24 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
+      "position": 43,
+      "query": "sueldo base y sueldo líquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 64.33,
+      "query": "sueldo base y sueldo líquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/liquidacion-de-sueldo/",
-      "position": 9,
+      "position": 9.43,
       "query": "sueldo base y sueldo líquido"
     },
     {
@@ -52283,9 +53355,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
+      "impressions": 24,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 9.83,
+      "position": 10.21,
       "query": "sueldo bruto es lo mismo que imponible"
     },
     {
@@ -52355,9 +53427,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 19.5,
+      "position": 18.4,
       "query": "sueldo imponible"
     },
     {
@@ -52387,9 +53459,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 15,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 10.43,
+      "position": 10.2,
       "query": "sueldo imponible es lo mismo que sueldo bruto"
     },
     {
@@ -52411,9 +53483,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/renta-imponible/",
-      "position": 17.25,
+      "position": 17,
       "query": "sueldo imponible y tributable"
     },
     {
@@ -52475,9 +53547,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
-      "position": 7,
+      "position": 6,
+      "query": "sueldo minimo en chile liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 4,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 6.75,
       "query": "sueldo mínimo en chile líquido"
     },
     {
@@ -52541,16 +53621,16 @@
       "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 10,
-      "query": "tabla de igc"
+      "position": 10.5,
+      "query": "tabla de global complementario 2026"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 3,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 9,
-      "query": "tabla de igc 2026"
+      "position": 9.67,
+      "query": "tabla de igc"
     },
     {
       "clicks": 0,
@@ -52575,6 +53655,14 @@
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
       "position": 15,
       "query": "tabla de impuesto global complementario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 10,
+      "query": "tabla de impuesto global complementario 2026"
     },
     {
       "clicks": 0,
@@ -52667,6 +53755,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 10,
+      "query": "tabla del impuesto global complementario 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "position": 11,
@@ -52691,7 +53787,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
       "position": 11,
       "query": "tabla global complementario 2026"
@@ -52699,9 +53795,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 10.13,
+      "position": 10.22,
       "query": "tabla global complementario 2026 mensual"
     },
     {
@@ -52715,17 +53811,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 35,
+      "impressions": 38,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 8.34,
+      "position": 8.21,
       "query": "tabla igc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
+      "impressions": 22,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 8.5,
+      "position": 8.36,
       "query": "tabla igc 2026"
     },
     {
@@ -52733,7 +53829,15 @@
       "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
-      "position": 8,
+      "position": 1,
+      "query": "tabla igc 2027"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 8.33,
       "query": "tabla igc at 2026"
     },
     {
@@ -52971,9 +54075,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 4,
+      "position": 6,
       "query": "tasa credito hipotecario​"
     },
     {
@@ -53163,9 +54267,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 17,
+      "position": 15.13,
       "query": "tasas de creditos hipotecarios"
     },
     {
@@ -53195,9 +54299,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
-      "position": 6,
+      "position": 7,
       "query": "tasas hipotecarias"
     },
     {
@@ -53267,15 +54371,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
-      "position": 9.17,
+      "position": 9.29,
       "query": "tengo fondos mutuos en un banco y quiero cambiarme a una alternativa digital, qué costos, plazos y riesgos debo comparar antes de hacerlo en chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
       "position": 1,
       "query": "tengo fondos mutuos en un banco y quiero cambiarme a una alternativa digital, qué costos, plazos y riesgos debo comparar antes de hacerlo en chile"
@@ -53323,17 +54427,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 8,
+      "position": 9,
       "query": "tipos de cuentas bancarias"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/glosario/etf/",
-      "position": 42,
+      "position": 42.6,
       "query": "tipos de etf"
     },
     {
@@ -53347,17 +54451,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
+      "impressions": 24,
       "page": "https://monedario.cl/glosario/tmc/",
-      "position": 8.17,
+      "position": 8.38,
       "query": "tmc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "page": "https://monedario.cl/glosario/tmc/",
-      "position": 6.8,
+      "position": 6.33,
       "query": "tmc chile"
     },
     {
@@ -53387,9 +54491,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
-      "position": 11,
+      "position": 9.5,
       "query": "tope gratificacion 2026"
     },
     {
@@ -53415,6 +54519,14 @@
       "page": "https://monedario.cl/calculadoras/credito-consumo/",
       "position": 11,
       "query": "total cae"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
+      "position": 40,
+      "query": "total haberes"
     },
     {
       "clicks": 0,
@@ -53471,6 +54583,14 @@
       "page": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "position": 8,
       "query": "tramo impuesto segunda categoria"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
+      "position": 5,
+      "query": "tramos"
     },
     {
       "clicks": 0,
@@ -53725,7 +54845,15 @@
       "ctr": 0,
       "impressions": 2,
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
-      "position": 30.5,
+      "position": 37.5,
+      "query": "traspaso afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
+      "position": 30,
       "query": "traspaso de fondos afp"
     },
     {
@@ -53835,7 +54963,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 6,
       "page": "https://monedario.cl/uf-hoy/",
       "position": 5.33,
       "query": "uf"
@@ -53887,6 +55015,14 @@
       "page": "https://monedario.cl/uf-hoy/",
       "position": 7,
       "query": "uf 15 de noviembre 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/posts/que-es-la-uf/",
+      "position": 10.67,
+      "query": "uf 2020"
     },
     {
       "clicks": 0,
@@ -54451,9 +55587,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/uf-hoy/",
-      "position": 36.5,
+      "position": 35.75,
       "query": "uf al dia de hoy"
     },
     {
@@ -55011,6 +56147,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 12,
+      "query": "uf en chile hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 11,
@@ -55211,9 +56355,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 10,
       "page": "https://monedario.cl/uf-hoy/",
-      "position": 12.13,
+      "position": 14.2,
       "query": "uf hoy chile"
     },
     {
@@ -55692,6 +56836,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 10,
+      "query": "uf valor hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 10,
       "query": "uf valores"
@@ -56059,9 +57211,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/glosario/utm/",
-      "position": 6,
+      "position": 5,
       "query": "ut"
     },
     {
@@ -56099,6 +57251,14 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/guias/uf-costo-de-vida/indicadores-economicos/",
+      "position": 39,
+      "query": "uta a clp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 11,
@@ -56131,9 +57291,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 47,
+      "impressions": 90,
       "page": "https://monedario.cl/glosario/utm/",
-      "position": 10.43,
+      "position": 10.9,
       "query": "utm"
     },
     {
@@ -57932,6 +59092,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/interes-compuesto/",
+      "position": 1,
+      "query": "valor compuesto"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 7,
       "query": "valor d ela utm"
@@ -58204,6 +59372,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 18,
+      "query": "valor de la uf para hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 11,
       "query": "valor de la ufe"
@@ -58254,6 +59430,14 @@
       "impressions": 692,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
       "position": 8.71,
+      "query": "valor de la utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "page": "https://monedario.cl/glosario/utm/",
+      "position": 19.67,
       "query": "valor de la utm"
     },
     {
@@ -58763,17 +59947,17 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 9,
       "page": "https://monedario.cl/posts/que-es-la-uf/",
-      "position": 8.57,
+      "position": 8.89,
       "query": "valor uf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 47,
+      "impressions": 53,
       "page": "https://monedario.cl/uf-hoy/",
-      "position": 12.11,
+      "position": 12.64,
       "query": "valor uf"
     },
     {
@@ -58854,6 +60038,14 @@
       "impressions": 3,
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 14.33,
+      "query": "valor uf al dia de hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 31,
       "query": "valor uf al dia de hoy"
     },
     {
@@ -59027,9 +60219,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "page": "https://monedario.cl/uf-hoy/",
-      "position": 27.67,
+      "position": 29.5,
       "query": "valor uf hoy chile"
     },
     {
@@ -59095,6 +60287,14 @@
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
       "position": 11,
       "query": "valor uf hoy en chile 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/uf-hoy/",
+      "position": 11,
+      "query": "valor uf hoy y mañana"
     },
     {
       "clicks": 0,
@@ -59347,9 +60547,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 7,
       "page": "https://monedario.cl/glosario/utm/",
-      "position": 39,
+      "position": 18.57,
       "query": "valor utm"
     },
     {
@@ -59443,9 +60643,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
+      "impressions": 13,
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
-      "position": 9.42,
+      "position": 8.77,
       "query": "valor utm al día de hoy"
     },
     {
@@ -60491,9 +61691,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 6,
+      "position": 5.6,
       "query": "¿conviene más contratar la cuenta corriente donde recibo el sueldo o en otro banco?"
     },
     {
@@ -60567,6 +61767,14 @@
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 8,
       "query": "¿cuál es la mejor cuenta digital en chile?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
+      "position": 3,
+      "query": "¿cuáles son los costos y comisiones asociados a los fondos que prometen rendimientos más altos"
     },
     {
       "clicks": 0,
@@ -61236,6 +62444,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "page": "https://monedario.cl/calculadoras/apv/",
+      "position": 1,
+      "query": "¿cómo tributa el retiro de un apv b antes de jubilarme y cuánto tendría que pagar?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "page": "https://monedario.cl/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
       "position": 4,
       "query": "¿dónde invertir dinero en chile?"
@@ -61339,9 +62555,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 10,
+      "position": 6,
       "query": "¿qué banco en chile ofrece la mejor experiencia de banca en línea para personas y empresas"
     },
     {
@@ -61371,9 +62587,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 4.17,
+      "position": 4.71,
       "query": "¿qué banco tiene mejor servicio?"
     },
     {
@@ -61383,6 +62599,22 @@
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "position": 1,
       "query": "¿qué bancos destacan por impulsar la inclusión financiera y el acceso a servicios bancarios?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
+      "position": 2.5,
+      "query": "¿qué bancos tienen las mejores condiciones para crédito hipotecario a tasa fija?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 6,
+      "query": "¿qué comisiones y cargos debo revisar antes de abrir una cuenta corriente?"
     },
     {
       "clicks": 0,
@@ -61427,9 +62659,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 4,
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
-      "position": 4.5,
+      "position": 5.25,
       "query": "¿qué diferencia hay entre una cuenta vista bancaria y una cuenta de una fintech o billetera digital?"
     },
     {
@@ -61519,6 +62751,14 @@
       "page": "https://monedario.cl/calculadoras/prepago-credito/",
       "position": 11,
       "query": "¿qué opción sale más barata para financiar 800 uf: un crédito de consumo o un crédito hipotecario?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
+      "position": 2,
+      "query": "¿qué pasa con los pagos automáticos si cambio mi cuenta corriente de banco?"
     },
     {
       "clicks": 0,

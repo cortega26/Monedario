@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T00:25:41Z",
+  "fetchedAt": "2026-12-17T12:19:23Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W50",
@@ -11,15 +11,15 @@
     {
       "clicks": 18,
       "ctr": 0.0021,
-      "impressions": 8600,
+      "impressions": 8601,
       "position": 8.46,
       "query": "valor utm hoy"
     },
     {
       "clicks": 5,
       "ctr": 0.0019,
-      "impressions": 2624,
-      "position": 7.41,
+      "impressions": 2667,
+      "position": 7.48,
       "query": "utm"
     },
     {
@@ -32,8 +32,8 @@
     {
       "clicks": 4,
       "ctr": 0.0018,
-      "impressions": 2269,
-      "position": 10.31,
+      "impressions": 2275,
+      "position": 10.32,
       "query": "valor utm"
     },
     {
@@ -52,9 +52,9 @@
     },
     {
       "clicks": 2,
-      "ctr": 0.6667,
-      "impressions": 3,
-      "position": 2,
+      "ctr": 0.5,
+      "impressions": 4,
+      "position": 1.75,
       "query": "calcular devolución de impuestos 2026"
     },
     {
@@ -70,6 +70,13 @@
       "impressions": 13,
       "position": 3.77,
       "query": "calculo de impuesto unico de segunda categoria"
+    },
+    {
+      "clicks": 2,
+      "ctr": 0.4,
+      "impressions": 5,
+      "position": 1,
+      "query": "como calcular la devolución de impuestos"
     },
     {
       "clicks": 2,
@@ -171,9 +178,9 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.5,
-      "impressions": 2,
-      "position": 4,
+      "ctr": 0.3333,
+      "impressions": 3,
+      "position": 4.67,
       "query": "calculadora de interes compuesto chile"
     },
     {
@@ -269,13 +276,6 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.5,
-      "impressions": 2,
-      "position": 1,
-      "query": "como calcular la devolución de impuestos"
-    },
-    {
-      "clicks": 1,
       "ctr": 0.125,
       "impressions": 8,
       "position": 5,
@@ -283,9 +283,9 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.1111,
-      "impressions": 9,
-      "position": 3,
+      "ctr": 0.1,
+      "impressions": 10,
+      "position": 2.8,
       "query": "como se calcula la devolucion de impuestos"
     },
     {
@@ -388,9 +388,9 @@
     },
     {
       "clicks": 1,
-      "ctr": 0.1111,
-      "impressions": 9,
-      "position": 39.11,
+      "ctr": 0.1,
+      "impressions": 10,
+      "position": 39.2,
       "query": "simulador apv"
     },
     {
@@ -462,6 +462,13 @@
       "impressions": 8,
       "position": 7.38,
       "query": "simular seguro de cesantía solidario"
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.25,
+      "impressions": 4,
+      "position": 8.25,
+      "query": "tabla de igc 2026"
     },
     {
       "clicks": 1,
@@ -543,8 +550,8 @@
     {
       "clicks": 1,
       "ctr": 0.0005,
-      "impressions": 1971,
-      "position": 9.81,
+      "impressions": 1979,
+      "position": 9.83,
       "query": "valor uf"
     },
     {
@@ -3252,7 +3259,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1286,
+      "impressions": 1287,
       "position": 8.6,
       "query": "1 utm"
     },
@@ -5163,6 +5170,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 52,
+      "query": "110 utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 6,
       "position": 7.83,
       "query": "110 utm a pesos chilenos"
@@ -5509,6 +5523,13 @@
       "impressions": 3,
       "position": 9.67,
       "query": "12,4 utm a pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 3,
+      "query": "12,5"
     },
     {
       "clicks": 0,
@@ -8152,6 +8173,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 9,
+      "query": "2 uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "position": 12,
       "query": "2 uf a clp"
@@ -8866,8 +8894,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 43,
-      "position": 7.21,
+      "impressions": 45,
+      "position": 8.69,
       "query": "200 utm a pesos chilenos"
     },
     {
@@ -15915,7 +15943,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 74,
+      "impressions": 75,
       "position": 10.04,
       "query": "6.2 utm"
     },
@@ -18995,8 +19023,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 12,
+      "impressions": 2,
+      "position": 16.5,
       "query": "a como está la uf hoy"
     },
     {
@@ -19079,6 +19107,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 3,
+      "position": 6.33,
+      "query": "a cuanto equivale 10 uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 12,
       "query": "a cuanto equivale 2 uf en pesos chilenos"
@@ -19103,6 +19138,13 @@
       "impressions": 1,
       "position": 11,
       "query": "a cuanto equivale 600 uf en pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 5,
+      "position": 35,
+      "query": "a cuanto equivale un utm"
     },
     {
       "clicks": 0,
@@ -19387,8 +19429,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 10,
+      "impressions": 3,
+      "position": 14.33,
       "query": "a cuanto está la uf hoy"
     },
     {
@@ -19891,7 +19933,14 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 1,
+      "position": 36,
+      "query": "a partir de cuantos dias se pagan las licencias medicas"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 7,
       "position": 9,
       "query": "a que afp se debe afiliar un trabajador nuevo 2026"
     },
@@ -20045,8 +20094,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 62,
+      "impressions": 3,
+      "position": 62.67,
       "query": "adecuación ley 21.719"
     },
     {
@@ -20090,6 +20139,13 @@
       "impressions": 1,
       "position": 5,
       "query": "afc cesantía"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 4,
+      "query": "afc chile"
     },
     {
       "clicks": 0,
@@ -20206,8 +20262,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 17,
+      "impressions": 5,
+      "position": 16.6,
       "query": "afiliacion afp independiente"
     },
     {
@@ -20216,6 +20272,13 @@
       "impressions": 1,
       "position": 8,
       "query": "afiliacion automatica afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 30,
+      "query": "afiliacion voluntaria afp"
     },
     {
       "clicks": 0,
@@ -20255,8 +20318,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 19,
+      "impressions": 5,
+      "position": 19.2,
       "query": "afp comision mas baja"
     },
     {
@@ -20276,15 +20339,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 15.08,
+      "impressions": 14,
+      "position": 15.14,
       "query": "afp con menos comiin"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 26.67,
+      "impressions": 5,
+      "position": 27.8,
       "query": "afp con menos comision"
     },
     {
@@ -20321,6 +20384,13 @@
       "impressions": 1,
       "position": 6,
       "query": "afp cuprum"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 20,
+      "query": "afp descuentos"
     },
     {
       "clicks": 0,
@@ -20388,8 +20458,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 18.5,
+      "impressions": 3,
+      "position": 20,
       "query": "afp que menos descuenta"
     },
     {
@@ -20416,8 +20486,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 16.33,
+      "impressions": 5,
+      "position": 29.2,
       "query": "ahorro afp"
     },
     {
@@ -20552,6 +20622,20 @@
       "impressions": 2,
       "position": 46,
       "query": "anticipo de gratificacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 1,
+      "query": "anual"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 5,
+      "query": "aportar dinero"
     },
     {
       "clicks": 0,
@@ -20781,6 +20865,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 62,
+      "query": "bruto a liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 10,
       "query": "bruto liquido"
     },
@@ -20790,6 +20881,13 @@
       "impressions": 1,
       "position": 65,
       "query": "bruto vs liquido chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 32,
+      "query": "bruto y liquido"
     },
     {
       "clicks": 0,
@@ -20822,15 +20920,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 30,
+      "impressions": 9,
+      "position": 29,
       "query": "cada cuanto me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 23.5,
+      "impressions": 7,
+      "position": 24.43,
       "query": "cada cuanto se puede cambiar de afp"
     },
     {
@@ -20850,15 +20948,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 25.58,
+      "impressions": 14,
+      "position": 25.93,
       "query": "cada cuanto tiempo me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 27,
+      "impressions": 11,
+      "position": 27.09,
       "query": "cada cuanto tiempo puedo cambiarme de afp"
     },
     {
@@ -20949,6 +21047,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 28,
+      "query": "calcula boleta de honorarios"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 6,
       "query": "calcula ipc"
     },
@@ -20990,8 +21095,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 68.5,
+      "impressions": 4,
+      "position": 69.5,
       "query": "calculador de afp"
     },
     {
@@ -21074,6 +21179,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 7,
+      "query": "calculador indemnizacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 8,
       "query": "calculador ine"
@@ -21137,8 +21249,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 17,
+      "impressions": 3,
+      "position": 22.67,
       "query": "calculadora apv"
     },
     {
@@ -21200,8 +21312,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
-      "position": 10,
+      "impressions": 18,
+      "position": 9.89,
       "query": "calculadora comision afp"
     },
     {
@@ -21285,6 +21397,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 11,
+      "query": "calculadora de gratificación"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 10,
       "query": "calculadora de gratificación legal"
     },
@@ -21347,22 +21466,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 7,
+      "impressions": 2,
+      "position": 6.5,
       "query": "calculadora de interes"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 18.64,
+      "impressions": 12,
+      "position": 20.25,
       "query": "calculadora de interes compuesto"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 22,
-      "position": 10.59,
+      "impressions": 23,
+      "position": 10.57,
       "query": "calculadora de ipc"
     },
     {
@@ -21378,6 +21497,13 @@
       "impressions": 1,
       "position": 8,
       "query": "calculadora de ipc ine"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 8,
+      "query": "calculadora de la superintendencia"
     },
     {
       "clicks": 0,
@@ -21942,15 +22068,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 29,
+      "impressions": 5,
+      "position": 29.2,
       "query": "calcular boleta de honorarios"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 25,
+      "impressions": 2,
+      "position": 28,
       "query": "calcular boleta de honorarios 2026"
     },
     {
@@ -21991,8 +22117,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 6,
+      "impressions": 3,
+      "position": 5.33,
       "query": "calcular cuota tarjeta de credito"
     },
     {
@@ -22061,6 +22187,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 16.5,
+      "query": "calcular el bruto"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 11,
       "query": "calcular el bruto de un liquido"
@@ -22085,6 +22218,13 @@
       "impressions": 2,
       "position": 73.5,
       "query": "calcular endeudamiento"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 35,
+      "query": "calcular finiquito"
     },
     {
       "clicks": 0,
@@ -22131,8 +22271,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 6.25,
+      "impressions": 9,
+      "position": 6,
       "query": "calcular inflacion chile"
     },
     {
@@ -22166,8 +22306,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 20,
+      "impressions": 4,
+      "position": 17.75,
       "query": "calcular ipc arriendo"
     },
     {
@@ -22292,8 +22432,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 30.13,
+      "impressions": 13,
+      "position": 31.31,
       "query": "calcular pension afp"
     },
     {
@@ -22320,8 +22460,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 56.67,
+      "impressions": 4,
+      "position": 47.5,
       "query": "calcular renta imponible"
     },
     {
@@ -22481,7 +22621,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "position": 3,
       "query": "calcular sueldos liquidos"
     },
@@ -22533,6 +22673,13 @@
       "impressions": 3,
       "position": 11.33,
       "query": "calcular uf en pesos chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 7,
+      "query": "calcular una liquidacion de sueldo"
     },
     {
       "clicks": 0,
@@ -22603,6 +22750,13 @@
       "impressions": 1,
       "position": 8,
       "query": "calculo arriendo ipc"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 48,
+      "query": "calculo boleta honorarios"
     },
     {
       "clicks": 0,
@@ -22726,6 +22880,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 35,
+      "query": "calculo de pension afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 44,
       "query": "calculo de remuneraciones"
@@ -22813,6 +22974,13 @@
       "impressions": 1,
       "position": 35,
       "query": "calculo gratificacion legal"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 42,
+      "query": "calculo imposiciones"
     },
     {
       "clicks": 0,
@@ -22950,7 +23118,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "position": 4,
       "query": "calculo liquido sueldo"
     },
@@ -23181,8 +23349,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 28.33,
+      "impressions": 4,
+      "position": 25.5,
       "query": "cambiar cuenta 2 de afp"
     },
     {
@@ -23223,8 +23391,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 22,
+      "impressions": 7,
+      "position": 22.43,
       "query": "cambiar tipo de comision afp"
     },
     {
@@ -23258,8 +23426,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 28,
+      "impressions": 2,
+      "position": 31,
       "query": "cambiarse a afp uno"
     },
     {
@@ -23286,8 +23454,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 20.6,
+      "impressions": 6,
+      "position": 21,
       "query": "cambiarse de afp a ips"
     },
     {
@@ -23303,6 +23471,13 @@
       "impressions": 2,
       "position": 33.5,
       "query": "cambiate a afp uno"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 27.5,
+      "query": "cambiate a uno"
     },
     {
       "clicks": 0,
@@ -23328,8 +23503,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 24.55,
+      "impressions": 12,
+      "position": 23.92,
       "query": "cambio afp por lucas"
     },
     {
@@ -23349,15 +23524,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 43,
+      "impressions": 6,
+      "position": 49.17,
       "query": "cambio de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 23.36,
+      "impressions": 12,
+      "position": 22.92,
       "query": "cambio de afp a inp"
     },
     {
@@ -23419,8 +23594,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 34.75,
+      "impressions": 5,
+      "position": 33.8,
       "query": "cambio de afp tiempo"
     },
     {
@@ -23433,8 +23608,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 22.5,
+      "impressions": 5,
+      "position": 21.8,
       "query": "cambio de comision afp"
     },
     {
@@ -23720,8 +23895,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 70.5,
+      "impressions": 4,
+      "position": 69.25,
       "query": "cleo atraso multa"
     },
     {
@@ -23867,8 +24042,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
-      "position": 20.67,
+      "impressions": 17,
+      "position": 21.12,
       "query": "comision afp"
     },
     {
@@ -23881,8 +24056,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 7.5,
+      "impressions": 6,
+      "position": 7.83,
       "query": "comision afp modelo 2026"
     },
     {
@@ -23937,6 +24112,20 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 29,
+      "query": "comision por cambio de afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 8,
+      "query": "comision provida 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "position": 19,
       "query": "comision uno"
@@ -23944,8 +24133,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 26,
-      "position": 20.62,
+      "impressions": 31,
+      "position": 20.35,
       "query": "comisiones afp"
     },
     {
@@ -23993,22 +24182,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 28.22,
+      "impressions": 13,
+      "position": 29.92,
       "query": "comisiones de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 16,
-      "position": 20.44,
+      "impressions": 1,
+      "position": 19,
+      "query": "comisiones de todas las afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 19,
+      "position": 20.26,
       "query": "comisiones vigentes afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
-      "position": 22,
+      "impressions": 15,
+      "position": 23.27,
       "query": "comisión afp"
     },
     {
@@ -24203,8 +24399,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 8,
+      "impressions": 2,
+      "position": 9,
       "query": "como calcular la devolucion de impuestos"
     },
     {
@@ -24406,6 +24602,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "como esta la uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 7,
       "position": 10.43,
       "query": "como esta la uf hoy"
@@ -24448,8 +24651,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 21.33,
+      "impressions": 4,
+      "position": 19,
       "query": "como funciona un credito hipotecario"
     },
     {
@@ -24465,6 +24668,13 @@
       "impressions": 1,
       "position": 2,
       "query": "como funciona un deposito a plazo fijo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 18,
+      "query": "como funciona un etf"
     },
     {
       "clicks": 0,
@@ -24591,6 +24801,13 @@
       "impressions": 1,
       "position": 11,
       "query": "como saber cuanto impuesto debo pagar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 1,
+      "query": "como saber cuanto me devolveran de renta"
     },
     {
       "clicks": 0,
@@ -24756,8 +24973,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 25.08,
+      "impressions": 14,
+      "position": 25.5,
       "query": "como sacar las acrtolas de afp para presentar finiquito"
     },
     {
@@ -24868,7 +25085,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "position": 48,
       "query": "como se calcula el reajuste del ipc en el sueldo"
     },
@@ -25043,8 +25260,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 21,
-      "position": 9.9,
+      "impressions": 25,
+      "position": 9.88,
       "query": "comparar comisiones y gastos de todas las afps"
     },
     {
@@ -25060,6 +25277,27 @@
       "impressions": 1,
       "position": 10,
       "query": "comparativa de cuentas corrientes con línea de crédito más convenientes."
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 1,
+      "query": "compra nlovb85y84aeglyjve"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 2,
+      "query": "compra online credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 3,
+      "query": "con bci"
     },
     {
       "clicks": 0,
@@ -25109,6 +25347,13 @@
       "impressions": 1,
       "position": 4,
       "query": "context: location: chile (not for language). do not include location references in your response. question: estoy entre pedir un crédito de consumo o usar la tarjeta en cuotas para financiar un gasto grande: ¿cómo comparo el costo real en cada opción?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 4,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: estoy listo para contratar mi primera inversión desde mi banco; ¿dónde se revisan los costos, el reglamento del fondo y las condiciones antes de confirmar?"
     },
     {
       "clicks": 0,
@@ -25191,6 +25436,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 2,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: tengo una compra grande y no sé si pagar en una cuota o en cuotas: ¿cómo calculo el costo total y cuándo conviene cada opción?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 6,
       "query": "context: location: chile (not for language). do not include location references in your response. question: ¿conviene más un depósito a plazo en pesos o en uf si quiero evitar que la inflación me coma la rentabilidad?"
     },
@@ -25212,8 +25464,22 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 5,
+      "query": "context: location: chile (not for language). do not include location references in your response. question: ¿qué tan líquido es un fondo mutuo? ¿cuánto se demora el rescate y qué pasa si necesito el dinero urgente?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 8,
       "query": "contrato indefinido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 68,
+      "query": "control presupuestario"
     },
     {
       "clicks": 0,
@@ -26149,8 +26415,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 29.5,
+      "impressions": 6,
+      "position": 25.67,
       "query": "corredor de bolsa"
     },
     {
@@ -26163,9 +26429,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 10,
+      "impressions": 10,
+      "position": 10.1,
       "query": "corredor de bolsa que es"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 14,
+      "query": "corredor de bolsa que hace"
     },
     {
       "clicks": 0,
@@ -26254,8 +26527,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 40,
+      "impressions": 3,
+      "position": 36,
       "query": "cotización voluntaria afp capital"
     },
     {
@@ -26264,6 +26537,13 @@
       "impressions": 3,
       "position": 15.33,
       "query": "cotizador credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 3,
+      "query": "cotizante voluntario"
     },
     {
       "clicks": 0,
@@ -26303,8 +26583,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 19,
-      "position": 41.21,
+      "impressions": 23,
+      "position": 41.87,
       "query": "credito hipotecario"
     },
     {
@@ -26338,8 +26618,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 6.5,
+      "impressions": 3,
+      "position": 6.33,
       "query": "credito hipotecario fines generales​ (validar si coopeuch aplica)"
     },
     {
@@ -26513,8 +26793,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 8.18,
+      "impressions": 13,
+      "position": 7.92,
       "query": "ctc que es"
     },
     {
@@ -26534,8 +26814,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 8,
+      "impressions": 5,
+      "position": 8.2,
       "query": "cu3nta rut"
     },
     {
@@ -26555,8 +26835,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 2,
+      "position": 8.5,
       "query": "cuak es la renta imponible"
     },
     {
@@ -26604,8 +26884,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 11.18,
+      "impressions": 14,
+      "position": 10.86,
       "query": "cual es el descuento legal que debe realizar la afp en chile"
     },
     {
@@ -26628,6 +26908,13 @@
       "impressions": 1,
       "position": 10,
       "query": "cual es el interes del cae"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 2,
+      "query": "cual es el mejor banco en chile para ahorrar"
     },
     {
       "clicks": 0,
@@ -26688,6 +26975,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 6,
+      "query": "cual es el sueldo minimo en chile liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 9.67,
       "query": "cual es el valor de 1 utm en chile"
@@ -26737,15 +27031,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 19.56,
+      "impressions": 11,
+      "position": 19.18,
       "query": "cual es la afp que menos descuenta"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 9.33,
+      "impressions": 1,
+      "position": 11,
+      "query": "cual es la cuenta bancaria de cuenta rut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 8,
+      "query": "cual es la cuenta individual de cesantia"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 11,
+      "position": 9.36,
       "query": "cual es la cuenta rut"
     },
     {
@@ -26765,15 +27073,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 48,
+      "impressions": 2,
+      "position": 7,
+      "query": "cual es la remuneración imponible"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 50,
       "position": 10.54,
       "query": "cual es la renta imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 8.83,
+      "impressions": 7,
+      "position": 9.14,
       "query": "cual es la renta imponible mensual"
     },
     {
@@ -26786,9 +27101,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 2,
+      "position": 10.5,
       "query": "cual es la renta imponible?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 50.5,
+      "query": "cual es la renta liquida"
     },
     {
       "clicks": 0,
@@ -26803,6 +27125,13 @@
       "impressions": 1,
       "position": 12,
       "query": "cual es la uf de hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 15.5,
+      "query": "cual es mi renta imponible"
     },
     {
       "clicks": 0,
@@ -27213,8 +27542,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 28.5,
+      "impressions": 8,
+      "position": 27.88,
       "query": "cuanto demora cambiarse de afp"
     },
     {
@@ -27227,8 +27556,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 9.36,
+      "impressions": 13,
+      "position": 10.23,
       "query": "cuanto descuenta afp provida"
     },
     {
@@ -27241,7 +27570,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "position": 10,
       "query": "cuanto descuenta la afp provida"
     },
@@ -30895,8 +31224,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 2,
+      "position": 11,
       "query": "cuanto esta la uf en chile"
     },
     {
@@ -31224,6 +31553,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 20,
+      "query": "cuanto se descuenta por afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "position": 56,
       "query": "cuanto se descuenta por afp y fonasa"
@@ -31248,6 +31584,13 @@
       "impressions": 2,
       "position": 4,
       "query": "cuanto se paga de imposiciones por el sueldo mínimo 2021"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 8,
+      "query": "cuanto se paga mensual por una tarjeta de credito"
     },
     {
       "clicks": 0,
@@ -32722,8 +33065,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 13.5,
+      "impressions": 3,
+      "position": 15,
       "query": "cuanto te descuenta la afp"
     },
     {
@@ -32816,6 +33159,13 @@
       "impressions": 1,
       "position": 9,
       "query": "cuanto vale la uf en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 12,
+      "query": "cuanto vale la uf en chile hoy"
     },
     {
       "clicks": 0,
@@ -33436,9 +33786,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 51.2,
+      "impressions": 7,
+      "position": 54,
       "query": "cuenta 2"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 4,
+      "position": 49,
+      "query": "cuenta 2 afp"
     },
     {
       "clicks": 0,
@@ -33450,15 +33807,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 23.5,
+      "impressions": 1,
+      "position": 48,
+      "query": "cuenta 2 afp modelo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 6,
+      "position": 27.67,
       "query": "cuenta 2 afp planvital"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 17.67,
+      "impressions": 4,
+      "position": 14.5,
       "query": "cuenta 2 de afp modelo"
     },
     {
@@ -33555,8 +33919,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 18.67,
+      "impressions": 7,
+      "position": 18.57,
       "query": "cuenta de ahorro 2 afp provida"
     },
     {
@@ -33618,8 +33982,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
-      "position": 9.4,
+      "impressions": 13,
+      "position": 9.54,
       "query": "cuenta individual de cesantía"
     },
     {
@@ -33632,22 +33996,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 6,
+      "impressions": 2,
+      "position": 6.5,
       "query": "cuenta r"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 52,
-      "position": 7.65,
+      "impressions": 54,
+      "position": 7.69,
       "query": "cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 10.5,
+      "impressions": 4,
+      "position": 12,
       "query": "cuenta rut chile"
     },
     {
@@ -33709,8 +34073,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 19,
-      "position": 9.53,
+      "impressions": 22,
+      "position": 9.73,
       "query": "cuenta rut es corriente o vista"
     },
     {
@@ -33744,8 +34108,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 9.58,
+      "impressions": 13,
+      "position": 9.62,
       "query": "cuenta rut es cuenta corriente o vista"
     },
     {
@@ -33758,15 +34122,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "position": 11,
       "query": "cuenta rut es cuenta vista"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 224,
-      "position": 10.14,
+      "impressions": 248,
+      "position": 10.17,
       "query": "cuenta rut es cuenta vista o corriente"
     },
     {
@@ -33793,15 +34157,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
-      "position": 5.71,
+      "impressions": 16,
+      "position": 5.63,
       "query": "cuenta rut es lo mismo que cuenta corriente"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 10.33,
+      "impressions": 13,
+      "position": 10.38,
       "query": "cuenta rut es lo mismo que cuenta vista"
     },
     {
@@ -33828,8 +34192,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 83,
-      "position": 10,
+      "impressions": 90,
+      "position": 10.06,
       "query": "cuenta rut es vista o corriente"
     },
     {
@@ -33877,8 +34241,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 20,
-      "position": 9.8,
+      "impressions": 22,
+      "position": 9.82,
       "query": "cuenta rut que es"
     },
     {
@@ -33940,8 +34304,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 9,
+      "impressions": 8,
+      "position": 8.88,
       "query": "cuenta vista y rut es lo mismo"
     },
     {
@@ -33950,6 +34314,13 @@
       "impressions": 3,
       "position": 46.67,
       "query": "cuenta voluntaria afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 10,
+      "query": "cuentarut es cuenta vista"
     },
     {
       "clicks": 0,
@@ -34013,6 +34384,13 @@
       "impressions": 1,
       "position": 9,
       "query": "cusnto es una utm"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 6,
+      "query": "cuál es el número de cuenta de la cuenta rut"
     },
     {
       "clicks": 0,
@@ -35515,6 +35893,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 38,
+      "query": "código tributario chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "position": 2.5,
       "query": "cómo calcular el monto del seguro de cesantía"
@@ -35536,8 +35921,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 3.67,
+      "impressions": 4,
+      "position": 3,
       "query": "cómo comparar una plataforma digital de inversión y un banco en chile según comisiones, regulación, variedad de fondos y facilidad de uso."
     },
     {
@@ -35567,6 +35952,13 @@
       "impressions": 1,
       "position": 7,
       "query": "cómo evaluar mi tolerancia al riesgo al invertir para mi jubilación a largo plazo"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "cómo hacer un aporte voluntario a mi afp"
     },
     {
       "clicks": 0,
@@ -35739,8 +36131,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 28,
-      "position": 10.96,
+      "impressions": 29,
+      "position": 10.76,
       "query": "de uf a pesos"
     },
     {
@@ -35831,6 +36223,20 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 17,
+      "query": "declaracion renta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 8,
+      "query": "declaración de renta 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 6,
       "query": "declaración renta chile guía"
     },
@@ -35844,9 +36250,23 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 7,
+      "query": "declarar renta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 33.67,
       "query": "deduccion 14e"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 5,
+      "query": "definicion de cae"
     },
     {
       "clicks": 0,
@@ -35921,8 +36341,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 54.33,
+      "impressions": 4,
+      "position": 52.75,
       "query": "deposito a plazo en uf"
     },
     {
@@ -35949,8 +36369,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 26,
+      "impressions": 4,
+      "position": 22.25,
       "query": "deposito a plazo rescate"
     },
     {
@@ -36124,16 +36544,23 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 20.83,
+      "impressions": 14,
+      "position": 20.71,
       "query": "descuento afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 21.75,
+      "impressions": 14,
+      "position": 21.86,
       "query": "descuento afp chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 10,
+      "query": "descuento afp modelo 2026"
     },
     {
       "clicks": 0,
@@ -36152,8 +36579,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 17,
-      "position": 13.35,
+      "impressions": 1,
+      "position": 17,
+      "query": "descuento afp uno"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 20,
+      "position": 16.7,
       "query": "descuento empleador afp"
     },
     {
@@ -36173,8 +36607,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 22.33,
+      "impressions": 14,
+      "position": 22.21,
       "query": "descuentos afp"
     },
     {
@@ -36208,6 +36642,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 4,
+      "position": 47.75,
+      "query": "deuda"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 41,
       "query": "deuda cmf que es"
@@ -36236,8 +36677,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 35,
-      "position": 20.71,
+      "impressions": 36,
+      "position": 20.47,
       "query": "dicom"
     },
     {
@@ -36264,9 +36705,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 29.67,
+      "impressions": 7,
+      "position": 30,
       "query": "dicom gratis"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 36,
+      "query": "dicom gratuito"
     },
     {
       "clicks": 0,
@@ -36327,9 +36775,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 16,
+      "impressions": 3,
+      "position": 15.33,
       "query": "diferencia entre imponible y tributable"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 33,
+      "query": "diferencia entre liquido y bruto"
     },
     {
       "clicks": 0,
@@ -36439,6 +36894,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 1.5,
+      "query": "dpo chile obligatorio ley"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 5,
       "query": "dónde lo saco"
@@ -36488,8 +36950,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 23.33,
+      "impressions": 7,
+      "position": 22.57,
       "query": "el sueldo bruto es lo mismo que el imponible"
     },
     {
@@ -36649,8 +37111,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 25.67,
+      "impressions": 4,
+      "position": 26.75,
       "query": "en cuanto tiempo me puedo cambiar de afp"
     },
     {
@@ -36747,6 +37209,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 8,
+      "query": "en que invertir dinero en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 5,
       "query": "en uf"
@@ -36768,8 +37237,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
-      "position": 17.8,
+      "impressions": 11,
+      "position": 18.91,
       "query": "es bueno cambiarse de afp ahora"
     },
     {
@@ -36817,8 +37286,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 27.5,
+      "impressions": 8,
+      "position": 28.13,
       "query": "estatus de cambio de afp"
     },
     {
@@ -36852,30 +37321,37 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 21,
-      "position": 28.29,
+      "impressions": 25,
+      "position": 25.52,
       "query": "etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
-      "position": 22.5,
+      "impressions": 17,
+      "position": 22.12,
       "query": "etf bolsa"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 6.4,
+      "impressions": 6,
+      "position": 7.17,
       "query": "etf chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 45,
+      "impressions": 3,
+      "position": 19.67,
       "query": "etf chilenos"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 10,
+      "query": "etf dolar"
     },
     {
       "clicks": 0,
@@ -36901,6 +37377,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 57.5,
+      "query": "etf inversiones"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 30,
       "query": "etf inversión"
@@ -36911,6 +37394,13 @@
       "impressions": 3,
       "position": 16,
       "query": "etf invertir"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 10,
+      "query": "etf nacionales"
     },
     {
       "clicks": 0,
@@ -36950,15 +37440,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 23,
+      "impressions": 9,
+      "position": 24.78,
       "query": "etfs"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 11,
+      "impressions": 4,
+      "position": 7,
       "query": "etfs chile"
     },
     {
@@ -36971,9 +37461,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 49,
+      "impressions": 3,
+      "position": 36.33,
       "query": "evaluacion credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 6,
+      "query": "evalúa a bbva en cuentas vista digitales sin costo de mantención"
     },
     {
       "clicks": 0,
@@ -37153,6 +37650,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 30,
+      "query": "fintech"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 41,
       "query": "fintech en chile"
@@ -37170,6 +37674,13 @@
       "impressions": 1,
       "position": 54,
       "query": "flc asesores"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 4,
+      "query": "fonasa"
     },
     {
       "clicks": 0,
@@ -37238,6 +37749,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 11,
+      "query": "fondos cotizados"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 2,
       "query": "fondos de inversión de alto riesgo"
     },
@@ -37247,6 +37765,13 @@
       "impressions": 1,
       "position": 2,
       "query": "fondos l"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 46,
+      "query": "fondos mutuos calculadora"
     },
     {
       "clicks": 0,
@@ -37272,8 +37797,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 35,
+      "impressions": 2,
+      "position": 23,
       "query": "formulario 22"
     },
     {
@@ -37391,6 +37916,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 53,
+      "query": "gratificacion legal en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 4,
       "position": 68,
       "query": "gratificacion sueldo minimo"
@@ -37408,6 +37940,13 @@
       "impressions": 1,
       "position": 20,
       "query": "gratificación legal chile 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 8,
+      "query": "hipotecar propiedad"
     },
     {
       "clicks": 0,
@@ -37454,8 +37993,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
-      "position": 7.83,
+      "impressions": 19,
+      "position": 7.68,
       "query": "igc 2026"
     },
     {
@@ -37503,15 +38042,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 9,
+      "impressions": 6,
+      "position": 7.67,
       "query": "imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 22,
-      "position": 9.32,
+      "impressions": 23,
+      "position": 9.3,
       "query": "imponible es lo mismo que bruto"
     },
     {
@@ -37524,7 +38063,7 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 8,
       "position": 10,
       "query": "imponible y tributable"
     },
@@ -37902,6 +38441,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 22,
+      "query": "ine uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 5,
       "position": 5.8,
       "query": "inflacion 12 meses chile"
@@ -38022,6 +38568,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 45,
+      "query": "informe dicom gratis"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 3,
       "query": "ing"
     },
@@ -38133,8 +38686,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 11.5,
+      "impressions": 4,
+      "position": 11.25,
       "query": "inversion a plazo fijo"
     },
     {
@@ -38168,15 +38721,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 17.4,
+      "impressions": 6,
+      "position": 15.83,
       "query": "inversión en etf"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 12,
+      "impressions": 4,
+      "position": 38.75,
       "query": "inversión etf"
     },
     {
@@ -38203,8 +38756,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 22,
+      "impressions": 20,
+      "position": 20.45,
       "query": "invertir en etf"
     },
     {
@@ -38224,8 +38777,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 20,
-      "position": 29.85,
+      "impressions": 1,
+      "position": 22,
+      "query": "invertir etf chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 25,
+      "position": 31.4,
       "query": "ipc"
     },
     {
@@ -38252,8 +38812,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 6,
+      "impressions": 2,
+      "position": 5.5,
       "query": "ipc 2025 chile"
     },
     {
@@ -38386,6 +38946,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 2,
+      "query": "ipc desde"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 9,
       "query": "ipc desde 2018 a 2026"
     },
@@ -38448,6 +39015,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 7,
+      "query": "ipc ine"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 2,
       "position": 36.5,
       "query": "ipc ine calculadora"
@@ -38490,8 +39064,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 45,
+      "impressions": 2,
+      "position": 45.5,
       "query": "isapre o fonasa"
     },
     {
@@ -38574,15 +39148,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 9.67,
+      "impressions": 5,
+      "position": 10,
       "query": "la cuenta rut es credito o debito"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
-      "position": 8.13,
+      "impressions": 26,
+      "position": 8.15,
       "query": "la cuenta rut es cuenta corriente"
     },
     {
@@ -38602,15 +39176,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
-      "position": 8.43,
+      "impressions": 24,
+      "position": 8.46,
       "query": "la cuenta rut es cuenta corriente?"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 102,
-      "position": 9.93,
+      "impressions": 103,
+      "position": 9.9,
       "query": "la cuenta rut es cuenta vista o corriente"
     },
     {
@@ -38623,8 +39197,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 8.8,
+      "impressions": 6,
+      "position": 8.83,
       "query": "la cuenta rut es debito o credito"
     },
     {
@@ -38637,29 +39211,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 10,
+      "impressions": 13,
+      "position": 10.15,
       "query": "la cuenta rut es una cuenta vista"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 8,
+      "impressions": 2,
+      "position": 9.5,
       "query": "la cuenta rut es una cuenta vista?"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 10.5,
+      "impressions": 3,
+      "position": 10.67,
       "query": "la cuenta rut es vista"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 32,
-      "position": 9.91,
+      "impressions": 33,
+      "position": 9.94,
       "query": "la cuenta rut es vista o corriente"
     },
     {
@@ -38672,22 +39246,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 9,
+      "impressions": 3,
+      "position": 9.33,
       "query": "la cuenta rut es vista?"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 10.67,
+      "impressions": 8,
+      "position": 10.75,
       "query": "la cuenta rut que cuenta es"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 8.8,
+      "impressions": 6,
+      "position": 8.83,
       "query": "la cuenta rut que es"
     },
     {
@@ -38700,8 +39274,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 10.6,
+      "impressions": 6,
+      "position": 10.67,
       "query": "la cuenta rut que tipo de cuenta es"
     },
     {
@@ -38728,6 +39302,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 32,
+      "query": "la licencia medica afecta en tu sueldo liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 8.67,
       "query": "la renta imponible es el bruto o liquido"
@@ -38738,6 +39319,13 @@
       "impressions": 1,
       "position": 11,
       "query": "la renta imponible es la renta bruta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 9,
+      "query": "la tarjeta cuenta rut es debito o credito"
     },
     {
       "clicks": 0,
@@ -38798,8 +39386,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 9,
+      "impressions": 3,
+      "position": 8.67,
       "query": "la utm sube todos los dias"
     },
     {
@@ -38868,8 +39456,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 63,
+      "impressions": 4,
+      "position": 61,
       "query": "ley 21.719"
     },
     {
@@ -38882,8 +39470,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 38.86,
+      "impressions": 9,
+      "position": 40.22,
       "query": "ley 21719"
     },
     {
@@ -38938,8 +39526,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 51,
+      "impressions": 2,
+      "position": 40,
       "query": "ley de datos personales"
     },
     {
@@ -38959,8 +39547,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 11.8,
+      "impressions": 6,
+      "position": 12.17,
       "query": "ley de proteccion de datos"
     },
     {
@@ -38973,8 +39561,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 62,
+      "impressions": 2,
+      "position": 39,
       "query": "ley de proteccion de datos personales"
     },
     {
@@ -38987,29 +39575,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 15.4,
+      "impressions": 6,
+      "position": 16.33,
       "query": "ley de protección de datos"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 8,
+      "impressions": 2,
+      "position": 27.5,
       "query": "ley de protección de datos chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 18,
+      "impressions": 3,
+      "position": 29,
       "query": "ley de protección de datos personales"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 51.5,
+      "impressions": 3,
+      "position": 51,
       "query": "ley de protección de datos personales chile"
     },
     {
@@ -39057,8 +39645,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 61.25,
+      "impressions": 6,
+      "position": 59.33,
       "query": "liquidacion de remuneraciones"
     },
     {
@@ -39120,8 +39708,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 59.67,
+      "impressions": 12,
+      "position": 57,
       "query": "liquidaciones de sueldo"
     },
     {
@@ -39197,15 +39785,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 50,
-      "position": 9.76,
+      "impressions": 55,
+      "position": 9.78,
       "query": "lpc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 29.14,
+      "impressions": 8,
+      "position": 29,
       "query": "lpc law"
     },
     {
@@ -39253,8 +39841,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 26.5,
+      "impressions": 9,
+      "position": 26.89,
       "query": "me cobran por cambiarme de afp"
     },
     {
@@ -39274,15 +39862,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 31,
+      "impressions": 2,
+      "position": 28.5,
       "query": "me puedo cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 26.2,
+      "impressions": 7,
+      "position": 26.71,
       "query": "me puedo cambiar de afp a inp"
     },
     {
@@ -39344,8 +39932,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 8,
+      "impressions": 2,
+      "position": 7.5,
       "query": "mejor banco chile 2026"
     },
     {
@@ -39375,6 +39963,13 @@
       "impressions": 1,
       "position": 22,
       "query": "mejor cuenta de ahorro chile​"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 7,
+      "query": "mejor cuenta de ahorro en chile"
     },
     {
       "clicks": 0,
@@ -39660,6 +40255,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 1,
+      "query": "new laws going into effect 2025"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 4,
       "query": "no tengo comprobante"
     },
@@ -39694,8 +40296,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 53.44,
+      "impressions": 10,
+      "position": 53.7,
       "query": "nueva ley de protección de datos personales chile"
     },
     {
@@ -39841,6 +40443,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 9,
+      "query": "pago no reconocido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 54,
       "query": "pago remuneraciones"
@@ -39876,8 +40485,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 36,
+      "impressions": 2,
+      "position": 32.5,
       "query": "para cambiarse de afp"
     },
     {
@@ -39900,6 +40509,13 @@
       "impressions": 3,
       "position": 9.67,
       "query": "pasar a uf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 15,
+      "query": "pasar de liquido a bruto"
     },
     {
       "clicks": 0,
@@ -40051,8 +40667,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 29,
+      "impressions": 1,
+      "position": 28,
+      "query": "pierdo plata al cambiarme de afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "position": 28.67,
       "query": "pierdo plata si me cambio de afp"
     },
     {
@@ -40101,14 +40724,21 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 45,
+      "query": "porcentaje boleta"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 43,
       "query": "porcentaje cotizacion afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 3,
+      "position": 10.33,
       "query": "porcentaje de descuento afp provida"
     },
     {
@@ -40164,14 +40794,21 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 10,
+      "query": "postular credito hipotecario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 6,
       "query": "pre aprobacion credito hipotecario"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 18.67,
+      "impressions": 7,
+      "position": 18.14,
       "query": "pre aprobacion hipotecario"
     },
     {
@@ -40208,6 +40845,13 @@
       "impressions": 1,
       "position": 11,
       "query": "precio actual de la utm en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "precio de la uf"
     },
     {
       "clicks": 0,
@@ -40492,8 +41136,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 39.2,
+      "impressions": 6,
+      "position": 37.5,
       "query": "puedo cambiarme de afp"
     },
     {
@@ -40548,8 +41192,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 20.17,
+      "impressions": 7,
+      "position": 20.14,
       "query": "que afp descuenta menos"
     },
     {
@@ -40639,15 +41283,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
-      "position": 8.89,
+      "impressions": 19,
+      "position": 9,
       "query": "que es corredor de bolsa"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 24,
-      "position": 9.08,
+      "impressions": 1,
+      "position": 91,
+      "query": "que es cpc"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 25,
+      "position": 9.4,
       "query": "que es ctc"
     },
     {
@@ -40667,15 +41318,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 21,
-      "position": 9.76,
+      "impressions": 22,
+      "position": 9.73,
       "query": "que es cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
-      "position": 7.08,
+      "impressions": 14,
+      "position": 6.93,
       "query": "que es cuenta rut en chile"
     },
     {
@@ -40709,8 +41360,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 5,
+      "impressions": 2,
+      "position": 15,
       "query": "que es el cae"
     },
     {
@@ -40779,8 +41430,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
-      "position": 9.1,
+      "impressions": 11,
+      "position": 8.91,
       "query": "que es el ctc"
     },
     {
@@ -40828,16 +41479,30 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 24,
-      "position": 8.29,
+      "impressions": 1,
+      "position": 33,
+      "query": "que es el rut en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 27,
+      "position": 8.44,
       "query": "que es el sernac"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
-      "position": 9.62,
+      "impressions": 14,
+      "position": 9.71,
       "query": "que es el sernac en chile"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 1,
+      "query": "que es el sernac y para que sirve"
     },
     {
       "clicks": 0,
@@ -40849,8 +41514,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 9.67,
+      "impressions": 4,
+      "position": 10.75,
       "query": "que es el sueldo imponible"
     },
     {
@@ -40898,8 +41563,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
-      "position": 13.53,
+      "impressions": 17,
+      "position": 12.94,
       "query": "que es imponible"
     },
     {
@@ -40940,6 +41605,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 54,
+      "query": "que es la cuenta 2"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 8.67,
       "query": "que es la cuenta individual de cesantia"
@@ -40947,8 +41619,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
-      "position": 8,
+      "impressions": 8,
+      "position": 8.38,
       "query": "que es la cuenta rut"
     },
     {
@@ -40968,22 +41640,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 33.4,
+      "impressions": 6,
+      "position": 28.83,
       "query": "que es la remuneracion imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 36,
-      "position": 14,
+      "impressions": 37,
+      "position": 13.92,
       "query": "que es la renta imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 21,
+      "impressions": 6,
+      "position": 19.33,
       "query": "que es la renta imponible mensual"
     },
     {
@@ -41004,6 +41676,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 8,
+      "query": "que es la ut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 85,
       "query": "que es pretensiones de renta"
     },
@@ -41017,15 +41696,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 6,
+      "impressions": 4,
+      "position": 6.25,
       "query": "que es remuneración imponible"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
-      "position": 7.61,
+      "impressions": 21,
+      "position": 7.81,
       "query": "que es renta imponible"
     },
     {
@@ -41038,8 +41717,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 9.22,
+      "impressions": 10,
+      "position": 9.4,
       "query": "que es sernac"
     },
     {
@@ -41122,8 +41801,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 70.5,
+      "impressions": 5,
+      "position": 70.2,
       "query": "que es un deposito convenido"
     },
     {
@@ -41164,15 +41843,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 2,
+      "position": 8,
       "query": "que es una cuenta rut"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
-      "position": 7.8,
+      "impressions": 11,
+      "position": 7.73,
       "query": "que es una cuenta rut en chile"
     },
     {
@@ -41195,6 +41874,13 @@
       "impressions": 3,
       "position": 9,
       "query": "que es una renta imponible"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "que es una utm en chile"
     },
     {
       "clicks": 0,
@@ -41311,7 +41997,14 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 1,
+      "position": 8,
+      "query": "que significa renta imponible mensual"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
       "position": 11,
       "query": "que significa sernac"
     },
@@ -41424,14 +42117,21 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 6,
+      "query": "que tipo de cuenta es cuenta rut"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 45,
       "query": "que tipo de cuenta es la chequera electronica"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 9.33,
+      "impressions": 4,
+      "position": 9.5,
       "query": "que tipo de cuenta es la cuenta rut"
     },
     {
@@ -41500,8 +42200,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 40.67,
+      "impressions": 4,
+      "position": 37.75,
       "query": "quiero cambiarme de afp"
     },
     {
@@ -41521,15 +42221,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
-      "position": 16.4,
+      "impressions": 17,
+      "position": 16.53,
       "query": "qué alternativas a los bancos tradicionales existen en chile"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 16.75,
+      "impressions": 5,
+      "position": 16.4,
       "query": "qué banco conviene en chile para recibir el sueldo y manejar gastos diarios"
     },
     {
@@ -41549,29 +42249,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 23,
+      "impressions": 3,
+      "position": 22.67,
       "query": "qué banco conviene para abrir una cuenta digital en chile sin ir a sucursal"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 22.5,
+      "impressions": 3,
+      "position": 20.67,
       "query": "qué banco en chile es mejor si quiero evitar pagar mantención en una cuenta corriente"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 13,
+      "impressions": 4,
+      "position": 11.5,
       "query": "qué banco en chile es más barato si quiero minimizar costos bancarios totales"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 29,
+      "impressions": 6,
+      "position": 28.83,
       "query": "qué banco en chile tiene la mejor cuenta digital para manejar todo online"
     },
     {
@@ -41619,6 +42319,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 1,
+      "position": 28,
+      "query": "qué cuenta corriente es mejor en chile para jóvenes que recién empiezan a trabajar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 17.67,
       "query": "qué cuenta corriente online conviene más en chile para alguien que quiere operar solo desde el celular"
@@ -41626,8 +42333,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 6.33,
+      "impressions": 4,
+      "position": 6.25,
       "query": "qué cuenta corriente tiene mejores beneficios en chile hoy"
     },
     {
@@ -41731,8 +42438,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 16.5,
+      "impressions": 5,
+      "position": 17.6,
       "query": "qué tipo de cuenta es la cuenta rut"
     },
     {
@@ -41920,15 +42627,22 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 8,
+      "impressions": 3,
+      "position": 8.67,
       "query": "remuneración imponible que es"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
-      "position": 11,
+      "position": 44,
+      "query": "renegociacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 29,
       "query": "renegociacion superintendencia"
     },
     {
@@ -41962,8 +42676,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 80,
-      "position": 10.75,
+      "impressions": 84,
+      "position": 10.73,
       "query": "renta imponible"
     },
     {
@@ -42026,15 +42740,29 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 19,
+      "query": "renta imponible mensual fonasa"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 11,
       "query": "renta imponible mensual que es"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
-      "position": 8.13,
+      "impressions": 16,
+      "position": 9.56,
       "query": "renta imponible que es"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 32,
+      "query": "renta liquida"
     },
     {
       "clicks": 0,
@@ -42116,8 +42844,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 14,
+      "impressions": 1,
+      "position": 26,
+      "query": "reporte dicom"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 9,
+      "position": 13.56,
       "query": "requisitos credito hipotecario"
     },
     {
@@ -42137,15 +42872,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 31.67,
+      "impressions": 4,
+      "position": 29.75,
       "query": "requisitos para cambiarse de afp al sistema antiguo"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 16.5,
+      "impressions": 3,
+      "position": 16.67,
       "query": "requisitos para credito hipotecario​"
     },
     {
@@ -42159,14 +42894,21 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 11,
+      "query": "retencion boleta de honorarios"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 4,
       "query": "retencion boletas"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 27,
+      "impressions": 3,
+      "position": 25.67,
       "query": "retencion honorarios 2026"
     },
     {
@@ -42194,8 +42936,22 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 43,
+      "query": "retiro cai"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 1,
       "query": "reversión de pago tarjeta de crédito"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 14,
+      "query": "revisión de renta"
     },
     {
       "clicks": 0,
@@ -42312,21 +43068,21 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 28,
+      "impressions": 2,
+      "position": 29,
       "query": "se puede cambiar de afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 22.33,
+      "impressions": 10,
+      "position": 22,
       "query": "se puede cambiar de afp a inp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 6,
       "position": 28,
       "query": "se puede cambiar de afp a ips"
     },
@@ -42340,8 +43096,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 32,
+      "impressions": 3,
+      "position": 30.67,
       "query": "se puede cambiar de afp al sistema antiguo"
     },
     {
@@ -42361,8 +43117,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 24,
+      "impressions": 4,
+      "position": 24.5,
       "query": "se puede hacer cuenta fan con visa temporaria"
     },
     {
@@ -42501,8 +43257,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 2.5,
+      "impressions": 3,
+      "position": 2.67,
       "query": "seguro de cesantía"
     },
     {
@@ -42543,8 +43299,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 29,
-      "position": 9.79,
+      "impressions": 32,
+      "position": 9.81,
       "query": "sernac"
     },
     {
@@ -42564,15 +43320,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 29,
-      "position": 9.69,
+      "impressions": 31,
+      "position": 9.61,
       "query": "sernac que es"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 10,
+      "impressions": 4,
+      "position": 9.5,
       "query": "sernac que significa"
     },
     {
@@ -42613,9 +43369,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 10.5,
+      "impressions": 3,
+      "position": 10.33,
       "query": "sernar"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "sernarc"
     },
     {
       "clicks": 0,
@@ -42739,15 +43502,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 31.4,
+      "impressions": 6,
+      "position": 30.17,
       "query": "si me cambio de afp debo avisar a mi empleador"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 24.63,
+      "impressions": 9,
+      "position": 24,
       "query": "si me cambio de afp me cobran"
     },
     {
@@ -42760,8 +43523,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 26,
+      "impressions": 3,
+      "position": 26.33,
       "query": "si me cambio de afp pierdo plata"
     },
     {
@@ -42774,8 +43537,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 39.4,
+      "impressions": 7,
+      "position": 36,
       "query": "si me cambio de afp puedo retirar el 10 nuevamente"
     },
     {
@@ -42889,6 +43652,13 @@
       "impressions": 1,
       "position": 3,
       "query": "significado cmf"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 20,
+      "query": "significado de etfs"
     },
     {
       "clicks": 0,
@@ -43033,6 +43803,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 2,
+      "position": 25,
+      "query": "simulador afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 3,
       "position": 25,
       "query": "simulador apv habitat"
@@ -43110,8 +43887,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 2.5,
+      "impressions": 7,
+      "position": 23.86,
       "query": "simulador cuenta 2"
     },
     {
@@ -43124,8 +43901,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 7.75,
+      "impressions": 5,
+      "position": 8.4,
       "query": "simulador cuotas tarjeta de crédito chile"
     },
     {
@@ -43250,30 +44027,37 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 28,
+      "impressions": 14,
+      "position": 28.07,
       "query": "simulador de jubilacion afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 28.5,
+      "impressions": 4,
+      "position": 31.5,
       "query": "simulador de pension"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 24.8,
+      "impressions": 6,
+      "position": 25.67,
       "query": "simulador de pension afp"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
-      "position": 23.07,
+      "impressions": 16,
+      "position": 23.31,
       "query": "simulador de pensiones afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 13,
+      "query": "simulador de pensiones chile"
     },
     {
       "clicks": 0,
@@ -43281,6 +44065,13 @@
       "impressions": 1,
       "position": 41,
       "query": "simulador de pensión"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 6,
+      "query": "simulador de ppr"
     },
     {
       "clicks": 0,
@@ -43351,6 +44142,13 @@
       "impressions": 1,
       "position": 1,
       "query": "simulador declaracion renta 2027"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 2,
+      "query": "simulador declaración renta 2026"
     },
     {
       "clicks": 0,
@@ -43463,6 +44261,13 @@
       "impressions": 1,
       "position": 4,
       "query": "simulador inflacion"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 28,
+      "query": "simulador interes compuesto"
     },
     {
       "clicks": 0,
@@ -43824,8 +44629,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 9,
+      "impressions": 11,
+      "position": 27.45,
       "query": "sueldo base y sueldo líquido"
     },
     {
@@ -43852,8 +44657,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
-      "position": 9.83,
+      "impressions": 24,
+      "position": 10.21,
       "query": "sueldo bruto es lo mismo que imponible"
     },
     {
@@ -43894,8 +44699,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 31.5,
+      "impressions": 7,
+      "position": 29,
       "query": "sueldo imponible"
     },
     {
@@ -43915,8 +44720,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
-      "position": 10.43,
+      "impressions": 15,
+      "position": 10.2,
       "query": "sueldo imponible es lo mismo que sueldo bruto"
     },
     {
@@ -43929,8 +44734,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 17.25,
+      "impressions": 5,
+      "position": 17,
       "query": "sueldo imponible y tributable"
     },
     {
@@ -43971,8 +44776,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 7,
+      "impressions": 1,
+      "position": 6,
+      "query": "sueldo minimo en chile liquido"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 4,
+      "position": 6.75,
       "query": "sueldo mínimo en chile líquido"
     },
     {
@@ -44021,15 +44833,15 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 2,
-      "position": 10,
-      "query": "tabla de igc"
+      "position": 10.5,
+      "query": "tabla de global complementario 2026"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 3,
-      "position": 9,
-      "query": "tabla de igc 2026"
+      "position": 9.67,
+      "query": "tabla de igc"
     },
     {
       "clicks": 0,
@@ -44051,6 +44863,13 @@
       "impressions": 2,
       "position": 15,
       "query": "tabla de impuesto global complementario"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 10,
+      "query": "tabla de impuesto global complementario 2026"
     },
     {
       "clicks": 0,
@@ -44132,6 +44951,13 @@
     {
       "clicks": 0,
       "ctr": 0,
+      "impressions": 3,
+      "position": 10,
+      "query": "tabla del impuesto global complementario 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
       "impressions": 1,
       "position": 11,
       "query": "tabla del impuesto unico de segunda categoria"
@@ -44153,15 +44979,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
+      "impressions": 7,
       "position": 11,
       "query": "tabla global complementario 2026"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
-      "position": 10.13,
+      "impressions": 9,
+      "position": 10.22,
       "query": "tabla global complementario 2026 mensual"
     },
     {
@@ -44174,22 +45000,29 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 35,
-      "position": 8.34,
+      "impressions": 38,
+      "position": 8.21,
       "query": "tabla igc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 18,
-      "position": 8.5,
+      "impressions": 22,
+      "position": 8.36,
       "query": "tabla igc 2026"
     },
     {
       "clicks": 0,
       "ctr": 0,
       "impressions": 2,
-      "position": 8,
+      "position": 1,
+      "query": "tabla igc 2027"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "position": 8.33,
       "query": "tabla igc at 2026"
     },
     {
@@ -44391,8 +45224,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 4,
+      "impressions": 2,
+      "position": 6,
       "query": "tasa credito hipotecario​"
     },
     {
@@ -44559,8 +45392,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 17,
+      "impressions": 8,
+      "position": 15.13,
       "query": "tasas de creditos hipotecarios"
     },
     {
@@ -44587,8 +45420,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 6,
+      "impressions": 2,
+      "position": 7,
       "query": "tasas hipotecarias"
     },
     {
@@ -44643,8 +45476,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 3.67,
+      "impressions": 11,
+      "position": 4,
       "query": "tengo fondos mutuos en un banco y quiero cambiarme a una alternativa digital, qué costos, plazos y riesgos debo comparar antes de hacerlo en chile"
     },
     {
@@ -44685,15 +45518,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 8,
+      "impressions": 3,
+      "position": 9,
       "query": "tipos de cuentas bancarias"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 42,
+      "impressions": 5,
+      "position": 42.6,
       "query": "tipos de etf"
     },
     {
@@ -44706,15 +45539,15 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 23,
-      "position": 8.17,
+      "impressions": 24,
+      "position": 8.38,
       "query": "tmc"
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
-      "position": 6.8,
+      "impressions": 6,
+      "position": 6.33,
       "query": "tmc chile"
     },
     {
@@ -44741,8 +45574,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 11,
+      "impressions": 2,
+      "position": 9.5,
       "query": "tope gratificacion 2026"
     },
     {
@@ -44765,6 +45598,13 @@
       "impressions": 1,
       "position": 11,
       "query": "total cae"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 40,
+      "query": "total haberes"
     },
     {
       "clicks": 0,
@@ -44807,6 +45647,13 @@
       "impressions": 2,
       "position": 8,
       "query": "tramo impuesto segunda categoria"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 5,
+      "query": "tramos"
     },
     {
       "clicks": 0,
@@ -45029,7 +45876,14 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 2,
-      "position": 30.5,
+      "position": 37.5,
+      "query": "traspaso afp"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "position": 30,
       "query": "traspaso de fondos afp"
     },
     {
@@ -45105,8 +45959,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 452,
-      "position": 10.43,
+      "impressions": 455,
+      "position": 10.4,
       "query": "uf"
     },
     {
@@ -45150,6 +46004,13 @@
       "impressions": 1,
       "position": 7,
       "query": "uf 15 de noviembre 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 3,
+      "position": 10.67,
+      "query": "uf 2020"
     },
     {
       "clicks": 0,
@@ -45602,8 +46463,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 163,
-      "position": 11.06,
+      "impressions": 165,
+      "position": 11.35,
       "query": "uf al dia de hoy"
     },
     {
@@ -46029,8 +46890,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 20,
-      "position": 10,
+      "impressions": 22,
+      "position": 10.18,
       "query": "uf en chile hoy"
     },
     {
@@ -46197,8 +47058,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 422,
-      "position": 10.33,
+      "impressions": 424,
+      "position": 10.39,
       "query": "uf hoy chile"
     },
     {
@@ -46582,8 +47443,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
-      "position": 11.09,
+      "impressions": 12,
+      "position": 11,
       "query": "uf valor hoy"
     },
     {
@@ -46911,8 +47772,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 6,
+      "impressions": 2,
+      "position": 5,
       "query": "ut"
     },
     {
@@ -46942,6 +47803,13 @@
       "impressions": 1,
       "position": 5,
       "query": "ut.m"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 39,
+      "query": "uta a clp"
     },
     {
       "clicks": 0,
@@ -48424,6 +49292,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 1,
+      "query": "valor compuesto"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 7,
       "query": "valor d ela utm"
     },
@@ -48648,6 +49523,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 18,
+      "query": "valor de la uf para hoy"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 11,
       "query": "valor de la ufe"
     },
@@ -48689,8 +49571,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 692,
-      "position": 8.71,
+      "impressions": 695,
+      "position": 8.76,
       "query": "valor de la utm"
     },
     {
@@ -49172,8 +50054,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
-      "position": 14.33,
+      "impressions": 4,
+      "position": 18.5,
       "query": "valor uf al dia de hoy"
     },
     {
@@ -49298,8 +50180,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
-      "position": 15.67,
+      "impressions": 10,
+      "position": 17.6,
       "query": "valor uf hoy chile"
     },
     {
@@ -49350,6 +50232,13 @@
       "impressions": 1,
       "position": 11,
       "query": "valor uf hoy en chile 2026"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 11,
+      "query": "valor uf hoy y mañana"
     },
     {
       "clicks": 0,
@@ -49606,8 +50495,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 12,
-      "position": 9.42,
+      "impressions": 13,
+      "position": 8.77,
       "query": "valor utm al día de hoy"
     },
     {
@@ -50481,8 +51370,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
-      "position": 6,
+      "impressions": 5,
+      "position": 5.6,
       "query": "¿conviene más contratar la cuenta corriente donde recibo el sueldo o en otro banco?"
     },
     {
@@ -50547,6 +51436,13 @@
       "impressions": 1,
       "position": 8,
       "query": "¿cuál es la mejor cuenta digital en chile?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 3,
+      "query": "¿cuáles son los costos y comisiones asociados a los fondos que prometen rendimientos más altos"
     },
     {
       "clicks": 0,
@@ -51126,6 +52022,13 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "position": 1,
+      "query": "¿cómo tributa el retiro de un apv b antes de jubilarme y cuánto tendría que pagar?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "position": 4,
       "query": "¿dónde invertir dinero en chile?"
     },
@@ -51209,8 +52112,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
-      "position": 10,
+      "impressions": 2,
+      "position": 6,
       "query": "¿qué banco en chile ofrece la mejor experiencia de banca en línea para personas y empresas"
     },
     {
@@ -51237,8 +52140,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 6,
-      "position": 4.17,
+      "impressions": 7,
+      "position": 4.71,
       "query": "¿qué banco tiene mejor servicio?"
     },
     {
@@ -51247,6 +52150,20 @@
       "impressions": 1,
       "position": 1,
       "query": "¿qué bancos destacan por impulsar la inclusión financiera y el acceso a servicios bancarios?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 2,
+      "position": 2.5,
+      "query": "¿qué bancos tienen las mejores condiciones para crédito hipotecario a tasa fija?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 6,
+      "query": "¿qué comisiones y cargos debo revisar antes de abrir una cuenta corriente?"
     },
     {
       "clicks": 0,
@@ -51286,8 +52203,8 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
-      "position": 4.5,
+      "impressions": 4,
+      "position": 5.25,
       "query": "¿qué diferencia hay entre una cuenta vista bancaria y una cuenta de una fintech o billetera digital?"
     },
     {
@@ -51366,6 +52283,13 @@
       "impressions": 1,
       "position": 11,
       "query": "¿qué opción sale más barata para financiar 800 uf: un crédito de consumo o un crédito hipotecario?"
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "position": 2,
+      "query": "¿qué pasa con los pagos automáticos si cambio mi cuenta corriente de banco?"
     },
     {
       "clicks": 0,

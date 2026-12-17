@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T00:46:16Z",
+  "fetchedAt": "2026-12-17T12:40:00Z",
   "schemaVersion": 1,
   "source": "gsc-url-inspection",
   "week": "2026-W50",
@@ -9,15 +9,16 @@
   },
   "summary": {
     "total": 186,
-    "indexed": 150,
+    "indexed": 120,
     "notIndexed": 12,
-    "other": 24,
-    "indexedPct": 81,
+    "other": 54,
+    "indexedPct": 65,
     "byCoverage": {
-      "Blocked due to access forbidden (403)": 22,
-      "Submitted and indexed": 150,
+      "Blocked due to access forbidden (403)": 52,
+      "Submitted and indexed": 120,
       "Crawled - currently not indexed": 12,
-      "Discovered - currently not indexed": 2
+      "Discovered - currently not indexed": 1,
+      "URL is unknown to Google": 1
     }
   },
   "errors": 0,
@@ -25,7 +26,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-13",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/",
       "verdict": "NEUTRAL"
@@ -63,12 +64,12 @@
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/autor/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -81,23 +82,23 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-08",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/apv/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
       "verdict": "NEUTRAL"
@@ -105,7 +106,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/comisiones-afp/",
       "verdict": "NEUTRAL"
@@ -113,7 +114,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/conversor-uf/",
       "verdict": "NEUTRAL"
@@ -121,7 +122,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/conversor-utm/",
       "verdict": "NEUTRAL"
@@ -129,7 +130,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/credito-consumo/",
       "verdict": "NEUTRAL"
@@ -137,7 +138,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/deposito-a-plazo/",
       "verdict": "NEUTRAL"
@@ -145,7 +146,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/dividendo-hipotecario/",
       "verdict": "NEUTRAL"
@@ -169,18 +170,18 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-01",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/interes-compuesto/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -193,7 +194,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/operacion-renta/",
       "verdict": "NEUTRAL"
@@ -201,7 +202,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/prepago-credito/",
       "verdict": "NEUTRAL"
@@ -209,7 +210,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/reajuste-arriendo/",
       "verdict": "NEUTRAL"
@@ -217,7 +218,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/seguro-cesantia/",
       "verdict": "NEUTRAL"
@@ -225,34 +226,34 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/simulador-jubilacion/",
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-08",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/simulador-renegociacion/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/sueldo-liquido/",
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-25",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/tarjeta-credito/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -295,12 +296,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-07",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/afc/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -399,12 +400,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-07",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/ctc/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -423,12 +424,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-10-23",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/custodia/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -601,7 +602,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/renta-imponible/",
       "verdict": "NEUTRAL"
@@ -631,12 +632,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-08",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/seguro-cesantia/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -657,7 +658,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/spread/",
       "verdict": "NEUTRAL"
@@ -703,12 +704,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-09-26",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/uta/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -793,7 +794,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
       "verdict": "NEUTRAL"
@@ -817,7 +818,7 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/guias/seguridad-financiera/",
       "verdict": "NEUTRAL"
@@ -847,12 +848,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-07",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/guias/uf-costo-de-vida/indicadores-economicos/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -863,12 +864,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/codigo-del-trabajo/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -911,12 +912,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-01",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/ley-18469-fonasa/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1007,12 +1008,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-25",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/ley-21521-fintech/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1031,20 +1032,20 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-10-27",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-15",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/ley-21719-proteccion-datos-modernizacion/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-09-01",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/proyecto-reforma-previsional-2025/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1143,12 +1144,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-10-02",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/como-salir-boletin-comercial-chile/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1175,28 +1176,28 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-24",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-01",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/descuentos-de-sueldo/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Crawled - currently not indexed",
@@ -1207,12 +1208,12 @@
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-01",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1223,12 +1224,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-09-27",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-15",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/estafas-financieras-chile-vishing-smishing-marketplace/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1271,28 +1272,28 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-07",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/gratificacion-legal-chile/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1313,26 +1314,26 @@
     {
       "coverageState": "Blocked due to access forbidden (403)",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "lastCrawl": "2026-12-14",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-02",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/licencia-medica-desde-que-dia-pagan/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-17",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/liquidacion-de-sueldo/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1391,12 +1392,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-03",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1439,7 +1440,7 @@
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "lastCrawl": null,
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -1463,12 +1464,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-20",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/suplantacion-identidad-creditos-no-reconocidos/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1481,18 +1482,18 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-09",
+      "lastCrawl": "2026-12-04",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-11-23",
+      "coverageState": "Blocked due to access forbidden (403)",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "lastCrawl": "2026-12-16",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/privacidad/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
