@@ -243,6 +243,10 @@ for #902 or #889. All other requirements of this Constitution remain in force.
 
 ### 6.2 Disposición transitoria de identidad observable de etapa 05
 
+**CONSUMIDA** el 2026-12-18T21:34:06Z por #903, commit
+`dcdebf3f50fe9ae77f90d0485d6ebfe2f24f220d`. Sin efecto residual
+para integrar. TD-0118 y TD-0119 abiertos. El uso de auditoría se registra aparte.
+
 El propietario de Monedario aprobó íntegramente la decisión SHA-256
 `a27866b28681af31d57f3b1bc8dfcc505d3c0b4ae1adafea730318ad62005397`.
 Registro UTC 2026-12-18T21:29:34Z. Se incorpora por referencia su texto íntegro.
