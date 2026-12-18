@@ -206,6 +206,30 @@ Mandatory gates:
 
 All failures block merge.
 
+### 6.1 One-time disposition for PR #901 (2026-12-18)
+
+The Monedario owner expressly approved the following limited disposition
+in the integration mandate of 2026-12-18. The decision applies once to
+PR #901 at `bf9fa494a42a3637b71bddff4a5eca4f1a805050` only.
+The approved delta is confined to `context/EDITORIAL_AI_PIPELINE.md` and
+`docs/adr/ADR-20261217-stage05-functional-eligibility.md`, byte for byte.
+
+Only the pre-existing review deadline failure of 2026-12-14 for
+`src/data/blog/bancos-y-fintech-chile.md` (TD-0118) may be excluded from
+the merge block and corresponding AGENTS.md closure requirement, including
+its propagation through aggregate checks. Keep the FAIL visible and open.
+Verify identical failure on the base and proposed result at the actual
+date. All other gates must pass, including steps after any early exit.
+Preserve product, history, validators, thresholds and publication controls.
+
+The approved comparison used base `6e690ab449bf207b92a8ba6e9db09678aea1d643`
+and result tree `e2986d43ac228878ec3b7e74f481021a647b7c25`.
+Revalidate and obtain owner confirmation for changed references before use.
+This authority expires automatically on integration or closure of #901.
+Record consumption immediately upon integration with the resulting commit.
+It creates no precedent and grants no audit verdict or publication approval
+for #902 or #889. All other requirements of this Constitution remain in force.
+
 ---
 
 ## 7. Performance Guardrails

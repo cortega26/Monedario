@@ -2718,3 +2718,10 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
 - **Estado:** Abierto tras #871.
 - **Impacto:** La recuperación depende de tres valores variables del productor. Un cambio de formato puede impedir la comprobación de integridad.
 - **Resolución:** Comparar dos builds independientes del mismo intento, incluyendo archivos ocultos. Retirar la restitución solo si coinciden byte a byte y se preservan la semántica de generatedAt, la invalidación del service worker y la unicidad de los gradientes. Mantener el digest y los controles externos.
+
+## TD-0118 — Revisión vencida de bancos y fintech
+
+- **Severidad (1-5):** 3
+- **Estado:** Abierto. FAIL de vigencia desde el vencimiento del 2026-12-14. Seguimiento editorial en #902 (Draft).
+- **Impacto:** El artículo publicado `src/data/blog/bancos-y-fintech-chile.md` superó los 180 días de revisión manual. El control bloquea `check` y `check:ci`. La disposición del §6.1 para #901 no cierra esta deuda.
+- **Resolución:** Contrastar D1–D17 y completar la etapa 05 independiente con R1–R8, Compliance en instancia separada y firma humana. Verificar la revisión real, las correcciones y el control de vigencia antes del cierre. Conservar los fallos históricos.
