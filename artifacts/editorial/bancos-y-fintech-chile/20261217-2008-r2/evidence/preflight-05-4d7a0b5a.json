@@ -1,0 +1,14 @@
+{
+  "preflightStatus": "BLOCKED",
+  "cause": "IND",
+  "externalAttemptId": "4d1325dc-d702-4d28-a7be-c4604bb88de7",
+  "recordedAt": "2026-12-18T15:33:32.316269+00:00",
+  "product": "4d7a0b5aaba735c9e699f1b5887b608857d3527f",
+  "platformRequested": "ChatGPT",
+  "launch": null,
+  "verdict": null,
+  "inputs": "entradas-4d7a0b5a.sha256",
+  "mandate": "mandato-05.md",
+  "evidence": "cua.getState → browsers=[], Browsers: Error: The browser access host is unavailable. Sin envío ni sesión. Proveedor, modelo, versión y controles efectivos no observables.",
+  "next": "Bucket B. Nueva identificación y sesión limpia de ChatGPT. Acreditar ADR-20261215 y protocolo §1 antes de examinar cifras. Verificar manifiesto, herramientas, fuentes, aislamiento y conflictos de autores y coordinadores."
+}

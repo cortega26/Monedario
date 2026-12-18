@@ -4,7 +4,39 @@ Status: BLOCKED — pending independent reviews
 
 HOLD. No publicar ni integrar. El último veredicto sigue siendo FAIL 6,98/10 del expediente 20261217-1922-vigencia sobre ac354c0b548714ae123ff1ec0e5a5fea9a068851. Informe 06 intacto, SHA-256 ef34f314300e2ef1fe7daaa7e37c23cc3c4a16760596f54d62b969bad07348ea. Este expediente no lo sustituye ni declara resueltos los hallazgos. Ver matriz.md para D1–D17.
 
-## Producto congelado y control de cambios
+## Candidato vigente del 18 de diciembre de 2026
+
+HOLD. Revisar exclusivamente 4d7a0b5aaba735c9e699f1b5887b608857d3527f.
+El SHA anterior y su preflight se conservan como antecedentes. El artículo
+y 04 coinciden byte por byte. SHA-256 de ambos
+de9b2c46b3e70d20833e062c0ddae3438eafa8d54e92401738ff9291646ce3aa.
+El hilo de coordinación R2 corrigió tres apariciones de dos enlaces CMF
+(F2 y F4) tras los 404 de CI. Sustituir %3A por dos puntos en el artículo
+de 7bedf8be reproduce exactamente el nuevo archivo. Se sincronizaron
+02, sources.yaml, 04 y los registros de portada. Sin cambios en correcciones.
+El segundo comando histórico de abajo, sustituyendo 7a9f3acd por 4d7a0b5a,
+produce 87bfe01101a1ead85ad8f5a17338ab75d20e4ef9948e003455bbf4af6753c2d9.
+
+Coordinación de recuperación, Codex de OpenAI, hilo
+01a28977-6528-7cd2-90e1-290bed3c3c1f, revisión interna desconocida.
+Excluir también esta sesión de 05 y 06. Contraste web parcial de F2, F4–7,
+F10, F15 y F17. Persiste la contradicción de F5 sobre transferencias que
+el texto explica con F6. La búsqueda en F12 y F13 no recuperó los pasajes
+legales en esta ejecución. Exigir originales verificables al revisor.
+
+- C. En clon aislado pasaron pnpm vitest run (2359 pruebas y una omitida),
+  EDITORIAL_ENFORCE=1 pnpm run check (54 publicados, stale=0, drift=0,
+  missingValidAsOf=0) y check:routes (54 sin cambios). Persisten los dos
+  avisos editoriales indicados abajo. Se preservó el expediente histórico.
+- B. D1–D17 pendientes de contraste según matriz.md. 05 aplicable y sin
+  iniciar. Usar evidence/preflight-05-4d7a0b5a.json y verificar desde la raíz
+  con sha256sum -c artifacts/editorial/bancos-y-fintech-chile/20261217-2008-r2/evidence/entradas-4d7a0b5a.sha256.
+  El extracto de corrección corresponde a corrections[0] del candidato.
+  Repetir las pruebas de capacidad de Claude Code antes de 06 con 05 disponible.
+- A. Se mantiene la reserva de decisión humana. Ante cualquier cambio de
+  producto, mantener HOLD y congelar de nuevo antes de las revisiones.
+
+## Antecedente del 17 de diciembre de 2026
 
 Candidato 7a9f3acdbe6d18160945f2a8c6ba1c9d3b74de1b. Artículo y 04 idénticos, SHA-256 41c2829a20269fd5219d7f2001beadfc94d16a34cdff634e572c88dcdd7b24f0. No modificar durante la revisión. Cualquier cambio de producto exige otro SHA y validación del diferencial. Se conserva el owner, sin nueva ruta ni benchmark. Riesgo principal de desactualización comercial y regulatoria. Si se descarta R2, mantener el PR bloqueado y conservar ambos expedientes. No restaurar como aprobado el texto anterior.
 
