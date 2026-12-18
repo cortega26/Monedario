@@ -208,6 +208,10 @@ All failures block merge.
 
 ### 6.1 One-time disposition for PR #901 (2026-12-18)
 
+**CONSUMED — 2026-12-18T19:38:43Z** by squash merge
+`e1949b5968ce4fc1620e4778aeb1a1c62a7bc4a6`. Historical record only.
+No remaining authority. TD-0118 and TD-0119 remain open (FAIL).
+
 The Monedario owner expressly approved the following limited disposition
 in the integration mandate of 2026-12-18. The decision applies once to
 PR #901 at `bf9fa494a42a3637b71bddff4a5eca4f1a805050` only.
