@@ -3,7 +3,7 @@
 Date: 2026-12-17
 Status: Accepted
 
-Aceptación expresa del propietario el 2026-12-17 para el parche SHA-256
+Aceptación original expresa del propietario el 2026-12-17 para el parche SHA-256
 `245b123495b14bfdcad9e385379e762959590f1a7a73d7cead5f906cb89b9539`.
 Vigencia prospectiva desde la integración.
 
@@ -23,12 +23,37 @@ entrada protegida, cálculo independiente, contraejemplo y salida comprobada
 externamente, más pruebas de herramientas. Se permite completar la
 acreditación del perfil en el propio preflight, antes de dar acceso a
 claims, sin repetir una prueba sintética equivalente. La prueba mínima
-aislada nunca otorga READY. Se mantienen los cuatro registros, las pruebas
-negativas y el umbral de identidad de 20261215. Si el servicio público
-no usa credenciales, documentar ese hecho y exigir conexión oficial observada,
-modelo y proveedor efectivos en metadatos de respuesta correlacionados
-con la sesión y el proceso. Si exige acceso, usar autenticación dedicada
-aislada de los hijos. Bloquear toda sustitución o ruta ambigua.
+aislada nunca otorga READY. Se mantienen los cuatro registros y las pruebas
+negativas.
+
+## Identidad observable en 05
+
+Esta enmienda requiere aceptación propia e integración y solo rige para
+nuevos arranques. Sustituye únicamente las exigencias de identificación
+del modelo servido de 20261215 y de la versión original de este ADR,
+sin alterar los demás requisitos del protocolo §1.
+
+Exigir siempre servicio y proveedor autorizados, conexión oficial observada
+y registro externo que vincule UUID, UTC, proceso, sesión, configuración
+efectiva, hashes de insumos y respuesta completada. Verificar antes del
+envío que las garantías de tratamiento cubren el servicio, proveedor y
+ruta efectivos, incluido cualquier procesamiento alternativo permitido.
+Una garantía limitada al modelo pedido no basta si se desconoce cuál
+respondió. Documentar el acceso público sin credenciales o exigir
+autenticación dedicada aislada de los procesos hijos.
+
+Registrar por separado el modelo solicitado, el observable en evidencia
+del servicio (con fuente, o «desconocido») y el modelo interno y revisión
+(«desconocidos» si no se acreditan). Los identificadores que fija o repite
+el cliente solo prueban la solicitud. Conservar y contrastar los metadatos
+disponibles. Su ausencia respecto del modelo servido no bloquea por sí
+sola ni demuestra diversidad de familia. Si la familia no se acredita,
+aplicar los controles de misma familia del punto 1.
+
+Bloquear ante sustitución conocida no autorizada, ruta ambigua, conflicto
+sin resolver, contaminación, autoauditoría o falta de otra garantía.
+Verificar aislamiento y continuidad mediante cotejo independiente antes
+de liberar y al cierre.
 
 ## Cotejo manual de una sola ejecución
 
@@ -41,7 +66,7 @@ aislada de los hijos. Bloquear toda sustitución o ruta ambigua.
    formal. Nunca reusar autorizaciones. Excluir autor, implementador y
    sesiones anteriores. Preferir otra familia. Si coincide o se desconoce,
    documentar aislamiento, reimplementar y confrontar fuentes con comandos,
-   resultados y pasajes. Una identidad material sin resolver bloquea.
+   resultados y pasajes. Una duda sobre quién intervino bloquea.
 2. **Entorno.** VM nueva sin montajes, sockets ni secretos del anfitrión.
    Perfil vacío sin historial, memoria, reanudación, bifurcación, reglas,
    extensiones, instrucciones o conexiones ajenas. Registrar inventario,
@@ -66,7 +91,7 @@ aislada de los hijos. Bloquear toda sustitución o ruta ambigua.
 4. **Revisor independiente del auditor.** Contrastar los tres registros
    con la custodia externa y el resultado sintético. Solo con READY explícito
    del auditor y cotejo favorable registrar liberación UTC para esa sesión.
-   Ante ausencia o contradicción, BLOCKED según [protocolo §1](../editorial/AI_AUDIT_PROTOCOL.md),
+   Si falta evidencia exigida o hay contradicción, BLOCKED según [protocolo §1](../editorial/AI_AUDIT_PROTOCOL.md),
    sin veredicto previo a la auditoría. Al cierre comprobar continuidad,
    respuesta completa, salidas estabilizadas, manifiesto y extracción limpia.
    Preservar fuera de la VM antes de destruirla y rechazar uso formal si
