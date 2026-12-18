@@ -214,13 +214,20 @@ PR #901 at `bf9fa494a42a3637b71bddff4a5eca4f1a805050` only.
 The approved delta is confined to `context/EDITORIAL_AI_PIPELINE.md` and
 `docs/adr/ADR-20261217-stage05-functional-eligibility.md`, byte for byte.
 
-Only the pre-existing review deadline failure of 2026-12-14 for
-`src/data/blog/bancos-y-fintech-chile.md` (TD-0118) may be excluded from
-the merge block and corresponding AGENTS.md closure requirement, including
-its propagation through aggregate checks. Keep the FAIL visible and open.
-Verify identical failure on the base and proposed result at the actual
-date. All other gates must pass, including steps after any early exit.
-Preserve product, history, validators, thresholds and publication controls.
+The owner's extension of 2026-12-18 limits relief from the merge block
+and corresponding AGENTS.md closure rule to these pre-existing failures
+and their propagation through aggregate checks, all retained as FAIL:
+
+- TD-0118, manual review due 2026-12-14 for
+  `src/data/blog/bancos-y-fintech-chile.md`.
+- TD-0119, GHSA-37g9-w4hg-h9qr (ws 8.21.0 and 8.22.0),
+  GHSA-c6wh-w8c3-cv3g (glob 7.2.3) and GHSA-rfgr-cjwv-66j6 (semver 7.8.5).
+  Require identical advisory IDs, versions and all dependency paths on
+  base and result. Approved full pnpm audit JSON SHA-256
+  `5506e34bbd160332ef493c6a9ebaf8f7f556ffb068336ea7558666f909a418e4`.
+
+No product, lockfile, operational configuration or control may change.
+All remaining checks must pass, including steps after early exits.
 
 The approved comparison used base `6e690ab449bf207b92a8ba6e9db09678aea1d643`
 and result tree `e2986d43ac228878ec3b7e74f481021a647b7c25`.

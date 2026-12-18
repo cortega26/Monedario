@@ -2725,3 +2725,10 @@ Hallazgos abiertos por la auditoría estática del 2026-05-15 documentada en `do
 - **Estado:** Abierto. FAIL de vigencia desde el vencimiento del 2026-12-14. Seguimiento editorial en #902 (Draft).
 - **Impacto:** El artículo publicado `src/data/blog/bancos-y-fintech-chile.md` superó los 180 días de revisión manual. El control bloquea `check` y `check:ci`. La disposición del §6.1 para #901 no cierra esta deuda.
 - **Resolución:** Contrastar D1–D17 y completar la etapa 05 independiente con R1–R8, Compliance en instancia separada y firma humana. Verificar la revisión real, las correcciones y el control de vigencia antes del cierre. Conservar los fallos históricos.
+
+## TD-0119 — Seguridad de dependencias · P1
+
+- **Severidad (1-5):** 4
+- **Estado:** Abierto el 2026-12-18. FAIL en pnpm audit y pnpm audit --prod. Trabajo separado de #901, sin dispensa para producto.
+- **Impacto:** GHSA-37g9-w4hg-h9qr en ws 8.21.0 y 8.22.0 (alta, desarrollo), GHSA-c6wh-w8c3-cv3g en glob 7.2.3 (moderada, desarrollo) y GHSA-rfgr-cjwv-66j6 en semver 7.8.5 (moderada, producción). La presencia en el árbol no acredita explotación.
+- **Resolución:** Revisar happy-dom y miniflare, la cadena de Lighthouse y sharp en un PR separado. Actualizar a versiones corregidas compatibles, verificar las rutas transitivas, ambas auditorías, pruebas y build sin exclusiones. Resolver dentro del ciclo de release según §8.
