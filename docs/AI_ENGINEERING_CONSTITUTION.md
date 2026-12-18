@@ -241,6 +241,24 @@ Record consumption immediately upon integration with the resulting commit.
 It creates no precedent and grants no audit verdict or publication approval
 for #902 or #889. All other requirements of this Constitution remain in force.
 
+### 6.2 Disposición transitoria de identidad observable de etapa 05
+
+El propietario de Monedario aprobó íntegramente la decisión SHA-256
+`a27866b28681af31d57f3b1bc8dfcc505d3c0b4ae1adafea730318ad62005397`.
+Registro UTC 2026-12-18T21:29:34Z. Se incorpora por referencia su texto íntegro.
+La aprobación sustituye el estado de propuesta del original custodiado.
+
+Desde la aprobación y para integrar una sola vez el parche documental
+`dd2f29e7ea986ec809c7c63d7d7b479af3491c2f06f05a87ba82cd6acdbaac50`,
+solo TD-0118 y TD-0119 en los términos exactos de la decisión quedan
+exceptuados del efecto de bloqueo del §6 y del cierre de AGENTS.md,
+incluidos los agregados. Conservar FAIL, verificar igualdad frente a
+la base y exigir todos los demás controles y protecciones. Caduca al
+integrar o abandonar el cambio. No revive §6.1 ni permite cambios de
+producto. La autorización prospectiva de un único arranque nuevo del
+#902 solo se activa al comprobar la integración exacta en main, sujeta
+a las garantías previas de la decisión. Sin efecto sobre #889.
+
 ---
 
 ## 7. Performance Guardrails
