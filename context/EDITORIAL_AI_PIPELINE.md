@@ -32,13 +32,13 @@ Authority order:
 | Research | `ResearchAgent` | ChatGPT | Fact-gathering; no prose |
 | Outline | `OutlineAgent` | Claude | Structure + voice planning |
 | Draft | `DraftAgent` | Claude | Primary writing |
-| Math audit | `MathAuditAgent` | ChatGPT or eligible Codex CLI (§2) | Adversarial — find errors |
+| Math audit | `MathAuditAgent` | Eligible AI instance (§2) | Adversarial — find errors |
 | Compliance (Chile) | `ComplianceAgent` | Claude Code (fresh session) | Adversarial — find defects |
 | Final proofreading | `CopyEditAgent` | Claude | Prose refinement |
 | SEO structural pass | `SEOStructureAgent` | Claude | Metadata + structure pass |
 | Final publication decision | `HumanEditor` | Human | Sign-off gate |
 
-Stage 05 eligibility: ChatGPT remains assigned. Only after owner acceptance and integration of [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md), an isolated OpenAI GPT run in Codex CLI meeting that decision may also perform 05. No other client is implied. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
+Stage 05 eligibility: [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md) governs ChatGPT and eligible Codex CLI. Only after owner acceptance and integration of [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), apply its functional eligibility and documented manual verification to stage 05. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
 
 Hard rules:
 
