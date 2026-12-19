@@ -67,10 +67,15 @@ const utmDisplay = economicParameters.utm.toLocaleString("es-CL", {
   maximumFractionDigits: 0,
 });
 const utmDateDisplay = formatEconomicDate(utmLastUpdated);
+const utmPeriodLabel = new Intl.DateTimeFormat("es-CL", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${utmLastUpdated}T00:00:00.000Z`));
 
 const utmToClp = (utmAmount: number) =>
   "$" + Math.round(utmAmount * economicParameters.utm).toLocaleString("es-CL");
-const conversorUtmTitle = `Valor UTM hoy: $${utmDisplay} — Convertir UTM a pesos | Monedario`;
+const conversorUtmTitle = `Valor UTM hoy: $${utmDisplay} (${utmPeriodLabel}) — Convertir a pesos`;
 const conversorUtmDescription = `Valor UTM hoy: $${utmDisplay} (${utmDateDisplay}). Convierte 1, 2, 5, 10, 20, 50 o 100 UTM a pesos chilenos al valor oficial del SII, con tabla de referencia.`;
 const utmRefs = [
   { label: "1 UTM", utm: 1 },
