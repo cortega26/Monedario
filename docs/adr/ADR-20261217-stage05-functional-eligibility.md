@@ -18,28 +18,31 @@ en bloque. Se conserva la vía vigente para sus perfiles. Para otra plataforma
 se permite el cotejo manual documentado que sigue en lugar del lanzador,
 supervisor y ensayo automatizado específicos, con el mismo objeto de prueba.
 
-La capacidad se demuestra mediante una tarea ficticia reproducible con
-entrada protegida, cálculo independiente, contraejemplo y salida comprobada
-externamente, más pruebas de herramientas. Se permite completar la
-acreditación del perfil en el propio preflight, antes de dar acceso a
-claims, sin repetir una prueba sintética equivalente. La prueba mínima
-aislada nunca otorga READY. Se mantienen los cuatro registros y las pruebas
-negativas.
+## Enmienda proporcional aprobada por el propietario el 2026-12-18
+
+Rige desde su integración para nuevos arranques. En el cotejo manual de 05
+sustituye los requisitos incompatibles de acreditación y tratamiento de
+20261215, de este ADR y del protocolo §1. La independencia exige instancias
+efectivamente separadas, ausencia de autoauditoría, contexto controlado y
+resultados reproducibles. Verificar en el preflight las capacidades necesarias
+para el trabajo real, en proporción al riesgo. Reutilizar evidencia vigente y
+comprobar los cambios y carencias sobre insumos y herramientas reales.
+No exigir tareas ficticias, campañas sintéticas ni infraestructura experimental.
+Conservar los cuatro registros y las comprobaciones negativas pertinentes.
 
 ## Identidad observable en 05
 
-Esta enmienda requiere aceptación propia e integración y solo rige para
-nuevos arranques. Sustituye únicamente las exigencias de identificación
-del modelo servido de 20261215 y de la versión original de este ADR,
-sin alterar los demás requisitos del protocolo §1.
-
 Exigir siempre servicio y proveedor autorizados, conexión oficial observada
 y registro externo que vincule UUID, UTC, proceso, sesión, configuración
-efectiva, hashes de insumos y respuesta completada. Verificar antes del
-envío que las garantías de tratamiento cubren el servicio, proveedor y
-ruta efectivos, incluido cualquier procesamiento alternativo permitido.
-Una garantía limitada al modelo pedido no basta si se desconoce cuál
-respondió. Documentar el acceso público sin credenciales o exigir
+efectiva, hashes de insumos y respuesta completada.
+Antes del envío, clasificar y registrar cada insumo, finalidad, autorización
+expresa del propietario, servicio aprobado y condiciones documentadas aplicables.
+Solo transmitir datos públicos o no sensibles autorizados. Excluir credenciales,
+secretos, datos personales innecesarios e información confidencial no autorizada.
+Preservar originales y cotejar copias saneadas sin perder cobertura. Si el
+saneamiento impide verificar un requisito, detener el envío. No exigir retención
+cero absoluta ni prueba de decisiones internas de enrutamiento inaccesibles.
+Documentar el acceso público sin credenciales o exigir
 autenticación dedicada aislada de los procesos hijos.
 
 Registrar por separado el modelo solicitado, el observable en evidencia
@@ -50,7 +53,7 @@ disponibles. Su ausencia respecto del modelo servido no bloquea por sí
 sola ni demuestra diversidad de familia. Si la familia no se acredita,
 aplicar los controles de misma familia del punto 1.
 
-Bloquear ante sustitución conocida no autorizada, ruta ambigua, conflicto
+Bloquear ante sustitución conocida no autorizada, destino externo ambiguo, conflicto
 sin resolver, contaminación, autoauditoría o falta de otra garantía.
 Verificar aislamiento y continuidad mediante cotejo independiente antes
 de liberar y al cierre.
@@ -89,7 +92,7 @@ de liberar y al cierre.
    público y revisión interna desconocida. Emitir su propia decisión IND
    en evidence/ y esperar la revisión sin examinar claims.
 4. **Revisor independiente del auditor.** Contrastar los tres registros
-   con la custodia externa y el resultado sintético. Solo con READY explícito
+   con la custodia externa y las comprobaciones efectivas. Solo con READY explícito
    del auditor y cotejo favorable registrar liberación UTC para esa sesión.
    Si falta evidencia exigida o hay contradicción, BLOCKED según [protocolo §1](../editorial/AI_AUDIT_PROTOCOL.md),
    sin veredicto previo a la auditoría. Al cierre comprobar continuidad,
