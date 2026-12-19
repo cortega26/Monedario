@@ -1,6 +1,6 @@
 # PLAN — GEO: cita en AI Overview para los conversores UTM/UF
 
-**Estado:** propuesta (F0 evidencia lista; sin ejecución)
+**Estado:** F1 ejecutado (GEO-EXP-1) — pendiente de integración y medición
 **Fecha:** 2026-12-19
 **Superficies:** `/calculadoras/conversor-utm/`, `/calculadoras/conversor-uf/`
 **Precedentes:** `docs/backlog/PLAN-growth-utm-ctr-2026-09-16.md` (F1 revertido),
@@ -80,3 +80,17 @@ reactivar Training=Block, compra de enlaces.
 F1: ejecutar GEO-EXP-1 (frase-respuesta en hero) en rama con PR y medición
 pre-declarada; antes, confirmar con el owner la redacción y la atribución de
 fuente (SII/BCCh).
+
+## Progress log
+
+- 2026-12-19 — **F1 ejecutado (GEO-EXP-1)** en `src/pages/calculadoras/conversor-utm.astro`
+  y `src/pages/calculadoras/conversor-uf.astro`: frase-respuesta visible en el
+  slot del hero (patrón de `dividendo-hipotecario`), derivada del snapshot:
+  UTM «La UTM de diciembre de 2026 es $72.802, valor oficial del SII. Fuente:
+  Banco Central de Chile.»; UF «La UF de hoy (19 de diciembre de 2026) es
+  $41.582,10. Fuente: Banco Central de Chile.». Sin cambios de H1, title,
+  description, JSON-LD, FAQ, datos, rutas ni canonical. Gates: `astro check` 0
+  errores; `check:reader-facing-copy` 0 issues; `check:dialect` OK;
+  `check:economic-source-consistency` OK; build 334 páginas; Vitest 2359
+  passed / 1 skipped. La ventana de medición inicia con el deploy; leer SERP
+  lunes/jueves y GSC desde W52.
