@@ -336,7 +336,7 @@
     "deposito-a-plazo-uf-vs-pesos": {
       "slug": "deposito-a-plazo-uf-vs-pesos",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "3734184ada5c8482398629dbab837a54dfb2f75417fc2a8d219b9c8532161088",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar depósitos en UF y pesos para el mismo plazo y necesidad de dinero.\nEditorial promise: Relacionar inflación, tasa, liquidez y vencimiento sin declarar un ganador universal.\nVisual message: Dos alternativas solo se comparan sobre el mismo horizonte.\nScene: Two equally sized deposit certificates sit side by side on a warm tabletop, both aligned with a single shared unnumbered calendar strip. One certificate has a fixed quiet navy band, the other a teal band gently adjusted by a small set of varying counters. Neither is higher, greener, awarded or selected as a winner.\nEssential elements: Dos certificados equivalentes; Mismo horizonte; Distinción fijo y reajustable.\nAvoid these interpretations: UF siempre gana; Más tasa nominal implica más retorno real; Retiro inmediato sin condiciones.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b8afe6255bde4b16a870ea66c795f4b0baf250857ef9605378bbcbe89f9a98e9",
       "source": {
@@ -363,7 +363,8 @@
         "reviewedAt": "2026-09-30",
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
-        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta."
+        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta.",
+        "sourceRereview": "2026-12-13 · Codex · Dos ofertas y un calendario, sin ganador predeterminado. Sin cambio de activo ni aprobación YMYL."
       }
     },
     "devolucion-impuestos-fechas-compensaciones": {
@@ -1323,7 +1324,7 @@
     "fondo-emergencia-chile": {
       "slug": "fondo-emergencia-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
+      "sourceContentHash": "24db879357ab798db83ea5ab20a49503aa40737eac0abde978ad2112126c3ebf",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Separar una reserva accesible para gastos urgentes inesperados.\nEditorial promise: Construir y reponer un colchón acorde a los gastos esenciales y a la liquidez necesaria.\nVisual message: Una reserva da margen para responder con calma a un imprevisto.\nScene: A person at home opens a modest emergency envelope while holding a repair estimate for a leaking household tap. The envelope is separate from their everyday wallet and a long-term folder remains closed farther away. The gesture is measured and reassuring, with no overflowing money or disaster scene.\nEssential elements: Imprevisto doméstico; Reserva separada accesible; Decisión calmada.\nAvoid these interpretations: Reserva equivale a inversión rentable; Un monto fijo sirve para todos; La emergencia queda resuelta sin costos.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "9fd373728cf3a161677e7ee0c776b7b00693303beb6d0b71395750bf7082f07d",
       "source": {
@@ -2285,6 +2286,39 @@
         "tool": "chatgpt/data-render",
         "audit": "https://chatgpt.com/share/6ad6dee3-71d8-83e9-8bf7-6ec818019014",
         "auditedAt": "2026-10-20"
+      }
+    },
+    {
+      "slug": "deposito-a-plazo-uf-vs-pesos",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar depósitos en UF y pesos para el mismo plazo y necesidad de dinero.\nEditorial promise: Relacionar inflación, tasa, liquidez y vencimiento sin declarar un ganador universal.\nVisual message: Dos alternativas solo se comparan sobre el mismo horizonte.\nScene: Two equally sized deposit certificates sit side by side on a warm tabletop, both aligned with a single shared unnumbered calendar strip. One certificate has a fixed quiet navy band, the other a teal band gently adjusted by a small set of varying counters. Neither is higher, greener, awarded or selected as a winner.\nEssential elements: Dos certificados equivalentes; Mismo horizonte; Distinción fijo y reajustable.\nAvoid these interpretations: UF siempre gana; Más tasa nominal implica más retorno real; Retiro inmediato sin condiciones.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "b8afe6255bde4b16a870ea66c795f4b0baf250857ef9605378bbcbe89f9a98e9",
+      "source": {
+        "path": "scripts/hero-images/sources/deposito-a-plazo-uf-vs-pesos.webp",
+        "hash": "b93b48902c70478843d94dde6a0929a6b57ad21fe276785dd576dd8b491b00d7"
+      },
+      "asset": {
+        "path": "public/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
+        "hash": "6477f85add272b719d1f8df3c57b1c0d8df267a09cc205b0d4979ca707eadef7"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/deposito-a-plazo-uf-vs-pesos-7b7e903cdc79790c.png",
+        "hash": "7b7e903cdc79790c756d97b34fb83e160ba34f5f2fbd1ae197b542f52b51dc7b"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta."
       }
     }
   ]

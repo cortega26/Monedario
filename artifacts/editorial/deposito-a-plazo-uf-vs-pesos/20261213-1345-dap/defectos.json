@@ -1,0 +1,124 @@
+[
+  {
+    "id": "C-DAP-D3",
+    "surface": "product",
+    "severity": "media",
+    "history": "repetido",
+    "priorFinding": "Vigencia normativa vencida y desalineada. validAsOf 2026-08-03 con cadencia mensual y maxDays 30 a 2026-12-13: 132 días de antigüedad, 102 sobre el máximo. El texto declara «Última revisión normativa registrada el 3 de agosto de 2026» mientras updatedDate es 2026-12-13 (NORMA §1.1.3 y §1.1.9 en lectura literal). reviewPolicy.computedAt sigue en 2026-05-14. updatedDate y el registro en correcciones.json sí existen; el dossier admite que la revisión normativa está pendiente.",
+    "action": "S1–S9 y corrección material",
+    "proof": "validAsOf, updatedDate, dateModified y corte visible",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "C-DAP-D4",
+    "surface": "product",
+    "severity": "media",
+    "history": "repetido",
+    "priorFinding": "Queda el deferral de rescate anticipado («comprueba la cláusula de rescate» y FAQ equivalente) sin TODO:SOURCE documentado (NORMA §2.4). 04-draft.md y el artículo del blog tienen el mismo hash 1ef47374…, por lo que el marcador no existe en ninguno. El dossier tampoco anexa el texto de la página CMF sobre rescate, que la observación 33870 menciona. La parte tributaria y la promesa de neto quedaron resueltas.",
+    "action": "Regla general y ejemplo de negativa. Se retira promesa de neto",
+    "proof": "S3 numeral 3, S9, FAQ y CTA",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "N-D1",
+    "surface": "product",
+    "severity": "media",
+    "history": "nuevo",
+    "priorFinding": "La calculadora muestra porcentajes con punto decimal («Rentabilidad del período 3.945%», «Tasa anual simple 8.00%») junto a montos con punto de miles («$1.039.452»). En es-CL «3.945%» puede leerse como 3945 %, y contradice el «3,9452 %» del artículo. El valor numérico es correcto; el defecto es de presentación y es material según NORMA §5.4. Evidencia: motor.txt.",
+    "action": "Formato local y límites de precisión",
+    "proof": "B1, B4, B6, B7, B18 y B19, replay.py",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "N-D2",
+    "surface": "product",
+    "severity": "baja",
+    "history": "nuevo",
+    "priorFinding": "Incoherencia de fuentes entre superficies. El cuerpo cita BCN art. 57, SII FAQ 2738 y BancoEstado, pero officialSources, la sección «Fuentes y referencias primarias» y citation/isBasedOn del JSON-LD solo listan CMF, BCCh y SII 0597. El rol de la FAQ 0597 en las afirmaciones del artículo no está declarado (el dossier solo cita su leyenda «válida solo para el AT 2026»).",
+    "action": "Nueve fuentes en lead y referencias",
+    "proof": "surfaces.py compara citation, isBasedOn y enlaces",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "N-D3",
+    "surface": "product",
+    "severity": "baja",
+    "history": "nuevo, residuo de M-D2 y C-DAP-D5",
+    "priorFinding": "La FAQ «¿Cómo comparo dos tasas con plazos distintos?» sigue genérica («misma base temporal»). No define tasa simple o compuesta ni menciona el supuesto de reinversión que el paso 1 y la fila 20 sí exigen. Es el residuo de M-D2 y C-DAP-D5.",
+    "action": "Reinversión, base y horizonte en ambas FAQ",
+    "proof": "A, C y TermDepositSurfaces.test.ts",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "N-D4",
+    "surface": "product",
+    "severity": "baja",
+    "history": "nuevo",
+    "priorFinding": "La calculadora muestra «Verificado: 2011-09 / 2026-03 / 2026-05» y lista el Oficio 2047 (art. 59, no residentes) y «Tasas de interés de referencia» del BCCh, que no sustentan ningún contenido visible de la página. Las fechas no reflejan la consulta del 2026-12-13 ni esta edición material.",
+    "action": "Retirar oficio de no residentes y referencias sin uso",
+    "proof": "C, lista de metodología, guardas ja2047 y retención",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "N-D5",
+    "surface": "product",
+    "severity": "baja",
+    "history": "nuevo",
+    "priorFinding": "La entrada 2026-12-13 de correcciones.json no menciona el retiro de la promesa de «neto después de impuestos» del lead, que C-DAP-D4 documenta, ni la corrección de la respuesta ancla. Según NORMA §5.4 un cambio de conclusión o alcance visible es material y debe registrarse. Además falta evidencia de la salida de check:correcciones.",
+    "action": "Identificar promesa de resultado neto y tarjeta",
+    "proof": "correcciones.json, check:correcciones y guía de ahorro",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "M-D1",
+    "surface": "audit-package",
+    "severity": "media",
+    "history": "repetido",
+    "priorFinding": "Matriz de seis superficies incompleta (NORMA/protocolo §5). Ya hay motor, HTML del post, JSON-LD del post, LLMS del post, corrections, SHA, Python y hash de calc.py. Faltan:\n- title/meta description/noindex del post y de la calculadora.\n- JSON-LD de la calculadora.\n- Salida de calculatorPortfolio.ts.\n- rss.xml.\n- Salida de check:correcciones, check:rss y check:routes.\n- Barrido de contenido relacionado con variantes ('90 días', 'neto', 'tasa efectiva').\n- Guarda de regresión.\n- Corrida del motor para casos borde y para los ejemplos 123.288 y 73.973.\n- method.commands en 00-scope.json.",
+    "action": "Incluir superficies, controles y vectores reales",
+    "proof": "00-scope.json, evidence, replay.py y surfaces.py",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "C-DAP-A1",
+    "surface": "audit-package",
+    "severity": "media",
+    "history": "repetido",
+    "priorFinding": "Los extractos del dossier aún no permiten verificar las filas 1, 2, 16 y 18. El extracto CMF carece de la cláusula rectora (plazo de pago vs plazo de contratación). SII 2738 y el alcance del art. 57 solo traen paráfrasis. sources.yaml no se entregó al auditor. El extracto de BancoEstado no es reproducible por HTTP directo y no hay captura en evidence/. Además, los archivos independent.*, original.py.txt y runtime-independent.txt no están en los hashes del scope, independent.py compara contra constantes escritas a mano, la referencia a TD-0117 no está explicada y el chequeo de umbral del art. 57 en calc.py es tautológico.",
+    "action": "Recuperar cláusulas y distinguir norma de resumen",
+    "proof": "S1, S2, S3, S6 y S7",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "M-D2",
+    "surface": "product",
+    "history": "antecedente del primer ciclo",
+    "action": "Convención simple frente a efectiva",
+    "proof": "13a y 13b",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "C-DAP-D1",
+    "surface": "product",
+    "history": "antecedente del primer ciclo",
+    "action": "Respuesta cuantitativa directa",
+    "proof": "12 y X1",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "C-DAP-D2",
+    "surface": "product",
+    "history": "antecedente del primer ciclo",
+    "action": "Contratación y pago por separado",
+    "proof": "1, 2 y 22",
+    "status": "pendiente de verificación independiente"
+  },
+  {
+    "id": "C-DAP-D5",
+    "surface": "product",
+    "history": "antecedente del primer ciclo",
+    "action": "Fórmula según convención",
+    "proof": "13a, 13b y N-D3",
+    "status": "pendiente de verificación independiente"
+  }
+]

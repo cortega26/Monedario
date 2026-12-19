@@ -1,0 +1,661 @@
+{
+  "src/application/use-cases/CalculateTermDeposit.methodology.ts#8": [
+    "* Ejemplo resuelto de la calculadora de depósito a plazo, atado a"
+  ],
+  "src/application/use-cases/CalculateTermDeposit.methodology.ts#34": [
+    "\"Un depósito a plazo de $5.000.000 a 90 días con una tasa simple de 6% anual, antes de impuestos.\","
+  ],
+  "src/application/use-cases/CalculateTermDeposit.ts#7": [
+    "* Interés de un depósito a plazo a interés simple proporcional al plazo.",
+    "* Los intereses de un DAP de una persona natural residente NO están sujetos a",
+    "* retención del banco: tributan en el Impuesto Global Complementario anual"
+  ],
+  "src/application/use-cases/CalculateTermDeposit.ts#9": [
+    "* Interés de un depósito a plazo a interés simple proporcional al plazo.",
+    "* Los intereses de un DAP de una persona natural residente NO están sujetos a",
+    "* retención del banco: tributan en el Impuesto Global Complementario anual",
+    "* (SII, FAQ 001.140.2738, actualizada 2026-03-31). La retención del 4% del"
+  ],
+  "src/components/InversionReadinessChecklist.astro#159": [
+    "label: \"Depósito a plazo: cuándo conviene\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/components/InversionReadinessChecklist.astro#160": [
+    "label: \"Depósito a plazo: cuándo conviene\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\",",
+    "label: \"Calcular un depósito a plazo\","
+  ],
+  "src/components/InversionReadinessChecklist.astro#163": [
+    "label: \"Calcular un depósito a plazo\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/components/InversionReadinessChecklist.astro#164": [
+    "label: \"Calcular un depósito a plazo\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/components/InversionReadinessChecklist.astro#192": [
+    "label: \"Comparar DAP, fondos mutuos y ETFs\","
+  ],
+  "src/components/InversionReadinessChecklist.astro#207": [
+    "label: \"Comparar DAP, fondos mutuos y ETFs\","
+  ],
+  "src/config/articleEntryGuides.ts#90": [
+    "label: \"Después revisar DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#91": [
+    "label: \"Después revisar DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#97": [
+    "\"Parte simulando un DAP y luego amplía la comparación\",",
+    "\"Si quieres aterrizar números rápido frente a inflación, una simulación de depósito a plazo sirve como primera referencia antes de ampliar la comparación a otros instrumentos.\",",
+    "label: \"Calcular depósito a plazo →\","
+  ],
+  "src/config/articleEntryGuides.ts#98": [
+    "\"Parte simulando un DAP y luego amplía la comparación\",",
+    "\"Si quieres aterrizar números rápido frente a inflación, una simulación de depósito a plazo sirve como primera referencia antes de ampliar la comparación a otros instrumentos.\",",
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#100": [
+    "\"Si quieres aterrizar números rápido frente a inflación, una simulación de depósito a plazo sirve como primera referencia antes de ampliar la comparación a otros instrumentos.\",",
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#101": [
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#109": [
+    "\"Orientación educativa: esta salida usa el DAP como referencia inicial, no como respuesta universal.\""
+  ],
+  "src/config/articleEntryGuides.ts#113": [
+    "\"Parte por comparar DAP en UF versus pesos\",",
+    "\"Con horizonte corto y prioridad de liquidez, la entrada más clara es entender cuándo un depósito a plazo en UF o en pesos encaja mejor antes de mirar alternativas más volátiles.\",",
+    "label: \"Leer DAP en UF vs pesos →\","
+  ],
+  "src/config/articleEntryGuides.ts#114": [
+    "\"Parte por comparar DAP en UF versus pesos\",",
+    "\"Con horizonte corto y prioridad de liquidez, la entrada más clara es entender cuándo un depósito a plazo en UF o en pesos encaja mejor antes de mirar alternativas más volátiles.\",",
+    "label: \"Leer DAP en UF vs pesos →\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#116": [
+    "\"Con horizonte corto y prioridad de liquidez, la entrada más clara es entender cuándo un depósito a plazo en UF o en pesos encaja mejor antes de mirar alternativas más volátiles.\",",
+    "label: \"Leer DAP en UF vs pesos →\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#117": [
+    "label: \"Leer DAP en UF vs pesos →\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#129": [
+    "\"Aterriza primero el depósito a plazo\",",
+    "\"Con horizonte corto y prioridad de liquidez, la mejor entrada para calcular es un depósito a plazo: te permite aterrizar monto, plazo y rendimiento estimado sin agregar más complejidad que la necesaria.\",",
+    "label: \"Usar calculadora de depósito a plazo →\","
+  ],
+  "src/config/articleEntryGuides.ts#130": [
+    "\"Aterriza primero el depósito a plazo\",",
+    "\"Con horizonte corto y prioridad de liquidez, la mejor entrada para calcular es un depósito a plazo: te permite aterrizar monto, plazo y rendimiento estimado sin agregar más complejidad que la necesaria.\",",
+    "label: \"Usar calculadora de depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#132": [
+    "\"Con horizonte corto y prioridad de liquidez, la mejor entrada para calcular es un depósito a plazo: te permite aterrizar monto, plazo y rendimiento estimado sin agregar más complejidad que la necesaria.\",",
+    "label: \"Usar calculadora de depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#133": [
+    "label: \"Usar calculadora de depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#137": [
+    "label: \"Leer DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#138": [
+    "label: \"Leer DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#153": [
+    "label: \"Luego revisar DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#154": [
+    "label: \"Luego revisar DAP en UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/config/articleEntryGuides.ts#160": [
+    "\"Usa un DAP como referencia y después abre la comparación\",",
+    "\"Si quieres partir calculando pero todavía priorizas liquidez en una meta de más de 12 meses, un DAP puede servir como referencia base antes de ampliar la comparación.\",",
+    "label: \"Calcular depósito a plazo →\","
+  ],
+  "src/config/articleEntryGuides.ts#161": [
+    "\"Usa un DAP como referencia y después abre la comparación\",",
+    "\"Si quieres partir calculando pero todavía priorizas liquidez en una meta de más de 12 meses, un DAP puede servir como referencia base antes de ampliar la comparación.\",",
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#163": [
+    "\"Si quieres partir calculando pero todavía priorizas liquidez en una meta de más de 12 meses, un DAP puede servir como referencia base antes de ampliar la comparación.\",",
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#164": [
+    "label: \"Calcular depósito a plazo →\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/config/articleEntryGuides.ts#172": [
+    "\"Orientación educativa: esta salida usa un DAP como referencia inicial, no como recomendación cerrada.\""
+  ],
+  "src/config/calculatorPortfolio.ts#582": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "label: \"Depósito a plazo\",",
+    "when: \"si tu inversión concreta es un DAP y necesitas calcular el interés simple y el monto bruto.\","
+  ],
+  "src/config/calculatorPortfolio.ts#583": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "label: \"Depósito a plazo\",",
+    "when: \"si tu inversión concreta es un DAP y necesitas calcular el interés simple y el monto bruto.\","
+  ],
+  "src/config/calculatorPortfolio.ts#584": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "label: \"Depósito a plazo\",",
+    "when: \"si tu inversión concreta es un DAP y necesitas calcular el interés simple y el monto bruto.\","
+  ],
+  "src/config/calculatorPortfolio.ts#650": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "slug: \"deposito-a-plazo\",",
+    "title: \"Calculadora Depósito a Plazo\","
+  ],
+  "src/config/calculatorPortfolio.ts#651": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "slug: \"deposito-a-plazo\",",
+    "title: \"Calculadora Depósito a Plazo\",",
+    "\"Calcula el interés bruto y el saldo bruto de tu DAP en pesos al vencimiento.\","
+  ],
+  "src/config/calculatorPortfolio.ts#652": [
+    "href: \"/calculadoras/deposito-a-plazo/\",",
+    "slug: \"deposito-a-plazo\",",
+    "title: \"Calculadora Depósito a Plazo\",",
+    "\"Calcula el interés bruto y el saldo bruto de tu DAP en pesos al vencimiento.\","
+  ],
+  "src/config/calculatorPortfolio.ts#654": [
+    "title: \"Calculadora Depósito a Plazo\",",
+    "\"Calcula el interés bruto y el saldo bruto de tu DAP en pesos al vencimiento.\","
+  ],
+  "src/config/calculatorPortfolio.ts#658": [
+    "primaryJtbd: \"Saber cuánto recibes antes de impuestos en un DAP en pesos.\",",
+    "\"Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.\","
+  ],
+  "src/config/calculatorPortfolio.ts#660": [
+    "primaryJtbd: \"Saber cuánto recibes antes de impuestos en un DAP en pesos.\",",
+    "\"Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.\",",
+    "\"No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa anual simple con base 365.\","
+  ],
+  "src/config/calculatorPortfolio.ts#662": [
+    "\"Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.\",",
+    "\"No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa anual simple con base 365.\","
+  ],
+  "src/config/calculatorPortfolio.ts#667": [
+    "when: \"si quieres proyectar un ahorro en el largo plazo con reinversión, no un DAP de plazo fijo.\","
+  ],
+  "src/config/editorial-risk-registry.json#12": [
+    "\"deposito-a-plazo-uf-vs-pesos\": \"R4\","
+  ],
+  "src/config/editorial-risk-registry.json#69": [
+    "\"deposito-a-plazo\": \"R4\","
+  ],
+  "src/config/editorial-timeliness-policy.json#35": [
+    "\"dap.retention.non_resident_4pct\": {",
+    "\"label\": \"Retención DAP 4% solo para no domiciliados (art. 59 inc. 2° N°1 a)/g))\",",
+    "\"verification\": \"texto legal + guarda dap-no-retention-surfaces + rondas plan 115 (D5/D14)\","
+  ],
+  "src/config/editorial-timeliness-policy.json#36": [
+    "\"dap.retention.non_resident_4pct\": {",
+    "\"label\": \"Retención DAP 4% solo para no domiciliados (art. 59 inc. 2° N°1 a)/g))\",",
+    "\"verification\": \"texto legal + guarda dap-no-retention-surfaces + rondas plan 115 (D5/D14)\","
+  ],
+  "src/config/editorial-timeliness-policy.json#38": [
+    "\"label\": \"Retención DAP 4% solo para no domiciliados (art. 59 inc. 2° N°1 a)/g))\",",
+    "\"verification\": \"texto legal + guarda dap-no-retention-surfaces + rondas plan 115 (D5/D14)\",",
+    "\"honorarios.boleta.retencion_rate\": {"
+  ],
+  "src/config/editorial-timeliness-policy.json#123": [
+    "\"deposito-a-plazo-uf-vs-pesos\": {"
+  ],
+  "src/config/editorial-topic-policy.mjs#142": [
+    "ownerSlug: \"deposito-a-plazo-uf-vs-pesos\",",
+    "intentLabel: \"deposito a plazo UF vs pesos\","
+  ],
+  "src/config/editorial-topic-policy.mjs#143": [
+    "ownerSlug: \"deposito-a-plazo-uf-vs-pesos\",",
+    "intentLabel: \"deposito a plazo UF vs pesos\","
+  ],
+  "src/config/tagHubMap.ts#147": [
+    "\"deposito-a-plazo\": {"
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#2": [
+    "title: \"¿ETF, DAP o fondo mutuo en Chile? Cómo elegir (2026)\"",
+    "description: \"Cómo elegir entre ETF, DAP y fondos mutuos en Chile: criterios de plazo, riesgo y costo total para tomar la decisión correcta según tu objetivo.\""
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#3": [
+    "title: \"¿ETF, DAP o fondo mutuo en Chile? Cómo elegir (2026)\"",
+    "description: \"Cómo elegir entre ETF, DAP y fondos mutuos en Chile: criterios de plazo, riesgo y costo total para tomar la decisión correcta según tu objetivo.\""
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#30": [
+    "answer: \"Elige el instrumento según tu objetivo y plazo: DAP para dinero que necesitas pronto con tasa conocida, fondos mutuos para diversificar sin decidir cada compra, y ETFs para exposición amplia con costos bajos. Compara el costo total —comisiones, custodia y tributación— y no solo la rentabilidad pasada.\""
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#40": [
+    "- \"Criterios para elegir entre DAP, fondos mutuos y ETFs.\""
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#48": [
+    "Elegir en qué instrumento poner tu plata es una de las decisiones financieras más frecuentes —y más mal tomadas— por personas que ya tienen claro que quieren ahorrar, pero no saben bien cómo organizarlo. Esta guía te ayuda a comparar depósitos a plazo, fondos mutuos y ETFs según plazo, riesgo, costo real y tributación, sin rodeos y con foco en Chile 2026.",
+    "> **Revisión editorial 2026-10-19:** se revalidaron los criterios generales de costos, rescate/custodia y tributación base contra CMF y SII. No se identificaron cambios materiales en las reglas citadas. Antes de invertir, confirma las comisiones y el reglamento del producto específico."
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#70": [
+    "| Depósito a plazo | Caja de corto plazo y metas de fecha fija    | Bajo                      | Al vencimiento pactado                               |",
+    "| Fondo mutuo      | Diversificar sin comprar activo por activo   | Bajo a alto (según fondo) | Rescate según reglamento (fondos mutuos: <= 10 días) |"
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#78": [
+    "- **¿Cuánto cobran las corredoras por ETFs y cómo funciona la custodia?** → [Cómo invertir en ETFs desde Chile: comisiones, custodia e impuestos](/posts/como-invertir-en-etfs-desde-chile/)",
+    "- **¿Qué comisiones cobran los fondos mutuos y cuándo se paga el rescate?** → [Fondos mutuos: comisiones, rescate e impuestos](/posts/fondos-mutuos-comisiones-rescate-impuestos/)",
+    "- **¿Conviene el DAP en UF o pesos para mi plazo y monto?** → [Depósito a plazo en UF vs pesos: qué conviene y cuándo](/posts/deposito-a-plazo-uf-vs-pesos/)"
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#108": [
+    "Priorizas liquidez y quieres dormir tranquilo aunque el rendimiento sea moderado. La combinación habitual es depósito a plazo para metas de corto plazo y fondos de deuda de corto plazo para algo más de plazo. Lo que sacrificas es retorno potencial; lo que ganas es previsibilidad."
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#112": [
+    "Combinas instrumentos de caja —un DAP o fondo de baja duración— con exposición gradual a riesgo a través de fondos o ETFs de mayor volatilidad. La clave acá no es perseguir el instrumento del mes, sino rebalancear periódicamente y vigilar que los costos no erosionen el diferencial de retorno."
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#131": [
+    "- [Costos y tributación de DAP en UF vs pesos](/posts/deposito-a-plazo-uf-vs-pesos/)",
+    "- [Comisiones, rescate e impuestos de fondos mutuos](/posts/fondos-mutuos-comisiones-rescate-impuestos/)",
+    "- [Corredoras, custodia e impuestos para ETFs desde Chile](/posts/como-invertir-en-etfs-desde-chile/)"
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#146": [
+    "**¿Qué debería elegir primero: DAP, fondo mutuo o ETF?**"
+  ],
+  "src/data/blog/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026.md#172": [
+    "- CMF Educa, Depósitos a plazo: https://www.cmfchile.cl/educa/621/w3-article-27170.html"
+  ],
+  "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx#26": [
+    "nextStepLabel: \"Comparar DAP, fondos mutuos y ETFs\""
+  ],
+  "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx#96": [
+    "buenos retornos históricos o que el DAP es \"seguro\", y decide entrar sin haber respondido"
+  ],
+  "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx#165": [
+    "Esto importa porque algunos instrumentos tienen restricciones de rescate o penalización",
+    "por salida anticipada. Un [depósito a plazo](/posts/deposito-a-plazo-uf-vs-pesos/) rescatado",
+    "contrato. Los fondos mutuos tienen plazos de rescate definidos en el reglamento interno de"
+  ],
+  "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx#189": [
+    "- **Renta fija** (depósitos a plazo, bonos, fondos mutuos de deuda): [rentabilidad fija y"
+  ],
+  "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx#199": [
+    "intereses de un depósito a plazo son rentas de capitales mobiliarios y tributan según el",
+    "El mayor valor obtenido en el [rescate de fondos mutuos](/posts/fondos-mutuos-comisiones-rescate-impuestos/)"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#2": [
+    "title: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\"",
+    "description: \"Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.\"",
+    "slug: deposito-a-plazo-uf-vs-pesos"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#3": [
+    "title: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\"",
+    "description: \"Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.\"",
+    "slug: deposito-a-plazo-uf-vs-pesos"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#4": [
+    "title: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\"",
+    "description: \"Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.\"",
+    "slug: deposito-a-plazo-uf-vs-pesos"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#9": [
+    "- deposito-a-plazo"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#20": [
+    "heroImage: /images/hero/deposito-a-plazo-uf-vs-pesos.avif"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#28": [
+    "answer: \"Con igual plazo y capital, divide el factor de pago en pesos por el factor en UF y resta uno. Si la UF sube más que ese umbral, el depósito en UF paga más pesos antes de impuestos. Con tasas simples de 8% y 2% a 180 días sobre 365, el equilibrio es aproximadamente 2,93% de reajuste en esos 180 días.\"",
+    "calculatorHref: \"/calculadoras/deposito-a-plazo/\""
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#34": [
+    "- label: \"CMF Educa — Depósitos a plazo\""
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#50": [
+    "- label: \"BancoEstado — Condiciones de su depósito a plazo\"",
+    "href: \"https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html\""
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#51": [
+    "- label: \"BancoEstado — Condiciones de su depósito a plazo\"",
+    "href: \"https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html\""
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#65": [
+    "- registry:slugOverrides.deposito-a-plazo-uf-vs-pesos"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#73": [
+    "Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/)."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#83": [
+    "- **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio.",
+    "- **DAP en UF:** el retorno se compone de dos partes: aplica la tasa pactada al capital en UF y convierte el saldo a pesos con la UF final, que puede subir o bajar."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#84": [
+    "- **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio.",
+    "- **DAP en UF:** el retorno se compone de dos partes: aplica la tasa pactada al capital en UF y convierte el saldo a pesos con la UF final, que puede subir o bajar."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#118": [
+    "El [Banco Central, capítulo III.B.1, número 3](https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2), permite a la institución autorizar el retiro anticipado. El titular debe solicitarlo formalmente al menos **3 días hábiles bancarios antes del retiro**. El banco puede negarse. Si acepta, paga los intereses y reajustes devengados que correspondan según lo acordado en ese momento, considerando las tasas de mercado para esas operaciones. La entidad debe informar sus condiciones generales. Por ejemplo, [BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html) indica que no permite el retiro anticipado en ese producto. No extrapoles esa condición a otro contrato.",
+    "**Resumen orientativo para personas naturales domiciliadas o residentes en Chile.** El SII explica para el [año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm) que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368), las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM vigentes en diciembre del año respectivo y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. Se suman esas rentas de capital mobiliario entre instituciones. El sueldo del artículo 42 N.º 1 condiciona la elegibilidad, pero no se suma a esos intereses para medir el límite. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#150": [
+    "<summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>",
+    "Solo si la institución lo autoriza. La solicitud formal con al menos 3 días hábiles bancarios de anticipación no garantiza el rescate ni la tasa original."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#157": [
+    "<summary>¿Cuál es el plazo mínimo en un DAP reajustable?</summary>",
+    "Para el pago de intereses y reajustes en UF o IVP, 90 días. La CMF exceptúa otros sistemas de reajuste."
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#176": [
+    "- [CMF Educa — Depósitos a plazo](https://www.cmfchile.cl/educa/621/w3-article-27170.html)"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#184": [
+    "- [BancoEstado — Condiciones de su depósito a plazo](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html)"
+  ],
+  "src/data/blog/deposito-a-plazo-uf-vs-pesos.md#189": [
+    "- Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables."
+  ],
+  "src/data/blog/fondo-emergencia-chile.md#103": [
+    "**Depósito a plazo (DAP) de corto plazo (30–90 días)**",
+    "Genera algo más de interés que la cuenta vista. El punto clave: **las condiciones de retiro anticipado de un DAP varían según el contrato y la entidad financiera** — al liquidar antes del plazo acordado el banco puede aplicar una tasa menor a la pactada, conforme a las normas de la [CMF (Comisión para el Mercado Financiero)](https://www.cmfchile.cl/portal/principal/613/w3-channel.html). Si contratas un DAP a 60 días y necesitas el dinero en el día 15, es posible que recuperes menos de lo esperado. Por eso, el DAP es adecuado para el tramo \"secundario\" del fondo — la parte que necesitarías recién en el segundo o tercer mes de una emergencia, no para el acceso inmediato. Consulta con tu banco las condiciones específicas antes de contratarlo."
+  ],
+  "src/data/blog/fondo-emergencia-chile.md#105": [
+    "**Depósito a plazo (DAP) de corto plazo (30–90 días)**",
+    "Genera algo más de interés que la cuenta vista. El punto clave: **las condiciones de retiro anticipado de un DAP varían según el contrato y la entidad financiera** — al liquidar antes del plazo acordado el banco puede aplicar una tasa menor a la pactada, conforme a las normas de la [CMF (Comisión para el Mercado Financiero)](https://www.cmfchile.cl/portal/principal/613/w3-channel.html). Si contratas un DAP a 60 días y necesitas el dinero en el día 15, es posible que recuperes menos de lo esperado. Por eso, el DAP es adecuado para el tramo \"secundario\" del fondo — la parte que necesitarías recién en el segundo o tercer mes de una emergencia, no para el acceso inmediato. Consulta con tu banco las condiciones específicas antes de contratarlo."
+  ],
+  "src/data/blog/fondo-emergencia-chile.md#136": [
+    "Cuenta vista para el acceso inmediato (primer mes). DAP de 30–60 días para el resto, renovándolo automáticamente, con la condición de que lo dejarías en caso de emergencia real (con las condiciones que eso implica)."
+  ],
+  "src/data/blog/fondo-emergencia-chile.md#152": [
+    "Los intereses de un DAP son renta para el Impuesto Global Complementario: si eres residente en Chile, se suman a tus ingresos anuales y se declaran en la Operación Renta (el banco no te retiene por ellos). La retención del 4% del artículo 59 de la Ley de Impuesto a la Renta aplica solo a no residentes (Impuesto Adicional). Dado que el objetivo es preservar liquidez con instrumentos de bajo plazo y tasa baja, el efecto tributario suele ser menor, pero es relevante declararlo. Consulta con tu contador si tienes dudas sobre tu situación particular."
+  ],
+  "src/data/blog/fondo-emergencia-chile.md#159": [
+    "> **Fecha de corte: 2026-05-03.** Las características operativas de los instrumentos de ahorro, los límites de retiros gratuitos y las condiciones de los depósitos a plazo pueden cambiar. Verifica directamente con tu entidad financiera antes de elegir el instrumento para tu fondo de emergencia."
+  ],
+  "src/data/blog/fondos-afp-a-b-c-d-e.md#95": [
+    "El Fondo E invierte casi todo en instrumentos de renta fija: bonos del Estado, depósitos a plazo y similares. Su valor fluctúa muy poco, lo que lo hace predecible pero con rentabilidad baja."
+  ],
+  "src/data/blog/fondos-mutuos-comisiones-rescate-impuestos.md#122": [
+    "3. **Ignorar el plazo efectivo de pago** del rescate y comprometer ese dinero antes de tenerlo disponible.",
+    "4. **Confundir el fondo mutuo con un depósito a plazo:** son productos con lógicas, riesgos y garantías completamente distintas.",
+    "5. **No guardar respaldo** de aportes y rescates para la declaración anual de renta.",
+    "6. **Asumir que no hay impacto tributario** porque el saldo sigue invertido —la obligación surge al momento del rescate, no antes."
+  ],
+  "src/data/blog/prepago-credito-cuando-conviene-chile.md#109": [
+    "Compara ese número con lo que ese dinero podría rendir en otra parte (depósito a plazo, APV, etc.) para decidir si prepagar es la mejor opción para tu situación."
+  ],
+  "src/data/blog/que-es-el-apv.mdx#175": [
+    "Si quieres aterrizar el beneficio según tu base imponible, usa el simulador APV. Y si priorizas liquidez antes de jubilarte, compara después con alternativas más flexibles como los [fondos mutuos](/posts/fondos-mutuos-comisiones-rescate-impuestos/) o un [depósito a plazo en UF o pesos](/posts/deposito-a-plazo-uf-vs-pesos/)."
+  ],
+  "src/data/blog/que-es-la-cuenta-2-afp.md#89": [
+    "**Como alternativa a un depósito a plazo.** Si pones tu dinero en el Fondo E o D, tienes una opción conservadora con rentabilidad potencialmente superior a la de muchos depósitos a plazo, y con mayor liquidez (puedes retirar en 10 días hábiles)."
+  ],
+  "src/data/correcciones.json#4": [
+    "\"id\": \"deposito-a-plazo-uf-vs-pesos-alcance-20261213\",",
+    "\"title\": \"Depósitos a plazo en UF y pesos, rendimiento bruto y retiro\","
+  ],
+  "src/data/correcciones.json#6": [
+    "\"id\": \"deposito-a-plazo-uf-vs-pesos-alcance-20261213\",",
+    "\"title\": \"Depósitos a plazo en UF y pesos, rendimiento bruto y retiro\",",
+    "\"href\": \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/data/correcciones.json#9": [
+    "\"href\": \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/data/correcciones.json#13": [
+    "\"href\": \"/calculadoras/deposito-a-plazo/\",",
+    "\"label\": \"Calculadora de depósito a plazo\""
+  ],
+  "src/data/correcciones.json#14": [
+    "\"href\": \"/calculadoras/deposito-a-plazo/\",",
+    "\"label\": \"Calculadora de depósito a plazo\""
+  ],
+  "src/data/correcciones.json#970": [
+    "\"id\": \"deposito-a-plazo-retencion\",",
+    "\"title\": \"Supuesta retención del 4% en depósitos a plazo\","
+  ],
+  "src/data/correcciones.json#972": [
+    "\"id\": \"deposito-a-plazo-retencion\",",
+    "\"title\": \"Supuesta retención del 4% en depósitos a plazo\",",
+    "\"href\": \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/data/correcciones.json#975": [
+    "\"href\": \"/calculadoras/deposito-a-plazo/\",",
+    "\"label\": \"Calculadora de depósito a plazo\""
+  ],
+  "src/data/correcciones.json#976": [
+    "\"href\": \"/calculadoras/deposito-a-plazo/\",",
+    "\"label\": \"Calculadora de depósito a plazo\""
+  ],
+  "src/data/correcciones.json#989": [
+    "\"Para personas residentes en Chile, el banco no retiene impuesto: los intereses se declaran en el impuesto global complementario anual, con el tramo exento y, cuando corresponde, la exención de hasta 20 UTM. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos.\"",
+    "\"affected\": \"Quienes compararon depósitos a plazo con la calculadora o con las guías de ahorro: el interés neto se mostraba menor que el real.\",",
+    "\"prevention\": \"Una guarda automática revisa artículos, guías y calculadoras, y falla si vuelve a aparecer la retención del 4% como regla general.\""
+  ],
+  "src/data/glossary/etf.md#22": [
+    "- si tiene sentido usar un intermediario para invertir desde Chile;",
+    "- cómo se diferencia esta opción de un fondo mutuo o un depósito a plazo."
+  ],
+  "src/data/glossary/liquidez.md#17": [
+    "- **Depósito a plazo antes del vencimiento:** liquidez limitada.",
+    "- **Inversión que depende del horario de mercado o de un rescate:** liquidez intermedia o variable."
+  ],
+  "src/data/glossary/tpm.md#19": [
+    "- (Por contraparte, los Depósitos a Plazo se vuelven muy atractivos porque pagan altas tasas)."
+  ],
+  "src/data/laws/ley-21236-portabilidad-financiera.md#54": [
+    "- Depósitos a plazo (DAP) — no son portables mientras están vigentes."
+  ],
+  "src/generated/editorial-images.json#515": [
+    "\"deposito-a-plazo-uf-vs-pesos\": {",
+    "\"sourcePath\": \"scripts/hero-images/sources/deposito-a-plazo-uf-vs-pesos.webp\","
+  ],
+  "src/generated/editorial-images.json#516": [
+    "\"deposito-a-plazo-uf-vs-pesos\": {",
+    "\"sourcePath\": \"scripts/hero-images/sources/deposito-a-plazo-uf-vs-pesos.webp\","
+  ],
+  "src/generated/editorial-images.json#520": [
+    "\"src\": \"/images/editorial/deposito-a-plazo-uf-vs-pesos/6477f85add272b719d1f8df3c57b1c0d8df267a09cc205b0d4979ca707eadef7.avif\","
+  ],
+  "src/generated/editorial-images.json#527": [
+    "\"src\": \"/images/editorial/deposito-a-plazo-uf-vs-pesos/4279899b80b51d9eaef423c278de6fecebbf1a08bb78c2f12b33c448bef02234.avif\","
+  ],
+  "src/generated/editorial-images.json#534": [
+    "\"src\": \"/images/editorial/deposito-a-plazo-uf-vs-pesos/29e2e8992991933ad0cbcbca4e922386d85bb34f92cd3e221db6ad1cec90846d.avif\","
+  ],
+  "src/generated/editorial-images.json#541": [
+    "\"src\": \"/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#25": [
+    "calc => calc.slug === \"deposito-a-plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#54": [
+    "question: \"¿Cómo se calcula el interés de un depósito a plazo?\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#59": [
+    "question: \"¿Los depósitos a plazo pagan impuesto en Chile?\",",
+    "\"Para personas naturales domiciliadas o residentes en Chile, los intereses se consideran para el Impuesto Global Complementario. La exención del artículo 57 de la Ley sobre Impuesto a la Renta exige que las rentas del artículo 20 N.º 2 no superen juntas 20 UTM de diciembre y que las demás rentas correspondan solo al artículo 22, al 42 N.º 1 o a ambos. La calculadora no determina tu impuesto.\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#69": [
+    "question: \"¿Conviene un DAP en UF o en pesos?\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#77": [
+    "title=\"Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto\"",
+    "description=\"Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#78": [
+    "title=\"Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto\"",
+    "description=\"Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple.\"",
+    "name=\"Calculadora de Depósito a Plazo Chile\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#81": [
+    "name=\"Calculadora de Depósito a Plazo Chile\"",
+    "description=\"Calcula el interés y el saldo al vencimiento de tu depósito a plazo en Chile antes de impuestos.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#82": [
+    "name=\"Calculadora de Depósito a Plazo Chile\"",
+    "description=\"Calcula el interés y el saldo al vencimiento de tu depósito a plazo en Chile antes de impuestos.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#93": [
+    "data-analytics-calculator=\"deposito-a-plazo\"",
+    "data-analytics-calculator-name=\"Calculadora Deposito a Plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#94": [
+    "data-analytics-calculator=\"deposito-a-plazo\"",
+    "data-analytics-calculator-name=\"Calculadora Deposito a Plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#98": [
+    "title=\"Calculadora de Depósito a Plazo\"",
+    "description=\"Estima el rendimiento de tu DAP: interés pagado al vencimiento y monto final. Ingresa monto, plazo y tasa anual simple.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#99": [
+    "title=\"Calculadora de Depósito a Plazo\"",
+    "description=\"Estima el rendimiento de tu DAP: interés pagado al vencimiento y monto final. Ingresa monto, plazo y tasa anual simple.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#112": [
+    "id=\"monto-dap\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#125": [
+    "hint=\"El cálculo permite simular desde un día. Un DAP bancario sin reajuste requiere al menos 7 días corridos.\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#148": [
+    "<span id=\"calcBtn-label\">Calcular DAP →</span>"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#183": [
+    "<NextBestStep slug=\"deposito-a-plazo\" />"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#187": [
+    "<h2>¿Cómo funciona el depósito a plazo en Chile?</h2>",
+    "Un depósito a plazo (DAP) es un instrumento de ahorro en el que"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#189": [
+    "<h2>¿Cómo funciona el depósito a plazo en Chile?</h2>",
+    "Un depósito a plazo (DAP) es un instrumento de ahorro en el que"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#211": [
+    "Para comparar si conviene un DAP en UF versus pesos, revisa el artículo",
+    "href=\"/posts/deposito-a-plazo-uf-vs-pesos/\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#213": [
+    "Para comparar si conviene un DAP en UF versus pesos, revisa el artículo",
+    "href=\"/posts/deposito-a-plazo-uf-vs-pesos/\"",
+    "data-analytics-label=\"Articulo DAP UF vs pesos\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#215": [
+    "href=\"/posts/deposito-a-plazo-uf-vs-pesos/\"",
+    "data-analytics-label=\"Articulo DAP UF vs pesos\"",
+    "Depósito a plazo: UF vs pesos"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#218": [
+    "Depósito a plazo: UF vs pesos"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#251": [
+    "text=\"¿DAP en UF o en pesos? Lee la comparativa →\"",
+    "href=\"/posts/deposito-a-plazo-uf-vs-pesos/\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#252": [
+    "text=\"¿DAP en UF o en pesos? Lee la comparativa →\"",
+    "href=\"/posts/deposito-a-plazo-uf-vs-pesos/\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#258": [
+    "calculatorSlug=\"deposito-a-plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#262": [
+    "label: \"Artículo: DAP UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#263": [
+    "label: \"Artículo: DAP UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#278": [
+    "name: \"CMF Educa — Depósitos a plazo\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#300": [
+    "currentHref=\"/calculadoras/deposito-a-plazo/\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#307": [
+    "context=\"calculadora-deposito-a-plazo\"",
+    "pageTitle=\"la calculadora de depósito a plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#308": [
+    "context=\"calculadora-deposito-a-plazo\"",
+    "pageTitle=\"la calculadora de depósito a plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#477": [
+    "(document.getElementById(\"monto-dap\") as HTMLInputElement).value"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#516": [
+    "\"Calculadora de Depósito a Plazo\""
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#522": [
+    "summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${duration(plazo)} → ${fmt(result.finalAmount)} (bruto)`,"
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#528": [
+    "calculator_slug: \"deposito-a-plazo\",",
+    "calculator_name: \"Calculadora Deposito a Plazo\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#529": [
+    "calculator_slug: \"deposito-a-plazo\",",
+    "calculator_name: \"Calculadora Deposito a Plazo\","
+  ],
+  "src/pages/calculadoras/deposito-a-plazo.astro#535": [
+    ".getElementById(\"monto-dap\")"
+  ],
+  "src/pages/calculadoras/prepago-credito.astro#251": [
+    "<option value=\"3\">3% — DAP / Fondo E AFP</option>"
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#41": [
+    "name: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\",",
+    "url: `${SITE_BASE}/posts/deposito-a-plazo-uf-vs-pesos/`,"
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#42": [
+    "name: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\",",
+    "url: `${SITE_BASE}/posts/deposito-a-plazo-uf-vs-pesos/`,"
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#77": [
+    "titulo: \"Depósito a plazo: UF vs pesos — qué conviene y cuándo\",",
+    "href: getPath(\"/posts/deposito-a-plazo-uf-vs-pesos/\"),"
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#80": [
+    "href: getPath(\"/posts/deposito-a-plazo-uf-vs-pesos/\"),",
+    "titulo: \"Fondos mutuos: comisiones, rescate e impuestos (sin letra chica)\","
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#190": [
+    "title: \"Depósito a plazo: UF vs pesos\",",
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#193": [
+    "href: \"/posts/deposito-a-plazo-uf-vs-pesos/\","
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#204": [
+    "title: \"Calculadora depósito a plazo\",",
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#207": [
+    "href: \"/calculadoras/deposito-a-plazo/\","
+  ],
+  "src/pages/guias/ahorro-e-inversion/index.astro#227": [
+    "Depósito a plazo sirve para preservar capital; no reemplaza"
+  ],
+  "src/tools/hero-images/p0-worklist.mjs#11": [
+    "\"deposito-a-plazo-uf-vs-pesos\","
+  ],
+  "src/utils/llmsTxt.ts#29": [
+    "${SITE.title}.cl cubre en profundidad: liquidaciones de sueldo y descuentos legales, boletas de honorarios y retención, finiquitos e indemnizaciones, operación renta e impuesto de segunda categoría, AFP (cotizaciones, comisiones, cambio de fondo), APV, créditos hipotecarios y de consumo, depósitos a plazo, Boletín Comercial/DICOM, reajuste de arriendos por IPC, interés compuesto, y lectura de los principales indicadores económicos chilenos."
+  ]
+}

@@ -24,28 +24,78 @@ export interface TermDepositOutput {
   annualRatePercent: number;
   grossInterest: number;
   finalAmount: number;
+  /** TEA compuesta equivalente. Para la anualización lineal use annualRatePercent. */
   effectiveAnnualRatePercent: number;
 }
 
+const limits = {
+  amount: Number.MAX_SAFE_INTEGER,
+  termDays: 1095,
+  annualRatePercent: 5000,
+};
+
+export function parseDepositField(
+  field: keyof TermDepositInput,
+  raw: string
+): number | null {
+  const text = raw.trim();
+  if (!/^\+?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/.test(text)) return null;
+  const [whole, fraction = ""] = text.replace(/^\+/, "").split(/[.,]/);
+  const places = field === "annualRatePercent" ? 2 : 0;
+  if (/[1-9]/.test(fraction.slice(places))) return null;
+  const digits = (
+    whole + fraction.slice(0, places).padEnd(places, "0")
+  ).replace(/^0+/, "");
+  if (!digits || digits.length > 16) return null;
+  const units = Number(digits);
+  return units <= limits[field] ? units / 10 ** places : null;
+}
+
 function assertInput(input: TermDepositInput): void {
-  if (!Number.isFinite(input.amount) || input.amount <= 0) {
-    throw new Error("amount must be a finite number greater than 0.");
-  }
+  if (!Number.isSafeInteger(input.amount) || input.amount < 1)
+    throw new RangeError("amount");
   if (
-    !Number.isFinite(input.termDays) ||
     !Number.isInteger(input.termDays) ||
-    input.termDays <= 0
-  ) {
-    throw new Error("termDays must be a positive integer.");
-  }
+    input.termDays < 1 ||
+    input.termDays > limits.termDays
+  )
+    throw new RangeError("termDays");
+  const r = input.annualRatePercent;
   if (
-    !Number.isFinite(input.annualRatePercent) ||
-    input.annualRatePercent <= 0
-  ) {
-    throw new Error(
-      "annualRatePercent must be a finite number greater than 0."
-    );
-  }
+    !Number.isFinite(r) ||
+    r < 0.01 ||
+    r > limits.annualRatePercent / 100 ||
+    Math.round(r * 100) / 100 !== r
+  )
+    throw new RangeError("annualRatePercent");
+}
+
+// Pesos enteros, tasa en puntos básicos y días sobre 365.
+const scale = BigInt(DAYS_PER_YEAR * PERCENT_DENOMINATOR ** 2);
+
+function exactAmounts(input: TermDepositInput) {
+  const bp = Math.round(input.annualRatePercent * PERCENT_DENOMINATOR);
+  const principal = BigInt(input.amount);
+  const interest = principal * BigInt(bp) * BigInt(input.termDays);
+  return { interest, total: principal * scale + interest };
+}
+
+export function depositUnits(input: TermDepositInput) {
+  assertInput(input);
+  return exactAmounts(input);
+}
+
+export function visiblePesos(units: bigint): bigint {
+  return (units + scale / 2n) / scale;
+}
+
+export function formatDepositCLP(units: bigint): string {
+  const pesos = visiblePesos(units);
+  return "$" + pesos.toLocaleString("es-CL");
+}
+
+function approximatePesos(units: bigint): number {
+  return Number(units / scale) + Number(units % scale) / Number(scale);
 }
 
 export function calculateTermDeposit(
@@ -54,13 +104,15 @@ export function calculateTermDeposit(
   assertInput(input);
 
   const annualRateDecimal = input.annualRatePercent / PERCENT_DENOMINATOR;
-  const grossInterest =
-    input.amount * annualRateDecimal * (input.termDays / DAYS_PER_YEAR);
-  const finalAmount = input.amount + grossInterest;
+  const fraction = input.termDays / DAYS_PER_YEAR;
+  const periodRate = annualRateDecimal * fraction;
+  const exact = exactAmounts(input);
+  const grossInterest = approximatePesos(exact.interest);
+  const finalAmount = approximatePesos(exact.total);
   const effectiveAnnualRatePercent =
-    (grossInterest / input.amount) *
-    (DAYS_PER_YEAR / input.termDays) *
-    PERCENT_DENOMINATOR;
+    fraction === 1
+      ? input.annualRatePercent
+      : Math.expm1(Math.log1p(periodRate) / fraction) * PERCENT_DENOMINATOR;
 
   return {
     amount: input.amount,

@@ -1,0 +1,9 @@
+check:rss 0
+check:routes 0
+check:correcciones 0
+check:editorial-guard 0
+check:toc-i18n 0
+check:indexable-url-freeze 0
+check:economic-snapshot-freshness 0
+check:urls:ci 0
+check:small-details:enforce 0

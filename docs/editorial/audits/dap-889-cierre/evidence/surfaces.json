@@ -1,0 +1,20 @@
+{
+ "cuerpo_fondo": {
+  "El sueldo queda fuera de esa suma": true,
+  "no tienes que declarar esos intereses en el Formulario 22": true,
+  "en conjunto no superan 20 UTM de diciembre": true
+ },
+ "meta_title": "Fondo de Emergencia en Chile: Cuánto Ahorrar | Monedario",
+ "meta_description": "Guía práctica para construir tu colchón de emergencia en Chile: cuánto ahorrar, en qué instrumentos con liquidez real y cómo hacerlo paso a paso.",
+ "meta_sin_promesa_fiscal": true,
+ "jsonld_fondo_scripts": 2,
+ "jsonld_calc_scripts": 4,
+ "calc_20utm_ok": true,
+ "llms_fondo_ok": true,
+ "llms_txt_dap": true,
+ "correcciones_texto_correcto": true,
+ "correcciones_defectuoso_ausente": true,
+ "correcciones_id_presente": true,
+ "guia_dap_20utm": true,
+ "rss_ok": true
+}

@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
-      "briefHash": "92d1db8d96a49cbe8593bfa3f33939443feeda60111ec96975683ca606714680",
+      "sourceContentHash": "3734184ada5c8482398629dbab837a54dfb2f75417fc2a8d219b9c8532161088",
+      "briefHash": "251ac98ba424e9d1259ff01b22956f0cbb3c62b68b76151f47a40e6cb6700224",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-13",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Contraste del texto con la ilustración conservada. Dos ofertas y un calendario, sin ganador predeterminado."
       },
       "template": "C",
       "promptTrack": "C",
@@ -1211,13 +1211,13 @@
       "targetImagePath": "/images/hero/fondo-emergencia-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
-      "briefHash": "61077a7523d6ce036db5141a4e4b15105cab1e3ef38ee993989ba19cfbd6d9f4",
+      "sourceContentHash": "24db879357ab798db83ea5ab20a49503aa40737eac0abde978ad2112126c3ebf",
+      "briefHash": "6713ac408267d9937b9d9ea1a99a52cee29d557ee3acabccb0f0341adb4ccc72",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-14",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Contraste visual de la FAQ corregida con el sobre de emergencia y la reparación doméstica. La escena sigue vigente y no representa impuestos."
       },
       "template": "A",
       "promptTrack": "A",

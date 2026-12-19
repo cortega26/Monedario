@@ -1,9 +1,10 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   MAX_PER_CALCULATOR,
   deleteScenario,
   listScenarios,
+  scenarioCandidates,
   saveScenario,
   scenariosAtCapacity,
 } from "@/utils/calculatorScenarios";
@@ -137,5 +138,98 @@ describe("calculatorScenarios", () => {
       JSON.stringify({ [CALC]: [good, { id: 42 }, "nope", null] })
     );
     expect(listScenarios(CALC)).toEqual([good]);
+  });
+  it("projects incompatible inputs without rewriting the historical record", () => {
+    const key = "monedario_scenarios";
+    const row = {
+      name: "old",
+      id: "x",
+      ts: 1,
+      inputs: { "tasa-tir": 42 },
+      summary: [{ label: "old", value: "$1" }],
+    };
+    localStorage.setItem(key, JSON.stringify({ [CALC]: [row] }));
+    expect(listScenarios(CALC)).toEqual([]);
+    expect(scenarioCandidates(CALC)).toEqual([
+      { ...row, inputs: {}, summary: [] },
+    ]);
+    saveScenario(CALC, { name: "new", inputs: {}, summary: [] });
+    expect(JSON.parse(localStorage.getItem(key)!)[CALC][1]).toEqual(row);
+  });
+});
+
+describe("verified persistence", () => {
+  const key = "monedario_scenarios";
+  beforeEach(installLocalStorage);
+  it.each(["{", "null", "[]", '{"other":42}', ""])(
+    "never replaces unreadable data %s",
+    raw => {
+      localStorage.setItem(key, raw);
+      expect(() => saveScenario(CALC, sampleScenario("x"))).toThrow();
+      expect(localStorage.getItem(key)).toBe(raw);
+    }
+  );
+  it.each(["", " ", "dup"])("refuses ambiguous or blank identity %s", id => {
+    const a = { ...sampleScenario("a"), ts: 1, id };
+    const raw = JSON.stringify({ [CALC]: [a, a, { id, summary: null }] });
+    localStorage.setItem(key, raw);
+    expect(() => deleteScenario(CALC, id)).toThrow();
+    expect(localStorage.getItem(key)).toBe(raw);
+  });
+  it("rejects stale snapshots and silent write failures", () => {
+    const a = saveScenario(CALC, sampleScenario("a"));
+    const old = localStorage.getItem(key);
+    saveScenario(CALC, sampleScenario("b"));
+    const raw = localStorage.getItem(key);
+    expect(() => deleteScenario(CALC, a.id, old)).toThrow();
+    localStorage.setItem = () => {};
+    expect(() => deleteScenario(CALC, a.id)).toThrow();
+    expect(() => saveScenario(CALC, sampleScenario("c"))).toThrow();
+    expect(localStorage.getItem(key)).toBe(raw);
+  });
+  it("rejects a generated collision even with a damaged record", () => {
+    const raw = JSON.stringify({ [CALC]: [{ id: "same" }] });
+    localStorage.setItem(key, raw);
+    vi.stubGlobal("crypto", { randomUUID: () => "same" });
+    try {
+      expect(() => saveScenario(CALC, sampleScenario("x"))).toThrow();
+      expect(localStorage.getItem(key)).toBe(raw);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it.each(["QuotaExceededError", "SecurityError"])(
+    "preserves six entries on %s",
+    name => {
+      for (let i = 0; i < 6; i++) saveScenario(CALC, sampleScenario(String(i)));
+      const before = localStorage.getItem(key);
+      const id = listScenarios(CALC)[0].id;
+      localStorage.setItem = () => {
+        throw new DOMException(name, name);
+      };
+      expect(() => saveScenario(CALC, sampleScenario("7"))).toThrow();
+      expect(() => deleteScenario(CALC, id)).toThrow();
+      expect(localStorage.getItem(key)).toBe(before);
+    }
+  );
+  it("never writes after a failed read or concurrent change", () => {
+    const write = vi.fn();
+    localStorage.setItem = write;
+    localStorage.getItem = () => {
+      throw new Error("read");
+    };
+    expect(() => saveScenario(CALC, sampleScenario("x"))).toThrow();
+    localStorage.getItem = vi
+      .fn()
+      .mockReturnValueOnce(null)
+      .mockReturnValue("{}");
+    expect(() => saveScenario(CALC, sampleScenario("x"))).toThrow();
+    expect(write).not.toHaveBeenCalled();
+    vi.stubGlobal("localStorage", undefined);
+    try {
+      expect(() => saveScenario(CALC, sampleScenario("x"))).toThrow();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

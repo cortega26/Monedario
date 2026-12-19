@@ -1,0 +1,26 @@
+{
+  "rss": [
+    {
+      "title": "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo",
+      "link": "https://monedario.cl/posts/fondo-emergencia-chile/",
+      "guid": "https://monedario.cl/posts/fondo-emergencia-chile/",
+      "description": "Guía práctica para construir tu colchón de emergencia en Chile: cuánto ahorrar, en qué instrumentos con liquidez real y cómo hacerlo paso a paso.",
+      "pubDate": "Mon, 14 Dec 2026 21:30:00 GMT"
+    },
+    {
+      "title": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
+      "link": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+      "guid": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+      "description": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.",
+      "pubDate": "Sun, 13 Dec 2026 16:48:01 GMT"
+    }
+  ],
+  "llmsFull": [
+    "El [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368) exime de ese impuesto las rentas de capitales mobiliarios del artículo 20 N.º 2 si en conjunto no superan 20 UTM de diciembre del año respectivo y tus demás rentas corresponden únicamente al artículo 22 (ciertos pequeños contribuyentes), al 42 N.º 1 (como los sueldos) o a ambos. Suma las rentas de capital mobiliario de todas las instituciones. El sueldo queda fuera de esa suma.",
+    "**Resumen orientativo para personas naturales domiciliadas o residentes en Chile.** El SII explica para el [año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm) que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368), las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM vigentes en diciembre del año respectivo y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. Se suman esas rentas de capital mobiliario entre instituciones. El sueldo del artículo 42 N.º 1 condiciona la elegibilidad, pero no se suma a esos intereses para medir el límite. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas."
+  ],
+  "renderedId": "fondo-emergencia-chile-intereses-dap-20261214",
+  "renderedFixed": [
+    "Si mantienes tu condición de trabajador dependiente y solo percibes sueldo e intereses bancarios, no tienes que declarar esos intereses en el Formulario 22 cuando el total de los intereses obtenidos entre todas las instituciones no supera las 20 UTM de diciembre del año respectivo. El sueldo no se incluye en el cálculo de este límite. La guía detalla las condiciones del artículo 57 y distingue entre declarar y pagar impuestos."
+  ]
+}

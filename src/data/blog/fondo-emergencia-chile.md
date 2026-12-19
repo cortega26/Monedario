@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía práctica para construir tu colchón de emergencia en Chile: cuánto ahorrar, en qué instrumentos con liquidez real y cómo hacerlo paso a paso."
 slug: fondo-emergencia-chile
 pubDate: 2026-05-03T12:00:00-04:00
-updatedDate: 2026-09-29T00:00:00Z
+updatedDate: 2026-12-14T18:30:00-03:00
 tags:
   - fondo-emergencia
   - ahorro
@@ -149,7 +149,11 @@ Una vez que el fondo esté consolidado, el paso siguiente es explorar [opciones 
 Sí, cumple con el criterio de liquidez inmediata. La desventaja es que no genera interés relevante. Si lo usas para este fin, asegúrate de que el saldo esté separado de tu sueldo y gastos cotidianos para no confundir montos.
 
 **¿El fondo de emergencia paga impuestos?**
-Los intereses de un DAP son renta para el Impuesto Global Complementario: si eres residente en Chile, se suman a tus ingresos anuales y se declaran en la Operación Renta (el banco no te retiene por ellos). La retención del 4% del artículo 59 de la Ley de Impuesto a la Renta aplica solo a no residentes (Impuesto Adicional). Dado que el objetivo es preservar liquidez con instrumentos de bajo plazo y tasa baja, el efecto tributario suele ser menor, pero es relevante declararlo. Consulta con tu contador si tienes dudas sobre tu situación particular.
+Depende de dónde guardes el dinero. Si eres persona natural con domicilio o residencia en Chile, por regla general los intereses de un depósito a plazo (DAP) se consideran para el Impuesto Global Complementario, según explica el [SII para el año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm).
+
+El [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368) exime de ese impuesto las rentas de capitales mobiliarios del artículo 20 N.º 2 si en conjunto no superan 20 UTM de diciembre del año respectivo y tus demás rentas corresponden únicamente al artículo 22 (ciertos pequeños contribuyentes), al 42 N.º 1 (como los sueldos) o a ambos. Suma las rentas de capital mobiliario de todas las instituciones. El sueldo queda fuera de esa suma.
+
+Si mantienes tu condición de trabajador dependiente y solo recibes sueldo e intereses bancarios dentro de ese límite, [según el SII](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1289.htm) no tienes que declarar esos intereses en el Formulario 22. Si lo superas, debes incluir el sueldo y los intereses en la base del impuesto. Declarar no significa necesariamente pagar. Revisa las instrucciones del año tributario que corresponda.
 
 **¿Cuánto tiempo tarda en formarse?**
 Depende del monto que puedas destinar cada mes. No hay un plazo único correcto: lo importante es empezar, aunque sea con un monto pequeño, y mantener la consistencia.

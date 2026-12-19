@@ -1,0 +1,266 @@
+{
+  "canonical": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+  "title": "Depósito a plazo: UF vs pesos — qué conviene y cuándo | Monedario",
+  "meta": [
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "apple-mobile-web-app-title",
+      "content": "Monedario"
+    },
+    {
+      "name": "theme-color",
+      "content": "#1a4f8a"
+    },
+    {
+      "name": "generator",
+      "content": "Astro v7.4.13"
+    },
+    {
+      "name": "title",
+      "content": "Depósito a plazo: UF vs pesos — qué conviene y cuándo | Monedario"
+    },
+    {
+      "name": "description",
+      "content": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+    },
+    {
+      "name": "author",
+      "content": "Equipo Monedario"
+    },
+    {
+      "property": "og:type",
+      "content": "article"
+    },
+    {
+      "property": "og:locale",
+      "content": "es_CL"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Monedario"
+    },
+    {
+      "property": "og:title",
+      "content": "Depósito a plazo: UF vs pesos — qué conviene y cuándo | Monedario"
+    },
+    {
+      "property": "og:description",
+      "content": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+    },
+    {
+      "property": "og:url",
+      "content": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    {
+      "property": "og:image",
+      "content": "https://monedario.cl/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg"
+    },
+    {
+      "property": "og:image:secure_url",
+      "content": "https://monedario.cl/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg"
+    },
+    {
+      "property": "og:image:type",
+      "content": "image/jpeg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+    },
+    {
+      "property": "article:published_time",
+      "content": "2026-02-28T16:10:00.000Z"
+    },
+    {
+      "property": "article:modified_time",
+      "content": "2026-12-13T16:48:01.000Z"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:site",
+      "content": "@monedario_cl"
+    },
+    {
+      "name": "twitter:url",
+      "content": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    {
+      "name": "twitter:title",
+      "content": "Depósito a plazo: UF vs pesos — qué conviene y cuándo | Monedario"
+    },
+    {
+      "name": "twitter:description",
+      "content": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://monedario.cl/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg"
+    },
+    {
+      "name": "twitter:image:alt",
+      "content": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+    },
+    {
+      "name": "theme-color",
+      "content": "#f8f9fb",
+      "id": "theme-color-meta"
+    },
+    {
+      "property": "article:tag",
+      "content": "deposito-a-plazo"
+    },
+    {
+      "property": "article:tag",
+      "content": "uf"
+    },
+    {
+      "property": "article:tag",
+      "content": "ahorro"
+    },
+    {
+      "property": "article:tag",
+      "content": "inversiones"
+    }
+  ],
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+      "headline": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
+      "description": "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026.",
+      "url": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+      "image": "https://monedario.cl/images/editorial/deposito-a-plazo-uf-vs-pesos/5ce81e115a2d45cc50536854aece378d47a77453bd4fa82f55caf552ad3cc7eb.jpg",
+      "timeRequired": "PT9M",
+      "datePublished": "2026-02-28T16:10:00.000Z",
+      "dateModified": "2026-12-13T16:48:01.000Z",
+      "inLanguage": "es-CL",
+      "author": {
+        "@id": "https://monedario.cl/autor/",
+        "@type": "Organization",
+        "name": "Equipo Monedario",
+        "url": "https://monedario.cl/autor/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://monedario.cl/#organization",
+        "name": "Monedario",
+        "url": "https://monedario.cl",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://monedario.cl/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+      },
+      "citation": [
+        "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+        "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf",
+        "https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2",
+        "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+        "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+        "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+        "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html"
+      ],
+      "isBasedOn": [
+        "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+        "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf",
+        "https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2",
+        "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+        "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+        "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+        "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html"
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          "#article"
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://monedario.cl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ahorro e inversión",
+          "item": "https://monedario.cl/guias/ahorro-e-inversion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deposito a plazo uf vs pesos",
+          "item": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    "/autor/",
+    "/autor/?url=%2Fposts%2Fdeposito-a-plazo-uf-vs-pesos%2F#reportar-error",
+    "/calculadoras/deposito-a-plazo/",
+    "/calculadoras/interes-compuesto/",
+    "/glosario/cmf/",
+    "/glosario/ipc/",
+    "/glosario/sii/",
+    "/glosario/uf/",
+    "/glosario/utm/",
+    "/guias/ahorro-e-inversion/",
+    "/guias/uf-costo-de-vida/",
+    "/metodologia/",
+    "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+    "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+    "/posts/como-invertir-en-etfs-desde-chile/",
+    "/posts/el-poder-del-interes-compuesto/",
+    "/tags/ahorro/",
+    "/tags/deposito-a-plazo/",
+    "/tags/inversiones/",
+    "/tags/uf/",
+    "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html",
+    "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+    "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+    "https://t.me/share/url?url=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "https://wa.me/?text=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2",
+    "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+    "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf",
+    "https://www.facebook.com/sharer.php?u=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "https://www.linkedin.com/in/cortega26/",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm",
+    "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+    "https://x.com/intent/post?url=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
+    "mailto:?body=https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/"
+  ],
+  "text": "Respuesta rápida. Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente 2,93% en esos 180 días para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación. Ejemplo hipotético calculado el 13 de diciembre de 2026. El Banco Central explica el desfase entre la UF y el IPC . Para los plazos de pago consulta la CMF . Fuentes normativas consultadas el 13 de diciembre de 2026. Para una mirada más amplia de instrumentos, revisa primero la guía de ahorro e inversión en Chile . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la guía UF, inflación y costo de vida . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la calculadora de depósito a plazo . Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. Qué cambia entre UF y pesos La diferencia estructural es simple: DAP en pesos: si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio. DAP en UF: el retorno se compone de dos partes: aplica la tasa pactada al capital en UF y convierte el saldo a pesos con la UF final, que puede subir o bajar. La UF distribuye geométricamente la variación del IPC del mes anterior entre el día 10 y el 9 siguiente. Puede bajar, subir o mantenerse. Para un depósito en UF necesitas sus valores en las dos fechas de conversión pactadas. La inflación que uses para medir poder adquisitivo puede ser distinta de esa variación. Matriz de decisión Pregunta Pesos a tasa fija UF a tasa fija ¿Conozco el saldo bruto desde el inicio? Sí, en pesos En UF. En pesos depende del valor final ¿Cuándo supera a la otra oferta? Con una variación de UF menor al umbral Con una variación mayor al umbral ¿Qué mínimo rige para pagar intereses y reajustes? 7 días si no es reajustable 90 días si se reajusta por UF o IVP La CMF exceptúa de esos 90 días para el pago a los sistemas distintos de UF o IVP. También hay mínimos de contratación . Para los depósitos bancarios a plazo fijo comparados aquí, la norma bancaria de la CMF exige pactar al menos 7 días corridos sin reajuste y 90 días corridos en UF o IVP. No confundas un mínimo legal con una oferta disponible. Las cuentas de ahorro a plazo y las operaciones de retrocompra tienen reglas propias. Cómo decidir paso a paso Fija el mismo vencimiento y capital inicial. Si una oferta vence antes, necesitarías conocer las condiciones de reinversión para compararlas sin supuestos. Pide la convención de la tasa, la base de días y el monto al vencimiento. Si la tasa anual en forma decimal es r y la fracción de año es f, el factor simple es 1 + r × f . Con tasa efectiva anual y equivalencia compuesta es (1 + r) elevado a f . A 180/365, un 8% simple rinde 3,9452% y uno efectivo, 3,8683%. Comprueba cuál usó la institución. Calcula el reajuste de equilibrio = factor en pesos ÷ factor en UF − 1 . El factor en UF incluye solo el interés pactado en esa unidad. La fórmula sale de igualar el saldo en pesos con el saldo reajustado. Si ambos factores son iguales, el umbral es cero. Prueba valores de UF por encima y por debajo del umbral. Para valorar poder de compra, compara ambos saldos con la misma inflación del período. Ejemplo completo: $1.000.000 por 180 días Supón tasas anuales simples de 8% en pesos y 2% en UF, sin capitalización intermedia ni impuestos. Usa f = 180/365 y redondea solo al final al peso más cercano. En estos dos escenarios hipotéticos, la inflación del período y la variación de la UF son idénticas e iguales a la tasa anual supuesta multiplicada por f. En la práctica pueden diferir por el desfase del reajuste. En pesos obtienes $1.000.000 × (1 + 0,08 × f) = $1.039.452 . Para obtener el rendimiento real divide el saldo por el capital inicial y por (1 + inflación del período), y resta 1. Con 4% anual supuesto , en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,04 × f) = $1.029.784 . En términos reales, pesos rinde 1,93% y UF 0,99%. Con 8% anual supuesto , en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,08 × f) = $1.049.704 . UF rinde 0,99% real. En pesos el rendimiento iguala la inflación y el retorno real bruto es 0% . La rentabilidad nominal en pesos es el saldo bruto en pesos dividido por el capital inicial menos uno. Para obtener la rentabilidad real bruta, divide el factor nominal por uno más la inflación del período en forma decimal y resta uno. Usa el saldo sin redondear. Liquidez y tributación El Banco Central, capítulo III.B.1, número 3 , permite a la institución autorizar el retiro anticipado. El titular debe solicitarlo formalmente al menos 3 días hábiles bancarios antes del retiro . El banco puede negarse. Si acepta, paga los intereses y reajustes devengados que correspondan según lo acordado en ese momento, considerando las tasas de mercado para esas operaciones. La entidad debe informar sus condiciones generales. Por ejemplo, BancoEstado indica que no permite el retiro anticipado en ese producto. No extrapoles esa condición a otro contrato. Resumen orientativo para personas naturales domiciliadas o residentes en Chile. El SII explica para el año tributario 2026 que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el artículo 57 de la Ley sobre Impuesto a la Renta , las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM vigentes en diciembre del año respectivo y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. Se suman esas rentas de capital mobiliario entre instituciones. El sueldo del artículo 42 N.º 1 condiciona la elegibilidad, pero no se suma a esos intereses para medir el límite. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas. Compara el certificado tributario y las instrucciones del SII del año que te corresponde. No apliques automáticamente una FAQ del año tributario 2026 a un vencimiento posterior. Los saldos del ejemplo no descuentan impuestos ni costos. El rendimiento real calculado con inflación tampoco equivale a la base tributaria. Errores frecuentes Comparar solo la tasa anual sin ajustar por el plazo real del depósito. Ignorar el efecto de la inflación esperada en el resultado real final. Contar con los intereses de un depósito en UF antes de 90 días . Dejarse llevar por la oferta “de moda” sin mirar el vencimiento ni las condiciones de rescate. Confundir tasa nominal alta con mejor retorno real: en inflación alta, la tasa nominal puede no compensar. No considerar la tributación de las rentas al momento de elegir, lo que cambia el resultado neto al declarar renta. Preguntas frecuentes ¿La UF siempre le gana a los pesos? No. Depende de las dos tasas, del plazo y del cambio efectivo de la UF entre las fechas pactadas. ¿Pesos significa menos riesgo? Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposición a que la inflación erosione el valor real de lo que recibiste. ¿Puedo rescatar un DAP antes del vencimiento? Solo si la institución lo autoriza. La solicitud formal con al menos 3 días hábiles bancarios de anticipación no garantiza el rescate ni la tasa original. ¿Cuál es el plazo mínimo en un DAP reajustable? Para el pago de intereses y reajustes en UF o IVP, 90 días. La CMF exceptúa otros sistemas de reajuste. ¿Cómo comparo dos tasas con plazos distintos? Elige una fecha final común. Para cada tramo usa el factor simple o efectivo que corresponda y su base de días. Si reinviertes capital e intereses, multiplica los factores de los tramos sucesivos. Si desconoces la tasa de renovación, presenta escenarios y no supongas que repetirás la oferta inicial. Siguiente lectura Si quieres integrar esta decisión en una estrategia más amplia de instrumentos y costos, vuelve a la guía general: Ahorro e inversión en Chile: instrumentos, costos e impuestos (guía 2026) . Fuentes y referencias primarias CMF Educa — Depósitos a plazo CMF — RAN 2-1, plazos mínimos Banco Central — Compendio III.B.1, captaciones y retiro Banco Central — Metodología UF Banco Central — Indicadores diarios BCN — Ley sobre Impuesto a la Renta, artículo 57 SII — Intereses de depósitos, AT 2026 SII — Declaración de inversiones, AT 2026 BancoEstado — Condiciones de su depósito a plazo Información de vigencia Fuentes normativas consultadas el 13 de diciembre de 2026. Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables. 🧮 Calcular el monto bruto en pesos Con igual plazo y capital, divide el factor de pago en pesos por el factor en UF y resta uno. Si la UF sube más que ese umbral, el depósito en UF paga más pesos antes de impuestos. Con tasas simples de 8% y 2% a 180 días sobre 365, el equilibrio es aproximadamente 2,93% de reajuste en esos 180 días. Usar calculadora → Contenido informativo; no reemplaza asesoría profesional personalizada."
+}

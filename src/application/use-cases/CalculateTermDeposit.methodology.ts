@@ -31,7 +31,7 @@ export const termDepositWorkedExample: {
   },
   example: {
     scenario:
-      "Un depósito a plazo de $5.000.000 a 90 días con una tasa de 6% anual. El banco paga el interés completo al vencimiento; la tributación se resuelve en la declaración anual de renta.",
+      "Un depósito a plazo de $5.000.000 a 90 días con una tasa simple de 6% anual, antes de impuestos.",
     steps: [
       {
         label:
@@ -47,6 +47,6 @@ export const termDepositWorkedExample: {
       },
     ],
     conclusion:
-      "Recibes $73.973 de interés y tu capital crece a $5.073.973 al vencimiento. Los intereses tributan en el Impuesto Global Complementario anual (con el tramo exento general de 13,5 UTA y la exención de 20 UTM cuando solo tienes rentas de sueldo o de pequeño contribuyente).",
+      "El interés bruto es $73.973 y el monto al vencimiento es $5.073.973 antes de impuestos.",
   },
 };
