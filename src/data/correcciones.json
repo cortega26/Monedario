@@ -1,6 +1,29 @@
 {
   "corrections": [
     {
+      "id": "bancos-fintech-registro-y-autorizacion",
+      "date": "2026-12-17",
+      "title": "Cómo comprobar qué servicio financiero está autorizado",
+      "pages": [
+        {
+          "href": "/posts/bancos-y-fintech-chile/",
+          "label": "Bancos y fintech en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía daba a entender que toda fintech debía estar en un único registro y que la inscripción bastaba para determinar si era seguro entregar dinero. Confundía las fechas de la Ley 21.521 y presentaba las finanzas abiertas como disponibles de forma general.",
+        "Extendía a todas las cuentas vista condiciones de CuentaRUT y no distinguía las modalidades de giro de las cuentas de ahorro."
+      ],
+      "fixed": [
+        "La Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Hay que identificar la entidad y el servicio, consultar el registro aplicable y comprobar la autorización cuando corresponda. La CMF prevé la entrada en vigor de la normativa de finanzas abiertas en julio de 2027.",
+        "Separamos los requisitos de CuentaRUT de las condiciones de otros bancos y acotamos el aviso de retiro y la opción de giro inmediato al ahorro con giro diferido.",
+        "Precisamos que las transferencias electrónicas nacionales de CuentaRUT a otros bancos son gratuitas desde el 15 de abril de 2026. En cajeros de otros bancos el giro cuesta $300 y la consulta de saldo $100. Detallamos el costo de reposición según motivo y canal."
+      ],
+      "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf).",
+      "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa."
+    },
+    {
       "id": "sueldo-imponible-apv-a-bonificacion-retiro",
       "date": "2026-12-12",
       "title": "Precisamos las condiciones y devolución de la bonificación APV A",

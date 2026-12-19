@@ -40,7 +40,7 @@
     },
     {
       "slug": "bancos-y-fintech-chile",
-      "sourceContentHash": "7facd33d00a82476113c2c6a2386236470b5daff633df281ac923d392377bfe7",
+      "sourceContentHash": "ab2fcaeec41558a6a388e609f474de5a6b1b1adee93d686c105c7b5e11424dfd",
       "title": "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
       "tags": [
         "bancos",
@@ -53,24 +53,24 @@
       "cluster": "bancos-fintech",
       "sourcePath": "src/data/blog/bancos-y-fintech-chile.md",
       "heroImage": "/images/hero/bancos-y-fintech-chile.avif",
-      "summary": "Información vigente al 2026 06 17. Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar a...",
+      "summary": "Información vigente al 2026 12 17. Todos los enlaces de este artículo fueron consultados el 2026 12 17. Tarifas, productos y condiciones cambian: confirma en el sitio de la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para deci...",
       "leadParagraphs": [
-        "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos.",
-        "Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas.",
-        "La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto."
+        "> **Información vigente al 2026-12-17.** Todos los enlaces de este artículo fueron consultados el 2026-12-17. Tarifas, productos y condiciones cambian: confirma en el sitio de la entidad antes de contratar.",
+        "Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.",
+        "> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos. > > **Vigencia:** 2026-12-17. > > **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)."
       ],
       "headings": [
-        "¿Qué cuenta me conviene para mi dinero del día a día?",
-        "¿Qué tipos de cuenta existen en Chile?",
-        "Cuenta vista: la puerta de entrada",
-        "Cuenta corriente: cheques y más servicios",
-        "Cuenta de ahorro: para juntar, no para mover",
-        "Banco tradicional vs. fintech: ¿qué cambia para ti?",
-        "Cómo abrir una cuenta básica (el caso de la CuentaRUT)",
-        "¿Cuánto cuesta? Comisiones sin sorpresas"
+        "¿Qué cuenta me conviene?",
+        "Cuenta vista",
+        "Cuenta corriente",
+        "Cuenta de ahorro",
+        "Banco o fintech: qué cambia",
+        "Cómo verificar quién presta el servicio",
+        "Calendario: finanzas abiertas y normativa CMF",
+        "Qué cambia entre 2023 y 2027"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas. La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto. ## ¿Qué cuenta me conviene para mi dinero del día a día? Si lo que quieres es **recibir tu sueldo y mover plata todos los días**, la cuenta a la que accede prácticamente cualquier persona es una **cuenta vista**. No te pide un nivel de renta y no usa cheques: funciona con tarjeta de débito, transferencias y giros. La CuentaRUT de BancoEstado es el ejemplo más conocido, pero casi todos los bancos ",
-      "wordCount": 1706,
+      "bodyExcerpt": "> **Información vigente al 2026-12-17.** Todos los enlaces de este artículo fueron consultados el 2026-12-17. Tarifas, productos y condiciones cambian: confirma en el sitio de la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas. ## ¿Qué cuenta me conviene? > **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalid",
+      "wordCount": 1654,
       "sourceFile": "bancos-y-fintech-chile.md"
     },
     {

@@ -5,6 +5,7 @@ author: "Equipo Monedario"
 description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
 slug: bancos-y-fintech-chile
 pubDate: 2026-06-17T12:00:00-04:00
+updatedDate: 2026-12-17T19:24:00-03:00
 tags:
   - bancos
   - fintech
@@ -21,22 +22,27 @@ featured: false
 draft: false
 articleAdvisory: "Contenido educativo. Tarifas y productos cambian; verifica directamente con cada banco o fintech antes de contratar."
 articleLead:
-  answer: "Para recibir tu sueldo y mover dinero del día a día, la cuenta a la que accede casi cualquier persona es una cuenta vista (como la CuentaRUT): no pide nivel de renta y no usa cheques. Si cumples requisitos de ingreso puedes optar a una cuenta corriente, y las fintech ofrecen cuentas digitales bajo la Ley Fintec."
-  validAsOf: 2026-06-17
+  answer: "Si no se necesitan cheques, para el uso diario corresponde una cuenta vista, como la CuentaRUT de BancoEstado: según la CMF permite débito, remuneraciones y giros, y no admite cheques. Si se necesitan cheques, corresponde la cuenta corriente; para juntar dinero, la cuenta de ahorro. Antes de contratar con una app, conviene anotar la razón social de quien presta el servicio y buscarla en la CMF: en el listado de bancos, en la lista de emisores no bancarios de tarjetas de pago con provisión de fondos o, para los servicios profesionales enumerados en la Ley 21.521, en el Registro de Prestadores de Servicios Financieros."
+  validAsOf: 2026-12-17
   officialSources:
-    - label: "CMF Educa — Tipos de cuentas"
-      href: "https://www.cmfchile.cl/educa/621/w3-propertyvalue-30200.html"
+    - label: "CMF Educa — Cuenta vista"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-27449.html"
     - label: "BancoEstado — CuentaRUT"
-      href: "https://www.bancoestado.cl/"
-    - label: "Ley 21.521 (Ley Fintec) — BCN"
-      href: "https://www.bcn.cl/leychile/navegar?idNorma=1187323"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+    - label: "CMF — Registro de Prestadores de Servicios Financieros"
+      href: "https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O"
+    - label: "CMF — Listado de bancos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/"
+    - label: "CMF — Emisores no bancarios de tarjetas de pago con provisión de fondos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/"
   covers:
     - "Qué tipos de cuenta existen y para qué sirve cada una."
     - "En qué se diferencia un banco de una fintech."
-    - "Cómo abrir una cuenta básica, incluso siendo extranjero."
-    - "Cómo saber si una app financiera está regulada."
+    - "Cómo abrir una cuenta básica (CuentaRUT) y qué pide."
+    - "Cuánto cuesta usar la CuentaRUT, con la discrepancia que hay en la propia web de BancoEstado."
+    - "Cómo verificar quién presta el servicio: banco, servicio de la Ley 21.521 o tarjeta prepago."
   limits:
-    - "No compara tarifas ni rankea bancos o fintech específicos."
+    - "No compara tarifas entre entidades ni rankea bancos o fintech específicos."
     - "No reemplaza asesoría financiera personalizada."
     - "Las tarifas y condiciones cambian; verifica directamente con cada entidad."
 reviewPolicy:
@@ -48,98 +54,109 @@ reviewPolicy:
   computedAt: "2026-07-01"
 ---
 
-> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos.
+> **Información vigente al 2026-12-17.** Todos los enlaces de este artículo fueron consultados el 2026-12-17. Tarifas, productos y condiciones cambian: confirma en el sitio de la entidad antes de contratar.
 
-Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, "cuentas fintech". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas.
+Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
 
-La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto.
+## ¿Qué cuenta me conviene?
 
-## ¿Qué cuenta me conviene para mi dinero del día a día?
+> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF.
+>
+> **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
 
-Si lo que quieres es **recibir tu sueldo y mover plata todos los días**, la cuenta a la que accede prácticamente cualquier persona es una **cuenta vista**. No te pide un nivel de renta y no usa cheques: funciona con tarjeta de débito, transferencias y giros. La CuentaRUT de BancoEstado es el ejemplo más conocido, pero casi todos los bancos y fintech ofrecen una cuenta vista o digital equivalente.
+### Cuenta vista
 
-¿Cuándo te conviene otra? Si cumples los requisitos de ingreso y quieres cheques o más servicios, una **cuenta corriente**. Si tu objetivo es **juntar plata** para una meta, una **cuenta de ahorro**. Y si quieres una app rápida para pagar o dividir gastos, una **cuenta de una fintech** puede bastar, siempre que esté regulada (más abajo te decimos cómo revisarlo).
+Según la CMF, quien la tiene «no tiene la posibilidad de tener cheques». Con ella puedes recibir remuneraciones, usar tarjeta de débito y hacer giros.
 
-Veamos cada una en simple.
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html)._
 
-## ¿Qué tipos de cuenta existen en Chile?
+### Cuenta corriente
 
-### Cuenta vista: la puerta de entrada
+Funciona con «cheques, tarjeta de débito u otros». Según la CMF, un requisito frecuente, no universal, es que el cliente «demuestre solvencia económica», y la evaluación varía según el banco. Conviene consultar el criterio del banco que te interese.
 
-La cuenta vista es la más accesible. Según la CMF, "permite depositar dinero para girarlo después mediante un cajero automático y la misma tarjeta como débito". No emite cheques.
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
 
-¿Para quién es? La propia CMF lo dice sin rodeos: se ofrece "a los clientes que no cuenten con los requisitos para optar a una cuenta corriente, debido a su nivel de renta". Por eso muchas empresas la usan para pagar sueldos: no exige historial ni ingreso mínimo. Si quieres una cuenta para recibir tu sueldo y comprar con débito, esta es la candidata natural.
+### Cuenta de ahorro
 
-### Cuenta corriente: cheques y más servicios
+En la cuenta de ahorro a plazo con giro diferido, la CMF establece una «anticipación mínima de 30 días corridos» para avisar al banco. Como excepción, el banco puede permitir a las personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
 
-La cuenta corriente es, en palabras de la CMF, "un contrato entre una persona o empresa y un Banco, mediante la cual el primero deposita dinero". Lo que la distingue es la variedad de accesos: puedes usar tu plata "con cheques, o mediante un cajero automático; también hacer pagos mediante una tarjeta de débito, pagos automáticos de cuentas de servicios o pagar o girar dinero hacia otras cuentas".
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html)._
 
-La diferencia práctica con la cuenta vista es doble: la corriente suele pedir un nivel de renta para abrirla y permite cheques. Si no necesitas cheques, la cuenta vista te cubre casi todo el día a día.
+## Banco o fintech: qué cambia
 
-### Cuenta de ahorro: para juntar, no para mover
+Tener una app no define el régimen. Importa qué servicio específico presta la entidad y bajo qué marco. La Ley 21.521 (Ley Fintec) se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Estas son sus reglas clave, con el texto primero y la explicación después:
 
-La cuenta de ahorro está pensada para acumular, no para el gasto diario. Tiene una regla importante: en las cuentas con giro diferido, según la CMF, "el ahorrante sólo puede girar los dineros depositados previo aviso a la entidad bancaria con una anticipación mínima de 30 días corridos".
+- **Art. 5, Ley 21.521:** para los servicios profesionales que enumera, rige como regla general que los prestadores estén «inscritos en el Registro». La misma norma admite excepciones «sin necesidad de estar inscritos», según el marco propio de cada entidad. Por ejemplo, su numeral 3, «enrutamiento de órdenes e intermediación de instrumentos financieros», incluye a los bancos.
+- **Art. 7, Ley 21.521:** para los prestadores sujetos al régimen del Registro de Prestadores de Servicios Financieros (RPSF) que prestan los servicios enumerados, «se deberá contar con la autorización respectiva de la Comisión». Esta exigencia se refiere solo a ese régimen: no se extiende a las entidades que operan sin necesidad de estar inscritas según su marco propio.
+- **Art. 23, Ley 21.521 (a futuro):** los proveedores de servicios basados en información o de iniciación de pagos del sistema de finanzas abiertas, según corresponda, deberán «obtener su consentimiento previo y explícito» antes de consultar información o iniciar pagos en tu nombre.
+- **NCG 502 (CMF):** «La presente normativa entra en vigor a contar del 3 de febrero de 2024» (p. 126). Desarrolla el régimen de inscripción y autorización del título II.
 
-Eso no significa que tu plata quede atrapada: los bancos pueden permitir giros a la vista hasta **30 UF por transacción** en días distintos. Pero si necesitas liquidez inmediata y total, una cuenta de ahorro no es lo tuyo: para eso está la cuenta vista.
+> **Nota (resumen orientativo):** Esta síntesis simplifica la norma para fines informativos. El resultado puede variar según contrato, antigüedad exacta, topes legales y eventuales reclamaciones o interpretación administrativa/judicial. Revisa la fuente oficial o asesórate si es un caso complejo.
 
-> **Resumen orientativo.** Esta comparación describe características generales de cada tipo de cuenta, no condiciones de un producto específico. Cada banco define sus propios requisitos y costos.
+_Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN versión 2023-02-03](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03), [NCG 502 CMF](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf)._
 
-| Tipo de cuenta   | ¿Para qué sirve?          | ¿Cheques? | Acceso a tu plata                       |
-| ---------------- | ------------------------- | --------- | --------------------------------------- |
-| Cuenta vista     | Día a día, recibir sueldo | No        | Débito, giro, transferencia             |
-| Cuenta corriente | Día a día + cheques       | Sí        | Cheque, débito, giro, transferencia     |
-| Cuenta de ahorro | Juntar para una meta      | No        | Giro con aviso (hasta 30 UF a la vista) |
+## Cómo verificar quién presta el servicio
 
-## Banco tradicional vs. fintech: ¿qué cambia para ti?
+> **Respuesta rápida:** busca la razón social exacta de la entidad, no el nombre de la app, en la lista de la CMF que corresponde a su servicio: bancos, emisores de prepago no bancarios o, para los servicios profesionales enumerados en la Ley 21.521, el Registro de Prestadores de Servicios Financieros.
+>
+> **Excepciones frecuentes:** la inscripción en el registro no equivale a autorización. La CMF dice: «La sola inscripción en el RPSF no habilita». Además, algunas entidades, como los bancos, pueden operar sin inscribirse según su marco propio.
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF, trámite de inscripción y autorización](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios), [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O).
 
-Quizás viste apps que prometen abrir una cuenta en minutos desde el celular, sin ir a una sucursal. Eso es, en general, el mundo **fintech**.
+**Pasos de verificación** (regla general: usar la lista que corresponde al servicio; excepción: la inscripción por sí sola no basta, ver paso 5):
 
-La ley chilena define "Fintec" como las "actividades que impliquen el uso y aplicación de la innovación y los desarrollos tecnológicos para el diseño, oferta y prestación de productos y servicios financieros". En la práctica: empresas que entregan servicios financieros apoyadas en tecnología, sin ser necesariamente un banco tradicional.
+1. **Anota la razón social exacta.** Por ejemplo, BancoEstado figura como «BANCO DEL ESTADO DE CHILE».
+2. **Si dice ser banco**, búscalo en el [listado de bancos de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/).
+3. **Si ofrece tarjeta de prepago o «Cuenta de Provisión de Fondos» de un emisor no bancario**, búscalo en la [lista de emisores no bancarios de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/), que son «Sociedades Anónimas Especiales autorizadas por la CMF».
+4. **Para los servicios profesionales enumerados en el art. 5 de la Ley 21.521**, consulta el [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y confirma el servicio concreto que figura para esa entidad, su autorización específica y si aplica alguna excepción.
+5. **Distingue inscripción de autorización.** El [trámite de inscripción](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios) y la autorización para un servicio son cosas distintas.
+6. **Si no encuentras a la entidad o el servicio** en la lista que corresponde, no tienes verificación de que esté regulada para eso. Antes de concluir algo, comprueba si el servicio cuenta con autorización específica o si aplica una excepción.
 
-Desde 2023 existe un marco específico para ellas. La **Ley 21.521 (Ley Fintec)**, promulgada el 4 de enero de 2023 y publicada el 3 de febrero de 2023, ordenó este sector que antes operaba en un terreno gris. Dos cosas que te conviene saber:
+_Vigencia: 2026-12-17._
 
-- **Las fintech deben inscribirse en la CMF.** La ley creó un registro de prestadores de servicios financieros a cargo de la Comisión para el Mercado Financiero. Eso te da una forma concreta de verificar si una app es seria (lo vemos en la última sección).
-- **Llegaron las finanzas abiertas (open banking).** La Ley Fintec introdujo un sistema que permite, con tu autorización (Título III, art. 16 y ss., Ley 21.521), que un tercero acceda a tu información financiera para ofrecerte servicios como comparadores o agrupadores de cuentas. La idea de fondo: que tus datos sirvan para que tú elijas mejor, no para quedar amarrado a un solo banco.
+## Calendario: finanzas abiertas y normativa CMF
 
-¿Banco o fintech? No hay un ganador único. Un banco tradicional suele tener más productos y red de sucursales; una fintech suele ganar en rapidez y simpleza. Lo que importa es que la cuenta haga lo que tú necesitas y que la entidad esté regulada.
+### Qué cambia entre 2023 y 2027
 
-## Cómo abrir una cuenta básica (el caso de la CuentaRUT)
+- **Qué está aprobado (ley y normas):** la Ley 21.521, promulgada el 22-12-2022 y publicada el 4-01-2023 (Diario Oficial, CVE 2246446, pp. 1 y 34; [ficha BCN](https://www.bcn.cl/leychile/N?f=2023-02-03&i=1187323), que indica «Promulgación: 22-DIC-2022» y «Publicación: 04-ENE-2023»). La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
+- **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF ([ficha BCN, versión única 03-FEB-2023](https://www.bcn.cl/leychile/N?f=2023-02-03&i=1187323)). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
+- **Desde cuándo se aplica (implementación operativa):** la NCG 569 fija «36 meses contados desde su primera dictación» (p. 41), con implementación escalonada. El plazo se cuenta desde la primera dictación de la NCG 514 (3 de julio de 2024). Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
+- **Qué cambia hoy y después (comparación):** hoy rigen la Ley 21.521 (vigencia general desde el 3 de febrero de 2023, con excepciones) y la NCG 502 (desde el 3 de febrero de 2024). Después, si se cumple la previsión de julio de 2027, el art. 23 aplicaría a los proveedores de servicios basados en información o de iniciación de pagos, según corresponda. Hasta entonces, no des por disponible ninguna conexión de ese tipo.
+- **Fuentes oficiales:** las enlazadas en este bloque. Vigencia: 2026-12-17.
 
-Como la CuentaRUT es la cuenta vista más usada del país, sirve de ejemplo concreto. Ten en cuenta que otros bancos y fintech ofrecen cuentas equivalentes con sus propios pasos.
+## Cómo abrir una CuentaRUT
 
-**¿Quién puede abrirla?** Más gente de la que crees. Según BancoEstado, "todos los menores desde los 12 años de edad pueden solicitar CuentaRUT". Entre los 12 y 17 años se hace con un representante legal o a través de la App si el papá o la mamá son clientes. Los adultos la abren directamente con su cédula de identidad vigente, sin requisito de renta.
+La CuentaRUT es una cuenta vista de BancoEstado. Las condiciones de este bloque son solo de este producto.
 
-**¿Y si eres extranjero o estás fuera de Chile?** También se puede. BancoEstado indica que una persona en el extranjero puede solicitarla por la web (queda pendiente firmar el contrato en una sucursal) o abrirla y habilitarla por la App "si el cliente en el extranjero cuenta con la app habilitada y una cédula de identidad vigente", siempre que haya activado la aplicación en Chile y tenga un número de celular chileno. El plástico, eso sí, se entrega solo en territorio nacional.
+- **Renta y antecedentes:** «No necesitas acreditar renta ni antecedentes comerciales».
+- **Quién puede:** chilenos o extranjeros con «Cédula de Identidad Nacional vigente».
+- **Edad:** «desde los 12 años de edad».
 
-Si recién llegaste al país, abrir una cuenta básica suele ser uno de los primeros trámites para ordenar tu vida financiera. Revisa la guía [finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/) para los pasos completos: RUT, cuenta y arriendo.
+### Entre 12 y 17 años
 
-## ¿Cuánto cuesta? Comisiones sin sorpresas
+- **Por la app**, si el padre o la madre ya es cliente.
+- **Por la web**, con cierre presencial junto al representante.
+- **Sucursal obligatoria** si el menor es extranjero o si el padre o la madre es extranjero (basta con que se cumpla una de las dos condiciones; «Menor extranjero o padre/madre extranjeros»), si el progenitor no es cliente o si hay un tutor distinto. Esta exigencia prevalece sobre la ruta por app o web.
+- **Documentos:** cédulas vigentes de ambos y acreditación de filiación o representación (certificado de nacimiento, libreta de familia o resolución ejecutoriada, según el caso). Los documentos extranjeros que requieren legalización o apostilla son el certificado, la libreta o la resolución, no la cédula.
 
-Aquí está el miedo de siempre: los cobros escondidos. La buena noticia es que **muchas transacciones del día a día no tienen costo**. En la CuentaRUT, por ejemplo, BancoEstado lista como sin costo "todas las transferencias de fondos entre Cuentas BancoEstado" y también "hacia Cuentas de Otros Bancos e instituciones Financieras a través de nuestra App o Banca en Línea", además de los giros en sus cajeros, las consultas de saldo y la reposición de tarjeta por deterioro.
+Si llegaste recién al país, revisa [finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/) con los pasos completos: RUT, cuenta y arriendo.
 
-¿Dónde suelen aparecer cobros? Sobre todo en el **uso internacional** (compras y giros en el extranjero) y en la reposición de tarjeta por robo o extravío. La regla práctica: antes de elegir una cuenta, **busca su tarifario oficial** y mira justo esas líneas. Los tarifarios cambian, así que confía en el documento vigente de la entidad, no en lo que diga un tercero.
+_Vigencia: 2026-12-17. Fuente: [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)._
 
-## ¿Cómo sé si una fintech está regulada?
+## Tarifas de la CuentaRUT
 
-Esta es quizás la pregunta más importante antes de entregarle tu plata o tus datos a una app.
+_Vigencia: 2026-12-17._
 
-La Ley Fintec obliga a estas empresas a inscribirse en el **Registro de Prestadores de Servicios Financieros de la CMF**, que es público. Si una plataforma dice estar regulada, puedes confirmarlo tú mismo en el sitio de la CMF (cmfchile.cl). Si una app maneja tu dinero y no aparece inscrita ni menciona a la CMF, trátalo como una señal de alerta y verifica antes de seguir.
+Lo que sigue describe solo la CuentaRUT de BancoEstado.
 
-Una buena costumbre: antes de cargar dinero o conectar tus cuentas a una app nueva, dedica dos minutos a buscar su nombre en el registro de la CMF. Es la diferencia entre una fintech regulada y una promesa bonita.
+- **Transferencias electrónicas nacionales a otros bancos:** sin cobro desde el 15 de abril de 2026. BancoEstado anunció la «eliminación del cobro de $300», que «entrará en vigor el 15 de abril de 2026» ([anuncio](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html)). Antes costaban $300.
+- **Giros y consultas en cajeros de otros bancos:** «$300 por cada transacción de giro» y «$100 por cada transacción en consultas de saldos». En cajeros de BancoEstado ambos son gratis.
+- **Reposición de tarjeta:** por deterioro, con entrega de la tarjeta, es gratis. Por extravío, robo o hurto cuesta «$1.000 por cada reposición» en Centros de Tarjetas del Metro, oficinas BancoEstado Express y sucursales BancoEstado.
 
-## Preguntas frecuentes
-
-**¿Necesito un sueldo mínimo para abrir una cuenta?**
-Para una cuenta vista, no: por eso es la opción más accesible y la que usan las empresas para pagar sueldos. La cuenta corriente sí suele pedir un nivel de renta.
-
-**¿Puede un extranjero abrir una cuenta en Chile?**
-Sí. En el caso de la CuentaRUT, basta una cédula de identidad vigente; incluso se puede iniciar el trámite desde el extranjero por la App, con un número de celular chileno y la app activada en Chile.
-
-**¿Es seguro tener mi dinero en una fintech?**
-Depende de si está inscrita en la CMF. Las fintech reguladas operan bajo la Ley 21.521; antes de usar una, verifica su inscripción en el registro público de la CMF.
-
-**¿Qué pasa con mis datos en open banking?**
-Las finanzas abiertas permiten compartir tu información financiera con terceros **solo si tú lo autorizas** (Título III, art. 16 y ss., Ley 21.521). La idea es que puedas usar comparadores o apps de gestión sin quedar atado a un único banco.
-
-**¿Cuál es la diferencia entre cuenta vista y cuenta de ahorro?**
-La cuenta vista es para el día a día (dinero disponible al instante). La cuenta de ahorro es para juntar plata: sus giros pueden requerir aviso previo, aunque suele permitirse retirar hasta 30 UF a la vista.
+**Discrepancia en la web de BancoEstado.** Una de las preguntas frecuentes de cobros de la [página de la CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) todavía agrega «y por transferencias hacia otros Bancos» al cobro de $300. Para transferencias nacionales tomamos el anuncio, porque es específico para ellas y trae fecha expresa; la pregunta frecuente no indica fecha. La misma página lo respalda al listar las transferencias por app o Banca en Línea como operaciones «sin cobro de forma automática» y en su pregunta de activación. Esta resolución no cubre los giros en cajeros de otros bancos, que mantienen los $300.

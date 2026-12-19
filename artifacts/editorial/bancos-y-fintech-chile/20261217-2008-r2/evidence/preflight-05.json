@@ -1,0 +1,15 @@
+{
+  "preflightStatus": "BLOCKED",
+  "cause": "IND",
+  "externalAttemptId": "0342ad85-ebbb-40bf-a8fc-340167f6ede8",
+  "recordedAt": "2026-12-17T23:17:19Z",
+  "product": "7a9f3acdbe6d18160945f2a8c6ba1c9d3b74de1b",
+  "platformRequested": "ChatGPT",
+  "launch": null,
+  "verdict": null,
+  "inputs": "entradas.sha256",
+  "mandate": "mandato-05.md",
+  "evidence": "cua.getState y cua.listBrowsers antes y después de congelar: The browser access host is unavailable. No se abrió conversación ni se enviaron insumos. Impedimento operativo, sin colisión demostrada.",
+  "missing": "Perfil READY, sesión limpia comprobada, identidad de respuesta, aislamiento, recepción con hashes y capacidades de ejecución.",
+  "next": "Nueva sesión de ChatGPT sin personalización, proyecto ni historial. Acreditar ADR-20261215 y protocolo §1 antes de examinar claims. Excluir coordinación y autores de evidence/claude.json. Nueva identificación de ejecución. Sin reutilizar el intento."
+}
