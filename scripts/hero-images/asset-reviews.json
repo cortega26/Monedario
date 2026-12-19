@@ -70,7 +70,7 @@
     "que-es-el-apv": {
       "slug": "que-es-el-apv",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar alternativas de ahorro previsional voluntario y sus beneficios tributarios condicionados.\nEditorial promise: Ayudar a entender los regímenes A y B, sus límites y las consecuencias de retirar fondos.\nVisual message: Ahorrar para la jubilación requiere elegir condiciones, no perseguir un premio universal.\nScene: Three-quarter home-table view of a thoughtful adult comparing two equally sized, equally dignified folders, one teal and one navy, both open toward them. A neutral savings envelope sits between the folders in the foreground, linking both choices to the same retirement goal. A hand pauses between the folders rather than selecting a winner. Natural posture, warm daylight and understated facial features.\nEssential elements: Dos alternativas de igual jerarquía; Sobre de ahorro compartido; Gesto de comparación pausada.\nAvoid these interpretations: Un régimen es siempre superior; El ahorro se retira sin condiciones; El APV garantiza crecimiento.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "80e925959dc5190e3a52d9ac899e4c9b0cdb6c71e36461b1f4a302514838175e",
       "source": {
@@ -97,7 +97,8 @@
         "reviewedAt": "2026-09-30",
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
-        "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px."
+        "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Comparación entre dos alternativas sin topes ni beneficios prometidos."
       }
     },
     "pgu-pension-garantizada-universal": {
@@ -169,7 +170,7 @@
     "que-es-la-uf": {
       "slug": "que-es-la-uf",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
+      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comprender por qué un compromiso expresado en UF puede cambiar en pesos con el tiempo.\nEditorial promise: Explicar la UF como unidad reajustable y su relación con la inflación sin tratarla como moneda o inversión.\nVisual message: El contrato puede ser el mismo mientras cambia su equivalencia en pesos.\nScene: A restrained editorial still life: one large stable navy contract sheet folded at its top into a subtle house-roof silhouette rests beside three unnumbered calendar leaves. Beneath each leaf sits ONE flat paper rectangle: first modestly wide, second narrower, third intermediate in width. These three single-layer rectangular paper swatches vary in width, never height, and represent changing peso equivalents while the contract remains unchanged. No coins, no counters, no stacks, no money piles, no circular tokens, no signatures and no seals. The contract has only a few abstract lines and no signature area. Generous warm-paper space and soft overlapping shadows.\nEssential elements: Contrato estable sin firma ni sello; Tres hojas de calendario sin fechas; Tres rectángulos planos de papel de anchos variables, una capa cada uno.\nAvoid these interpretations: La UF es una moneda que se guarda; La UF siempre sube; Todos los arriendos se pactan en UF; Fichas apiladas o monedas sugieren inversión o riqueza; Una firma o sello aparenta validación oficial.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b5315c6eefe18b2427d54a100db9623463c6be47bf92b4ddfa78d89caa7c4c2b",
       "source": {
@@ -197,13 +198,13 @@
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Revisada: equivalencia variable sin pilas, monedas, firma ni sello. Contrato estable y tiempo distinguibles. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
-        "sourceRereview": "Reviewed commits34ce40a6 and c4920bce: added articleLead and corrected AFP transfer timing. No new visual claim or change in scene meaning."
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato y calendarios sin trayectoria ascendente obligatoria."
       }
     },
     "que-es-el-ipc-chile-como-se-calcula": {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender un índice de precios y por qué difiere de la experiencia personal.\nEditorial promise: Explicar canasta, variaciones y promedios sin convertir el IPC en un precio individual.\nVisual message: Los gastos cotidianos cambian de manera distinta dentro de una canasta.\nScene: An editorial still life of a grocery basket with bread, vegetables and a plain household bottle. Beside it are small transport and home-service cards, with understated unlettered price tags tilted at different heights. No upward arrow dominates; the variety of everyday costs, not a precise graph, is the central idea.\nEssential elements: Canasta cotidiana; Bienes y servicios; Variaciones distintas.\nAvoid these interpretations: Todos los precios suben igual; El IPC mide la inflación personal exacta; El índice siempre aumenta.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "73e83b49343ded719cc1ca13c15e323934195ca9a2a9aacff977a68ca03651ab",
       "source": {
@@ -231,7 +232,7 @@
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
         "note": "Inspección de original: situación pertinente; sin montos, sellos, aprobaciones ni rendimientos garantizados. Revisión final del conjunto pendiente. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
-        "sourceRereview": "Reviewed commits34ce40a6 and c4920bce: added articleLead and corrected AFP transfer timing. No new visual claim or change in scene meaning."
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Canasta ilustrativa con bienes y servicios sin pesos oficiales."
       }
     },
     "fondos-afp-a-b-c-d-e": {
@@ -336,7 +337,7 @@
     "deposito-a-plazo-uf-vs-pesos": {
       "slug": "deposito-a-plazo-uf-vs-pesos",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar depósitos en UF y pesos para el mismo plazo y necesidad de dinero.\nEditorial promise: Relacionar inflación, tasa, liquidez y vencimiento sin declarar un ganador universal.\nVisual message: Dos alternativas solo se comparan sobre el mismo horizonte.\nScene: Two equally sized deposit certificates sit side by side on a warm tabletop, both aligned with a single shared unnumbered calendar strip. One certificate has a fixed quiet navy band, the other a teal band gently adjusted by a small set of varying counters. Neither is higher, greener, awarded or selected as a winner.\nEssential elements: Dos certificados equivalentes; Mismo horizonte; Distinción fijo y reajustable.\nAvoid these interpretations: UF siempre gana; Más tasa nominal implica más retorno real; Retiro inmediato sin condiciones.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b8afe6255bde4b16a870ea66c795f4b0baf250857ef9605378bbcbe89f9a98e9",
       "source": {
@@ -363,7 +364,8 @@
         "reviewedAt": "2026-09-30",
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
-        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta."
+        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Dos opciones y calendario sin tasas ni retornos garantizados."
       }
     },
     "devolucion-impuestos-fechas-compensaciones": {
@@ -1636,7 +1638,7 @@
     "reajuste-arriendo-uf-ipc-chile": {
       "slug": "reajuste-arriendo-uf-ipc-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Verificar si el reajuste del arriendo coincide con lo pactado.\nEditorial promise: Separar UF, IPC y pesos fijos revisando cláusula y período.\nVisual message: El contrato determina qué cálculo corresponde.\nScene: A renter's hand holds a home key while the other follows one highlighted clause on a lease. An unnumbered calendar and a prior payment slip lie beside the contract, allowing the reader to recognize a date-and-clause comparison. No rising staircase inside a house and no landlord demanding cash.\nEssential elements: Cláusula de contrato; Período de calendario; Pago anterior para comparar.\nAvoid these interpretations: Todos los arriendos suben automáticamente; UF e IPC son el mismo mecanismo; El arrendador puede reajustar cuando quiera.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "515e71b8fc5050cfbe3e8e167e7a7ecba5e91f941a64bb135130afbf29d87b1d",
       "source": {
@@ -1663,7 +1665,8 @@
         "reviewedAt": "2026-10-12",
         "reviewedBy": "agent/visual-curation",
         "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
-        "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
+        "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas.",
+        "sourceRereview": "2026-12-13 · Codex · Inspección visual AVIF sobre e77082e1. Contrato de vivienda, llave y calendario sin plazo universal."
       }
     },
     "rentas-mixtas-sueldo-honorarios": {
@@ -2285,6 +2288,173 @@
         "tool": "chatgpt/data-render",
         "audit": "https://chatgpt.com/share/6ad6dee3-71d8-83e9-8bf7-6ec818019014",
         "auditedAt": "2026-10-20"
+      }
+    },
+    {
+      "slug": "deposito-a-plazo-uf-vs-pesos",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar depósitos en UF y pesos para el mismo plazo y necesidad de dinero.\nEditorial promise: Relacionar inflación, tasa, liquidez y vencimiento sin declarar un ganador universal.\nVisual message: Dos alternativas solo se comparan sobre el mismo horizonte.\nScene: Two equally sized deposit certificates sit side by side on a warm tabletop, both aligned with a single shared unnumbered calendar strip. One certificate has a fixed quiet navy band, the other a teal band gently adjusted by a small set of varying counters. Neither is higher, greener, awarded or selected as a winner.\nEssential elements: Dos certificados equivalentes; Mismo horizonte; Distinción fijo y reajustable.\nAvoid these interpretations: UF siempre gana; Más tasa nominal implica más retorno real; Retiro inmediato sin condiciones.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "b8afe6255bde4b16a870ea66c795f4b0baf250857ef9605378bbcbe89f9a98e9",
+      "source": {
+        "path": "scripts/hero-images/sources/deposito-a-plazo-uf-vs-pesos.webp",
+        "hash": "b93b48902c70478843d94dde6a0929a6b57ad21fe276785dd576dd8b491b00d7"
+      },
+      "asset": {
+        "path": "public/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
+        "hash": "6477f85add272b719d1f8df3c57b1c0d8df267a09cc205b0d4979ca707eadef7"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/deposito-a-plazo-uf-vs-pesos-7b7e903cdc79790c.png",
+        "hash": "7b7e903cdc79790c756d97b34fb83e160ba34f5f2fbd1ae197b542f52b51dc7b"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta."
+      }
+    },
+    {
+      "slug": "que-es-el-apv",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar alternativas de ahorro previsional voluntario y sus beneficios tributarios condicionados.\nEditorial promise: Ayudar a entender los regímenes A y B, sus límites y las consecuencias de retirar fondos.\nVisual message: Ahorrar para la jubilación requiere elegir condiciones, no perseguir un premio universal.\nScene: Three-quarter home-table view of a thoughtful adult comparing two equally sized, equally dignified folders, one teal and one navy, both open toward them. A neutral savings envelope sits between the folders in the foreground, linking both choices to the same retirement goal. A hand pauses between the folders rather than selecting a winner. Natural posture, warm daylight and understated facial features.\nEssential elements: Dos alternativas de igual jerarquía; Sobre de ahorro compartido; Gesto de comparación pausada.\nAvoid these interpretations: Un régimen es siempre superior; El ahorro se retira sin condiciones; El APV garantiza crecimiento.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "80e925959dc5190e3a52d9ac899e4c9b0cdb6c71e36461b1f4a302514838175e",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-el-apv.webp",
+        "hash": "c646b23133f1a44293b2767fdc5c35b0c35e1a25fe83b07db133ef1f63ae47b8"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-el-apv.avif",
+        "hash": "183ffb3fc7dfaf8589a18688dd13bb60ef630b73d12468e09b289cccfefe8a2c"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-el-apv-6426f4db509b0b6b.png",
+        "hash": "6426f4db509b0b6b50817a3dbb8169787b75edc117db676a72bddd62904a58ab"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Situación, gesto y elementos esenciales concordantes con brief; sin texto numérico ni promesas de aprobación/rendimiento. Aceptada inspección ampliada; pendiente galería a 300 px."
+      }
+    },
+    {
+      "slug": "que-es-el-ipc-chile-como-se-calcula",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender un índice de precios y por qué difiere de la experiencia personal.\nEditorial promise: Explicar canasta, variaciones y promedios sin convertir el IPC en un precio individual.\nVisual message: Los gastos cotidianos cambian de manera distinta dentro de una canasta.\nScene: An editorial still life of a grocery basket with bread, vegetables and a plain household bottle. Beside it are small transport and home-service cards, with understated unlettered price tags tilted at different heights. No upward arrow dominates; the variety of everyday costs, not a precise graph, is the central idea.\nEssential elements: Canasta cotidiana; Bienes y servicios; Variaciones distintas.\nAvoid these interpretations: Todos los precios suben igual; El IPC mide la inflación personal exacta; El índice siempre aumenta.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "73e83b49343ded719cc1ca13c15e323934195ca9a2a9aacff977a68ca03651ab",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-el-ipc-chile-como-se-calcula.webp",
+        "hash": "e9424d300bb4ffe6229e342fc6133935ba9eb25fa4d5f9b82cddcc46231fc89a"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
+        "hash": "dcaa9f0926fc3a34c7aa70cf1cf7fe6b73043af59b417b51e221e499db449113"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-el-ipc-chile-como-se-calcula-856a6c6204c8082c.png",
+        "hash": "856a6c6204c8082c1de5d85bfb0e3b090315daf2de1429e01c835820d5121853"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Inspección de original: situación pertinente; sin montos, sellos, aprobaciones ni rendimientos garantizados. Revisión final del conjunto pendiente. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
+        "sourceRereview": "Reviewed commits34ce40a6 and c4920bce: added articleLead and corrected AFP transfer timing. No new visual claim or change in scene meaning."
+      }
+    },
+    {
+      "slug": "que-es-la-uf",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comprender por qué un compromiso expresado en UF puede cambiar en pesos con el tiempo.\nEditorial promise: Explicar la UF como unidad reajustable y su relación con la inflación sin tratarla como moneda o inversión.\nVisual message: El contrato puede ser el mismo mientras cambia su equivalencia en pesos.\nScene: A restrained editorial still life: one large stable navy contract sheet folded at its top into a subtle house-roof silhouette rests beside three unnumbered calendar leaves. Beneath each leaf sits ONE flat paper rectangle: first modestly wide, second narrower, third intermediate in width. These three single-layer rectangular paper swatches vary in width, never height, and represent changing peso equivalents while the contract remains unchanged. No coins, no counters, no stacks, no money piles, no circular tokens, no signatures and no seals. The contract has only a few abstract lines and no signature area. Generous warm-paper space and soft overlapping shadows.\nEssential elements: Contrato estable sin firma ni sello; Tres hojas de calendario sin fechas; Tres rectángulos planos de papel de anchos variables, una capa cada uno.\nAvoid these interpretations: La UF es una moneda que se guarda; La UF siempre sube; Todos los arriendos se pactan en UF; Fichas apiladas o monedas sugieren inversión o riqueza; Una firma o sello aparenta validación oficial.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "b5315c6eefe18b2427d54a100db9623463c6be47bf92b4ddfa78d89caa7c4c2b",
+      "source": {
+        "path": "scripts/hero-images/sources/que-es-la-uf.webp",
+        "hash": "2ca3b2a8facb576de71f4716e494cfc19b56fe25a7d366b073cd3e4ab3ecaa27"
+      },
+      "asset": {
+        "path": "public/images/hero/que-es-la-uf.avif",
+        "hash": "dd245073f2bbcff0db1148aa7fcfd07a4515705ebdb23e64c4c8b9cda53f13d5"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5/originals/que-es-la-uf-93a08216bc9791ff.png",
+        "hash": "93a08216bc9791ffdfc84b43c0bd5682c98eb4796fd2dd039be259beb6f91f65"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-09-30",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "note": "Revisada: equivalencia variable sin pilas, monedas, firma ni sello. Contrato estable y tiempo distinguibles. Revisión de cambio editorial: la situación visual sigue vigente; imagen conservada.",
+        "sourceRereview": "Reviewed commits34ce40a6 and c4920bce: added articleLead and corrected AFP transfer timing. No new visual claim or change in scene meaning."
+      }
+    },
+    {
+      "slug": "reajuste-arriendo-uf-ipc-chile",
+      "styleVersion": "monedario-editorial-v5",
+      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Verificar si el reajuste del arriendo coincide con lo pactado.\nEditorial promise: Separar UF, IPC y pesos fijos revisando cláusula y período.\nVisual message: El contrato determina qué cálculo corresponde.\nScene: A renter's hand holds a home key while the other follows one highlighted clause on a lease. An unnumbered calendar and a prior payment slip lie beside the contract, allowing the reader to recognize a date-and-clause comparison. No rising staircase inside a house and no landlord demanding cash.\nEssential elements: Cláusula de contrato; Período de calendario; Pago anterior para comparar.\nAvoid these interpretations: Todos los arriendos suben automáticamente; UF e IPC son el mismo mecanismo; El arrendador puede reajustar cuando quiera.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
+      "promptHash": "515e71b8fc5050cfbe3e8e167e7a7ecba5e91f941a64bb135130afbf29d87b1d",
+      "source": {
+        "path": "scripts/hero-images/sources/reajuste-arriendo-uf-ipc-chile.webp",
+        "hash": "70dfe7171759517c17620bde5adf9e86f6f319e4032fb1822059e20ae65bd93e"
+      },
+      "asset": {
+        "path": "public/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
+        "hash": "4e28d380c820bca4a604a0c61c084f35810e6a2a00b3159104ed3530d91ee699"
+      },
+      "toolOriginal": {
+        "path": "output/hero-images/visual-v5-extension/originals/reajuste-arriendo-uf-ipc-chile-ab1da121988c76c5.png",
+        "hash": "ab1da121988c76c5b5a620f9c729d770912048b0fa20dbfb28e728e73e29ebe0"
+      },
+      "preparation": {
+        "width": 1200,
+        "height": 630,
+        "fit": "cover",
+        "position": "centre",
+        "sourceEncoding": "lossless-webp"
+      },
+      "review": {
+        "status": "accepted",
+        "reviewedAt": "2026-10-12",
+        "reviewedBy": "agent/visual-curation",
+        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     }
   ]

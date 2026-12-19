@@ -435,15 +435,15 @@
         "Retiro inmediato sin condiciones"
       ],
       "alt": "",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Lectura del artículo y contraste del brief visual. Los certificados mantienen igual horizonte y distinta reajustabilidad. Los saldos corregidos no aparecen en la escena. Sin evaluación de cumplimiento YMYL."
       }
     },
     {
@@ -1142,14 +1142,14 @@
         "El APV garantiza crecimiento"
       ],
       "alt": "",
-      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-29",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; visual brief synthesis by prompt-pipeline. This is visual source alignment, not YMYL compliance."
+        "method": "Lectura del artículo y contraste del brief visual. Las dos carpetas siguen mostrando regímenes alternativos sin ganador. La distinción entre planilla y depósito directo no altera esa comparación. Sin evaluación de cumplimiento YMYL."
       }
     },
     {
@@ -1169,15 +1169,15 @@
         "El índice siempre aumenta"
       ],
       "alt": "",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Revisión visual del texto y ejemplos en 6c43aca3. La canasta de gastos diversos representa variaciones distintas y no presupone alzas uniformes. Se conserva la escena. Sin dictamen YMYL."
       }
     },
     {
@@ -1227,14 +1227,14 @@
         "Una firma o sello aparenta validación oficial"
       ],
       "alt": "",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
+      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; initial generated candidate rejected for seal/signature and coin-stack ambiguity; scene revised by agent/source-review. Not YMYL compliance. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Revisión visual del texto y ejemplos en 6c43aca3. Contrato estable y papeles de ancho variable permiten mostrar alza, baja o estabilidad sin insinuar rentabilidad. Se conserva la escena. Sin dictamen YMYL."
       }
     },
     {
@@ -1254,15 +1254,15 @@
         "El arrendador puede reajustar cuando quiera"
       ],
       "alt": "",
-      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-12",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Lectura del artículo y contraste del brief visual. La cláusula y el calendario representan el reajuste ordinario. No sugieren que la UF siempre suba ni que el contrato determine el reajuste por mora. Sin evaluación de cumplimiento YMYL."
       }
     },
     {

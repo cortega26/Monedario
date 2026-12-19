@@ -1,0 +1,10 @@
+{"width":375,"slug":"deposito-a-plazo-uf-vs-pesos","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":375,"slug":"que-es-el-apv","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":375,"slug":"que-es-el-ipc-chile-como-se-calcula","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":375,"slug":"que-es-la-uf","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":375,"slug":"reajuste-arriendo-uf-ipc-chile","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":1366,"slug":"deposito-a-plazo-uf-vs-pesos","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":1366,"slug":"que-es-el-apv","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":1366,"slug":"que-es-el-ipc-chile-como-se-calcula","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":1366,"slug":"que-es-la-uf","overflow":false,"violations":[],"manual":["color-contrast"]}
+{"width":1366,"slug":"reajuste-arriendo-uf-ipc-chile","overflow":false,"violations":[],"manual":["color-contrast"]}

@@ -1,0 +1,202 @@
+
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP, ROUND_HALF_EVEN, ROUND_FLOOR
+import math
+
+getcontext().prec = 60
+RES = {"OK": 0, "DIVERGENT": 0}
+
+def q(x, p, mode=ROUND_HALF_UP):
+    return x.quantize(D(1).scaleb(-p), rounding=mode)
+
+def chk(cid, desc, indep, art, p):
+    v = q(indep, p)
+    st = "OK" if v == D(art) else "DIVERGENT"
+    RES[st] += 1
+    print(f"CHK|{cid}|{desc}|indep={v}|articulo={art}|{st}|raw={q(indep, 12)}")
+
+def info(cid, desc, val):
+    if isinstance(val, D):
+        val = q(val, 8)
+    print(f"EDGE|{cid}|{desc}|{val}")
+
+# ============ 1. deposito-a-plazo-uf-vs-pesos (vectores 6-11) ============
+C = D(1000000)
+f = D(180) / D(365)
+P = lambda r, ff=f: C * (1 + r * ff)
+U = lambda rr, g, ff=f: C * (1 + rr * ff) * (1 + g * ff)
+R = lambda s, infl, ff=f: (s / C / (1 + infl * ff) - 1) * 100
+r8, r2, i4 = D("0.08"), D("0.02"), D("0.04")
+
+chk("DAP-6", "pesos 8% simple 180/365", P(r8), "1039452", 0)
+chk("DAP-7", "UF esc1 (2% + reajuste 4%)", U(r2, i4), "1029784", 0)
+chk("DAP-8", "UF esc2 (2% + reajuste 8%)", U(r2, r8), "1049704", 0)
+chk("DAP-9", "pesos real % esc1", R(P(r8), i4), "1.93", 2)
+z = R(P(r8), r8)
+chk("DAP-10", "pesos real % esc2", z, "0", 2)
+info("DAP-10x", "real esc2 exactamente cero (==0)", z == 0)
+chk("DAP-11a", "UF real % esc1", R(U(r2, i4), i4), "0.99", 2)
+chk("DAP-11b", "UF real % esc2", R(U(r2, r8), r8), "0.99", 2)
+
+for nm, x in (("6", P(r8)), ("7", U(r2, i4)), ("8", U(r2, r8))):
+    fr = x - x.to_integral_value(rounding=ROUND_FLOOR)
+    info("DAP-frac" + nm, "fraccion; dist a .5 = " + str(q(abs(fr - D("0.5")), 6)), q(fr, 6))
+    info("DAP-modes" + nm, "HALF_UP/HALF_EVEN/FLOOR",
+         (q(x, 0), q(x, 0, ROUND_HALF_EVEN), q(x, 0, ROUND_FLOOR)))
+for p in (2, 4):
+    fr_ = q(f, p)
+    info("DAP-ratePre" + str(p), "f redondeado a %d dec: pesos/UF1/UF2" % p,
+         (q(P(r8, fr_), 0), q(U(r2, i4, fr_), 0), q(U(r2, r8, fr_), 0)))
+for b in (360, 365, 366):
+    fb = D(180) / D(b)
+    info("DAP-base" + str(b), "pesos/UF1/UF2 con base %d" % b,
+         (q(P(r8, fb), 0), q(U(r2, i4, fb), 0), q(U(r2, r8, fb), 0)))
+for d in (7, 89, 90, 91, 180, 365, 366):
+    fd = D(d) / D(365)
+    info("DAP-plazo" + str(d), "f / pesos / UF1 (UF exige >=90)", (q(fd, 8), q(P(r8, fd), 0), q(U(r2, i4, fd), 0)))
+for infl in ("-0.01", "0", "0.04", "0.08", "0.10"):
+    iv = D(infl)
+    info("DAP-signo" + infl, "real%% pesos / real%% UF (reajuste=infl)", (q(R(P(r8), iv), 4), q(R(U(r2, iv), iv), 4)))
+g_lt = (1 / (1 + r2 * f) - 1) / f
+info("DAP-UFnom<cap", "reajuste anual simple bajo el cual UF nominal < capital", g_lt)
+info("DAP-UFneg", "UF con reajuste -3%: saldo", q(U(r2, D("-0.03")), 2))
+g_be = ((1 + r8 * f) / (1 + r2 * f) - 1) / f
+info("DAP-breakeven", "reajuste anual simple donde UF==pesos", g_be)
+info("DAP-breakeven-chk", "U(g_be)-P", U(r2, g_be) - P(r8))
+info("DAP-compuesto", "(1+8%)^f-1 vs 8%*f", ((1 + r8) ** f - 1, r8 * f))
+
+# ============ 2. que-es-el-apv ============
+K = D("0.15")
+def bonoA(ap, cot):
+    return min(K * min(ap, 10 * cot), D(6))
+def rest(ret, saldo):
+    return min(K * ret, saldo)
+
+chk("APV-9", "bono A 40 UTM elegibles", bonoA(D(40), D(100)), "6", 4)
+for ap, cot in (("39.99", "100"), ("40", "100"), ("40.01", "100"), ("80", "100"),
+                ("40", "3"), ("40", "4"), ("40", "3.9999"), ("40", "0"), ("0", "100")):
+    info("APV-bonoA", "aporte=%s UTM, cotiz=%s UTM" % (ap, cot), bonoA(D(ap), D(cot)))
+for ret, sal in (("1000000", "100000"), ("1000000", "150000"), ("1000000", "999999"), ("0", "5"), ("100", "0")):
+    info("APV-10", "restitucion retiro=%s saldo=%s" % (ret, sal), rest(D(ret), D(sal)))
+
+# PARAMETRO_NO_VERIFICADO: umbrales 13,5/30/50 UTM no estan en el paquete; 70 y 90 si (claim 18)
+TR = [(D(0), D(0)), (D("13.5"), D("0.04")), (D(30), D("0.08")), (D(50), D("0.135")), (D(70), D("0.23"))]
+TOP = D(90)
+def tax(b):
+    if b > TOP:
+        raise ValueError("fuera del paquete")
+    t = D(0)
+    for i, (lo, rt) in enumerate(TR):
+        hi = TR[i + 1][0] if i + 1 < len(TR) else TOP
+        if b > lo:
+            t += (min(b, hi) - lo) * rt
+    return t
+def benB(base, ap):
+    return tax(base) - tax(max(base - ap, D(0)))
+
+for base, ap in (("75", "5"), ("75", "10"), ("75", "20"), ("75", "30"), ("70", "1"),
+                 ("70.01", "0.01"), ("90", "10"), ("60", "10")):
+    b, a = D(base), D(ap)
+    rate = benB(b, a) / a
+    info("APV-mixB", "base=%s aporte=%s tasa efectiva B (%% vs 15)" % (base, ap),
+         (q(rate * 100, 4), "B>A" if rate > K else ("empate" if rate == K else "A>B")))
+bA = bonoA(D(60), D(100)); bB = benB(D(80), D(60)); bM = bonoA(D(40), D(100)) + benB(D(80), D(20))
+info("APV-mixta", "base80 aporte60: A puro / B puro / mixta(40A+20B)", (bA, bB, bM))
+info("APV-19", "marginal 15% empata A y B (incentivo inicial)", (K * 1, D("0.15")))
+
+uf0 = D("40000")
+for gm in (D("0.005"), D("0"), D("-0.005")):
+    ufs = [uf0 * (1 + gm) ** k for k in range(1, 13)]
+    used = sum(50 * u for u in ufs)
+    cap = 600 * ufs[-1]
+    info("APV-cap600", "g=%s: planilla$/cap$/resto$/resto UF dic" % gm,
+         (q(used, 2), q(cap, 2), q(cap - used, 2), q((cap - used) / ufs[-1], 4)))
+info("APV-directo", "10.000.000 a UF 39.800 vs UF 41.000 (UF equivalentes)",
+     (q(D(10000000) / D(39800), 6), q(D(10000000) / D(41000), 6)))
+
+# ============ 3. que-es-el-ipc-chile-como-se-calcula ============
+w = [D("19.8"), D("11.5"), D("12.3"), D("9.1"), D("5.9"), D("41.4")]
+c = [D("0.8"), D("0.3"), D("-0.5"), D("2.0"), D("0.2"), D("0.1")]
+ct = [wi / 100 * ci for wi, ci in zip(w, c)]
+chk("IPC-8", "suma ponderaciones", sum(w), "100.0", 1)
+chk("IPC-9", "contribucion alimentos pp", ct[0], "0.1584", 4)
+chk("IPC-10", "total ficticio", sum(ct), "0.3666", 4)
+chk("IPC-10r", "total a un decimal", sum(ct), "0.4", 1)
+chk("IPC-11", "variacion 12m simulada %", (D(105) / D(100) - 1) * 100, "5", 2)
+chk("IPC-12", "acumulada simulada %", (D(105) / D(102) - 1) * 100, "2.94", 2)
+chk("IPC-13", "dos meses 0,4% y 0,2% %", (D("1.004") * D("1.002") - 1) * 100, "0.6008", 4)
+info("IPC-suma", "0,4+0,2 (suma errada) vs compuesto", (D("0.6"), (D("1.004") * D("1.002") - 1) * 100))
+info("IPC-neg", "-0,4% y +0,2% compuesto vs suma -0,2", (D("0.996") * D("1.002") - 1) * 100)
+info("IPC-12m", "12 meses de 0,4%: compuesto vs 4,8", ((D("1.004") ** 12 - 1) * 100, D("4.8")))
+info("IPC-contribs2dec", "suma contribuciones redondeadas a 2 dec", sum(q(x, 2) for x in ct))
+rel = [D("1.10"), D(1), D(1), D(1), D(1), D(1)]
+num = sum(wi * ri * ci for wi, ri, ci in zip(w, rel, c)) / 100
+den = sum(wi * ri for wi, ri in zip(w, rel)) / 100
+info("IPC-pesosDrift", "ponderacion base con alimentos +10% acumulado: var mensual %", num / den)
+info("IPC-diciembre", "dic: 12m == acumulado (100->104,5)", ((D("104.5") / D(100) - 1) * 100, (D("104.5") / D(100) - 1) * 100))
+info("IPC-17", "cuota fija UF: 12 UF a 40000 vs 40200", (12 * D(40000), 12 * D(40200)))
+
+# ============ 4. que-es-la-uf ============
+def dim(y, m):
+    if m == 2:
+        return 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28
+    return 30 if m in (4, 6, 9, 11) else 31
+def pdays(y, m):  # IPC del mes m rige del 10/(m+1) al 9/(m+2) inclusive
+    y1, m1 = (y, m + 1) if m < 12 else (y + 1, 1)
+    return (dim(y1, m1) - 10 + 1) + 9
+for y, m in ((2027, 1), (2028, 1), (2026, 12), (2026, 2), (2026, 6), (2026, 7)):
+    info("UF-9", "dias del periodo para IPC %d-%02d" % (y, m), pdays(y, m))
+
+v = D("0.005")
+fac = (1 + v) ** (D(1) / D(30))
+chk("UF-8", "factor^30 == 1,005", fac ** 30, "1.005", 20)
+info("UF-8f", "factor diario 30d", fac)
+info("UF-8x", "contraste float exp(log1p/30) vs Decimal", math.isclose(float(fac), math.exp(math.log1p(0.005) / 30), rel_tol=1e-12))
+for vv in ("0.005", "0", "-0.005"):
+    fv = (1 + D(vv)) ** (D(1) / D(30))
+    info("UF-10", "signo factor v=%s" % vv, "sube" if fv > 1 else ("igual" if fv == 1 else "baja"))
+for n in (28, 29, 30, 31):
+    info("UF-8n", "factor^%d con raiz de 30 (desajuste si periodo!=30)" % n, fac ** n)
+
+chk("UF-14", "12 x 35000", 12 * D(35000), "420000", 0)
+chk("UF-15", "12 x 40000", 12 * D(40000), "480000", 0)
+chk("UF-16", "12 x 41000", 12 * D(41000), "492000", 0)
+ub = D("40844.79")
+chk("UF-17", "12 x 40844,79", 12 * ub, "490137.48", 2)
+chk("UF-18", "UF x 1,005", ub * D("1.005"), "41049.01395", 5)
+chk("UF-19a", "cuota ajustada", ub * D("1.005") * 12, "492588.1674", 4)
+chk("UF-19b", "cuota ajustada a centavos", ub * D("1.005") * 12, "492588.17", 2)
+chk("UF-20a", "diferencia", 12 * ub * D("0.005"), "2450.6874", 4)
+chk("UF-20b", "diferencia a centavos", 12 * ub * D("0.005"), "2450.69", 2)
+chk("UF-20c", "492588.17 - 490137.48", D("492588.17") - D("490137.48"), "2450.69", 2)
+chk("UF-21", "1.000.000 / 40844,79", D(1000000) / ub, "24.48", 2)
+chk("UF-22", "15 x 40844,79", 15 * ub, "612671.85", 2)
+ur = q(ub * D("1.005"), 2)
+info("UF-pubUF2dec", "UF publicada 2 dec: UF / cuota / diferencia vs base", (ur, q(12 * ur, 2), q(12 * ur - 12 * ub, 2)))
+info("UF-halfEven", "41049.01395 HALF_EVEN a 2 dec", q(ub * D("1.005"), 2, ROUND_HALF_EVEN))
+info("UF-21rt", "ida y vuelta 24,48 UF x UF", q(D("24.48") * ub, 2))
+for nm, vv in (("necesario(<0,01)", D("0.01")), ("garantizado(<0,005)", D("0.005"))):
+    thr = ((1 + vv / ub) ** 31 - 1) * 100
+    info("UF-13", "umbral %% IPC para incremento diario %s, periodo 31d" % nm, thr)
+info("UF-13b", "incremento diario con IPC 0,1%/31d", ub * ((D("1.001")) ** (D(1) / D(31)) - 1))
+
+# ============ 5. reajuste-arriendo-uf-ipc-chile ============
+chk("ARR-9", "12 x 38500", 12 * D(38500), "462000", 0)
+chk("ARR-10", "12 x 40425", 12 * D(40425), "485100", 0)
+chk("ARR-10b", "38500 x 1,05", D(38500) * D("1.05"), "40425", 0)
+chk("ARR-11", "diferencia", 12 * D(40425) - 12 * D(38500), "23100", 0)
+chk("ARR-12", "480000 x 5,8%", D(480000) * D("0.058"), "27840", 0)
+chk("ARR-13", "480000 + 27840", D(480000) + D(480000) * D("0.058"), "507840", 0)
+info("ARR-neg", "IPC -1%: nuevo canon", D(480000) * D("0.99"))
+info("ARR-fecha", "12 UF: dia 1 vs dia 24 (0,5%/30d)",
+     (q(12 * uf0 * fac ** 0, 2), q(12 * uf0 * fac ** 24, 2), q(12 * uf0 * (fac ** 24 - 1), 2)))
+mr = [D(x) for x in "0.4 0.3 0.5 0.2 0.1 0.6 0.3 0.4 0.2 0.5 0.3 0.4 0.6 0.5 0.4 0.3 0.2 0.1 0.3 0.4 0.5 0.2 0.3 0.4".split()]
+def comp(xs):
+    r = D(1)
+    for x in xs:
+        r *= 1 + x / 100
+    return (r - 1) * 100
+info("ARR-ventana", "ene-dic / jul-jun compuesto vs suma ene-dic", (comp(mr[0:12]), comp(mr[6:18]), sum(mr[0:12])))
+info("ARR-5,75", "indice 105,75 -> 5,75% redondeado a 1 dec (HALF_UP): canon exacto vs con 5,8%",
+     (D(480000) * D("1.0575"), D(480000) * (1 + q(D("5.75"), 1) / 100)))
+
+print("RESUMEN|OK=%d|DIVERGENT=%d" % (RES["OK"], RES["DIVERGENT"]))

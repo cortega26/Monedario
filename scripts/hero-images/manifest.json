@@ -525,7 +525,7 @@
     },
     {
       "slug": "deposito-a-plazo-uf-vs-pesos",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "7c20b4ea9dff9096423e5f3fb63d75dd476437d308c10566caa3d425b05a78bc",
       "title": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
       "tags": [
         "deposito-a-plazo",
@@ -537,9 +537,9 @@
       "cluster": "ahorro-e-inversion",
       "sourcePath": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
       "heroImage": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
-      "summary": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. Información...",
+      "summary": "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con...",
       "leadParagraphs": [
-        "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.",
+        "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
         "Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/)."
       ],
@@ -553,8 +553,8 @@
         "Errores frecuentes",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La diferencia estructural es simple: - **DAP en pesos:** el retorno nominal queda definido al pactar. Lo que ves es lo que recibes, sin sorpresas ni cálculos intermedios. - **DAP en UF:** el retorno se compone",
-      "wordCount": 1112,
+      "bodyExcerpt": "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La diferencia estructural es simple: - **DAP en pesos:** si la tasa es fija, puedes calcular el monto bruto al vencimiento desde el inicio. - **DAP en UF:** el retorno se compone",
+      "wordCount": 1154,
       "sourceFile": "deposito-a-plazo-uf-vs-pesos.md"
     },
     {
@@ -1377,7 +1377,7 @@
     },
     {
       "slug": "que-es-el-apv",
-      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "sourceContentHash": "adb0e9796147c1450f08afa94ca1f04225b76e083faa1c03e6a8654975901c4f",
       "title": "APV en Chile: beneficio tributario, regímenes A y B, y cuándo conviene",
       "tags": [
         "apv",
@@ -1405,13 +1405,13 @@
         "Régimen B: rebaja de base imponible hoy",
         "¿Cuándo suele ganar el Régimen B?"
       ],
-      "bodyExcerpt": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obligatoria. En esta guía te explicamos qué es el APV, cómo funciona el beneficio real y qué mirar para escoger entre Régimen A, Régimen B o una combinación. Si tu duda principal es AFP obligatoria, fondos o traspasos dentro del sistema previsional, cambia de tema. Si el foco es liquidez versus beneficio tributario, compara después con una alternativa previsional más flexible. > **En resumen:** Si tu tasa marginal efectiva supera el 15%, Régimen B (rebaja de base imponible) suele ser más beneficioso. Si no la supera, Régimen A (bonificación estatal del 15%) es la opción general. Tope combinado A+B: 50 UF mensuales (600 UF anuales). ## Tabla de contenidos ## Respuesta rápida: cuándo suele convenir A, B o mixta **Respuesta rápida (regla general):** no uses bandas fijas de sueldo bruto como regla central. Si el peso que quieres ahorrar cae en una **tasa marginal efectiva de 15% o menos** en tu renta líquida impon",
-      "wordCount": 1613,
+      "bodyExcerpt": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obligatoria. En esta guía te explicamos qué es el APV, cómo funciona el beneficio real y qué mirar para escoger entre Régimen A, Régimen B o una combinación. Si tu duda principal es AFP obligatoria, fondos o traspasos dentro del sistema previsional, cambia de tema. Si el foco es liquidez versus beneficio tributario, compara después con una alternativa previsional más flexible. > **En resumen:** Compara el bono del A con la rebaja de impuesto del B por cada tramo de tu aporte. El límite conjunto es 600 UF al año. Las 50 UF mensuales limitan la rebaja por planilla, no todos los depósitos. ## Tabla de contenidos ## Respuesta rápida: cuándo suele convenir A, B o mixta **Respuesta rápida (regla general):** no uses bandas fijas de sueldo bruto como regla central. Si el peso que quieres ahorrar cae en una **tasa marginal efectiva de 15% o menos** en tu renta líquida imponible mensual, el **Régimen A** suele ser más c",
+      "wordCount": 1718,
       "sourceFile": "que-es-el-apv.mdx"
     },
     {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "sourceContentHash": "49c6f82a6238cd5d1bd63b0623c91fd5b6adfe4d571afa63bc1bdf2ca9d600bf",
       "title": "Qué es el IPC en Chile: cómo se calcula y por qué afecta tu bolsillo",
       "tags": [
         "ipc",
@@ -1437,11 +1437,11 @@
         "Por qué el IPC puede bajar pero igual sentirlo más caro",
         "Qué ajusta el IPC en tu vida cotidiana",
         "Arriendos",
-        "Sueldo mínimo",
+        "Sueldo y poder de compra",
         "Deudas y obligaciones en UF"
       ],
-      "bodyExcerpt": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. No mide el precio de todo lo que existe — mide la variación de lo que compra una familia \"tipo\" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio. Lo calcula y publica e",
-      "wordCount": 1086,
+      "bodyExcerpt": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. No mide el precio de todo lo que existe — mide la variación de lo que compra una familia \"tipo\" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio. Lo calcula y publica c",
+      "wordCount": 1025,
       "sourceFile": "que-es-el-ipc-chile-como-se-calcula.md"
     },
     {
@@ -1480,8 +1480,8 @@
     },
     {
       "slug": "que-es-la-uf",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
-      "title": "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+      "sourceContentHash": "5f0ef49661527cf00d5d2964cf1be873ac7aa01c67326814a1eadbb9db92af56",
+      "title": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
       "tags": [
         "uf",
         "inflacion",
@@ -1493,29 +1493,29 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/que-es-la-uf.md",
       "heroImage": "/images/hero/que-es-la-uf.avif",
-      "summary": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajuste...",
+      "summary": "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . Tabla de co...",
       "leadParagraphs": [
-        "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
-        "La **Unidad de Fomento (UF)** es una unidad de medida del valor del dinero que se ajusta automáticamente con la inflación. No es un tipo de cambio, no es una moneda y no la emite ningún banco privado — la calcula y publica el **Banco Central de Chile** todos los días.",
-        "La idea detrás de la UF es simple: si precias algo en pesos y hay inflación, ese precio pierde valor real con el tiempo. Pero si lo precias en UF, el valor se mantiene constante en términos de poder adquisitivo, porque la UF sube exactamente lo mismo que sube el costo de vida."
+        "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
+        "La **Unidad de Fomento (UF)** es una unidad de cuenta reajustable. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.",
+        "El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo."
       ],
       "headings": [
         "Tabla de contenidos",
         "Qué es la UF",
         "Cuánto vale la UF hoy",
-        "Por qué la UF sube (casi) todos los días",
+        "Cómo se reajusta la UF",
         "El desfase que confunde a todos",
         "¿Puede la UF bajar?",
         "Cómo te afecta la UF en la vida cotidiana",
         "Arriendo en UF"
       ],
-      "bodyExcerpt": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es una unidad de medida del valor del dinero que se ajusta automáticamente con la inflación. No es un tipo de cambio, no es una moneda y no la emite ningún banco privado — la calcula y publica el **Banco Central de Chile** todos los días. La idea detrás de la UF es simple: si precias algo en pesos y hay inflación, ese precio pierde valor real con el tiempo. Pero si lo precias en UF, el valor se mantiene constante en términos de poder adquisitivo, porque la UF sube exactamente lo mismo que sube el costo de vida. Por eso se usa en contratos de arriendo, créditos hipotecarios, deudas de largo plazo, multas y cualquier obligación donde ambas partes quieren protegerse de la inflación. --- ## Cuánto vale la UF hoy",
-      "wordCount": 1591,
+      "bodyExcerpt": "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es una unidad de cuenta reajustable. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC. El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo. > **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos. --- ## Cuánto vale la UF hoy Para consultar la UF de una fecha, revisa los indicadores diarios del Banco Central. → El . --- ## Cómo se reajusta la UF La UF no sube de forma arbitraria. Sigue una regla fija, basada en el **IPC (Índice de Precios al Consumidor)** que mide el INE cada mes. El mecanismo funciona así: 1. El INE informa cuánto variaron los precios en promedio a más tardar el día 8 del mes siguiente. 2. El Banco Central calcula un factor diario mediante la media geométrica. Si hay 30 días de reajuste y la variación fue 0,5%,",
+      "wordCount": 1120,
       "sourceFile": "que-es-la-uf.md"
     },
     {
       "slug": "reajuste-arriendo-uf-ipc-chile",
-      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "sourceContentHash": "fe1f083d423310b8cd91b3e93f170912a0cf6d5c5f0b1d29be308ddcaa1be5dd",
       "title": "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC",
       "tags": [
         "arriendos",
@@ -1528,9 +1528,9 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
       "heroImage": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
-      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. Información vigente al 2026 08 03. Ante cambios norma...",
+      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora. Información vigente al 2026...",
       "leadParagraphs": [
-        "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato.",
+        "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora.",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
         "En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto."
       ],
@@ -1544,8 +1544,8 @@
         "Cómo estimar el nuevo monto",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referencia vigente: - Si tu contrato está en **UF**, confirma el valor del día en el . - Si tu contrato reajusta por **IPC**",
-      "wordCount": 1337,
+      "bodyExcerpt": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referencia vigente: - Si tu contrato está en **UF**, confirma el valor del día en el . - Si tu cont",
+      "wordCount": 1320,
       "sourceFile": "reajuste-arriendo-uf-ipc-chile.md"
     },
     {

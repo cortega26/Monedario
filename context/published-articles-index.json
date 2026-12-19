@@ -266,7 +266,7 @@
       ],
       "sourcePath": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
       "heroImage": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
-      "summary": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. Información...",
+      "summary": "Una oferta en pesos puede mostrar una tasa más alta que otra en UF. La segunda incluye además el reajuste de la UF. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con...",
       "updatedDate": "2026-03-30T00:00:00Z"
     },
     {
@@ -717,7 +717,7 @@
     },
     {
       "slug": "que-es-la-uf",
-      "title": "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+      "title": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
       "category": "general",
       "cluster": "uf-costo-de-vida",
       "tags": [
@@ -729,7 +729,7 @@
       ],
       "sourcePath": "src/data/blog/que-es-la-uf.md",
       "heroImage": "/images/hero/que-es-la-uf.avif",
-      "summary": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajuste...",
+      "summary": "¿Cómo puede cambiar tu pago en pesos si el contrato sigue diciendo 12 UF? Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . Tabla de co...",
       "updatedDate": "2026-08-03T00:00:00Z"
     },
     {
@@ -746,7 +746,7 @@
       ],
       "sourcePath": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
       "heroImage": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
-      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. Información vigente al 2026 08 03. Ante cambios norma...",
+      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y el primer paso es leer la cláusula y distinguir el cobro ordinario de una deuda en mora. Información vigente al 2026...",
       "updatedDate": "2026-08-03T00:00:00Z"
     },
     {
