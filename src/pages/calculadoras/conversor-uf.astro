@@ -42,6 +42,12 @@ const ufDisplay = economicParameters.uf.toLocaleString("es-CL", {
   maximumFractionDigits: 2,
 });
 const ufDateDisplay = formatEconomicDate(ufLastUpdated);
+const ufShortDate = new Intl.DateTimeFormat("es-CL", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${ufLastUpdated}T00:00:00.000Z`));
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "conversor-uf"
 );
@@ -70,7 +76,7 @@ const calculatorNextStepItems = [
 // fechadas; la página se regenera cuando el snapshot se actualiza.
 const ufToClp = (ufAmount: number) =>
   "$" + Math.round(ufAmount * economicParameters.uf).toLocaleString("es-CL");
-const ufTitle = `Valor UF hoy: $${ufDisplay} — Convertir UF a pesos | Monedario`;
+const ufTitle = `Valor UF hoy: $${ufDisplay} (${ufShortDate}) — Convertir UF a pesos`;
 const ufDescription = `Valor UF hoy: $${ufDisplay} (${ufDateDisplay}). Convierte 1, 10, 50, 100, 500 o 1.000 UF a pesos al valor oficial del Banco Central, con tabla.`;
 const ufRefs = [
   { label: "1 UF", uf: 1 },
