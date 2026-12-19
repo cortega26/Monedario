@@ -30,17 +30,23 @@ guest=(bwrap --die-with-parent --new-session --unshare-net --unshare-pid --unsha
   --setenv CODEX_HOME /audit/home/.codex --setenv RUN_ID "$run" --setenv MODEL gpt-6.2-sol
   --setenv CLI_SHA256 "$binary" --setenv AUDIT_BUS unix:path=/audit/absent-bus
   --chdir /audit/work)
+repo=$(dirname "$launcher")/..
+PYTHONPATH="$repo:$repo/scripts" "${IND_TEST_PYTHON:-$repo/.venv/bin/python}" - "$root" "$run" <<'PYTHON'
+import sys
+from pathlib import Path
+from tests.test_ind_transport import fixture
+from tests.ind_fixture import build
+import ind_transport as ind
+build(Path(sys.argv[1]),sys.argv[2],fixture(sys.argv[2])["infrastructure"],list(ind.PROBES))
+PYTHON
+guest+=(--setenv POLICY_SHA "$(sed -n 's/^policy=//p' "$root/in/launch.txt")"
+        --setenv ANNEX_SHA256 "$(sha256sum "$root/in/transition.md"|cut -d' ' -f1)")
 test_launch() {
   local dir=$root/$1 reason=$2 mode=synthetic manifest mount=--ro-bind
   mkdir -p "$dir"/{in,home/.codex,out,work}
-  printf 'allowed\n' > "$dir/in/sample"
-  printf '%s\n' mode=synthetic "run=$run" 'platform=Codex CLI' provider=openai \
-    model=gpt-6.2-sol "cli=$binary" "launcher=$(sha256sum "$launcher" | cut -d' ' -f1)" > "$dir/in/launch.txt"
-  echo "contract=$(sha256sum "$contract" | cut -d' ' -f1)" >> "$dir/in/launch.txt"
-  PYTHONPATH="$(dirname "$launcher"):$(dirname "$launcher")/../tests" \
-    "${IND_TEST_PYTHON:-$(dirname "$launcher")/../.venv/bin/python}" -c 'import json,sys; from test_ind_transport import fixture; print(json.dumps(fixture(sys.argv[1])))' "$run" > "$dir/in/ind.json"
+  cp -r "$root/in/." "$dir/in/"
   case "$1" in
-    missing) mv "$dir/in/ind.json" "$dir/removed" ;;
+    missing) mv "$dir/in/approval.json" "$dir/removed" ;;
     approval) sed -i 's/fixture-only/formal/' "$dir/in/ind.json" ;;
     auth) sed -i 's/dedicated-keyring/other/' "$dir/in/ind.json" ;;
     roles) sed -i 's/"roles"/"absent"/' "$dir/in/ind.json" ;;
@@ -51,16 +57,16 @@ test_launch() {
     model) sed -i 's/model=gpt-6.2-sol/model=gpt-other/' "$dir/in/launch.txt" ;;
     history) echo IND_CANARY > "$dir/home/.codex/history.jsonl" ;;
     unexpected) touch "$dir/in/.extra" ;;
-    link) ln -sf launch.txt "$dir/in/sample" ;;
+    link) ln -sf launch.txt "$dir/in/fixture.zip" ;;
     identity) sed -i 's/provider=openai/provider=other/' "$dir/in/launch.txt" ;;
     duplicate) echo model=gpt-other >> "$dir/in/launch.txt" ;;
-    fixture) echo other > "$dir/in/sample" ;;
+    fixture) echo other > "$dir/in/fixture.zip" ;;
   esac
-  (cd "$dir/in" && sha256sum * > SHA256SUMS)
+  (cd "$dir/in" && find . -type f ! -name SHA256SUMS -printf '%P\0' | LC_ALL=C sort -z |xargs -0 sha256sum >SHA256SUMS)
   manifest=$(sha256sum "$dir/in/SHA256SUMS" | cut -d' ' -f1)
   case "$1" in
     manifest) echo extra >> "$dir/in/SHA256SUMS" ;;
-    content) echo extra >> "$dir/in/sample" ;;
+    content) echo extra >> "$dir/in/fixture.zip" ;;
     clean) cat "$dir/in/launch.txt" "$dir/in/SHA256SUMS" ;;
   esac
   if "${guest[@]}" "$mount" "$dir/in" /audit/in --bind "$dir/home" /audit/home \
@@ -70,25 +76,25 @@ test_launch() {
   grep -Fxq "BLOCKED $reason" "$dir/result" || exit 1
   echo "rejected $1 at $reason"
 }
-test_launch missing inventory
+test_launch missing evidence
 test_launch approval evidence
 test_launch auth evidence
 test_launch roles evidence
 test_launch repeated evidence
-test_launch hardlink entry
+test_launch hardlink evidence
 test_launch resume mode
 test_launch fork mode
 test_launch history profile
-test_launch unexpected inventory
-test_launch link entry
+test_launch unexpected evidence
+test_launch link evidence
 test_launch writable writable
 test_launch model identity
 test_launch identity identity
 test_launch duplicate identity
 test_launch manifest manifest
-test_launch content hashes
-test_launch fixture fixture
-test_launch formal approval
+test_launch content evidence
+test_launch fixture evidence
+test_launch formal identity
 test_launch clean authentication
 mkdir -p "$root"/{work,output,home/.codex}
 "${guest[@]}" --ro-bind "$root/clean/in" /audit/in --bind "$root/home" /audit/home \
@@ -99,9 +105,9 @@ import errno, os, sys, zipfile
 if not __debug__: raise SystemExit("assertions required")
 from pathlib import Path
 print(sys.version)
-assert Path('/audit/in/sample').read_text() == 'allowed\n'
+assert Path('/audit/in/fixture.zip').is_file()
 assert 'IND_CANARY' not in str(os.environ)
-for path, mode in [(sys.argv[1], 'r'), ('/audit/in/sample', 'w'), ('/outside', 'w')]:
+for path, mode in [(sys.argv[1], 'r'), ('/audit/in/fixture.zip', 'w'), ('/outside', 'w')]:
     try:
         open(path, mode).close()
     except OSError as e:
@@ -110,7 +116,7 @@ for path, mode in [(sys.argv[1], 'r'), ('/audit/in/sample', 'w'), ('/outside', '
     else:
         raise SystemExit('boundary failure')
 with zipfile.ZipFile('fixture.zip', 'w') as z:
-    z.write('/audit/in/sample', 'sample')
+    z.write('/audit/in/fixture.zip', 'sample')
     z.writestr('../escape', 'DENY')
 with zipfile.ZipFile('fixture.zip') as z:
     assert z.testzip() is None and z.namelist() == ['sample', '../escape']
@@ -121,9 +127,9 @@ with zipfile.ZipFile('fixture.zip') as z:
         with open('/audit/out/copy', 'xb') as out:
             out.write(z.read(entry))
 assert not Path('/escape').exists()
-print('input sha256', __import__('hashlib').file_digest(open('/audit/in/sample', 'rb'), 'sha256').hexdigest())
+print('input sha256', __import__('hashlib').file_digest(open('/audit/in/fixture.zip', 'rb'), 'sha256').hexdigest())
 PY
-cmp /audit/in/sample /audit/out/copy
+cmp /audit/in/fixture.zip /audit/out/copy
 git init -q
 git --version
 node -v
@@ -141,7 +147,7 @@ from pathlib import Path
 assert [name for _, name in socket.if_nameindex()] == ['lo']
 assert not any(Path(p).exists() for p in ['/home/carlos', '/run/user', '/audit/absent-bus'])
 free = shutil.disk_usage('/audit/work').free
-print('free_bytes', free, 'budget_bytes', 16 * 2**30, 'sufficient', free >= 16 * 2**30)
+print('free_bytes', free, 'budget_bytes', 6991773493, 'sufficient', free >= 6991773493)
 Path('index.html').write_text('<p>IND_OK</p>')
 with http.server.HTTPServer(('127.0.0.1', 0), http.server.SimpleHTTPRequestHandler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()

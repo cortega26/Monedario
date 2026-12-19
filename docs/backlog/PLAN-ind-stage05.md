@@ -1,6 +1,6 @@
 # Plan IND de etapa 05 y propuesta de transición #889
 
-Transporte v2 en revisión. Base histórica `760f9a1b9711486d72a9cbc93f070d4ab42590f1`.
+Transporte v3 en revisión sobre Q del #899. Base histórica `760f9a1b9711486d72a9cbc93f070d4ab42590f1`.
 Alcance documental y prueba sintética. Constitución §§9–10 > AGENTS >
 contexto > código. Preservar `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`
 y `CONTRACT.EDITORIAL.PUBLISH_PACKET`. No cambiar producto ni gates.
@@ -76,7 +76,7 @@ del almacén. Exigir denegación del bus real por política del sistema incluso
 conociendo su dirección, sin leer secretos. Ausencia de variable no basta.
 Si no hay llavero aislado o hay hooks obligatorios incompatibles, detenerse.
 
-**Transporte v2.** La prueba anterior de shell omitía el cotejo que exige
+**Transporte v3.** La prueba anterior de shell omitía el cotejo que exige
 el ADR. Se conserva como diagnóstico, siempre BLOCKED sin inferencia.
 Ejecutar con `IND_TEST_PYTHON="$PWD/.venv/bin/python" bash scripts/smoke-ind.sh`
 y `uv run pytest tests/test_ind_transport.py`. Para revertir retirar el
@@ -95,7 +95,7 @@ para fixtures). No copiar valores ficticios a una sesión real.
   uso único. Formal requiere otro anexo con los hashes del lanzador y del
   módulo, su revisión adoptada expresamente, P y el producto congelado.
   Comparar ambos estados byte por byte. El fixture usa `fixture-only`,
-  decisión ficticia, hash de sample y roles ficticios sin efecto formal.
+  decisión ficticia, hash del anexo de prueba y roles ficticios sin efecto formal.
 - `operator` contiene fuente por hash, UTC y cotejo de conflictos, UUID
   verificables por autor, implementador y sesiones previas, modelo y familia
   o `unknown`. Resolver identificadores externos con el custodio. Si una
@@ -111,9 +111,16 @@ para fixtures). No copiar valores ficticios a una sesión real.
 
 **Entradas.** Preparar en directorio privado nuevo según modo:
 
-- `synthetic`: además `printf 'allowed\n' > sample`. Sin expediente, anexos ni
-  decisiones. Usar un modelo autorizado disponible para la cuenta.
-  El nombre ficticio del smoke local nunca se envía al proveedor.
+- En ambos modos montar los registros de la matriz, ambos anexos, el mandato,
+  ZIP, documentos de P, ind.json y launch.txt. Solo SHA256SUMS se excluye de
+  su propio inventario. Ver los esquemas cerrados en el módulo.
+- `synthetic` usa [el generador ficticio](../../tests/ind_fixture.py).
+  En el host usar
+  `PYTHONPATH=scripts python3.13 tests/ind_fixture.py DIR UUID INFRA LINEAS`
+  con DIR privado y vacío, INFRA JSON con la infraestructura medida y LINEAS
+  JSON con la proyección de las sondas reales según PROBES. Preservar los
+  originales. El generador escribe DIR/in y el Git ficticio fuera del volumen.
+  Montar solo DIR/in. Nunca transferir el expediente real al ensayo.
 - `formal`: solo tras aprobación y READY. Transferir de
   `/home/carlos/VS_Code_Projects/products/monedario/output/audit/` el ZIP
   `DAP-889-DOUT-DWIZ-2006b099.zip` y `889-dout/01-auditor-prompt.md` a la raíz
@@ -131,8 +138,8 @@ y propietario común con el módulo protegido. Un UID de desbordamiento por
 sí solo no acredita propiedad. Probar el cotejo dentro del sandbox real.
 
 **Preparación común.** El supervisor fija MODE, UUID v4 RUN_ID, MODEL y los
-hashes CLI_SHA256 y LAUNCHER_SHA256 comprobados en la imagen. Fijar además CONTRACT_SHA256 del módulo Python. Solo para
-formal fija además POLICY_SHA y ANNEX_SHA256 desde el registro aprobado.
+hashes CLI_SHA256 y LAUNCHER_SHA256 comprobados en la imagen. Fijar además CONTRACT_SHA256 del módulo Python. En
+ambos modos fijar POLICY_SHA y ANNEX_SHA256 desde el registro aprobado.
 Desde la raíz de entrada, antes del montaje inmutable, ejecutar una vez:
 
 ```bash
@@ -142,9 +149,7 @@ export LC_ALL=C
   printf '%s\n' "mode=$MODE" "run=$RUN_ID" 'platform=Codex CLI' 'provider=openai' \
     "model=$MODEL" "cli=$CLI_SHA256" "launcher=$LAUNCHER_SHA256"
   printf '%s\n' "contract=$CONTRACT_SHA256"
-  if [[ $MODE == formal ]]; then
-    printf '%s\n' "policy=$POLICY_SHA" "annex=$ANNEX_SHA256"
-  fi
+  printf '%s\n' "policy=$POLICY_SHA" "annex=$ANNEX_SHA256"
 } > launch.txt
 find . -type f ! -name SHA256SUMS -printf '%P\0' | sort -z | xargs -0 sha256sum > SHA256SUMS
 sha256sum SHA256SUMS
@@ -190,6 +195,70 @@ inicio, configuración efectiva, resultado y hashes finales. Verificar en la
 gemela la instalación congelada, loopback y fuentes accesibles en el entorno
 real sin relajar restricciones. Como alternativa bajo la norma congelada,
 ChatGPT requiere transferencia comprobada y los mismos controles sustantivos.
+
+### Trazabilidad del preflight común
+
+La ejecución 224aa0d2 validó ocho entradas, pero los objetos designados por
+`approval.record` y `operator.source` estaban solo en custodia y faltaba Q.
+El ensayo anterior usaba sample, omitía la transición y reservaba sondas
+para su propia rama. Se reproduce quitando los cinco registros de v3 y
+recalculando el manifiesto. El recibo de arranque no certifica la autorización.
+
+A = ADR-20261215, procedimiento IND y umbral. M = mandato original, Preflight
+e identidad. T = transición, Perfil e inicio. O = operador, S = supervisor,
+E = ejecutor, R = revisor. La columna final describe las pruebas locales y de
+componentes de la VM. La decisión autenticada y el cierre se conservan por
+UUID fuera del repositorio. Nunca deducir READY de esta tabla.
+
+| Origen y requisito | Fuente, custodio y entrega | Verificación positiva de E | Negativo | Diferencia ficticia y resultado |
+|---|---|---|---|---|
+| A1, T autoridad | O coteja original, entrega approval.json, pending.md y transition.md | authority contrasta propietario, origen, fecha, alcance, P, uso, revisión y sustitución exacta | ausente, consumida, cambio adicional | propietario y decisión ficticios, probado |
+| T integración | S extrae de Git y GitHub integration.json con revisión, merge, main observado, árboles, diff y controles | integration verifica igualdad de árboles, lista de rutas, blobs Git y SHA-256 de ambos ejecutables montados, CI sobre revisión | main, merge, árbol, blob o control distinto | Git real de prueba y CI simulada, probado |
+| A1, protocolo §1 roles | O entrega roles.json con transcripciones mínimas y procedencia | provenance coteja cada rol y UUID con ind.json y receipt_check con sesión, misma familia conservadora | origen ausente, colisión, conflicto abierto | registros ficticios, probado |
+| A1 contexto | S entrega probes.json y perfil de arranque | inventario cerrado, CLI, apps, memoria, MCP, plugins y hooks | historial, resume, fork, extra, clave repetida | igual, probado |
+| A2 custodia | S fija SHA256SUMS por consola independiente y canal root | inventory y child_custody verifican hashes, anclaje y denegaciones | escritura, enlace, sustitución, pin falso | igual, probado |
+| A2 identidad | S observa cabecera y HTTPS del PID y publica receipt.json | E coteja hora, sesión, modelo, CLI, proveedor, manifiesto y mandato compuesto | timeout, PID, modelo, UUID, recibo ajeno | igual, recibo simulado en tests |
+| M expediente | O monta ZIP, mandato y documentos de P | archive y restore validan rutas, manifiestos, mandato idéntico y dos históricos | traversal, hash o entrada ausente | ZIP y objetos ficticios, probado |
+| M Git | S conserva identidad de producto y gobernanza | index-pack, fsck estricto, ascendencia, frontera, parches, padres, árbol src y lock | diferencia de árbol o parche | historial mínimo, probado. GOV1 y reproducción de claims solo tras release |
+| A2–3 aislamiento | S separa llavero y canarios, E escribe probes.json | denied intenta aperturas y socket directo y por enlace sin leer secretos | acceso posible o denegación ausente | igual, denegado en VM |
+| A3 herramientas | S provisiona sonda offline, E conserva versiones y salida | Git, Python, Node, pnpm congelado y ejecución del paquete | instalación sin reutilización o versión errónea | igual, probado en VM |
+| A3 navegador | S instala perfil y loop.py, E mide respuesta | AppArmor en enforce, Chromium protegido y marcador HTTP en loopback | sin marcador o código distinto de cero | igual, probado en VM |
+| A3 espacio | S dimensiona históricos, copias, builds, cachés y reserva, E comprueba libres | validar presupuesto específico y margen antes de extraer | presupuesto inferior o insuficiente | mismo mínimo histórico, repetir medición formal |
+| A3, M fuentes | E registra fecha, URL, pasaje y hash del PDF SII | texto material por pdftotext | cuerpo sin pasaje | igual, SII accesible, BCN 401, vigencia pendiente |
+| A3 decisión | E publica observations.md, probes.json y preflight.json | S observa proceso check descendiente y verifica referencias, resultados y orden | etiquetas solas, decisión ausente o release anticipado | igual, pruebas deterministas |
+| A4 cierre | S conserva log, release y retorno, R contrasta las cuatro partes | hash congelado, salida, extracción limpia y doble lectura estable | cambio posterior o centinela anticipado | centinela sustituye exclusivamente la auditoría, cierre pendiente |
+
+**Custodia y límites.** Los registros son copias saneadas autenticadas por el
+canal externo de S. La VM puede contrastar su contenido y los objetos entregados.
+El custodio comprueba la identidad del propietario, CI y pertenencia a main
+en origen. La VM no accede a cuentas ni al checkout. Conservar PR, SHA de
+revisión, respuesta de merge, refs, hora y comparación de árboles y blobs.
+En integration.json distinguir la autorización humana de integración
+(`integrationAuthorizedUtc`), el merge efectivo (`mergedUtc`) y la captura de
+main y equivalencia (`observedUtc`). Conservar esa captura original. Tras la
+aprobación independiente del anexo (`approval.json.utc`), certificar de nuevo
+ascendencia, blobs y controles para ese UUID (`certifiedUtc`). Reservar en custodia externa por hash pendiente mediante creación
+exclusiva y registrar `reservedUtc` en approval.json antes de cerrar operador
+e infraestructura. Consumir al iniciar, incluso ante bloqueo. Contrastar el
+marcador exclusivo de intento con `consumed`, `started` y `observed` del recibo.
+Respetar este orden UTC, admitiendo coincidencias por resolución de segundos.
+Una VM nueva no detecta por sí sola la reutilización en otra VM. No aceptar
+v1 ni v2. Un identificador externo UUIDv5 de NAMESPACE_URL sobre la referencia
+custody/rol/hash identifica el registro, nunca una sesión interna. Exigir la
+fuente original en custodia. Generar filas y referencias con `historical_role`
+desde el modelo literal, la familia declarada (`declaredFamily`, null si falta)
+y la sesión observada si consta. Comprobar los originales y su correspondencia
+con cada referencia. Usar solo identificaciones explícitas, sin buscar siglas
+en prosa. Muse identifica antecedentes y no habilita otro ejecutor. Conservar
+unknown ante indeterminación y aplicar siempre las medidas de misma familia.
+
+**Cierre estable.** Esperar salida de la unidad y ausencia de escritores.
+Contrastar el registro congelado y los hashes de out y control con dos lecturas
+posteriores separadas y una extracción limpia, sin enlaces ni traversal.
+Una discrepancia invalida el uso. Preservar ambas capturas. En 224aa0d2 el
+monitor durante la ejecución obtuvo 733 bytes y 47b1a5a4… frente a 537 y
+2d200bab… al cierre. Ambas recuperaciones finales coinciden. Sin bytes de la
+versión intermedia, la causa sigue desconocida. No reutilizar el intento.
 
 ## Evidencia de propuesta, 2026-12-15
 
