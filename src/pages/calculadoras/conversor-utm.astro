@@ -181,7 +181,14 @@ const conversorUtmFaqs = [
       title="Conversor UTM a Pesos Chilenos"
       description="Convierte Unidades Tributarias Mensuales al valor oficial del SII actualizado cada mes. Sin registro, sin publicidad."
       descriptionClass="max-w-xl text-secondary"
-    />
+    >
+      <p class="mt-4 max-w-xl rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-sm">
+        <strong>
+          La UTM de {utmPeriodLabel} es ${utmDisplay}
+        </strong>
+        , valor oficial del SII. Fuente: {utmEffectiveProvider}.
+      </p>
+    </CalculatorHero>
 
     <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
       <!-- CONVERSOR -->

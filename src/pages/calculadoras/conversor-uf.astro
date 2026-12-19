@@ -144,7 +144,14 @@ const ufFaqs = [
       title="Conversor UF a Pesos Chilenos"
       description="Convierte Unidades de Fomento al valor oficial del Banco Central actualizado a diario. Sin registro, sin publicidad."
       descriptionClass="max-w-xl text-secondary"
-    />
+    >
+      <p class="mt-4 max-w-xl rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-sm">
+        <strong>
+          La UF de hoy ({ufDateDisplay}) es ${ufDisplay}
+        </strong>
+        . Fuente: Banco Central de Chile.
+      </p>
+    </CalculatorHero>
 
     <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
       <!-- CONVERSOR -->
