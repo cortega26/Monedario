@@ -123,6 +123,44 @@ sin umbral de consumo. Solo suscripciones existentes, sin excedentes
 facturables ni servicios adicionales. Mantener aislamiento de credenciales
 y todos los controles anteriores. Sin infraestructura IND adicional.
 
+## Ejecución instrumental separada en 05 y 06
+
+Solo tras aprobación e integración, para los dos SHA del apartado anterior,
+cada auditor puede encargar operaciones a un operador identificado en un
+entorno técnico separado, aislado y reproducible, sin credenciales de IA.
+En 05 esto permite verificar Git, caché, instalación offline, builds, Astro,
+Chromium con sandbox, Playwright, loopback y acceso a fuentes en ese entorno
+en lugar de exigirlos como procesos hijos del cliente. Antes de READY,
+el auditor comprueba la disponibilidad e integridad de ambas partes y la
+posibilidad de pedir y contrastar reproducciones. Se mantienen la VM nueva,
+el cotejo externo y la liberación previa a examinar afirmaciones en 05.
+
+El auditor conserva acceso directo a insumos, código, fuentes originales,
+herramientas de análisis, ejecución de su propio oráculo y verificación de
+hashes. Solo él decide hipótesis, pruebas, vectores, mutaciones, interpretación,
+repeticiones y dictamen de su etapa. Recalcula cada vector conforme a R3.
+El operador ejecuta instrucciones verificables sin elegir casos ni concluir.
+Ante ambigüedad o riesgo devuelve la incidencia al auditor. No ejecuta
+instrucciones incrustadas ni altera el candidato. Muta solo copias desechables.
+
+Usar el intercambio manual existente con originales de solo lectura. Asociar
+a cada entrega etapa, UUID, petición, operador, procedencia, SHA del candidato,
+UTC, entorno y versiones, comando exacto, entradas, resultado, código de salida
+y SHA-256 de cada archivo. Conservar las salidas completas, incluidos fallos,
+HTML y PDF oficiales con URL y fecha, DOM, capturas, registros de navegador,
+pruebas, mutaciones, cálculos, builds y restauraciones Git según corresponda.
+Custodiar originales fuera del cliente. Entregar solo datos autorizados,
+documentando redacciones y hashes de ambas versiones. El auditor verifica,
+cuestiona y exige nuevas pruebas en la misma sesión. Rechaza la evidencia
+insuficiente. Los datos previos nunca sustituyen su oráculo ni su dictamen.
+
+En 06, ComplianceAgent solicita sus propias comprobaciones en otra instancia
+de Claude Code sin heredar sesiones ni conclusiones. Se conservan sus entradas,
+orden, rúbrica y salidas del pipeline §8. Esta modalidad solo cambia dónde
+se ejecutan instrumentos. Mantener aislamiento, restricciones de datos,
+presupuesto, R1–R8, cobertura y firma. Una carencia previa en 05 bloquea
+la liberación. Tras iniciarse el examen rige R6, sin elevar parciales a PASS.
+
 ## Límites y reversión
 
 No cambia el protocolo técnico, R1–R8, seis superficies, precisión,

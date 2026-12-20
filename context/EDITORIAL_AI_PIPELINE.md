@@ -40,6 +40,8 @@ Authority order:
 
 Stage 05 eligibility: [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md) governs ChatGPT and eligible Codex CLI. Only after owner acceptance and integration of [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), apply its functional eligibility and documented manual verification to stage 05. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
 
+For the two frozen revisions identified in [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure after approval and integration. Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
+
 Hard rules:
 
 - The author or implementer cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct agent instances. Each auditor starts a new session with access only to the audit package and stage inputs, without the author's conversation history, session state or prior reasoning.
