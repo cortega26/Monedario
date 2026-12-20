@@ -3,6 +3,10 @@ allowBuilds:
   sharp: true
   workerd: true
 overrides:
+  # TD-0119. Última rama CommonJS sin rimraf 3 en el consumidor de Lighthouse CI.
+  "@lhci/cli>chrome-launcher": 0.15.2
+  "ws@8": 8.23.0
+  "semver@7": 7.8.6
   css-what@7: 8.1.0
   "linkinator>glob": 14.0.6
   minimatch@11: 11.0.10
