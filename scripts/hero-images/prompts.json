@@ -61,13 +61,13 @@
       "targetImagePath": "/images/hero/bancos-y-fintech-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "ab2fcaeec41558a6a388e609f474de5a6b1b1adee93d686c105c7b5e11424dfd",
-      "briefHash": "c8dac5bb629bbaaf3bdd2966c91589561758db9da891bc0399ce8ab856e8be6e",
+      "sourceContentHash": "26f9eaf8a6b4215f3d087c7245636c2aaff2bde62d3f2d0cd400fd2fc34addbe",
+      "briefHash": "d41e1b5eb944b9e74feaf1eb7ab64b5f75df93527a23aefded60c5e1dda86fe7",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-17",
+        "reviewedAt": "2026-12-20",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión R2 del título, respuesta, verificación del prestador, calendario, requisitos y tarifas. La tarjeta, el teléfono y el folleto siguen representando la comparación de productos y condiciones. La escena no atribuye autorización ni seguridad a una app. Se conserva el activo."
+        "method": "Revisión R3 del texto y de la escena. La tarjeta, el teléfono y el folleto permiten comparar condiciones por canal. La ilustración no representa una autorización para menores ni fija importes de despacho. Se conserva el recurso existente."
       },
       "template": "A",
       "promptTrack": "A",

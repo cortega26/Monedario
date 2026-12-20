@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
 slug: bancos-y-fintech-chile
 pubDate: 2026-06-17T12:00:00-04:00
-updatedDate: 2026-12-17T19:24:00-03:00
+updatedDate: 2026-12-20T12:05:13-03:00
 tags:
   - bancos
   - fintech
@@ -54,7 +54,7 @@ reviewPolicy:
   computedAt: "2026-07-01"
 ---
 
-> **Información vigente al 2026-12-17.** Todos los enlaces de este artículo fueron consultados el 2026-12-17. Tarifas, productos y condiciones cambian: confirma en el sitio de la entidad antes de contratar.
+> **Información vigente al 2026-12-17.** Revisamos los requisitos y las tarifas de CuentaRUT el 20 de diciembre de 2026. Confirma las condiciones con la entidad antes de contratar.
 
 Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
 
@@ -97,7 +97,7 @@ Tener una app no define el régimen. Importa qué servicio específico presta la
 
 > **Nota (resumen orientativo):** Esta síntesis simplifica la norma para fines informativos. El resultado puede variar según contrato, antigüedad exacta, topes legales y eventuales reclamaciones o interpretación administrativa/judicial. Revisa la fuente oficial o asesórate si es un caso complejo.
 
-_Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN versión 2023-02-03](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03), [NCG 502 CMF](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf)._
+_Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03), [NCG 502 CMF](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf)._
 
 ## Cómo verificar quién presta el servicio
 
@@ -124,8 +124,8 @@ _Vigencia: 2026-12-17._
 
 ### Qué cambia entre 2023 y 2027
 
-- **Qué está aprobado (ley y normas):** la Ley 21.521, promulgada el 22-12-2022 y publicada el 4-01-2023 (Diario Oficial, CVE 2246446, pp. 1 y 34; [ficha BCN](https://www.bcn.cl/leychile/N?f=2023-02-03&i=1187323), que indica «Promulgación: 22-DIC-2022» y «Publicación: 04-ENE-2023»). La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
-- **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF ([ficha BCN, versión única 03-FEB-2023](https://www.bcn.cl/leychile/N?f=2023-02-03&i=1187323)). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
+- **Qué está aprobado (ley y normas):** la Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023 (Diario Oficial, CVE 2246446, pp. 1 y 34). La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
+- **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF (artículo primero transitorio de la ley). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
 - **Desde cuándo se aplica (implementación operativa):** la NCG 569 fija «36 meses contados desde su primera dictación» (p. 41), con implementación escalonada. El plazo se cuenta desde la primera dictación de la NCG 514 (3 de julio de 2024). Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
 - **Qué cambia hoy y después (comparación):** hoy rigen la Ley 21.521 (vigencia general desde el 3 de febrero de 2023, con excepciones) y la NCG 502 (desde el 3 de febrero de 2024). Después, si se cumple la previsión de julio de 2027, el art. 23 aplicaría a los proveedores de servicios basados en información o de iniciación de pagos, según corresponda. Hasta entonces, no des por disponible ninguna conexión de ese tipo.
 - **Fuentes oficiales:** las enlazadas en este bloque. Vigencia: 2026-12-17.
@@ -134,29 +134,36 @@ _Vigencia: 2026-12-17._
 
 La CuentaRUT es una cuenta vista de BancoEstado. Las condiciones de este bloque son solo de este producto.
 
-- **Renta y antecedentes:** «No necesitas acreditar renta ni antecedentes comerciales».
-- **Quién puede:** chilenos o extranjeros con «Cédula de Identidad Nacional vigente».
-- **Edad:** «desde los 12 años de edad».
+- **Renta y antecedentes:** BancoEstado no exige acreditar renta ni antecedentes comerciales.
+- **Identificación:** chilenos y extranjeros necesitan cédula de identidad nacional vigente.
+- **Edad mínima:** 12 años.
 
 ### Entre 12 y 17 años
 
-- **Por la app**, si el padre o la madre ya es cliente.
-- **Por la web**, con cierre presencial junto al representante.
-- **Sucursal obligatoria** si el menor es extranjero o si el padre o la madre es extranjero (basta con que se cumpla una de las dos condiciones; «Menor extranjero o padre/madre extranjeros»), si el progenitor no es cliente o si hay un tutor distinto. Esta exigencia prevalece sobre la ruta por app o web.
-- **Documentos:** cédulas vigentes de ambos y acreditación de filiación o representación (certificado de nacimiento, libreta de familia o resolución ejecutoriada, según el caso). Los documentos extranjeros que requieren legalización o apostilla son el certificado, la libreta o la resolución, no la cédula.
+Antes de empezar, revisa [cuándo BancoEstado exige ir a una sucursal](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html). Debes ir si eres extranjero o si tu padre o tu madre es extranjero, si el progenitor que te representa no es cliente del banco o si te representa una persona distinta de tu padre o madre.
 
-Si llegaste recién al país, revisa [finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/) con los pasos completos: RUT, cuenta y arriendo.
+Si no estás en esos casos, tienes dos opciones:
 
-_Vigencia: 2026-12-17. Fuente: [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)._
+- **Por la app.** Tu padre o madre debe ser cliente de BancoEstado y tener la aplicación activa. Puedes iniciar la solicitud en tu teléfono para que la autorice en su app. También puede iniciarla desde su app para que tú completes la activación en la tuya.
+- **Por la web.** Puedes [iniciar la solicitud en línea](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html) y terminar el trámite en persona junto a tu representante legal.
+
+Para el trámite presencial, lleven ambas cédulas vigentes. Para acreditar la filiación o representación, lleven el certificado de nacimiento o la libreta de familia que identifique al representante. Si corresponde, presenten la resolución judicial ejecutoriada que otorga la representación. Si el certificado, la libreta o la resolución se emitió en el extranjero, BancoEstado pide legalización o apostilla.
+
+Si llegaste recién al país, consulta la [guía de finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/).
+
+_Fuentes al 20 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) y [ChileAtiende, ficha de BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)._
 
 ## Tarifas de la CuentaRUT
 
-_Vigencia: 2026-12-17._
+**Transferencias electrónicas nacionales a otros bancos.** Son gratuitas desde el 15 de abril de 2026. No hay que activar el beneficio. Una respuesta en la [página de CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) todavía incluye las transferencias en el cobro de $300. Para estas operaciones seguimos el [anuncio fechado del banco](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html) y la [respuesta específica sobre transferencias](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html), que confirman la eliminación automática de ese cobro.
 
-Lo que sigue describe solo la CuentaRUT de BancoEstado.
+**Cajeros de otros bancos.** Cada giro cuesta $300 y cada consulta de saldo cuesta $100. En los cajeros de BancoEstado ambas operaciones son gratuitas.
 
-- **Transferencias electrónicas nacionales a otros bancos:** sin cobro desde el 15 de abril de 2026. BancoEstado anunció la «eliminación del cobro de $300», que «entrará en vigor el 15 de abril de 2026» ([anuncio](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html)). Antes costaban $300.
-- **Giros y consultas en cajeros de otros bancos:** «$300 por cada transacción de giro» y «$100 por cada transacción en consultas de saldos». En cajeros de BancoEstado ambos son gratis.
-- **Reposición de tarjeta:** por deterioro, con entrega de la tarjeta, es gratis. Por extravío, robo o hurto cuesta «$1.000 por cada reposición» en Centros de Tarjetas del Metro, oficinas BancoEstado Express y sucursales BancoEstado.
+### Cuánto cuesta reponer la tarjeta
 
-**Discrepancia en la web de BancoEstado.** Una de las preguntas frecuentes de cobros de la [página de la CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) todavía agrega «y por transferencias hacia otros Bancos» al cobro de $300. Para transferencias nacionales tomamos el anuncio, porque es específico para ellas y trae fecha expresa; la pregunta frecuente no indica fecha. La misma página lo respalda al listar las transferencias por app o Banca en Línea como operaciones «sin cobro de forma automática» y en su pregunta de activación. Esta resolución no cubre los giros en cajeros de otros bancos, que mantienen los $300.
+- **En persona.** Por extravío, robo o hurto cuesta $1.000 en sucursales BancoEstado, oficinas BancoEstado Express y Centros de Tarjetas del Metro. Por deterioro, el cambio es gratis si entregas la tarjeta anterior.
+- **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html), la [respuesta general de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
+
+**Antes de pagar**, revisa el importe en la app. La [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) muestra dos valores distintos, $3.900 y $4.900. Usamos $4.900 como referencia porque coincide con el importe que el banco muestra en las instrucciones de pago del trámite.
+
+_Tarifas contrastadas el 20 de diciembre de 2026._
