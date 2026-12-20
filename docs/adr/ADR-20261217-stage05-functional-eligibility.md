@@ -65,8 +65,8 @@ de liberar y al cierre.
    revisión, candidato, mandato, versiones del anexo y cambio autorizado.
    Vincular por UUID y manifiesto SHA-256 los insumos cerrados, permisos de
    tratamiento, roles, familias, sesiones previas y conflictos con sus
-   fuentes saneadas. Reservar el uso único y consumirlo al primer arranque
-   formal. Nunca reusar autorizaciones. Excluir autor, implementador y
+   fuentes saneadas. Reservar y descontar un intento al arranque formal
+   conforme al alcance autorizado. Excluir autor, implementador y
    sesiones anteriores. Preferir otra familia. Si coincide o se desconoce,
    documentar aislamiento, reimplementar y confrontar fuentes con comandos,
    resultados y pasajes. Una duda sobre quién intervino bloquea.
@@ -99,6 +99,29 @@ de liberar y al cierre.
    respuesta completa, salidas estabilizadas, manifiesto y extracción limpia.
    Preservar fuera de la VM antes de destruirla y rechazar uso formal si
    falla la cadena, sin borrar hallazgos. Referenciar desde 05, 03 y 07.
+
+## Autorización por alcance
+
+Enmienda aprobada por el propietario el 2026-12-20, prospectiva desde
+su integración. Registrar alcance, candidato congelado, proveedores,
+presupuesto y máximo de intentos por candidato. Un fallo operativo sin
+dictamen (HTTP 429, cuota, red o error transitorio) permite otro intento
+dentro de esos límites sin nueva aprobación. Cada intento exige VM, UUID,
+sesión, registro y cotejo nuevos. Conservar todos los intentos, sus
+parciales, causa de terminación y saldo. No reanudar sesiones ni
+recalificar resultados. Solo reutilizar evidencia objetiva cuya procedencia,
+integridad y aplicabilidad se contrasten independientemente. Excluir
+conversaciones y razonamientos privados. Las conclusiones previas no
+prueban hechos ni sustituyen el oráculo independiente.
+
+Para #902 (`320a2fff6e235d67460ca8527b8b2ae3993ff9cd`) y #889
+(`2006b099524078dafa1e81180be8f0ea78492124`), el propietario autoriza
+hasta tres intentos adicionales por candidato. Usar OpenCode Go D con
+DeepSeek V4.1 Flash o directamente Claude Code nativo A si D presenta
+limitaciones de seguridad, disponibilidad, compatibilidad o capacidad,
+sin umbral de consumo. Solo suscripciones existentes, sin excedentes
+facturables ni servicios adicionales. Mantener aislamiento de credenciales
+y todos los controles anteriores. Sin infraestructura IND adicional.
 
 ## Límites y reversión
 
