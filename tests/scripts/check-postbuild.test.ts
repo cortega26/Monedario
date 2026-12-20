@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -7,6 +8,7 @@ import {
   collectSitemapLocs,
   countTags,
   extractJsonLdBlocks,
+  findAgentReadinessIssues,
   findApiCatalogIssues,
   findAuthorProfileSchemaIssues,
   findBreadcrumbIssues,
@@ -94,10 +96,60 @@ function writeApiCatalogFiles(root: string, catalog?: unknown) {
   );
 }
 
+function writeAgentReadinessFiles(root: string) {
+  const skillBody = "# Demo skill\n";
+  const skillDigest = `sha256:${createHash("sha256").update(skillBody).digest("hex")}`;
+  writePage(
+    root,
+    "robots.txt",
+    "User-agent: *\nContent-Signal: search=yes, ai-train=no\nAllow: /\n"
+  );
+  writePage(root, "llms.txt", "# Monedario\n");
+  writePage(
+    root,
+    ".well-known/agent-skills/indicadores-economicos-chile/SKILL.md",
+    skillBody
+  );
+  writePage(
+    root,
+    ".well-known/agent-skills/index.json",
+    JSON.stringify({
+      $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+      skills: [
+        {
+          name: "indicadores-economicos-chile",
+          type: "skill-md",
+          description: "Indicadores",
+          url: "https://monedario.cl/.well-known/agent-skills/indicadores-economicos-chile/SKILL.md",
+          digest: skillDigest,
+        },
+      ],
+    })
+  );
+  writePage(
+    root,
+    ".well-known/ai-catalog.json",
+    JSON.stringify({
+      specVersion: "1.0",
+      host: { displayName: "Monedario", identifier: "monedario.cl" },
+      entries: [
+        {
+          identifier: "urn:air:monedario.cl:indicadores-hoy:openapi",
+          displayName: "OpenAPI",
+          type: "application/json",
+          url: "https://monedario.cl/api/indicadores-hoy.openapi.json",
+          representativeQueries: ["UF hoy", "UTM hoy"],
+        },
+      ],
+    })
+  );
+}
+
 describe("findApiCatalogIssues", () => {
   it("accepts a catalog whose targets all exist in dist", () => {
     const root = buildDist();
     writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
     expect(findApiCatalogIssues(root)).toEqual([]);
   });
 
@@ -169,6 +221,7 @@ describe("findApiCatalogIssues", () => {
   it("reports technical resources leaking into the sitemap", () => {
     const root = buildDist();
     writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
     writeFileSync(
       path.join(root, "sitemap-0.xml"),
       "<urlset><url><loc>https://monedario.cl/como-usamos-los-datos/</loc></url>" +
@@ -796,6 +849,7 @@ describe("check-postbuild runner over a full mini-dist", () => {
     );
 
     writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
 
     writeFileSync(
       path.join(root, "llms-full.txt"),
@@ -867,5 +921,48 @@ describe("check-postbuild runner over a full mini-dist", () => {
     const r = run(root);
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("llms-full-no-raw-interpolation");
+  });
+});
+
+describe("findAgentReadinessIssues", () => {
+  it("passes when robots Content-Signal, Agent Skills digest and ARD ai-catalog are valid", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
+    expect(findAgentReadinessIssues(root)).toEqual([]);
+  });
+
+  it("flags missing Content-Signal, SHA-256 digest drift and broken ARD targets", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
+
+    writePage(root, "robots.txt", "User-agent: *\nAllow: /\n");
+    writePage(
+      root,
+      ".well-known/agent-skills/indicadores-economicos-chile/SKILL.md",
+      "# Modified without updating digest\n"
+    );
+    writePage(
+      root,
+      ".well-known/ai-catalog.json",
+      JSON.stringify({
+        specVersion: "1.0",
+        host: { displayName: "Monedario", identifier: "monedario.cl" },
+        entries: [
+          {
+            identifier: "urn:air:monedario.cl:broken:doc",
+            displayName: "Broken",
+            type: "application/json",
+            url: "https://monedario.cl/does-not-exist.json",
+          },
+        ],
+      })
+    );
+
+    const issues = findAgentReadinessIssues(root).join("\n");
+    expect(issues).toContain("missing Content-Signal");
+    expect(issues).toContain("digest mismatch");
+    expect(issues).toContain("has no file in dist");
   });
 });

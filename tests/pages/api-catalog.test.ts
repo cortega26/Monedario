@@ -461,7 +461,14 @@ describe("reglas _headers del catálogo", () => {
       block.headers.has("x-robots-tag")
     );
     expect(robotsBlocks.map(block => block.pattern).sort()).toEqual(
-      ["/.well-known/api-catalog", "/api/indicadores-hoy.openapi.json", "/og-image"].sort()
+      [
+        "/.well-known/agent-skills/index.json",
+        "/.well-known/agent-skills/indicadores-economicos-chile/SKILL.md",
+        "/.well-known/ai-catalog.json",
+        "/.well-known/api-catalog",
+        "/api/indicadores-hoy.openapi.json",
+        "/og-image",
+      ].sort()
     );
   });
 
