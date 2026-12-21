@@ -122,6 +122,26 @@ directa del CDN:
   `Accept: text/markdown`, `GET /mcp/server-card`, `POST /mcp` (`initialize` y
   `tools/list`), `check:headers:prod` y re-escaneo en `isitagentready.com`.
 
+## Addendum — Rollback de Markdown Negotiation en `/` (2026-12-21)
+
+La verificación inmediata post-despliegue en producción detectó que una **Cache
+Rule de zona en Cloudflare** sobrescribió `Cache-Control: no-store` por
+`cache-control: max-age=300` en `/` y sirvió la respuesta `text/markdown`
+cacheada (`cf-cache-status: HIT`) ante una solicitud `Accept: text/html`
+(incumpliendo `check:headers:prod` por ausencia de `Content-Security-Policy` y
+confirmando el riesgo de envenenamiento de caché en plan Free documentado en
+`DIAGNOSTICO-agent-readiness-20261212.md`).
+
+Siguiendo el protocolo de rollback inmediato:
+- Se eliminó `functions/index.ts` y se acotó `public/_routes.json`
+  exclusivamente a `["/mcp"]`.
+- `/` vuelve a entrega 100 % estática HTML con todos sus hashes CSP intactos.
+- `/mcp` (Streamable HTTP) y `/mcp/server-card` (SEP-2127 en `ai-catalog.json`)
+  permanecen activos y verificados en producción.
+- Reactivar Markdown Negotiation en `/` queda bloqueado hasta ajustar la Cache
+  Rule de Cloudflare en la zona (excluir solicitudes con `Accept: text/markdown`
+  de la regla de caché edge o usar plan Pro+ con *Markdown for Agents* nativo).
+
 ## Rollback
 
 Revertir el PR elimina `functions/`, `public/_routes.json`,

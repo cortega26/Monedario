@@ -167,7 +167,7 @@ function writeAgentReadinessFiles(root: string) {
   writePage(
     root,
     "_routes.json",
-    JSON.stringify({ version: 1, include: ["/", "/mcp"], exclude: [] })
+    JSON.stringify({ version: 1, include: ["/mcp"], exclude: [] })
   );
 }
 
