@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "cl.monedario/indicadores",
+  "version": "1.0.0",
+  "title": "Monedario Indicadores Chile",
+  "description": "Indicadores económicos de Chile (UF, UTM, dólar) y conversores locales de solo lectura.",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://monedario.cl/mcp"
+    }
+  ]
+}
