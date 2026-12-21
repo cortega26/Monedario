@@ -1,0 +1,54 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Monedario",
+    "identifier": "monedario.cl"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:monedario.cl:indicadores-hoy:openapi",
+      "displayName": "API de indicadores económicos de Chile (OpenAPI 3.1)",
+      "type": "application/json",
+      "url": "https://monedario.cl/api/indicadores-hoy.openapi.json",
+      "description": "Especificación OpenAPI 3.1 del endpoint público de solo lectura /api/indicadores-hoy.json con UF, UTM y dólar observado en formato es-CL.",
+      "representativeQueries": [
+        "Cuál es el valor de la UF hoy en Chile",
+        "Consultar la UTM vigente en pesos chilenos",
+        "Obtener el dólar observado actual en Chile en JSON"
+      ]
+    },
+    {
+      "identifier": "urn:air:monedario.cl:api-catalog:linkset",
+      "displayName": "Catálogo RFC 9727 de APIs públicas de Monedario",
+      "type": "application/linkset+json",
+      "url": "https://monedario.cl/.well-known/api-catalog",
+      "description": "Documento Linkset RFC 9727 que enlaza las APIs públicas de solo lectura de Monedario con su descripción OpenAPI y documentación para personas.",
+      "representativeQueries": [
+        "Qué APIs públicas ofrece Monedario",
+        "Descubrir endpoints de datos económicos de Chile en Monedario"
+      ]
+    },
+    {
+      "identifier": "urn:air:monedario.cl:agent-skills:index",
+      "displayName": "Índice de Agent Skills de Monedario",
+      "type": "application/json",
+      "url": "https://monedario.cl/.well-known/agent-skills/index.json",
+      "description": "Índice RFC v0.2.0 de habilidades en formato SKILL.md con digest SHA-256 para consultar e interpretar los indicadores económicos chilenos de Monedario.",
+      "representativeQueries": [
+        "Cómo consumir los indicadores económicos de Monedario desde un agente",
+        "Reglas de parseo es-CL y vigencia de UF y UTM en Monedario"
+      ]
+    },
+    {
+      "identifier": "urn:air:monedario.cl:llms-index:text",
+      "displayName": "Directorio editorial y de calculadoras para LLMs (llms.txt)",
+      "type": "text/plain",
+      "url": "https://monedario.cl/llms.txt",
+      "description": "Índice estructurado de guías de finanzas personales, calculadoras verificables, leyes y glosario financiero para Chile.",
+      "representativeQueries": [
+        "Guías y calculadoras de sueldo líquido, AFP e impuestos en Chile",
+        "Índice de contenido financiero verificado para Chile en Monedario"
+      ]
+    }
+  ]
+}
