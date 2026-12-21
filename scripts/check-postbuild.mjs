@@ -858,9 +858,9 @@ export function findAgentReadinessIssues(distDir) {
         );
       } else {
         const sortedInclude = [...routes.include].sort();
-        if (JSON.stringify(sortedInclude) !== JSON.stringify(["/mcp"])) {
+        if (JSON.stringify(sortedInclude) !== JSON.stringify(["/", "/mcp"])) {
           errors.push(
-            `dist/_routes.json:agent-readiness-artifacts include must stay scoped to ["/mcp"], got ${JSON.stringify(routes.include)}`
+            `dist/_routes.json:agent-readiness-artifacts include must stay scoped to ["/", "/mcp"], got ${JSON.stringify(routes.include)}`
           );
         }
       }

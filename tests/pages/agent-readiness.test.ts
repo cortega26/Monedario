@@ -10,6 +10,11 @@ import {
   parseEsClCurrency,
   registerMonedarioWebMcpTools,
 } from "@/scripts/webmcp";
+import {
+  mergeVaryHeader,
+  onRequest as onHomeRequest,
+  prefersMarkdown,
+} from "../../functions/index";
 import { onRequest as onMcpRequest } from "../../functions/mcp";
 
 const ROOT = process.cwd();
@@ -360,6 +365,104 @@ describe("WebMCP local progresivo (src/scripts/webmcp.ts)", () => {
   });
 });
 
+describe("Agent Readiness Tier 2: Markdown Negotiation (functions/index.ts)", () => {
+  it("evalua Accept segun RFC 9110 (incluyendo q=0 y comodines)", () => {
+    expect(prefersMarkdown("text/markdown")).toBe(true);
+    expect(prefersMarkdown("text/markdown, text/html;q=0.9")).toBe(true);
+    expect(prefersMarkdown("text/markdown;q=0.8, text/html;q=0.8")).toBe(true);
+    expect(prefersMarkdown("text/html, text/markdown;q=0.5")).toBe(false);
+    expect(prefersMarkdown("text/markdown;q=0, text/html;q=1")).toBe(false);
+    expect(prefersMarkdown("text/markdown;q=0")).toBe(false);
+    expect(prefersMarkdown("*/*")).toBe(false);
+    expect(prefersMarkdown("text/html,application/xhtml+xml")).toBe(false);
+    expect(prefersMarkdown(null)).toBe(false);
+  });
+
+  it("combina Vary sin duplicar Accept", () => {
+    expect(mergeVaryHeader(null, "Accept")).toBe("Accept");
+    expect(mergeVaryHeader("Accept-Encoding", "Accept")).toBe(
+      "Accept-Encoding, Accept"
+    );
+    expect(mergeVaryHeader("Accept, Accept-Encoding", "Accept")).toBe(
+      "Accept, Accept-Encoding"
+    );
+  });
+
+  it("sirve /llms.txt como text/markdown con no-store, Vary: Accept y Content-Signal", async () => {
+    const assetsFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = input instanceof Request ? input.url : String(input);
+      expect(url).toBe("https://monedario.cl/llms.txt");
+      return new Response("# Monedario\n\nContenido Markdown", { status: 200 });
+    });
+    const next = vi.fn(async () => new Response("<html>home</html>"));
+
+    const res = await onHomeRequest({
+      request: new Request("https://monedario.cl/", {
+        headers: { Accept: "text/markdown" },
+      }),
+      env: { ASSETS: { fetch: assetsFetch } },
+      next,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe(
+      "text/markdown; charset=utf-8"
+    );
+    expect(res.headers.get("vary")).toBe("Accept");
+    expect(res.headers.get("content-signal")).toBe("search=yes, ai-train=no");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("link")).toContain('rel="api-catalog"');
+    expect(await res.text()).toContain("# Monedario");
+    expect(next).not.toHaveBeenCalled();
+
+    const headRes = await onHomeRequest({
+      request: new Request("https://monedario.cl/", {
+        method: "HEAD",
+        headers: { Accept: "text/markdown" },
+      }),
+      env: { ASSETS: { fetch: assetsFetch } },
+      next,
+    });
+    expect(headRes.status).toBe(200);
+    expect(headRes.headers.get("content-type")).toBe(
+      "text/markdown; charset=utf-8"
+    );
+    expect(await headRes.text()).toBe("");
+  });
+
+  it("conserva HTML y sus headers de seguridad agregando Vary: Accept por defecto", async () => {
+    const assetsFetch = vi.fn();
+    const next = vi.fn(
+      async () =>
+        new Response("<html>home</html>", {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Content-Security-Policy": "default-src 'self'",
+            Vary: "Accept-Encoding",
+          },
+        })
+    );
+
+    const res = await onHomeRequest({
+      request: new Request("https://monedario.cl/", {
+        headers: { Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+      }),
+      env: { ASSETS: { fetch: assetsFetch } },
+      next,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    expect(res.headers.get("content-security-policy")).toBe(
+      "default-src 'self'"
+    );
+    expect(res.headers.get("vary")).toBe("Accept-Encoding, Accept");
+    expect(await res.text()).toBe("<html>home</html>");
+    expect(assetsFetch).not.toHaveBeenCalled();
+  });
+});
+
 describe("Agent Readiness Tier 2: MCP Server Card SEP-2127 y /mcp", () => {
   const sampleIndicadores = {
     generatedAt: "2026-12-21T12:00:00.000Z",
@@ -433,7 +536,7 @@ describe("Agent Readiness Tier 2: MCP Server Card SEP-2127 y /mcp", () => {
     expect(headers.get("x-robots-tag")).toBe("noindex");
   });
 
-  it("acota public/_routes.json exclusivamente a /mcp", () => {
+  it("acota public/_routes.json exclusivamente a / y /mcp", () => {
     const routes = JSON.parse(readText("public/_routes.json")) as {
       version: number;
       include: string[];
@@ -441,7 +544,7 @@ describe("Agent Readiness Tier 2: MCP Server Card SEP-2127 y /mcp", () => {
     };
     expect(routes).toEqual({
       version: 1,
-      include: ["/mcp"],
+      include: ["/", "/mcp"],
       exclude: [],
     });
   });

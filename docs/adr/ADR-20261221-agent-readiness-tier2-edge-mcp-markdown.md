@@ -142,6 +142,24 @@ Siguiendo el protocolo de rollback inmediato:
   Rule de Cloudflare en la zona (excluir solicitudes con `Accept: text/markdown`
   de la regla de caché edge o usar plan Pro+ con *Markdown for Agents* nativo).
 
+## Addendum 2 — Reactivación tras Cache Rule de bypass (2026-12-21)
+
+Se desplegó en la zona Cloudflare `monedario.cl` la Cache Rule
+`Bypass cache for Markdown negotiation on homepage` (ID
+`5880ac9b2de74b1796035ef8ae69b974`, **Orden 3 — última** para prevalecer sobre
+`Cache HTML pages for 1h at edge, 5min in browser` bajo semántica *last match
+wins* de `http_request_cache_settings`):
+
+- Expresión: `(http.request.uri.path eq "/" and any(http.request.headers["accept"][*] contains "text/markdown"))`
+- Acción: `Bypass cache`
+
+Tras la purga de caché de `https://monedario.cl/`, la matriz en vivo confirmó
+aislamiento completo: `GET`/`HEAD` con `Accept: text/markdown` devuelve
+`cf-cache-status: DYNAMIC` mientras `Accept: text/html` mantiene `MISS`/`HIT`
+con todos los hashes CSP intactos (`check:headers:prod` OK). Con este control
+verificado se reactiva `functions/index.ts` y `public/_routes.json` con
+`["/", "/mcp"]`.
+
 ## Rollback
 
 Revertir el PR elimina `functions/`, `public/_routes.json`,
