@@ -785,6 +785,92 @@ export function findAgentReadinessIssues(distDir) {
     }
   }
 
+  // 4. MCP Server Card (SEP-2127, ADR-20261221)
+  const serverCardPath = path.join(distDir, "mcp", "server-card");
+  if (!statSync(serverCardPath, { throwIfNoEntry: false })) {
+    errors.push("dist/mcp/server-card:agent-readiness-artifacts missing file");
+  } else {
+    let card;
+    try {
+      card = JSON.parse(readFileSync(serverCardPath, "utf8"));
+    } catch (error) {
+      errors.push(
+        `dist/mcp/server-card:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+    if (card) {
+      if (
+        card.$schema !==
+        "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json"
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts unexpected $schema"
+        );
+      }
+      if (
+        typeof card.name !== "string" ||
+        !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[a-z0-9-]+$/.test(card.name)
+      ) {
+        errors.push(
+          `dist/mcp/server-card:agent-readiness-artifacts invalid reverse-DNS name: ${card.name}`
+        );
+      }
+      if (
+        typeof card.description !== "string" ||
+        card.description.length === 0 ||
+        card.description.length > 100
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts description must be 1..100 chars"
+        );
+      }
+      if (
+        !Array.isArray(card.remotes) ||
+        card.remotes.length === 0 ||
+        !card.remotes.some(
+          r => r?.type === "streamable-http" && typeof r?.url === "string" && r.url.startsWith("https://")
+        )
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts remotes must include a streamable-http https endpoint"
+        );
+      }
+      for (const forbidden of ["tools", "resources", "prompts"]) {
+        if (forbidden in card) {
+          errors.push(
+            `dist/mcp/server-card:agent-readiness-artifacts SEP-2127 card must not list ${forbidden}`
+          );
+        }
+      }
+    }
+  }
+
+  // 5. Cloudflare Pages _routes.json boundary guard (ADR-20261221)
+  const routesPath = path.join(distDir, "_routes.json");
+  if (!statSync(routesPath, { throwIfNoEntry: false })) {
+    errors.push("dist/_routes.json:agent-readiness-artifacts missing file");
+  } else {
+    try {
+      const routes = JSON.parse(readFileSync(routesPath, "utf8"));
+      if (routes?.version !== 1 || !Array.isArray(routes?.include)) {
+        errors.push(
+          "dist/_routes.json:agent-readiness-artifacts invalid schema"
+        );
+      } else {
+        const sortedInclude = [...routes.include].sort();
+        if (JSON.stringify(sortedInclude) !== JSON.stringify(["/", "/mcp"])) {
+          errors.push(
+            `dist/_routes.json:agent-readiness-artifacts include must stay scoped to ["/", "/mcp"], got ${JSON.stringify(routes.include)}`
+          );
+        }
+      }
+    } catch (error) {
+      errors.push(
+        `dist/_routes.json:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+  }
+
   return errors;
 }
 

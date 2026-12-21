@@ -35,6 +35,7 @@ Crea un ADR cuando cambie alguno de estos ejes:
 | `ADR-20261027-uf-official-source-bcch.md` | Proposed | Serie histórica de la UF desde el BCCh (fuente oficial), con parser propio, guard de plausibilidad y aserción de procedencia | data, YMYL, governance |
 | `ADR-20261027-payroll-rules-single-source.md` | Proposed | Reglas de nómina como registro effective-dated (valor + base + tope + excepciones) con gate de consistencia de prosa | domain, data, YMYL, CI |
 | `ADR-20261220-agent-readiness-tier1.md` | Proposed | Agent Readiness Tier 1 estático y local: Content Signals, Agent Skills RFC v0.2.0, ARD ai-catalog y WebMCP sin egresos | discovery, headers, client, CI |
+| `ADR-20261221-agent-readiness-tier2-edge-mcp-markdown.md` | Proposed | Agent Readiness Tier 2 en Cloudflare Pages Functions acotadas (`_routes.json`): Markdown Negotiation en `/` y MCP Streamable HTTP + Server Card SEP-2127 | edge, discovery, mcp, CI |
 
 ## Convencion minima
 

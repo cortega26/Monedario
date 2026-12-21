@@ -49,6 +49,17 @@
         "Guías y calculadoras de sueldo líquido, AFP e impuestos en Chile",
         "Índice de contenido financiero verificado para Chile en Monedario"
       ]
+    },
+    {
+      "identifier": "urn:air:monedario.cl:indicadores:mcp",
+      "displayName": "Servidor MCP de indicadores económicos de Chile (Monedario)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://monedario.cl/mcp/server-card",
+      "description": "Servidor MCP Streamable HTTP de solo lectura para consultar UF, UTM y dólar observado y convertir montos en pesos chilenos.",
+      "representativeQueries": [
+        "Conectar al servidor MCP de Monedario para consultar UF y UTM en Chile",
+        "Convertir montos entre UF, UTM y pesos chilenos mediante MCP"
+      ]
     }
   ]
 }

@@ -467,6 +467,7 @@ describe("reglas _headers del catálogo", () => {
         "/.well-known/ai-catalog.json",
         "/.well-known/api-catalog",
         "/api/indicadores-hoy.openapi.json",
+        "/mcp/server-card",
         "/og-image",
       ].sort()
     );

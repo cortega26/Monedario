@@ -70,6 +70,14 @@
   Cache-Control: public, max-age=300
   X-Robots-Tag: noindex
 
+# MCP Server Card (SEP-2127, ADR-20261221). Extensionless static file; CORS
+# and 1-hour public cache match the SEP-2127 discovery requirements.
+/mcp/server-card
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
 # The Ko-fi cup image is served locally by the support-page button.
 /apoyar/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://static.cloudflareinsights.com https://api.web3forms.com; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'

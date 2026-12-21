@@ -140,8 +140,34 @@ function writeAgentReadinessFiles(root: string) {
           url: "https://monedario.cl/api/indicadores-hoy.openapi.json",
           representativeQueries: ["UF hoy", "UTM hoy"],
         },
+        {
+          identifier: "urn:air:monedario.cl:indicadores:mcp",
+          displayName: "MCP Server",
+          type: "application/mcp-server-card+json",
+          url: "https://monedario.cl/mcp/server-card",
+          representativeQueries: ["UF MCP", "UTM MCP"],
+        },
       ],
     })
+  );
+  writePage(
+    root,
+    "mcp/server-card",
+    JSON.stringify({
+      $schema:
+        "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      name: "cl.monedario/indicadores",
+      version: "1.0.0",
+      description: "Indicadores económicos de Chile de solo lectura.",
+      remotes: [
+        { type: "streamable-http", url: "https://monedario.cl/mcp" },
+      ],
+    })
+  );
+  writePage(
+    root,
+    "_routes.json",
+    JSON.stringify({ version: 1, include: ["/", "/mcp"], exclude: [] })
   );
 }
 
@@ -964,5 +990,35 @@ describe("findAgentReadinessIssues", () => {
     expect(issues).toContain("missing Content-Signal");
     expect(issues).toContain("digest mismatch");
     expect(issues).toContain("has no file in dist");
+  });
+
+  it("flags invalid MCP Server Card and over-broad _routes.json", () => {
+    const root = buildDist();
+    writeApiCatalogFiles(root);
+    writeAgentReadinessFiles(root);
+
+    writePage(
+      root,
+      "mcp/server-card",
+      JSON.stringify({
+        $schema: "https://wrong",
+        name: "badname",
+        description: "x".repeat(120),
+        remotes: [],
+        tools: [],
+      })
+    );
+    writePage(
+      root,
+      "_routes.json",
+      JSON.stringify({ version: 1, include: ["/*"], exclude: [] })
+    );
+
+    const issues = findAgentReadinessIssues(root).join("\n");
+    expect(issues).toContain("unexpected $schema");
+    expect(issues).toContain("invalid reverse-DNS name");
+    expect(issues).toContain("1..100 chars");
+    expect(issues).toContain("must not list tools");
+    expect(issues).toContain("include must stay scoped");
   });
 });
