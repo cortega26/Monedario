@@ -137,7 +137,7 @@
       "sync": {
         "entrypoints": ["bootstrap"]
       },
-      "remediation": "Resolve the failing sub-gate and rerun pnpm run check before merge."
+      "remediation": "Apply Constitution §6.1 for documentation-only scope. Otherwise resolve failing sub-gates and rerun pnpm run check."
     },
     {
       "id": "check:images",

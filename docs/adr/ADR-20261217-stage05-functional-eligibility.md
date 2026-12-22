@@ -65,7 +65,7 @@ de liberar y al cierre.
    revisión, candidato, mandato, versiones del anexo y cambio autorizado.
    Vincular por UUID y manifiesto SHA-256 los insumos cerrados, permisos de
    tratamiento, roles, familias, sesiones previas y conflictos con sus
-   fuentes saneadas. Reservar y descontar un intento al arranque formal
+   fuentes saneadas. Registrar el arranque formal y el consumo real
    conforme al alcance autorizado. Excluir autor, implementador y
    sesiones anteriores. Preferir otra familia. Si coincide o se desconoce,
    documentar aislamiento, reimplementar y confrontar fuentes con comandos,
@@ -102,30 +102,40 @@ de liberar y al cierre.
 
 ## Autorización por alcance
 
-Enmienda aprobada por el propietario el 2026-12-20, prospectiva desde
-su integración. Registrar alcance, candidato congelado, proveedores,
-presupuesto y máximo de intentos por candidato. Un fallo operativo sin
-dictamen (HTTP 429, cuota, red o error transitorio) permite otro intento
-dentro de esos límites sin nueva aprobación. Cada intento exige VM, UUID,
-sesión, registro y cotejo nuevos. Conservar todos los intentos, sus
-parciales, causa de terminación y saldo. No reanudar sesiones ni
-recalificar resultados. Solo reutilizar evidencia objetiva cuya procedencia,
-integridad y aplicabilidad se contrasten independientemente. Excluir
-conversaciones y razonamientos privados. Las conclusiones previas no
-prueban hechos ni sustituyen el oráculo independiente.
+Desde la integración de #923 rige la decisión del propietario del 2026-12-22.
+Sustituye prospectivamente el máximo de tres intentos de la decisión del
+2026-12-20. Conservar íntegros los registros, consumos y dictámenes previos.
+No hay cupos por SHA ni reinicios de presupuesto al cambiar de revisión.
 
-Para #902 (`320a2fff6e235d67460ca8527b8b2ae3993ff9cd`) y #889
-(`2006b099524078dafa1e81180be8f0ea78492124`), el propietario autoriza
-hasta tres intentos adicionales por candidato. Usar OpenCode Go D con
-DeepSeek V4.1 Flash o directamente Claude Code nativo A si D presenta
-limitaciones de seguridad, disponibilidad, compatibilidad o capacidad,
-sin umbral de consumo. Solo suscripciones existentes, sin excedentes
-facturables ni servicios adicionales. Mantener aislamiento de credenciales
-y todos los controles anteriores. Sin infraestructura IND adicional.
+La autorización de cierre comprende las correcciones, pruebas, fuentes y
+expedientes de #902 (`320a2fff6e235d67460ca8527b8b2ae3993ff9cd`) y
+#889 (`2006b099524078dafa1e81180be8f0ea78492124`), sus revisiones derivadas
+y los ciclos de 05 y 06 bajo estas reglas. Documentar la adopción en cada
+expediente. No concede firma, integración de producto ni publicación.
+
+Para cada revisión congelar el SHA completo, comparar con la anterior y
+con la base autorizada, y vincular cada cambio a un hallazgo y sus pruebas.
+Una corrección dentro de ese alcance conserva la autorización aunque cambie
+el SHA. Si se pierde la trazabilidad, separar el cambio ajeno o solicitar
+decisión sobre la ampliación. En otros expedientes aplicar este procedimiento
+solo dentro de su propia autorización. Respetar límites expresos más estrictos.
+
+En 05 mantener OpenCode Go D con DeepSeek V4.1 Flash o Claude Code nativo A
+directamente ante limitaciones de seguridad, disponibilidad, compatibilidad
+o capacidad de D. En 06 usar otra instancia independiente de Claude Code.
+Solo suscripciones existentes, sin excedentes facturables, servicios nuevos
+ni infraestructura IND adicional. Conservar aislamiento y tratamiento de datos.
+Verificar disponibilidad y límites antes de cada arranque. Si no se puede
+garantizar el tope de gasto, detenerse. Ninguna repetición autoriza pagos.
+
+Cada nueva ejecución formal de 05 exige VM, UUID, sesión, registro y cotejo
+nuevos. En ambas etapas conservar el consumo, los parciales y la causa de
+cierre. Excluir conversaciones y razonamientos privados. No reanudar sesiones
+cerradas ni recalificar resultados históricos.
 
 ## Ejecución instrumental separada en 05 y 06
 
-Solo tras aprobación e integración, para los dos SHA del apartado anterior,
+Para las dos bases y sus revisiones derivadas autorizadas,
 cada auditor puede encargar operaciones a un operador identificado en un
 entorno técnico separado, aislado y reproducible, sin credenciales de IA.
 En 05 esto permite verificar Git, caché, instalación offline, builds, Astro,
@@ -161,27 +171,24 @@ se ejecutan instrumentos. Mantener aislamiento, restricciones de datos,
 presupuesto, R1–R8, cobertura y firma. Una carencia previa en 05 bloquea
 la liberación. Tras iniciarse el examen rige R6, sin elevar parciales a PASS.
 
-## Revisión tras FAIL o CONDITIONAL
+## Cierre y criterios de parada
 
-Enmienda prospectiva sujeta a aceptación expresa del propietario e integración.
-La aceptación histórica de este ADR no aprueba esta enmienda.
-
-Separar la preparación del expediente del arranque formal. La preparación
-sin iniciar al auditor no consume intentos. Tras un dictamen solo procede
-una nueva revisión si hay correcciones o evidencia material nueva y el
-registro del propietario cubre expresamente la revisión posterior a dictamen,
-la etapa, el SHA, el proveedor, el presupuesto y el saldo. Una autorización
-puede cubrir varias revisiones dentro de esos límites. Si falta alcance,
-agrupar las decisiones pendientes en una sola solicitud. Un saldo positivo
-por sí solo no basta. Esta enmienda no concede ni repone intentos.
-
-Aplicar el pipeline §9 y el protocolo de auditoría. Preservar las condiciones
-de independencia, el descuento al arranque formal y los límites por candidato.
-No repetir ante el mismo bloqueo sin demostrar qué cambió. Al agotar el saldo,
-cerrar la ejecución como bloqueada y conservar el último dictamen sin alterarlo.
-Si cambia el SHA, evaluar el impacto y verificar la autorización de la nueva
-revisión antes de lanzarla. No extender automáticamente la modalidad
-instrumental ni las autorizaciones de las dos revisiones congeladas.
+1. Preparar en lote las fuentes, correcciones y entregas pendientes según
+   el pipeline §9. Verificar las capacidades conocidas antes del arranque.
+   Dentro de una sesión activa, atender las solicitudes del auditor antes
+   del cierre siempre que sea posible. Registrar también lo no entregado.
+2. Ante un bloqueo operativo sin dictamen, esperar la recuperación de cuota
+   o demostrar la corrección de la causa antes de iniciar otra ejecución.
+   Un cambio de UUID, de fecha o de SHA por sí solo no justifica repetir.
+3. Tras FAIL o CONDITIONAL, permitir otra revisión independiente cuando
+   cambie materialmente el producto o la evidencia relevante. Aplicar la
+   revisión diferencial del protocolo §1, sin heredar el veredicto. Si una
+   corrección de 06 afecta al producto, volver a 05 antes de repetir 06.
+4. Detener los reintentos si se repite la misma causa sin progreso verificable,
+   faltan pruebas materiales conocidas, se agota el presupuesto o se alcanza
+   una decisión reservada al propietario. Conservar el último dictamen.
+   Continuar el trabajo independiente y agrupar las decisiones restantes.
+   Tras PASS de 05 avanzar a 06. Tras PASS de 06 esperar la firma humana.
 
 ## Límites y reversión
 

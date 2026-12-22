@@ -40,7 +40,7 @@ Authority order:
 
 Stage 05 eligibility: [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md) governs ChatGPT and eligible Codex CLI. Only after owner acceptance and integration of [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), apply its functional eligibility and documented manual verification to stage 05. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
 
-For the two frozen revisions identified in [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure after approval and integration. Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
+For the two frozen revisions and their authorized corrective revisions under [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure after approval and integration. Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
 
 Hard rules:
 
@@ -98,7 +98,7 @@ Publication is allowed only when all checks are satisfied:
 - No VERIFIED item from `05-math-audit.md` appears as a deferral or omission in the published article. Each VERIFIED item must be present in the blog file with its source cited.
 - No unjustified deferral in the blog file. Every "consulta el SII / verifica en IPS" construction in the published article must be a legitimate deferral per `docs/editorial/NORMA_YMYL.md §2.4` (source not publicly accessible, or intrinsically case-dependent answer).
 - The publish packet maps the three distinct instances to their roles, model families, models, versions and sessions. Reference each audit's product SHA, method and §2 evidence. Missing proof of independence blocks publication.
-- If `requires_calculation=true`, `05-math-audit.md` is mandatory and must end with pass/fail verdict.
+- If `requires_calculation=true`, `05-math-audit.md` is mandatory and must end with an explicit verdict. Only PASS advances.
 - If `regulatory_sensitivity=alta`, `06-compliance.md` plus explicit `HumanEditor` sign-off is mandatory.
 - `CONTRACT.YMYL_RESPONSE_STRUCTURE` is satisfied.
 - `docs/editorial/NORMA_YMYL.md` checklist and scorecard are attached.
@@ -354,7 +354,7 @@ Emit this report as plain text before starting any work. Fill in every row.
 TRIAGE REPORT — <slug> — <date>
 
 Artifact folder: artifacts/editorial/<slug>/<run-id>/
-Candidate SHA, stage, authority, attempt balance and prior run: <references>
+Candidate SHA, stage, authority, budget and prior run: <references>
 Math audit (05-math-audit.md): <verdict or not reached>
 Compliance status (06-compliance.md): <status line verbatim or not reached>
 Publish packet status (07-publish-packet.md): <status line verbatim or not reached>
@@ -385,7 +385,7 @@ Action required: Human editor must review and sign off manually.
 
 ### 9.6 Fresh-session re-audit procedure
 
-Before a formal launch, check the exact SHA, mandate, authority, remaining attempts, known quota, source access, evidence transfer and required tools. Use existing mechanical checks. Check that all known requests have responses or documented limitations. Keep one list of missing prerequisites and resolve them together. Stop before launch if a known material gap remains. A completed verdict requires the post-verdict procedure in the functional eligibility ADR.
+Before a formal launch, check the exact SHA, mandate, authority, remaining budget, known quota, source access, evidence transfer and required tools. Use existing mechanical checks. Check that all known requests have responses or documented limitations. Keep one list of missing prerequisites and resolve them together. Stop before launch if a known material gap remains. Apply the stopping rules in the functional eligibility ADR. A correction within the approved scope needs a new frozen SHA and impact record, without another owner approval.
 
 Once the evidence is ready, follow these steps.
 

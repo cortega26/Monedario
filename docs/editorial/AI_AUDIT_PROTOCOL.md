@@ -53,12 +53,16 @@ contraste en la matriz existente. No editar el resultado original ni sumar
 parciales como verificadas. La preparación de fuentes corresponde al equipo
 editorial. El auditor verifica directamente su autoridad, vigencia y alcance.
 
-En una nueva revisión, empezar por las brechas y sus dependencias. Reutilizar
+En una revisión diferencial, registrar por ID qué cambió, sus dependencias,
+la evidencia aplicable y las pruebas que deben repetirse. Empezar por las
+brechas. Incluir en el análisis las correcciones en otras superficies, los
+cambios de fecha o norma y las entregas posteriores al cierre. Reutilizar
 salidas instrumentales solo tras comprobar procedencia, integridad, vigencia,
 entradas, versiones y equivalencia de la superficie. Repetir si cambian, hay
 dudas o lo exige el mandato. Reconciliar cada afirmación original y las nuevas,
 justificar las retiradas con el diferencial y revisar todas las superficies
-exigibles. El auditor aplica R1–R8, recalcula cada vector y emite su propio
+exigibles. Si el impacto no se puede delimitar o la evidencia anterior perdió
+integridad, ampliar a revisión completa. El auditor aplica R1–R8, recalcula cada vector y emite su propio
 dictamen. Ningún PASS se hereda. Un esquema válido no acredita cobertura.
 
 ## 2. Reglas anti-alucinación (R1–R8)
