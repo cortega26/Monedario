@@ -1,0 +1,137 @@
+- id: S1
+  title: CMF Educa — Depósitos a plazo
+  url: https://www.cmfchile.cl/educa/621/w3-article-27170.html
+  retrievedAt: '2026-12-13'
+  locator: CMF Educa, sin fecha de edición indicada
+  quote: 'Allí se precisa que el plazo mínimo que se pacte para el pago de intereses y reajustes no puede ser inferior
+    a 7 días para depósitos no reajustables o a 90 días para depósitos reajustables, salvo aquellos depósitos que
+    no se rijan por el sistema de reajustabilidad en UF o IVP. Los depósitos a plazo pueden clasificarse en: depósitos
+    a plazo fijo; depósitos a plazo renovable; y, depósitos a plazo indefinido. Depósitos a plazo fijo En los depósitos
+    a plazo fijo la institución se obliga a pagar en un día prefijado, debiéndose devengar los reajustes e intereses
+    sólo hasta esa fecha.'
+  captureSHA256: a45b2cf7d2f3f67d0273d7df6c5463f797b24fbb2f14c48dd87a55cd35b9deb6
+  publisher: www.cmfchile.cl
+  date: '2026-12-13'
+- id: S2
+  title: CMF — RAN 2-1, plazos mínimos
+  url: https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf
+  retrievedAt: '2026-12-13'
+  locator: RAN capítulo 2-1, hoja 2, II.1, Circular 3.580 de 13-04-2015
+  quote: 1. Plazos mínimos para las captaciones a plazo. De acuerdo con el Capítulo III.B.1, los depósitos y demás
+    captaciones a plazo en cualquier moneda, deben pactarse con un plazo mínimo de 7 días corridos, salvo que se trate
+    de captaciones reajustables por la variación de la UF o del IVP, en que el plazo mínimo es de 90 días, o bien
+    de ventas con pacto de retrocompra, las que pueden acordarse desde un día plazo cualquiera sea su moneda o reajustabilidad.
+    Si se pacta un plazo indefinido, el plazo mínimo de que se trata se aplica al tiempo prefijado para el pago a
+    contar de la fecha de la vista o aviso del cliente. Las cuentas de ahorro a plazo se rigen por sus propias normas
+    en esta materia.
+  captureSHA256: 7b49b458b2cc78ea0071a53b7941ebf89dc29e6a6086b3e0bf1e7ded1760dc2a
+  publisher: www.cmfchile.cl
+  date: '2026-12-13'
+- id: S3
+  title: Banco Central — Compendio III.B.1, captaciones y retiro
+  url: https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2
+  retrievedAt: '2026-12-13'
+  locator: Compendio de Normas Financieras III.B.1 pp. 1–2, Acuerdo 2297E-03-200326, Circular 3013-846. PDF leído
+    en visor web. HTTP de consola devolvió HTML de protección.
+  quote: Las instituciones financieras podrán autorizar el retiro anticipado de depósitos y demás captaciones a plazo
+  captureSHA256: null
+  crossCheck:
+    url: https://www.bcn.cl/leychile/navegar?idNorma=257827
+    version: '2007-01-25'
+    retrievedAt: '2026-12-13'
+    scope: Solo numeral 3. No usar el mínimo histórico de 30 días del numeral anterior.
+    quote: 3. Las instituciones financieras podrán autorizar el retiro anticipado de depósitos y demás captaciones
+      a plazo en la medida que el titular lo solicite formalmente y con al menos 3 días hábiles bancarios de antelación
+      a la fecha de retiro. En todo caso será facultativo para la correspondiente institución financiera acceder a
+      dicha solicitud, debiendo en tal caso pagar los intereses y reajustes devengados, si los hubiere, en los términos
+      que se convengan con el titular en esa oportunidad y considerando las tasas prevalecientes en el mercado para
+      ese tipo de operaciones. Las instituciones financieras, en el marco de su Política de Administración de Liquidez,
+      deberán establecer las condiciones generales aplicables en esta materia, las que deberán ser informadas al público
+      en los términos que establezca la Superintendencia.
+    rawSHA256: b3c0dabf9abc40a00c3b7a68f4cdd86dba5113d8533146f1afea243191361860
+  currentPassage: 3. Las instituciones financieras podrán autorizar el retiro anticipado de depósitos y demás captaciones
+    a plazo en la medida que el titular lo solicite formalmente y con al menos 3 días hábiles bancarios de antelación
+    a la fecha de retiro. En todo caso será facultativo para la correspondiente institución financiera acceder a dicha
+    solicitud, debiendo en tal caso pagar los intereses y reajustes devengados, si los hubiere, en los términos que
+    se convengan con el titular en esa oportunidad y considerando las tasas prevalecientes en el mercado para ese
+    tipo de operaciones. Las instituciones financieras, en el marco de su Política de Administración de Liquidez,
+    deberán establecer las condiciones generales aplicables en esta materia, las que deberán ser informadas al público
+    en los términos que establezca la Comisión.
+  provenance: Transcripción normalizada cotejada con S3 p. 2. El acuerdo original usa Superintendencia en la última
+    frase y el compendio dice Comisión. No se obtuvo el binario del PDF por consola.
+  publisher: www.bcentral.cl
+  date: '2026-12-13'
+- id: S4
+  title: Banco Central — Metodología UF
+  url: https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf
+  retrievedAt: '2026-12-12'
+  locator: Ficha UF p. 2, metodología, consulta 12 de diciembre
+  quote: En cuanto a la metodología de cálculo, el Capítulo II.B.3 citado del CNF señala que la UF se reajustará a
+    partir del día diez de cada mes y hasta el día nueve del mes siguiente, en forma diaria, a la tasa promedio geométrica
+    correspondiente a la variación que haya experimentado el IPC que determina el INE o el organismo que lo reemplace,
+    en el mes calendario inmediatamente anterior al periodo para el cual se calcule la UF.
+  captureSHA256: ee6f825de1e0119c4c32b61957b1ef503c70ad60a6610e1018713204386d46b5
+  publisher: si3.bcentral.cl
+  date: '2026-12-12'
+- id: S5
+  title: Banco Central — Indicadores diarios
+  url: https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx
+  retrievedAt: '2026-12-13'
+  locator: Panel diario, acceso contextual. Ninguna cifra diaria se usa en la simulación.
+  quote: Unidad de fomento
+  captureSHA256: null
+  publisher: si3.bcentral.cl
+  date: '2026-12-13'
+- id: S6
+  title: BCN — Ley sobre Impuesto a la Renta, artículo 57
+  url: https://www.bcn.cl/leychile/navegar?idNorma=6368
+  retrievedAt: '2026-12-13'
+  locator: DL 824, LeyChile última versión obtenida por extractor BCN, art. 20 N.º 2 primera oración y art. 57 inciso
+    primero idParte 8656094
+  quote: '2°. Las rentas provenientes de capitales mobiliarios, entendiéndose por estos últimos aquellos activos o
+    instrumentos de naturaleza mueble, corporales o incorporales, que consistan en frutos derivados del dominio, posesión
+    o tenencia a título precario de dichos bienes.
+
+    ARTICULO 57°.- Estarán exentas del impuesto global complementario las rentas del artículo 20 N° 2 cuando el monto
+    total de ellas no exceda en conjunto de veinte unidades tributarias mensuales vigentes en el mes de diciembre
+    de cada año, y siempre que dichas rentas sean percibidas por contribuyentes cuyas otras rentas consistan únicamente
+    en aquellas sometidas a la tributación de los artículos 22 y/o 42° N° 1. En los mismos términos y por igual monto
+    estarán exentas del impuesto de primera categoría y del impuesto global complementario las rentas provenientes
+    de mayor valor en la enajenación de acciones de sociedades anónimas o derechos en sociedades de personas.'
+  captureSHA256: a95e046a22047b43f6e067b481ce2f7e8851f54f397c24c2e5c1cd2e5763aa0e
+  publisher: www.bcn.cl
+  date: '2026-12-13'
+- id: S7
+  title: SII — Intereses de depósitos, AT 2026
+  url: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm
+  retrievedAt: '2026-12-13'
+  locator: FAQ 001.140.2738.017 de 31-03-2026, AT 2026. Erratas de origen conservadas.
+  quote: 31/03/2026 Los intereses de dicha inversión son rentas que están afectas al impuesto Golobal Complemetario,
+    por lo tanto, debe incorporarlos en la determinación y considerar, el monto exento del Impuesto Global Complementario
+    correspondiente a 13,5 Unidades Tributarias Anuales (UTA). Debe considerar que la excención otorgada a los intereses,
+    en el cado de que la persona natural obtenga únicamente rentas gravadas como sueldos o pequeños contribuyentes,
+    son rentas exentas si no superan las 20 UTM, límite que no supera, además, las rentas por dividendos
+  captureSHA256: 9a4049e47a493280c941fc44fbe76e304543d7ade047d1744a683ce6b943c3bd
+  publisher: www.sii.cl
+  date: '2026-12-13'
+- id: S8
+  title: SII — Declaración de inversiones, AT 2026
+  url: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
+  retrievedAt: '2026-12-13'
+  locator: FAQ 001.140.0597.023 de 27-03-2026. Solo para delimitar año y deber general.
+  quote: 27/03/2026 La siguiente información es válida solo para el Año Tributario 2026. Todas las Personas Naturales,
+    sin perjuicio de las excepciones establecidas en la Ley, están obligadas a declarar las rentas obtenidas por concepto
+    de inversiones.
+  captureSHA256: 3e542c9bec259cec421aea7669eed2178bdbc0f1157ba1be5540930dc26a1a80
+  publisher: www.sii.cl
+  date: '2026-12-13'
+- id: S9
+  title: BancoEstado — Condiciones de su depósito a plazo
+  url: https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html
+  retrievedAt: '2026-12-13'
+  locator: Ficha comercial BancoEstado Personas, FAQ de retiro, sin versión indicada. Lectura web, HTTP directo sin
+    contenido utilizable.
+  quote: No, Banco Estado no permite retiro anticipado. Se debe esperar al vencimiento.
+  captureSHA256: null
+  publisher: nwm.bancoestado.cl
+  date: '2026-12-13'

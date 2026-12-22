@@ -73,3 +73,10 @@ it("contrasta unidades, pesos, límites y equivalencia con semilla 889", () => {
     ).toBeCloseTo(1 + (bp * termDays) / 3650000, 13);
   }
 });
+
+it("rechaza precisión no representable antes de redondear", () => {
+  expect(parseDepositField("amount", "9007199254740990.6")).toBeNull();
+  expect(
+    parseDepositField("annualRatePercent", "49.999999999999999")
+  ).toBeNull();
+});

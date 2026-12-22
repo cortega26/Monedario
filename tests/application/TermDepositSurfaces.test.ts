@@ -222,17 +222,96 @@ it("Texto DAP: preserva metadatos, FAQ, explicación y correcciones", () => {
   const rows: { id: string }[] = JSON.parse(
     read("data/correcciones.json")
   ).corrections;
-  for (const [id, hash] of Object.entries({
-    "fondo-emergencia-chile-intereses-dap-20261214":
-      "9573ff3878a1b0ba7585b640237ff66d1adc8f2a07036ff718a811f7c5f7e0b2",
-    "deposito-a-plazo-uf-vs-pesos-alcance-20261213":
-      "9fc9cd392548848a88378d34ff2c20c06ba40a41500d25c822f8901238124426",
-    "deposito-a-plazo-retencion":
-      "c8726f0339e02e9f8cd10313588312f5e58153abdfff40cd2fcfa93ef7fb3e47",
-  })) {
-    const matches = rows.filter(row => row.id === id);
-    expect(matches, id).toHaveLength(1);
-    pin(id, JSON.stringify(matches[0]), hash);
+  for (const expected of [
+    {
+      id: "fondo-emergencia-chile-intereses-dap-20261214",
+      date: "2026-12-14",
+      title: "Cuándo declarar los intereses de un depósito a plazo",
+      pages: [
+        {
+          href: "/posts/fondo-emergencia-chile/",
+          label: "Fondo de emergencia en Chile",
+        },
+        {
+          href: "/correcciones/",
+          label: "Aclaración sobre la retención del 29 de septiembre",
+        },
+      ],
+      wrong: [
+        "La guía y la explicación de la corrección sobre retención daban a entender que residir en Chile bastaba para tener que declarar los intereses.",
+      ],
+      fixed: [
+        "Si mantienes tu condición de trabajador dependiente y solo percibes sueldo e intereses bancarios, no tienes que declarar esos intereses en el Formulario 22 cuando el total de los intereses obtenidos entre todas las instituciones no supera las 20 UTM de diciembre del año respectivo. El sueldo no se incluye en el cálculo de este límite. La guía detalla las condiciones del artículo 57 y distingue entre declarar y pagar impuestos.",
+      ],
+      affected:
+        "Personas que mantienen su fondo de emergencia en depósitos a plazo.",
+      sources:
+        "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1289.htm https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      prevention:
+        "Contrastar la regla general con la excepción para trabajadores dependientes y comprobar el límite conjunto en la guía.",
+    },
+    {
+      id: "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
+      date: "2026-12-13",
+      title: "Depósitos a plazo en UF y pesos, rendimiento bruto y retiro",
+      pages: [
+        {
+          href: "/posts/deposito-a-plazo-uf-vs-pesos/",
+          label: "Depósitos en UF o pesos",
+        },
+        {
+          href: "/calculadoras/deposito-a-plazo/",
+          label: "Calculadora de depósito a plazo",
+        },
+        {
+          href: "/guias/ahorro-e-inversion/",
+          label: "Guía de ahorro e inversión",
+        },
+      ],
+      wrong: [
+        "La conversión numérica podía ocultar fracciones inválidas. El redondeo podía restar pesos al interés, saldo y diferencia entre simulaciones. La respuesta, el catálogo y la tarjeta de la guía de ahorro prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención.",
+      ],
+      fixed: [
+        "Se valida la escritura original y se comparan los saldos visibles. Los importes se calculan con fracciones exactas hasta redondear al peso. La comparación usa factores a igual horizonte y separa rendimiento nominal, real y saldo bruto. El simulador usa interés simple sobre 365 días y coma decimal. Se explican los plazos, la autorización de retiro y el límite conjunto del artículo 57.",
+      ],
+      affected:
+        "Personas que comparan ofertas de depósitos bancarios a plazo fijo.",
+      sources:
+        "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2 https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      prevention:
+        "Contrastar artículo, catálogo, salidas del motor y fuentes primarias en cada revisión.",
+    },
+    {
+      id: "deposito-a-plazo-retencion",
+      date: "2026-09-29",
+      title: "Supuesta retención del 4% en depósitos a plazo",
+      pages: [
+        {
+          href: "/calculadoras/deposito-a-plazo/",
+          label: "Calculadora de depósito a plazo",
+        },
+        {
+          href: "/posts/fondo-emergencia-chile/",
+          label: "Artículo sobre fondo de emergencia",
+        },
+      ],
+      wrong: [
+        "La calculadora descontaba de los intereses una retención del 4% y el título, la descripción y otras páginas hablaban de un «impuesto del 4%» para cualquier persona.",
+      ],
+      fixed: [
+        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se consideran para el Impuesto Global Complementario, con las excepciones del artículo 57. Consulta la aclaración del 14 de diciembre de 2026 sobre cuándo declararlos. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos.",
+      ],
+      affected:
+        "Quienes compararon depósitos a plazo con la calculadora o con las guías de ahorro: el interés neto se mostraba menor que el real.",
+      sources:
+        "SII, pregunta frecuente 001.140.2738 y Oficio N° 2047; Ley sobre Impuesto a la Renta, art. 59.",
+      prevention:
+        "Una guarda automática revisa artículos, guías y calculadoras, y falla si vuelve a aparecer la retención del 4% como regla general.",
+    },
+  ]) {
+    expect(rows.filter(row => row.id === expected.id)).toStrictEqual([
+      expected,
+    ]);
   }
 });
 
@@ -257,5 +336,46 @@ it("incluye la modificación material del DAP en el índice usado por sitemap y 
   );
   expect(index.pages["/calculadoras/deposito-a-plazo/"] >= "2026-12-13").toBe(
     true
+  );
+});
+
+it("DAP: ART.equil", () => {
+  expect(article).toContain(
+    "3. Calcula el **reajuste de equilibrio = factor en pesos ÷ factor en UF − 1**. El factor en UF incluye solo el interés pactado en esa unidad. La fórmula sale de igualar el saldo en pesos con el saldo reajustado. Si ambos factores son iguales, el umbral es cero."
+  );
+});
+it("DAP: ART.faq.rescate", () => {
+  expect(article).toContain(
+    "Solo si la institución lo autoriza. La solicitud formal con al menos 3 días hábiles bancarios de anticipación no garantiza el rescate ni la tasa original."
+  );
+});
+it("DAP: ART.formula, ART.num.efectivo, ART.num.simple", () => {
+  expect(article).toContain(
+    "2. Pide la convención de la tasa, la base de días y el monto al vencimiento. Si la tasa anual en forma decimal es r y la fracción de año es f, el factor simple es **1 + r × f**. Con tasa efectiva anual y equivalencia compuesta es **(1 + r) elevado a f**. A 180/365, un 8% simple rinde 3,9452% y uno efectivo, 3,8683%. Comprueba cuál usó la institución."
+  );
+});
+it("DAP: ART.min.dias", () => {
+  expect(article).toContain(
+    "La CMF exceptúa de esos 90 días para el pago a los sistemas distintos de UF o IVP. También hay mínimos de **contratación**. Para los depósitos bancarios a plazo fijo comparados aquí, la [norma bancaria de la CMF](https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf) exige pactar al menos 7 días corridos sin reajuste y 90 días corridos en UF o IVP. No confundas un mínimo legal con una oferta disponible. Las cuentas de ahorro a plazo y las operaciones de retrocompra tienen reglas propias."
+  );
+});
+it("DAP: ART.num.cero, ART.num.real8, ART.num.uf8", () => {
+  expect(article).toContain(
+    "- **Con 8% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,08 × f) = **$1.049.704**. UF rinde 0,99% real. En pesos el rendimiento iguala la inflación y el retorno real bruto es **0%**."
+  );
+});
+it("DAP: ART.num.pesos", () => {
+  expect(article).toContain(
+    "En pesos obtienes $1.000.000 × (1 + 0,08 × f) = **$1.039.452**. Para obtener el rendimiento real divide el saldo por el capital inicial y por (1 + inflación del período), y resta 1."
+  );
+});
+it("DAP: ART.num.real4, ART.num.uf4", () => {
+  expect(article).toContain(
+    "- **Con 4% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,04 × f) = **$1.029.784**. En términos reales, pesos rinde 1,93% y UF 0,99%."
+  );
+});
+it("DAP: ART.num.umbral", () => {
+  expect(article).toContain(
+    "**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación."
   );
 });
