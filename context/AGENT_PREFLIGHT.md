@@ -42,11 +42,11 @@ Last updated: 2026-04-23
 | Add or refresh article | `check:frontmatter` · `check:hero-images` · `check:hero-prompts` · `check:editorial` · `check:editorial-timeliness` |
 | Calculator / domain logic | `test` · `check:boundaries` · `lint` |
 | Route / URL / slug change | `check:no-postid-urls` · `check:routes` · `check:rss` |
-| Docs / governance update | `check:docs` |
+| Documentation-only merge under Constitution §6.1 | `check:docs` · `check:context` · `check:policy-registry` · Docs CI · applicable security and required remote checks |
 | CI / guardrails / ops automation | `check:policy-registry` · `check:docs` · `check:context` |
-| Any merge-ready change | `lint` · `format:check` · `test` · `check` |
+| All other merge-ready changes | `lint` · `format:check` · `test` · `check` |
 | CI / validation failure | Reproduce failing command locally; see `docs/codebase/TESTING.md` |
-| Editorial pipeline blocked | Read `context/EDITORIAL_AI_PIPELINE.md` §9; emit Triage Report; resolve Bucket C only |
+| Editorial pipeline blocked | Read `context/EDITORIAL_AI_PIPELINE.md` §9; consolidate triage, prepare C tasks and hand off independent verification |
 
 Full gate command list: `docs/operations/GATE_MANIFEST.json`
 Full intent index: `docs/operations/AGENT_TASK_INDEX.md`
@@ -56,7 +56,7 @@ Fast intent map: `context/AGENT_ENTRYPOINTS.md`
 
 ## Known pre-existing gate failures (not introduced by your change)
 
-No pre-existing blocking gate failures are currently registered.
+Check current debt records and Constitution §6.1. Never presume a failure is unrelated.
 
 If you see a failure that is not explained by current scope or debt records, investigate before merging.
 

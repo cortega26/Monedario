@@ -44,6 +44,27 @@ No emitir 05 ni resultado técnico. Si ya existe una plantilla pendiente
 conservar `verdict: null`. No trasladar esta salida a una auditoría iniciada
 para omitir defectos o el veredicto exigido por R6.
 
+### Revisión posterior a un dictamen
+
+Aplicar el [pipeline §9](../../context/EDITORIAL_AI_PIPELINE.md#9-blocked-pipeline-protocol)
+y la autorización del [ADR funcional](../adr/ADR-20261217-stage05-functional-eligibility.md).
+Conservar cada dictamen. Clasificar la evidencia tardía como pendiente de
+contraste en la matriz existente. No editar el resultado original ni sumar
+parciales como verificadas. La preparación de fuentes corresponde al equipo
+editorial. El auditor verifica directamente su autoridad, vigencia y alcance.
+
+En una revisión diferencial, registrar por ID qué cambió, sus dependencias,
+la evidencia aplicable y las pruebas que deben repetirse. Empezar por las
+brechas. Incluir en el análisis las correcciones en otras superficies, los
+cambios de fecha o norma y las entregas posteriores al cierre. Reutilizar
+salidas instrumentales solo tras comprobar procedencia, integridad, vigencia,
+entradas, versiones y equivalencia de la superficie. Repetir si cambian, hay
+dudas o lo exige el mandato. Reconciliar cada afirmación original y las nuevas,
+justificar las retiradas con el diferencial y revisar todas las superficies
+exigibles. Si el impacto no se puede delimitar o la evidencia anterior perdió
+integridad, ampliar a revisión completa. El auditor aplica R1–R8, recalcula cada vector y emite su propio
+dictamen. Ningún PASS se hereda. Un esquema válido no acredita cobertura.
+
 ## 2. Reglas anti-alucinación (R1–R8)
 
 | # | Regla | Cómo se verifica |
