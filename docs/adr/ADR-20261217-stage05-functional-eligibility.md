@@ -161,6 +161,28 @@ se ejecutan instrumentos. Mantener aislamiento, restricciones de datos,
 presupuesto, R1–R8, cobertura y firma. Una carencia previa en 05 bloquea
 la liberación. Tras iniciarse el examen rige R6, sin elevar parciales a PASS.
 
+## Revisión tras FAIL o CONDITIONAL
+
+Enmienda prospectiva sujeta a aceptación expresa del propietario e integración.
+La aceptación histórica de este ADR no aprueba esta enmienda.
+
+Separar la preparación del expediente del arranque formal. La preparación
+sin iniciar al auditor no consume intentos. Tras un dictamen solo procede
+una nueva revisión si hay correcciones o evidencia material nueva y el
+registro del propietario cubre expresamente la revisión posterior a dictamen,
+la etapa, el SHA, el proveedor, el presupuesto y el saldo. Una autorización
+puede cubrir varias revisiones dentro de esos límites. Si falta alcance,
+agrupar las decisiones pendientes en una sola solicitud. Un saldo positivo
+por sí solo no basta. Esta enmienda no concede ni repone intentos.
+
+Aplicar el pipeline §9 y el protocolo de auditoría. Preservar las condiciones
+de independencia, el descuento al arranque formal y los límites por candidato.
+No repetir ante el mismo bloqueo sin demostrar qué cambió. Al agotar el saldo,
+cerrar la ejecución como bloqueada y conservar el último dictamen sin alterarlo.
+Si cambia el SHA, evaluar el impacto y verificar la autorización de la nueva
+revisión antes de lanzarla. No extender automáticamente la modalidad
+instrumental ni las autorizaciones de las dos revisiones congeladas.
+
 ## Límites y reversión
 
 No cambia el protocolo técnico, R1–R8, seis superficies, precisión,

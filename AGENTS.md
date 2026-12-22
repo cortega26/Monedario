@@ -75,7 +75,7 @@ The `scripts/` and `tests/` directories contain Python tools managed with `uv` (
 Before editing or creating YMYL/editorial content, read the workflow:
 
 - `context/EDITORIAL_AI_PIPELINE.md` — full pipeline with role playbooks
-- `context/EDITORIAL_AI_PIPELINE.md` §9 — Blocked Pipeline Protocol (read this when `06-compliance.md` shows `BLOCKED`)
+- `context/EDITORIAL_AI_PIPELINE.md` §9 — before retrying a blocked stage 05 or 06, consolidate all findings, prepare missing evidence and check authorization. Never launch an audit to discover known missing inputs.
 - `docs/editorial/NORMA_YMYL.md` — YMYL quality standard
 
 ## Key Process — URL/Route/RSS Changes

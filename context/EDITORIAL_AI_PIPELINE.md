@@ -332,22 +332,19 @@ When you encounter a blocked artifact, classify each defect or open item into ex
 
 | Bucket | Owner | Examples |
 |---|---|---|
-| **A — Human-only** | Human editor | Resolving `TODO:SOURCE` items (requires live SII/TGR verification); signing off `07-publish-packet.md` gates; authorising publication. No agent may perform these actions. |
-| **B — Fresh-session re-audit** | Eligible §2 platform (MathAuditAgent) + Claude Code fresh session (ComplianceAgent) | SoD defects where draft agent = audit agent; arithmetic errors requiring independent recalculation; compliance defects in `06-compliance.md` that require a clean re-audit. |
-| **C — This session** | Current Claude Code session | Missing artifact files (create scaffold); malformed frontmatter; build errors; structural lint failures; missing cut-off date header in draft. |
+| **A — Human-only** | Human editor | Decisions requiring human judgment after documented source conflicts or unavailable restricted records, any expressly mandated human verification, signing off `07-publish-packet.md` gates and authorising publication. No agent may perform these actions. |
+| **B — Fresh-session re-audit** | Eligible §2 platform (MathAuditAgent) + Claude Code fresh session (ComplianceAgent) | Independent verification of proposed source resolutions, SoD defects where draft agent = audit agent, arithmetic errors requiring independent recalculation, compliance defects in `06-compliance.md` that require a clean re-audit. |
+| **C — This session** | Authorized coordinator | Primary-source collection, preparation of corrections within role and scope, missing artifact files (create scaffold), malformed frontmatter, build errors, structural lint failures, missing cut-off date header in draft. |
 
-**Hard rule:** An agent in this session must never resolve Bucket A items or mark gates in `07-publish-packet.md`. Attempting to do so violates `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` and `AGENTS.md` Rule 2.8.
+Separate preparation (C), any reserved decision (A) and independent verification (B) into distinct tasks linked to the same finding. A coordinator may gather official evidence for a human decision. Only the independent auditor can accept it for their stage. A human decision cannot replace missing proof. Keep every publication gate human-only.
 
 ### 9.3 Blocked pipeline action tree
 
-When instructed to work on a blocked pipeline, execute these steps in order:
-
-1. **Read** the artifact folder: `01-brief.yaml`, `06-compliance.md`, `07-publish-packet.md`.
-2. **Classify** every open item into Bucket A, B, or C (§9.2 table above).
-3. **Emit a Triage Report** (§9.4 format) before taking any action.
-4. **Resolve only Bucket C items** in this session. Do not touch Bucket A or B items.
-5. **Run the minimum gate set** after any Bucket C change: `pnpm vitest run` + `pnpm run check:frontmatter`.
-6. **Stop and report.** Do not proceed to publication. Do not mark any gate `[X]` in `07-publish-packet.md`.
+1. Read the brief, frozen revision, mandate, evidence and latest available stage reports. Mark downstream stages not reached as such. Do not create placeholder verdicts.
+2. Issue one §9.4 triage report for the candidate. Reconcile all claim IDs, defects and outstanding requests, including partial results and late evidence. Record the original status, missing proof, owner and acceptance test for each. Reuse this report throughout remediation.
+3. Complete all authorized C tasks together. For each source capture the official URL, issuing body, applicable version and dates, exact passage or page, retrieval time, original bytes and hash. Check that the passage supports the actual claim. Record limitations. Route substantive edits to the authorized author, never to the auditor.
+4. Run `pnpm vitest run` and `pnpm run check:frontmatter` after C changes to the repository, plus applicable gates. For external evidence alone verify integrity and applicability. Batch all remaining A decisions with evidence and options. Preserve unresolved findings.
+5. Continue independent work without waiting for unrelated items. Hand off under §9.6 once ready. Never approve your own work or mark publication gates.
 
 ### 9.4 Triage Report format
 
@@ -357,8 +354,11 @@ Emit this report as plain text before starting any work. Fill in every row.
 TRIAGE REPORT — <slug> — <date>
 
 Artifact folder: artifacts/editorial/<slug>/<run-id>/
-Compliance status (06-compliance.md): <status line verbatim>
-Publish packet status (07-publish-packet.md): <status line verbatim>
+Candidate SHA, stage, authority, attempt balance and prior run: <references>
+Math audit (05-math-audit.md): <verdict or not reached>
+Compliance status (06-compliance.md): <status line verbatim or not reached>
+Publish packet status (07-publish-packet.md): <status line verbatim or not reached>
+Finding ID | original status | missing proof | task/owner | evidence | acceptance test
 
 BUCKET A — Human-only (do not touch):
   - <item 1>
@@ -385,11 +385,11 @@ Action required: Human editor must review and sign off manually.
 
 ### 9.6 Fresh-session re-audit procedure
 
-When Bucket B items exist (SoD defect or arithmetic error requiring re-audit):
+Before a formal launch, check the exact SHA, mandate, authority, remaining attempts, known quota, source access, evidence transfer and required tools. Use existing mechanical checks. Check that all known requests have responses or documented limitations. Keep one list of missing prerequisites and resolve them together. Stop before launch if a known material gap remains. A completed verdict requires the post-verdict procedure in the functional eligibility ADR.
 
-1. Inform the human that a fresh-session re-audit is required.
-2. Provide the exact steps:
-   - For MathAuditAgent: start a new eligible session under §2, paste Stage 05 playbook from §8 of this file, provide `04-draft.md` and `02-research.md`.
-   - For ComplianceAgent: open a **new** Claude Code terminal session, paste Stage 06 playbook from §8 of this file, read the four input files listed there.
-3. The re-audit output replaces `05-math-audit.md` and/or `06-compliance.md` in the artifact folder.
-4. After re-audit, re-run the blocked pipeline protocol from §9.3 step 1.
+Once the evidence is ready, follow these steps.
+
+1. Use an existing valid authorization within its limits. Otherwise request only the missing decision. Hand off all evidence together, excluding private reasoning.
+2. Start a fresh eligible §2 instance with the applicable §8 playbook, all required inputs and the reconciled evidence. Start independent Compliance only after a valid 05 PASS for the same candidate.
+3. Write the new report in a separate run directory linked to the prior run. Keep original reports immutable. Only the current valid result for the exact revision may advance the pipeline.
+4. On PASS advance to the next required stage. Otherwise update the same triage report. Never retry unchanged findings without new evidence or remediation.
