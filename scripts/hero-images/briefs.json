@@ -46,15 +46,15 @@
         "Una app sustituye automáticamente a un banco"
       ],
       "alt": "",
-      "sourceContentHash": "26f9eaf8a6b4215f3d087c7245636c2aaff2bde62d3f2d0cd400fd2fc34addbe",
+      "sourceContentHash": "9315ef2cf52829fd011149ea9b93d2874cf2975b53511fa69f7636105cbae1c9",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-20",
+        "reviewedAt": "2026-12-22",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión R3 del texto y de la escena. La tarjeta, el teléfono y el folleto permiten comparar condiciones por canal. La ilustración no representa una autorización para menores ni fija importes de despacho. Se conserva el recurso existente."
+        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas ni exenciones."
       }
     },
     {
@@ -605,15 +605,15 @@
         "No payment-network mark, logo, brand, flag or readable personal data."
       ],
       "alt": "",
-      "sourceContentHash": "9b0dfa1e23c770e8299dd69eb37f4410a911cf107a1dd1b329cb8cc9dabec51f",
+      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-22",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit."
+        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. El documento de identidad, la tarjeta y las llaves ilustran los trámites sin sugerir apertura garantizada."
       }
     },
     {

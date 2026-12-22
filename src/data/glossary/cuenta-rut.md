@@ -1,13 +1,13 @@
 ---
 term: "Cuenta RUT"
-shortDefinition: "Cuenta bancaria gratuita de BancoEstado disponible para cualquier chileno o extranjero con RUT. Es la cuenta más masiva del sistema financiero chileno."
+shortDefinition: "Cuenta vista de BancoEstado sin costo de mantención. Algunas operaciones tienen tarifa."
 relatedTerms: ["dicom", "cmf", "sii"]
 relatedLaws:
   - href: /leyes/ley-21130-modernizacion-bancaria/
     label: Ley 21.130 — Modernización de la Banca
 ---
 
-La **Cuenta RUT** es una cuenta vista gratuita que ofrece BancoEstado. Está disponible para cualquier persona con RUT chileno, incluidos extranjeros en proceso de regularización, sin requisitos de renta ni historial crediticio. Con más de 14 millones de titulares, es la cuenta más masiva del sistema financiero del país.
+La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de identidad vigente. Desde los 12 y hasta los 17 años interviene el representante legal. Consulta los [requisitos y tarifas de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
 
 ## ¿Qué es una cuenta vista?
 
@@ -19,7 +19,7 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 - Pagar en comercios con débito (Maestro/Redcompra)
 - Transferencias a otros bancos (TEF)
 - Pagar cuentas de servicios básicos
-- Operar en cajeros BancoEstado sin costo
+- Girar y consultar saldo sin costo en cajeros BancoEstado
 
 ## Limitaciones relevantes
 

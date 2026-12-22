@@ -40,7 +40,7 @@
     },
     {
       "slug": "bancos-y-fintech-chile",
-      "sourceContentHash": "26f9eaf8a6b4215f3d087c7245636c2aaff2bde62d3f2d0cd400fd2fc34addbe",
+      "sourceContentHash": "9315ef2cf52829fd011149ea9b93d2874cf2975b53511fa69f7636105cbae1c9",
       "title": "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
       "tags": [
         "bancos",
@@ -53,9 +53,9 @@
       "cluster": "bancos-fintech",
       "sourcePath": "src/data/blog/bancos-y-fintech-chile.md",
       "heroImage": "/images/hero/bancos-y-fintech-chile.avif",
-      "summary": "Información vigente al 2026 12 17. Revisamos los requisitos y las tarifas de CuentaRUT el 20 de diciembre de 2026. Confirma las condiciones con la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos c...",
+      "summary": "Información vigente al 2026 12 17. El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El corte general sigue siendo el 17 de...",
       "leadParagraphs": [
-        "> **Información vigente al 2026-12-17.** Revisamos los requisitos y las tarifas de CuentaRUT el 20 de diciembre de 2026. Confirma las condiciones con la entidad antes de contratar.",
+        "> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.",
         "Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.",
         "> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos. > > **Vigencia:** 2026-12-17. > > **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)."
       ],
@@ -69,8 +69,8 @@
         "Calendario: finanzas abiertas y normativa CMF",
         "Qué cambia entre 2023 y 2027"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-12-17.** Revisamos los requisitos y las tarifas de CuentaRUT el 20 de diciembre de 2026. Confirma las condiciones con la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas. ## ¿Qué cuenta me conviene? > **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferi",
-      "wordCount": 1690,
+      "bodyExcerpt": "> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas. ## ¿Qué cuenta me conviene? > **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corrien",
+      "wordCount": 1753,
       "sourceFile": "bancos-y-fintech-chile.md"
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "slug": "finanzas-para-migrantes-chile",
-      "sourceContentHash": "9b0dfa1e23c770e8299dd69eb37f4410a911cf107a1dd1b329cb8cc9dabec51f",
+      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
       "title": "Cómo ordenar tus finanzas en Chile siendo migrante",
       "tags": [
         "migrantes",
@@ -763,7 +763,7 @@
         "¿Qué documentos puede pedirte el propietario?"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar. > Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), > Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar, así que te indicamos dónde confirmar cada uno antes de actuar. --- ## Paso 1 — El RUT y la cédula de extranjero El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes residencia en Chile o no. ### ¿Necesitas solicitar un RUT? **Si ya tienes residencia y cédula de identidad para extranjeros:** No debes solicitar un RUT por separado. El SII registra automáticamente a las personas extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para efectos tributarios. Tu cédula de extranjero ya incluye ese número. Fuente: , *",
-      "wordCount": 1500,
+      "wordCount": 1519,
       "sourceFile": "finanzas-para-migrantes-chile.md"
     },
     {

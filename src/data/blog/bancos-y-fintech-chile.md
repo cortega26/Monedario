@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
 slug: bancos-y-fintech-chile
 pubDate: 2026-06-17T12:00:00-04:00
-updatedDate: 2026-12-20T12:05:13-03:00
+updatedDate: 2026-12-22T10:45:00-03:00
 tags:
   - bancos
   - fintech
@@ -54,7 +54,7 @@ reviewPolicy:
   computedAt: "2026-07-01"
 ---
 
-> **Información vigente al 2026-12-17.** Revisamos los requisitos y las tarifas de CuentaRUT el 20 de diciembre de 2026. Confirma las condiciones con la entidad antes de contratar.
+> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.
 
 Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
 
@@ -76,7 +76,7 @@ _Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta vista](https://www.cmfchile.cl
 
 ### Cuenta corriente
 
-Funciona con «cheques, tarjeta de débito u otros». Según la CMF, un requisito frecuente, no universal, es que el cliente «demuestre solvencia económica», y la evaluación varía según el banco. Conviene consultar el criterio del banco que te interese.
+Funciona con «cheques, tarjeta de débito u otros». Según la CMF, un requisito frecuente es que el cliente «demuestre solvencia económica», y la evaluación varía según el banco. Conviene consultar el criterio del banco que te interese.
 
 _Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
 
@@ -103,7 +103,7 @@ _Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN](https://www.bcn.cl/leychile/na
 
 > **Respuesta rápida:** busca la razón social exacta de la entidad, no el nombre de la app, en la lista de la CMF que corresponde a su servicio: bancos, emisores de prepago no bancarios o, para los servicios profesionales enumerados en la Ley 21.521, el Registro de Prestadores de Servicios Financieros.
 >
-> **Excepciones frecuentes:** la inscripción en el registro no equivale a autorización. La CMF dice: «La sola inscripción en el RPSF no habilita». Además, algunas entidades, como los bancos, pueden operar sin inscribirse según su marco propio.
+> **Excepciones frecuentes:** la inscripción en el registro no equivale a autorización. La CMF dice: «La sola inscripción en el RPSF no habilita». El art. 5 n.º 3 permite a los bancos prestar servicios de enrutamiento de órdenes e intermediación de instrumentos financieros sin esa inscripción, conforme a su marco legal.
 >
 > **Vigencia:** 2026-12-17.
 >
@@ -114,7 +114,7 @@ _Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN](https://www.bcn.cl/leychile/na
 1. **Anota la razón social exacta.** Por ejemplo, BancoEstado figura como «BANCO DEL ESTADO DE CHILE».
 2. **Si dice ser banco**, búscalo en el [listado de bancos de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/).
 3. **Si ofrece tarjeta de prepago o «Cuenta de Provisión de Fondos» de un emisor no bancario**, búscalo en la [lista de emisores no bancarios de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/), que son «Sociedades Anónimas Especiales autorizadas por la CMF».
-4. **Para los servicios profesionales enumerados en el art. 5 de la Ley 21.521**, consulta el [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y confirma el servicio concreto que figura para esa entidad, su autorización específica y si aplica alguna excepción.
+4. **Para los servicios profesionales enumerados en el art. 5 de la Ley 21.521**, consulta el [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y comprueba qué servicio figura autorizado para la entidad. Si invoca una excepción, contrástala por separado con el art. 5 y su normativa específica. La ausencia en el registro no acredita una exención.
 5. **Distingue inscripción de autorización.** El [trámite de inscripción](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios) y la autorización para un servicio son cosas distintas.
 6. **Si no encuentras a la entidad o el servicio** en la lista que corresponde, no tienes verificación de que esté regulada para eso. Antes de concluir algo, comprueba si el servicio cuenta con autorización específica o si aplica una excepción.
 
@@ -126,7 +126,7 @@ _Vigencia: 2026-12-17._
 
 - **Qué está aprobado (ley y normas):** la Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023 (Diario Oficial, CVE 2246446, pp. 1 y 34). La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
 - **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF (artículo primero transitorio de la ley). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
-- **Desde cuándo se aplica (implementación operativa):** la NCG 569 fija «36 meses contados desde su primera dictación» (p. 41), con implementación escalonada. El plazo se cuenta desde la primera dictación de la NCG 514 (3 de julio de 2024). Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
+- **Implementación operativa.** La NCG 569 menciona 36 meses desde la primera publicación de la NCG 514 (§ D, p. 39) y también desde su primera dictación (p. 41). Son referencias distintas. Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
 - **Qué cambia hoy y después (comparación):** hoy rigen la Ley 21.521 (vigencia general desde el 3 de febrero de 2023, con excepciones) y la NCG 502 (desde el 3 de febrero de 2024). Después, si se cumple la previsión de julio de 2027, el art. 23 aplicaría a los proveedores de servicios basados en información o de iniciación de pagos, según corresponda. Hasta entonces, no des por disponible ninguna conexión de ese tipo.
 - **Fuentes oficiales:** las enlazadas en este bloque. Vigencia: 2026-12-17.
 
@@ -135,7 +135,7 @@ _Vigencia: 2026-12-17._
 La CuentaRUT es una cuenta vista de BancoEstado. Las condiciones de este bloque son solo de este producto.
 
 - **Renta y antecedentes:** BancoEstado no exige acreditar renta ni antecedentes comerciales.
-- **Identificación:** chilenos y extranjeros necesitan cédula de identidad nacional vigente.
+- **Identificación:** BancoEstado pide «Cédula de Identidad Nacional vigente». ChileAtiende indica cédula de identidad vigente para chilenos y extranjeros. El RUT por sí solo no basta.
 - **Edad mínima:** 12 años.
 
 ### Entre 12 y 17 años
@@ -162,8 +162,8 @@ _Fuentes al 20 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoe
 ### Cuánto cuesta reponer la tarjeta
 
 - **En persona.** Por extravío, robo o hurto cuesta $1.000 en sucursales BancoEstado, oficinas BancoEstado Express y Centros de Tarjetas del Metro. Por deterioro, el cambio es gratis si entregas la tarjeta anterior.
-- **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html), la [respuesta general de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
+- **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
 
-**Antes de pagar**, revisa el importe en la app. La [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) muestra dos valores distintos, $3.900 y $4.900. Usamos $4.900 como referencia porque coincide con el importe que el banco muestra en las instrucciones de pago del trámite.
+**Antes de pagar**, revisa el importe en la app. Tanto la [respuesta general sobre reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) como la [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) muestran dos valores distintos, $3.900 y $4.900. Usamos $4.900 como referencia porque coincide con el importe que el banco muestra en las instrucciones de pago del trámite.
 
 _Tarifas contrastadas el 20 de diciembre de 2026._

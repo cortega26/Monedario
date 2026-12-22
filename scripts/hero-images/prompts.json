@@ -61,13 +61,13 @@
       "targetImagePath": "/images/hero/bancos-y-fintech-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "26f9eaf8a6b4215f3d087c7245636c2aaff2bde62d3f2d0cd400fd2fc34addbe",
-      "briefHash": "d41e1b5eb944b9e74feaf1eb7ab64b5f75df93527a23aefded60c5e1dda86fe7",
+      "sourceContentHash": "9315ef2cf52829fd011149ea9b93d2874cf2975b53511fa69f7636105cbae1c9",
+      "briefHash": "eabe1ea9c671ee33eca5f6c6ae35e1bd33cf0b5ebc4b6e5c0b75d5c7b6825992",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-20",
+        "reviewedAt": "2026-12-22",
         "reviewedBy": "agent/source-review",
-        "method": "Revisión R3 del texto y de la escena. La tarjeta, el teléfono y el folleto permiten comparar condiciones por canal. La ilustración no representa una autorización para menores ni fija importes de despacho. Se conserva el recurso existente."
+        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas ni exenciones."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1061,13 +1061,13 @@
       "targetImagePath": "/images/hero/finanzas-para-migrantes-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "9b0dfa1e23c770e8299dd69eb37f4410a911cf107a1dd1b329cb8cc9dabec51f",
-      "briefHash": "c0b5ca71de113d855013acd49061a8f1fd917df9241dc6c653690e2b2f0cfbc6",
+      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
+      "briefHash": "3ef69ffc473b23a3d790fc7e0c57d1e258dd86f8a7565570bcadbd0024cd77e8",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-22",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit."
+        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. El documento de identidad, la tarjeta y las llaves ilustran los trámites sin sugerir apertura garantizada."
       },
       "template": "A",
       "promptTrack": "A",

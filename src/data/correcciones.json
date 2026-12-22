@@ -1,6 +1,86 @@
 {
   "corrections": [
     {
+      "id": "bancos-fintech-excepciones-reposicion",
+      "title": "Exenciones, finanzas abiertas y reposición de CuentaRUT",
+      "pages": [
+        {
+          "href": "/posts/bancos-y-fintech-chile/",
+          "label": "Bancos y fintech en Chile"
+        }
+      ],
+      "wrong": [
+        "El paso sobre el registro podía hacer creer que allí se comprueban exenciones. La guía no distinguía los dos hitos de la NCG 569 ni las dos respuestas contradictorias del banco."
+      ],
+      "fixed": [
+        "El registro no determina por sí solo una exención. Distinguimos la previsión de implementación de la fecha legal y advertimos que ambas respuestas de reposición contienen tarifas contradictorias."
+      ],
+      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). Diario Oficial, CVE 2246446, páginas 1 y 34. BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf). https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html https://www.cmfchile.cl/cmf/normativa/Buscador-de-normativa-Consulta-Global/106895%3ANorma-de-Caracter-General-N-514",
+      "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+      "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa.",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "cuentarut-menores-migrantes",
+      "date": "2026-12-22",
+      "title": "CuentaRUT para migrantes",
+      "pages": [
+        {
+          "href": "/posts/finanzas-para-migrantes-chile/",
+          "label": "CuentaRUT para migrantes"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor."
+      ],
+      "fixed": [
+        "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "cuentarut-requisitos-glosario",
+      "date": "2026-12-22",
+      "title": "Cuenta RUT",
+      "pages": [
+        {
+          "href": "/glosario/cuenta-rut/",
+          "label": "Cuenta RUT"
+        }
+      ],
+      "wrong": [
+        "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo."
+      ],
+      "fixed": [
+        "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "ley-fintech-vigencia-y-registro",
+      "date": "2026-12-22",
+      "title": "Ley Fintech",
+      "pages": [
+        {
+          "href": "/leyes/ley-21521-fintech/",
+          "label": "Ley Fintech"
+        }
+      ],
+      "wrong": [
+        "La ficha confundía publicación y vigencia, generalizaba la inscripción y atribuía reglas a rangos incorrectos."
+      ],
+      "fixed": [
+        "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323 https://www.diariooficial.interior.gob.cl/publicaciones/2023/01/04/43442/01/2246446.pdf",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
       "id": "bancos-fintech-registro-y-autorizacion",
       "date": "2026-12-17",
       "title": "Cómo comprobar qué servicio financiero está autorizado",
