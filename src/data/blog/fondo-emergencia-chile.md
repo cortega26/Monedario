@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía práctica para construir tu colchón de emergencia en Chile: cuánto ahorrar, en qué instrumentos con liquidez real y cómo hacerlo paso a paso."
 slug: fondo-emergencia-chile
 pubDate: 2026-05-03T12:00:00-04:00
-updatedDate: 2026-09-29T00:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - fondo-emergencia
   - ahorro
@@ -30,7 +30,7 @@ articleLead:
     - label: "CMF — Comisión para el Mercado Financiero"
       href: "https://www.cmfchile.cl/portal/principal/613/w3-channel.html"
     - label: "BancoEstado — Cuenta RUT"
-      href: "https://www.bancoestado.cl/"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
   covers:
     - "Por qué necesitas un fondo de emergencia antes de invertir."
     - "Cuánto debes acumular según tu situación laboral."

@@ -98,10 +98,80 @@ it("mantiene el registro de las correcciones publicadas", () => {
       "cuentarut-requisitos-glosario",
       "cuentarut-menores-migrantes",
       "fondo-emergencia-giros-cuentarut",
+      "asesores-inversion-registro",
     ])
   );
   // Solo se registran errores que llegaron a publicarse.
   expect(ids).not.toContain("bancos-fintech-excepciones-reposicion");
+});
+
+const file = (path: string) => readFileSync(path, "utf8");
+const between = (text: string, from: string, to: string) => {
+  const start = text.indexOf(from);
+  const end = text.indexOf(to, start + from.length);
+  if (start < 0 || end < 0) throw new Error(`Falta el tramo: ${from} … ${to}`);
+  return text.slice(start, end);
+};
+const auditedCorrections = [
+  "asesores-inversion-registro",
+  "fondo-emergencia-giros-cuentarut",
+  "cuentarut-menores-migrantes",
+  "cuentarut-requisitos-glosario",
+  "ley-fintech-vigencia-y-registro",
+  "bancos-fintech-registro-y-autorizacion",
+];
+const corrections = () =>
+  (
+    JSON.parse(file("src/data/correcciones.json")) as {
+      corrections: {
+        id: string;
+        date: string;
+        pages: { href: string }[];
+      }[];
+    }
+  ).corrections.filter(c => auditedCorrections.includes(c.id));
+
+// Texto que pasó por auditoría. Si este test falla, verifica el cambio contra
+// la fuente primaria y solo entonces actualiza con `vitest -u`.
+it("no cambia el texto auditado sin volver a verificarlo", async () => {
+  const blog = "src/data/blog/";
+  const invest = file(
+    blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
+  );
+  const migrants = file(blog + "finanzas-para-migrantes-chile.md");
+  const audited = [
+    file(blog + "bancos-y-fintech-chile.md"),
+    file("src/data/glossary/cuenta-rut.md"),
+    file("src/data/laws/ley-21521-fintech.md"),
+    migrants,
+    between(
+      file(blog + "fondo-emergencia-chile.md"),
+      "**Cuenta vista o Cuenta RUT**",
+      "\n\n**"
+    ),
+    between(invest, "> **Contenido educativo.**", "\n\n"),
+    between(invest, "Si tu situación incluye rentas", "## Preguntas"),
+    JSON.stringify(corrections(), null, 2),
+  ].join("\n=====\n");
+  await expect(audited).toMatchFileSnapshot(
+    "./__snapshots__/fintech-texto-auditado.snap"
+  );
+});
+
+it("fecha cada página corregida al menos en el día de su corrección", () => {
+  for (const { date, pages } of corrections()) {
+    for (const { href } of pages) {
+      const slug = /^\/posts\/([^/]+)\/$/.exec(href)?.[1];
+      if (!slug) continue;
+      const extension = slug.startsWith("como-elegir") ? ".mdx" : ".md";
+      const updated = /^updatedDate: (\d{4}-\d{2}-\d{2})/m.exec(
+        file("src/data/blog/" + slug + extension)
+      )?.[1];
+      expect(updated && updated >= date, `${slug}: ${updated} < ${date}`).toBe(
+        true
+      );
+    }
+  }
 });
 
 it("fecha la verificación de las leyes sin depender de la zona horaria", () => {

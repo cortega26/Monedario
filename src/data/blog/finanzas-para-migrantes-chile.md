@@ -17,7 +17,7 @@ topicRole: owner
 canonicalTopic: finanzas-iniciales-migrantes-chile
 lang: es-CL
 featured: false
-updatedDate: 2026-12-22T10:45:00-03:00
+updatedDate: 2026-12-23T12:00:00-03:00
 draft: false
 articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
 articleLead:
@@ -117,7 +117,6 @@ extranjeros en Chile.
 - **Por la app:** confirma los requisitos según tu edad y situación antes de iniciar el trámite.
 - **Vía web:** puedes iniciar la solicitud en línea, pero el contrato debe firmarse
   presencialmente en una sucursal.
-- **Tarjeta física:** el plástico de la CuentaRUT se entrega solo en territorio nacional.
 
 > Fuente: [BancoEstado — CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
 > y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)

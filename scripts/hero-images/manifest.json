@@ -213,7 +213,7 @@
     },
     {
       "slug": "como-elegir-inversion-segun-plazo-riesgo-objetivos",
-      "sourceContentHash": "bd288dc1b917154a2b91e9f6a9dbed6e01b1f4142bbd03e642369c28e31e847b",
+      "sourceContentHash": "7b490e98a87a02a5f3e647fc0032a695b8cdffe05665a91f08dbc1f0da10a0df",
       "title": "Cómo elegir una inversión en Chile: plazo, riesgo y objetivos",
       "tags": [
         "inversiones",
@@ -242,8 +242,8 @@
         "4. ¿Cuánta caída puedes tolerar sin vender?",
         "5. ¿Sabes cómo tributa lo que vas a comprar?"
       ],
-      "bodyExcerpt": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar un asesor de inversión registrado en ",
-      "wordCount": 2063,
+      "bodyExcerpt": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar a un asesor de inversión y comprobar ",
+      "wordCount": 2101,
       "sourceFile": "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "slug": "finanzas-para-migrantes-chile",
-      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
+      "sourceContentHash": "246ec64b314454808f36df325e4e7ac2e091e46f06ff44e0c8b057a1ed0516d4",
       "title": "Cómo ordenar tus finanzas en Chile siendo migrante",
       "tags": [
         "migrantes",
@@ -763,7 +763,7 @@
         "¿Qué documentos puede pedirte el propietario?"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar. > Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), > Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar, así que te indicamos dónde confirmar cada uno antes de actuar. --- ## Paso 1 — El RUT y la cédula de extranjero El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes residencia en Chile o no. ### ¿Necesitas solicitar un RUT? **Si ya tienes residencia y cédula de identidad para extranjeros:** No debes solicitar un RUT por separado. El SII registra automáticamente a las personas extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para efectos tributarios. Tu cédula de extranjero ya incluye ese número. Fuente: , *",
-      "wordCount": 1562,
+      "wordCount": 1548,
       "sourceFile": "finanzas-para-migrantes-chile.md"
     },
     {
@@ -838,7 +838,7 @@
     },
     {
       "slug": "fondo-emergencia-chile",
-      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
+      "sourceContentHash": "c5955109d948b94467877c269e146de00c2fd16a69609ce7b30123ee77f27307",
       "title": "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo",
       "tags": [
         "fondo-emergencia",

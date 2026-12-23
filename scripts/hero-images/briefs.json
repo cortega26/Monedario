@@ -186,15 +186,15 @@
         "El horizonte elimina el riesgo"
       ],
       "alt": "",
-      "sourceContentHash": "bd288dc1b917154a2b91e9f6a9dbed6e01b1f4142bbd03e642369c28e31e847b",
+      "sourceContentHash": "7b490e98a87a02a5f3e647fc0032a695b8cdffe05665a91f08dbc1f0da10a0df",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo corregido sobre asesores de inversión, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
       }
     },
     {
@@ -605,7 +605,7 @@
         "No payment-network mark, logo, brand, flag or readable personal data."
       ],
       "alt": "",
-      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
+      "sourceContentHash": "246ec64b314454808f36df325e4e7ac2e091e46f06ff44e0c8b057a1ed0516d4",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -613,7 +613,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con los casos de sucursal ampliados, el brief y la miniatura de 300 px del AVIF. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso."
+        "method": "Cotejo del 2026-12-23 entre la guía sin la frase sobre la entrega de la tarjeta, el brief y la imagen vista a 600 px. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso."
       }
     },
     {
@@ -689,7 +689,7 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
+      "sourceContentHash": "c5955109d948b94467877c269e146de00c2fd16a69609ce7b30123ee77f27307",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -697,7 +697,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el costo de giro en cajeros ajenos, el brief y la miniatura de 300 px del AVIF. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fuente del tarifario actualizada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       }
     },
     {

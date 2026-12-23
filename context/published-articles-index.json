@@ -120,7 +120,8 @@
       ],
       "sourcePath": "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
       "heroImage": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
-      "summary": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La..."
+      "summary": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "como-hacer-presupuesto-mensual-chile",
@@ -370,7 +371,7 @@
       "sourcePath": "src/data/blog/finanzas-para-migrantes-chile.md",
       "heroImage": "/images/hero/finanzas-para-migrantes-chile.avif",
       "summary": "Información vigente al 2026 06 22. Los requisitos de trámites del Estado pueden cambiar. Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas...",
-      "updatedDate": "2026-12-22T10:45:00-03:00"
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "finiquito-e-indemnizaciones-en-chile",
@@ -421,7 +422,7 @@
       "sourcePath": "src/data/blog/fondo-emergencia-chile.md",
       "heroImage": "/images/hero/fondo-emergencia-chile.avif",
       "summary": "Información vigente al 2026 05 03. Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay u...",
-      "updatedDate": "2026-09-29T00:00:00Z"
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "fondos-afp-a-b-c-d-e",

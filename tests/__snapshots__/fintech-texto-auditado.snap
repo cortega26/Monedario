@@ -1,0 +1,663 @@
+---
+title: "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta"
+seoTitle: "Bancos y Fintech en Chile: Cómo Elegir | Monedario"
+author: "Equipo Monedario"
+description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
+slug: bancos-y-fintech-chile
+pubDate: 2026-06-17T12:00:00-04:00
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - bancos
+  - fintech
+  - cuenta-vista
+  - cuentarut
+  - finanzas-personales
+category: general
+cluster: bancos-fintech
+topicRole: owner
+canonicalTopic: tipos-de-cuenta-banco-vs-fintech-chile
+lang: es-CL
+heroImage: /images/hero/bancos-y-fintech-chile.avif
+featured: false
+draft: false
+articleAdvisory: "Contenido educativo. Tarifas y productos cambian; verifica directamente con cada banco o fintech antes de contratar."
+articleLead:
+  answer: "Si no se necesitan cheques, para el uso diario corresponde una cuenta vista, como la CuentaRUT de BancoEstado: según la CMF permite débito, remuneraciones y giros, y no admite cheques. Si se necesitan cheques, corresponde la cuenta corriente; para juntar dinero, la cuenta de ahorro. Antes de contratar con una app, conviene anotar la razón social de quien presta el servicio y buscarla en la CMF: en el listado de bancos, en la lista de emisores no bancarios de tarjetas de pago con provisión de fondos o, para los servicios profesionales enumerados en la Ley 21.521, en el Registro de Prestadores de Servicios Financieros."
+  validAsOf: 2026-12-17
+  officialSources:
+    - label: "CMF Educa — Cuenta vista"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-27449.html"
+    - label: "BancoEstado — CuentaRUT"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+    - label: "CMF — Registro de Prestadores de Servicios Financieros"
+      href: "https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O"
+    - label: "CMF — Listado de bancos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/"
+    - label: "CMF — Emisores no bancarios de tarjetas de pago con provisión de fondos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/"
+  covers:
+    - "Qué tipos de cuenta existen y para qué sirve cada una."
+    - "En qué se diferencia un banco de una fintech."
+    - "Cómo abrir una cuenta básica (CuentaRUT) y qué pide."
+    - "Cuánto cuesta usar la CuentaRUT y reponer la tarjeta."
+    - "Cómo verificar quién presta el servicio: banco, servicio de la Ley 21.521 o tarjeta prepago."
+  limits:
+    - "No compara tarifas entre entidades ni rankea bancos o fintech específicos."
+    - "No reemplaza asesoría financiera personalizada."
+    - "Las tarifas y condiciones cambian; verifica directamente con cada entidad."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.bancos-y-fintech-chile
+  computedAt: "2026-07-01"
+---
+
+> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.
+
+Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
+
+## ¿Qué cuenta me conviene?
+
+> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF.
+>
+> **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
+
+### Cuenta vista
+
+Según la CMF, quien la tiene «no tiene la posibilidad de tener cheques». Con ella puedes recibir remuneraciones, usar tarjeta de débito y hacer giros.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html)._
+
+### Cuenta corriente
+
+Funciona con «cheques, tarjeta de débito u otros». Según la CMF, un requisito frecuente es que el cliente «demuestre solvencia económica», y la evaluación varía según el banco. Conviene consultar el criterio del banco que te interese.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
+
+### Cuenta de ahorro
+
+En la cuenta de ahorro a plazo con giro diferido, la CMF establece una «anticipación mínima de 30 días corridos» para avisar al banco. Como excepción, el banco puede permitir a las personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html)._
+
+## Banco o fintech: qué cambia
+
+Tener una app no define el régimen. Importa qué servicio específico presta la entidad y bajo qué marco. La Ley 21.521 (Ley Fintec) se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Estas son sus reglas clave, con el texto primero y la explicación después:
+
+- **Art. 5, Ley 21.521:** para los servicios profesionales que enumera, rige como regla general que los prestadores estén «inscritos en el Registro». La misma norma admite excepciones «sin necesidad de estar inscritos», según el marco propio de cada entidad. Por ejemplo, sus numerales 3, 5 y 7 incluyen a los bancos: enrutamiento de órdenes e intermediación de instrumentos financieros (3), asesoría de inversión (5) e intermediación y custodia de instrumentos financieros (7).
+- **Art. 7, Ley 21.521:** para los prestadores sujetos al régimen del Registro de Prestadores de Servicios Financieros (RPSF) que prestan los servicios enumerados, «se deberá contar con la autorización respectiva de la Comisión». Esta exigencia se refiere solo a ese régimen: no se extiende a las entidades que operan sin necesidad de estar inscritas según su marco propio.
+- **Art. 23, Ley 21.521 (a futuro):** los proveedores de servicios basados en información o de iniciación de pagos del sistema de finanzas abiertas, según corresponda, deberán «obtener su consentimiento previo y explícito» antes de consultar información o iniciar pagos en tu nombre.
+- **NCG 502 (CMF):** «La presente normativa entra en vigor a contar del 3 de febrero de 2024» (p. 126). Desarrolla el régimen de inscripción y autorización del título II.
+
+> **Nota (resumen orientativo):** Esta síntesis simplifica la norma para fines informativos y no reemplaza su texto. Su aplicación puede depender del servicio, del prestador y de la interpretación administrativa o judicial. Revisa la fuente oficial o asesórate si es un caso complejo.
+
+_Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03), [NCG 502 CMF](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf)._
+
+## Cómo verificar quién presta el servicio
+
+> **Respuesta rápida:** busca la razón social exacta de la entidad, no el nombre de la app, en la lista de la CMF que corresponde a su servicio: bancos, emisores de prepago no bancarios o, para los servicios profesionales enumerados en la Ley 21.521, el Registro de Prestadores de Servicios Financieros.
+>
+> **Excepciones frecuentes:** la inscripción en el registro no equivale a autorización. La CMF dice: «La sola inscripción en el RPSF no habilita». El art. 5 permite a los bancos prestar sin esa inscripción, conforme a su marco legal, los servicios de enrutamiento de órdenes, intermediación y custodia de instrumentos financieros y asesoría de inversión (n.º 3, 5 y 7).
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF, trámite de inscripción y autorización](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios), [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O).
+
+**Pasos de verificación** (regla general: usar la lista que corresponde al servicio; excepción: la inscripción por sí sola no basta, ver paso 5):
+
+1. **Anota la razón social exacta.** Por ejemplo, BancoEstado figura como «BANCO DEL ESTADO DE CHILE».
+2. **Si dice ser banco**, búscalo en el [listado de bancos de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/).
+3. **Si ofrece tarjeta de prepago o «Cuenta de Provisión de Fondos» de un emisor no bancario**, búscalo en la [lista de emisores no bancarios de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/), que son «Sociedades Anónimas Especiales autorizadas por la CMF».
+4. **Para los servicios profesionales enumerados en el art. 5 de la Ley 21.521**, consulta el [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y comprueba qué servicio figura autorizado para la entidad. Si invoca una excepción, contrástala por separado con el art. 5 y su normativa específica. La ausencia en el registro no acredita una exención.
+5. **Distingue inscripción de autorización.** El [trámite de inscripción](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios) y la autorización para un servicio son cosas distintas.
+6. **Si no encuentras a la entidad o el servicio** en la lista que corresponde, no tienes verificación de que esté regulada para eso. Antes de concluir algo, comprueba si el servicio cuenta con autorización específica o si aplica una excepción.
+
+_Vigencia: 2026-12-17._
+
+## Calendario: finanzas abiertas y normativa CMF
+
+### Qué cambia entre 2023 y 2027
+
+- **Qué está aprobado (ley y normas):** la Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
+- **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF (artículo primero transitorio de la ley). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
+- **Implementación operativa.** La NCG 569 menciona 36 meses desde la primera publicación de la NCG 514 (§ D, p. 39) y también desde su primera dictación (p. 41). Son referencias distintas. Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
+- **Julio de 2027 sería solo el inicio.** Según la NCG 569 (§ D, pp. 39-41), una vez vigente la norma hay una implementación gradual, con plazos para habilitar las interfaces de datos (API): entre 5 y 18 meses para bancos y emisores de tarjetas de crédito y de prepago, y entre 20 y 30 meses para las demás entidades que indica la norma.
+- **Qué cambia hoy y después (comparación):** hoy rigen la Ley 21.521 (vigencia general desde el 3 de febrero de 2023, con excepciones) y la NCG 502 (desde el 3 de febrero de 2024). Después, si se cumple la previsión de julio de 2027, las conexiones se habilitarían por etapas y el art. 23 aplicaría a los proveedores de servicios basados en información o de iniciación de pagos, según corresponda. No des por disponible una conexión solo porque llegó esa fecha: confirma que la entidad y la función que te interesan ya estén habilitadas.
+- **Fuentes oficiales:** las enlazadas en este bloque. Vigencia: 2026-12-17.
+
+## Cómo abrir una CuentaRUT
+
+La CuentaRUT es una cuenta vista de BancoEstado. Las condiciones de este bloque son solo de este producto.
+
+- **Renta y antecedentes:** BancoEstado no exige acreditar renta ni antecedentes comerciales.
+- **Identificación:** BancoEstado pide «Cédula de Identidad Nacional vigente». ChileAtiende indica cédula de identidad vigente para chilenos y extranjeros. El RUT por sí solo no basta.
+- **Edad mínima:** 12 años.
+- **Sucursal, a cualquier edad:** BancoEstado indica que debes [ir en persona](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html) si tus nombres o apellidos tienen caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas que te represente un familiar directo o si tienes más de 100 años.
+
+### Entre 12 y 17 años
+
+Antes de empezar, revisa [cuándo BancoEstado exige ir a una sucursal](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html). Debes ir si eres extranjero o si tu padre o tu madre es extranjero, si el progenitor que te representa no es cliente del banco o si te representa una persona distinta de tu padre o madre.
+
+Si no estás en esos casos ni en los generales de arriba, tienes dos opciones:
+
+- **Por la app.** Tu padre o madre debe ser cliente de BancoEstado y tener la aplicación activa. Puedes iniciar la solicitud en tu teléfono para que la autorice en su app. También puede iniciarla desde su app para que tú completes la activación en la tuya.
+- **Por la web.** Puedes [iniciar la solicitud en línea](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html) y terminar el trámite en persona junto a tu representante legal.
+
+Para el trámite presencial, lleven ambas cédulas vigentes. Para acreditar la filiación o representación, lleven el certificado de nacimiento o la libreta de familia que identifique al representante. Si corresponde, presenten la resolución judicial ejecutoriada que otorga la representación. Si el certificado, la libreta o la resolución se emitió en el extranjero, BancoEstado pide legalización o apostilla.
+
+Si llegaste recién al país, consulta la [guía de finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/).
+
+_Fuentes al 23 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) y [ChileAtiende, ficha de BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)._
+
+## Tarifas de la CuentaRUT
+
+**Transferencias electrónicas nacionales a otros bancos.** Son gratuitas desde el 15 de abril de 2026. No hay que activar el beneficio. Así lo indican el [anuncio fechado del banco](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html) y la [respuesta específica sobre transferencias](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html).
+
+**Cajeros de otros bancos.** Cada giro cuesta $300 y cada consulta de saldo cuesta $100. En los cajeros de BancoEstado ambas operaciones son gratuitas.
+
+**Compras internacionales y uso en el extranjero.** Cada transacción cuesta 1,9% del monto, con un mínimo de US$0,5. Aplica a las compras internacionales por internet desde Chile y a las compras o retiros de efectivo en el extranjero.
+
+**Duplicado de cartola.** Pedirlo en una sucursal BancoEstado o en BancoEstado Express cuesta UF 0,05 más IVA por cada emisión.
+
+### Cuánto cuesta reponer la tarjeta
+
+- **En persona.** Por extravío, robo o hurto cuesta $1.000 en sucursales BancoEstado, oficinas BancoEstado Express y Centros de Tarjetas del Metro. Por deterioro, el cambio es gratis si entregas la tarjeta anterior.
+- **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
+
+**Antes de pagar**, revisa el importe en la app, porque el banco puede reajustar sus tarifas. La [respuesta general sobre reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y la [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) indican $4.900 para la reposición con despacho.
+
+_Tarifas contrastadas el 23 de diciembre de 2026._
+
+=====
+---
+term: "Cuenta RUT"
+shortDefinition: "Cuenta vista de BancoEstado sin costo de mantención. Algunas operaciones tienen tarifa."
+relatedTerms: ["dicom", "cmf", "sii"]
+relatedLaws:
+  - href: /leyes/ley-21130-modernizacion-bancaria/
+    label: Ley 21.130 — Modernización de la Banca
+---
+
+La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de identidad vigente. Desde los 12 y hasta los 17 años interviene el representante legal. Consulta los [requisitos y tarifas de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
+
+## ¿Qué es una cuenta vista?
+
+Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No tiene línea de crédito ni sobregiro — solo opera con los fondos que tengas disponibles.
+
+## ¿Qué permite hacer?
+
+- Recibir el sueldo por transferencia
+- Pagar en comercios con débito (Redcompra)
+- Transferencias a otros bancos (TEF)
+- Pagar cuentas de servicios básicos
+- Girar y consultar saldo sin costo en cajeros BancoEstado
+
+## Limitaciones relevantes
+
+- **Sin acceso a crédito:** al ser cuenta vista, no da acceso a sobregiro ni a créditos de consumo directamente asociados.
+- **Sin interés:** el saldo no genera rentabilidad.
+
+## ¿Es lo mismo que una cuenta corriente?
+
+No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito). La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
+
+**Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →
+
+=====
+---
+numero: "21.521"
+title: "Ley Nº 21.521 — Promueve la competencia e inclusión financiera a través de la innovación y tecnología en la prestación de servicios financieros (Ley Fintec)"
+shortName: "Ley Fintech (21.521): qué regula en Chile"
+area: bancaria-y-financiera
+effective: 2023-02-03
+bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1187323
+description: "Registro y autorización de servicios financieros, excepciones y consentimiento en el Sistema de Finanzas Abiertas."
+lastVerified: 2026-12-23
+updateTrigger: "Publicación de normativas secundarias de la CMF que definan requisitos operativos para los nuevos tipos de entidades reguladas."
+relatedArticles:
+  - ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026
+draft: false
+---
+
+La **Ley 21.521** se publicó el 4 de enero de 2023. Su vigencia general comenzó el 3 de febrero de 2023, con excepciones según el artículo primero transitorio.
+
+## Cómo verificar un servicio
+
+- **Artículo 5.** La obligación de inscripción depende del servicio y del prestador. Por ejemplo, su n.º 3 contempla a los bancos para enrutamiento de órdenes e intermediación de instrumentos financieros.
+- **Artículo 7.** Para los servicios sujetos a autorización, la inscripción por sí sola no habilita para operar. Consulta el [registro de la CMF](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y verifica el servicio autorizado.
+- **Artículo 23.** El acceso a información de clientes en el Sistema de Finanzas Abiertas está sujeto al consentimiento del cliente en los términos de la ley. Este sistema todavía no opera: la CMF prevé su inicio para julio de 2027, con una implementación gradual posterior.
+
+## Texto oficial
+
+Texto completo: [BCN — Ley 21.521](https://www.bcn.cl/leychile/navegar?idNorma=1187323)
+
+---
+
+_Esta ficha es educativa, no asesoría financiera ni de inversión._
+
+=====
+---
+title: "Cómo ordenar tus finanzas en Chile siendo migrante"
+author: "Equipo Monedario"
+description: "Guía práctica para extranjeros en Chile: cómo obtener el RUT, abrir una cuenta básica (CuentaRUT) y arrendar una vivienda. Pasos orientativos con remisión a fuentes oficiales."
+heroImage: /images/hero/finanzas-para-migrantes-chile.avif
+slug: finanzas-para-migrantes-chile
+pubDate: 2026-06-22T12:00:00-04:00
+tags:
+  - migrantes
+  - rut
+  - cuentarut
+  - arriendo
+  - finanzas-personales
+category: general
+cluster: finanzas-migrantes
+topicRole: owner
+canonicalTopic: finanzas-iniciales-migrantes-chile
+lang: es-CL
+featured: false
+updatedDate: 2026-12-23T12:00:00-03:00
+draft: false
+articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
+articleLead:
+  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Con cédula vigente puedes abrir una CuentaRUT en BancoEstado. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
+  validAsOf: 2026-06-22
+  officialSources:
+    - label: "SII — Obtención de RUT (inscripción)"
+      href: "https://www.sii.cl/destacados/educacion/ciclo_vida_contribuyente/paso_01.html"
+    - label: "SII — Documentos para inscribirse en el RUT"
+      href: "https://www.sii.cl/preguntas_frecuentes/rut_inicio_actividades/001_105_0135.htm"
+    - label: "ChileAtiende — Cédula de identidad para extranjeros (RUN)"
+      href: "https://www.chileatiende.gob.cl/fichas/3337"
+    - label: "BancoEstado — CuentaRUT"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+    - label: "ChileAtiende — CuentaRUT BancoEstado"
+      href: "https://www.chileatiende.gob.cl/fichas/70638/1/pdf"
+    - label: "BCN — Ley N° 20.609 (no discriminación arbitraria)"
+      href: "https://www.bcn.cl/leychile/navegar?idNorma=1042092"
+  covers:
+    - "Cómo obtener el RUT en Chile siendo extranjero."
+    - "Cómo abrir la CuentaRUT con cédula de identidad vigente."
+    - "Qué documentos puede pedirte un propietario al arrendar."
+  limits:
+    - "No cubre visados ni estatus migratorio."
+    - "No cubre AFP, cotizaciones de salud ni remesas."
+    - "Los procedimientos de trámites cambian; verifica en la fuente oficial antes de actuar."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.finanzas-para-migrantes-chile
+  computedAt: "2026-07-01"
+---
+
+> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar.
+> Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl),
+> Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl).
+
+Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad
+tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos
+que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar,
+así que te indicamos dónde confirmar cada uno antes de actuar.
+
+---
+
+## Paso 1 — El RUT y la cédula de extranjero
+
+El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas
+y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes
+residencia en Chile o no.
+
+### ¿Necesitas solicitar un RUT?
+
+**Si ya tienes residencia y cédula de identidad para extranjeros:**
+No debes solicitar un RUT por separado. El SII registra automáticamente a las personas
+extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para
+efectos tributarios. Tu cédula de extranjero ya incluye ese número.
+
+Fuente: [SII — Obtención de RUT](https://www.sii.cl/destacados/educacion/ciclo_vida_contribuyente/paso_01.html),
+[SII — RUT para personas extranjeras](https://www.sii.cl/contribuyentes/contribuyentes_individuales/chilenos_extranjero/rol_unico_tributario.htm)
+
+**Si no tienes residencia y causas o puedes causar impuestos en Chile:**
+Puedes solicitar tu inscripción en el RUT por internet en [sii.cl](https://www.sii.cl). Esta
+vía está pensada para quien tiene una situación tributaria que la justifique, no para toda
+persona extranjera sin residencia. Los documentos exigidos dependen de tu situación y del
+tipo de trámite tributario. Verifica los requisitos actuales en
+[sii.cl](https://www.sii.cl/preguntas_frecuentes/rut_inicio_actividades/001_105_0135.htm) antes de actuar.
+
+> **Verificado con fuente oficial al 2026-06-22.** Fuente: SII (O9, O10, O11). Los requisitos
+> pueden cambiar; consulta sii.cl para la información más reciente.
+
+### ¿Para qué se usa el RUT en la práctica?
+
+Algunos bancos, propietarios y empleadores lo solicitan. Sin embargo, no tener cédula o RUN
+definitivo no impide por sí solo trabajar formalmente ni cotizar: la Dirección del Trabajo
+permite registrar trabajadores migrantes con pasaporte o DNI extranjero mientras no tienen
+RUT del Registro Civil; la Superintendencia de Pensiones permite cotizar en AFP con
+identificación provisoria; Fonasa admite trámites con RUT provisorio y pasaporte. Los
+detalles de cada trámite están fuera del alcance de este artículo — verifica con la entidad
+correspondiente.
+
+Fuentes: [DT](https://www.dt.gob.cl/portal/1628/w3-article-119155.html),
+[SP](https://www.spensiones.cl/portal/institucional/594/w3-article-12267.html),
+[ChileAtiende — Fonasa](https://www.chileatiende.gob.cl/fichas/5241)
+
+---
+
+## Paso 2 — Cuenta bancaria: la CuentaRUT es la puerta de entrada
+
+La **CuentaRUT de BancoEstado** es una cuenta de depósito a la vista disponible para
+extranjeros en Chile.
+
+### ¿Qué necesitas para abrirla?
+
+- **Cédula de identidad vigente.** El número de RUT por sí solo no basta.
+- **Por la app:** confirma los requisitos según tu edad y situación antes de iniciar el trámite.
+- **Vía web:** puedes iniciar la solicitud en línea, pero el contrato debe firmarse
+  presencialmente en una sucursal.
+
+> Fuente: [BancoEstado — CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
+
+**¿Hay edad mínima?**
+Sí: la CuentaRUT se puede abrir desde los 12 años. Entre los 12 y 17 años interviene un
+representante legal. Para usar la app, el padre o la madre debe ser cliente y tener la app activa.
+Debes acudir a una sucursal si eres menor extranjero, si tu padre o madre es extranjero,
+si el progenitor no es cliente o si te representa otra persona. Lleva ambas cédulas
+y el documento que acredite la filiación o representación. Si se emitió en el extranjero, debe estar legalizado o apostillado.
+A cualquier edad, BancoEstado también pide ir a una sucursal si tus nombres o apellidos tienen
+caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas
+que te represente un familiar directo o si tienes más de 100 años.
+
+> Fuente: [BancoEstado — menores](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html) y [documentación](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
+> Revisión parcial de CuentaRUT del 23 de diciembre de 2026. El resto de la guía conserva su fecha de corte.
+
+### ¿Hay otras opciones?
+
+Otros bancos y fintech también operan en Chile. Los requisitos para extranjeros varían por
+institución:
+
+- **Santander** (Cuenta Más Lucas): requiere cédula vigente y evaluación comercial. Su página
+  no garantiza que toda persona extranjera califique.
+- **BCI** (Cuenta Digital): requiere cédula vigente, acreditación de ingresos y evaluación
+  comercial. Verifica la elegibilidad directamente con el banco.
+- **Tenpo:** requiere RUT y cédula chilena vigente y física para el registro — puede ser un
+  requisito bloqueante si aún no tienes cédula de extranjero.
+
+Verifica las condiciones actuales directamente con cada banco o fintech antes de intentar
+la apertura, ya que los requisitos cambian con frecuencia.
+
+Fuentes: [Santander](https://banco.santander.cl/personas/planes/cuenta-mas-lucas/),
+[BCI](https://www.bci.cl/personas/abrir-cuenta-corriente/cuenta-digital/preguntas-frecuentes),
+[Tenpo](https://www.tenpo.cl/como-abrir-tu-cuenta)
+
+---
+
+## Paso 3 — Arrendar: qué te pueden pedir y cómo prepararte
+
+El SII indica que incluso un turista extranjero puede figurar en un contrato privado de
+arriendo usando su pasaporte o documento de identidad extranjero, sin necesitar un RUT.
+
+> **Resumen orientativo — marco legal** (BCN 2026-06-22; verifica el texto vigente antes de actuar):
+>
+> - **Ley N° 18.101** (arrendamientos urbanos): no establece un requisito general de
+>   nacionalidad para el arrendatario.
+> - **Ley N° 21.461** (restitución y cobro): modificó los procedimientos de restitución
+>   del inmueble arrendado; no establece requisitos especiales de acceso para personas extranjeras.
+> - **Ley N° 20.609, art. 2** (no discriminación arbitraria): define la discriminación
+>   arbitraria, según su texto, como toda “distinción, exclusión o restricción que carezca de
+>   justificación razonable, efectuada por agentes del Estado o particulares”, y enumera la
+>   nacionalidad entre los motivos relevantes. Esto no significa que toda distinción por
+>   nacionalidad sea automáticamente ilícita: para serlo debe carecer de justificación
+>   razonable y afectar el ejercicio legítimo de derechos fundamentales.
+>
+> Este resumen tiene fines orientativos, su aplicación depende de las circunstancias de cada
+> caso y no reemplaza asesoría legal profesional.
+
+Fuentes: [BCN — Ley N° 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526),
+[BCN — Ley N° 21.461](https://www.bcn.cl/leychile/Navegar?idNorma=1178004),
+[BCN — Ley N° 20.609](https://www.bcn.cl/leychile/navegar?idNorma=1042092),
+[SII — RUT para personas extranjeras](https://www.sii.cl/contribuyentes/contribuyentes_individuales/chilenos_extranjero/rol_unico_tributario.htm)
+
+### ¿Qué documentos puede pedirte el propietario?
+
+Los antecedentes económicos y garantías se acuerdan en cada contrato, dentro de los límites
+legales y sin discriminación arbitraria. Lo que cada propietario exige varía — consulta
+directamente con él:
+
+- **Cédula de identidad** (chilena o de extranjero) o pasaporte.
+- **RUT**, en los casos en que el propietario lo solicite como parte de sus condiciones.
+- **Comprobante de ingresos**, para acreditar capacidad de pago.
+- **Garantías adicionales:** consulta directamente con el propietario qué condiciones exige.
+
+### Consejo práctico
+
+Si llevas poco tiempo en Chile, conversa con el propietario sobre las condiciones que pueden
+acordar. Tener documentos de identidad e ingresos en orden facilita el proceso.
+
+### ¿El arriendo puede ir en UF?
+
+Sí, es una práctica que existe en el mercado de arriendo chileno. Según el Banco Central, la
+UF (Unidad de Fomento) es un índice de reajustabilidad: su valor se reajusta diariamente entre
+el día 10 de cada mes y el día 9 del siguiente, de acuerdo con la variación del IPC del mes
+calendario anterior. Si el contrato fija el arriendo en UF, su equivalente en pesos dependerá
+del valor vigente y de lo pactado en el contrato. Puedes convertir cualquier valor en UF a
+pesos con la [calculadora de UF](/calculadoras/conversor-uf/).
+
+Fuente: [Banco Central de Chile — metodología de la Unidad de Fomento](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)
+
+---
+
+## Lo que viene después
+
+Una vez que tienes RUT, cuenta y vivienda, los siguientes pasos comunes son:
+
+- **Contrato de trabajo y cotizaciones:** la Dirección del Trabajo permite registrar
+  trabajadores migrantes con pasaporte o DNI extranjero mientras no tienen RUT del Registro
+  Civil. No tener aún la cédula de extranjero no impide por sí solo iniciar un proceso
+  laboral formal. Los detalles de AFP, salud y contratos están fuera del alcance de este
+  artículo — verifica con la entidad correspondiente.
+- **Ampliar tu acceso bancario:** la CuentaRUT es el punto de partida. Qué productos
+  adicionales puedes llegar a acceder depende de cada banco y de tu historial — consulta
+  condiciones directamente con cada entidad. La guía
+  [bancos y fintech en Chile: cómo elegir dónde tener tu cuenta](/posts/bancos-y-fintech-chile/)
+  profundiza en las opciones disponibles.
+- **Remesas:** enviar dinero a tu país de origen tiene sus propias herramientas y costos —
+  también escapa al alcance de este artículo.
+
+---
+
+## Preguntas frecuentes
+
+**¿Necesito residencia definitiva para abrir la CuentaRUT?**
+BancoEstado exige cédula de identidad vigente. Si eres extranjero, confirma con el banco qué documento acepta en tu caso y si debes acudir a una sucursal.
+
+**¿Puedo obtener RUT sin haber vivido en Chile?**
+Depende de tu situación. Si ya tienes residencia y cédula de extranjero, el SII te registra
+automáticamente con tu RUN — no necesitas tramitar un RUT por separado. Si no tienes
+residencia y causas o puedes causar impuestos en Chile, el SII dispone de inscripción por
+internet en sii.cl; los documentos exigidos dependen de tu caso. No es una vía abierta a toda
+persona extranjera sin residencia. Verifica los requisitos actuales en sii.cl antes de actuar.
+
+**¿Cuánto tarda el RUT del Registro Civil?**
+El plazo varía según el flujo del Registro Civil y el tipo de permiso. Para saber el plazo
+actual, consulta directamente en registrocivil.cl o llama a sus sucursales.
+
+**¿Puedo arrendar si recién llegué y no tengo historial crediticio?**
+La legislación de arrendamientos urbanos no establece un requisito de historial crediticio
+ni de nacionalidad. Los antecedentes que el propietario puede exigirte se acuerdan en cada
+contrato; consulta directamente con él qué condiciones acepta.
+
+**¿Cuáles son las cuentas más fáciles de abrir para un migrante?**
+La CuentaRUT de BancoEstado es la opción que cubrimos en este artículo con respaldo de
+fuente verificada. Para otras opciones — fintechs como MACH o Tenpo, u otros bancos —
+verifica directamente con cada entidad, ya que los requisitos para extranjeros varían y
+cambian con frecuencia.
+
+=====
+**Cuenta vista o Cuenta RUT**
+
+Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que no genera prácticamente ningún interés. Es la opción más segura para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo.
+=====
+> **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional
+> personalizada. Las decisiones de inversión dependen de tu situación, horizonte,
+> tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja,
+> considera consultar a un asesor de inversión y comprobar que puede prestar ese servicio.
+=====
+Si tu situación incluye rentas mixtas, patrimonio significativo, instrumentos
+internacionales o APV, considera consultar un
+[asesor de inversión](https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html)
+antes de tomar decisiones con montos relevantes. Según la Ley 21.521, para prestar asesoría
+de inversión en forma profesional hay que estar inscrito en el Registro de Prestadores de
+Servicios Financieros de la CMF y contar con su autorización; los bancos, las aseguradoras
+y otras entidades fiscalizadas pueden hacerlo sin esa inscripción. Comprueba qué servicio
+figura autorizado y, si la entidad invoca una excepción, contrástala por separado. La
+[guía de bancos y fintech](/posts/bancos-y-fintech-chile/) explica cómo.
+
+
+=====
+[
+  {
+    "id": "asesores-inversion-registro",
+    "date": "2026-12-23",
+    "title": "Registro de asesores de inversión",
+    "pages": [
+      {
+        "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+        "label": "Cómo elegir una inversión"
+      }
+    ],
+    "wrong": [
+      "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
+    ],
+    "fixed": [
+      "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado."
+    ],
+    "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
+    "affected": "Personas que buscan asesoría de inversión.",
+    "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+  },
+  {
+    "id": "fondo-emergencia-giros-cuentarut",
+    "date": "2026-12-23",
+    "title": "Costo de los giros en la guía de fondo de emergencia",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía decía que con la CuentaRUT se podía girar en cualquier momento sin costo adicional."
+    ],
+    "fixed": [
+      "Los giros en cajeros de BancoEstado no tienen costo; en cajeros de otros bancos cuestan $300."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "affected": "Personas que mantienen su fondo de emergencia en una CuentaRUT.",
+    "prevention": "Contrastar toda afirmación de gratuidad con el tarifario vigente, incluidas las guías relacionadas."
+  },
+  {
+    "id": "cuentarut-menores-migrantes",
+    "date": "2026-12-23",
+    "title": "CuentaRUT para migrantes",
+    "pages": [
+      {
+        "href": "/posts/finanzas-para-migrantes-chile/",
+        "label": "CuentaRUT para migrantes"
+      }
+    ],
+    "wrong": [
+      "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor.",
+      "Afirmaba, sin respaldo, que la tarjeta se entrega solo en territorio nacional."
+    ],
+    "fixed": [
+      "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa.",
+      "Retiramos esa afirmación."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "cuentarut-requisitos-glosario",
+    "date": "2026-12-23",
+    "title": "Cuenta RUT",
+    "pages": [
+      {
+        "href": "/glosario/cuenta-rut/",
+        "label": "Cuenta RUT"
+      },
+      {
+        "href": "/guias/bancos-fintech/",
+        "label": "Bancos y fintech"
+      }
+    ],
+    "wrong": [
+      "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
+      "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
+      "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y que la CuentaRUT es la cuenta vista más usada del país."
+    ],
+    "fixed": [
+      "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
+      "Retiramos ambas menciones.",
+      "Retiramos ambas afirmaciones."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "ley-fintech-vigencia-y-registro",
+    "date": "2026-12-22",
+    "title": "Ley Fintech",
+    "pages": [
+      {
+        "href": "/leyes/ley-21521-fintech/",
+        "label": "Ley Fintech"
+      }
+    ],
+    "wrong": [
+      "La ficha confundía publicación y vigencia, generalizaba la inscripción y atribuía reglas a rangos incorrectos.",
+      "La ficha usaba un título que no es el oficial."
+    ],
+    "fixed": [
+      "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento.",
+      "Usamos el título publicado por la Biblioteca del Congreso Nacional."
+    ],
+    "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "bancos-fintech-registro-y-autorizacion",
+    "date": "2026-12-17",
+    "title": "Cómo comprobar qué servicio financiero está autorizado",
+    "pages": [
+      {
+        "href": "/posts/bancos-y-fintech-chile/",
+        "label": "Bancos y fintech en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía generalizaba la inscripción en un registro de la CMF sin distinguir el servicio y la autorización exigible. Confundía las fechas de la Ley 21.521 y presentaba las finanzas abiertas como disponibles de forma general.",
+      "Generalizaba la ausencia de requisitos de renta a las cuentas vista. Al describir el ahorro con giro diferido, podía dar a entender que ninguna cuenta de ahorro ofrecía liquidez inmediata."
+    ],
+    "fixed": [
+      "La Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Hay que identificar la entidad y el servicio, consultar el registro aplicable y comprobar la autorización cuando corresponda. La CMF prevé la entrada en vigor de la normativa de finanzas abiertas en julio de 2027, seguida de una implementación gradual.",
+      "Separamos los requisitos de CuentaRUT de las condiciones de otros bancos y acotamos el aviso de retiro y la opción de giro inmediato al ahorro con giro diferido.",
+      "Precisamos que las transferencias electrónicas nacionales de CuentaRUT a otros bancos son gratuitas desde el 15 de abril de 2026. En cajeros de otros bancos el giro cuesta $300 y la consulta de saldo $100. Distinguimos reposición presencial y despacho y precisamos que la vía digital para menores requiere que el padre o la madre sea cliente y tenga la app activa.",
+      "Retiramos las instrucciones para abrir la CuentaRUT desde el extranjero: no pudimos respaldarlas en esta revisión."
+    ],
+    "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+    "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf).",
+    "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa."
+  }
+]

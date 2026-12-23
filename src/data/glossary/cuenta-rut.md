@@ -28,6 +28,6 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 
 ## ¿Es lo mismo que una cuenta corriente?
 
-No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito) y generalmente tiene comisiones mensuales. La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
+No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito). La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
 
 **Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →

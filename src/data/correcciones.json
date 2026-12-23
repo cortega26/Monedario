@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "asesores-inversion-registro",
+      "date": "2026-12-23",
+      "title": "Registro de asesores de inversión",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
+      ],
+      "fixed": [
+        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
+      "affected": "Personas que buscan asesoría de inversión.",
+      "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+    },
+    {
       "id": "fondo-emergencia-giros-cuentarut",
       "date": "2026-12-23",
       "title": "Costo de los giros en la guía de fondo de emergencia",
@@ -22,7 +42,7 @@
     },
     {
       "id": "cuentarut-menores-migrantes",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "title": "CuentaRUT para migrantes",
       "pages": [
         {
@@ -31,10 +51,12 @@
         }
       ],
       "wrong": [
-        "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor."
+        "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor.",
+        "Afirmaba, sin respaldo, que la tarjeta se entrega solo en territorio nacional."
       ],
       "fixed": [
-        "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa."
+        "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa.",
+        "Retiramos esa afirmación."
       ],
       "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
       "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
@@ -42,21 +64,27 @@
     },
     {
       "id": "cuentarut-requisitos-glosario",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "title": "Cuenta RUT",
       "pages": [
         {
           "href": "/glosario/cuenta-rut/",
           "label": "Cuenta RUT"
+        },
+        {
+          "href": "/guias/bancos-fintech/",
+          "label": "Bancos y fintech"
         }
       ],
       "wrong": [
         "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
-        "Mencionaba un límite de depósitos y la red Maestro sin respaldo."
+        "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
+        "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y que la CuentaRUT es la cuenta vista más usada del país."
       ],
       "fixed": [
         "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
-        "Retiramos ambas menciones."
+        "Retiramos ambas menciones.",
+        "Retiramos ambas afirmaciones."
       ],
       "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
       "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
@@ -80,7 +108,7 @@
         "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento.",
         "Usamos el título publicado por la Biblioteca del Congreso Nacional."
       ],
-      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323 https://www.diariooficial.interior.gob.cl/publicaciones/2023/01/04/43442/01/2246446.pdf",
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323",
       "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
       "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
     },
