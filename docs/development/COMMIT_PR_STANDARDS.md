@@ -1,7 +1,7 @@
 # Commit & PR Standards
 
 Rules for commit messages and pull request structure.
-Referenced from `AGENTS.md §8`. Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Rule 8.1 - Commit message format is mandatory
 - Rationale: Structured history improves traceability and release automation.

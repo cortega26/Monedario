@@ -1,7 +1,7 @@
 # Regression Prevention Framework
 
 Rules and CI gates that prevent regressions across contracts, invariants, routes, and performance.
-Referenced from `AGENTS.md §5`. Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Definition: what qualifies as regression
 A regression is any change that degrades previously valid behavior in contracts, invariants, boundaries, routes, build integrity, editorial outputs, or measured performance guardrails.
@@ -20,9 +20,10 @@ A regression is any change that degrades previously valid behavior in contracts,
 - Compliant behavior: PR includes successful run evidence (CI or local command log).
 - Violation: Merging after skipping `check:routes` on routing-related change.
 
-## Rule 5.2 - Coverage thresholds (change-impact)
-- Rationale: Numeric coverage tooling is not fully wired; regression risk still requires measurable thresholds.
-- Enforcement: Thresholds for touched runtime layers:
+## Rule 5.2 - Coverage thresholds (numeric + change-impact)
+- Rationale: A global numeric threshold can be met while a changed layer goes untested; both checks are needed.
+- Enforcement (numeric): `pnpm run test:coverage` enforces the thresholds in `vitest.config.ts` (`coverage.thresholds`) in CI and in `check:ci` (`ADR-20260906-ci-coverage-enforcement.md`).
+- Enforcement (change-impact) for touched runtime layers:
   - If `src/domain/**` changes, at least one file in `tests/domain/**` must be added or modified in same PR. Threshold: 100% of domain-changing PRs.
   - If `src/application/**` changes, at least one file in `tests/application/**` must be added or modified in same PR. Threshold: 100%.
   - If `src/infrastructure/**` changes, at least one file in `tests/infrastructure/**` must be added or modified in same PR. Threshold: 100%.
@@ -70,4 +71,4 @@ A regression is any change that degrades previously valid behavior in contracts,
 
 ## Assumptions (explicit)
 
-- A1: As of 2026-02-28, numeric line/function coverage gate is not configured in CI (`@vitest/coverage-v8` missing). This protocol therefore enforces change-impact coverage thresholds until a numeric coverage gate is added by ADR.
+- A1 (resolved): the numeric coverage gate was added by `docs/adr/ADR-20260906-ci-coverage-enforcement.md`; the change-impact rule in 5.2 remains as a complement.

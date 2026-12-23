@@ -1,7 +1,7 @@
 # Constitution Binding Rules
 
 Rules that bind agent actions to constitutional constraints and architectural invariants.
-Referenced from `AGENTS.md §4`. Source of truth: `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Source of truth: `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Rule 4.1 - Constitution reference before architectural edits
 - Rationale: Architectural edits without constitutional mapping are non-deterministic.
