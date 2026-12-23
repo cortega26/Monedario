@@ -21,7 +21,7 @@ updatedDate: 2026-12-23T12:00:00-03:00
 draft: false
 articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
 articleLead:
-  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Con cédula vigente puedes abrir una CuentaRUT en BancoEstado. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
+  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Si eres mayor de edad, con cédula vigente puedes solicitar una CuentaRUT en BancoEstado; algunos casos exigen ir a una sucursal. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
   validAsOf: 2026-06-22
   officialSources:
     - label: "SII — Obtención de RUT (inscripción)"

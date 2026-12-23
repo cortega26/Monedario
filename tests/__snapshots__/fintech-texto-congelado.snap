@@ -198,7 +198,7 @@ updatedDate: 2026-12-23T12:00:00-03:00
 draft: false
 articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
 articleLead:
-  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Con cédula vigente puedes abrir una CuentaRUT en BancoEstado. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
+  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Si eres mayor de edad, con cédula vigente puedes solicitar una CuentaRUT en BancoEstado; algunos casos exigen ir a una sucursal. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
   validAsOf: 2026-06-22
   officialSources:
     - label: "SII — Obtención de RUT (inscripción)"
@@ -535,7 +535,13 @@ Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros e
 
 **Cuenta de ahorro bancaria**
 
-Similar en liquidez a la cuenta vista. Algunas cuentas tienen límites de retiros gratuitos por mes; superar ese límite puede generar cobros. Consulta las condiciones de tu banco antes de destinarla a este fin.
+La liquidez depende del tipo de cuenta. La [CMF](https://www.cmfchile.cl/educa/621/w3-article-27325.html) distingue, entre otras, estas tres:
+
+- **A la vista:** no paga intereses ni reajustes, y puede tener comisiones.
+- **A plazo con giro incondicional:** puedes girar en cualquier momento. Permite hasta seis giros en doce meses sin perder los intereses del período y, si es reajustable, hasta cuatro sin perder el reajuste.
+- **A plazo con giro diferido:** hay que avisar al banco con al menos 30 días corridos de anticipación. El banco puede permitir a las personas naturales retiros a la vista de hasta 30 UF cada vez, en días distintos.
+
+Revisa qué tipo tienes antes de destinarla a este fin: con giro diferido no conviene contar con disponer de todo el saldo de inmediato. _Este apartado se revisó el 23 de diciembre de 2026._
 
 **Depósito a plazo (DAP) de corto plazo (30–90 días)**
 
@@ -861,10 +867,12 @@ la comparación de instrumentos tiene un eje concreto.
 Si tu situación incluye rentas mixtas, patrimonio significativo, instrumentos
 internacionales o APV, considera consultar un
 [asesor de inversión](https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html)
-antes de tomar decisiones con montos relevantes. Según la Ley 21.521, para prestar asesoría
+antes de tomar decisiones con montos relevantes. Según la
+[Ley 21.521](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03),
+que no incluye en esta actividad la asesoría previsional, para prestar asesoría
 de inversión en forma profesional hay que estar inscrito en el Registro de Prestadores de
 Servicios Financieros de la CMF y contar con su autorización; los bancos, las aseguradoras
-y otras entidades fiscalizadas pueden hacerlo sin esa inscripción. Comprueba qué servicio
+y otras entidades que la ley enumera pueden hacerlo sin esa inscripción. Comprueba qué servicio
 figura autorizado y, si la entidad invoca una excepción, contrástala por separado. La
 [guía de bancos y fintech](/posts/bancos-y-fintech-chile/) explica cómo. _Este párrafo se revisó el 23 de
 diciembre de 2026; el resto de la guía conserva su fecha de corte._
@@ -928,7 +936,7 @@ La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de ide
 
 ## ¿Qué es una cuenta vista?
 
-Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No tiene línea de crédito ni sobregiro — solo opera con los fondos que tengas disponibles.
+Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No está asociada a ningún crédito, salvo que la persona lo contrate voluntariamente.
 
 ## ¿Qué permite hacer?
 
@@ -940,12 +948,14 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 
 ## Limitaciones relevantes
 
-- **Sin acceso a crédito:** al ser cuenta vista, no da acceso a sobregiro ni a créditos de consumo directamente asociados.
-- **Sin interés:** el saldo no genera rentabilidad.
+- **Sin crédito asociado:** una cuenta vista no trae un crédito incluido; contratarlo es una decisión aparte.
+- **Intereses:** las cuentas vista normalmente no los pagan.
 
 ## ¿Es lo mismo que una cuenta corriente?
 
-No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito). La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
+No. La cuenta corriente permite usar cheques, además de otros medios como la tarjeta de débito; la cuenta vista no tiene cheques. La Cuenta RUT es una cuenta vista sin costo de mantención, aunque algunas operaciones tienen tarifa.
+
+_Fuentes: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html) y [cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
 
 **Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →
 
@@ -1127,11 +1137,31 @@ const relacionados = [
       "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
     ],
     "fixed": [
-      "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado."
+      "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Aclaramos además que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
     ],
     "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
     "affected": "Personas que buscan asesoría de inversión.",
     "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+  },
+  {
+    "id": "fondo-emergencia-cuenta-de-ahorro",
+    "date": "2026-12-23",
+    "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía decía que la cuenta de ahorro bancaria tiene una liquidez similar a la de la cuenta vista y que algunas limitan los retiros gratuitos por mes."
+    ],
+    "fixed": [
+      "La liquidez depende del tipo de cuenta: la de ahorro a plazo con giro diferido exige avisar con al menos 30 días corridos, salvo retiros de hasta 30 UF que el banco puede permitir a personas naturales. Retiramos la mención a límites mensuales, que no pudimos respaldar."
+    ],
+    "sources": "https://www.cmfchile.cl/educa/621/w3-article-27325.html",
+    "affected": "Personas que guardan su fondo de emergencia en una cuenta de ahorro.",
+    "prevention": "Distinguir el tipo de cuenta antes de afirmar cuándo se puede disponer del dinero, también en las guías relacionadas."
   },
   {
     "id": "fondo-emergencia-giros-cuentarut",
@@ -1192,14 +1222,16 @@ const relacionados = [
     "wrong": [
       "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
       "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
-      "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y que la CuentaRUT es la cuenta vista más usada del país."
+      "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
+      "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito."
     ],
     "fixed": [
       "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
       "Retiramos ambas menciones.",
-      "Retiramos ambas afirmaciones."
+      "Retiramos ambas afirmaciones.",
+      "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques."
     ],
-    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
     "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
     "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
   },

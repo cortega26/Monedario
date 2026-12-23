@@ -70,6 +70,11 @@ it.each([
   ["blog/bancos-y-fintech-chile", "entre 20 y 30 meses"],
   ["blog/bancos-y-fintech-chile", "La ausencia en el registro no acredita una exención."],
   ["blog/bancos-y-fintech-chile", "(n.º 3, 5 y 7)"],
+  // tipos de cuenta en guías relacionadas
+  ["blog/fondo-emergencia-chile", "con al menos 30 días corridos de anticipación"],
+  ["blog/fondo-emergencia-chile", "hasta seis giros en doce meses sin perder los intereses"],
+  ["blog/fondo-emergencia-chile", "hasta 30 UF cada vez, en días distintos"],
+  ["glossary/cuenta-rut", "salvo que la persona lo contrate voluntariamente"],
   // fichas relacionadas
   ["glossary/cuenta-rut", "Algunas operaciones tienen tarifa."],
   ["laws/ley-21521-fintech", "está sujeto al consentimiento del cliente"],
@@ -81,6 +86,10 @@ it.each([
 
 it("no reintroduce afirmaciones sin respaldo", () => {
   const glossary = read("glossary/cuenta-rut");
+  expect(glossary).not.toMatch(/No tiene línea de crédito|sobregiro pactado/);
+  expect(read("blog/fondo-emergencia-chile")).not.toMatch(
+    /Similar en liquidez a la cuenta vista|retiros gratuitos por mes/
+  );
   expect(glossary).not.toMatch(/Maestro|Límite de depósitos|sin costo\./);
   expect(read("blog/fondo-emergencia-chile")).not.toContain("sin costo adicional");
   expect(read("laws/ley-21521-fintech")).not.toContain("portabilidad de información");
@@ -98,6 +107,7 @@ it("mantiene el registro de las correcciones publicadas", () => {
       "cuentarut-requisitos-glosario",
       "cuentarut-menores-migrantes",
       "fondo-emergencia-giros-cuentarut",
+      "fondo-emergencia-cuenta-de-ahorro",
       "asesores-inversion-registro",
     ])
   );
@@ -109,6 +119,7 @@ const file = (path: string) => readFileSync(path, "utf8");
 const auditedCorrections = [
   "asesores-inversion-registro",
   "fondo-emergencia-giros-cuentarut",
+  "fondo-emergencia-cuenta-de-ahorro",
   "cuentarut-menores-migrantes",
   "cuentarut-requisitos-glosario",
   "ley-fintech-vigencia-y-registro",

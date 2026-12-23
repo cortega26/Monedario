@@ -213,7 +213,7 @@
     },
     {
       "slug": "como-elegir-inversion-segun-plazo-riesgo-objetivos",
-      "sourceContentHash": "831ae9927279c33ddb428268fe529253adc13975acbd8a0d9282f5f306fc8bfd",
+      "sourceContentHash": "72ebb78042558f553643c5dc76fd2d501cbec249ffcc858a572ceaf0ddfcef38",
       "title": "Cómo elegir una inversión en Chile: plazo, riesgo y objetivos",
       "tags": [
         "inversiones",
@@ -243,7 +243,7 @@
         "5. ¿Sabes cómo tributa lo que vas a comprar?"
       ],
       "bodyExcerpt": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar a un asesor de inversión y comprobar ",
-      "wordCount": 2121,
+      "wordCount": 2132,
       "sourceFile": "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "slug": "finanzas-para-migrantes-chile",
-      "sourceContentHash": "246ec64b314454808f36df325e4e7ac2e091e46f06ff44e0c8b057a1ed0516d4",
+      "sourceContentHash": "74afc0f6d14dd94aef317b366c6c2889f8f6b016162ddfa138dfe2121ecae02e",
       "title": "Cómo ordenar tus finanzas en Chile siendo migrante",
       "tags": [
         "migrantes",
@@ -838,7 +838,7 @@
     },
     {
       "slug": "fondo-emergencia-chile",
-      "sourceContentHash": "b61c6e574fe3ff9e0c4bef92859317e3773546ecdc1b0d723db3e9c05bc75777",
+      "sourceContentHash": "1636d882d828399e4f1f82900102535f6bca75e1b4bda6d0d7484c1a4ebe94de",
       "title": "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo",
       "tags": [
         "fondo-emergencia",
@@ -866,7 +866,7 @@
         "Preguntas frecuentes"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que la mayoría salta: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo. Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días. Si ya tienes un , el fondo de emergencia es el siguiente paso natural. Es el puente entre el control de gastos del día a día y la decisión de empezar a invertir. ## ¿Qué es un fondo de emergencia y para qué sirve? Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubrir gastos urgentes e imprevistos. No es ahorro para vacaciones. No es el enganche de una cuenta de ahorro a largo plazo. No es capital de inversión. Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que end",
-      "wordCount": 1403,
+      "wordCount": 1503,
       "sourceFile": "fondo-emergencia-chile.md"
     },
     {

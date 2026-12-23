@@ -98,7 +98,13 @@ Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros e
 
 **Cuenta de ahorro bancaria**
 
-Similar en liquidez a la cuenta vista. Algunas cuentas tienen límites de retiros gratuitos por mes; superar ese límite puede generar cobros. Consulta las condiciones de tu banco antes de destinarla a este fin.
+La liquidez depende del tipo de cuenta. La [CMF](https://www.cmfchile.cl/educa/621/w3-article-27325.html) distingue, entre otras, estas tres:
+
+- **A la vista:** no paga intereses ni reajustes, y puede tener comisiones.
+- **A plazo con giro incondicional:** puedes girar en cualquier momento. Permite hasta seis giros en doce meses sin perder los intereses del período y, si es reajustable, hasta cuatro sin perder el reajuste.
+- **A plazo con giro diferido:** hay que avisar al banco con al menos 30 días corridos de anticipación. El banco puede permitir a las personas naturales retiros a la vista de hasta 30 UF cada vez, en días distintos.
+
+Revisa qué tipo tienes antes de destinarla a este fin: con giro diferido no conviene contar con disponer de todo el saldo de inmediato. _Este apartado se revisó el 23 de diciembre de 2026._
 
 **Depósito a plazo (DAP) de corto plazo (30–90 días)**
 

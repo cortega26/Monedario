@@ -11,7 +11,7 @@ La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de ide
 
 ## ¿Qué es una cuenta vista?
 
-Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No tiene línea de crédito ni sobregiro — solo opera con los fondos que tengas disponibles.
+Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No está asociada a ningún crédito, salvo que la persona lo contrate voluntariamente.
 
 ## ¿Qué permite hacer?
 
@@ -23,11 +23,13 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 
 ## Limitaciones relevantes
 
-- **Sin acceso a crédito:** al ser cuenta vista, no da acceso a sobregiro ni a créditos de consumo directamente asociados.
-- **Sin interés:** el saldo no genera rentabilidad.
+- **Sin crédito asociado:** una cuenta vista no trae un crédito incluido; contratarlo es una decisión aparte.
+- **Intereses:** las cuentas vista normalmente no los pagan.
 
 ## ¿Es lo mismo que una cuenta corriente?
 
-No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito). La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
+No. La cuenta corriente permite usar cheques, además de otros medios como la tarjeta de débito; la cuenta vista no tiene cheques. La Cuenta RUT es una cuenta vista sin costo de mantención, aunque algunas operaciones tienen tarifa.
+
+_Fuentes: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html) y [cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
 
 **Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →

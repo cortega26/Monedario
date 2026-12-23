@@ -14,11 +14,31 @@
         "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
       ],
       "fixed": [
-        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado."
+        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Aclaramos además que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
       ],
       "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
       "affected": "Personas que buscan asesoría de inversión.",
       "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+    },
+    {
+      "id": "fondo-emergencia-cuenta-de-ahorro",
+      "date": "2026-12-23",
+      "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía decía que la cuenta de ahorro bancaria tiene una liquidez similar a la de la cuenta vista y que algunas limitan los retiros gratuitos por mes."
+      ],
+      "fixed": [
+        "La liquidez depende del tipo de cuenta: la de ahorro a plazo con giro diferido exige avisar con al menos 30 días corridos, salvo retiros de hasta 30 UF que el banco puede permitir a personas naturales. Retiramos la mención a límites mensuales, que no pudimos respaldar."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27325.html",
+      "affected": "Personas que guardan su fondo de emergencia en una cuenta de ahorro.",
+      "prevention": "Distinguir el tipo de cuenta antes de afirmar cuándo se puede disponer del dinero, también en las guías relacionadas."
     },
     {
       "id": "fondo-emergencia-giros-cuentarut",
@@ -79,14 +99,16 @@
       "wrong": [
         "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
         "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
-        "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y que la CuentaRUT es la cuenta vista más usada del país."
+        "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
+        "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito."
       ],
       "fixed": [
         "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
         "Retiramos ambas menciones.",
-        "Retiramos ambas afirmaciones."
+        "Retiramos ambas afirmaciones.",
+        "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques."
       ],
-      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
       "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
       "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
     },
