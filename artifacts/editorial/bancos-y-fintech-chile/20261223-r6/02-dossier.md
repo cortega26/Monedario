@@ -38,6 +38,16 @@ R6. La fotografía cubre archivos completos (artículo, migrantes, fondo, glosar
 ficha y hub) y tramos (inversión y entradas de corrección); no cubre el resto del
 sitio. Congelar un texto no certifica que sea veraz.
 
+## Corrección adicional de pruebas
+
+La ronda de 05 con UUID 95c4e8e9-c6d0-43e2-a9b2-727a9e765ac9 se interrumpió sin
+dictamen por el límite de uso. Sus comprobaciones instrumentales mostraron que una
+frase añadida fuera de los dos párrafos congelados de la guía de inversión no hacía
+fallar la prueba y que, fuera de CI, una foto borrada se regeneraba. Se congela la
+guía completa y la prueba exige que la foto exista. No cambia texto publicado. Donde
+arriba se dice que de inversión se cubren solo tramos, ahora se cubre el archivo
+completo.
+
 ## No respaldado o pendiente
 
 - Producción sirve la versión anterior hasta el despliegue (D9).

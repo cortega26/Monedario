@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 const read = (path: string) => readFileSync("src/data/" + path + ".md", "utf8");
 const post = read("blog/bancos-y-fintech-chile");
@@ -106,12 +106,6 @@ it("mantiene el registro de las correcciones publicadas", () => {
 });
 
 const file = (path: string) => readFileSync(path, "utf8");
-const between = (text: string, from: string, to: string) => {
-  const start = text.indexOf(from);
-  const end = text.indexOf(to, start + from.length);
-  if (start < 0 || end < 0) throw new Error(`Falta el tramo: ${from} … ${to}`);
-  return text.slice(start, end);
-};
 const auditedCorrections = [
   "asesores-inversion-registro",
   "fondo-emergencia-giros-cuentarut",
@@ -135,18 +129,18 @@ const corrections = () =>
 // la fuente primaria y solo entonces actualiza con `vitest -u`.
 it("no cambia el texto congelado sin volver a verificarlo", async () => {
   const blog = "src/data/blog/";
-  const invest = file(
-    blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
+  // Vitest crea la foto si falta fuera de CI: sin este control pasaría en falso.
+  expect(existsSync("tests/__snapshots__/fintech-texto-congelado.snap")).toBe(
+    true
   );
   const frozen = [
     file(blog + "bancos-y-fintech-chile.md"),
     file(blog + "finanzas-para-migrantes-chile.md"),
     file(blog + "fondo-emergencia-chile.md"),
+    file(blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"),
     file("src/data/glossary/cuenta-rut.md"),
     file("src/data/laws/ley-21521-fintech.md"),
     file("src/pages/guias/bancos-fintech/index.astro"),
-    between(invest, "> **Contenido educativo.**", "\n\n"),
-    between(invest, "Si tu situación incluye rentas", "## Preguntas"),
     JSON.stringify(corrections(), null, 2),
   ].join("\n=====\n");
   await expect(frozen).toMatchFileSnapshot(
