@@ -14,6 +14,7 @@
 //
 // Deterministic: no network, no clock. Pure helpers are exported for tests.
 
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import {
@@ -616,6 +617,263 @@ export function findApiCatalogIssues(distDir) {
   return errors;
 }
 
+/**
+ * Agent Readiness Tier 1 artifacts (ADR-20261220):
+ * - dist/robots.txt declares Content-Signal: search=yes, ai-train=no;
+ * - dist/.well-known/agent-skills/index.json conforms to RFC v0.2.0 and each
+ *   skill URL exists in dist with a matching sha256 digest;
+ * - dist/.well-known/ai-catalog.json conforms to ARD v1.0 and each same-origin
+ *   entry URL exists in dist.
+ */
+export function findAgentReadinessIssues(distDir) {
+  const errors = [];
+  const toDistFile = url => {
+    const { pathname } = new URL(url);
+    const rel = pathname.replace(/^\//, "");
+    return path.join(distDir, pathname.endsWith("/") ? `${rel}index.html` : rel);
+  };
+
+  // 1. Content Signals in robots.txt
+  const robotsPath = path.join(distDir, "robots.txt");
+  if (!statSync(robotsPath, { throwIfNoEntry: false })) {
+    errors.push("dist/robots.txt:agent-readiness-artifacts missing robots.txt");
+  } else {
+    const robotsText = readFileSync(robotsPath, "utf8");
+    if (!/^Content-Signal:\s*search=yes,\s*ai-train=no\s*$/m.test(robotsText)) {
+      errors.push(
+        "dist/robots.txt:agent-readiness-artifacts missing Content-Signal: search=yes, ai-train=no"
+      );
+    }
+  }
+
+  // 2. Agent Skills Discovery RFC v0.2.0
+  const skillsIndexPath = path.join(
+    distDir,
+    ".well-known",
+    "agent-skills",
+    "index.json"
+  );
+  if (!statSync(skillsIndexPath, { throwIfNoEntry: false })) {
+    errors.push(
+      "dist/.well-known/agent-skills/index.json:agent-readiness-artifacts missing file"
+    );
+  } else {
+    let skillsIndex;
+    try {
+      skillsIndex = JSON.parse(readFileSync(skillsIndexPath, "utf8"));
+    } catch (error) {
+      errors.push(
+        `dist/.well-known/agent-skills/index.json:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+    if (skillsIndex) {
+      if (typeof skillsIndex.$schema !== "string" || !skillsIndex.$schema) {
+        errors.push(
+          "dist/.well-known/agent-skills/index.json:agent-readiness-artifacts missing $schema"
+        );
+      }
+      if (!Array.isArray(skillsIndex.skills) || skillsIndex.skills.length === 0) {
+        errors.push(
+          "dist/.well-known/agent-skills/index.json:agent-readiness-artifacts skills must be a non-empty array"
+        );
+      } else {
+        for (const skill of skillsIndex.skills) {
+          let parsed;
+          try {
+            parsed = new URL(skill?.url);
+          } catch {
+            errors.push(
+              `dist/.well-known/agent-skills/index.json:agent-readiness-artifacts invalid url: ${skill?.url}`
+            );
+            continue;
+          }
+          if (parsed.protocol !== "https:") {
+            errors.push(
+              `dist/.well-known/agent-skills/index.json:agent-readiness-artifacts url must be https: ${skill.url}`
+            );
+          }
+          const targetFile = toDistFile(skill.url);
+          if (!statSync(targetFile, { throwIfNoEntry: false })) {
+            errors.push(
+              `dist/.well-known/agent-skills/index.json:agent-readiness-artifacts skill file missing in dist: ${skill.url}`
+            );
+            continue;
+          }
+          const actualDigest = `sha256:${createHash("sha256")
+            .update(readFileSync(targetFile))
+            .digest("hex")}`;
+          if (skill.digest !== actualDigest) {
+            errors.push(
+              `dist/.well-known/agent-skills/index.json:agent-readiness-artifacts digest mismatch for ${skill.name}: expected ${actualDigest}, got ${skill.digest}`
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // 3. ARD ai-catalog.json
+  const aiCatalogPath = path.join(distDir, ".well-known", "ai-catalog.json");
+  if (!statSync(aiCatalogPath, { throwIfNoEntry: false })) {
+    errors.push(
+      "dist/.well-known/ai-catalog.json:agent-readiness-artifacts missing file"
+    );
+  } else {
+    let aiCatalog;
+    try {
+      aiCatalog = JSON.parse(readFileSync(aiCatalogPath, "utf8"));
+    } catch (error) {
+      errors.push(
+        `dist/.well-known/ai-catalog.json:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+    if (aiCatalog) {
+      if (typeof aiCatalog.specVersion !== "string" || !aiCatalog.specVersion) {
+        errors.push(
+          "dist/.well-known/ai-catalog.json:agent-readiness-artifacts missing specVersion"
+        );
+      }
+      if (!Array.isArray(aiCatalog.entries) || aiCatalog.entries.length === 0) {
+        errors.push(
+          "dist/.well-known/ai-catalog.json:agent-readiness-artifacts entries must be a non-empty array"
+        );
+      } else {
+        const hostId = aiCatalog.host?.identifier;
+        for (const entry of aiCatalog.entries) {
+          if (
+            typeof entry?.identifier !== "string" ||
+            !entry.identifier.startsWith("urn:air:")
+          ) {
+            errors.push(
+              `dist/.well-known/ai-catalog.json:agent-readiness-artifacts invalid identifier: ${entry?.identifier}`
+            );
+          }
+          const hasUrl = typeof entry?.url === "string" && entry.url.length > 0;
+          const hasData = entry?.data !== undefined;
+          if (hasUrl === hasData) {
+            errors.push(
+              `dist/.well-known/ai-catalog.json:agent-readiness-artifacts entry ${entry?.identifier} must define exactly one of url or data`
+            );
+            continue;
+          }
+          if (hasUrl) {
+            let parsed;
+            try {
+              parsed = new URL(entry.url);
+            } catch {
+              errors.push(
+                `dist/.well-known/ai-catalog.json:agent-readiness-artifacts invalid url: ${entry.url}`
+              );
+              continue;
+            }
+            if (parsed.protocol !== "https:") {
+              errors.push(
+                `dist/.well-known/ai-catalog.json:agent-readiness-artifacts url must be https: ${entry.url}`
+              );
+            }
+            if (
+              (!hostId || parsed.hostname === hostId) &&
+              !statSync(toDistFile(entry.url), { throwIfNoEntry: false })
+            ) {
+              errors.push(
+                `dist/.well-known/ai-catalog.json:agent-readiness-artifacts url has no file in dist: ${entry.url}`
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 4. MCP Server Card (SEP-2127, ADR-20261221)
+  const serverCardPath = path.join(distDir, "mcp", "server-card");
+  if (!statSync(serverCardPath, { throwIfNoEntry: false })) {
+    errors.push("dist/mcp/server-card:agent-readiness-artifacts missing file");
+  } else {
+    let card;
+    try {
+      card = JSON.parse(readFileSync(serverCardPath, "utf8"));
+    } catch (error) {
+      errors.push(
+        `dist/mcp/server-card:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+    if (card) {
+      if (
+        card.$schema !==
+        "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json"
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts unexpected $schema"
+        );
+      }
+      if (
+        typeof card.name !== "string" ||
+        !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[a-z0-9-]+$/.test(card.name)
+      ) {
+        errors.push(
+          `dist/mcp/server-card:agent-readiness-artifacts invalid reverse-DNS name: ${card.name}`
+        );
+      }
+      if (
+        typeof card.description !== "string" ||
+        card.description.length === 0 ||
+        card.description.length > 100
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts description must be 1..100 chars"
+        );
+      }
+      if (
+        !Array.isArray(card.remotes) ||
+        card.remotes.length === 0 ||
+        !card.remotes.some(
+          r => r?.type === "streamable-http" && typeof r?.url === "string" && r.url.startsWith("https://")
+        )
+      ) {
+        errors.push(
+          "dist/mcp/server-card:agent-readiness-artifacts remotes must include a streamable-http https endpoint"
+        );
+      }
+      for (const forbidden of ["tools", "resources", "prompts"]) {
+        if (forbidden in card) {
+          errors.push(
+            `dist/mcp/server-card:agent-readiness-artifacts SEP-2127 card must not list ${forbidden}`
+          );
+        }
+      }
+    }
+  }
+
+  // 5. Cloudflare Pages _routes.json boundary guard (ADR-20261221)
+  const routesPath = path.join(distDir, "_routes.json");
+  if (!statSync(routesPath, { throwIfNoEntry: false })) {
+    errors.push("dist/_routes.json:agent-readiness-artifacts missing file");
+  } else {
+    try {
+      const routes = JSON.parse(readFileSync(routesPath, "utf8"));
+      if (routes?.version !== 1 || !Array.isArray(routes?.include)) {
+        errors.push(
+          "dist/_routes.json:agent-readiness-artifacts invalid schema"
+        );
+      } else {
+        const sortedInclude = [...routes.include].sort();
+        if (JSON.stringify(sortedInclude) !== JSON.stringify(["/", "/mcp"])) {
+          errors.push(
+            `dist/_routes.json:agent-readiness-artifacts include must stay scoped to ["/", "/mcp"], got ${JSON.stringify(routes.include)}`
+          );
+        }
+      }
+    } catch (error) {
+      errors.push(
+        `dist/_routes.json:agent-readiness-artifacts invalid JSON (${error.message})`
+      );
+    }
+  }
+
+  return errors;
+}
+
 const CHECKS = [
   {
     id: "csp-hashes-injected",
@@ -1083,6 +1341,14 @@ const CHECKS = [
       "RFC 9727 API catalog and its linked resources must ship in dist and stay out of the sitemap (ADR-20261209).",
     run(distDir) {
       return findApiCatalogIssues(distDir);
+    },
+  },
+  {
+    id: "agent-readiness-artifacts",
+    message:
+      "Agent Readiness Tier 1 artifacts (Content Signals, Agent Skills RFC v0.2.0, ARD ai-catalog.json) must ship validly in dist (ADR-20261220).",
+    run(distDir) {
+      return findAgentReadinessIssues(distDir);
     },
   },
 ];
