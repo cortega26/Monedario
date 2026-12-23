@@ -15,6 +15,12 @@ ADR-20261217 (4a1ffd7e).
 | D9 | A | solo se cierra al publicar, con firma humana |
 | D15 | A | custodia de fuentes BancoEstado |
 
+## Cambios fuera del triaje que integran el candidato
+
+- Fusión de origin/main (PR #924-#933) hecha en R5.
+- Fichas de imágenes (scripts/hero-images/*.json) y
+  context/published-articles-index.json, regenerados por los textos nuevos.
+
 ## Pendiente
 
 05 diferencial independiente, 06 independiente, decisión de vigencia (la cadencia

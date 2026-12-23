@@ -186,7 +186,7 @@
         "El horizonte elimina el riesgo"
       ],
       "alt": "",
-      "sourceContentHash": "7b490e98a87a02a5f3e647fc0032a695b8cdffe05665a91f08dbc1f0da10a0df",
+      "sourceContentHash": "831ae9927279c33ddb428268fe529253adc13975acbd8a0d9282f5f306fc8bfd",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -194,7 +194,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo corregido sobre asesores de inversión, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo corregido sobre asesores de inversión, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto. Repetido tras añadir la nota de revisión parcial fechada, que no altera la escena."
       }
     },
     {
@@ -689,7 +689,7 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "c5955109d948b94467877c269e146de00c2fd16a69609ce7b30123ee77f27307",
+      "sourceContentHash": "b61c6e574fe3ff9e0c4bef92859317e3773546ecdc1b0d723db3e9c05bc75777",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -697,7 +697,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la fuente del tarifario actualizada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fuente del tarifario actualizada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos. Repetido tras añadir la nota de revisión parcial fechada, que no altera la escena."
       }
     },
     {

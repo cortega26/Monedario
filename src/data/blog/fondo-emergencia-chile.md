@@ -94,7 +94,7 @@ El criterio principal no es la rentabilidad — es la liquidez. Necesitas poder 
 
 **Cuenta vista o Cuenta RUT**
 
-Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que no genera prácticamente ningún interés. Es la opción más segura para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo.
+Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que no genera prácticamente ningún interés. Es la opción más segura para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 **Cuenta de ahorro bancaria**
 

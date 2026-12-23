@@ -131,30 +131,26 @@ const corrections = () =>
     }
   ).corrections.filter(c => auditedCorrections.includes(c.id));
 
-// Texto que pasó por auditoría. Si este test falla, verifica el cambio contra
+// Texto congelado para verificación. Si este test falla, contrasta el cambio con
 // la fuente primaria y solo entonces actualiza con `vitest -u`.
-it("no cambia el texto auditado sin volver a verificarlo", async () => {
+it("no cambia el texto congelado sin volver a verificarlo", async () => {
   const blog = "src/data/blog/";
   const invest = file(
     blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
   );
-  const migrants = file(blog + "finanzas-para-migrantes-chile.md");
-  const audited = [
+  const frozen = [
     file(blog + "bancos-y-fintech-chile.md"),
+    file(blog + "finanzas-para-migrantes-chile.md"),
+    file(blog + "fondo-emergencia-chile.md"),
     file("src/data/glossary/cuenta-rut.md"),
     file("src/data/laws/ley-21521-fintech.md"),
-    migrants,
-    between(
-      file(blog + "fondo-emergencia-chile.md"),
-      "**Cuenta vista o Cuenta RUT**",
-      "\n\n**"
-    ),
+    file("src/pages/guias/bancos-fintech/index.astro"),
     between(invest, "> **Contenido educativo.**", "\n\n"),
     between(invest, "Si tu situación incluye rentas", "## Preguntas"),
     JSON.stringify(corrections(), null, 2),
   ].join("\n=====\n");
-  await expect(audited).toMatchFileSnapshot(
-    "./__snapshots__/fintech-texto-auditado.snap"
+  await expect(frozen).toMatchFileSnapshot(
+    "./__snapshots__/fintech-texto-congelado.snap"
   );
 });
 

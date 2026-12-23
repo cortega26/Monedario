@@ -12,7 +12,7 @@ extractos y la custodia de R5 (../20261223-r5/02-dossier.md) siguen vigentes.
 | D28 | updatedDate 2026-12-23 en las guías de migrantes, fondo de emergencia e inversión. | — |
 | D29 | Se retira la frase sobre la entrega de la tarjeta solo en territorio nacional. | Sin fuente |
 | R01 | La corrección de la ficha 21.521 ya no enlaza el Diario Oficial. | BCN |
-| D24 | Fotografía del texto auditado en tests/__snapshots__/fintech-texto-auditado.snap: cualquier cambio en los tramos cubiertos hace fallar la prueba. | — |
+| D24 | Fotografía del texto congelado para verificación en tests/__snapshots__/fintech-texto-congelado.snap: cualquier cambio en los tramos cubiertos hace fallar la prueba. | — |
 
 ## Fuente del cambio de D27
 
@@ -34,8 +34,9 @@ N° 19.220.»
 
 Sobre tests/fintech-remediacion.test.ts se detectan los 30 mutantes del auditor
 de R5 (M30 con el patrón corregido) y 6 mutantes nuevos sobre las superficies de
-R6. La fotografía cubre archivos completos (artículo, glosario, ficha, migrantes)
-y tramos (fondo e inversión); no cubre el resto del sitio.
+R6. La fotografía cubre archivos completos (artículo, migrantes, fondo, glosario,
+ficha y hub) y tramos (inversión y entradas de corrección); no cubre el resto del
+sitio. Congelar un texto no certifica que sea veraz.
 
 ## No respaldado o pendiente
 
