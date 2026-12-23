@@ -10,5 +10,5 @@ Solo hechos de cambio lento. Lo volátil (tráfico semanal, SLA editoriales, PR 
 - **Datos económicos:** el Worker `economic-snapshot-refresh` comitea el snapshot a diario (UF, dólar y UTM desde BCCh/SiETE; IPC desde INE). SLO y modos de falla: `docs/operations/runbooks/economic-data-freshness.md`.
 - **Editorial:** cada artículo publicado y cada calculadora tienen nivel R1–R4 en `src/config/editorial-risk-registry.json`; las cadencias de revisión viven en `src/config/editorial-timeliness-policy.json`; las correcciones materiales se publican en `/correcciones/`.
 - **Descubrimiento para agentes:** catálogo de API RFC 9727 (#852, #866) y Agent Readiness Tier 1/Tier 2 (#915, #917) integrados.
-- **Deuda abierta:** ver `docs/TECH_DEBT_BACKLOG.md` (al 2026-12-23: TD-0114, TD-0116, TD-0117 abiertas; TD-0079 bloqueada).
+- **Deuda técnica:** `docs/TECH_DEBT_BACKLOG.md` (ledger canónico; no duplicar aquí su conteo).
 - **Historia anterior:** `archive/context/` y los ADR de `docs/adr/`.
