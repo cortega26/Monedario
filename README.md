@@ -69,12 +69,11 @@ Inicio rapido:
 - Compilar para producción y generar búsqueda:
   - pnpm run build
 - Validar antes de proponer un cambio:
-  - `pnpm run check:ci` — espeja el set de gates del CI localmente (lint,
-    format, tests con coverage y umbral del 80% (`test:coverage`, igual que
-    el CI; `test` queda como corrida rápida sin coverage), boundaries, context, policy-registry, legal-constants,
-    docs, frontmatter, legal-citations, hero images/prompts, editorial,
-    editorial-timeliness, no-postid-urls, routes, astro check y los checks de
-    consistencia/registro)
+  - `pnpm run check:ci` — espeja el set de gates del CI localmente: lint,
+    formato, tests con cobertura (`test:coverage`, umbral en
+    `vitest.config.ts`) y los gates de contexto, docs, editoriales, rutas y
+    consistencia. La lista exacta está en `package.json` (`scripts["check:ci"]`);
+    `test` queda como corrida rápida sin cobertura
   - `pnpm run check` — set editorial/contexto ampliado (incluye `check:links`
     con red, `check:images` y `check:hero-images`/`check:hero-prompts`)
   - Gates post-build (rss, urls:ci, indexable-url-freeze, toc-i18n,
@@ -83,7 +82,8 @@ Inicio rapido:
     lo activa); los checks de hero validan sin regenerar (el CI ejecuta
     scan-articles/build-prompts/png-to-avif antes); `check:editorial-timeliness`
     usa el modo estricto del scheduled (en PRs el CI lo corre no-bloqueante);
-    `check:images` queda fuera porque borra PNGs locales (DX-03)
+    `check:images` queda fuera porque borra PNGs locales (DX-03); ojo, `build`
+    sí lo ejecuta
 
 Notas:
 
