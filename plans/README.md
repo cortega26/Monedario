@@ -11,7 +11,7 @@ Fase 2/3.
 |------|-------|----------|--------|------------|--------|
 | 114 | [ux-audit-remediation-2026-09-28.md](114-ux-audit-remediation-2026-09-28.md) | P1 | L | — | DONE (F-01 a F-10 y `TD-0111` resuelto; remanente: pasada manual NVDA/VoiceOver) |
 | 115 | [correctness-remediation-2026-09-28.md](115-correctness-remediation-2026-09-28.md) | P0 | L | — | DONE (F04 cerrado con extensión IPC oficial BCCh/INE; `TD-0112` resuelto; auditoría adversarial independiente **PASS** — 0 defectos de producto, commit `bdf26fe7`, evidencia 01–66; firma humana registrada (Carlos Ortega, 2026-09-29)) |
-| 116 | [seo-remediation-2026-09-28.md](116-seo-remediation-2026-09-28.md) | P1 | M | — | DONE (SEO-01/03/04/07 + guardas; Fase 2: SEO-02/05/06/08) |
+| 116 | [seo-remediation-2026-09-28.md](archive/116-seo-remediation-2026-09-28.md) | P1 | M | — | DONE (SEO-01/03/04/07 + guardas; Fase 2: SEO-02/05/06/08) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
@@ -26,10 +26,10 @@ SEO-08 opción A (120).
 
 | Plan | Título | Prioridad | Esfuerzo | Depende de | Estado |
 |------|-------|----------|--------|------------|--------|
-| 117 | [linking interno por prioridad de producto](117-seo-linking-interno-2026-09-28.md) | P2 | M | decisión del mantenedor | DONE (2 globales; 12 estratégicas ≥ 3; `check:calculator-interlinks`) |
-| 118 | [structured data por template](118-seo-structured-data-2026-09-28.md) | P3 | M | — | DONE (claims stale; guardas `jsonld-parse` + `jsonld-breadcrumb-final-canonical`) |
+| 117 | [linking interno por prioridad de producto](archive/117-seo-linking-interno-2026-09-28.md) | P2 | M | decisión del mantenedor | DONE (2 globales; 12 estratégicas ≥ 3; `check:calculator-interlinks`) |
+| 118 | [structured data por template](archive/118-seo-structured-data-2026-09-28.md) | P3 | M | — | DONE (claims stale; guardas `jsonld-parse` + `jsonld-breadcrumb-final-canonical`) |
 | 119 | [gobernanza de intención: Operación Renta](119-seo-intencion-operacion-renta-2026-09-28.md) | P2 | M | decisión del mantenedor + revisión editorial | DONE (piloto opción A: guía como hub + guarda `guide-intent-registry`; dedupe de contenido YMYL remanente) |
-| 120 | [contrato de indexabilidad declarativo](120-seo-contrato-indexabilidad-2026-09-28.md) | P2 | L | decisión del mantenedor (SEO-08) + ADR | DONE (contrato + 5 guardas + ADR + invariante; SEO-08 opción A) |
+| 120 | [contrato de indexabilidad declarativo](archive/120-seo-contrato-indexabilidad-2026-09-28.md) | P2 | L | decisión del mantenedor (SEO-08) + ADR | DONE (contrato + 5 guardas + ADR + invariante; SEO-08 opción A) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
@@ -43,7 +43,7 @@ observabilidad/persistencia. Hardening central: convertir la propiedad
 
 | Plan | Título | Prioridad | Esfuerzo | Depende de | Estado |
 |------|-------|----------|--------|------------|--------|
-| 121 | [privacy-remediation-2026-09-29.md](121-privacy-remediation-2026-09-29.md) | P3 + hardening | M | decisión del mantenedor (F1) | DONE (PRIV-01/02/03 resueltos; `test:privacy` 8 tests + invariante + CI) |
+| 121 | [privacy-remediation-2026-09-29.md](archive/121-privacy-remediation-2026-09-29.md) | P3 + hardening | M | decisión del mantenedor (F1) | DONE (PRIV-01/02/03 resueltos; `test:privacy` 8 tests + invariante + CI) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
@@ -52,17 +52,17 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
 | Plan | Título | Prioridad | Esfuerzo | Depende de | Estado |
 |------|-------|----------|--------|------------|--------|
 | 123 | [finiquito-audit-remediation-2026-09-29.md](123-finiquito-audit-remediation-2026-09-29.md) | P2 (YMYL) | M | — | DONE (6 defectos corregidos con vectores dorados; pendiente auditoría IA del fix + firma humana) |
-| 124 | [audit-ai-remediation-2026-09-29.md](124-audit-ai-remediation-2026-09-29.md) | P1 (YMYL) | M–L | auditoría IA plan 115 (PASS) | DONE (D1–D8 corregidos; pass3–pass7 verificadas, PASS en `bdf26fe7`; firma humana registrada (2026-09-29)) |
+| 124 | [audit-ai-remediation-2026-09-29.md](archive/124-audit-ai-remediation-2026-09-29.md) | P1 (YMYL) | M–L | auditoría IA plan 115 (PASS) | DONE (D1–D8 corregidos; pass3–pass7 verificadas, PASS en `bdf26fe7`; firma humana registrada (2026-09-29)) |
 | 125 | [reaudit-remediation-2026-09-29.md](125-reaudit-remediation-2026-09-29.md) | P1 (YMYL) | M | re-auditoría IA (CONDITIONAL) | DONE (D9–D12 + obs. 1/2 corregidos; pendiente re-auditoría final + firma humana) |
-| 126 | [audit-scope-sweep-2026-09-29.md](126-audit-scope-sweep-2026-09-29.md) | P3 | S | re-auditoría Muse Spark (D13) | DONE (V6/V4/S2 del scope + guarda de consistencia; propuesta de `surface` en el protocolo) |
+| 126 | [audit-scope-sweep-2026-09-29.md](archive/126-audit-scope-sweep-2026-09-29.md) | P3 | S | re-auditoría Muse Spark (D13) | DONE (V6/V4/S2 del scope + guarda de consistencia; propuesta de `surface` en el protocolo) |
 | 127 | [surfaces-sweep-d14-d15-2026-09-29.md](127-surfaces-sweep-d14-d15-2026-09-29.md) | P1 (YMYL) | M | re-auditoría pass3 (D14/D15) | DONE (superficies DAP y tasa de honorarios por año + 2 guardas + matriz de superficies + prompt v2; revisión editorial humana pendiente) |
 
 | 129 | [TD-0107/0108: veracidad explícita y gate de timeliness](129-td-0107-0108-veracidad-timeliness-2026-09-29.md) | P1 | M | — | DONE (semántica `stale=0` ≠ verificación + hardFacts con owner + gate con warning explícito + cola de 13; TD-0107 cerrado, TD-0108 en curso) |
 | 130 | [Remediación pass4 (D17–D21)](130-remediation-pass4-d17-d21-2026-09-29.md) | P1 (YMYL) | M | — | DONE (D17–D21 corregidos + 2 guardas nuevas/extendidas; verificación final = re-auditoría pass5 + firma humana) |
 | 131 | [Remediación pass5 (D23–D24)](131-remediation-pass5-d23-d24-2026-09-29.md) | P1 (YMYL) | S | — | DONE (DAP en guías + umbral IUSC del glosario + guardas extendidas; verificación final = re-auditoría pass6) |
 | 132 | [Remediación pass6 (D25)](132-remediation-pass6-d25-2026-09-29.md) | P1 | S | — | DONE (interpolación económica compartida + `llms-full.txt` sin `[[` + check postbuild; verificación final = re-auditoría pass7) |
-| 133 | [Deuda sev-2: TD-0104 guard, TD-0110 doc SAST, TD-0100 CLS](133-deuda-sev2-td-0100-0104-0110-2026-09-30.md) | P2 | M | — | DONE (guard de exclusiones + 2 muertas retiradas; runbook SAST; CLS re-medido 15/15 = 0; TD-0100/0104/0110 cerrados) |
-| 134 | [Aplicación evergreen + dataset IMM](134-evergreen-e-imm-aplicacion-2026-09-30.md) | P2 | M | decisión evergreen confirmada | DONE (19 evergreen + 5 overrides explícitos + `economic.imm.value` con drift estricto en 4 artículos; TD-0095/0096 cerrados) |
+| 133 | [Deuda sev-2: TD-0104 guard, TD-0110 doc SAST, TD-0100 CLS](archive/133-deuda-sev2-td-0100-0104-0110-2026-09-30.md) | P2 | M | — | DONE (guard de exclusiones + 2 muertas retiradas; runbook SAST; CLS re-medido 15/15 = 0; TD-0100/0104/0110 cerrados) |
+| 134 | [Aplicación evergreen + dataset IMM](archive/134-evergreen-e-imm-aplicacion-2026-09-30.md) | P2 | M | decisión evergreen confirmada | DONE (19 evergreen + 5 overrides explícitos + `economic.imm.value` con drift estricto en 4 artículos; TD-0095/0096 cerrados) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
@@ -95,7 +95,7 @@ sin JS) accionables. Brecha de perf: PERF-005 (regresión móvil vs baseline).
 
 | Plan | Título | Prioridad | Esfuerzo | Depende de | Estado |
 |------|-------|----------|--------|------------|--------|
-| 122 | [resilience-remediation-2026-09-29.md](122-resilience-remediation-2026-09-29.md) | P2/P3 + hardening | M | — | DONE (RES-01/02 no-defecto con regresión; RES-03/04 corregidos; `test:resilience` 21 tests + invariantes + CI) |
+| 122 | [resilience-remediation-2026-09-29.md](archive/122-resilience-remediation-2026-09-29.md) | P2/P3 + hardening | M | — | DONE (RES-01/02 no-defecto con regresión; RES-03/04 corregidos; `test:resilience` 21 tests + invariantes + CI) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
