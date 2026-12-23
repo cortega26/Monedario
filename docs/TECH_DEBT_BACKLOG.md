@@ -1,6 +1,6 @@
 # TECH_DEBT_BACKLOG
 
-Ledger vivo. Las entradas nuevas usan el siguiente ID libre; el estado se deriva con el comando de «Estado del ledger».
+Ledger vivo. TD-0118 y TD-0119 están reservados (citados en `main` y redactados en una rama de remediación pendiente), así que la próxima entrada nueva es TD-0120. El estado se deriva con el comando de «Estado del ledger».
 
 ## TD-0097 — Política de antigüedad de dependencias bloquea los gates locales
 
@@ -46,8 +46,15 @@ awk '/^## TD-/{id=$2} /^- \*\*Estado:\*\*/{sub(/^- \*\*Estado:\*\* */,""); s[id]
 
 Convención para que el comando funcione: el campo `- **Estado:**` empieza por
 `Abierto`, `En curso`, `Bloqueado`, `Completado` o `Cerrado`, seguido de fecha o
-detalle. Tareas recurrentes que no son deuda: el ingreso mínimo mensual se
-actualiza en julio (`economic.imm` en el snapshot económico; ver TD-0115).
+detalle.
+
+Pendientes no tipificados como deuda, heredados del bloque archivado:
+
+- Ingreso mínimo mensual: se actualiza en julio (`economic.imm` en el snapshot
+  económico; ver TD-0115).
+- Revisión humana de los publish packets de los 46 artículos YMYL del backfill
+  TD-0057 (gate editorial humano). Sin registro de cierre en este ledger: el
+  owner debe confirmar si está cerrado o abrir una entrada TD.
 
 ## TD-0096 — Aplicar `sourceMode: evergreen` a la lista verificada de 21 candidatos (pendiente confirmación editorial)
 
