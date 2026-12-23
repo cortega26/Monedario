@@ -7,7 +7,7 @@ This file is read automatically by Claude Code at session start. For the full au
 | What | Source |
 |---|---|
 | Derive a public URL from `post.id` | `URL.PUBLIC.NO_POST_ID` |
-| Publish YMYL content without completed pipeline + human sign-off | `AGENTS.md` §2.8, `NORMA_YMYL.md` |
+| Publish YMYL content without completed pipeline + human sign-off | `docs/development/AGENT_EXECUTION_PROTOCOL.md` Rule 2.8, `NORMA_YMYL.md` |
 | Mark a gate `[X]` in `07-publish-packet.md` | `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` |
 | Draft and audit/comply the same YMYL piece in one session | `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` |
 | Change a public slug without route/RSS snapshot + ADR | `ROUTES.NO_SILENT_CHANGES`, `RSS.NO_REMOVALS` |

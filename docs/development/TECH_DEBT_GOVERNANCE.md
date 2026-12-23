@@ -1,7 +1,7 @@
 # Technical Debt Governance
 
 Rules for discovering, logging, prioritizing, and resolving technical debt.
-Referenced from `AGENTS.md §7`. Debt ledger: `docs/TECH_DEBT_BACKLOG.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Debt ledger: `docs/TECH_DEBT_BACKLOG.md`.
 
 ## Rule 7.1 - Debt ledger location is fixed
 - Rationale: Centralized debt tracking is required for prioritization and audits.
