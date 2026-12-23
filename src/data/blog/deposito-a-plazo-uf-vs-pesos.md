@@ -150,7 +150,7 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Depende del contrato y la institución. Revisa las condiciones del contrato antes de depositar. _Esta respuesta y el escenario 2 del ejemplo se revisaron el 23 de diciembre de 2026; el resto conserva su fecha de corte._
+Revisa las condiciones del contrato antes de depositar. _Esta respuesta y el escenario 2 del ejemplo se revisaron el 23 de diciembre de 2026; el resto conserva su fecha de corte._
 
 </details>
 

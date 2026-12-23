@@ -120,7 +120,7 @@
       ],
       "sourcePath": "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
       "heroImage": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
-      "summary": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La...",
+      "summary": "Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta f...",
       "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
@@ -667,7 +667,8 @@
       ],
       "sourcePath": "src/data/blog/primer-empleo-chile-guia-completa.md",
       "heroImage": "/images/hero/primer-empleo-chile-guia-completa.avif",
-      "summary": "Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo..."
+      "summary": "Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "que-es-el-apv",

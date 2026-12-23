@@ -186,7 +186,7 @@
         "El horizonte elimina el riesgo"
       ],
       "alt": "",
-      "sourceContentHash": "bc28991f08fe2dfa37c3a04259b26861aa2f5fa03a5c3769cb7302d5f48613a1",
+      "sourceContentHash": "823f9ee182c4d00f311071db2d3abda1cfadaa552d09fe0551f313bec5cf24cc",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -194,7 +194,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin la referencia de meses ni la frase sobre depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía con la referencia de meses, el paréntesis de renta fija y el cuestionario corregidos, el brief y la imagen vista a 600 px. El cuaderno y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
       }
     },
     {
@@ -214,14 +214,14 @@
         "Ahorrar equivale a ganancias de inversión"
       ],
       "alt": "",
-      "sourceContentHash": "d6d42114fc3276d79bf7d4a9acf5fe00d2122a2a5987ca1514b18fa171828c22",
+      "sourceContentHash": "fa36f87267176fb1c66f9e775a5a21be4d84cfccdd918ed2f67682a0f8b97caf",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con las dos respuestas sobre fondo de emergencia corregidas, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre fondo de emergencia corregida, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
       }
     },
     {
@@ -435,7 +435,7 @@
         "Retiro inmediato sin condiciones"
       ],
       "alt": "",
-      "sourceContentHash": "8478b603a925dc8bee804bb2a427ca044f720d04e27411a3b4f29a1028ff308f",
+      "sourceContentHash": "eea088b9254aa8061de6d3fb4a5cb14becf1f42dd01c6e82e896045ee888cb3a",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
@@ -443,7 +443,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el escenario 2 y la respuesta sobre retiro corregidos, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro acotada, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
       }
     },
     {
@@ -689,7 +689,7 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "7a58481b06925f7ee178567136173dc178a2067c9aad7bd8132d9177f79f2648",
+      "sourceContentHash": "391a2d48cb3d368409617d6f81ac4eaa2d5c6eddabb610acb1494c08293341e1",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -697,7 +697,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin las cifras de meses y con la respuesta tributaria acotada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la meta de meses como orientación, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       }
     },
     {
@@ -1112,15 +1112,15 @@
         "Empleo equivale a riqueza inmediata"
       ],
       "alt": "",
-      "sourceContentHash": "fc4cce9d311d86416dc59bdbd53805c30d891013d0c4fec594b79f5fe05fdd3f",
+      "sourceContentHash": "f5dc0ab8e450c606503b17dbe8ab031006e5f953bef38db050967f4c5e29fe5d",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "image-edit",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-28",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-10-28 (fase 4 de causa 2, tras auditoría): se corrigen SIS, AFP, base del IUSC y AFC; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo de ahorro de emergencia como orientación, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo."
       },
       "referenceImagePath": "scripts/hero-images/references/primer-empleo-original.avif",
       "referenceImageHash": "2a239bb71a8e74d7418aeb98e898e57b74502d02547294b5b646c158ffb34abc"

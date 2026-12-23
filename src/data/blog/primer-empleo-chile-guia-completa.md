@@ -3,6 +3,7 @@ title: "Primer empleo en Chile: qué firmar, descuentos y cómo empezar"
 seoTitle: "Primer Empleo en Chile: Guía Completa | Monedario"
 author: "Equipo Monedario"
 pubDate: 2026-04-09T12:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 slug: primer-empleo-chile-guia-completa
 featured: false
 lang: es-CL
@@ -247,13 +248,13 @@ No esperes recibir el primer sueldo para empezar a presupuestar. Haz la lista an
 - Ropa y cuidado personal
 - Urgencias menores
 
-**Ahorro de emergencia:** antes de cualquier gasto variable discrecional, separa aunque sea el 5-10 % del líquido para un fondo de emergencia. El objetivo es tres meses de gastos fijos cubiertos.
+**Ahorro de emergencia:** antes de cualquier gasto variable discrecional, separa una parte para un fondo de emergencia; como orientación, aunque sea un 5-10 % del líquido. Una meta orientativa, no una norma, son unos tres meses de gastos fijos cubiertos; depende de tu caso. _Este párrafo se revisó el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 ### Paso 3: Confronta con la realidad
 
 Una referencia útil es la regla 50/30/20: 50 % en gastos fijos necesarios, 30 % en variables y 20 % en ahorro. No es obligatoria, pero da un marco de trabajo.
 
-Lo importante es registrar lo que realmente gastas durante el primer mes, no lo que crees que gastas. La mayoría de las personas subestima entre 20 y 40 % sus gastos variables.
+Lo importante es registrar lo que realmente gastas durante el primer mes, no lo que crees que gastas.
 
 Para el método completo paso a paso, consulta la guía de [cómo hacer un presupuesto mensual en Chile](/posts/como-hacer-presupuesto-mensual-chile/).
 

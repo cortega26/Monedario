@@ -56,8 +56,6 @@ reviewPolicy:
   computedAt: "2026-06-25"
 ---
 
-import InversionReadinessChecklist from "@/components/InversionReadinessChecklist.astro";
-
 > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones
 > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas
 > al final de este artículo.
@@ -115,7 +113,7 @@ Antes de revisar qué dice cada instrumento, cinco preguntas básicas. No hay re
 correcta universal — hay respuestas que definen qué tipo de inversión tiene sentido
 para tu situación.
 
-<InversionReadinessChecklist />
+<div data-island="inversion-checklist"></div>
 
 ## Las cinco preguntas que importan antes de elegir
 
@@ -131,7 +129,8 @@ mercados están abajo o cuando su instrumento tiene penalización por retiro ant
 
 En términos prácticos: si no tienes ese colchón separado, el capital que estás pensando
 invertir es, en realidad, tu plan de emergencia disfrazado. Y esos dos propósitos no son
-compatibles. Por gastos esenciales se entiende lo que necesitas para
+compatibles. Como referencia orientativa, no una norma, se suele hablar de tres o más meses
+de gastos esenciales antes de invertir; depende de tu caso. Por gastos esenciales se entiende lo que necesitas para
 vivir mes a mes: arriendo o dividendo, alimentación, servicios básicos (luz, agua, gas,
 internet), salud y transporte. No incluye gastos discrecionales como entretenimiento,
 vacaciones o compras no urgentes.
@@ -183,7 +182,7 @@ La diferencia entre renta variable y renta fija, en términos prácticos, es est
   fondos mutuos): el capital puede disminuir, no solo dejar de crecer. El mayor retorno esperado viene acompañado de mayor volatilidad.
   La [CMF la describe](https://www.cmfchile.cl/educa/621/w3-article-518.html) como inversiones cuya rentabilidad varía según el precio del
   instrumento, sin certeza de que sea positiva o negativa.
-- **Renta fija** (depósitos a plazo, bonos, fondos mutuos de deuda): [rentabilidad fija y
+- **Renta fija** (depósitos a plazo, bonos): [rentabilidad fija y
   conocida](https://www.cmfchile.cl/educa/621/w3-article-518.html) en la medida en que se mantenga hasta el vencimiento, según la misma fuente CMF, con menor exposición a
   pérdida de capital en condiciones normales, pero también menor retorno esperado.
 

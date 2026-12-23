@@ -22,7 +22,7 @@ topicRole: owner
 canonicalTopic: fondo-emergencia-colchon
 articleAdvisory: "Contenido educativo. Las cifras de referencia son orientativas; ajusta la meta a tus gastos reales y situación laboral."
 articleLead:
-  answer: "Un fondo de emergencia es dinero accesible para cubrir gastos urgentes inesperados. Cuánto juntar depende de tus gastos esenciales y de tu situación; lo importante es guardarlo en un instrumento con liquidez inmediata o de muy corto plazo."
+  answer: "Un fondo de emergencia es dinero accesible para cubrir gastos urgentes inesperados. Una referencia habitual, no una norma, es juntar entre 3 y 6 meses de gastos esenciales, según tu situación, en un instrumento con liquidez inmediata o de muy corto plazo."
   nextStepHref: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/"
   nextStepLabel: "Ver opciones de ahorro e inversión"
   validAsOf: 2026-09-29
@@ -33,7 +33,7 @@ articleLead:
       href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
   covers:
     - "Por qué necesitas un fondo de emergencia antes de invertir."
-    - "Qué considerar para definir tu meta."
+    - "Cómo estimar tu meta según tu situación laboral."
     - "Qué instrumentos chilenos tienen la liquidez que necesitas."
     - "Errores comunes y cómo evitar usarlo mal."
   limits:
@@ -63,9 +63,9 @@ Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubri
 
 Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que endeudarte, liquidar inversiones o pedir plata prestada.
 
-## ¿Cuánto debe tener?
+## ¿Cuánto debe tener? La referencia de 3 a 6 meses
 
-No hay una cifra universal. Define tu meta a partir de tus gastos esenciales, la estabilidad de tus ingresos y las personas que dependen de ti.
+Una referencia habitual, no una norma, es juntar entre **3 y 6 meses de gastos esenciales**. Es orientativa: la meta depende de tus gastos, la estabilidad de tus ingresos y las personas que dependen de ti.
 
 **¿Qué son los gastos esenciales?**
 
@@ -78,6 +78,13 @@ No son todos tus gastos: son los mínimos que necesitas para mantener tu vida fu
 - Salud (medicamentos esenciales, copagos regulares)
 
 No incluyen: suscripciones de entretenimiento, gastos de ocio, cuotas de deudas de consumo que podrías renegociar.
+
+**¿Cuántos meses apuntar?**
+
+Como orientación, que puedes ajustar a tu caso:
+
+- **Cerca de 3 meses** si tienes trabajo dependiente estable con contrato indefinido.
+- **De 4 a 6 meses** si tienes ingresos variables, trabajas como independiente o tienes carga familiar relevante.
 
 ## ¿Dónde guardarlo en Chile? Instrumentos con liquidez real
 
@@ -127,7 +134,7 @@ No necesitas tener la meta completa de entrada. El fondo se construye gradualmen
 Usa tu presupuesto mensual o revisa los últimos 3 meses de movimientos para identificar el piso real de gasto.
 
 **Paso 2: Define tu meta según tu situación.**
-Mientras menos estables sean tus ingresos o más personas dependan de ti, más amplio conviene que sea el colchón.
+Como orientación: con trabajo dependiente estable, cerca de 3 meses; con ingresos variables o trabajo independiente, cerca de 6. Ajústalo a tu caso.
 
 **Paso 3: Elige el instrumento.**
 Cuenta vista para el acceso inmediato. Para el resto puedes evaluar un instrumento de corto plazo, revisando antes cuándo podrás disponer del dinero.

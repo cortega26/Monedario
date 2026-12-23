@@ -311,13 +311,13 @@
       "targetImagePath": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "bc28991f08fe2dfa37c3a04259b26861aa2f5fa03a5c3769cb7302d5f48613a1",
-      "briefHash": "bf7cb8d9d14b87dd14cc0a1916b530e71b21e59b628391a2ea707f087542a5ad",
+      "sourceContentHash": "823f9ee182c4d00f311071db2d3abda1cfadaa552d09fe0551f313bec5cf24cc",
+      "briefHash": "dc34f5c76055d42e42ee40b6e5c6c6479cc09b57829cd9af2add5059d39dc306",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin la referencia de meses ni la frase sobre depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía con la referencia de meses, el paréntesis de renta fija y el cuestionario corregidos, el brief y la imagen vista a 600 px. El cuaderno y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
       },
       "template": "A",
       "promptTrack": "A",
@@ -361,13 +361,13 @@
       "targetImagePath": "/images/hero/como-hacer-presupuesto-mensual-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "d6d42114fc3276d79bf7d4a9acf5fe00d2122a2a5987ca1514b18fa171828c22",
-      "briefHash": "0b4166f12256877c66f7ec87de5c2f3ecd35c77365b0c582d499a10e62bdc22f",
+      "sourceContentHash": "fa36f87267176fb1c66f9e775a5a21be4d84cfccdd918ed2f67682a0f8b97caf",
+      "briefHash": "328cb28d7e08cb6d3fa884b2c9f55349b5907b0b7e0992f190ac46e24a8f7d28",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con las dos respuestas sobre fondo de emergencia corregidas, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre fondo de emergencia corregida, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
       },
       "template": "A",
       "promptTrack": "A",
@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "8478b603a925dc8bee804bb2a427ca044f720d04e27411a3b4f29a1028ff308f",
-      "briefHash": "7ccde0d4aba2af823c4be33b4161c24590896e4869ec58e21d12b213fa42f695",
+      "sourceContentHash": "eea088b9254aa8061de6d3fb4a5cb14becf1f42dd01c6e82e896045ee888cb3a",
+      "briefHash": "4443024fb6a6a94481f39fa3c4a41b7723b977b3fc7b49e6e370e0e01a948743",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el escenario 2 y la respuesta sobre retiro corregidos, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro acotada, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
       },
       "template": "C",
       "promptTrack": "C",
@@ -1211,13 +1211,13 @@
       "targetImagePath": "/images/hero/fondo-emergencia-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7a58481b06925f7ee178567136173dc178a2067c9aad7bd8132d9177f79f2648",
-      "briefHash": "b92999b32e39b0488bb70a67276372594e51bf6bbd29c567a4509a9a1e9c8472",
+      "sourceContentHash": "391a2d48cb3d368409617d6f81ac4eaa2d5c6eddabb610acb1494c08293341e1",
+      "briefHash": "82f62effd1b2d56435be5c81297838a7a3250d07365b9b173f57771576438707",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin las cifras de meses y con la respuesta tributaria acotada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la meta de meses como orientación, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1963,13 +1963,13 @@
       "referenceImagePath": "scripts/hero-images/references/primer-empleo-original.avif",
       "referenceImageHash": "2a239bb71a8e74d7418aeb98e898e57b74502d02547294b5b646c158ffb34abc",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "fc4cce9d311d86416dc59bdbd53805c30d891013d0c4fec594b79f5fe05fdd3f",
-      "briefHash": "b40f4bdab657c2fe65dce5d0047013a9d8abd0a784e9a0af3caa4c8dffad4bad",
+      "sourceContentHash": "f5dc0ab8e450c606503b17dbe8ab031006e5f953bef38db050967f4c5e29fe5d",
+      "briefHash": "d812754388656e28faa3ca1d2e94356a3ac778d5a986181245b40f8d639e20f9",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-28",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-10-28 (fase 4 de causa 2, tras auditoría): se corrigen SIS, AFP, base del IUSC y AFC; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo de ahorro de emergencia como orientación, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo."
       },
       "template": "A",
       "promptTrack": "A",

@@ -21,32 +21,24 @@
       "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
     },
     {
-      "id": "fondo-emergencia-cifras-sin-fuente",
+      "id": "fondo-emergencia-tributacion-intereses",
       "date": "2026-12-23",
-      "title": "Meta del fondo de emergencia y tributación de intereses",
+      "title": "Tributación de los intereses en la guía de fondo de emergencia",
       "pages": [
         {
           "href": "/posts/fondo-emergencia-chile/",
           "label": "Fondo de emergencia en Chile"
-        },
-        {
-          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
-          "label": "Cómo elegir una inversión"
-        },
-        {
-          "href": "/posts/como-hacer-presupuesto-mensual-chile/",
-          "label": "Cómo hacer un presupuesto mensual"
         }
       ],
       "wrong": [
-        "Las guías presentaban una cantidad de meses de gastos como referencia habitual sin citar una fuente. La guía del fondo también daba detalles tributarios sin citarla."
+        "La respuesta sobre impuestos daba detalles de retención y declaración sin citar una fuente."
       ],
       "fixed": [
-        "Retiramos la cantidad de meses. La respuesta tributaria se limita a lo que indica el SII, con su enlace."
+        "La respuesta se limita a lo que indica el SII, con su enlace."
       ],
       "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
-      "affected": "Personas que definen su fondo de emergencia.",
-      "prevention": "No publicar cifras de referencia sin una fuente que las respalde."
+      "affected": "Personas que guardan su fondo en un depósito a plazo.",
+      "prevention": "Citar la fuente oficial en toda afirmación tributaria."
     },
     {
       "id": "asesores-inversion-registro",

@@ -177,7 +177,7 @@ Con cualquier ingreso. El presupuesto no es una herramienta para ricos — es la
 Ese es exactamente el dato que necesitas. Significa que gastas más de lo que ingresa, o que tienes compromisos que superan tu capacidad. El primer paso es registrar dónde se fue el dinero, no solo saber que se fue.
 
 **¿El fondo de emergencia entra al presupuesto?**
-Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez que alcances tu meta, puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/). _Las dos respuestas sobre el fondo de emergencia se revisaron el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez construido (como referencia orientativa, 3–6 meses de gastos esenciales, según tu caso), puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/). _Las dos respuestas sobre el fondo de emergencia se revisaron el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 **¿Cuánto debería crecer mi fondo de emergencia mes a mes?**
 Lo mínimo que te permita tu presupuesto, pero de forma constante. Consistencia importa más que monto. Si puedes reservar $30.000/mes, en un año tienes $360.000.

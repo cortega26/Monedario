@@ -96,22 +96,41 @@ it("no reintroduce afirmaciones sin respaldo", () => {
   expect(read("laws/ley-21521-fintech")).not.toContain("portabilidad de información");
 });
 
-// Retiradas en la auditoría 05 de #902 por falta de fuente o por inexactas.
-it("no repone cifras ni reglas retiradas en las guías relacionadas", () => {
+// NORMA_YMYL §2.5: una cifra de consenso se publica solo como orientación.
+it.each([
+  ["blog/fondo-emergencia-chile.md", "Una referencia habitual, no una norma, es juntar"],
+  ["blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx", "Como referencia orientativa, no una norma"],
+  ["blog/como-hacer-presupuesto-mensual-chile.md", "como referencia orientativa, 3–6 meses"],
+  ["blog/primer-empleo-chile-guia-completa.md", "Una meta orientativa, no una norma"],
+])("%s presenta la meta de meses como orientación", (file, label) => {
+  expect(readFileSync("src/data/" + file, "utf8")).toContain(label);
+});
+
+// Retiradas en la auditoría 05 de #902 por inexactas o sin fuente.
+it("no repone frases retiradas en las guías relacionadas", () => {
   const pages = [
-    "src/data/blog/fondo-emergencia-chile.md",
-    "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
-    "src/data/blog/como-hacer-presupuesto-mensual-chile.md",
-    "src/components/InversionReadinessChecklist.astro",
-    "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
-  ].map((p) => readFileSync(p, "utf8"));
+    "fondo-emergencia-chile.md",
+    "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
+    "deposito-a-plazo-uf-vs-pesos.md",
+    "primer-empleo-chile-guia-completa.md",
+  ].map((p) => readFileSync("src/data/blog/" + p, "utf8"));
   for (const page of pages) {
     expect(page).not.toMatch(
-      /(\d|uno|dos|tres|seis|o más)\s+meses\s+de\s+gastos|[36] y 6 meses|al menos 3\s+meses/
+      /recién al vencimiento|hasta una fecha de\s+vencimiento|pierde poder de compra real\.|fondos mutuos de deuda\)|Depende del contrato y la institución|subestima entre|artículo 59/
     );
-    expect(page).not.toMatch(
-      /recién al vencimiento|hasta una fecha de\s+vencimiento|pierde poder de compra real\./
-    );
+  }
+});
+
+// El saneador de artículos elimina formularios: se insertan como isla.
+it("inserta el cuestionario de inversión después de sanear", () => {
+  expect(
+    readFileSync(
+      "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
+      "utf8"
+    )
+  ).toContain('<div data-island="inversion-checklist"></div>');
+  for (const file of ["layouts/PostDetails.astro", "components/GlossaryContentWrapper.astro"]) {
+    expect(readFileSync("src/" + file, "utf8")).toContain("inversion-checklist");
   }
 });
 
@@ -131,7 +150,7 @@ it("mantiene el registro de las correcciones publicadas", () => {
       "deposito-a-plazo-retiro-anticipado",
       "asesores-inversion-registro",
       "deposito-a-plazo-ejemplo-inflacion",
-      "fondo-emergencia-cifras-sin-fuente",
+      "fondo-emergencia-tributacion-intereses",
     ])
   );
   // Solo se registran errores que llegaron a publicarse.
@@ -141,7 +160,7 @@ it("mantiene el registro de las correcciones publicadas", () => {
 const file = (path: string) => readFileSync(path, "utf8");
 const auditedCorrections = [
   "deposito-a-plazo-ejemplo-inflacion",
-  "fondo-emergencia-cifras-sin-fuente",
+  "fondo-emergencia-tributacion-intereses",
   "asesores-inversion-registro",
   "fondo-emergencia-giros-cuentarut",
   "fondo-emergencia-cuenta-de-ahorro",
@@ -177,6 +196,7 @@ it("no cambia el texto congelado sin volver a verificarlo", async () => {
     file(blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"),
     file(blog + "deposito-a-plazo-uf-vs-pesos.md"),
     file(blog + "como-hacer-presupuesto-mensual-chile.md"),
+    file(blog + "primer-empleo-chile-guia-completa.md"),
     file("src/components/InversionReadinessChecklist.astro"),
     file("src/data/glossary/cuenta-rut.md"),
     file("src/data/laws/ley-21521-fintech.md"),
