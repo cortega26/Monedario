@@ -70,7 +70,7 @@ dictamen. Ningún PASS se hereda. Un esquema válido no acredita cobertura.
 | # | Regla | Cómo se verifica |
 |---|---|---|
 | R1 | **Nada de aritmética de memoria.** Todo número se obtiene ejecutando código (node/python) y se adjunta la salida cruda. | Cada claim numérico apunta a un comando + salida en `evidence/`. |
-| R2 | **Anclaje a fuente primaria.** Cada parámetro (UTA, UF, IMM, tasas, plazos) con URL oficial, extracto textual y fecha de consulta. | Campos `source.url`, `source.quote`, `source.retrievedAt` completos. |
+| R2 | **Anclaje a fuente primaria.** Cada parámetro (UTA, UF, IMM, tasas, plazos) con URL oficial, extracto textual y fecha de consulta. Las orientaciones de uso común siguen `NORMA_YMYL.md` §2.5. | Campos `source.url`, `source.quote`, `source.retrievedAt` completos. |
 | R3 | **Reimplementación independiente.** El auditor recalcula cada vector por su cuenta y compara con el motor; divergencia = defecto. | `claims[].independentValue` + comparación exacta (tolerancia 0; redondeos documentados). |
 | R4 | **Trazabilidad claim→evidencia.** Ninguna afirmación sin evidencia asociada. | Sin `evidenceRef` → claim inválido. |
 | R5 | **Adversarial, no confirmatorio.** El objetivo es encontrar errores: bordes (topes, límites de tramo, exenciones, negativos, redondeos, períodos). | Lista de casos borde ejecutados en el artefacto. |
