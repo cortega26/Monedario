@@ -272,11 +272,10 @@ Calificar 0-10 con esta ponderacion:
 
 ---
 
-## 9) Implementacion recomendada (minima, sin tocar runtime)
+## 9) Aplicacion
 
-- Guardar este archivo como `docs/editorial/NORMA_YMYL.md` (o similar).
-- Referenciarlo desde tu prompt base / `AGENTS.md` editorial.
-- GATE de PR: checklist marcada + scorecard pegado en el PR.
+- Referenciada desde `AGENTS.md` y `context/EDITORIAL_AI_PIPELINE.md` §7.
+- GATE de PR: checklist marcada + scorecard pegado en el PR o en el publish packet.
 
 ---
 
