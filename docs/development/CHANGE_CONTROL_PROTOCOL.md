@@ -1,7 +1,7 @@
 # Change Control Protocol
 
 Rules and templates for declaring, reviewing, and merging changes.
-Referenced from `AGENTS.md §3`. Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Rule 3.1 - Eight-step change declaration is required
 - Rationale: Standardized review data prevents omissions.

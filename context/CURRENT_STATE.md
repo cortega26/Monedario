@@ -1,23 +1,14 @@
 # Current State
 
-Date: 2026-08-02
+Date: 2026-12-23
 
-- Strategic state is `FOCO ESTRICTO / VALIDACIÓN UTILITY-LED` through 2026-11-02. No new indexable surface is permitted without the evidence-complete exception gate in `docs/governance/STRATEGIC_FOCUS_2026Q3.md`.
+Solo hechos de cambio lento. Lo volátil (tráfico semanal, SLA editoriales, PR abiertos) se consulta en su fuente: gates (`pnpm run check:ci`), `docs/backlog/README.md` y los exports de `output/operations/data-signals/`. No copiar cifras semanales aquí.
 
-- Context layer added: `context/INVARIANTS.md`, `context/CONTRACTS.md`, `context/MODULE_INDEX.md`.
-- Canonical URL identity invariant active: `URL.PUBLIC.NO_POST_ID`.
-- Route/RSS guardrails active through snapshot comparison gates.
-- Frontmatter gate active and blocking on schema/deprecation errors.
-- Inline article image gate active through `pnpm run check:images` (AVIF by default with justified exception allowlist).
-- Editorial timeliness gate active through `pnpm run check:editorial-timeliness`, with category-based review cadences and scheduled audit workflow support.
-- Volatile editorial data pipeline active through `volatileData` frontmatter, unified snapshot refresh, and drift checks against registered datasets.
-- Competitive adaptation policy active in warning-first mode through governance docs, AGENTS protocol, editorial artifacts, and prompt templates.
-- Policy registry active through `docs/operations/POLICY_REGISTRY.json` and `pnpm run check:policy-registry`.
-- Agent entrypoint map active through `context/AGENT_ENTRYPOINTS.{md,json}` to reduce cold-start overhead.
-- Scheduled ops automation includes guardrail drift, doc-gardening, dependency automerge, and a weekly search ops workflow. Search ops runs every Monday through July 2026, with an explicit cadence decision due 2026-08-01.
-- First-party aggregate analytics is deployed and feeds the weekly scorecard from `output/operations/data-signals/analytics/<week>.json`; missing or invalid weekly exports are incidents, not zero-event readings or traffic-based deferrals.
-- Current search calibration is W28: GSC recorded 498 clicks / 94,443 impressions, and the valid first-party export contained 310 aggregate rows / 2,044 events / 6 event types. Directional decisions require comparable multiweek evidence.
-- GitHub Actions runs on GitHub-hosted `ubuntu-24.04` since 2026-11-21 (`ACTIONS_RUNNER_LABEL=ubuntu-24.04`); the temporary self-hosted bridge is retired. `ADR-20260716-temporary-self-hosted-actions-bridge.md` remains historical.
-- Editorial alignment remediation closed (`docs/backlog/PLAN-alignment-audit-remediation-2026-05-25.md`): owner/support boundaries, inter-cluster backlinks, and warning-first guardrails.
-- Hygiene/staleness audit (2026-05-29): removed stray root artifacts and the orphaned `indicadoresDiarios` dataset (duplicate of the live `EconomicParameters` snapshot); refreshed economic fallback constants.
-- Self-healing maintenance active (`docs/adr/ADR-20260529-repo-self-healing-maintenance.md`): `ci.yml` build gate now also runs daily against `main` (issue on failure); `self-heal.yml` auto-PRs mechanical drift (prettier, generated indexes, astro sync) daily; economic snapshot is refreshed daily by the deployed Cloudflare Worker (`monedario-snapshot-bot`), so `refresh-economic-snapshot.yml` stays manual-only (also the manual path for editorial-volatile-data/review-policies); dead-code/orphan detection via `knip` (`pnpm run check:dead-code`), warning-first with a clean baseline.
+- **Estrategia:** la ventana `FOCO ESTRICTO / VALIDACIÓN UTILITY-LED` (`docs/governance/STRATEGIC_FOCUS_2026Q3.md`) terminó el 2026-11-02 sin decisión registrada sobre su continuidad ni sobre monetización (`docs/adr/ADR-20261102-monetization-promise.md` sigue `Proposed`). Mientras el owner no decida, el gate `check:indexable-url-freeze` sigue exigiendo que toda URL indexable esté en `docs/reports/indexable-url-inventory.json` o tenga una excepción aprobada y vigente en `docs/governance/url-freeze-exceptions.json`. Una excepción vencida rompe el build (incidente del 2026-11-02 al 2026-11-10, `docs/adr/ADR-20261110-deploy-health-and-ingestion-resilience.md`).
+- **CI:** todos los workflows corren en GitHub-hosted `ubuntu-24.04` desde el 2026-11-21 (`ACTIONS_RUNNER_LABEL`); los runners autoalojados están retirados.
+- **Despliegue:** Cloudflare Pages construye `main`; los Workers de `workers/` se despliegan por separado con `pnpm run worker:*:deploy` (wrangler) y `worker-deploy-drift.yml` detecta código sin desplegar.
+- **Datos económicos:** el Worker `economic-snapshot-refresh` comitea el snapshot a diario (UF, dólar y UTM desde BCCh/SiETE; IPC desde INE). SLO y modos de falla: `docs/operations/runbooks/economic-data-freshness.md`.
+- **Editorial:** cada artículo publicado y cada calculadora tienen nivel R1–R4 en `src/config/editorial-risk-registry.json`; las cadencias de revisión viven en `src/config/editorial-timeliness-policy.json`; las correcciones materiales se publican en `/correcciones/`.
+- **Descubrimiento para agentes:** catálogo de API RFC 9727 (#852, #866) y Agent Readiness Tier 1/Tier 2 (#915, #917) integrados.
+- **Deuda técnica:** `docs/TECH_DEBT_BACKLOG.md` (ledger canónico; no duplicar aquí su conteo).
+- **Historia anterior:** `archive/context/` y los ADR de `docs/adr/`.
