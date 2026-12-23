@@ -42,6 +42,12 @@ const ufDisplay = economicParameters.uf.toLocaleString("es-CL", {
   maximumFractionDigits: 2,
 });
 const ufDateDisplay = formatEconomicDate(ufLastUpdated);
+const ufShortDate = new Intl.DateTimeFormat("es-CL", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${ufLastUpdated}T00:00:00.000Z`));
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "conversor-uf"
 );
@@ -70,7 +76,7 @@ const calculatorNextStepItems = [
 // fechadas; la página se regenera cuando el snapshot se actualiza.
 const ufToClp = (ufAmount: number) =>
   "$" + Math.round(ufAmount * economicParameters.uf).toLocaleString("es-CL");
-const ufTitle = `Valor UF hoy: $${ufDisplay} — Convertir UF a pesos | Monedario`;
+const ufTitle = `Valor UF hoy: $${ufDisplay} (${ufShortDate}) — Convertir UF a pesos`;
 const ufDescription = `Valor UF hoy: $${ufDisplay} (${ufDateDisplay}). Convierte 1, 10, 50, 100, 500 o 1.000 UF a pesos al valor oficial del Banco Central, con tabla.`;
 const ufRefs = [
   { label: "1 UF", uf: 1 },
@@ -138,7 +144,14 @@ const ufFaqs = [
       title="Conversor UF a Pesos Chilenos"
       description="Convierte Unidades de Fomento al valor oficial del Banco Central actualizado a diario. Sin registro, sin publicidad."
       descriptionClass="max-w-xl text-secondary"
-    />
+    >
+      <p class="mt-4 max-w-xl rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-sm">
+        <strong>
+          La UF de hoy ({ufDateDisplay}) es ${ufDisplay}
+        </strong>
+        . Fuente: Banco Central de Chile.
+      </p>
+    </CalculatorHero>
 
     <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
       <!-- CONVERSOR -->

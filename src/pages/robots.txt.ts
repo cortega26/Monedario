@@ -6,6 +6,11 @@ const BASE = new URL(SITE.website).pathname.replace(/\/$/, "");
 
 export const getRobotsTxt = (sitemapURL: URL) => `
 User-agent: *
+# Preferencias de uso de contenido (Content Signals, ADR-20261220):
+# search=yes permite indexación, enlaces y extractos en buscadores;
+# ai-train=no opta fuera del entrenamiento/ajuste de modelos de IA;
+# ai-input se omite deliberadamente para no otorgar permisos amplios fuera de CC BY-NC 4.0.
+Content-Signal: search=yes, ai-train=no
 Allow: /
 
 # Los assets de vista previa social deben ser rastreables. Sus respuestas usan

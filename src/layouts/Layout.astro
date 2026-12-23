@@ -262,6 +262,14 @@ const structuredData = !pubDatetime
       href={new URL("rss.xml", siteContext).href}
     />
 
+    {isHomepage && (
+      <link
+        rel="ai-catalog"
+        type="application/ai-catalog+json"
+        href={new URL(".well-known/ai-catalog.json", siteContext).href}
+      />
+    )}
+
     <meta name="theme-color" content="#f8f9fb" id="theme-color-meta" />
 
     {
@@ -354,6 +362,7 @@ const structuredData = !pubDatetime
 
     <!-- Load full theme logic -->
     {!privacyMode && <script src="../scripts/analytics.ts"></script>}
+    {!privacyMode && <script src="../scripts/webmcp.ts"></script>}
     <script src="../scripts/theme.ts"></script>
     {!privacyMode && <script is:inline src="/sw-register.js" defer></script>}
   </body>

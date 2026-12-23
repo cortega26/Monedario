@@ -107,6 +107,13 @@ function isAllowedLocation(filePath) {
     return true;
   }
 
+  // Agent Skills Discovery RFC v0.2.0 artifacts (ADR-20261220).
+  if (
+    /^public\/\.well-known\/agent-skills\/[a-z0-9-]+\/SKILL\.md$/.test(filePath)
+  ) {
+    return true;
+  }
+
   return ALLOWED_PREFIXES.some((prefix) => filePath.startsWith(prefix));
 }
 
