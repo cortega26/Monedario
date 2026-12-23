@@ -40,7 +40,7 @@
     },
     {
       "slug": "bancos-y-fintech-chile",
-      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
       "title": "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
       "tags": [
         "bancos",
@@ -70,7 +70,7 @@
         "Qué cambia entre 2023 y 2027"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas. ## ¿Qué cuenta me conviene? > **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF.",
-      "wordCount": 1732,
+      "wordCount": 1943,
       "sourceFile": "bancos-y-fintech-chile.md"
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "slug": "finanzas-para-migrantes-chile",
-      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
+      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
       "title": "Cómo ordenar tus finanzas en Chile siendo migrante",
       "tags": [
         "migrantes",
@@ -763,7 +763,7 @@
         "¿Qué documentos puede pedirte el propietario?"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar. > Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), > Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar, así que te indicamos dónde confirmar cada uno antes de actuar. --- ## Paso 1 — El RUT y la cédula de extranjero El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes residencia en Chile o no. ### ¿Necesitas solicitar un RUT? **Si ya tienes residencia y cédula de identidad para extranjeros:** No debes solicitar un RUT por separado. El SII registra automáticamente a las personas extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para efectos tributarios. Tu cédula de extranjero ya incluye ese número. Fuente: , *",
-      "wordCount": 1519,
+      "wordCount": 1562,
       "sourceFile": "finanzas-para-migrantes-chile.md"
     },
     {
@@ -838,7 +838,7 @@
     },
     {
       "slug": "fondo-emergencia-chile",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
+      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
       "title": "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo",
       "tags": [
         "fondo-emergencia",
@@ -866,7 +866,7 @@
         "Preguntas frecuentes"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que la mayoría salta: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo. Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días. Si ya tienes un , el fondo de emergencia es el siguiente paso natural. Es el puente entre el control de gastos del día a día y la decisión de empezar a invertir. ## ¿Qué es un fondo de emergencia y para qué sirve? Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubrir gastos urgentes e imprevistos. No es ahorro para vacaciones. No es el enganche de una cuenta de ahorro a largo plazo. No es capital de inversión. Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que end",
-      "wordCount": 1366,
+      "wordCount": 1382,
       "sourceFile": "fondo-emergencia-chile.md"
     },
     {

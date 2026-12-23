@@ -41,3 +41,70 @@ it("separa publicación y vigencia general", () => {
   expect(law).toContain("inscripción por sí sola no habilita");
   expect(law).not.toContain("50°+");
 });
+
+// Hechos verificados contra fuente primaria (auditoría 05 de #902). Cambiar
+// una cifra, plazo o condición exige actualizar la fuente y esta tabla.
+it.each([
+  // tarifas
+  ["blog/bancos-y-fintech-chile", "cuesta $1.000 en sucursales"],
+  ["blog/bancos-y-fintech-chile", "Por deterioro, el cambio es gratis"],
+  ["blog/bancos-y-fintech-chile", "En los cajeros de BancoEstado ambas operaciones son gratuitas."],
+  ["blog/bancos-y-fintech-chile", "1,9% del monto, con un mínimo de US$0,5"],
+  ["blog/bancos-y-fintech-chile", "UF 0,05 más IVA"],
+  ["blog/fondo-emergencia-chile", "en cajeros de otros bancos cuestan $300"],
+  // requisitos
+  ["blog/bancos-y-fintech-chile", "**Edad mínima:** 12 años."],
+  ["blog/bancos-y-fintech-chile", "**Renta y antecedentes:** BancoEstado no exige"],
+  ["blog/bancos-y-fintech-chile", "caracteres especiales no reconocidos por el Registro Civil"],
+  ["blog/bancos-y-fintech-chile", "más de 100 años"],
+  ["blog/finanzas-para-migrantes-chile", "caracteres especiales no reconocidos por el Registro Civil"],
+  ["blog/finanzas-para-migrantes-chile", "más de 100 años"],
+  ["blog/finanzas-para-migrantes-chile", "debe estar legalizado o apostillado"],
+  // plazos y normas
+  ["blog/bancos-y-fintech-chile", "«entra en vigor a contar del 3 de febrero de 2024»"],
+  ["blog/bancos-y-fintech-chile", "«anticipación mínima de 30 días corridos»"],
+  ["blog/bancos-y-fintech-chile", "equivalente a 30 UF"],
+  ["blog/bancos-y-fintech-chile", "«entrada en vigencia prevista para julio de 2027»"],
+  ["blog/bancos-y-fintech-chile", "Julio de 2027 sería solo el inicio."],
+  ["blog/bancos-y-fintech-chile", "entre 5 y 18 meses"],
+  ["blog/bancos-y-fintech-chile", "entre 20 y 30 meses"],
+  ["blog/bancos-y-fintech-chile", "La ausencia en el registro no acredita una exención."],
+  ["blog/bancos-y-fintech-chile", "(n.º 3, 5 y 7)"],
+  // fichas relacionadas
+  ["glossary/cuenta-rut", "Algunas operaciones tienen tarifa."],
+  ["laws/ley-21521-fintech", "está sujeto al consentimiento del cliente"],
+  ["laws/ley-21521-fintech", "Este sistema todavía no opera"],
+  ["laws/ley-21521-fintech", "Promueve la competencia e inclusión financiera a través de la innovación"],
+])("%s conserva: %s", (path, fact) => {
+  expect(read(path)).toContain(fact);
+});
+
+it("no reintroduce afirmaciones sin respaldo", () => {
+  const glossary = read("glossary/cuenta-rut");
+  expect(glossary).not.toMatch(/Maestro|Límite de depósitos|sin costo\./);
+  expect(read("blog/fondo-emergencia-chile")).not.toContain("sin costo adicional");
+  expect(read("laws/ley-21521-fintech")).not.toContain("portabilidad de información");
+});
+
+it("mantiene el registro de las correcciones publicadas", () => {
+  const { corrections } = JSON.parse(
+    readFileSync("src/data/correcciones.json", "utf8")
+  ) as { corrections: { id: string }[] };
+  const ids = corrections.map((c) => c.id);
+  expect(ids).toEqual(
+    expect.arrayContaining([
+      "bancos-fintech-registro-y-autorizacion",
+      "ley-fintech-vigencia-y-registro",
+      "cuentarut-requisitos-glosario",
+      "cuentarut-menores-migrantes",
+      "fondo-emergencia-giros-cuentarut",
+    ])
+  );
+  // Solo se registran errores que llegaron a publicarse.
+  expect(ids).not.toContain("bancos-fintech-excepciones-reposicion");
+});
+
+it("fecha la verificación de las leyes sin depender de la zona horaria", () => {
+  const page = readFileSync("src/pages/leyes/[slug].astro", "utf8");
+  expect(page).toMatch(/lastVerified\.toLocaleDateString[^;]*timeZone: "UTC"/s);
+});

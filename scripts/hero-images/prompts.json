@@ -61,13 +61,13 @@
       "targetImagePath": "/images/hero/bancos-y-fintech-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
-      "briefHash": "2c413aae061173c925533ccd9e2cc1f9ec3f1a0adcca78d21b0e70213905fc29",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
+      "briefHash": "6b27cd522c4956249c1a5385bed5bbac0949cce2c925f64ea10d73fff9c448ff",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la versión final de la guía, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
+        "method": "Cotejo del 2026-12-23 entre la guía con los cargos internacionales, los casos de sucursal y la implementación gradual, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto siguen ilustrando la comparación de condiciones sin indicar tarifas."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1061,13 +1061,13 @@
       "targetImagePath": "/images/hero/finanzas-para-migrantes-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
-      "briefHash": "3ef69ffc473b23a3d790fc7e0c57d1e258dd86f8a7565570bcadbd0024cd77e8",
+      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
+      "briefHash": "bb24402e1ec2421b7d716def80736a30bdfc5e973f76246ef0a4b72c6f6b9214",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. El documento de identidad, la tarjeta y las llaves ilustran los trámites sin sugerir apertura garantizada."
+        "method": "Cotejo del 2026-12-23 entre la guía con los casos de sucursal ampliados, el brief y la miniatura de 300 px del AVIF. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1211,13 +1211,13 @@
       "targetImagePath": "/images/hero/fondo-emergencia-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
-      "briefHash": "61077a7523d6ce036db5141a4e4b15105cab1e3ef38ee993989ba19cfbd6d9f4",
+      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
+      "briefHash": "415219cd06b4192a425a6cf4a9861d8c124678fe9c6692ad83abf1ce245009b6",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con el costo de giro en cajeros ajenos, el brief y la miniatura de 300 px del AVIF. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       },
       "template": "A",
       "promptTrack": "A",

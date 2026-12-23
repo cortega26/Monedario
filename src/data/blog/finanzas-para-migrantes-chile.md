@@ -128,10 +128,13 @@ representante legal. Para usar la app, el padre o la madre debe ser cliente y te
 Debes acudir a una sucursal si eres menor extranjero, si tu padre o madre es extranjero,
 si el progenitor no es cliente o si te representa otra persona. Lleva ambas cédulas
 y el documento que acredite la filiación o representación. Si se emitió en el extranjero, debe estar legalizado o apostillado.
+A cualquier edad, BancoEstado también pide ir a una sucursal si tus nombres o apellidos tienen
+caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas
+que te represente un familiar directo o si tienes más de 100 años.
 
 > Fuente: [BancoEstado — menores](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html) y [documentación](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html)
 > y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
-> Revisión parcial de CuentaRUT del 22 de diciembre de 2026. El resto de la guía conserva su fecha de corte.
+> Revisión parcial de CuentaRUT del 23 de diciembre de 2026. El resto de la guía conserva su fecha de corte.
 
 ### ¿Hay otras opciones?
 

@@ -16,7 +16,7 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 ## ¿Qué permite hacer?
 
 - Recibir el sueldo por transferencia
-- Pagar en comercios con débito (Maestro/Redcompra)
+- Pagar en comercios con débito (Redcompra)
 - Transferencias a otros bancos (TEF)
 - Pagar cuentas de servicios básicos
 - Girar y consultar saldo sin costo en cajeros BancoEstado
@@ -24,11 +24,10 @@ Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retir
 ## Limitaciones relevantes
 
 - **Sin acceso a crédito:** al ser cuenta vista, no da acceso a sobregiro ni a créditos de consumo directamente asociados.
-- **Límite de depósitos:** hay un límite mensual de depósitos en efectivo. Si superas ese monto sin justificación, BancoEstado puede solicitar información.
 - **Sin interés:** el saldo no genera rentabilidad.
 
 ## ¿Es lo mismo que una cuenta corriente?
 
-No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito) y generalmente tiene comisiones mensuales. La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo.
+No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito) y generalmente tiene comisiones mensuales. La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo de mantención, aunque algunas operaciones tienen tarifa.
 
 **Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →

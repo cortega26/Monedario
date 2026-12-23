@@ -46,7 +46,7 @@
         "Una app sustituye automáticamente a un banco"
       ],
       "alt": "",
-      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -54,7 +54,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la versión final de la guía, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
+        "method": "Cotejo del 2026-12-23 entre la guía con los cargos internacionales, los casos de sucursal y la implementación gradual, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto siguen ilustrando la comparación de condiciones sin indicar tarifas."
       }
     },
     {
@@ -605,15 +605,15 @@
         "No payment-network mark, logo, brand, flag or readable personal data."
       ],
       "alt": "",
-      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
+      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. El documento de identidad, la tarjeta y las llaves ilustran los trámites sin sugerir apertura garantizada."
+        "method": "Cotejo del 2026-12-23 entre la guía con los casos de sucursal ampliados, el brief y la miniatura de 300 px del AVIF. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso."
       }
     },
     {
@@ -689,15 +689,15 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
+      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con el costo de giro en cajeros ajenos, el brief y la miniatura de 300 px del AVIF. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       }
     },
     {

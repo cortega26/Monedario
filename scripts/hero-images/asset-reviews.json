@@ -812,7 +812,7 @@
     "bancos-y-fintech-chile": {
       "slug": "bancos-y-fintech-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Elegir dónde recibir ingresos y operar el dinero cotidiano.\nEditorial promise: Distinguir cuentas, costos, acceso y regulación antes de contratar un banco o fintech.\nVisual message: Comparar servicios cotidianos exige revisar condiciones, no dejarse guiar por la app.\nScene: A relaxed adult at a kitchen counter compares a plain debit card in one hand with a smartphone resting upright in the other. A small unlettered fee leaflet lies between them. Their gaze is curious and practical, with equal emphasis on card and phone; no job-loss cues, closed laptop or distressed posture.\nEssential elements: Tarjeta de débito neutra; Teléfono sin interfaz falsa; Folleto de condiciones.\nAvoid these interpretations: Es un artículo de cesantía por mencionar sueldo; Toda fintech ofrece la misma protección; Una app sustituye automáticamente a un banco.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "587dceee588299593d75e2c654b3448401468354aca01cfc4501247ecc749def",
       "source": {
@@ -838,7 +838,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la versión final de la guía, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas.",
+        "method": "Cotejo del 2026-12-23 entre la guía con los cargos internacionales, los casos de sucursal y la implementación gradual, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto siguen ilustrando la comparación de condiciones sin indicar tarifas.",
         "note": "La persona compara tarjeta, teléfono y folleto. El gesto y los objetos se distinguen de los trámites y la liquidación de las otras dos portadas. El recorte conserva ambas manos y no muestra marcas, cifras ni sellos de autorización. Se conservan prompt e imagen."
       }
     },
@@ -1216,7 +1216,7 @@
     "finanzas-para-migrantes-chile": {
       "slug": "finanzas-para-migrantes-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7a28955abe78ad71cc23c6190455821df8ab6930f63405f5e1de37dda4faa780",
+      "sourceContentHash": "b22f39a2e7576f05912d56af7fcb6f264576799027f508575134a3ce17d5eab4",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Organizar identidad, acceso bancario y vivienda al llegar a Chile.\nEditorial promise: Orientar trámites y requisitos según la situación migratoria sin prometer acceso universal.\nVisual message: Ordenar documentos facilita avanzar hacia la vida cotidiana.\nScene: Use Image 1 as the exact visual reference and recreate the same calm scene: the woman organizing an identity card, a plain payment card, keys and a partly unpacked bag at a table. Change only the payment card: remove the red and orange overlapping circles and leave its navy face completely unbranded, with only its existing chip. Keep the identity card neutral and all personal details unreadable.\nEssential elements: Identidad; Cuenta bancaria; Vivienda cotidiana.\nAvoid these interpretations: Toda persona necesita un nuevo RUT; Una cuenta o arriendo está garantizado; Migración equivale a precariedad; No payment-network mark, logo, brand, flag or readable personal data..\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "114b3a55a2451d335d04c5cbb53a215c4b78f94c91d4b829a64e98ab7c19f99e",
       "source": {
@@ -1240,9 +1240,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo de la guía corregida con el brief y la miniatura de 300 px del AVIF. El documento de identidad, la tarjeta y las llaves ilustran los trámites sin sugerir apertura garantizada.",
+        "method": "Cotejo del 2026-12-23 entre la guía con los casos de sucursal ampliados, el brief y la miniatura de 300 px del AVIF. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso.",
         "note": "Edición visual aceptada el 2026-10-13. La revalidación de contenido del 2026-10-19 no cambió el mensaje visual ni requiere regeneración; la imagen existente sigue aceptada."
       },
       "generation": {
@@ -1323,7 +1323,7 @@
     "fondo-emergencia-chile": {
       "slug": "fondo-emergencia-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
+      "sourceContentHash": "01dda5ceae41578031d4d1838dda6069a7ea93c5aaa433d65083939f7b45de61",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Separar una reserva accesible para gastos urgentes inesperados.\nEditorial promise: Construir y reponer un colchón acorde a los gastos esenciales y a la liquidez necesaria.\nVisual message: Una reserva da margen para responder con calma a un imprevisto.\nScene: A person at home opens a modest emergency envelope while holding a repair estimate for a leaking household tap. The envelope is separate from their everyday wallet and a long-term folder remains closed farther away. The gesture is measured and reassuring, with no overflowing money or disaster scene.\nEssential elements: Imprevisto doméstico; Reserva separada accesible; Decisión calmada.\nAvoid these interpretations: Reserva equivale a inversión rentable; Un monto fijo sirve para todos; La emergencia queda resuelta sin costos.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "9fd373728cf3a161677e7ee0c776b7b00693303beb6d0b71395750bf7082f07d",
       "source": {
@@ -1347,9 +1347,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-23",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-23 entre la guía con el costo de giro en cajeros ajenos, el brief y la miniatura de 300 px del AVIF. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
