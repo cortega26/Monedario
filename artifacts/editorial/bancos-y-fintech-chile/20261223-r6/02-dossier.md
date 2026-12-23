@@ -41,4 +41,6 @@ sitio. Congelar un texto no certifica que sea veraz.
 ## No respaldado o pendiente
 
 - Producción sirve la versión anterior hasta el despliegue (D9).
-- La custodia de las fuentes de BancoEstado sigue en revisión (D15).
+- D15: el propietario guardó copias propias de las ocho páginas de BancoEstado y
+  una captura de la lista de sucursal (evidence/fuentes-bancoestado.json). El
+  duplicado de cartola (UF 0,05 + IVA) depende solo de la captura del operador.

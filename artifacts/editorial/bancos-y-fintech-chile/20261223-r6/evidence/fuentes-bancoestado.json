@@ -1,40 +1,81 @@
 {
-  "note": "Texto renderizado y una captura, obtenidos por el operador (autor de la corrección) con Chrome con interfaz. Los originales no se versionan.",
-  "files": [
+  "note": "Copias del propietario (2026-12-23): PDF impresos desde su navegador y una captura de la lista de sucursal, recortada por el autor para quitar pestañas y marcadores. El autor abrió las pestañas y, para la captura, desplegó la lista. La respuesta sobre el duplicado de cartola (UF 0,05 + IVA) no quedó en ninguna copia del propietario y depende de la captura del operador. Los originales no se versionan.",
+  "ownerFiles": [
     {
-      "file": "mon902-be-cuentarut.txt",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
-      "capturedAt": "2026-12-23T17:06:02.609Z",
-      "sha256": "31e2eb1a9a03a99faffffc0148c5665585b32a28565c2f0038e372fea676474b"
+      "file": "activacion.pdf",
+      "sha256": "26a45482ba0886733f70bc05c810c14f898cf94fd085a1bbc482f596ae823633"
     },
     {
-      "file": "mon902-be-solicita.txt",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html",
-      "capturedAt": "2026-12-23T17:04:35.445Z",
-      "sha256": "a76e252437a8e598c842cba13b7e0bdb365398141246a6c45dd4d530087c4c3f"
+      "file": "anuncio.pdf",
+      "sha256": "56c72562ae1cffef8802a72d263e21cd94a3aa3f094e1ace3f0d64cdb10261c9"
     },
     {
-      "file": "mon902-be-menores.txt",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html",
-      "capturedAt": "2026-12-23T17:06:48.558Z",
-      "sha256": "f4a7ca1d22152492764808b74dbd643eaa9fb579568f5eba36cafa6c55a7356f"
+      "file": "cuentarut.pdf",
+      "sha256": "cc2c40b7fa047591f9e99f1f9c1f1351e6c14ba51503c51ede6f251fa4fae3f0"
     },
     {
-      "file": "mon902-be-anuncio.txt",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html",
-      "capturedAt": "2026-12-23T17:06:17.841Z",
-      "sha256": "50f9c09adc0b3745a60c812dced34f4d622b88ba6be837e02221f8cae03bc8f0"
+      "file": "delivery.pdf",
+      "sha256": "964d63d203e9140a2b1f4a776c4b420a67509c8482660abb5b2cd85804b46a94"
     },
     {
-      "file": "mon902-be-reposicion-domicilio.txt",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html",
-      "capturedAt": "2026-12-23T17:06:33.363Z",
-      "sha256": "acf2718beabeceae87ccaf95b3af83e1ef4dff8bc808b9c591b84e8d95e18c13"
+      "file": "menores.pdf",
+      "sha256": "31d68b6fbaa19ae79f08ee3278002994123231c1a6cfd89a6b81bf2bf846587f"
     },
     {
-      "file": "sucursal-lista-completa.jpg",
-      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html",
-      "sha256": "27a10d56e73902dbca09e7bb56786c98e31da51b75e6cd489b6860c427e4ad6d"
+      "file": "reposicion-domicilio.pdf",
+      "sha256": "7959f3dad1e26ae21b596c587bf2c9165d776993e7c946f78c05cf33ceb2882c"
+    },
+    {
+      "file": "reposicion-tarifa.pdf",
+      "sha256": "7f322b71e9804ab1a070824bc79e09e3bd4261cbec57f8fe25c1d9e622d0a80e"
+    },
+    {
+      "file": "solicitud.pdf",
+      "sha256": "8ce0b80dadc71fb3cd223bc47a0559b9f66e9ab02d080fccca87799a6839a9ff"
+    },
+    {
+      "file": "sucursal-lista-propietario.png",
+      "sha256": "4337c31a6f7e181eaf459e63109659e5290fbe64ff7f8c4e309345262c7470d1"
     }
-  ]
+  ],
+  "operatorCaptures": {
+    "note": "Texto renderizado y una captura, obtenidos por el operador (autor de la corrección) con Chrome con interfaz. Los originales no se versionan.",
+    "files": [
+      {
+        "file": "mon902-be-cuentarut.txt",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+        "capturedAt": "2026-12-23T17:06:02.609Z",
+        "sha256": "31e2eb1a9a03a99faffffc0148c5665585b32a28565c2f0038e372fea676474b"
+      },
+      {
+        "file": "mon902-be-solicita.txt",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html",
+        "capturedAt": "2026-12-23T17:04:35.445Z",
+        "sha256": "a76e252437a8e598c842cba13b7e0bdb365398141246a6c45dd4d530087c4c3f"
+      },
+      {
+        "file": "mon902-be-menores.txt",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html",
+        "capturedAt": "2026-12-23T17:06:48.558Z",
+        "sha256": "f4a7ca1d22152492764808b74dbd643eaa9fb579568f5eba36cafa6c55a7356f"
+      },
+      {
+        "file": "mon902-be-anuncio.txt",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html",
+        "capturedAt": "2026-12-23T17:06:17.841Z",
+        "sha256": "50f9c09adc0b3745a60c812dced34f4d622b88ba6be837e02221f8cae03bc8f0"
+      },
+      {
+        "file": "mon902-be-reposicion-domicilio.txt",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html",
+        "capturedAt": "2026-12-23T17:06:33.363Z",
+        "sha256": "acf2718beabeceae87ccaf95b3af83e1ef4dff8bc808b9c591b84e8d95e18c13"
+      },
+      {
+        "file": "sucursal-lista-completa.jpg",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html",
+        "sha256": "27a10d56e73902dbca09e7bb56786c98e31da51b75e6cd489b6860c427e4ad6d"
+      }
+    ]
+  }
 }

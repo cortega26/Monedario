@@ -13,7 +13,7 @@ ADR-20261217 (4a1ffd7e).
 | D24, D27-D29, R01 | C | corregidos; pendiente 05 diferencial |
 | D30-D32 | C | se corrigen al preparar el paquete del auditor |
 | D9 | A | solo se cierra al publicar, con firma humana |
-| D15 | A | custodia de fuentes BancoEstado |
+| D15 | A | copias del propietario aportadas; juzga el auditor |
 
 ## Cambios fuera del triaje que integran el candidato
 
