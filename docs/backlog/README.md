@@ -1,6 +1,6 @@
 # Backlog Monedario.cl — Estado actual
 
-> Generado el 2026-04-08. Última actualización: 2026-09-29.
+> Generado el 2026-04-08. Las secciones están en orden cronológico inverso; la primera es la más reciente (2026-12-12).
 > Lectura obligatoria antes de ejecutar cualquier ticket: `AGENTS.md` y `context/INVARIANTS.md`.
 ## Continuidad operativa del 12 de diciembre de 2026
 
@@ -14,9 +14,10 @@
 
 ### Cerrado en la sesión de saneamiento
 
-- **CI/billing/runner**: #690, #692, #693, #694, #698, #699, #703. Todos los
-  jobs usan el runner self-hosted; `Validate committed artifacts` corre en
-  verde.
+- **CI/billing/runner**: #690, #692, #693, #694, #698, #699, #703. En ese
+  momento los jobs usaban el runner self-hosted (retirado el 2026-11-21; hoy
+  todo corre en `ubuntu-24.04` GitHub-hosted); `Validate committed artifacts`
+  corría en verde.
 - **Dependencias**: #691 (Astro 7.3.8, Wrangler 4.149, sharp 0.35.5 y overrides).
   `pnpm audit --prod` = 0; 0 alertas Dependabot abiertas.
 - **Editorial timeliness**: #696 (revalidación + corrección del enlace DT art. 54).
@@ -75,7 +76,7 @@ Deuda técnica: incluye los findings de drift `TD-0084`..`TD-0094` registrados e
 | Dependencias diferidas y riesgos aceptados | `PLAN-deferred-deps-2026-10-19.md` | Backlog: Satori 0.51 (2026-12-15), TS7 (Q1 2027), extract-zip dev-only, peer de astro-shield |
 | Auditoría del corpus publicado vs. estándares vigentes | `PLAN-auditoria-corpus-publicado-2026-08-12.md` | Lote 0 ejecutado y en PR #423 (`CONDITIONAL` 9,3-9,45/10, cero defectos bloqueantes); pendiente firma humana y decisión de merge. Lotes 1-5 (resto del corpus) sin iniciar |
 | Validación utility-led, días 1–30 | `PLAN-utility-led-validation-2026-08-02.md` | Cierre parcial: CSP validada en producción (TD-0099) y guardrail LCP UTM cerrado (TD-0101); queda el contraste con RUM tras merge. Los nueve SLA editoriales se cerraron el 2026-08-03 (`TD-0098` resuelto) |
-| Crecimiento liderado por calculadoras | `PLAN-calculator-led-growth-2026-06-28.md` | OBS-01 activo: W27 quedó parcial; W28 es la primera semana post-fix válida. Consolidar evidencia multiweek y aplicar el gate del plan antes de PR-03 |
+| Crecimiento liderado por calculadoras | `PLAN-calculator-led-growth-2026-06-28.md` | OBS-01 cerrado el 2026-07-27 (baseline de funnel validado, §14 del plan). Consolidar evidencia multiweek y aplicar el gate del plan antes de PR-03 |
 | Phase 2 — Data Signals (MON-ENV-DATA3b..3c) | `PHASE_2_DATA_SIGNALS.md` | Requiere suscripción Ahrefs Advanced+ |
 | Growth Engine Fase 0 (report-only) | `PLAN-growth-engine-phase0-2026-10-01.md` | Implementado; Fase 1+ espera la decisión del 2026-11-02 |
 | Hero image system — remediación manual por lotes | `HERO_IMAGE_SYSTEM_REMEDIATION_2026-04-30.md` | Manual: assets finales pendientes |
