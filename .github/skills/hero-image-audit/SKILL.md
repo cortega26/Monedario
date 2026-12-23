@@ -120,7 +120,7 @@ If an image repeatedly fails review, check:
 1. Read the `failures` array in `status.json` for this slug.
 2. Open `scripts/hero-images/prompts.json` and find the entry for this slug.
 3. Check `sceneId`, `toneClass`, and `primaryIntent` — are they appropriate for this article?
-4. If the wrong scene is assigned: `prompts.json` is generated, so do not edit it by hand. Add a `SLUG_OVERRIDES` entry in `scripts/hero-images/prompt-plan.mjs` (approved models live in `scripts/hero-images/config.mjs`) and re-run `node scripts/hero-images/build-prompts.mjs` (Rule 2.10).
+4. If the wrong scene is assigned: `prompts.json` is generated, so do not edit it by hand. Edit the slug's reviewed brief in `scripts/hero-images/briefs.json` (approved models live in `scripts/hero-images/config.mjs`) and re-run `node scripts/hero-images/build-prompts.mjs`, which regenerates `prompts.json` (Rule 2.10).
 5. Then recreate the image manually and replace `public/images/hero/<slug>.avif`.
 
 If failures persist across multiple cycles, escalate to manual scene redesign — do not publish with a failed image in place.
