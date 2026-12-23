@@ -11,4 +11,4 @@ sources_file: sources.yaml
 requires_stage_05: true
 reason: "Contraste independiente de montos, edades, topes y cómputo de plazos normativos. Sin motor ni simulación."
 
-partial_review: "2026-12-20, CuentaRUT, fechas de la Ley 21.521 y comparación histórica. Corte general sin cambios."
+partial_review: "2026-12-23, requisitos y tarifas de CuentaRUT. 2026-12-22, exenciones, calendario de finanzas abiertas y reposición. 2026-12-20, CuentaRUT, fechas de la Ley 21.521 y comparación histórica. Corte general sin cambios."

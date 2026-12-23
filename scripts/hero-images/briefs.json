@@ -46,7 +46,7 @@
         "Una app sustituye automáticamente a un banco"
       ],
       "alt": "",
-      "sourceContentHash": "c15b4ba37d22a79f8fe5988819d906c242ca8162e1f19a26c74b4b6e5b838940",
+      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -54,7 +54,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin las contradicciones ya corregidas por el banco, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
+        "method": "Cotejo del 2026-12-23 entre la versión final de la guía, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
       }
     },
     {

@@ -37,7 +37,7 @@ Estado: DRAFT, pendiente de ComplianceAgent y de la etapa 05. Pregunta ancla: Qu
 ## Calendario (§4)
 - Ley 21.521: publicada el 4-01-2023 (firma 22-12-2022); versión única BCN 03-feb-2023. Primero transitorio: vigencia a 30 días de su publicación, con excepciones (títulos II y III sujetos a normativa CMF). [F1, F13]
 - NCG 514: primera dictación el 3 de julio de 2024. [F15]
-- NCG 569: modifica la NCG 514 y fija un plazo de 36 meses contados desde su primera dictación, con implementación escalonada. No calcular el día operativo; cruzar F10 con F15. [F10, F15]
+- NCG 569: modifica la NCG 514 y fija un plazo de 36 meses con dos referencias para la NCG 514, primera publicación (p. 39) y primera dictación (p. 41), con implementación escalonada. No calcular el día operativo; cruzar F10 con F15. [F10, F15]
 - Finanzas abiertas: entrada en vigencia prevista para julio de 2027; es una previsión, no una fecha cierta. Antes hay pruebas en el sandbox ATENA. [F4]
 - Hoy no debe presentarse como disponible lo que está previsto.
 
@@ -72,7 +72,7 @@ Estado: DRAFT, pendiente de ComplianceAgent y de la etapa 05. Pregunta ancla: Qu
 - BCN: se usan F12 (articulado) y F13 (ficha). El endpoint sin versión no es citable.
 
 ## Para la etapa 05 (contraste independiente)
-Edad 12 años; $300, $100 y $1.000; fecha del 15-04-2026; 30 días corridos; 30 UF; 36 meses (NCG 569 contra NCG 514); julio 2027; fechas de la Ley 21.521 y de la NCG 502.
+Contrastar despacho de $4.900 con las respuestas discrepantes por canal. Edad 12 años; $300, $100 y $1.000; fecha del 15-04-2026; 30 días corridos; 30 UF; 36 meses (NCG 569 contra NCG 514); julio 2027; fechas de la Ley 21.521 y de la NCG 502.
 
 ## Actualización R3
 

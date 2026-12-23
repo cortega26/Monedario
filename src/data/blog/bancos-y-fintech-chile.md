@@ -39,7 +39,7 @@ articleLead:
     - "Qué tipos de cuenta existen y para qué sirve cada una."
     - "En qué se diferencia un banco de una fintech."
     - "Cómo abrir una cuenta básica (CuentaRUT) y qué pide."
-    - "Cuánto cuesta usar la CuentaRUT, y por reponer la tarjeta."
+    - "Cuánto cuesta usar la CuentaRUT y reponer la tarjeta."
     - "Cómo verificar quién presta el servicio: banco, servicio de la Ley 21.521 o tarjeta prepago."
   limits:
     - "No compara tarifas entre entidades ni rankea bancos o fintech específicos."
@@ -54,7 +54,7 @@ reviewPolicy:
   computedAt: "2026-07-01"
 ---
 
-> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.
+> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.
 
 Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
 

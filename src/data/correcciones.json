@@ -2,7 +2,7 @@
   "corrections": [
     {
       "id": "bancos-fintech-excepciones-reposicion",
-      "title": "Exenciones, finanzas abiertas y reposición de CuentaRUT",
+      "title": "Exenciones y calendario de finanzas abiertas",
       "pages": [
         {
           "href": "/posts/bancos-y-fintech-chile/",
@@ -15,7 +15,7 @@
       "fixed": [
         "El registro no determina por sí solo una exención. Distinguimos la previsión de implementación de la fecha legal."
       ],
-      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). Diario Oficial, CVE 2246446, páginas 1 y 34. BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf). https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html https://www.cmfchile.cl/cmf/normativa/Buscador-de-normativa-Consulta-Global/106895%3ANorma-de-Caracter-General-N-514",
+      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). Diario Oficial, CVE 2246446, páginas 1 y 34.",
       "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
       "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa.",
       "date": "2026-12-22"

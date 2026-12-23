@@ -61,13 +61,13 @@
       "targetImagePath": "/images/hero/bancos-y-fintech-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "c15b4ba37d22a79f8fe5988819d906c242ca8162e1f19a26c74b4b6e5b838940",
-      "briefHash": "1e99eab981ca3539c74f74e8a3c273d811a3cb12dea898e9ef2eaf9ad5b80cba",
+      "sourceContentHash": "3319fb5a1b84be86bf531572a514a772f8c09bfebdf1122860071f6e2a8617c7",
+      "briefHash": "2c413aae061173c925533ccd9e2cc1f9ec3f1a0adcca78d21b0e70213905fc29",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin las contradicciones ya corregidas por el banco, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
+        "method": "Cotejo del 2026-12-23 entre la versión final de la guía, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto ilustran la comparación de condiciones sin indicar tarifas."
       },
       "template": "A",
       "promptTrack": "A",
