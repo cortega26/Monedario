@@ -40,7 +40,7 @@ Authority order:
 
 Stage 05 eligibility: [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md) and [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md) (Accepted 2026-12-17, amended 2026-12-18, prospective from integration) govern which AI instances may run stage 05, including its functional eligibility and documented manual verification. Frozen scopes require explicit prospective adoption. Before claims, link the launch evidence in [protocol §1](../docs/editorial/AI_AUDIT_PROTOCOL.md). Unproven isolation stops preflight (Bucket B), without a verdict.
 
-For the two frozen revisions and their authorized corrective revisions under [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure. Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
+For the two frozen revisions and their authorized corrective revisions under [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure (approved by the owner and integrated in #914, 2026-12-21; scope authorization of 2026-12-22 integrated in #923). Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
 
 Hard rules:
 
