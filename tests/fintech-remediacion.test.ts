@@ -96,6 +96,25 @@ it("no reintroduce afirmaciones sin respaldo", () => {
   expect(read("laws/ley-21521-fintech")).not.toContain("portabilidad de información");
 });
 
+// Retiradas en la auditoría 05 de #902 por falta de fuente o por inexactas.
+it("no repone cifras ni reglas retiradas en las guías relacionadas", () => {
+  const pages = [
+    "src/data/blog/fondo-emergencia-chile.md",
+    "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
+    "src/data/blog/como-hacer-presupuesto-mensual-chile.md",
+    "src/components/InversionReadinessChecklist.astro",
+    "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
+  ].map((p) => readFileSync(p, "utf8"));
+  for (const page of pages) {
+    expect(page).not.toMatch(
+      /(\d|uno|dos|tres|seis|o más)\s+meses\s+de\s+gastos|[36] y 6 meses|al menos 3\s+meses/
+    );
+    expect(page).not.toMatch(
+      /recién al vencimiento|hasta una fecha de\s+vencimiento|pierde poder de compra real\./
+    );
+  }
+});
+
 it("mantiene el registro de las correcciones publicadas", () => {
   const { corrections } = JSON.parse(
     readFileSync("src/data/correcciones.json", "utf8")
@@ -111,6 +130,8 @@ it("mantiene el registro de las correcciones publicadas", () => {
       "fondo-emergencia-cuenta-de-ahorro",
       "deposito-a-plazo-retiro-anticipado",
       "asesores-inversion-registro",
+      "deposito-a-plazo-ejemplo-inflacion",
+      "fondo-emergencia-cifras-sin-fuente",
     ])
   );
   // Solo se registran errores que llegaron a publicarse.
@@ -119,6 +140,8 @@ it("mantiene el registro de las correcciones publicadas", () => {
 
 const file = (path: string) => readFileSync(path, "utf8");
 const auditedCorrections = [
+  "deposito-a-plazo-ejemplo-inflacion",
+  "fondo-emergencia-cifras-sin-fuente",
   "asesores-inversion-registro",
   "fondo-emergencia-giros-cuentarut",
   "fondo-emergencia-cuenta-de-ahorro",
@@ -153,6 +176,8 @@ it("no cambia el texto congelado sin volver a verificarlo", async () => {
     file(blog + "fondo-emergencia-chile.md"),
     file(blog + "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"),
     file(blog + "deposito-a-plazo-uf-vs-pesos.md"),
+    file(blog + "como-hacer-presupuesto-mensual-chile.md"),
+    file("src/components/InversionReadinessChecklist.astro"),
     file("src/data/glossary/cuenta-rut.md"),
     file("src/data/laws/ley-21521-fintech.md"),
     file("src/pages/guias/bancos-fintech/index.astro"),

@@ -186,7 +186,7 @@
         "El horizonte elimina el riesgo"
       ],
       "alt": "",
-      "sourceContentHash": "c15b6c4e5f9fb5ea4266bb13c08bafc03721fc2b097d0d544d7391b069575b68",
+      "sourceContentHash": "bc28991f08fe2dfa37c3a04259b26861aa2f5fa03a5c3769cb7302d5f48613a1",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -194,7 +194,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin la afirmación sobre pérdida de intereses en un depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía sin la referencia de meses ni la frase sobre depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
       }
     },
     {
@@ -214,14 +214,14 @@
         "Ahorrar equivale a ganancias de inversión"
       ],
       "alt": "",
-      "sourceContentHash": "59ca4525c883578f70737611351e6e1f5d1241ad9413a3d0bfb84e5a9969b6a3",
+      "sourceContentHash": "d6d42114fc3276d79bf7d4a9acf5fe00d2122a2a5987ca1514b18fa171828c22",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-29",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; visual brief synthesis by prompt-pipeline. This is visual source alignment, not YMYL compliance."
+        "method": "Cotejo del 2026-12-23 entre la guía con las dos respuestas sobre fondo de emergencia corregidas, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
       }
     },
     {
@@ -435,7 +435,7 @@
         "Retiro inmediato sin condiciones"
       ],
       "alt": "",
-      "sourceContentHash": "e5d343b0c0b170b95489b153e5f5da8896fc97bb504d85eeea6607bc7cbef424",
+      "sourceContentHash": "8478b603a925dc8bee804bb2a427ca044f720d04e27411a3b4f29a1028ff308f",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
@@ -443,7 +443,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro antes del vencimiento corregida, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
+        "method": "Cotejo del 2026-12-23 entre la guía con el escenario 2 y la respuesta sobre retiro corregidos, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
       }
     },
     {
@@ -689,7 +689,7 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "753afd041a5ed47432ebec97445d75d18c0d791ef2e3a1d8e715d65a44376fc5",
+      "sourceContentHash": "7a58481b06925f7ee178567136173dc178a2067c9aad7bd8132d9177f79f2648",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -697,7 +697,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el apartado de depósito a plazo corregido, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía sin las cifras de meses y con la respuesta tributaria acotada, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       }
     },
     {

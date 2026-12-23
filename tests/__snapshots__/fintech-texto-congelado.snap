@@ -459,7 +459,7 @@ topicRole: owner
 canonicalTopic: fondo-emergencia-colchon
 articleAdvisory: "Contenido educativo. Las cifras de referencia son orientativas; ajusta la meta a tus gastos reales y situación laboral."
 articleLead:
-  answer: "Un fondo de emergencia es dinero accesible para cubrir gastos urgentes inesperados. Una referencia habitual en educación financiera es acumular entre 3 y 6 meses de gastos esenciales, guardados en un instrumento con liquidez inmediata o de muy corto plazo."
+  answer: "Un fondo de emergencia es dinero accesible para cubrir gastos urgentes inesperados. Cuánto juntar depende de tus gastos esenciales y de tu situación; lo importante es guardarlo en un instrumento con liquidez inmediata o de muy corto plazo."
   nextStepHref: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/"
   nextStepLabel: "Ver opciones de ahorro e inversión"
   validAsOf: 2026-09-29
@@ -470,7 +470,7 @@ articleLead:
       href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
   covers:
     - "Por qué necesitas un fondo de emergencia antes de invertir."
-    - "Cuánto debes acumular según tu situación laboral."
+    - "Qué considerar para definir tu meta."
     - "Qué instrumentos chilenos tienen la liquidez que necesitas."
     - "Errores comunes y cómo evitar usarlo mal."
   limits:
@@ -500,9 +500,9 @@ Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubri
 
 Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que endeudarte, liquidar inversiones o pedir plata prestada.
 
-## ¿Cuánto debe tener? La regla de los 3 a 6 meses
+## ¿Cuánto debe tener?
 
-Una referencia habitual en educación financiera es acumular entre **3 y 6 meses de gastos esenciales**. Este rango no está definido por una norma chilena específica — es una orientación general de planificación financiera. En el peor escenario (pérdida de empleo), te da tiempo razonable para reorganizarte sin entrar en crisis.
+No hay una cifra universal. Define tu meta a partir de tus gastos esenciales, la estabilidad de tus ingresos y las personas que dependen de ti.
 
 **¿Qué son los gastos esenciales?**
 
@@ -516,20 +516,13 @@ No son todos tus gastos: son los mínimos que necesitas para mantener tu vida fu
 
 No incluyen: suscripciones de entretenimiento, gastos de ocio, cuotas de deudas de consumo que podrías renegociar.
 
-**¿Cuántos meses apuntar?**
-
-- **3 meses** si tienes trabajo dependiente estable con contrato indefinido y el seguro de cesantía activo.
-- **4 a 6 meses** si tienes ingresos variables, trabajas como independiente, tienes boleta de honorarios, o tienes carga familiar relevante.
-
-No existe una cifra universalmente correcta. El rango es una orientación; la meta real la define tu situación.
-
 ## ¿Dónde guardarlo en Chile? Instrumentos con liquidez real
 
 El criterio principal no es la rentabilidad — es la liquidez. Necesitas poder acceder a ese dinero cuando lo necesites, sin esperar días ni pagar penalizaciones excesivas.
 
 **Cuenta vista o Cuenta RUT**
 
-Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que normalmente no paga intereses. Sirve para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que normalmente no paga intereses. Sirve para el tramo de "acceso de emergencia rápida" — la plata que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 **Cuenta de ahorro bancaria**
 
@@ -543,7 +536,7 @@ Revisa qué tipo tienes antes de destinarla a este fin: con giro diferido no con
 
 **Depósito a plazo (DAP) de corto plazo (30–90 días)**
 
-Genera intereses durante un período determinado. El punto clave: **cuenta con ese dinero recién al vencimiento**. Según [CMF Educa](https://www.cmfchile.cl/educa/621/w3-article-27170.html), en el depósito a plazo fijo la institución se obliga a pagar en un día prefijado; el renovable puede prorrogarse automáticamente si no lo retiras. Por eso, el DAP sirve para el tramo "secundario" del fondo —la parte que necesitarías recién en el segundo o tercer mes de una emergencia— y no para el acceso inmediato. Consulta las condiciones con tu banco antes de contratarlo. _Este apartado se revisó el 23 de diciembre de 2026._
+No sirve para el acceso inmediato. Según [CMF Educa](https://www.cmfchile.cl/educa/621/w3-article-27170.html), en el depósito a plazo fijo la institución se obliga a pagar en un día prefijado; el renovable puede prorrogarse automáticamente si no lo retiras. Consulta las condiciones con tu banco antes de contratarlo. _Este apartado se revisó el 23 de diciembre de 2026._
 
 **Lo que NO usar para el fondo de emergencia:**
 
@@ -565,16 +558,16 @@ La regla para el tramo de acceso inmediato es simple: si no sabes cuánto vas a 
 
 ## Cómo construirlo desde cero: pasos concretos
 
-No necesitas tener los 6 meses listos de entrada. El fondo se construye gradualmente.
+No necesitas tener la meta completa de entrada. El fondo se construye gradualmente.
 
 **Paso 1: Calcula cuánto son tus gastos esenciales mensuales.**
 Usa tu presupuesto mensual o revisa los últimos 3 meses de movimientos para identificar el piso real de gasto.
 
 **Paso 2: Define tu meta según tu situación.**
-Trabajo dependiente estable → apunta a 3 meses. Ingresos variables o trabajo independiente → apunta a 6 meses.
+Mientras menos estables sean tus ingresos o más personas dependan de ti, más amplio conviene que sea el colchón.
 
 **Paso 3: Elige el instrumento.**
-Cuenta vista para el acceso inmediato (primer mes). Para el resto, un DAP de 30–60 días renovable, contando con que ese dinero estará disponible recién al vencimiento.
+Cuenta vista para el acceso inmediato. Para el resto puedes evaluar un instrumento de corto plazo, revisando antes cuándo podrás disponer del dinero.
 
 **Paso 4: Automatiza un aporte mensual.**
 Define un monto fijo, aunque sea pequeño, que salga automáticamente de tu cuenta corriente a la cuenta destinada al fondo. La consistencia importa más que el monto inicial.
@@ -590,7 +583,7 @@ Una vez que el fondo esté consolidado, el paso siguiente es explorar [opciones 
 Sí, cumple con el criterio de liquidez inmediata. La desventaja es que normalmente no paga intereses. Si lo usas para este fin, asegúrate de que el saldo esté separado de tu sueldo y gastos cotidianos para no confundir montos.
 
 **¿El fondo de emergencia paga impuestos?**
-Los intereses de un DAP son renta para el Impuesto Global Complementario: si eres residente en Chile, se suman a tus ingresos anuales y se declaran en la Operación Renta (el banco no te retiene por ellos). La retención del 4% del artículo 59 de la Ley de Impuesto a la Renta aplica solo a no residentes (Impuesto Adicional). Dado que el objetivo es preservar liquidez con instrumentos de bajo plazo y tasa baja, conviene declararlo aunque el monto sea bajo. Consulta con tu contador si tienes dudas sobre tu situación particular.
+Según el [SII](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm), los intereses de un depósito a plazo que recibe una persona natural están afectos al Impuesto Global Complementario y deben incorporarse en su determinación, considerando los montos exentos que la misma respuesta describe.
 
 **¿Cuánto tiempo tarda en formarse?**
 Depende del monto que puedas destinar cada mes. No hay un plazo único correcto: lo importante es empezar, aunque sea con un monto pequeño, y mantener la consistencia.
@@ -729,9 +722,7 @@ mercados están abajo o cuando su instrumento tiene penalización por retiro ant
 
 En términos prácticos: si no tienes ese colchón separado, el capital que estás pensando
 invertir es, en realidad, tu plan de emergencia disfrazado. Y esos dos propósitos no son
-compatibles. Como referencia de educación financiera, muchas guías sugieren acumular el
-equivalente a tres o más meses de gastos esenciales antes de invertir; no es una norma,
-sino un punto de partida razonable. Por gastos esenciales se entiende lo que necesitas para
+compatibles. Por gastos esenciales se entiende lo que necesitas para
 vivir mes a mes: arriendo o dividendo, alimentación, servicios básicos (luz, agua, gas,
 internet), salud y transporte. No incluye gastos discrecionales como entretenimiento,
 vacaciones o compras no urgentes.
@@ -761,8 +752,7 @@ Horizonte y liquidez no son lo mismo. Puedes tener un objetivo a tres años y ne
 acceso parcial al capital en seis meses.
 
 Esto importa porque algunos instrumentos tienen restricciones de rescate o penalización
-por salida anticipada. Un [depósito a plazo](/posts/deposito-a-plazo-uf-vs-pesos/) se pacta
-hasta una fecha de vencimiento: no cuentes con ese dinero antes. Los fondos mutuos tienen plazos de rescate definidos en el reglamento interno de
+por salida anticipada. Los fondos mutuos tienen plazos de rescate definidos en el reglamento interno de
 cada fondo. Los ETFs se compran y venden en bolsa, pero la liquidez depende del volumen del
 mercado y del intermediario.
 
@@ -1025,7 +1015,7 @@ En inflación moderada, los pesos ganan por simplicidad y resultado nominal.
 
 **Escenario 2: inflación anualizada 8,0%**
 
-- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero pierde poder de compra real.
+- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero no gana poder de compra real.
 - Opción B (UF): 0,99% real + 3,95% de reajuste → aprox. 4,97% → **$1.049.700**
 
 En inflación alta, UF supera en resultado nominal y protege mejor el poder de compra.
@@ -1068,7 +1058,7 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Depende del contrato y la institución. La lógica base del depósito a plazo es mantener hasta el vencimiento; no cuentes con ese dinero antes y revisa las condiciones del contrato. _Respuesta revisada el 23 de diciembre de 2026; el resto conserva su fecha de corte._
+Depende del contrato y la institución. Revisa las condiciones del contrato antes de depositar. _Esta respuesta y el escenario 2 del ejemplo se revisaron el 23 de diciembre de 2026; el resto conserva su fecha de corte._
 
 </details>
 
@@ -1101,6 +1091,691 @@ Si quieres integrar esta decisión en una estrategia más amplia de instrumentos
 
 - Revisado el: 2026-08-03.
 - Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables.
+
+=====
+---
+title: "Presupuesto mensual en Chile: método práctico sin plantilla mágica"
+seoTitle: "Presupuesto Mensual en Chile: Método Práctico | Monedario"
+author: "Equipo Monedario"
+description: "Guía para crear un presupuesto mensual en Chile: clasificar ingresos y gastos, detectar fugas y construir hábitos de control financiero."
+slug: como-hacer-presupuesto-mensual-chile
+pubDate: 2026-03-03T23:45:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - presupuesto
+  - finanzas-personales
+  - ahorro
+  - gasto-hormiga
+  - control-financiero
+category: general
+cluster: presupuesto-control-financiero
+lang: es-CL
+featured: false
+draft: false
+heroImage: /images/hero/como-hacer-presupuesto-mensual-chile.avif
+topicRole: owner
+canonicalTopic: presupuesto-mensual-control-financiero
+articleAdvisory: "Contenido educativo; las proporciones y ejemplos deben ajustarse a tus ingresos y gastos reales."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.como-hacer-presupuesto-mensual-chile
+  computedAt: "2026-05-06"
+---
+
+> **Respuesta rápida:** Una guía de base ampliamente utilizada en educación financiera es la regla 50/30/20: destinar hasta un 50% del ingreso neto a gastos fijos (arriendo, deudas, servicios), hasta un 30% a gastos variables (alimentación, ocio) y al menos un 20% a ahorro o reducción de deudas. Es un punto de partida, no una obligación, y debe ajustarse a tu situación real.
+>
+> **Resumen orientativo:** Esta distribución es una referencia orientativa de educación financiera, no una norma legal. Adáptala según tu ingreso, carga familiar y metas.
+
+Antes de invertir en algo, antes de ahorrar para algo, antes de salir de una deuda, necesitas saber a dónde va tu plata. La mayoría de los problemas financieros personales no son de ingreso — son de control. Este artículo te da un método concreto para hacer un presupuesto que funcione en la realidad chilena, no en una hoja teórica.
+
+Si ya tienes claro cuánto recibes de sueldo líquido, complementa con la [guía de cómo calcular tu sueldo líquido](/posts/como-calcular-sueldo-liquido/). Si es tu primer empleo, la [guía integral del primer empleo en Chile](/posts/primer-empleo-chile-guia-completa/) te explica además contrato, AFP y Fonasa antes de llegar al presupuesto.
+
+> **Resumen orientativo:** Los patrones de gasto descritos a continuación son referencias de educación financiera basadas en comportamiento general del consumidor. No representan datos estadísticos oficiales de Chile.
+
+## Por qué los presupuestos fallan (y cómo evitarlo)
+
+El error más común: hacer un presupuesto mirando ingresos y gastos fijos, olvidando todo lo irregular. El TAG que se carga una vez al mes. La revisión del auto que aparece en octubre. Las fiestas de fin de año. Los "gastos hormiga" diarios (café, colaciones, suscripciones olvidadas).
+
+Un presupuesto que solo captura los gastos que recuerdas es inútil. El objetivo es capturar **todo** — con la mayor honestidad posible durante al menos un mes completo antes de "optimizar".
+
+---
+
+## Paso 1: Mide tus ingresos reales
+
+El punto de partida es cuánto entra efectivamente a tu cuenta, no cuánto te pagan en bruto.
+
+**Ingresos a incluir:**
+
+- Sueldo líquido (lo que ves depositado, no el bruto)
+- Honorarios cobrados y cobrados (los que ya llegaron, no los pendientes)
+- Arriendos recibidos
+- Pensiones o subsidios
+- Cualquier otro ingreso regular o semi-regular
+
+Si tus ingresos varían (honorarios, comisiones, trabajo independiente), usa el promedio de los últimos 3 meses como base conservadora. No proyectes el mejor mes.
+
+---
+
+## Paso 2: Clasifica tus gastos
+
+Hay dos clasificaciones que importan:
+
+### Por comportamiento
+
+| Tipo                       | Descripción                  | Ejemplos                                     |
+| -------------------------- | ---------------------------- | -------------------------------------------- |
+| **Fijos**                  | Mismo monto, mismo día       | Arriendo, dividendo, cuota préstamo, seguro  |
+| **Variables controlables** | Fluctúan pero los decides tú | Supermercado, transporte, ropa, ocio         |
+| **Irregulares**            | Aparecen esporádicamente     | Revisión auto, dentista, regalos, vacaciones |
+
+El error clásico: presupuesto solo con fijos. Los variables y los irregulares son la causa de la mayoría de los desbalances.
+
+Los precios que ves en Chile incluyen IVA (19%). Si necesitas desglosarlo —por ejemplo, para separar el impuesto de un gasto— usa la [calculadora de IVA](/calculadoras/iva/).
+
+### Por prioridad
+
+1. **No negociables:** arriendo/dividendo, alimentación básica, servicios básicos.
+2. **Compromisos adquiridos:** cuotas de deudas, seguros obligatorios.
+3. **Necesarios pero ajustables:** transporte, salud electiva, telefonía.
+4. **Discrecionales:** ocio, ropa no urgente, suscripciones.
+
+---
+
+## Paso 3: Registra un mes completo (en serio)
+
+No puedes presupuestar lo que no conoces. Antes de cortar o reasignar, pasa un mes registrando **cada gasto**:
+
+- Usa una app (Fintual, YNAB, Google Sheets, incluso notas del celular).
+- Guarda tickets o activa notificaciones de pago.
+- Incluye gastos con tarjeta, transferencias Y efectivo.
+
+Al cabo de 30 días tendrás una foto real de tus gastos. Probablemente te sorprenderás — y esa sorpresa es exactamente el dato que necesitas para empezar a decidir.
+
+---
+
+> **Resumen orientativo:** Los patrones de gasto descritos a continuación son referencias de educación financiera basadas en comportamiento general del consumidor. No representan datos estadísticos oficiales de Chile.
+
+## Paso 4: Identifica fugas
+
+Las fugas más comunes en presupuestos chilenos:
+
+- **Suscripciones olvidadas:** Netflix, Spotify, apps de fitness, Dropbox, iCloud. Revisa tus estados de cuenta de los últimos 3 meses y busca cobros recurrentes.
+- **Gasto hormiga:** cafés durante la semana, delivery frecuente, snacks. No es malo — pero tiene que ser consciente.
+- **Cuotas de tarjetas de crédito no contabilizadas:** si usas la tarjeta del mall o el banco y no la incluiste en tus compromisos fijos, es una fuga estructural.
+- **Gastos de "me lo presto yo mismo":** tomar del sobre de emergencia para gastos corrientes.
+
+---
+
+## Paso 5: El método 50/30/20 y por qué no siempre aplica en Chile
+
+El método 50/30/20 dice: 50% a necesidades, 30% a deseos, 20% a ahorro/deuda. Es un punto de partida útil, no una ley universal.
+
+**En Chile, el 50% para necesidades es difícil** si:
+
+- Arriendas en Santiago (un arriendo decente puede ser el 40–50% del sueldo solo).
+- Tienes hijos en colegio particular subvencionado o privado.
+- Pagas créditos estudiantiles CAE.
+
+**Adapta el método a tu realidad:**
+
+| Situación                                  | Sugerencia                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| Arriendo alto                              | Sube prioridad a necesidades, baja discrecional antes que ahorro |
+| Deudas con interés alto (tarjeta, consumo) | Redirige discrecional al pago de deuda antes que ahorro          |
+| Sin deudas, ingresos estables              | Apunta a 20% ahorro e inversión                                  |
+| Ingresos variables                         | Guarda primero (al recibir), gasta después                       |
+
+---
+
+## Paso 6: Construye el presupuesto del mes siguiente
+
+Con los datos de registro en mano:
+
+1. **Lista todos los ingresos esperados** (conservador si varían).
+2. **Suma todos los compromisos fijos** y descuéntalos.
+3. **Lo que queda es tu presupuesto libre** para variables y ahorro.
+4. **Asigna una cifra a cada categoría variable** antes de que empiece el mes.
+5. **Reserva para irregulares:** divide el gasto anual estimado en cuotas mensuales (si el SOAP de tu auto cuesta entre $10.000 y $13.500 en marzo, reserva entre $833 y $1.125/mes todo el año).
+
+---
+
+## Herramientas que funcionan
+
+No importa cuál uses — lo que importa es que la uses consistentemente.
+
+| Herramienta                       | Para quién                                             |
+| --------------------------------- | ------------------------------------------------------ |
+| Google Sheets con template simple | Quien quiere control total y le gusta ver los números  |
+| YNAB (You Need A Budget)          | Quienes quieren estructura con metodología + app móvil |
+| Fintual                           | Quien quiere lo básico integrado con inversión         |
+| Notas del celular                 | Punto de partida para el primer mes de registro        |
+
+---
+
+### Fuentes y recursos oficiales
+
+- [CMF Educa — Educación financiera](https://www.cmfeduca.cl/educa/) — Comisión para el Mercado Financiero
+- [SERNAC — Guías de finanzas personales](https://www.sernac.cl/) — Servicio Nacional del Consumidor
+- [Banco Central de Chile](https://www.bcentral.cl/) — contexto macroeconómico de referencia
+
+---
+
+## Preguntas frecuentes
+
+**¿Con cuánto ingreso tiene sentido hacer presupuesto?**
+Con cualquier ingreso. El presupuesto no es una herramienta para ricos — es la herramienta más básica de control financiero sin importar el monto.
+
+**¿Qué hago si me quedo sin dinero antes de fin de mes?**
+Ese es exactamente el dato que necesitas. Significa que gastas más de lo que ingresa, o que tienes compromisos que superan tu capacidad. El primer paso es registrar dónde se fue el dinero, no solo saber que se fue.
+
+**¿El fondo de emergencia entra al presupuesto?**
+Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez que alcances tu meta, puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/). _Las dos respuestas sobre el fondo de emergencia se revisaron el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+
+**¿Cuánto debería crecer mi fondo de emergencia mes a mes?**
+Lo mínimo que te permita tu presupuesto, pero de forma constante. Consistencia importa más que monto. Si puedes reservar $30.000/mes, en un año tienes $360.000.
+
+**¿Puedo incluir a mi pareja en el presupuesto?**
+Sí, y es recomendable para hogares con ingresos compartidos. Lo más simple: un presupuesto de hogar conjunto para gastos comunes, y niveles de "plata propia" definidos para gastos personales de cada uno.
+
+---
+
+## Siguiente paso
+
+Esta guía forma parte de la sección [Presupuesto y control financiero](/guias/presupuesto-control-financiero/), donde encontrarás la ruta completa y las herramientas asociadas.
+
+Una vez que tienes el presupuesto bajo control, el paso siguiente es poner el excedente a trabajar. El [artículo de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/) te da una visión de los instrumentos disponibles según plazo y riesgo.
+
+=====
+---
+// InversionReadinessChecklist.astro
+// Checklist de prerequisitos de inversión — 5 preguntas binarias.
+// Devuelve un resultado de preparación, nunca una recomendación de producto.
+// Autocontenido: sin dependencias externas, sin cookies, sin llamadas a API.
+---
+
+<div class="checklist-inversion" id="checklist-inversion">
+  <h3 class="checklist-title">Checklist de prerequisitos</h3>
+  <p class="checklist-subtitle">
+    Responde las siguientes preguntas. El resultado te indica si tienes los
+    prerequisitos básicos — no qué instrumento elegir. Los umbrales numéricos
+    son orientaciones de educación financiera, no normas chilenas.
+  </p>
+
+  <p class="checklist-advisory checklist-advisory--top">
+    <strong>Contenido educativo.</strong> No constituye asesoría financiera,
+    tributaria ni previsional personalizada. Las decisiones de inversión
+    dependen de tu situación, horizonte, tolerancia a pérdidas, liquidez, costos
+    e impuestos.
+  </p>
+
+  <form id="checklist-form" class="checklist-form" novalidate>
+    <fieldset class="checklist-fieldset">
+      <div class="checklist-question" data-question="1">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">1.</span>
+          ¿Tienes un fondo de emergencia separado, para cubrir tus gastos
+          esenciales?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 1">
+          <label class="checklist-option">
+            <input type="radio" name="q1" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q1" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="2">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">2.</span>
+          ¿Tu horizonte de inversión es de al menos 12 meses?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 2">
+          <label class="checklist-option">
+            <input type="radio" name="q2" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q2" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="3">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">3.</span>
+          ¿Puedes dejar ese dinero sin tocarlo durante todo el período previsto?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 3">
+          <label class="checklist-option">
+            <input type="radio" name="q3" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q3" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="4">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">4.</span>
+          ¿Entiendes y aceptas que podrías perder parte del capital (no solo
+          dejar de ganar)?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 4">
+          <label class="checklist-option">
+            <input type="radio" name="q4" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q4" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="5">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">5.</span>
+          ¿Sabes cómo tributa el tipo de instrumento que estás evaluando en
+          Chile según el SII?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 5">
+          <label class="checklist-option">
+            <input type="radio" name="q5" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q5" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="button" id="checklist-submit" class="checklist-btn" disabled>
+      Ver resultado
+    </button>
+  </form>
+
+  <div
+    id="checklist-result"
+    class="checklist-result"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>
+
+<script>
+  const form = document.getElementById("checklist-form");
+  const submitBtn = document.getElementById(
+    "checklist-submit"
+  ) as HTMLButtonElement | null;
+  const resultEl = document.getElementById("checklist-result");
+
+  type Cta = { label: string; href: string; external?: boolean };
+  type ChecklistResult = {
+    icon: string;
+    label: string;
+    text: string;
+    cta?: Cta;
+    ctas?: Cta[];
+  };
+
+  const RESULTS: Record<string, ChecklistResult> = {
+    bloqueante: {
+      icon: "🔴",
+      label: "Hay un paso previo importante",
+      text: "El fondo de emergencia es el colchón que impide que tengas que rescatar tu inversión en el peor momento. Es el paso anterior a la inversión, no una opción.",
+      cta: {
+        label: "Cómo construir tu fondo de emergencia",
+        href: "/posts/fondo-emergencia-chile/",
+      },
+    },
+    horizonte: {
+      icon: "🟡",
+      label: "Para este plazo, los instrumentos adecuados cambian",
+      text: "Con un horizonte menor a 12 meses, los instrumentos de mayor riesgo también tienen mayor probabilidad de pérdida en el corto plazo. Los de renta fija de corto plazo son el marco que aplica.",
+      ctas: [
+        {
+          label: "Depósito a plazo: cuándo conviene",
+          href: "/posts/deposito-a-plazo-uf-vs-pesos/",
+        },
+        {
+          label: "Calcular un depósito a plazo",
+          href: "/calculadoras/deposito-a-plazo/",
+        },
+      ],
+    },
+    liquidez: {
+      icon: "🟡",
+      label: "La liquidez del instrumento es tu criterio principal",
+      text: "Si puedes necesitar ese dinero antes del horizonte previsto, elegir un instrumento con restricciones de rescate o penalización por salida anticipada puede costarte más que no invertir.",
+      cta: {
+        label: "Ver criterios de liquidez por instrumento",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+    riesgo: {
+      icon: "🟠",
+      label: "Tu marco: instrumentos de renta fija o garantizada",
+      text: "Sin tolerancia a pérdida de capital, los instrumentos de renta variable —ETFs, acciones, algunos fondos mutuos— no son adecuados para este capital. Eso no es un defecto: define qué instrumentos analizar.",
+      cta: {
+        label: "Ver opciones de menor riesgo",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+    listoConPendiente: {
+      icon: "🟢",
+      label: "Tienes los prerequisitos de preparación",
+      text: "Antes de ejecutar, revisa el tratamiento tributario del instrumento que elijas. CMF Educa y el SII tienen guías gratuitas sobre cómo tributan los distintos instrumentos.",
+      ctas: [
+        {
+          label: "Comparar DAP, fondos mutuos y ETFs",
+          href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+        },
+        {
+          label: "CMF Educa",
+          href: "https://www.cmfchile.cl/educa/",
+          external: true,
+        },
+      ],
+    },
+    listo: {
+      icon: "🟢",
+      label: "Tienes los prerequisitos básicos",
+      text: "El siguiente paso es comparar instrumentos según tu horizonte, tu tolerancia real al riesgo y los costos de cada opción.",
+      cta: {
+        label: "Comparar DAP, fondos mutuos y ETFs",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+  };
+
+  const ADVISORY =
+    '<p class="checklist-advisory"><strong>Nota educativa:</strong> este resultado no es asesoría financiera ni sustituye la evaluación de tu situación particular.</p>';
+
+  function getAnswers() {
+    if (!form) return {};
+    const q1El = form.querySelector(
+      '[name="q1"]:checked'
+    ) as HTMLInputElement | null;
+    const q2El = form.querySelector(
+      '[name="q2"]:checked'
+    ) as HTMLInputElement | null;
+    const q3El = form.querySelector(
+      '[name="q3"]:checked'
+    ) as HTMLInputElement | null;
+    const q4El = form.querySelector(
+      '[name="q4"]:checked'
+    ) as HTMLInputElement | null;
+    const q5El = form.querySelector(
+      '[name="q5"]:checked'
+    ) as HTMLInputElement | null;
+    return {
+      q1: q1El?.value,
+      q2: q2El?.value,
+      q3: q3El?.value,
+      q4: q4El?.value,
+      q5: q5El?.value,
+    };
+  }
+
+  function allAnswered(answers: Record<string, string | undefined>): boolean {
+    const values = Object.values(answers);
+    return values.length === 5 && values.every(Boolean);
+  }
+
+  function classify(answers: Record<string, string | undefined>): string {
+    if (answers.q1 === "no") return "bloqueante";
+    if (answers.q2 === "no") return "horizonte";
+    if (answers.q3 === "no") return "liquidez";
+    if (answers.q4 === "no") return "riesgo";
+    if (answers.q5 === "no") return "listoConPendiente";
+    return "listo";
+  }
+
+  function escapeHtml(value: string): string {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderResult(key: string): string {
+    const r = RESULTS[key];
+    if (!r) return "";
+    const ctas = r.ctas ?? (r.cta ? [r.cta] : []);
+    const ctaHtml = ctas
+      .map(c => {
+        const ext = c.external ? ' target="_blank" rel="noopener"' : "";
+        return `<a href="${escapeHtml(c.href)}" class="checklist-cta"${ext}>${escapeHtml(c.label)}</a>`;
+      })
+      .join("");
+
+    return `
+      <div class="checklist-result-inner checklist-result--${key}">
+        <div class="checklist-result-header">
+          <span class="checklist-result-icon" aria-hidden="true">${r.icon}</span>
+          <strong class="checklist-result-label">${escapeHtml(r.label)}</strong>
+        </div>
+        <p class="checklist-result-text">${escapeHtml(r.text)}</p>
+        <div class="checklist-result-ctas">${ctaHtml}</div>
+        ${ADVISORY}
+      </div>`;
+  }
+
+  if (form && submitBtn && resultEl) {
+    form.addEventListener("change", () => {
+      submitBtn.disabled = !allAnswered(getAnswers());
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const answers = getAnswers();
+      if (!allAnswered(answers)) return;
+      resultEl.innerHTML = renderResult(classify(answers));
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+</script>
+
+<style>
+  .checklist-inversion {
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    background: var(--color-surface-alt, #f8fafc);
+  }
+
+  .checklist-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary, #64748b);
+    margin: 0 0 1.5rem;
+  }
+
+  .checklist-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .checklist-question {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+
+  .checklist-question-text {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-q-num {
+    font-weight: 700;
+    color: var(--color-accent, #0ea5e9);
+    margin-right: 0.25rem;
+  }
+
+  .checklist-options {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .checklist-option {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-option input[type="radio"] {
+    accent-color: var(--color-accent, #0ea5e9);
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .checklist-btn {
+    margin-top: 1.5rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: var(--color-accent, #0ea5e9);
+    color: #fff;
+    border: none;
+    transition: opacity 0.15s;
+  }
+
+  .checklist-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .checklist-result {
+    margin-top: 1.5rem;
+  }
+
+  .checklist-result-inner {
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid;
+  }
+
+  .checklist-result--bloqueante {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+  .checklist-result--horizonte {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .checklist-result--liquidez {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .checklist-result--riesgo {
+    border-color: #f97316;
+    background: #fff7ed;
+  }
+  .checklist-result--listoConPendiente {
+    border-color: #22c55e;
+    background: #f0fdf4;
+  }
+  .checklist-result--listo {
+    border-color: #22c55e;
+    background: #f0fdf4;
+  }
+
+  .checklist-result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .checklist-result-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .checklist-result-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-result-text {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-result-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .checklist-cta {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.375rem;
+    background: var(--color-accent, #0ea5e9);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .checklist-cta:hover {
+    opacity: 0.88;
+  }
+
+  .checklist-advisory {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary, #64748b);
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border, #e2e8f0);
+  }
+
+  .checklist-advisory--top {
+    padding-top: 0;
+    border-top: none;
+    margin: 0 0 1.5rem;
+  }
+</style>
 
 =====
 ---
@@ -1304,6 +1979,54 @@ const relacionados = [
 =====
 [
   {
+    "id": "deposito-a-plazo-ejemplo-inflacion",
+    "date": "2026-12-23",
+    "title": "Poder de compra en el ejemplo de depósito en pesos",
+    "pages": [
+      {
+        "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "label": "Depósito a plazo en UF o en pesos"
+      }
+    ],
+    "wrong": [
+      "El segundo escenario decía que el depósito en pesos perdía poder de compra real, aunque en el ejemplo la tasa y la inflación se igualan."
+    ],
+    "fixed": [
+      "Con las cifras del ejemplo, el depósito en pesos no gana poder de compra real, antes de impuestos."
+    ],
+    "sources": "Cálculo con las cifras del propio ejemplo.",
+    "affected": "Quienes usaron el ejemplo para comparar depósitos en pesos y en UF.",
+    "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
+  },
+  {
+    "id": "fondo-emergencia-cifras-sin-fuente",
+    "date": "2026-12-23",
+    "title": "Meta del fondo de emergencia y tributación de intereses",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      },
+      {
+        "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+        "label": "Cómo elegir una inversión"
+      },
+      {
+        "href": "/posts/como-hacer-presupuesto-mensual-chile/",
+        "label": "Cómo hacer un presupuesto mensual"
+      }
+    ],
+    "wrong": [
+      "Las guías presentaban una cantidad de meses de gastos como referencia habitual sin citar una fuente. La guía del fondo también daba detalles tributarios sin citarla."
+    ],
+    "fixed": [
+      "Retiramos la cantidad de meses. La respuesta tributaria se limita a lo que indica el SII, con su enlace."
+    ],
+    "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+    "affected": "Personas que definen su fondo de emergencia.",
+    "prevention": "No publicar cifras de referencia sin una fuente que las respalde."
+  },
+  {
     "id": "asesores-inversion-registro",
     "date": "2026-12-23",
     "title": "Registro de asesores de inversión",
@@ -1345,7 +2068,7 @@ const relacionados = [
       "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
     ],
     "fixed": [
-      "Retiramos esa afirmación, que no pudimos respaldar. Indicamos que el dinero se pacta hasta una fecha y que no conviene contar con él antes."
+      "Retiramos esa afirmación, que no pudimos respaldar."
     ],
     "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
     "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",

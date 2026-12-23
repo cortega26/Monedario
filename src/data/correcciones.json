@@ -1,6 +1,54 @@
 {
   "corrections": [
     {
+      "id": "deposito-a-plazo-ejemplo-inflacion",
+      "date": "2026-12-23",
+      "title": "Poder de compra en el ejemplo de depósito en pesos",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "El segundo escenario decía que el depósito en pesos perdía poder de compra real, aunque en el ejemplo la tasa y la inflación se igualan."
+      ],
+      "fixed": [
+        "Con las cifras del ejemplo, el depósito en pesos no gana poder de compra real, antes de impuestos."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar depósitos en pesos y en UF.",
+      "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
+    },
+    {
+      "id": "fondo-emergencia-cifras-sin-fuente",
+      "date": "2026-12-23",
+      "title": "Meta del fondo de emergencia y tributación de intereses",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        },
+        {
+          "href": "/posts/como-hacer-presupuesto-mensual-chile/",
+          "label": "Cómo hacer un presupuesto mensual"
+        }
+      ],
+      "wrong": [
+        "Las guías presentaban una cantidad de meses de gastos como referencia habitual sin citar una fuente. La guía del fondo también daba detalles tributarios sin citarla."
+      ],
+      "fixed": [
+        "Retiramos la cantidad de meses. La respuesta tributaria se limita a lo que indica el SII, con su enlace."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      "affected": "Personas que definen su fondo de emergencia.",
+      "prevention": "No publicar cifras de referencia sin una fuente que las respalde."
+    },
+    {
       "id": "asesores-inversion-registro",
       "date": "2026-12-23",
       "title": "Registro de asesores de inversión",
@@ -41,9 +89,7 @@
       "wrong": [
         "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
       ],
-      "fixed": [
-        "Retiramos esa afirmación, que no pudimos respaldar. Indicamos que el dinero se pacta hasta una fecha y que no conviene contar con él antes."
-      ],
+      "fixed": ["Retiramos esa afirmación, que no pudimos respaldar."],
       "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
       "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",
       "prevention": "No describir condiciones de retiro anticipado sin una fuente primaria que las respalde."
