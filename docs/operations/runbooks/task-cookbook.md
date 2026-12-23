@@ -17,7 +17,7 @@ Pasos:
 5. Marcar la entrada correspondiente en `scripts/hero-images/status.json` como `{ "state": "done" }`.
 6. Registrar el nivel de riesgo (R1–R4) del artículo en `src/config/editorial-risk-registry.json` (`docs/editorial/RISK_TIERS.md`); sin nivel, `check:risk-tiers` falla en CI.
 7. Declarar `canonicalTopic`/`topicRole` y, si corresponde, registrar el topic en `CANONICAL_TOPIC_REGISTRY` (`src/config/editorial-topic-policy.mjs`); lo verifican `check:frontmatter` y `check:article-registration`.
-8. Ejecutar `pnpm run scaffold:editorial-artifacts -- --slug {slug}` para crear los artefactos editoriales requeridos.
+8. Ejecutar `pnpm run scaffold:editorial-artifacts --slug {slug}` para crear los artefactos editoriales requeridos.
 9. Ejecutar `pnpm run check:frontmatter`, `pnpm run check:hero-prompts`, `pnpm run check:hero-images` (con el artículo ya en `draft: false`; `check:hero-images` omite borradores), `pnpm run check:risk-tiers` y `pnpm run check:editorial-artifacts`.
 10. Antes del merge, ejecutar `pnpm run check:ci` (espejo local del CI).
 
