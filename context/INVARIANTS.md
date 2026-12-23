@@ -649,7 +649,7 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.NO_UNSOURCED_NUMBERS`
 
-- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`.
+- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`. Common-practice guidance that meets `docs/editorial/NORMA_YMYL.md` §2.5 is not a critical numeric claim.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`, `CONTRACT.EDITORIAL.MATH_AUDIT_REPORT`.
 - Rationale:
   - Prevents unsupported numerical claims in YMYL content.
