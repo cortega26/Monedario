@@ -7,8 +7,8 @@ Corte editorial sin cambios (2026-12-17). El cuerpo del artículo principal no
 cambia.
 
 El propietario aprobó el 2026-12-23 la regla de `NORMA_YMYL.md` §2.5 sobre
-orientaciones de uso común (PR #935, pendiente de integración). Esta revisión la
-supone vigente y no debe auditarse hasta que esté en main.
+orientaciones de uso común y autorizó integrarla (PR #935, `6b719414`, en esta
+rama).
 
 | Hallazgo | Cambio |
 |---|---|
@@ -27,5 +27,13 @@ identificador `fondo-emergencia-tributacion-intereses`.
 - Producción sirve la versión anterior hasta el despliegue (D9).
 - D15: el duplicado de cartola (UF 0,05 + IVA), los Centros de Tarjetas del Metro
   y el reajuste anual de tarifas dependen de la captura del operador.
-- Antes de armar el paquete de 05 falta el contraste afirmación por afirmación de
-  las guías de fondo e inversión y del cuestionario.
+- El autor contrastó con el registro del 05 anterior las frases que esta revisión
+  cambia en las guías de fondo e inversión y en el cuestionario, y releyó CMF
+  Educa 518. No certifica el resto de cada guía.
+
+## Alcance declarado por el propietario (2026-12-23)
+
+La auditoría cubre los hechos que #902 toca, los hallazgos D1–D45 y sus
+variantes en cualquier página. Las afirmaciones ajenas a esos hechos que ya
+estaban publicadas en las guías relacionadas se registran como observaciones para
+otro cambio. El auditor decide el dictamen y puede discrepar de este alcance.
