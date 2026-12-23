@@ -6,14 +6,14 @@
 #   ops/serp/install.sh --status        # estado del timer y de la última corrida
 #   ops/serp/install.sh --uninstall     # desactiva y borra lo instalado
 #
-# RUTA = worktree LIMPIO del repo (por defecto ~/VS_Code_Projects/products/monedario-ops)
+# RUTA = worktree LIMPIO del repo (por defecto ~/VS_Code_Projects/_worktrees/monedario/ops)
 # con .env.local (o SERPAPI_API_KEY) disponible. El worktree se actualiza solo a
 # origin/main en cada corrida, así que no debe tener cambios locales.
 
 set -euo pipefail
 
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$HOME/VS_Code_Projects/products/monedario-ops"
+REPO="$HOME/VS_Code_Projects/_worktrees/monedario/ops"
 MODE="install"
 DEST_BIN="$HOME/.local/share/monedario/serp"
 DEST_UNITS="$HOME/.config/systemd/user"
