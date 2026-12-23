@@ -120,7 +120,7 @@ If an image repeatedly fails review, check:
 1. Read the `failures` array in `status.json` for this slug.
 2. Open `scripts/hero-images/prompts.json` and find the entry for this slug.
 3. Check `sceneId`, `toneClass`, and `primaryIntent` — are they appropriate for this article?
-4. If the wrong scene is assigned: update the prompt entry in `prompts.json` to use a better-matched approved model from `src/tools/hero-images/config.mjs`.
+4. If the wrong scene is assigned: `prompts.json` is generated, so do not edit it by hand. Add a `SLUG_OVERRIDES` entry in `scripts/hero-images/prompt-plan.mjs` (approved models live in `scripts/hero-images/config.mjs`) and re-run `node scripts/hero-images/build-prompts.mjs` (Rule 2.10).
 5. Then recreate the image manually and replace `public/images/hero/<slug>.avif`.
 
 If failures persist across multiple cycles, escalate to manual scene redesign — do not publish with a failed image in place.
@@ -146,7 +146,7 @@ Both must exit 0 before the change is merged.
 | `scripts/hero-images/prompts.json`    | Per-slug prompt metadata (scene, tone, intent)             |
 | `scripts/hero-images/prompt-plan.mjs` | Deterministic prompt planning metadata                      |
 | `public/images/hero/<slug>.avif`      | Canonical hero image files                                 |
-| `src/tools/hero-images/config.mjs`    | Approved scene models (Templates A/B/C)                    |
+| `scripts/hero-images/config.mjs`      | Approved scene models (Templates A/B/C)                    |
 | `scripts/check-hero-images.mjs`       | CI validation (presence, format, size budget)              |
 | `scripts/check-hero-prompts.mjs`      | CI validation (prompt metadata completeness)               |
 
