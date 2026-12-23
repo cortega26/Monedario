@@ -21,6 +21,34 @@
       "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
     },
     {
+      "id": "deposito-a-plazo-retiro-anticipado",
+      "date": "2026-12-23",
+      "title": "Retiro de un depósito a plazo antes del vencimiento",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        },
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
+      ],
+      "fixed": [
+        "Retiramos esa afirmación, que no pudimos respaldar. Indicamos que el dinero se pacta hasta una fecha y que no conviene contar con él antes."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+      "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",
+      "prevention": "No describir condiciones de retiro anticipado sin una fuente primaria que las respalde."
+    },
+    {
       "id": "fondo-emergencia-cuenta-de-ahorro",
       "date": "2026-12-23",
       "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",

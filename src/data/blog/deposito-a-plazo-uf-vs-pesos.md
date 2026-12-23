@@ -4,7 +4,7 @@ description: "Comparativa práctica para elegir depósito a plazo en UF o pesos 
 slug: deposito-a-plazo-uf-vs-pesos
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:10:00Z
-updatedDate: 2026-03-30T00:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - deposito-a-plazo
   - uf
@@ -150,7 +150,7 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Depende del contrato y la institución. La lógica base del depósito a plazo es mantener hasta el vencimiento; salir antes puede implicar penalidades.
+Depende del contrato y la institución. La lógica base del depósito a plazo es mantener hasta el vencimiento; no cuentes con ese dinero antes y revisa las condiciones del contrato. _Respuesta revisada el 23 de diciembre de 2026; el resto conserva su fecha de corte._
 
 </details>
 

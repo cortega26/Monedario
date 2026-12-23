@@ -311,13 +311,13 @@
       "targetImagePath": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "3f956711cf3a5a871e7d770942bde077bdecea419ad0dd35271ebda064ed8ace",
-      "briefHash": "a5dd7c2d7c42961905d512496982938fc8898bd1d1d7177718de774258581c81",
+      "sourceContentHash": "c15b6c4e5f9fb5ea4266bb13c08bafc03721fc2b097d0d544d7391b069575b68",
+      "briefHash": "ebaea8f92a3a5396847319339c1513e7c969fd1a70799902a4131a48d347a6b9",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin el APV en la recomendación de asesoría, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía sin la afirmación sobre pérdida de intereses en un depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
       },
       "template": "A",
       "promptTrack": "A",
@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
-      "briefHash": "92d1db8d96a49cbe8593bfa3f33939443feeda60111ec96975683ca606714680",
+      "sourceContentHash": "e5d343b0c0b170b95489b153e5f5da8896fc97bb504d85eeea6607bc7cbef424",
+      "briefHash": "ce26e3ace79a76210b81f7fe9b516268c79da5f67358309aebf16576ac8c5fe2",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro antes del vencimiento corregida, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
       },
       "template": "C",
       "promptTrack": "C",
@@ -1211,13 +1211,13 @@
       "targetImagePath": "/images/hero/fondo-emergencia-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "1636d882d828399e4f1f82900102535f6bca75e1b4bda6d0d7484c1a4ebe94de",
-      "briefHash": "9cca4297dfb775dd45fc8a2324b2f5af376774e096bc6ed0cfe35e91d25796cb",
+      "sourceContentHash": "753afd041a5ed47432ebec97445d75d18c0d791ef2e3a1d8e715d65a44376fc5",
+      "briefHash": "722d2a66c2286c0dfe3e5111e3f3aec17857e865532b41405443703a28c681dd",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el apartado de cuentas de ahorro corregido, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía con el apartado de depósito a plazo corregido, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       },
       "template": "A",
       "promptTrack": "A",

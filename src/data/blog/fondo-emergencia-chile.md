@@ -51,7 +51,7 @@ reviewPolicy:
 
 > **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo.
 
-Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que la mayoría salta: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo.
+Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que conviene no saltarse: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo.
 
 Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días.
 
@@ -63,11 +63,9 @@ Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubri
 
 Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que endeudarte, liquidar inversiones o pedir plata prestada.
 
-La diferencia entre alguien que maneja bien un imprevisto financiero y alguien que no suele reducirse a si tenía o no este colchón antes de que ocurriera.
-
 ## ¿Cuánto debe tener? La regla de los 3 a 6 meses
 
-La referencia más utilizada en educación financiera a nivel internacional es acumular entre **3 y 6 meses de gastos esenciales**. Este rango no está definido por una norma chilena específica — es una orientación general de planificación financiera que organismos internacionales y programas de educación financiera recomiendan como colchón de seguridad. En el peor escenario (pérdida de empleo), te da tiempo razonable para reorganizarte sin entrar en crisis.
+Una referencia habitual en educación financiera es acumular entre **3 y 6 meses de gastos esenciales**. Este rango no está definido por una norma chilena específica — es una orientación general de planificación financiera. En el peor escenario (pérdida de empleo), te da tiempo razonable para reorganizarte sin entrar en crisis.
 
 **¿Qué son los gastos esenciales?**
 
@@ -94,7 +92,7 @@ El criterio principal no es la rentabilidad — es la liquidez. Necesitas poder 
 
 **Cuenta vista o Cuenta RUT**
 
-Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que no genera prácticamente ningún interés. Es la opción más segura para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que normalmente no paga intereses. Sirve para el tramo de "acceso de emergencia rápida" — el equivalente a uno o dos meses de gastos esenciales que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 **Cuenta de ahorro bancaria**
 
@@ -108,19 +106,19 @@ Revisa qué tipo tienes antes de destinarla a este fin: con giro diferido no con
 
 **Depósito a plazo (DAP) de corto plazo (30–90 días)**
 
-Genera algo más de interés que la cuenta vista. El punto clave: **las condiciones de retiro anticipado de un DAP varían según el contrato y la entidad financiera** — al liquidar antes del plazo acordado el banco puede aplicar una tasa menor a la pactada, conforme a las normas de la [CMF (Comisión para el Mercado Financiero)](https://www.cmfchile.cl/portal/principal/613/w3-channel.html). Si contratas un DAP a 60 días y necesitas el dinero en el día 15, es posible que recuperes menos de lo esperado. Por eso, el DAP es adecuado para el tramo "secundario" del fondo — la parte que necesitarías recién en el segundo o tercer mes de una emergencia, no para el acceso inmediato. Consulta con tu banco las condiciones específicas antes de contratarlo.
+Genera intereses durante un período determinado. El punto clave: **cuenta con ese dinero recién al vencimiento**. Según [CMF Educa](https://www.cmfchile.cl/educa/621/w3-article-27170.html), en el depósito a plazo fijo la institución se obliga a pagar en un día prefijado; el renovable puede prorrogarse automáticamente si no lo retiras. Por eso, el DAP sirve para el tramo "secundario" del fondo —la parte que necesitarías recién en el segundo o tercer mes de una emergencia— y no para el acceso inmediato. Consulta las condiciones con tu banco antes de contratarlo. _Este apartado se revisó el 23 de diciembre de 2026._
 
 **Lo que NO usar para el fondo de emergencia:**
 
-- **Fondos mutuos de renta variable:** el valor oscila diariamente. En una crisis económica, cuando más necesitas el dinero, probablemente estén más bajos.
+- **Fondos mutuos de renta variable:** el valor oscila diariamente. En una crisis económica, cuando más necesitas el dinero, pueden estar más bajos.
 - **APV (Ahorro Previsional Voluntario):** el retiro anticipado puede tener implicancias tributarias.
 - **Inversiones en activos especulativos:** incompatibles con la función de este fondo.
 
-La regla es simple: si no sabes con certeza cuánto vas a recuperar mañana o si el retiro puede tardar días, ese instrumento no es para el fondo de emergencia.
+La regla para el tramo de acceso inmediato es simple: si no sabes cuánto vas a recuperar mañana o el retiro puede tardar días, ese instrumento no sirve.
 
 ## Errores comunes al armar el fondo
 
-**Invertirlo buscando rentabilidad.** Es el error más frecuente. Un fondo de emergencia no es capital de inversión. Si lo pones en renta variable para "que trabaje solo", en el momento que necesites liquidez puede valer 20% menos. Acepta la menor rentabilidad; el costo es la tranquilidad operativa.
+**Invertirlo buscando rentabilidad.** Un fondo de emergencia no es capital de inversión. Si lo pones en renta variable para "que trabaje solo", en el momento que necesites liquidez puede valer bastante menos. Acepta la menor rentabilidad; el costo es la tranquilidad operativa.
 
 **Mezclarlo con el ahorro de largo plazo.** Son objetivos distintos con horizontes de tiempo distintos. El fondo de emergencia es para hoy. El ahorro de largo plazo (APV, fondos mutuos, ETFs) es para en 5, 10 o 20 años. Mantenerlos separados evita confusión y la tentación de "tomarlo prestado".
 
@@ -139,7 +137,7 @@ Usa tu presupuesto mensual o revisa los últimos 3 meses de movimientos para ide
 Trabajo dependiente estable → apunta a 3 meses. Ingresos variables o trabajo independiente → apunta a 6 meses.
 
 **Paso 3: Elige el instrumento.**
-Cuenta vista para el acceso inmediato (primer mes). DAP de 30–60 días para el resto, renovándolo automáticamente, con la condición de que lo dejarías en caso de emergencia real (con las condiciones que eso implica).
+Cuenta vista para el acceso inmediato (primer mes). Para el resto, un DAP de 30–60 días renovable, contando con que ese dinero estará disponible recién al vencimiento.
 
 **Paso 4: Automatiza un aporte mensual.**
 Define un monto fijo, aunque sea pequeño, que salga automáticamente de tu cuenta corriente a la cuenta destinada al fondo. La consistencia importa más que el monto inicial.
@@ -152,14 +150,10 @@ Una vez que el fondo esté consolidado, el paso siguiente es explorar [opciones 
 ## Preguntas frecuentes
 
 **¿Puedo usar la cuenta RUT de BancoEstado como fondo de emergencia?**
-Sí, cumple con el criterio de liquidez inmediata. La desventaja es que no genera interés relevante. Si lo usas para este fin, asegúrate de que el saldo esté separado de tu sueldo y gastos cotidianos para no confundir montos.
+Sí, cumple con el criterio de liquidez inmediata. La desventaja es que normalmente no paga intereses. Si lo usas para este fin, asegúrate de que el saldo esté separado de tu sueldo y gastos cotidianos para no confundir montos.
 
 **¿El fondo de emergencia paga impuestos?**
-Los intereses de un DAP son renta para el Impuesto Global Complementario: si eres residente en Chile, se suman a tus ingresos anuales y se declaran en la Operación Renta (el banco no te retiene por ellos). La retención del 4% del artículo 59 de la Ley de Impuesto a la Renta aplica solo a no residentes (Impuesto Adicional). Dado que el objetivo es preservar liquidez con instrumentos de bajo plazo y tasa baja, el efecto tributario suele ser menor, pero es relevante declararlo. Consulta con tu contador si tienes dudas sobre tu situación particular.
+Los intereses de un DAP son renta para el Impuesto Global Complementario: si eres residente en Chile, se suman a tus ingresos anuales y se declaran en la Operación Renta (el banco no te retiene por ellos). La retención del 4% del artículo 59 de la Ley de Impuesto a la Renta aplica solo a no residentes (Impuesto Adicional). Dado que el objetivo es preservar liquidez con instrumentos de bajo plazo y tasa baja, conviene declararlo aunque el monto sea bajo. Consulta con tu contador si tienes dudas sobre tu situación particular.
 
 **¿Cuánto tiempo tarda en formarse?**
 Depende del monto que puedas destinar cada mes. No hay un plazo único correcto: lo importante es empezar, aunque sea con un monto pequeño, y mantener la consistencia.
-
----
-
-> **Fecha de corte: 2026-05-03.** Las características operativas de los instrumentos de ahorro, los límites de retiros gratuitos y las condiciones de los depósitos a plazo pueden cambiar. Verifica directamente con tu entidad financiera antes de elegir el instrumento para tu fondo de emergencia.

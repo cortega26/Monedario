@@ -336,7 +336,7 @@
     "deposito-a-plazo-uf-vs-pesos": {
       "slug": "deposito-a-plazo-uf-vs-pesos",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "e5d343b0c0b170b95489b153e5f5da8896fc97bb504d85eeea6607bc7cbef424",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar depósitos en UF y pesos para el mismo plazo y necesidad de dinero.\nEditorial promise: Relacionar inflación, tasa, liquidez y vencimiento sin declarar un ganador universal.\nVisual message: Dos alternativas solo se comparan sobre el mismo horizonte.\nScene: Two equally sized deposit certificates sit side by side on a warm tabletop, both aligned with a single shared unnumbered calendar strip. One certificate has a fixed quiet navy band, the other a teal band gently adjusted by a small set of varying counters. Neither is higher, greener, awarded or selected as a winner.\nEssential elements: Dos certificados equivalentes; Mismo horizonte; Distinción fijo y reajustable.\nAvoid these interpretations: UF siempre gana; Más tasa nominal implica más retorno real; Retiro inmediato sin condiciones.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b8afe6255bde4b16a870ea66c795f4b0baf250857ef9605378bbcbe89f9a98e9",
       "source": {
@@ -360,9 +360,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-09-30",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-23",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro antes del vencimiento corregida, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados.",
         "note": "Inspección ampliada completada: situación específica del artículo, elementos legibles sin montos ni rendimientos garantizados. Aceptada para revisión conjunta."
       }
     },
@@ -977,7 +977,7 @@
     "como-elegir-inversion-segun-plazo-riesgo-objetivos": {
       "slug": "como-elegir-inversion-segun-plazo-riesgo-objetivos",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "3f956711cf3a5a871e7d770942bde077bdecea419ad0dd35271ebda064ed8ace",
+      "sourceContentHash": "c15b6c4e5f9fb5ea4266bb13c08bafc03721fc2b097d0d544d7391b069575b68",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Definir horizonte, liquidez y tolerancia a pérdidas antes de elegir inversión.\nEditorial promise: Ordenar las preguntas previas a comparar instrumentos sin recomendar una cartera universal.\nVisual message: La decisión empieza por conocer las necesidades propias.\nScene: A thoughtful adult sits beside a wide open planning notebook. Three unlettered cards on the table show a calendar, an accessible reserve envelope and a gently uneven path. Their hand places a simple personal goal marker among those considerations, with no product logos or winning investment.\nEssential elements: Plan personal; Plazo y reserva; Señal de variación no ascendente.\nAvoid these interpretations: Una cartera sirve para todos; El horizonte elimina el riesgo.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "ea082400ed8fa9dc5702ba0eb1fdde80071f4712aa98427dbf484fb6d95630e7",
       "source": {
@@ -1003,7 +1003,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía sin el APV en la recomendación de asesoría, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto.",
+        "method": "Cotejo del 2026-12-23 entre la guía sin la afirmación sobre pérdida de intereses en un depósito a plazo, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
@@ -1323,7 +1323,7 @@
     "fondo-emergencia-chile": {
       "slug": "fondo-emergencia-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "1636d882d828399e4f1f82900102535f6bca75e1b4bda6d0d7484c1a4ebe94de",
+      "sourceContentHash": "753afd041a5ed47432ebec97445d75d18c0d791ef2e3a1d8e715d65a44376fc5",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Separar una reserva accesible para gastos urgentes inesperados.\nEditorial promise: Construir y reponer un colchón acorde a los gastos esenciales y a la liquidez necesaria.\nVisual message: Una reserva da margen para responder con calma a un imprevisto.\nScene: A person at home opens a modest emergency envelope while holding a repair estimate for a leaking household tap. The envelope is separate from their everyday wallet and a long-term folder remains closed farther away. The gesture is measured and reassuring, with no overflowing money or disaster scene.\nEssential elements: Imprevisto doméstico; Reserva separada accesible; Decisión calmada.\nAvoid these interpretations: Reserva equivale a inversión rentable; Un monto fijo sirve para todos; La emergencia queda resuelta sin costos.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "9fd373728cf3a161677e7ee0c776b7b00693303beb6d0b71395750bf7082f07d",
       "source": {
@@ -1349,7 +1349,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el apartado de cuentas de ahorro corregido, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos.",
+        "method": "Cotejo del 2026-12-23 entre la guía con el apartado de depósito a plazo corregido, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
