@@ -186,7 +186,7 @@
         "El horizonte elimina el riesgo"
       ],
       "alt": "",
-      "sourceContentHash": "72ebb78042558f553643c5dc76fd2d501cbec249ffcc858a572ceaf0ddfcef38",
+      "sourceContentHash": "3f956711cf3a5a871e7d770942bde077bdecea419ad0dd35271ebda064ed8ace",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -194,7 +194,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la aclaración sobre asesoría previsional, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía sin el APV en la recomendación de asesoría, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
       }
     },
     {

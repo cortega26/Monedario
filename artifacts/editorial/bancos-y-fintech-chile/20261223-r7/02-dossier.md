@@ -17,7 +17,8 @@ principal no cambia; los extractos y la custodia de R5 y R6 siguen vigentes.
 Se barrieron src/ y las superficies generadas por: cuenta de ahorro, giro
 diferido y 30 UF; cuenta vista, cuenta corriente, cheques, sobregiro y línea de
 crédito; CuentaRUT; Ley 21.521, registro, finanzas abiertas y asesor de
-inversión. Es una búsqueda por términos del autor, no certifica el resto del
+inversión, también sobre dist/ (libreta de ahorro, ahorro bancario, liquidez
+inmediata y las frases retiradas). Es una búsqueda por términos del autor, no certifica el resto del
 sitio.
 
 ## No respaldado o pendiente

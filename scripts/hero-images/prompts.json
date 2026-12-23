@@ -311,13 +311,13 @@
       "targetImagePath": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "72ebb78042558f553643c5dc76fd2d501cbec249ffcc858a572ceaf0ddfcef38",
-      "briefHash": "170e799e172fbdc37292945817b531c1a53cc6525f4a4c179f300c2923234df1",
+      "sourceContentHash": "3f956711cf3a5a871e7d770942bde077bdecea419ad0dd35271ebda064ed8ace",
+      "briefHash": "a5dd7c2d7c42961905d512496982938fc8898bd1d1d7177718de774258581c81",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la aclaración sobre asesoría previsional, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
+        "method": "Cotejo del 2026-12-23 entre la guía sin el APV en la recomendación de asesoría, el brief y la imagen vista a 600 px. El cuaderno de planificación y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un asesor ni un producto."
       },
       "template": "A",
       "promptTrack": "A",

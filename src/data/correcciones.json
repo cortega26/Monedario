@@ -14,7 +14,7 @@
         "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
       ],
       "fixed": [
-        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Aclaramos además que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
+        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Además, retiramos el APV de esa recomendación y aclaramos que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
       ],
       "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
       "affected": "Personas que buscan asesoría de inversión.",
@@ -100,13 +100,15 @@
         "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
         "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
         "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
-        "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito."
+        "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito.",
+        "Afirmaba que el saldo de una cuenta vista no genera rentabilidad."
       ],
       "fixed": [
         "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
         "Retiramos ambas menciones.",
         "Retiramos ambas afirmaciones.",
-        "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques."
+        "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques.",
+        "Precisamos que las cuentas vista normalmente no pagan intereses."
       ],
       "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
       "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",

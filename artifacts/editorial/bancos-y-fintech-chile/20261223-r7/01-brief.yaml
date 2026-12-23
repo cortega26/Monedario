@@ -11,4 +11,4 @@ sources_file: sources.yaml
 requires_stage_05: true
 reason: "Contraste independiente de montos, edades, topes y cómputo de plazos normativos. Sin motor ni simulación."
 
-partial_review: "2026-12-23, párrafo sobre asesores de inversión en la guía relacionada; requisitos, casos de sucursal, tarifas y uso internacional de CuentaRUT; implementación gradual de finanzas abiertas. 2026-12-22 y 2026-12-20, revisiones anteriores. Corte general sin cambios."
+partial_review: "2026-12-23, párrafo sobre asesores de inversión en la guía relacionada; requisitos, casos de sucursal, tarifas y uso internacional de CuentaRUT; implementación gradual de finanzas abiertas; tipos de cuenta de ahorro en la guía de fondo de emergencia y cuentas vista y corriente en el glosario. 2026-12-22 y 2026-12-20, revisiones anteriores. Corte general sin cambios."

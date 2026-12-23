@@ -213,7 +213,7 @@
     },
     {
       "slug": "como-elegir-inversion-segun-plazo-riesgo-objetivos",
-      "sourceContentHash": "72ebb78042558f553643c5dc76fd2d501cbec249ffcc858a572ceaf0ddfcef38",
+      "sourceContentHash": "3f956711cf3a5a871e7d770942bde077bdecea419ad0dd35271ebda064ed8ace",
       "title": "Cómo elegir una inversión en Chile: plazo, riesgo y objetivos",
       "tags": [
         "inversiones",
@@ -243,7 +243,7 @@
         "5. ¿Sabes cómo tributa lo que vas a comprar?"
       ],
       "bodyExcerpt": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar a un asesor de inversión y comprobar ",
-      "wordCount": 2132,
+      "wordCount": 2131,
       "sourceFile": "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
     },
     {
