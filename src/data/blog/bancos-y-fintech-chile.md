@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
 slug: bancos-y-fintech-chile
 pubDate: 2026-06-17T12:00:00-04:00
-updatedDate: 2026-12-22T10:45:00-03:00
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - bancos
   - fintech
@@ -39,7 +39,7 @@ articleLead:
     - "Qué tipos de cuenta existen y para qué sirve cada una."
     - "En qué se diferencia un banco de una fintech."
     - "Cómo abrir una cuenta básica (CuentaRUT) y qué pide."
-    - "Cuánto cuesta usar la CuentaRUT, con la discrepancia que hay en la propia web de BancoEstado."
+    - "Cuánto cuesta usar la CuentaRUT, y por reponer la tarjeta."
     - "Cómo verificar quién presta el servicio: banco, servicio de la Ley 21.521 o tarjeta prepago."
   limits:
     - "No compara tarifas entre entidades ni rankea bancos o fintech específicos."
@@ -155,7 +155,7 @@ _Fuentes al 20 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoe
 
 ## Tarifas de la CuentaRUT
 
-**Transferencias electrónicas nacionales a otros bancos.** Son gratuitas desde el 15 de abril de 2026. No hay que activar el beneficio. Una respuesta en la [página de CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) todavía incluye las transferencias en el cobro de $300. Para estas operaciones seguimos el [anuncio fechado del banco](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html) y la [respuesta específica sobre transferencias](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html), que confirman la eliminación automática de ese cobro.
+**Transferencias electrónicas nacionales a otros bancos.** Son gratuitas desde el 15 de abril de 2026. No hay que activar el beneficio. Así lo indican el [anuncio fechado del banco](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html) y la [respuesta específica sobre transferencias](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html).
 
 **Cajeros de otros bancos.** Cada giro cuesta $300 y cada consulta de saldo cuesta $100. En los cajeros de BancoEstado ambas operaciones son gratuitas.
 
@@ -164,6 +164,6 @@ _Fuentes al 20 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoe
 - **En persona.** Por extravío, robo o hurto cuesta $1.000 en sucursales BancoEstado, oficinas BancoEstado Express y Centros de Tarjetas del Metro. Por deterioro, el cambio es gratis si entregas la tarjeta anterior.
 - **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
 
-**Antes de pagar**, revisa el importe en la app. Tanto la [respuesta general sobre reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) como la [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) muestran dos valores distintos, $3.900 y $4.900. Usamos $4.900 como referencia porque coincide con el importe que el banco muestra en las instrucciones de pago del trámite.
+**Antes de pagar**, revisa el importe en la app, porque el banco puede reajustar sus tarifas. La [respuesta general sobre reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y la [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) indican $4.900 para la reposición con despacho.
 
-_Tarifas contrastadas el 20 de diciembre de 2026._
+_Tarifas contrastadas el 23 de diciembre de 2026._

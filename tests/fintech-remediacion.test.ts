@@ -11,8 +11,14 @@ it("distingue autorización, exención y despliegue", () => {
   expect(post).toContain("primera dictación (p. 41)");
   expect(post).toContain("previsión, no una fecha cierta");
 });
-it("separa tarifas y conserva la discrepancia", () => {
-  expect(post).toContain("muestran dos valores distintos, $3.900 y $4.900");
+it("separa tarifas y no anuncia contradicciones que el banco ya corrigió", () => {
+  expect(post).toContain("indican $4.900 para la reposición con despacho");
+  expect(post).toContain("Cada giro cuesta $300 y cada consulta de saldo cuesta $100");
+  expect(post).not.toMatch(/3\.900|dos valores distintos|todavía incluye/);
+  expect(read("glossary/cuenta-rut")).not.toContain("3.900");
+  expect(
+    readFileSync("src/data/correcciones.json", "utf8")
+  ).not.toMatch(/tarifas contradictorias|discrepancia de precios/);
   expect(post).toContain("gratuitas desde el 15 de abril de 2026");
   expect(post).toContain("si entregas la tarjeta anterior");
   expect(post).toContain(
