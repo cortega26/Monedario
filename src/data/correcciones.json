@@ -1,6 +1,72 @@
 {
   "corrections": [
     {
+      "id": "calculadora-apv-montos-y-limites",
+      "date": "2026-12-23",
+      "title": "Montos y límites en la calculadora APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "Un monto escrito como 1.500.000 se calculaba como 1,5 pesos.",
+        "La estrategia mixta podía sugerir aportes sobre el límite conjunto de 600 UF anuales.",
+        "Una respuesta presentaba las 600 UF como tope solo del Régimen B.",
+        "Decía que al retirar en el Régimen A se devolvía la bonificación recibida."
+      ],
+      "fixed": [
+        "Los montos aceptan separador de miles.",
+        "El reparto mixto no se muestra cuando supera el límite conjunto.",
+        "Las 600 UF se presentan como límite conjunto de A y B.",
+        "Se devuelve el 15% del monto retirado, o el saldo de bonificaciones si es menor."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01 https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30",
+      "affected": "Personas que simularon su APV.",
+      "prevention": "Probar las calculadoras con los formatos de monto que ellas mismas sugieren y revisar los textos repetidos."
+    },
+    {
+      "id": "calculadora-arriendo-uf-y-periodicidad",
+      "date": "2026-12-23",
+      "title": "UF y periodicidad en la calculadora de arriendo",
+      "pages": [
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Calculadora de reajuste de arriendo"
+        }
+      ],
+      "wrong": [
+        "Decía que el arriendo en UF subía automáticamente cada mes, que se usaba la UF del día de pago y que el reajuste por IPC solo procedía en la renovación anual."
+      ],
+      "fixed": [
+        "Se usa la UF de la fecha pactada, el monto en pesos puede subir, bajar o mantenerse y el IPC se aplica con la periodicidad del contrato."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "affected": "Arrendatarios y arrendadores que usaron la calculadora.",
+      "prevention": "Revisar las calculadoras enlazadas al corregir un artículo."
+    },
+    {
+      "id": "sueldo-imponible-retiro-apv-retencion",
+      "date": "2026-12-23",
+      "title": "Retención del 15% al retirar APV",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba el 15% como el impuesto por retirar APV del Régimen B."
+      ],
+      "fixed": [
+        "El 15% es una retención a cuenta; el impuesto final puede ser distinto."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31",
+      "affected": "Personas que evaluaban retirar su APV.",
+      "prevention": "Distinguir retención de impuesto final."
+    },
+    {
       "id": "que-es-la-uf-alcance-20261213",
       "date": "2026-12-23",
       "title": "Precisiones sobre Unidad de Fomento",

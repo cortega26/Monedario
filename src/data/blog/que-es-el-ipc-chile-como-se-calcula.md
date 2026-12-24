@@ -62,7 +62,7 @@ Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facu
 
 El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos.
 
-Representa el gasto de referencia de los hogares urbanos. Por ejemplo, la división de alimentos y bebidas no alcohólicas pesa 22,15348% en la [tabla 4 del INE, página 28](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=28). Los pesos del ejercicio siguiente son ficticios.
+Representa el gasto de referencia de los hogares urbanos. Por ejemplo, la división de alimentos y bebidas no alcohólicas pesa 22,15348% en la [tabla 4 del INE, página 28](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=35). Los pesos del ejercicio siguiente son ficticios.
 
 Lo calcula y publica cada mes el **Instituto Nacional de Estadísticas (INE)**.
 
