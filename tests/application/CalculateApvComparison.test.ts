@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateApvComparison } from "@/application/use-cases/CalculateApvComparison";
 import { apvWorkedExample } from "@/application/use-cases/CalculateApvComparison.methodology";
+import { calculateSecondCategoryTax } from "@/domain/taxation/TaxEngine";
 import { calculateNetSalary } from "@/application/use-cases/CalculateNetSalary";
 
 const UTM = 67294;
@@ -211,6 +212,71 @@ describe("calculateApvComparison", () => {
     expect(result.cappedBases.unemploymentInsurance).toBe(5408000);
     expect(result.taxableBase).toBeCloseTo(5527832, 6);
     expect(result.regimeB.reducedTaxBase).toBeCloseTo(5277832, 6);
+  });
+});
+
+describe("calculateApvComparison — reparto sobre el límite conjunto", () => {
+  const simulate = (grossSalary: number, monthly: number, direct = 0) =>
+    calculateApvComparison({
+      grossSalary,
+      monthlyApvContribution: monthly,
+      annualDirectApvContribution: direct,
+      afpRatePercent: 10.77,
+      healthSystem: "fonasa",
+      economicParameters: { uf: UF, utm: UTM },
+    });
+
+  it("reparte entre A y B sin pasar de 600 UF anuales", () => {
+    const result = simulate(5000000, 2500000);
+    const { mixedStrategy } = result;
+
+    expect(result.recommendedStrategy).toBe("MIXED");
+    expect(mixedStrategy.annualContributionToRegimeA).toBe(40 * UTM);
+    expect(
+      mixedStrategy.annualContributionToRegimeA +
+        mixedStrategy.annualContributionToRegimeB
+    ).toBeCloseTo(REGIME_B_ANNUAL_CAP, 6);
+    expect(mixedStrategy.annualBenefit).toBeGreaterThan(
+      result.regimeB.annualBenefit
+    );
+  });
+
+  it("deja todo en B si el límite completo tributa sobre 70 UTM", () => {
+    const result = simulate(12000000, 2000000, 5000000);
+
+    expect(result.recommendedStrategy).toBe("B");
+    expect(result.mixedStrategy.annualContributionToRegimeA).toBe(0);
+  });
+
+  it("ningún otro reparto dentro del límite rinde más", () => {
+    for (const gross of [1500000, 3000000, 5000000, 8000000, 15000000]) {
+      for (const [monthly, direct] of [
+        [100000, 0],
+        [1000000, 5000000],
+        [2500000, 0],
+        [0, 40000000],
+      ]) {
+        const result = simulate(gross, monthly, direct);
+        const total = result.regimeB.effectiveAnnualContribution;
+        for (let step = 0; step <= 200; step++) {
+          const toB = (total * step) / 200;
+          const bonus = Math.min(
+            0.15 * Math.min(total - toB, 40 * UTM),
+            6 * UTM
+          );
+          const taxSaving =
+            12 *
+            (result.taxWithoutApv -
+              calculateSecondCategoryTax({
+                taxableIncome: Math.max(0, result.taxableBase - toB / 12),
+                utm: UTM,
+              }).taxAmount);
+          expect(bonus + taxSaving).toBeLessThanOrEqual(
+            result.mixedStrategy.annualBenefit + 0.01
+          );
+        }
+      }
+    }
   });
 });
 

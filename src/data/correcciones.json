@@ -1,6 +1,32 @@
 {
   "corrections": [
     {
+      "id": "calculadora-apv-reparto-limite-conjunto",
+      "date": "2026-12-24",
+      "title": "Reparto sobre las 600 UF, traspaso y fuente en la calculadora APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Simulador APV"
+        }
+      ],
+      "wrong": [
+        "Con aportes sobre 600 UF anuales, el reparto entre A y B se calculaba por encima del límite conjunto y la página no entregaba una combinación.",
+        "Decía que el APV en la AFP se traspasa junto con la cuenta al cambiar de AFP, y ese traspaso es opcional.",
+        "Citaba para los límites del APV una página de la Superintendencia de Pensiones sobre el trámite para pensionarse.",
+        "Presentaba las 600 UF anuales como límite del Régimen B en la metodología."
+      ],
+      "fixed": [
+        "El reparto usa como máximo 600 UF anuales entre A y B, y la página indica que el excedente no recibe beneficio.",
+        "El traspaso se presenta como una opción que se marca en la orden de traspaso.",
+        "Los límites citan las instrucciones del SII para la línea 23 del Formulario 22.",
+        "La metodología presenta las 600 UF como límite conjunto de A y B."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01 https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-3630.html https://www.sii.cl/servicios_online/renta/2026/archivos/l23_instruccion.pdf",
+      "affected": "Personas que simularon aportes de APV sobre 600 UF anuales o consultaron el cambio de AFP y las fuentes de los límites.",
+      "prevention": "Pruebas automáticas comparan el reparto sugerido con repartos alternativos dentro del límite, en varios sueldos y aportes."
+    },
+    {
       "id": "calculadoras-montos-y-tasas-mal-leidos",
       "date": "2026-12-24",
       "title": "Montos y tasas mal leídos en las calculadoras",

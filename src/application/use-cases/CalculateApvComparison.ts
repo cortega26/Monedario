@@ -202,20 +202,15 @@ export function calculateApvComparison(
     effectiveAnnualContribution,
     Math.max(0, taxableBase - highRateThresholdTaxableBase) * MONTHS_PER_YEAR
   );
-  const remainingAnnualContribution = Math.max(
-    0,
-    annualApvContribution - annualContributionToRegimeBHighRate
-  );
+  // El reparto usa solo el aporte con beneficio (límite conjunto A y B de
+  // 600 UF): primero B sobre 70 UTM (rinde más que el 15% de A), luego A hasta
+  // el bono máximo y el resto en B.
   const annualContributionToRegimeA = Math.min(
-    remainingAnnualContribution,
+    effectiveAnnualContribution - annualContributionToRegimeBHighRate,
     annualContributionForMaxBonus
   );
-  const annualContributionToRegimeBRemaining = Math.min(
-    Math.max(0, remainingAnnualContribution - annualContributionToRegimeA),
-    Math.max(0, annualContributionCap - annualContributionToRegimeBHighRate)
-  );
   const annualContributionToRegimeB =
-    annualContributionToRegimeBHighRate + annualContributionToRegimeBRemaining;
+    effectiveAnnualContribution - annualContributionToRegimeA;
   const contributionToRegimeA = annualContributionToRegimeA / MONTHS_PER_YEAR;
   const contributionToRegimeB = annualContributionToRegimeB / MONTHS_PER_YEAR;
   const mixedReducedTaxBase = Math.max(0, taxableBase - contributionToRegimeB);
