@@ -126,3 +126,39 @@ Los dos límites del informe se comprobaron el 2026-12-23 en el Chrome del propi
   los 3 días hábiles bancarios, el pago de intereses y reajustes devengados en los
   términos que se convengan, las tasas de mercado y el deber de informar las
   condiciones generales. No se comprobó si existe una versión posterior.
+
+## Comprobación posterior
+
+- **SHA:** `011b1a6c592a8a1979a078a08a46e9355d9b61b1` (`origin/main` `d13525678b3e36f6b3af21755b3b5c1448e764b3`, con #902 y #937)
+- **Fecha:** 2026-12-23
+- **Veredicto: FAIL**, por un bloqueo de una sola línea.
+- **Método:** mismo subagente de la revisión anterior, no autor de los cambios. Worktree nuevo `/tmp/claude-1000/revision-889/wt2`. Sin modificaciones, commits ni evasión de filtros. Alcance: resolución de conflictos (`git show --remerge-diff`), diferencia frente a `b467a930` y coherencia entre páginas (ADR, punto 5).
+
+### Bloqueo
+
+**B1. `/correcciones/` remite a una aclaración con una fecha que no existe.**
+
+- **Dónde:** `src/data/correcciones.json`, línea 1308, entrada `deposito-a-plazo-retencion`, `fixed`: «Consulta la aclaración del 14 de diciembre de 2026 sobre cuándo declararlos».
+- **Evidencia:** la entrada a la que remite (`fondo-emergencia-chile-intereses-dap-20261214`) ahora tiene `date: 2026-12-23`. No hay ninguna entrada fechada el 2026-12-14. En navegador, a 1366 y 390 px, `/correcciones/` muestra la mención al 14 de diciembre.
+- **Categoría:** punto 3, dato falso introducido por el cambio de fecha en una página que el PR modifica.
+- **Cierre:** cambiar «14» por «23 de diciembre de 2026» en esa línea y en el literal de `tests/application/TermDepositSurfaces.test.ts` (línea 302). Revisar si `tests/static-analysis/dap-no-retention-surfaces.test.ts` requiere ajuste y ejecutar `pnpm run test` y `check:correcciones`. Según el punto 5 del ADR, no corresponde otra ronda: si el propietario no lo corrige, lo acepta por escrito o retira el cambio.
+
+### Comprobado sin hallazgos bloqueantes
+
+- **Separador de miles** (navegador, ambos anchos): se rechazan `500.000`, `1.000`, `1,000`, `500,000`, `5.000.000` y `500.0000`. Se aceptan `500000`, `500000,00`, `500000.00` y `500.00` (quinientos pesos).
+- **Guía de depósito:** conserva el texto de la rama. La nota de main sobre el escenario 2 es coherente con el 0% real.
+- **Fondo de emergencia:** combina la respuesta tributaria ampliada con el texto de main sobre cuentas y depósitos. Ya no afirma que se pueda retirar con una tasa menor.
+- **Retiro anticipado:** las páginas que main corrigió ya no contradicen la guía. Esto cierra la observación 3.
+- **Correcciones:** las 58 entradas de main siguen iguales, salvo `deposito-a-plazo-retencion`, que la rama ya editaba. Las dos de la rama quedan con fecha 2026-12-23.
+- **Controles:** `build:ci` correcto (28 comprobaciones, 334 páginas), Vitest 238 archivos con 2490 pruebas aprobadas y 1 omitida, `astro check` sin errores. Pasan lint, formato, correcciones, editorial, vigencia, citas y constantes legales, auditorías, documentación, contexto, catálogo, registro de artículos, niveles de riesgo e imágenes.
+
+### Observaciones y límites
+
+1. Al rechazar `500.000`, el mensaje dice «al menos $1» y no explica que sobra el separador.
+2. La entrada de main `fondo-emergencia-tributacion-intereses` dice que la respuesta «se limita a lo que indica el SII». La guía integrada la amplía con el art. 57. La entrada nueva de la rama registra la ampliación.
+3. No repetí Playwright ni la consulta de fuentes externas. Siguen vigentes los límites sobre BancoEstado y el Compendio.
+4. Al consultar, en GitHub seguían sin resultado «Code standards & tests», «Accessibility audit» y «Cloudflare Pages» para este SHA.
+
+### Cierre de B1 (sesión de integración, no es del revisor)
+
+Corregido en `75bd4b7c`: la entrada remite al 23 de diciembre. `check:ci`, `build:ci` y el CI del PR en verde.
