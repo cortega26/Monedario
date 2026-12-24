@@ -2,7 +2,7 @@
 title: "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC"
 author: "Equipo Monedario"
 pubDate: 2026-03-12T12:00:00Z
-updatedDate: 2026-08-03T00:00:00Z
+updatedDate: 2026-12-13T16:06:03Z
 slug: reajuste-arriendo-uf-ipc-chile
 featured: false
 lang: es-CL
@@ -33,7 +33,7 @@ reviewPolicy:
     - registry:slugOverrides.reajuste-arriendo-uf-ipc-chile
   computedAt: "2026-05-06"
 articleLead:
-  answer: "El reajuste de tu arriendo depende de lo pactado en el contrato: si es en UF, el monto en pesos sube con el valor diario de la UF; si es por IPC, se reajusta según la variación anual del IPC. Sin cláusula de reajuste, no existe un aumento automático por ley."
+  answer: "Para estimar tu arriendo, revisa la cláusula. Si pactaste UF, convierte a pesos en la fecha acordada. El monto puede subir, bajar o mantenerse. Si pactaste IPC, aplica la variación del período indicado cuando corresponda. La mora se calcula por separado."
   nextStepHref: "/calculadoras/reajuste-arriendo/"
   nextStepLabel: "Calcula el reajuste de tu arriendo"
   validAsOf: 2026-08-03
@@ -51,11 +51,11 @@ articleLead:
     - "El valor de la UF y el IPC cambian; usa los datos vigentes al momento del reajuste."
 ---
 
-Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato.
+En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte.
 
 > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
-En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto.
+> **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso.
 
 Si ya tienes la cláusula en la mano y solo necesitas el número, usa la [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/). Si quieres entender primero por qué la UF cambia todos los meses, complementa con [qué es la UF](/posts/que-es-la-uf/). Para entender qué es el IPC y cómo lo mide el INE, lee [qué es el IPC en Chile](/posts/que-es-el-ipc-chile-como-se-calcula/). Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa [cómo ordenar tus finanzas siendo migrante en Chile](/posts/finanzas-para-migrantes-chile/).
 
@@ -70,37 +70,37 @@ Si necesitas pasar de inmediato a números, usa la [calculadora de reajuste de a
 
 ## Qué determina el reajuste
 
-El contrato de arriendo es el documento que define todo. No existe una norma que obligue a usar UF ni IPC — las partes acuerdan libremente la referencia y la periodicidad. La [Ley 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526) sobre arrendamiento de predios urbanos regula aspectos generales del contrato, pero no impone una fórmula de reajuste específica.
+Para la renta ordinaria de un contrato urbano vigente, revisa lo pactado y las normas aplicables ([Código Civil, art. 1545](https://www.bcn.cl/leychile/navegar?idNorma=172986)). La [Ley 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526) distingue otro supuesto en su artículo 21. En mora, los pagos o devoluciones entre las partes se reajustan según la variación de la UF desde la fecha en que debieron hacerse hasta la fecha efectiva, incluso en arriendos no regidos por esa ley.
 
-Esto tiene una consecuencia práctica importante: el mismo "reajuste por inflación" puede funcionar de maneras muy distintas según cómo quedó redactado el contrato.
+Si además se deben intereses, su base es la suma original más el reajuste por mora (artículo 21, inciso segundo). Esa regla no fija por sí sola una tasa. La calculadora compara rentas ordinarias y no liquida deudas en mora.
 
 ## Arriendo pactado en UF
 
-Cuando el contrato fija el canon en UF, el reajuste ya está incorporado en la estructura del instrumento. No hay un aumento explícito en ninguna fecha — lo que cambia es el equivalente en pesos, porque la UF sube diariamente siguiendo la inflación.
+Cuando el contrato fija el canon en UF, el reajuste ya está incorporado en la estructura del instrumento. No hay un aumento explícito en ninguna fecha — lo que cambia es el equivalente en pesos, porque la UF se reajusta diariamente y puede subir, bajar o mantenerse ([metodología del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)).
 
-Si tu contrato dice "12 UF mensuales", pagas 12 UF cada mes. Lo que varía es cuántos pesos equivalen a esas 12 UF según el valor del día de pago.
+Si tu contrato dice "12 UF mensuales", pagas 12 UF cada mes. Lo que varía es cuántos pesos equivalen a esas 12 UF según el valor de la fecha pactada.
 
-**Ejemplo:**
+**Ejemplo hipotético:**
 
-| Mes                                | Valor UF | Arriendo en pesos |
-| ---------------------------------- | -------- | ----------------- |
-| Enero                              | $38.500  | $462.000          |
-| Julio (inflación 5% en el período) | $40.425  | $485.100          |
-| Diferencia                         |          | **+$23.100**      |
+| Mes                 | Valor UF | Arriendo en pesos |
+| ------------------- | -------- | ----------------- |
+| Enero               | $38.500  | $462.000          |
+| Julio (UF 5% mayor) | $40.425  | $485.100          |
+| Diferencia          |          | **+$23.100**      |
 
-La diferencia no vino de una decisión del arrendador. Vino de que la UF absorbió la inflación del período. El contrato no cambió — solo cambió su equivalente en pesos.
+La diferencia refleja la variación supuesta de la UF. Por el desfase de su cálculo, no equivale necesariamente al IPC de esos mismos meses.
 
-Esto puede parecer justo o no según cada caso, pero es exactamente el mecanismo para el que fue creada la UF: proteger el valor real de las obligaciones de largo plazo frente a la inflación. Cuando firmaste en UF, acordaste ese mecanismo.
+La cantidad de UF del ejemplo sigue siendo 12.
 
-**Qué mirar en el contrato:** qué fecha se usa para tomar el valor de la UF. Algunos contratos especifican el primer día del mes, otros el día del pago efectivo. El valor de la UF no es el mismo todos los días, así que esta diferencia puede impactar el monto final.
+**Qué mirar en el contrato:** qué fecha se usa para tomar el valor de la UF. Algunos contratos especifican el primer día del mes, otros el día del pago efectivo. El valor de la UF puede variar, así que esta diferencia puede impactar el monto final.
 
 ## Arriendo en pesos con cláusula de reajuste por IPC
 
-Aquí el mecanismo es distinto. El canon está fijado en pesos y se mantiene constante hasta que se cumpla la periodicidad de reajuste pactada — generalmente anual. En esa fecha, el monto se actualiza aplicando la variación del IPC del período.
+Aquí el mecanismo es distinto. El canon está fijado en pesos y se mantiene constante hasta que se cumpla la periodicidad de reajuste pactada. En esa fecha, el monto se actualiza aplicando la variación del IPC del período.
 
 La variación del IPC no es fija ni predecible. Depende de cómo evolucionó la inflación durante el período que indica el contrato.
 
-**Ejemplo:**
+**Ejemplo hipotético:**
 
 - Arriendo pactado: $480.000 mensuales
 - Cláusula: reajuste anual por IPC acumulado del año anterior
@@ -116,7 +116,7 @@ El arrendador no puede aplicar este reajuste antes de que se cumpla el período 
 
 Si el contrato fija un monto en pesos sin establecer ningún mecanismo de reajuste, ese monto no cambia durante la vigencia del contrato. El arrendador no puede subir el arriendo unilateralmente mientras el contrato esté vigente.
 
-Cuando vence el contrato y se renueva, las partes pueden acordar un nuevo monto. Si no se renueva formalmente y el arrendatario sigue ocupando el inmueble, la relación continúa bajo las condiciones originales.
+Al renovar, las partes pueden acordar otro monto dentro de los límites legales. Seguir ocupando el inmueble no basta por sí solo para acreditar la renovación. El artículo 1956 del Código Civil contempla, por ejemplo, el pago de renta por un período posterior al término con el consentimiento del arrendador. También puede haber otro acto de ambas partes que revele de manera igualmente inequívoca la intención de seguir. En estos casos la renovación mantiene las condiciones anteriores por un máximo de tres meses para predios urbanos y puede repetirse del mismo modo. Un acuerdo expreso de nueva renta es un supuesto distinto.
 
 Esto protege al arrendatario de aumentos arbitrarios, pero también puede crear tensión al momento de renovar si la inflación acumulada fue alta y el arrendador quiere ajustar.
 
@@ -130,15 +130,15 @@ Esto protege al arrendatario de aumentos arbitrarios, pero también puede crear 
 
 **No revisar el período de IPC que indica el contrato.** "IPC del año anterior" y "IPC de los últimos 12 meses" pueden producir números distintos dependiendo de cuándo se aplica el reajuste.
 
-**Creer que el arrendador puede cambiar la referencia de reajuste sin acuerdo.** Si el contrato dice UF, no puede pasarse a IPC unilateralmente para el período vigente. Eso requiere modificar el contrato con firma de ambas partes.
+**Creer que el arrendador puede cambiar la referencia de reajuste sin acuerdo.** Si el contrato dice UF, no puede pasarse a IPC unilateralmente para el período vigente. Conviene documentar cualquier acuerdo de cambio.
 
 ## Cómo estimar el nuevo monto
 
-Para contratos **en UF:** multiplica las UF pactadas por el valor de la UF del día de pago. El valor oficial lo publica el Banco Central en [si3.bcentral.cl](https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx).
+Para contratos **en UF:** multiplica las UF pactadas por el valor de la UF de la fecha pactada. El valor oficial lo publica el Banco Central en [si3.bcentral.cl](https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx).
 
 Para contratos con reajuste **por IPC:** multiplica el arriendo actual por (1 + variación IPC del período). La variación la publica el INE en [ine.gob.cl](https://www.ine.gob.cl).
 
-Para contratos en **pesos fijos:** el monto no cambia. No hay cálculo que hacer hasta que se negocie una renovación.
+Para contratos en **pesos fijos** sin ajuste pactado, conserva el importe ordinario mientras sigan las mismas condiciones.
 
 La [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/) tiene los tres modos y te permite ingresar los datos específicos de tu contrato para obtener el monto estimado.
 
@@ -148,13 +148,13 @@ La [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/) tiene
 Solo si el contrato lo permite, en la periodicidad y con la referencia que indica. Sin cláusula de reajuste o antes del período pactado, no corresponde.
 
 **¿Cuánto puede subir el arriendo por UF en un año?**
-Depende de cuánto subió la UF en ese período. La UF sigue la inflación, así que en años con inflación alta el aumento en pesos puede ser considerable aunque el monto en UF no cambie.
+Depende de cuánto varió la UF en ese período. La UF sigue la inflación, así que en años con inflación alta el aumento en pesos puede ser considerable aunque el monto en UF no cambie.
 
 **¿Puedo negociar sacar la cláusula de reajuste al renovar?**
-Sí. Al renovar el contrato, las partes pueden acordar cualquier condición distinta a la original. Si ambos están de acuerdo, pueden eliminar el reajuste, cambiar la referencia o fijar un tope.
+Sí. Al renovar el contrato, las partes pueden acordar cambios dentro de los límites legales. Si ambos están de acuerdo, pueden eliminar el reajuste, cambiar la referencia o fijar un tope.
 
 **Si hay disputa sobre el reajuste, ¿a quién acudo?**
-El organismo competente para conflictos de arriendo es el Juzgado de Letras con competencia en arrendamiento. El SERNAC no tiene competencia en arriendos de vivienda. La Corporación de Asistencia Judicial ofrece orientación gratuita.
+Ordena el contrato, los comprobantes y el detalle del cálculo antes de consultar a un profesional del derecho. Esta guía no determina el tribunal ni el procedimiento aplicable a una disputa concreta.
 
 **¿Los locales comerciales tienen las mismas reglas?**
-Los arriendos de locales comerciales se rigen por reglas distintas a los de vivienda. La Ley 18.101 aplica principalmente a predios urbanos destinados a habitación. Para locales comerciales, las condiciones son en general más libremente pactadas entre las partes.
+Los artículos 1 y 2 de la Ley 18.101 atienden a la ubicación del inmueble y a exclusiones específicas, como los estacionamientos de vehículos. El uso comercial por sí solo no excluye a un local urbano. Revisa el destino, las excepciones y la cláusula aplicable.

@@ -1,0 +1,7 @@
+cut_off_date: '2026-12-13'
+query_anchor: ¿Qué mide el IPC en Chile?
+regulatory_sensitivity: high
+requires_calculation: true
+slug: que-es-el-ipc-chile-como-se-calcula
+target_audience: Hogares en Chile con pagos reajustables
+ymyl: true

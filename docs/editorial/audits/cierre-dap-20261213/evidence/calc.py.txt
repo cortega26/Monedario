@@ -1,0 +1,13 @@
+from decimal import Decimal as D, getcontext
+getcontext().prec=40
+f=D(180)/365
+p=1+D('.08')*f
+u=1+D('.02')*f
+b=p/u-1
+print("equilibrio",b,"simple",p-1,"efectiva",D('1.08')**f-1)
+for g in [D('-.03'),0,b-D('.000001'),b,b+D('.000001'),D('.04')*f,D('.08')*f]:
+ y=u*(1+g)
+ print("variacion",g,"pesos",round(p*1000000),"UF",round(y*1000000),"real pesos",p/(1+g)-1,"real UF",y/(1+g)-1)
+ assert (y>p)==(g>b) or abs(y-p)<D('1E-34')
+for t in [D('19.99'),D(20),D('20.01')]:
+ print("umbral art 57, otros requisitos supuestos",t,t<=20)

@@ -95,6 +95,32 @@ Node 22.24.0 y pnpm 11.7.0. Una prueba omitida por suite. Se ejecutó pnpm run c
 
 La aprobación de integración, la confirmación de Pages y la verificación canónica posterior son hitos separados. No usar el resultado de un workflow para marcar un despliegue exitoso. Ante fallo, detener solo la rama afectada y aplicar el rollback indicado en su PR y ADR.
 
+## Ciclo individual del 13 de diciembre · #888
+
+Base #886 f8cb602c44f4514552494db8cbb8d6ce6c44a004. Mantener #872, #886 y este Draft bloqueados. No hay autorización editorial de integración. La rama de producción incorpora la continuidad operativa por #887, fcbcf6d18268ab1f3bddad63a6c6833c2baaf676, Docs CI 49131328148, Push on main 49131501477, Pages 4a56ecee-c229-4fb2-8b3a-4271df2b4a72 y muestra HTTP satisfactoria en Pages y dominio principal. Sigue abierta #277.
+
+Registro de modificaciones materiales del 13 de diciembre. El campo updatedDate identifica la edición del candidato. La revisión anterior del 3 de agosto, las observaciones fechadas del snapshot y la aprobación humana pendiente son independientes.
+
+- Depósitos. Separar interés simple y efectivo para evitar una comparación de factores incompatibles y acotar plazo y tributación según CMF, SII y LIR 57.
+- APV. Distinguir la fracción bonificable de la pérdida total y detallar retiros según DL 3500 arts. 20 L y O y LIR 42 bis y 43.
+- Arriendo. Separar reajuste ordinario, mora y renovación para evitar generalizaciones según Ley 18101 art. 21 y Código Civil arts. 1545 y 1956.
+- IPC. Distinguir ventanas con comparaciones discriminantes y pesos ficticios según INE base 2023 tabla 4 y apartado 8.1.4.
+- UF. Evitar que se tome una consulta histórica por el importe de hoy según BCCh y serie diaria SII.
+
+| Artículo | Producto | MathAudit | Observaciones abiertas | Matriz y resultado |
+| --- | --- | --- | --- | --- |
+| DAP | 525abc8694d3b298bcd83c1616a6800214d1879c | CONDITIONAL | C-DAP-D3, C-DAP-D4, N-D1, N-D2, N-D3, N-D4, N-D5, M-D1, C-DAP-A1 | [Matriz](../../artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-0917-cierre/02-dossier.md) · [Dictamen](../../docs/editorial/audits/cierre-dap-20261213/03-report.md) |
+| APV | 1c2e5f0178f866e535f7c7e9d92f78ae25fdcb83 | FAIL | M-D1, M-D3, C-APV-D1, C-APV-D2, MA-D1, MA-D2, MA-D3, MA-D4, MA-D5, MA-D6, MA-D7, MA-D8 | [Matriz](../../artifacts/editorial/que-es-el-apv/20261213-0917-cierre/02-dossier.md) · [Dictamen](../../docs/editorial/audits/cierre-apv-20261213/03-report.md) |
+| ARR | f2ba3361af5fa6a64214c3ef34a056f467eeab6c | FAIL | MA-D1, C-ARR-D4, C-ARR-D5, C-ARR-D1, MA-D2, MA-D5, M-D1, MA-D3, MA-D4 | [Matriz](../../artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/02-dossier.md) · [Dictamen](../../docs/editorial/audits/cierre-arr-20261213/03-report.md) |
+| IPC | c10c6445fb2e0cec9a415211d530904778556a7a | FAIL | C-IPC-D1, C-IPC-D2, C-IPC-D3, M-D1, C-IPC-A1, M-D3, M-D4, M-D5, M-D6, M-D7, M-D8, M-D9 | [Matriz](../../artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/02-dossier.md) · [Dictamen](../../docs/editorial/audits/cierre-ipc-20261213/03-report.md) |
+| UF | a6f37c1f20c7293a5bbd7b3ec1581c2fb4108e89 | FAIL | C-UF-D1, C-UF-D2, C-UF-D3, C-UF-A1, M-D2, M-D3, M-D4, M-D5, M-D6, M-A1 | [Matriz](../../artifacts/editorial/que-es-la-uf/20261213-0917-cierre/02-dossier.md) · [Dictamen](../../docs/editorial/audits/cierre-uf-20261213/03-report.md) |
+
+Los informes 05 se conservan con su veredicto original. Una divergencia de presentación, fecha o metodología del auditor requiere comprobación específica. En APV, la función mr del cálculo independiente toma el extremo inferior inclusivo. El art. 43 usa el extremo superior inclusivo («no sobrepase las 70 unidades tributarias mensuales, 13,5%»). La tasa a la derecha del umbral y el ahorro al descontar el último peso son preguntas diferentes. Conservar la discrepancia para revisión independiente.
+
+Pruebas por producto con Node 22 y pnpm, Vitest 2355 correctas y una omitida, build, RSS, 54 rutas, guard editorial y Chromium a 375 y 1366 px. Un intento de arriendo chocó con un servidor de desarrollo en el puerto 4398. La repetición con URLCHECK_PORT=48458 pasó. Los hashes de dist identifican builds locales. Para los cuatro primeros quedaron extractos, sin archivo completo de dist. Las copias de APV conservan ocho espacios finales dobles de Markdown entre borrador y LLMS para no alterar los hashes. No equivalen a comprobaciones de producción.
+
+Ante fuentes o superficies pendientes no remitir a Compliance ni pedir firma. Preservar dictámenes de #886. Antes del siguiente ciclo, completar evidencias por defecto, congelar las superficies en el SHA que se vaya a integrar y contrastar los extremos del motor. Si persisten bloqueos tras el segundo ciclo adicional, efectuar análisis de causa raíz antes de otra sesión. Reversión por retirada del candidato dependiente.
+
 ## Integraciones verificadas desde 355d332b
 
 - #871 bd8cea7a8c0adda1d114b4e06c294548a7e9028f. Push 49035665114 y Pages 1c9f44f4 correctos. Portada 200 con Link y catálogo disponible. CI 49031112336 consumió caché. Accesibilidad 197 s y URLs 127 s frente a 900 s cada uno. Incluso añadiendo los 67 s del productor queda margen estimado. Reejecutar todo si cambia el intento. El digest rechaza pruebas corruptas o de otra ejecución. Deuda pendiente de evaluar builds deterministas para eliminar la restitución de CACHE en sw.js, generatedAt del JSON e ID del gradiente UF y sus referencias. Exigir dos builds idénticos antes de retirarla.

@@ -1,0 +1,44 @@
+TRIAGE REPORT — deposito-a-plazo-uf-vs-pesos — 2026-12-13
+Artifact folder: artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261212-2010-revision/
+Compliance status (06-compliance.md): Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): # deposito-a-plazo-uf-vs-pesos · BLOQUEADO
+BUCKET A — Human-only: verificación reservada de TODO:SOURCE, vigencia y firmas. No solicitar firma.
+BUCKET B — Fresh-session re-audit required: MathAudit y Compliance posteriores a remediación, incluidos DAP-D1, DAP-D2, DAP-D3, DAP-D4, DAP-D5, DAP-A1. FAIL.
+BUCKET C — Resolvable this session: conservar dictámenes, trazabilidad de fuentes y evidencia técnica.
+Action this session: registrar solo C y ejecutar gates, sin cambiar contenido ni resolver A o B.
+
+TRIAGE REPORT — que-es-el-apv — 2026-12-13
+Artifact folder: artifacts/editorial/que-es-el-apv/20261212-2010-revision/
+Compliance status (06-compliance.md): Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): # que-es-el-apv · BLOQUEADO
+BUCKET A — Human-only: verificación reservada de TODO:SOURCE, vigencia y firmas. No solicitar firma.
+BUCKET B — Fresh-session re-audit required: MathAudit y Compliance posteriores a remediación, incluidos APV-D1, APV-D2, APV-D3, APV-D4, APV-A1. CONDITIONAL.
+BUCKET C — Resolvable this session: conservar dictámenes, trazabilidad de fuentes y evidencia técnica.
+Action this session: registrar solo C y ejecutar gates, sin cambiar contenido ni resolver A o B.
+
+TRIAGE REPORT — que-es-el-ipc-chile-como-se-calcula — 2026-12-13
+Artifact folder: artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261212-2009-vigencia/
+Compliance status (06-compliance.md): Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): # que-es-el-ipc-chile-como-se-calcula · BLOQUEADO
+BUCKET A — Human-only: verificación reservada de TODO:SOURCE, vigencia y firmas. No solicitar firma.
+BUCKET B — Fresh-session re-audit required: MathAudit y Compliance posteriores a remediación, incluidos IPC-D1, IPC-D2, IPC-D3, IPC-A1. CONDITIONAL.
+BUCKET C — Resolvable this session: conservar dictámenes, trazabilidad de fuentes y evidencia técnica.
+Action this session: registrar solo C y ejecutar gates, sin cambiar contenido ni resolver A o B.
+
+TRIAGE REPORT — que-es-la-uf — 2026-12-13
+Artifact folder: artifacts/editorial/que-es-la-uf/20261212-2009-vigencia/
+Compliance status (06-compliance.md): Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): # que-es-la-uf · BLOQUEADO
+BUCKET A — Human-only: verificación reservada de TODO:SOURCE, vigencia y firmas. No solicitar firma.
+BUCKET B — Fresh-session re-audit required: MathAudit y Compliance posteriores a remediación, incluidos UF-D1, UF-D2, UF-D3, UF-A1. CONDITIONAL.
+BUCKET C — Resolvable this session: conservar dictámenes, trazabilidad de fuentes y evidencia técnica.
+Action this session: registrar solo C y ejecutar gates, sin cambiar contenido ni resolver A o B.
+
+TRIAGE REPORT — reajuste-arriendo-uf-ipc-chile — 2026-12-13
+Artifact folder: artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261212-2010-revision/
+Compliance status (06-compliance.md): Status: BLOCKED — DEFECTS FOUND
+Publish packet status (07-publish-packet.md): # reajuste-arriendo-uf-ipc-chile · BLOQUEADO
+BUCKET A — Human-only: verificación reservada de TODO:SOURCE, vigencia y firmas. No solicitar firma.
+BUCKET B — Fresh-session re-audit required: MathAudit y Compliance posteriores a remediación, incluidos ARR-D1, ARR-D2, ARR-D3, ARR-D4, ARR-D5, ARR-A1. CONDITIONAL.
+BUCKET C — Resolvable this session: conservar dictámenes, trazabilidad de fuentes y evidencia técnica.
+Action this session: registrar solo C y ejecutar gates, sin cambiar contenido ni resolver A o B.

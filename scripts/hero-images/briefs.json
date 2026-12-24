@@ -1142,14 +1142,14 @@
         "El APV garantiza crecimiento"
       ],
       "alt": "",
-      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-29",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; visual brief synthesis by prompt-pipeline. This is visual source alignment, not YMYL compliance."
+        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. La persona compara dos alternativas de ahorro sin que la imagen recomiende un régimen."
       }
     },
     {
@@ -1169,15 +1169,15 @@
         "El índice siempre aumenta"
       ],
       "alt": "",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "sourceContentHash": "a79781f88954f09ceba9f3958235b1f70a89a2c30bc695035f8d1168148c30a7",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Cotejo del 2026-12-23 entre la guía con el ancla de la tabla del INE corregida, el brief y la imagen vista a 600 px. La canasta sigue ilustrando los grupos de consumo."
       }
     },
     {
@@ -1227,14 +1227,14 @@
         "Una firma o sello aparenta validación oficial"
       ],
       "alt": "",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; initial generated candidate rejected for seal/signature and coin-stack ambiguity; scene revised by agent/source-review. Not YMYL compliance. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato y las hojas sucesivas siguen ilustrando un reajuste por períodos."
       }
     },
     {
@@ -1254,15 +1254,15 @@
         "El arrendador puede reajustar cuando quiera"
       ],
       "alt": "",
-      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged."
+        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato, las llaves y el calendario siguen ilustrando la cláusula de reajuste."
       }
     },
     {
@@ -1424,15 +1424,15 @@
         "No gift-box, reward or bonus pictogram; only meal and transit allowance cues."
       ],
       "alt": "",
-      "sourceContentHash": "071e5d03e2ffc7d6fbdfdd4fbb1cd5e2629982cf4851c3bb5149328e55980c32",
+      "sourceContentHash": "0a39a0caa29b1ed0a421e612f0f37d97b63629914d2dd928aa7460da094455a7",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-12-12",
-        "reviewedBy": "agent/Codex-GPT-6",
-        "method": "Revisión adicional O-1 a O-3 sin cambios en la escena de liquidación y asignaciones. Relectura completa del artículo, brief y escena tras la revisión de cumplimiento (atribución legal del art. 41, fuentes específicas, excepciones AFC/CAI, bono de asistencia, regímenes especiales del IUSC y retiro APV B). La liquidación con asignaciones sigue alineada; no cambia el eje visual. La revisión visual anterior de Codex GPT-6 sigue vigente; se actualiza el fingerprint sin regenerar la imagen. Alineación visual, no auditoría YMYL ni firma de publicación."
+        "reviewedAt": "2026-12-23",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-23 entre la guía con la frase sobre la retención por retiro de APV corregida, el brief y la imagen. La ilustración sigue representando la composición del sueldo."
       }
     },
     {

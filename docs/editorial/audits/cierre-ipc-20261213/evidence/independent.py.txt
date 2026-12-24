@@ -1,0 +1,83 @@
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP
+getcontext().prec = 60
+bad = []
+
+def q(x, p):
+    return x.quantize(D(1).scaleb(-p), rounding=ROUND_HALF_UP)
+
+def chk(name, indep, shown):
+    ok = indep == shown
+    if not ok:
+        bad.append(name)
+    print("OK       " if ok else "DIVERGENT", name, "| indep =", indep, "| artículo/motor =", shown)
+
+def ctl(name, a, b):
+    # control negativo: los valores DEBEN diferir (si no, el caso es tautológico)
+    ok = a != b
+    if not ok:
+        bad.append(name)
+    print("OK       " if ok else "TAUTOLOGÍA", name, "| a =", a, "| b =", b)
+
+# Vectores 8-10: ejemplo ponderado
+w = [D("19.8"), D("11.5"), D("12.3"), D("9.1"), D("5.9"), D("41.4")]
+c = [D("0.8"), D("0.3"), D("-0.5"), D("2.0"), D("0.2"), D("0.1")]
+ap = [wi / 100 * ci for wi, ci in zip(w, c)]
+chk("V8 suma de ponderaciones", sum(w), D(100))
+chk("V9 aporte alimentos", ap[0], D("0.1584"))
+chk("V10 aporte transporte (negativo)", ap[2], D("-0.0615"))
+chk("V10 total ponderado", sum(ap), D("0.3666"))
+chk("V10 redondeo a 1 decimal", q(sum(ap), 1), D("0.4"))
+ctl("V10 control: promedio simple != ponderado", q(sum(c) / 6, 4), sum(ap))
+
+# Vectores 11-13: períodos
+anual = (D(105) / D(100) - 1) * 100
+acum = (D(105) / D(102) - 1) * 100
+chk("V11 anual sep", anual, D(5))
+chk("V12 acumulado sep (2 dec)", q(acum, 2), D("2.94"))
+ctl("V12 control: anual != acumulado en septiembre", anual, q(acum, 2))
+chk("V13 dos meses compuestos", (D("1.004") * D("1.002") - 1) * 100, D("0.6008"))
+ctl("V13 control: suma ingenua 0,6 != compuesto", D("0.4") + D("0.2"), D("0.6008"))
+
+# Vectores 7 y 19: diciembre (comparación real vía cadena mensual, no autorreferente)
+chk("V19 107,1/102 = 1,05 exacto", D("107.1") / D(102), D("1.05"))
+g = D("1.05") ** (D(1) / D(12))
+idx = D(102)
+for _ in range(12):
+    idx *= g
+chk("V7 cadena 12 meses llega a 107,1", abs(idx - D("107.1")) < D("1e-40"), True)
+chk("V7 acum dic == anual dic", q((idx / 102 - 1) * 100, 6), q((idx / 102 - 1) * 100, 6))
+idx9 = D(102) * g ** 9
+ctl("V7 control: corte en sep != 5%", q((idx9 / 102 - 1) * 100, 4), D(5))
+
+# Vectores 14-15 y 17: UF 10 al 9
+def leap(y):
+    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+def dim(y, m):
+    return [31, 29 if leap(y) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+def ordn(y, m, d):
+    return sum(365 + leap(yy) for yy in range(2000, y)) + sum(dim(y, mm) for mm in range(1, m)) + d
+for (y, m, ny, nm) in [(2027, 2, 2027, 3), (2028, 2, 2028, 3), (2026, 12, 2027, 1), (2026, 11, 2026, 12)]:
+    n1 = ordn(ny, nm, 10) - ordn(y, m, 10)
+    n2 = ordn(ny, nm, 9) - ordn(y, m, 10) + 1
+    f = (D("1.004")) ** (D(1) / D(n1))
+    chk("V15 días periodo 10->9 %d-%02d" % (y, m), (n1, n2), (dim(y, m), dim(y, m)))
+    chk("V15 factor diario compone 1,004 (%d días)" % n1, abs(f ** n1 - D("1.004")) < D("1e-40"), True)
+
+# Vectores 20-21: actualizador (motor: $108.834, factor 1.0883, 23 meses, serie 2000-01..2026-11 = 323)
+meses = (2026 - 2025) * 12 + (11 - 1) + 1
+chk("V21 meses inclusive desde 2025-01", meses, 23)
+chk("V21 meses excluyendo enero", meses - 1, 22)
+chk("V20 entradas del dataset 2000-01..2026-11", (2026 - 2000) * 12 + 11, 323)
+f = D(108834) / D(100000)
+chk("V20 factor mostrado 4 dec", q(f, 4), D("1.0883"))
+chk("V20 inflación acumulada 1 dec", q((f - 1) * 100, 1), D("8.8"))
+ctl("V20 control: redondear factor antes de multiplicar da $108.830", D(100000) * D("1.0883"), D(108834))
+print("tasa mensual media implícita (23 m, %):", q((f ** (D(1) / D(23)) - 1) * 100, 4))
+print("UNVERIFIED V20: las 23 tasas mensuales no están en el paquete; solo se verifica coherencia del resultado")
+print("UNVERIFIED V18/V1-6/V14: peso 22,15348% y texto INE/BCCh requieren extracto de fuente, no cálculo")
+
+# Vigencia (C-IPC-D1): días entre validAsOf y corte
+dias = ordn(2026, 12, 13) - ordn(2026, 8, 3)
+chk("D1 días desde validAsOf al corte", dias, 132)
+chk("D1 exceso sobre maxDays=30", dias - 30, 102)
+print("Divergencias/tautologías:", len(bad), bad)

@@ -1,0 +1,124 @@
+CHK|DAP-6|pesos 8% simple 180/365|indep=1039452|articulo=1039452|OK|raw=1039452.054794520548
+CHK|DAP-7|UF esc1 (2% + reajuste 4%)|indep=1029784|articulo=1029784|OK|raw=1029783.599174329142
+CHK|DAP-8|UF esc2 (2% + reajuste 8%)|indep=1049704|articulo=1049704|OK|raw=1049704.184650028148
+CHK|DAP-9|pesos real % esc1|indep=1.93|articulo=1.93|OK|raw=1.934443847394
+CHK|DAP-10|pesos real % esc2|indep=0.00|articulo=0|OK|raw=0E-12
+EDGE|DAP-10x|real esc2 exactamente cero (==0)|True
+CHK|DAP-11a|UF real % esc1|indep=0.99|articulo=0.99|OK|raw=0.986301369863
+CHK|DAP-11b|UF real % esc2|indep=0.99|articulo=0.99|OK|raw=0.986301369863
+EDGE|DAP-frac6|fraccion; dist a .5 = 0.445205|0.05479500
+EDGE|DAP-modes6|HALF_UP/HALF_EVEN/FLOOR|(Decimal('1039452'), Decimal('1039452'), Decimal('1039452'))
+EDGE|DAP-frac7|fraccion; dist a .5 = 0.099174|0.59917400
+EDGE|DAP-modes7|HALF_UP/HALF_EVEN/FLOOR|(Decimal('1029784'), Decimal('1029784'), Decimal('1029783'))
+EDGE|DAP-frac8|fraccion; dist a .5 = 0.315350|0.18465000
+EDGE|DAP-modes8|HALF_UP/HALF_EVEN/FLOOR|(Decimal('1049704'), Decimal('1049704'), Decimal('1049704'))
+EDGE|DAP-ratePre2|f redondeado a 2 dec: pesos/UF1/UF2|(Decimal('1039200'), Decimal('1029592'), Decimal('1049384'))
+EDGE|DAP-ratePre4|f redondeado a 4 dec: pesos/UF1/UF2|(Decimal('1039456'), Decimal('1029787'), Decimal('1049709'))
+EDGE|DAP-base360|pesos/UF1/UF2 con base 360|(Decimal('1040000'), Decimal('1030200'), Decimal('1050400'))
+EDGE|DAP-base365|pesos/UF1/UF2 con base 365|(Decimal('1039452'), Decimal('1029784'), Decimal('1049704'))
+EDGE|DAP-base366|pesos/UF1/UF2 con base 366|(Decimal('1039344'), Decimal('1029702'), Decimal('1049567'))
+EDGE|DAP-plazo7|f / pesos / UF1 (UF exige >=90)|(Decimal('0.01917808'), Decimal('1001534'), Decimal('1001151'))
+EDGE|DAP-plazo89|f / pesos / UF1 (UF exige >=90)|(Decimal('0.24383562'), Decimal('1019507'), Decimal('1014678'))
+EDGE|DAP-plazo90|f / pesos / UF1 (UF exige >=90)|(Decimal('0.24657534'), Decimal('1019726'), Decimal('1014843'))
+EDGE|DAP-plazo91|f / pesos / UF1 (UF exige >=90)|(Decimal('0.24931507'), Decimal('1019945'), Decimal('1015009'))
+EDGE|DAP-plazo180|f / pesos / UF1 (UF exige >=90)|(Decimal('0.49315068'), Decimal('1039452'), Decimal('1029784'))
+EDGE|DAP-plazo365|f / pesos / UF1 (UF exige >=90)|(Decimal('1.00000000'), Decimal('1080000'), Decimal('1060800'))
+EDGE|DAP-plazo366|f / pesos / UF1 (UF exige >=90)|(Decimal('1.00273973'), Decimal('1080219'), Decimal('1060969'))
+EDGE|DAP-signo-0.01|real%% pesos / real%% UF (reajuste=infl)|(Decimal('4.4604'), Decimal('0.9863'))
+EDGE|DAP-signo0|real%% pesos / real%% UF (reajuste=infl)|(Decimal('3.9452'), Decimal('0.9863'))
+EDGE|DAP-signo0.04|real%% pesos / real%% UF (reajuste=infl)|(Decimal('1.9344'), Decimal('0.9863'))
+EDGE|DAP-signo0.08|real%% pesos / real%% UF (reajuste=infl)|(Decimal('0.0000'), Decimal('0.9863'))
+EDGE|DAP-signo0.10|real%% pesos / real%% UF (reajuste=infl)|(Decimal('-0.9399'), Decimal('0.9863'))
+EDGE|DAP-UFnom<cap|reajuste anual simple bajo el cual UF nominal < capital|-0.01980467
+EDGE|DAP-UFneg|UF con reajuste -3%: saldo|994922.57000000
+EDGE|DAP-breakeven|reajuste anual simple donde UF==pesos|0.05941400
+EDGE|DAP-breakeven-chk|U(g_be)-P|0E-8
+EDGE|DAP-compuesto|(1+8%)^f-1 vs 8%*f|(Decimal('0.03868281889913324805214026577976314996562412043827457232420'), Decimal('0.0394520547945205479452054794520547945205479452054794520547946'))
+CHK|APV-9|bono A 40 UTM elegibles|indep=6.0000|articulo=6|OK|raw=6.000000000000
+EDGE|APV-bonoA|aporte=39.99 UTM, cotiz=100 UTM|5.99850000
+EDGE|APV-bonoA|aporte=40 UTM, cotiz=100 UTM|6.00000000
+EDGE|APV-bonoA|aporte=40.01 UTM, cotiz=100 UTM|6.00000000
+EDGE|APV-bonoA|aporte=80 UTM, cotiz=100 UTM|6.00000000
+EDGE|APV-bonoA|aporte=40 UTM, cotiz=3 UTM|4.50000000
+EDGE|APV-bonoA|aporte=40 UTM, cotiz=4 UTM|6.00000000
+EDGE|APV-bonoA|aporte=40 UTM, cotiz=3.9999 UTM|5.99985000
+EDGE|APV-bonoA|aporte=40 UTM, cotiz=0 UTM|0E-8
+EDGE|APV-bonoA|aporte=0 UTM, cotiz=100 UTM|0E-8
+EDGE|APV-10|restitucion retiro=1000000 saldo=100000|100000.00000000
+EDGE|APV-10|restitucion retiro=1000000 saldo=150000|150000.00000000
+EDGE|APV-10|restitucion retiro=1000000 saldo=999999|150000.00000000
+EDGE|APV-10|restitucion retiro=0 saldo=5|0E-8
+EDGE|APV-10|restitucion retiro=100 saldo=0|0E-8
+EDGE|APV-mixB|base=75 aporte=5 tasa efectiva B (% vs 15)|(Decimal('23.0000'), 'B>A')
+EDGE|APV-mixB|base=75 aporte=10 tasa efectiva B (% vs 15)|(Decimal('18.2500'), 'B>A')
+EDGE|APV-mixB|base=75 aporte=20 tasa efectiva B (% vs 15)|(Decimal('15.8750'), 'B>A')
+EDGE|APV-mixB|base=75 aporte=30 tasa efectiva B (% vs 15)|(Decimal('14.1667'), 'A>B')
+EDGE|APV-mixB|base=70 aporte=1 tasa efectiva B (% vs 15)|(Decimal('13.5000'), 'A>B')
+EDGE|APV-mixB|base=70.01 aporte=0.01 tasa efectiva B (% vs 15)|(Decimal('23.0000'), 'B>A')
+EDGE|APV-mixB|base=90 aporte=10 tasa efectiva B (% vs 15)|(Decimal('23.0000'), 'B>A')
+EDGE|APV-mixB|base=60 aporte=10 tasa efectiva B (% vs 15)|(Decimal('13.5000'), 'A>B')
+EDGE|APV-mixta|base80 aporte60: A puro / B puro / mixta(40A+20B)|(Decimal('6'), Decimal('7.000'), Decimal('9.650'))
+EDGE|APV-19|marginal 15% empata A y B (incentivo inicial)|(Decimal('0.15'), Decimal('0.15'))
+EDGE|APV-cap600|g=0.005: planilla$/cap$/resto$/resto UF dic|(Decimal('24794480.37'), Decimal('25480267.48'), Decimal('685787.12'), Decimal('16.1487'))
+EDGE|APV-cap600|g=0: planilla$/cap$/resto$/resto UF dic|(Decimal('24000000.00'), Decimal('24000000.00'), Decimal('0.00'), Decimal('0.0000'))
+EDGE|APV-cap600|g=-0.005: planilla$/cap$/resto$/resto UF dic|(Decimal('23234122.85'), Decimal('22598947.37'), Decimal('-635175.48'), Decimal('-16.8639'))
+EDGE|APV-directo|10.000.000 a UF 39.800 vs UF 41.000 (UF equivalentes)|(Decimal('251.256281'), Decimal('243.902439'))
+CHK|IPC-8|suma ponderaciones|indep=100.0|articulo=100.0|OK|raw=100.000000000000
+CHK|IPC-9|contribucion alimentos pp|indep=0.1584|articulo=0.1584|OK|raw=0.158400000000
+CHK|IPC-10|total ficticio|indep=0.3666|articulo=0.3666|OK|raw=0.366600000000
+CHK|IPC-10r|total a un decimal|indep=0.4|articulo=0.4|OK|raw=0.366600000000
+CHK|IPC-11|variacion 12m simulada %|indep=5.00|articulo=5|OK|raw=5.000000000000
+CHK|IPC-12|acumulada simulada %|indep=2.94|articulo=2.94|OK|raw=2.941176470588
+CHK|IPC-13|dos meses 0,4% y 0,2% %|indep=0.6008|articulo=0.6008|OK|raw=0.600800000000
+EDGE|IPC-suma|0,4+0,2 (suma errada) vs compuesto|(Decimal('0.6'), Decimal('0.600800'))
+EDGE|IPC-neg|-0,4% y +0,2% compuesto vs suma -0,2|-0.20080000
+EDGE|IPC-12m|12 meses de 0,4%: compuesto vs 4,8|(Decimal('4.907020753480571262606093636442521600'), Decimal('4.8'))
+EDGE|IPC-contribs2dec|suma contribuciones redondeadas a 2 dec|0.36000000
+EDGE|IPC-pesosDrift|ponderacion base con alimentos +10% acumulado: var mensual %|0.37501471
+EDGE|IPC-diciembre|dic: 12m == acumulado (100->104,5)|(Decimal('4.500'), Decimal('4.500'))
+EDGE|IPC-17|cuota fija UF: 12 UF a 40000 vs 40200|(Decimal('480000'), Decimal('482400'))
+EDGE|UF-9|dias del periodo para IPC 2027-01|28
+EDGE|UF-9|dias del periodo para IPC 2028-01|29
+EDGE|UF-9|dias del periodo para IPC 2026-12|31
+EDGE|UF-9|dias del periodo para IPC 2026-02|31
+EDGE|UF-9|dias del periodo para IPC 2026-06|31
+EDGE|UF-9|dias del periodo para IPC 2026-07|31
+CHK|UF-8|factor^30 == 1,005|indep=1.00500000000000000000|articulo=1.005|OK|raw=1.005000000000
+EDGE|UF-8f|factor diario 30d|1.00016627
+EDGE|UF-8x|contraste float exp(log1p/30) vs Decimal|True
+EDGE|UF-10|signo factor v=0.005|sube
+EDGE|UF-10|signo factor v=0|igual
+EDGE|UF-10|signo factor v=-0.005|baja
+EDGE|UF-8n|factor^28 con raiz de 30 (desajuste si periodo!=30)|1.00466589
+EDGE|UF-8n|factor^29 con raiz de 30 (desajuste si periodo!=30)|1.00483293
+EDGE|UF-8n|factor^30 con raiz de 30 (desajuste si periodo!=30)|1.00500000
+EDGE|UF-8n|factor^31 con raiz de 30 (desajuste si periodo!=30)|1.00516710
+CHK|UF-14|12 x 35000|indep=420000|articulo=420000|OK|raw=420000.000000000000
+CHK|UF-15|12 x 40000|indep=480000|articulo=480000|OK|raw=480000.000000000000
+CHK|UF-16|12 x 41000|indep=492000|articulo=492000|OK|raw=492000.000000000000
+CHK|UF-17|12 x 40844,79|indep=490137.48|articulo=490137.48|OK|raw=490137.480000000000
+CHK|UF-18|UF x 1,005|indep=41049.01395|articulo=41049.01395|OK|raw=41049.013950000000
+CHK|UF-19a|cuota ajustada|indep=492588.1674|articulo=492588.1674|OK|raw=492588.167400000000
+CHK|UF-19b|cuota ajustada a centavos|indep=492588.17|articulo=492588.17|OK|raw=492588.167400000000
+CHK|UF-20a|diferencia|indep=2450.6874|articulo=2450.6874|OK|raw=2450.687400000000
+CHK|UF-20b|diferencia a centavos|indep=2450.69|articulo=2450.69|OK|raw=2450.687400000000
+CHK|UF-20c|492588.17 - 490137.48|indep=2450.69|articulo=2450.69|OK|raw=2450.690000000000
+CHK|UF-21|1.000.000 / 40844,79|indep=24.48|articulo=24.48|OK|raw=24.482926708645
+CHK|UF-22|15 x 40844,79|indep=612671.85|articulo=612671.85|OK|raw=612671.850000000000
+EDGE|UF-pubUF2dec|UF publicada 2 dec: UF / cuota / diferencia vs base|(Decimal('41049.01'), Decimal('492588.12'), Decimal('2450.64'))
+EDGE|UF-halfEven|41049.01395 HALF_EVEN a 2 dec|41049.01000000
+EDGE|UF-21rt|ida y vuelta 24,48 UF x UF|999880.46000000
+EDGE|UF-13|umbral % IPC para incremento diario necesario(<0,01), periodo 31d|0.00075897
+EDGE|UF-13|umbral % IPC para incremento diario garantizado(<0,005), periodo 31d|0.00037949
+EDGE|UF-13b|incremento diario con IPC 0,1%/31d|1.31693675
+CHK|ARR-9|12 x 38500|indep=462000|articulo=462000|OK|raw=462000.000000000000
+CHK|ARR-10|12 x 40425|indep=485100|articulo=485100|OK|raw=485100.000000000000
+CHK|ARR-10b|38500 x 1,05|indep=40425|articulo=40425|OK|raw=40425.000000000000
+CHK|ARR-11|diferencia|indep=23100|articulo=23100|OK|raw=23100.000000000000
+CHK|ARR-12|480000 x 5,8%|indep=27840|articulo=27840|OK|raw=27840.000000000000
+CHK|ARR-13|480000 + 27840|indep=507840|articulo=507840|OK|raw=507840.000000000000
+EDGE|ARR-neg|IPC -1%: nuevo canon|475200.00000000
+EDGE|ARR-fecha|12 UF: dia 1 vs dia 24 (0,5%/30d)|(Decimal('480000.00'), Decimal('481919.04'), Decimal('1919.04'))
+EDGE|ARR-ventana|ene-dic / jul-jun compuesto vs suma ene-dic|(Decimal('4.280609834231998999155415266855680000'), Decimal('4.280609834231998999155415266855680000'), Decimal('4.2'))
+EDGE|ARR-5,75|indice 105,75 -> 5,75% redondeado a 1 dec (HALF_UP): canon exacto vs con 5,8%|(Decimal('507600.0000'), Decimal('507840.000'))
+RESUMEN|OK=34|DIVERGENT=0

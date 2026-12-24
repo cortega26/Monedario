@@ -1,0 +1,49 @@
+== Ejemplos del articulo (vectores 14-22) ==
+OK        v14 12x35000 | indep = 420000 | suministrado = 420000
+OK        v15 12x40000 | indep = 480000 | suministrado = 480000
+OK        v16 12x41000 | indep = 492000 | suministrado = 492000
+OK        v17 12xUF 3-ago | indep = 490137.48 | suministrado = 490137.48
+OK        v18 UF ajustada exacta | indep = 41049.01395 | suministrado = 41049.01395
+OK        v19 cuota exacta | indep = 492588.16740 | suministrado = 492588.1674
+OK        v19 cuota redondeada final | indep = 492588.17 | suministrado = 492588.17
+OK        v20 diferencia exacta | indep = 2450.68740 | suministrado = 2450.6874
+OK        v20 diferencia tabla (redondeo final) | indep = 2450.69 | suministrado = 2450.69
+INFO trampa (redondear UF antes): 492588.12 dif 2450.64 -> distinto de 2450.69
+OK        v21 1.000.000/UF | indep = 24.48 | suministrado = 24.48
+INFO v21 sin redondear: 24.48292670864509280130954278
+OK        v22 15 UF | indep = 612671.85 | suministrado = 612671.85
+== Conversor / motor (vectores 23-27) ==
+OK        v24 12 UF al 13-dic (peso) | indep = 498408 | suministrado = 498408
+INFO 12xUF13dic sin redondear: 498407.88
+OK        v25 variacion % (1 decimal) | indep = 1.7 | suministrado = 1.7
+INFO variacion sin redondear: 1.687363308759819795866253700 | base final: 1.659
+INFO motor imprime '+1.7%' con punto decimal; el sitio usa coma en es-CL (revisar formato)
+OK        tool tabla 1 UF | indep = 41534 | suministrado = 41534
+OK        tool tabla 10 UF | indep = 415340 | suministrado = 415340
+OK        tool tabla 50 UF | indep = 2076700 | suministrado = 2076700
+OK        tool tabla 80 UF | indep = 3322719 | suministrado = 3322719
+OK        tool tabla 100 UF | indep = 4153399 | suministrado = 4153399
+OK        tool tabla 500 UF | indep = 20766995 | suministrado = 20766995
+OK        tool tabla 600 UF | indep = 24920394 | suministrado = 24920394
+OK        tool tabla 1000 UF | indep = 41533990 | suministrado = 41533990
+OK        tool tabla 2000 UF | indep = 83067980 | suministrado = 83067980
+INFO 50 UF exacto: 2076699.50 half-up 2076700 half-even 2076700
+OK        tool 'paso a paso' 1000xUF ref | indep = 39773620.00 | suministrado = 39773620
+INFO ejemplo de la herramienta usa UF 39773.62 distinta de la UF de hoy 41533.99 | brecha %: 4.426
+== Factor diario y periodos (vectores 8-10) ==
+factor 30d: 1.000166265204228477063643141 | f^30: 1.005000000000000000000000005
+OK        v8 f^30 ~ 1,005 (tol 1e-20) | indep = True | suministrado = True
+OK        v8 vs float math.pow | indep = True | suministrado = True
+OK        v10 IPC 0% -> factor 1 | indep = True | suministrado = True
+OK        v10 IPC -0,3% -> factor < 1 | indep = True | suministrado = True
+OK        v10 IPC +0,5% -> factor > 1 | indep = True | suministrado = True
+INFO v13 UF 4-ago == UF 3-ago exige factor 1 (IPC junio 0%); no verificable sin serie SII
+INFO periodo 10-feb-2027..9-mar-2027 = 28 dias; factor 0,5%: 1.000178142348001006069331140
+INFO periodo 10-feb-2028..9-mar-2028 = 29 dias; factor 0,5%: 1.000171998980164518547050749
+INFO periodo 10-jul-2026..9-ago-2026 = 31 dias; factor 0,5%: 1.000160901379078493459504763
+INFO el ejemplo 'enero 0,5%' abarca 28 dias en 2027, no 30; el articulo condiciona '30 dias' como hipotesis
+== Vigencia (v11, C-UF-D2) ==
+OK        dias 2026-08-03 -> 2026-12-13 | indep = 132 | suministrado = 132
+INFO dias desde computedAt 2026-05-06: 221 | maxDays 30
+INFO validAsOf/fecha de corte del articulo 2026-08-03 vs corte brief 2026-12-13: desfase 132 dias
+divergencias aritmeticas: 0

@@ -283,9 +283,9 @@ const calculatorNextStepItems = [
       <ul>
         <li>
           <strong>Contrato en UF:</strong> El arriendo se convierte a pesos al
-          valor de la UF del día de pago. No hay "reajuste" propiamente tal: el
-          monto en UF es fijo, pero su equivalencia en pesos sube con la
-          inflación automáticamente cada mes.
+          valor de la UF de la fecha pactada. No hay "reajuste" propiamente tal:
+          el monto en UF es fijo, y su equivalencia en pesos puede subir, bajar
+          o mantenerse.
         </li>
         <li>
           <strong>Contrato con reajuste anual por IPC:</strong> El arriendo en
@@ -624,7 +624,7 @@ const calculatorNextStepItems = [
       const note = document.createElement("p");
       note.className = "mt-3 text-xs text-muted";
       note.textContent =
-        "El reajuste por IPC aplica sobre el monto en pesos pactado. Solo puede hacerse en la fecha de renovación anual indicada en el contrato.";
+        "El reajuste por IPC aplica sobre el monto en pesos pactado. Se aplica en la fecha y con la periodicidad que indique el contrato.";
 
       const ipcContainer = document.getElementById("resultado-contenido");
       ipcContainer?.replaceChildren(

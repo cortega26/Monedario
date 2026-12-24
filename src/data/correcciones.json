@@ -1,6 +1,237 @@
 {
   "corrections": [
     {
+      "id": "calculadora-apv-montos-y-limites",
+      "date": "2026-12-23",
+      "title": "Montos y límites en la calculadora APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "Un monto escrito como 1.500.000 se calculaba como 1,5 pesos.",
+        "La estrategia mixta podía sugerir aportes sobre el límite conjunto de 600 UF anuales.",
+        "Una respuesta presentaba las 600 UF como tope solo del Régimen B.",
+        "Decía que al retirar en el Régimen A se devolvía la bonificación recibida."
+      ],
+      "fixed": [
+        "Los montos aceptan separador de miles.",
+        "El reparto mixto no se muestra cuando supera el límite conjunto.",
+        "Las 600 UF se presentan como límite conjunto de A y B.",
+        "Se devuelve el 15% del monto retirado, o el saldo de bonificaciones si es menor."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01 https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30",
+      "affected": "Personas que simularon su APV.",
+      "prevention": "Probar las calculadoras con los formatos de monto que ellas mismas sugieren y revisar los textos repetidos."
+    },
+    {
+      "id": "calculadora-arriendo-uf-y-periodicidad",
+      "date": "2026-12-23",
+      "title": "UF y periodicidad en la calculadora de arriendo",
+      "pages": [
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Calculadora de reajuste de arriendo"
+        }
+      ],
+      "wrong": [
+        "Decía que el arriendo en UF subía automáticamente cada mes, que se usaba la UF del día de pago y que el reajuste por IPC solo procedía en la renovación anual."
+      ],
+      "fixed": [
+        "Se usa la UF de la fecha pactada, el monto en pesos puede subir, bajar o mantenerse y el IPC se aplica con la periodicidad del contrato."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "affected": "Arrendatarios y arrendadores que usaron la calculadora.",
+      "prevention": "Revisar las calculadoras enlazadas al corregir un artículo."
+    },
+    {
+      "id": "sueldo-imponible-retiro-apv-retencion",
+      "date": "2026-12-23",
+      "title": "Retención del 15% al retirar APV",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba el 15% como el impuesto por retirar APV del Régimen B."
+      ],
+      "fixed": [
+        "El 15% es una retención a cuenta; el impuesto final puede ser distinto."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31",
+      "affected": "Personas que evaluaban retirar su APV.",
+      "prevention": "Distinguir retención de impuesto final."
+    },
+    {
+      "id": "que-es-la-uf-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre Unidad de Fomento",
+      "pages": [
+        {
+          "href": "/posts/que-es-la-uf/",
+          "label": "Unidad de Fomento"
+        }
+      ],
+      "wrong": [
+        "Podían confundirse conversiones de fechas distintas y ejemplos con observaciones reales."
+      ],
+      "fixed": [
+        "Se identifican la fecha de la serie, los supuestos de conversión y el valor que corresponde a cada operación."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "SII https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y BCCh https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Faltaba explicar la diferencia entre períodos y el alcance del ejemplo de canasta."
+      ],
+      "fixed": [
+        "Se documentan los índices de referencia y la composición de las variaciones de períodos diferentes."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "No se diferenciaban todos los supuestos de renovación, intereses y cambio de renta."
+      ],
+      "fixed": [
+        "Se precisa el tratamiento de la mora y la renovación según contrato y conducta de las partes."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 art. 21 https://www.bcn.cl/leychile/navegar?idNorma=29526 y Código Civil https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-apv-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre APV en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        },
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "El límite de cotizaciones podía interpretarse como exclusión total. Faltaban excepciones del retiro y distinción entre valorizaciones."
+      ],
+      "fixed": [
+        "Se distingue la parte bonificable, la rebaja por vía de aporte y la tributación de retiros según requisitos.",
+        "La calculadora explicita el supuesto de elegibilidad y el uso de valores de referencia."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500 arts. 20 L y 20 O https://www.bcn.cl/leychile/navegar?idNorma=7147 y LIR 42 bis https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-precision-20261212",
+      "date": "2026-12-23",
+      "title": "Precisamos cuándo cambia el arriendo y cómo se trata la mora",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "Se asumía que la UF siempre sube, que el IPC se aplica cada año y que los locales comerciales quedan fuera del régimen urbano. Se presumía renovación por mera ocupación."
+      ],
+      "fixed": [
+        "La conversión depende de la fecha pactada y el IPC del período acordado. La mora tiene una regla específica. El uso comercial no basta para excluir un inmueble urbano y seguir ocupándolo no prueba por sí solo renovación."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 (https://www.bcn.cl/leychile/navegar?idNorma=29526); Código Civil (https://www.bcn.cl/leychile/navegar?idNorma=172986); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)",
+      "prevention": "Separar renta ordinaria, mora, renovación y exclusiones legales."
+    },
+    {
+      "id": "que-es-el-apv-precision-20261212",
+      "date": "2026-12-23",
+      "title": "Distinguimos los topes del APV según la vía de aporte",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        }
+      ],
+      "wrong": [
+        "El resumen trataba 50 UF como límite mensual común y los equivalentes en pesos podían confundirse con los topes legales."
+      ],
+      "fixed": [
+        "Las 50 UF limitan la rebaja mensual por planilla. El límite conjunto anual es 600 UF. La bonificación del A depende del ahorro elegible, las cotizaciones y la UTM de cierre."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500, arts. 20 L y O (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); LIR, arts. 42 bis y 43 (https://www.bcn.cl/leychile/navegar?idNorma=6368); SII Circular 51 p. 16 (https://www.sii.cl/documentos/circulares/2008/circu51.pdf#page=16); SII Guía Renta pp. 30–31 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30); SP (https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9929.html)",
+      "prevention": "Distinguir aporte, descuento, reliquidación y fecha de valorización."
+    },
+    {
+      "id": "que-es-la-uf-periodos-reajuste",
+      "date": "2026-12-23",
+      "title": "Precisamos los períodos y ejemplos de Unidad de Fomento",
+      "pages": [
+        {
+          "href": "/posts/que-es-la-uf/",
+          "label": "Unidad de Fomento"
+        }
+      ],
+      "wrong": [
+        "Se asumían alzas diarias y una fecha de conversión universal. Se presentaban $35.000 como dato histórico y se extrapolaba un solo reajuste al año."
+      ],
+      "fixed": [
+        "Se aclaran los tres sentidos del reajuste, la fecha aplicable y los supuestos. Se conserva la referencia histórica del 3 de agosto, sin extrapolación anual. Se retiran generalizaciones sobre contratos, multas y salarios."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "SII, UF 2026 https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-periodos-reajuste",
+      "date": "2026-12-23",
+      "title": "Precisamos los períodos y ejemplos de IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Se confundían el acumulado del año y la variación a doce meses. Se sugería sumar tasas y se presentaban ponderaciones sin aclarar su origen. Se generalizaban reajustes de sueldos y pensiones."
+      ],
+      "fixed": [
+        "Se distinguen los meses base, se calculan las variaciones con índices y se identifican los pesos ficticios. Se retiran cifras de cobertura, reglas salariales y generalizaciones previsionales sin respaldo."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE, metodología 2023, §8.1.4 https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=90 y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+    },
+    {
       "id": "fondo-emergencia-chile-intereses-dap-20261214",
       "date": "2026-12-23",
       "title": "Cuándo declarar los intereses de un depósito a plazo",

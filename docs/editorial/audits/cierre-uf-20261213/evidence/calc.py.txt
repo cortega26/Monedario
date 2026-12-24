@@ -1,0 +1,9 @@
+from decimal import Decimal as D
+a,b=D('40844.79'),D('41533.99')
+for v in (a,b,D(40000),D(41000)):
+    print(v,12*v,round(12*v))
+print(round((b/a-1)*100,1),round(1000000/a,2),15*a)
+c=a*D('1.005')
+print(c,round(12*c,2),round(12*(c-a),2))
+for days in (28,29,30,31):
+    print(days,D('1.005')**(D(1)/days),D('.995')**(D(1)/days))

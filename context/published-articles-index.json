@@ -684,7 +684,7 @@
       "sourcePath": "src/data/blog/que-es-el-apv.mdx",
       "heroImage": "/images/hero/que-es-el-apv.avif",
       "summary": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obl...",
-      "updatedDate": "2026-03-12T19:09:00Z"
+      "updatedDate": "2026-12-13T16:03:11Z"
     },
     {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
@@ -700,8 +700,8 @@
       ],
       "sourcePath": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
       "heroImage": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
-      "summary": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? Inf...",
-      "updatedDate": "2026-08-03T00:00:00Z"
+      "summary": "Respuesta rápida. El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: ....",
+      "updatedDate": "2026-12-13T16:08:28Z"
     },
     {
       "slug": "que-es-la-cuenta-2-afp",
@@ -721,7 +721,7 @@
     },
     {
       "slug": "que-es-la-uf",
-      "title": "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+      "title": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
       "category": "general",
       "cluster": "uf-costo-de-vida",
       "tags": [
@@ -733,8 +733,8 @@
       ],
       "sourcePath": "src/data/blog/que-es-la-uf.md",
       "heroImage": "/images/hero/que-es-la-uf.avif",
-      "summary": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajuste...",
-      "updatedDate": "2026-08-03T00:00:00Z"
+      "summary": "Respuesta rápida. La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. . Referencia de esta guía al 3 de agosto de 2026. Si quieres ver...",
+      "updatedDate": "2026-12-13T16:09:56Z"
     },
     {
       "slug": "reajuste-arriendo-uf-ipc-chile",
@@ -750,8 +750,8 @@
       ],
       "sourcePath": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
       "heroImage": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
-      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. Información vigente al 2026 08 03. Ante cambios norma...",
-      "updatedDate": "2026-08-03T00:00:00Z"
+      "summary": "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte. Información vigente al 2026 08 03. Ante cambios normativos...",
+      "updatedDate": "2026-12-13T16:06:03Z"
     },
     {
       "slug": "reforma-previsional-2025-que-cambia-y-como-te-afecta",

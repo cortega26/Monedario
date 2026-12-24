@@ -1,0 +1,10 @@
+40 UTM, cotizaciones 0 0.00
+40 UTM, cotizaciones 3 4.50
+40 UTM, cotizaciones 4 6
+40 UTM, cotizaciones 5 6
+70 0.135
+71 0.230
+saldo UF 120 retiro ejemplo diferencial 10%, general y excepción 14.0 10
+A elegible 330000.00
+B si base 1350000 mensual constante sin otras rentas 87999.99999999999999999999989
+Habitat, Fonasa, indefinido 1095255.0000 911922 4497 0 53965

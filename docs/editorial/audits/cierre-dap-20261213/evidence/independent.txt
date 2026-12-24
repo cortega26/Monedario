@@ -1,0 +1,35 @@
+V6 pesos 180d                      independiente=1039452 publicado=1039452 OK
+V7 UF esc1 (4%)                    independiente=1029784 publicado=1029784 OK
+V8 UF esc2 (8%)                    independiente=1049704 publicado=1049704 OK
+V9 pesos real esc1 %               independiente=1.93 publicado=1.93 OK
+V10 pesos real esc2 %              independiente=0.00 publicado=0.00 OK
+V11 UF real esc1 %                 independiente=0.99 publicado=0.99 OK
+V11b UF real esc2 %                independiente=0.99 publicado=0.99 OK
+V12 equilibrio % (lead/ancla)      independiente=2.93 publicado=2.93 OK
+  equilibrio exacto %: 2.9300054 | formula errada 0,06*f %: 2.96 (difiere de 2,93)
+V13 simple 180d % (4 dec)          independiente=3.9452 publicado=3.9452 OK
+V13b efectiva 180d % (4 dec)       independiente=3.8683 publicado=3.8683 OK
+Coherencia esc1: dUF<umbral => pesos gana independiente=True publicado=True OK
+Coherencia esc2: dUF>umbral => UF gana independiente=True publicado=True OK
+Empate exacto: UF con dUF=umbral   independiente=1039452.054795 publicado=1039452.054795 OK
+V19 interes bruto motor            independiente=39452 publicado=39452 OK
+V19b rentabilidad periodo % (3 dec) independiente=3.945 publicado=3.945 OK
+Calc FAQ 5M 5% 180d interes        independiente=123288 publicado=123288 OK
+Calc FAQ 5M 5% 180d monto          independiente=5123288 publicado=5123288 OK
+Calc paso 5M 6% 90d interes        independiente=73973 publicado=73973 OK
+Calc paso 5M 6% 90d monto          independiente=5073973 publicado=5073973 OK
+Fechas: 2026-08-03 a 2026-12-13 dias independiente=132 publicado=132 OK
+Exceso sobre maxDays=30            independiente=102 publicado=102 OK
+--- casos borde (sin valor publicado; el coordinador compara con el motor) ---
+pesos=UF 8%/8% umbral: 0
+pesos 2% < UF 8% umbral % (negativo): -2.8466
+plazo 365 umbral % (0,06/1,02): 5.8824
+plazo 0 umbral: 0 | plazo 1 dia %: 0.016437
+tasa 0 en ambos umbral: 0
+empate half: 365*50%*1/365 = 0.500000000000000000000000000000000000000000000000000000000000 half-up 1 half-even 0
+redondeo anticipado (tasas a 2 dec) pesos: 1039500 vs 1039452
+compuesto vs simple en pesos 1M 8% 180d: 1038683 1039452 dif 769
+base 366 en vez de 365 (pesos): 1039344 | base 360: 1040000
+sensibilidad umbral base 360 %: 2.9703
+math.isclose factor pesos 1,03945205479: True
+DISCREPANCIAS: ninguna

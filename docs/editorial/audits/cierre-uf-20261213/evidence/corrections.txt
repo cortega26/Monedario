@@ -1,0 +1,42 @@
+[
+  {
+    "id": "que-es-la-uf-alcance-20261213",
+    "date": "2026-12-13",
+    "title": "Precisiones sobre Unidad de Fomento",
+    "pages": [
+      {
+        "href": "/posts/que-es-la-uf/",
+        "label": "Unidad de Fomento"
+      }
+    ],
+    "wrong": [
+      "Podían confundirse conversiones de fechas distintas y ejemplos con observaciones reales."
+    ],
+    "fixed": [
+      "Se identifican la fecha de la serie, los supuestos de conversión y el valor que corresponde a cada operación."
+    ],
+    "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+    "sources": "SII https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y BCCh https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+    "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+  },
+  {
+    "id": "que-es-la-uf-periodos-reajuste",
+    "date": "2026-12-12",
+    "title": "Precisamos los períodos y ejemplos de Unidad de Fomento",
+    "pages": [
+      {
+        "href": "/posts/que-es-la-uf/",
+        "label": "Unidad de Fomento"
+      }
+    ],
+    "wrong": [
+      "Se asumían alzas diarias y una fecha de conversión universal. Se presentaban $35.000 como dato histórico y se extrapolaba un solo reajuste al año."
+    ],
+    "fixed": [
+      "Se aclaran los tres sentidos del reajuste, la fecha aplicable y los supuestos. Se conserva la referencia histórica del 3 de agosto, sin extrapolación anual. Se retiran generalizaciones sobre contratos, multas y salarios."
+    ],
+    "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+    "sources": "SII, UF 2026 https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+    "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+  }
+]

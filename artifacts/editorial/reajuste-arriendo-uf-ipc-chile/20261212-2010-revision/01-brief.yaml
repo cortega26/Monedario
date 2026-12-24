@@ -1,0 +1,7 @@
+cut_off_date: '2026-12-12'
+query_anchor: Reajuste del arriendo en UF o IPC
+regulatory_sensitivity: high
+requires_calculation: true
+slug: reajuste-arriendo-uf-ipc-chile
+target_audience: Personas que arriendan inmuebles urbanos.
+ymyl: true

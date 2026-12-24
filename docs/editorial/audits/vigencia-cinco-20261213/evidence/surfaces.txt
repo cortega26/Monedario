@@ -1,0 +1,5 @@
+deposito-a-plazo-uf-vs-pesos [] ['/calculadoras/deposito-a-plazo/'] ['BlogPosting', 'BreadcrumbList']
+que-es-el-apv [] ['/calculadoras/apv/', '/calculadoras/simulador-jubilacion/'] ['BlogPosting', 'BreadcrumbList']
+que-es-el-ipc-chile-como-se-calcula [] ['/calculadoras/actualizador-inflacion/'] ['BlogPosting', 'BreadcrumbList']
+que-es-la-uf [] ['/calculadoras/conversor-uf/', '/calculadoras/conversor-utm/', '/calculadoras/reajuste-arriendo/'] ['BlogPosting', 'BreadcrumbList']
+reajuste-arriendo-uf-ipc-chile [] ['/calculadoras/reajuste-arriendo/'] ['BlogPosting', 'BreadcrumbList']

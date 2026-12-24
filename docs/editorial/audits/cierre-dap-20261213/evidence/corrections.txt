@@ -1,0 +1,48 @@
+[
+  {
+    "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
+    "date": "2026-12-13",
+    "title": "Precisiones sobre Depósito a plazo en UF o pesos",
+    "pages": [
+      {
+        "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "label": "Depósito a plazo en UF o pesos"
+      },
+      {
+        "href": "/calculadoras/deposito-a-plazo/",
+        "label": "Calculadora de depósito a plazo"
+      }
+    ],
+    "wrong": [
+      "La tabla no distinguía el mínimo de pago del plazo de contratación. Faltaba el punto de equilibrio y la diferencia entre tasa simple y efectiva.",
+      "La calculadora mostraba una tasa simple anualizada como efectiva y describía el saldo bruto como neto."
+    ],
+    "fixed": [
+      "A igual horizonte se comparan factores brutos. Se precisa el mínimo para el pago, el umbral de la UF, la liquidez contractual y la exención condicionada del artículo 57.",
+      "La calculadora identifica la tasa anual simple sobre 365 días y el saldo antes de impuestos. No cambian la fórmula ni los montos."
+    ],
+    "affected": "Ahorrantes que comparan plazos y rentabilidad.",
+    "sources": "LIR art. 57 https://www.bcn.cl/leychile/navegar?idNorma=6368 y SII https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+    "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+  },
+  {
+    "id": "deposito-a-plazo-uf-vs-pesos-precision-20261212",
+    "date": "2026-12-12",
+    "title": "Corregimos los retornos a 180 días y el alcance del plazo mínimo",
+    "pages": [
+      {
+        "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "label": "Depósito a plazo en UF o pesos"
+      }
+    ],
+    "wrong": [
+      "Se redondeaban tasas antes de calcular los saldos y se indicaba pérdida real cuando el rendimiento igualaba la inflación. Se generalizaba el mínimo de 90 días."
+    ],
+    "fixed": [
+      "Con tasa simple de 8% y la misma inflación prorrateada, el retorno real bruto es cero. Los 90 días corresponden a UF o IVP."
+    ],
+    "affected": "Ahorrantes que comparan plazos y rentabilidad.",
+    "sources": "CMF (https://www.cmfchile.cl/educa/621/w3-article-27170.html); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf); SII (https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm)",
+    "prevention": "Verificar unidad, base temporal y redondear solo al final."
+  }
+]

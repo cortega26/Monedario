@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "conversor-uf",
+    "inputs": {
+      "uf-input": 12,
+      "fecha-historica": "2026-08-03"
+    },
+    "values": [
+      [
+        "uf-input",
+        "12"
+      ],
+      [
+        "pesos-input",
+        "498408"
+      ],
+      [
+        "fecha-historica",
+        "2026-08-03"
+      ]
+    ],
+    "results": [
+      "$498.408\n\n12,00 UF = $498.408 al 2026-12-13",
+      "UF el 03/08/2026: $40.844,79\n\nHoy (2026-12-13): $41.533,99\n\nVariación acumulada desde esa fecha: +1.7%"
+    ]
+  }
+]

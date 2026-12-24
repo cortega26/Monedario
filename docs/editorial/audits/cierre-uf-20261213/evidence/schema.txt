@@ -1,0 +1,74 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://monedario.cl/posts/que-es-la-uf/",
+    "headline": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
+    "description": "Qué es la Unidad de Fomento (UF), cómo se calcula, cómo varía y cómo impacta tu arriendo, dividendo y deudas en Chile.",
+    "url": "https://monedario.cl/posts/que-es-la-uf/",
+    "image": "https://monedario.cl/images/editorial/que-es-la-uf/c584eefd59f79ac45eaa571f71a4b5a4dd7244ece92267407cbb5c042d6d93d8.jpg",
+    "timeRequired": "PT7M",
+    "datePublished": "2026-02-24T12:00:00.000Z",
+    "dateModified": "2026-12-13T16:09:56.000Z",
+    "inLanguage": "es-CL",
+    "author": {
+      "@id": "https://monedario.cl/autor/",
+      "@type": "Organization",
+      "name": "Equipo Monedario",
+      "url": "https://monedario.cl/autor/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://monedario.cl/#organization",
+      "name": "Monedario",
+      "url": "https://monedario.cl",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monedario.cl/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://monedario.cl/posts/que-es-la-uf/"
+    },
+    "citation": [
+      "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+      "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
+    ],
+    "isBasedOn": [
+      "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+      "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
+    ],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "#article"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://monedario.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "UF, inflación y costo de vida",
+        "item": "https://monedario.cl/guias/uf-costo-de-vida/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Que es la uf",
+        "item": "https://monedario.cl/posts/que-es-la-uf/"
+      }
+    ]
+  }
+]
