@@ -17,11 +17,15 @@ import CalculatorField from "@/components/calculator/CalculatorField.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
 import { simulateCreditCardCost } from "@/application/use-cases/SimulateCreditCardCost";
+import {
+  TMC_CERTIFICATE,
+  TMC_TEXT,
+} from "@/domain/credit/maxConventionalRates";
 import { formatCLP } from "@/utils/formatCLP";
 const fmtClp = formatCLP;
 const exampleResult = simulateCreditCardCost({
   debt: 500_000,
-  monthlyRatePercent: 3.49,
+  monthlyRatePercent: 3,
   minimumPaymentPercent: 5,
 });
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -93,12 +97,12 @@ const calculatorNextStepItems = [
           id="tasa"
           format="decimal"
           label="Tasa de interés mensual (%)"
-          placeholder="Ej: 3.5"
+          placeholder="Ej: 3"
           min="0"
           max="10"
           step="0.01"
-          value="3.49"
-          hint="La TMC (tasa máxima convencional) vigente para tarjetas suele estar ~3.49% mensual. Revisa tu contrato para el valor exacto."
+          value="3"
+          hint={`Revisa la tasa en tu estado de cuenta. Desde el ${TMC_TEXT.effectiveFrom}, el máximo legal (TMC) hasta 50 UF es ${TMC_TEXT.small}.`}
         />
 
         <CalculatorField
@@ -165,7 +169,7 @@ const calculatorNextStepItems = [
             </div>
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: deuda de $500.000 al 3,49% mensual pagando el mínimo
+            Ejemplo: deuda de $500.000 al 3% mensual pagando el mínimo
             (intereses más 5% del saldo). Ingresa tus datos para ver tu
             resultado.
           </p>
@@ -180,14 +184,16 @@ const calculatorNextStepItems = [
         El pago mínimo cubre los intereses del mes y solo una pequeña parte de
         la deuda. Como se calcula sobre lo que debes, baja junto con el saldo:
         cada mes abonas menos y la deuda se alarga por años. Una deuda de{" "}
-        {fmtClp(500_000)} al 3,49% mensual termina costando{" "}
+        {fmtClp(500_000)} al 3% mensual termina costando{" "}
         {fmtClp(exampleResult.baseline.totalPaid)}.
       </p>
       <ul>
         <li>
           <strong>Tasa máxima convencional (TMC):</strong> Es el máximo legal
-          que puede cobrar una tarjeta. Para créditos de consumo hasta 200 UF es
-          de aproximadamente 3.49% mensual (equivalente a más de 50% anual).
+          que puede cobrar una tarjeta y depende del monto. Desde el{" "}
+          {TMC_TEXT.effectiveFrom} es de {TMC_TEXT.small} hasta 50 UF y de{" "}
+          {TMC_TEXT.medium} sobre 50 y hasta 200 UF. La CMF la actualiza cada
+          mes.
         </li>
         <li>
           <strong>Interés sobre saldo:</strong> Los intereses se calculan sobre
@@ -247,9 +253,9 @@ const calculatorNextStepItems = [
           date: "2026-12",
         },
         {
-          name: "CMF Chile — Tasa máxima convencional tarjetas",
-          url: "https://www.cmfchile.cl/portal/principal/623/w4-channel.html",
-          date: "2026-03",
+          name: `CMF — Certificado ${TMC_CERTIFICATE.number}, tasa máxima convencional`,
+          url: TMC_CERTIFICATE.url,
+          date: "2026-12",
         },
         {
           name: "SERNAC — Derechos en productos financieros",

@@ -158,6 +158,7 @@ export const LEGAL_CITATION_REGISTRY = [
  * Format: { idNorma, label } — label is for human reference only.
  */
 export const KNOWN_IDS_WITHOUT_LAW_PAGES = [
+  { idNorma: "1041744", label: "Decreto 43/2012 (Economía) — Reglamento de información de créditos de consumo" },
   { idNorma: "6369", label: "DL 825 — Ley sobre Impuesto a las Ventas y Servicios" },
   { idNorma: "6374", label: "DL 830 — Código Tributario" },
   { idNorma: "7054", label: "DL 3.063 — Ley de Rentas Municipales" },

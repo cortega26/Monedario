@@ -1,4 +1,8 @@
 ---
+import {
+  TMC_CERTIFICATE,
+  TMC_TEXT,
+} from "@/domain/credit/maxConventionalRates";
 import { serializeJsonLd } from "@/utils/serializeJsonLd";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -82,20 +86,15 @@ const items = [
     impacto:
       "Mide la inflación mensual y explica por qué cambian precios, reajustes y valor de la UF.",
   },
-  ...(parameters.tmc !== undefined
-    ? [
-        {
-          codigo: "TMC",
-          nombre: "Tasa Máxima Convencional",
-          valor: parameters.tmc,
-          unidad: "%",
-          fecha: resolveEconomicIndicatorDate(parameters, "tmc"),
-          periodoMensual: true,
-          impacto:
-            "Marca topes legales de interés para ciertos créditos y sirve de referencia en deuda.",
-        },
-      ]
-    : []),
+  {
+    codigo: "TMC",
+    nombre: "Tasa Máxima Convencional (pesos, hasta 50 UF, 90 días o más)",
+    valor: TMC_CERTIFICATE.tiers[0].annualPercent,
+    unidad: "% anual",
+    fecha: TMC_CERTIFICATE.effectiveFrom,
+    periodoMensual: false,
+    impacto: `Es el máximo legal de interés. Baja con el monto: ${TMC_TEXT.medium} sobre 50 y hasta 200 UF, y ${TMC_TEXT.large} hasta 5.000 UF.`,
+  },
 ];
 
 const sourceLabel =

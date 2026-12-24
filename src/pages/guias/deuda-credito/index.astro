@@ -1,4 +1,5 @@
 ---
+import { TMC_TEXT } from "@/domain/credit/maxConventionalRates";
 import { serializeJsonLd } from "@/utils/serializeJsonLd";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -122,20 +123,13 @@ const contextualIndicators = [
     date: fmtFecha(resolveEconomicIndicatorDate(parameters, "uf")),
     why: "Importa en dividendos y deudas reajustables. Si sube, tu cuota en pesos puede subir.",
   },
-  ...(parameters.tmc !== undefined
-    ? [
-        {
-          code: "TMC",
-          title: "Tasa Máxima Convencional",
-          value: `${parameters.tmc.toLocaleString("es-CL", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })}%`,
-          date: fmtFecha(resolveEconomicIndicatorDate(parameters, "tmc")),
-          why: "Es un tope legal de interés para ciertos créditos y sirve para detectar costos fuera de rango.",
-        },
-      ]
-    : []),
+  {
+    code: "TMC",
+    title: "Tasa Máxima Convencional (hasta 50 UF)",
+    value: TMC_TEXT.small,
+    date: `vigente desde el ${TMC_TEXT.effectiveFrom}`,
+    why: `Es el máximo legal de interés para créditos en pesos a 90 días o más. Baja con el monto: ${TMC_TEXT.medium} sobre 50 y hasta 200 UF, y ${TMC_TEXT.large} hasta 5.000 UF.`,
+  },
 ];
 ---
 

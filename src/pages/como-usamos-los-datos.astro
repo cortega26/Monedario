@@ -112,10 +112,10 @@ const webPageSchema = {
         La UF, el dólar observado y la UTM se publican solo desde el Banco
         Central de Chile, y el IPC desde el INE. Solo el IPC tiene un respaldo:{" "}
         <strong class="text-foreground">mindicador.cl</strong>, un agregador
-        público independiente que no es un organismo oficial (y la única fuente
-        de la TMC). Si el Banco Central falla, no se recurre a otra fuente: se
-        mantiene el último valor publicado de origen Banco Central o no se
-        publica.
+        público independiente que no es un organismo oficial. La TMC la copiamos
+        a mano del certificado mensual de la CMF. Si el Banco Central falla, no
+        se recurre a otra fuente: se mantiene el último valor publicado de
+        origen Banco Central o no se publica.
       </p>
 
       <div class="max-w-2xl space-y-6">
@@ -221,8 +221,9 @@ const webPageSchema = {
             <strong class="text-foreground">
               TMC (Tasa Máxima Convencional):
             </strong>{" "}
-            la obtenemos solo desde mindicador.cl, sin respaldo oficial
-            automatizado; si falta, el sitio usa un valor de referencia interno.
+            la copiamos a mano del certificado que la CMF publica cada mes en el
+            Diario Oficial, e indicamos desde cuándo rige. Entre la publicación
+            y nuestra actualización puede mostrarse la del mes anterior.
             <br />
             <strong class="text-foreground">
               UTA (Unidad Tributaria Anual):
@@ -258,7 +259,7 @@ const webPageSchema = {
             consulta directamente esas fuentes oficiales. Solo para el IPC
             recurre a mindicador.cl como respaldo; para la UF, el dólar y la UTM
             no usa respaldo externo (mantiene el último valor de origen BCCh o
-            no publica). mindicador.cl es además la única fuente de la TMC.
+            no publica).
           </li>
           <li>
             <strong class="text-foreground">Validación:</strong> si la UF, la
@@ -380,7 +381,7 @@ const webPageSchema = {
           </li>
           <li>
             <strong class="text-foreground">
-              mindicador.cl (respaldo del IPC y TMC).
+              mindicador.cl (respaldo del IPC).
             </strong>{" "}
             No encontramos condiciones de uso publicadas y el sitio no estuvo
             accesible durante la revisión, por lo que no afirmamos ninguna
