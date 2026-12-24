@@ -81,7 +81,7 @@ describe("simulateCreditPrepayment", () => {
         effect: "reducir-plazo",
         alternativeAnnualReturnPercent: Number.NaN,
       })
-    ).toThrow(/alternativeAnnualReturnPercent/i);
+    ).toThrow(/rentabilidad alternativa/i);
   });
 
   it("rejects invalid monthly credit rates instead of producing unstable comparisons", () => {
@@ -96,7 +96,7 @@ describe("simulateCreditPrepayment", () => {
         effect: "reducir-plazo",
         alternativeAnnualReturnPercent: 5,
       })
-    ).toThrow(/monthlyRatePercent/i);
+    ).toThrow(/tasa de interés mensual/i);
   });
 
   it("rejects absurd remainingMonths instead of looping near-forever", () => {
@@ -111,16 +111,16 @@ describe("simulateCreditPrepayment", () => {
     };
     expect(() =>
       simulateCreditPrepayment({ ...base, remainingMonths: 1e12 })
-    ).toThrow(/remainingMonths/);
+    ).toThrow(/meses restantes/);
     expect(() =>
       simulateCreditPrepayment({ ...base, remainingMonths: 601 })
-    ).toThrow(/remainingMonths/);
+    ).toThrow(/meses restantes/);
     expect(() =>
       simulateCreditPrepayment({ ...base, remainingMonths: 600 })
     ).not.toThrow();
   });
 
-  it("fails early when the with-prepayment payment cannot amortize", () => {
+  it("rejects an absurd monthly rate", () => {
     expect(() =>
       simulateCreditPrepayment({
         currentBalance: 10000000,
@@ -132,7 +132,103 @@ describe("simulateCreditPrepayment", () => {
         effect: "reducir-cuota",
         alternativeAnnualReturnPercent: 5,
       })
-    ).toThrow(/no alcanza a amortizar/);
+    ).toThrow(/tasa de interés mensual/i);
+  });
+
+  describe("prepagar o invertir (PRE-01)", () => {
+    const annuity = (principal: number, rate: number, months: number) =>
+      (principal * rate) / (1 - Math.pow(1 + rate, -months));
+    const audited = {
+      currentBalance: 10_000_000,
+      monthlyPayment: annuity(10_000_000, 0.01, 36),
+      monthlyRatePercent: 1,
+      remainingMonths: 36,
+      prepaymentAmount: 1_000_000,
+      prepaymentCost: 0,
+      effect: "reducir-cuota",
+      alternativeAnnualReturnPercent: 10,
+    } as const;
+
+    it("recomienda prepagar un crédito al 12,68 % frente a una inversión al 10 %", () => {
+      const result = simulateCreditPrepayment(audited);
+      expect(Math.round(result.futureInvestmentValue)).toBe(1_331_000);
+      // Fórmula cerrada: anualidad de la baja de cuota, invertida al 10 %.
+      const r = Math.pow(1.1, 1 / 12) - 1;
+      const saved = annuity(1_000_000, 0.01, 36);
+      expect(result.futurePrepaymentValue).toBeCloseTo(
+        (saved * (Math.pow(1 + r, 36) - 1)) / r,
+        2
+      );
+      expect(result.mathematicallyBetterToPrepay).toBe(true);
+    });
+
+    it("sin comisión, la recomendación depende solo de qué tasa es mayor", () => {
+      for (const effect of ["reducir-cuota", "reducir-plazo"] as const) {
+        for (const monthlyRatePercent of [0.3, 0.6, 0.9, 1.5, 3]) {
+          for (const remainingMonths of [6, 36, 120, 240]) {
+            for (const share of [0.05, 0.2, 0.7]) {
+              for (const alternative of [3, 5, 7, 10]) {
+                const rate = monthlyRatePercent / 100;
+                const result = simulateCreditPrepayment({
+                  ...audited,
+                  monthlyPayment: annuity(10_000_000, rate, remainingMonths),
+                  monthlyRatePercent,
+                  remainingMonths,
+                  prepaymentAmount: 10_000_000 * share,
+                  effect,
+                  alternativeAnnualReturnPercent: alternative,
+                });
+                expect(
+                  result.mathematicallyBetterToPrepay,
+                  `${effect} ${monthlyRatePercent}% ${remainingMonths}m ${share} vs ${alternative}%`
+                ).toBe(result.annualCreditRatePercent > alternative);
+              }
+            }
+          }
+        }
+      }
+    });
+
+    it("una comisión alta puede dar vuelta la recomendación", () => {
+      // La ventaja sin comisión es de unos $47.700 al mes 36.
+      const run = (prepaymentCost: number) =>
+        simulateCreditPrepayment({ ...audited, prepaymentCost })
+          .mathematicallyBetterToPrepay;
+      expect(run(30_000)).toBe(true);
+      expect(run(40_000)).toBe(false);
+    });
+  });
+
+  describe("cuota redondeada (PRE-03)", () => {
+    const base = {
+      currentBalance: 10_000_000,
+      monthlyRatePercent: 1,
+      remainingMonths: 36,
+      prepaymentAmount: 1_000_000,
+      prepaymentCost: 0,
+      effect: "reducir-plazo",
+      alternativeAnnualReturnPercent: 5,
+    } as const;
+
+    it.each([332_143, 332_144, 332_000])(
+      "con cuota de %s el crédito termina en los 36 meses pactados",
+      monthlyPayment => {
+        const { withoutPrepayment } = simulateCreditPrepayment({
+          ...base,
+          monthlyPayment,
+        });
+        expect(withoutPrepayment.months).toBe(36);
+        expect(withoutPrepayment.totalPaid).toBeCloseTo(11_957_151, -4);
+      }
+    );
+
+    it("no oculta una diferencia real entre la cuota y el plazo", () => {
+      const { withoutPrepayment } = simulateCreditPrepayment({
+        ...base,
+        monthlyPayment: 310_000,
+      });
+      expect(withoutPrepayment.months).toBe(40);
+    });
   });
 
   describe("ejemplo de metodología — anti-drift", () => {

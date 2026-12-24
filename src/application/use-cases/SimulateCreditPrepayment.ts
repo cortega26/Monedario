@@ -1,6 +1,7 @@
 import {
   calculateAnnuityPayment,
   simulateCreditRepayment,
+  type CreditRepaymentSimulation,
 } from "@/application/use-cases/shared/creditAmortization";
 
 export interface CreditSimulationOutput {
@@ -30,49 +31,70 @@ export interface CreditPrepaymentOutput {
   monthsSaved: number;
   newMonthlyPaymentIfReducePayment: number | null;
   annualCreditRatePercent: number;
+  /** Mes en que se comparan ambas alternativas: el fin del crédito original. */
+  comparisonMonths: number;
+  /** Capital al prepagar e invertir lo que se deja de pagar cada mes. */
+  futurePrepaymentValue: number;
+  /** Capital al invertir el abono y la comisión, y seguir con el crédito. */
   futureInvestmentValue: number;
-  investmentGain: number;
   mathematicallyBetterToPrepay: boolean;
+}
+
+function toOutput(
+  simulation: CreditRepaymentSimulation
+): CreditSimulationOutput {
+  const { months, totalPaid, totalInterest } = simulation;
+  return { months, totalPaid, totalInterest };
 }
 
 function assertInput(input: CreditPrepaymentInput): void {
   if (!Number.isFinite(input.currentBalance) || input.currentBalance <= 0) {
-    throw new Error("currentBalance must be a finite number greater than 0.");
+    throw new Error("El saldo pendiente debe ser mayor que 0.");
   }
   if (!Number.isFinite(input.monthlyPayment) || input.monthlyPayment <= 0) {
-    throw new Error("monthlyPayment must be a finite number greater than 0.");
+    throw new Error("La cuota mensual debe ser mayor que 0.");
   }
   if (!Number.isFinite(input.prepaymentAmount) || input.prepaymentAmount <= 0) {
-    throw new Error("prepaymentAmount must be a finite number greater than 0.");
+    throw new Error("El abono debe ser mayor que 0.");
   }
   if (!Number.isFinite(input.prepaymentCost) || input.prepaymentCost < 0) {
-    throw new Error("prepaymentCost must be a finite number >= 0.");
+    throw new Error("La comisión o costo de prepago no puede ser negativa.");
   }
   if (
     !Number.isFinite(input.remainingMonths) ||
     input.remainingMonths <= 0 ||
     input.remainingMonths > 600
   ) {
-    throw new Error(
-      "remainingMonths must be a finite number greater than 0 and at most 600."
-    );
+    throw new Error("Los meses restantes deben estar entre 1 y 600.");
   }
   if (
     !Number.isFinite(input.monthlyRatePercent) ||
-    input.monthlyRatePercent <= 0
+    input.monthlyRatePercent <= 0 ||
+    input.monthlyRatePercent > 100
   ) {
     throw new Error(
-      "monthlyRatePercent must be a finite number greater than 0."
+      "La tasa de interés mensual debe ser mayor que 0 y de hasta 100%."
     );
   }
   if (
     !Number.isFinite(input.alternativeAnnualReturnPercent) ||
     input.alternativeAnnualReturnPercent < 0
   ) {
-    throw new Error(
-      "alternativeAnnualReturnPercent must be a finite number greater than or equal to 0."
-    );
+    throw new Error("La rentabilidad alternativa no puede ser negativa.");
   }
+}
+
+/** Valor futuro de los pagos que se evitan al prepagar, invertidos mes a mes. */
+function futureValueOfAvoidedPayments(
+  without: number[],
+  withPrepayment: number[],
+  monthlyReturn: number
+): number {
+  return without.reduce(
+    (value, payment, index) =>
+      value * (1 + monthlyReturn) + payment - (withPrepayment[index] ?? 0),
+    0
+  );
 }
 
 export function simulateCreditPrepayment(
@@ -99,6 +121,8 @@ export function simulateCreditPrepayment(
     monthlyRateDecimal,
     paymentStrategy: () => input.monthlyPayment,
     maxMonths,
+    contractMonths: input.remainingMonths,
+    trackedMonths: maxMonths,
   });
   if (withoutPrepayment.months >= maxMonths) {
     throw new Error(
@@ -113,7 +137,9 @@ export function simulateCreditPrepayment(
       ? calculateAnnuityPayment(
           balanceAfterPrepayment,
           monthlyRateDecimal,
-          input.remainingMonths
+          // Plazo que resulta de la cuota informada: usar otro alargaría el
+          // crédito y el prepago parecería aumentar los intereses.
+          withoutPrepayment.months
         )
       : null;
 
@@ -122,42 +148,36 @@ export function simulateCreditPrepayment(
       ? input.monthlyPayment
       : (newMonthlyPaymentIfReducePayment ?? 0);
 
-  if (
-    balanceAfterPrepayment > 0 &&
-    (!Number.isFinite(paymentForSimulation) ||
-      paymentForSimulation <= balanceAfterPrepayment * monthlyRateDecimal)
-  ) {
-    throw new Error(
-      "La cuota del escenario con prepago no alcanza a amortizar el saldo restante: ni siquiera cubre el interés mensual estimado. Revisa la comisión, el plazo o el tipo de efecto elegido."
-    );
-  }
-
   const withPrepayment = simulateCreditRepayment({
     principal: balanceAfterPrepayment,
     monthlyRateDecimal,
     paymentStrategy: () => paymentForSimulation,
     maxMonths,
+    contractMonths: withoutPrepayment.months,
+    trackedMonths: maxMonths,
   });
-  if (withPrepayment.months >= maxMonths) {
-    throw new Error(
-      "El escenario con prepago no amortiza razonablemente con los datos ingresados. Revisa la comisión, el plazo o el tipo de efecto elegido."
-    );
-  }
-
   const interestSavings =
     withoutPrepayment.totalInterest - withPrepayment.totalInterest;
   const netSavingsAfterPrepaymentCost = interestSavings - input.prepaymentCost;
   const monthsSaved = withoutPrepayment.months - withPrepayment.months;
   const investmentMonthlyReturn =
     Math.pow(1 + input.alternativeAnnualReturnPercent / 100, 1 / 12) - 1;
+  // Ambas alternativas parten con el mismo dinero (abono más comisión) y gastan
+  // lo mismo cada mes. Comparar solo intereses con ganancia favorece invertir:
+  // omite lo que rinden las cuotas que se dejan de pagar.
+  const comparisonMonths = withoutPrepayment.months;
   const futureInvestmentValue =
-    input.prepaymentAmount *
-    Math.pow(1 + investmentMonthlyReturn, withoutPrepayment.months);
-  const investmentGain = futureInvestmentValue - input.prepaymentAmount;
+    (input.prepaymentAmount + input.prepaymentCost) *
+    Math.pow(1 + investmentMonthlyReturn, comparisonMonths);
+  const futurePrepaymentValue = futureValueOfAvoidedPayments(
+    withoutPrepayment.firstMonthlyPayments,
+    withPrepayment.firstMonthlyPayments,
+    investmentMonthlyReturn
+  );
 
   return {
-    withoutPrepayment,
-    withPrepayment,
+    withoutPrepayment: toOutput(withoutPrepayment),
+    withPrepayment: toOutput(withPrepayment),
     balanceAfterPrepayment,
     prepaymentCost: input.prepaymentCost,
     interestSavings,
@@ -165,9 +185,9 @@ export function simulateCreditPrepayment(
     monthsSaved,
     newMonthlyPaymentIfReducePayment,
     annualCreditRatePercent: (Math.pow(1 + monthlyRateDecimal, 12) - 1) * 100,
+    comparisonMonths,
+    futurePrepaymentValue,
     futureInvestmentValue,
-    investmentGain,
-    mathematicallyBetterToPrepay:
-      netSavingsAfterPrepaymentCost > investmentGain,
+    mathematicallyBetterToPrepay: futurePrepaymentValue > futureInvestmentValue,
   };
 }

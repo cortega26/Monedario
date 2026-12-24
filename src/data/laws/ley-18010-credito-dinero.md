@@ -33,7 +33,12 @@ El "interés corriente" es el promedio del mercado. La CMF lo publica también m
 
 ### Derecho a prepago
 
-Todo deudor tiene derecho a prepagar total o parcialmente su crédito en cualquier momento. El acreedor puede cobrar una comisión por prepago, pero esta está limitada por ley (generalmente 1% del monto prepagado, con tope en el monto de intereses que restarían pagar).
+En créditos de hasta **5.000 UF** de capital, puedes prepagar todo o parte de la deuda aunque el acreedor no quiera. Debes pagar los intereses hasta ese día y la comisión de prepago, que tiene un máximo legal:
+
+- **Créditos no reajustables** (en pesos): un mes de intereses sobre el capital que prepagas.
+- **Créditos reajustables** (por ejemplo, en UF): un mes y medio de intereses sobre ese capital.
+
+Si el abono es menor al 10% del saldo, siempre necesitas que el acreedor lo acepte. En créditos sobre 5.000 UF, el prepago se acuerda libremente entre las partes.
 
 ### Prohibición de anatocismo
 

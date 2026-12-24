@@ -211,7 +211,7 @@ const calculatorNextStepItems = [
           placeholder="Ej: 120.000"
           min="0"
           value="0"
-          hint="Si no conoces el dato exacto, déjalo en `0` como supuesto provisional y revísalo después en tu contrato o con el banco."
+          hint="Pregúntala a tu banco o revisa tu contrato. Con 0, el resultado te muestra el máximo legal."
         />
 
         <div class="mb-4">
@@ -248,6 +248,7 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="rentabilidad-alternativa"
           label="Rentabilidad alternativa (% anual)"
+          labelId="rentabilidad-label"
           hint="Para comparar: ¿qué pasaría si en vez de prepagar, invirtieras ese dinero?"
           class="border-t border-border pt-4"
         >
@@ -343,8 +344,8 @@ const calculatorNextStepItems = [
         </li>
         <li>
           <strong>Crédito hipotecario (tasa baja ~0.5% mensual):</strong> La
-          decisión es más pareja. Una inversión en fondos mutuos o ETF puede
-          superar fácilmente ese costo anual de ~6%.
+          decisión es más pareja. Si tu crédito está en UF, compara su tasa con
+          lo que tu inversión rinde por sobre la inflación.
         </li>
         <li>
           <strong>Factor emocional:</strong> Quedar sin deudas tiene un valor
@@ -352,9 +353,14 @@ const calculatorNextStepItems = [
           importa.
         </li>
         <li>
-          <strong>Comisión de prepago:</strong> Algunos créditos cobran hasta 1
-          mes de interés por prepago anticipado. Verifica en tu contrato antes
-          de decidir.
+          <strong>Comisión de prepago:</strong> En créditos de hasta 5.000 UF,
+          la ley permite cobrar hasta un mes de intereses sobre el capital que
+          prepagas, o un mes y medio si el crédito es reajustable, por ejemplo
+          en UF. Sobre ese monto, rige lo que acuerdes con el acreedor.
+        </li>
+        <li>
+          <strong>Abonos pequeños:</strong> Si el abono es menor al 10% del
+          saldo, el acreedor debe aceptarlo.
         </li>
       </ul>
       <p class="text-sm text-muted">
@@ -372,17 +378,12 @@ const calculatorNextStepItems = [
     <ShareCalculatorResult />
     <MethodologyBlock
       example={creditPrepaymentWorkedExample.example}
-      notes="El ahorro por prepago se calcula como la diferencia de intereses totales entre el plan original y el plan modificado tras el abono. La Ley 18.010 (art. 10) reconoce el derecho a prepago sin multa en créditos de consumo; para créditos hipotecarios pueden aplicar condiciones distintas según contrato."
+      notes="El ahorro por prepago es la diferencia de intereses totales entre el plan original y el plan tras el abono. Para comparar con una inversión, ambas alternativas parten con el mismo dinero: en una prepagas e inviertes cada mes lo que dejas de pagar; en la otra inviertes el abono y la comisión. Se comparan al terminar el crédito original, sin considerar impuestos. La Ley 18.010 (art. 10) permite prepagar créditos de hasta 5.000 UF con una comisión máxima de un mes de intereses sobre el capital prepagado, o un mes y medio si es reajustable. Los abonos menores al 10% del saldo requieren que el acreedor los acepte."
       sources={[
         {
-          name: "CMF Chile — Ley 18.010 art. 10 (prepago sin multa)",
-          url: "https://www.cmfchile.cl/portal/principal/623/w4-channel.html",
-          date: "2026-01",
-        },
-        {
-          name: "BCCh — Ley 18.010 texto vigente",
+          name: "BCN — Ley 18.010, art. 10 (prepago y comisión máxima)",
           url: "https://www.bcn.cl/leychile/navegar?idNorma=29438",
-          date: "2026-01",
+          date: "2026-12",
         },
       ]}
     />
@@ -403,6 +404,10 @@ const calculatorNextStepItems = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import { simulateCreditPrepayment } from "@/application/use-cases/SimulateCreditPrepayment";
+  import {
+    maxPrepaymentCommission,
+    requiresCreditorConsent,
+  } from "@/domain/credit/prepaymentRules";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
   import { formatCLP } from "@/utils/formatCLP";
@@ -419,11 +424,6 @@ const calculatorNextStepItems = [
 
   function fmt(n: number) {
     return formatCLP(n);
-  }
-
-  function fmtM(n: number) {
-    if (n >= 1_000_000) return "$" + (n / 1_000_000).toFixed(2) + " M";
-    return fmt(n);
   }
 
   function getUFValue(): number {
@@ -458,11 +458,6 @@ const calculatorNextStepItems = [
       }
     }
     return fmt(n);
-  }
-
-  function fmtMR(n: number): string {
-    if (isUFMode()) return fmtR(n);
-    return fmtM(n);
   }
 
   function buildRow(
@@ -602,17 +597,17 @@ const calculatorNextStepItems = [
 
     const verdictValue = document.createElement("p");
     verdictValue.className = "text-2xl font-bold";
-    verdictValue.textContent = fmtMR(simulacion.netSavingsAfterPrepaymentCost);
+    verdictValue.textContent = fmtR(simulacion.netSavingsAfterPrepaymentCost);
 
     const verdictSub = document.createElement("p");
     verdictSub.className = "text-sm text-muted";
-    verdictSub.textContent = "beneficio neto después del costo de prepago";
+    verdictSub.textContent = "ahorro en intereses menos la comisión";
     verdict.append(verdictLabel, verdictValue, verdictSub);
 
     const delta = renderHeadlineDelta(
       window.location.pathname + (isUF ? "#uf" : "#clp"),
       simulacion.netSavingsAfterPrepaymentCost,
-      fmtMR
+      fmtR
     );
     if (delta) verdict.append(delta);
 
@@ -626,42 +621,80 @@ const calculatorNextStepItems = [
       ? `Con prepago de UF\u00a0${inputMontoPrepago.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
       : `Con prepago de ${fmt(montoPrepago)}`;
 
+    const betterToPrepay = simulacion.mathematicallyBetterToPrepay;
+    const alternativeReturn = `${rentAlternativa * 100}% anual${isUF ? " sobre la UF" : ""}`;
     const investmentBox = document.createElement("div");
+    investmentBox.id = "comparacion-inversion";
     investmentBox.className = "mt-5 rounded-lg bg-foreground/5 p-3";
     const investmentLabel = document.createElement("p");
     investmentLabel.className = "mb-2 text-xs font-bold text-muted uppercase";
-    investmentLabel.textContent = `Alternativa: invertir ${isUF ? `UF\u00a0${inputMontoPrepago.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : fmt(montoPrepago)} al ${rentAlternativa * 100}% anual`;
+    investmentLabel.textContent = `Lo que tendrías en ${simulacion.comparisonMonths} meses, invirtiendo al ${alternativeReturn}`;
     investmentBox.append(
       investmentLabel,
       buildRow(
-        `Valor futuro (en ${simulacion.withoutPrepayment.months} meses)`,
-        fmtMR(simulacion.futureInvestmentValue)
+        "Si prepagas e inviertes lo que dejas de pagar",
+        fmtR(simulacion.futurePrepaymentValue),
+        betterToPrepay ? "text-success" : "text-secondary"
       ),
       buildRow(
-        "Ganancia estimada",
-        fmtMR(simulacion.investmentGain),
-        simulacion.investmentGain > simulacion.interestSavings
-          ? "text-success"
-          : "text-secondary"
+        simulacion.prepaymentCost > 0
+          ? "Si inviertes el abono y la comisión"
+          : "Si inviertes el abono",
+        fmtR(simulacion.futureInvestmentValue),
+        betterToPrepay ? "text-secondary" : "text-success"
       ),
       buildRow(
-        "vs ahorro por prepago",
-        fmtMR(simulacion.netSavingsAfterPrepaymentCost),
-        simulacion.netSavingsAfterPrepaymentCost >= simulacion.investmentGain
-          ? "text-success"
-          : "text-secondary"
+        betterToPrepay ? "Ventaja de prepagar" : "Ventaja de invertir",
+        fmtR(
+          Math.abs(
+            simulacion.futurePrepaymentValue - simulacion.futureInvestmentValue
+          )
+        )
       )
     );
 
-    const finalNote = document.createElement("p");
-    finalNote.className = "mt-3 text-xs text-muted";
-    finalNote.textContent = simulacion.mathematicallyBetterToPrepay
-      ? `Con tu tasa de ${simulacion.annualCreditRatePercent.toFixed(1)}% anual, el crédito "renta" más caro que la alternativa de inversión (${(
-          rentAlternativa * 100
-        ).toFixed(
-          0
-        )}% anual). Incluso descontando el costo de prepago informado, prepagar sigue siendo la mejor opción matemática.`
-      : "La inversión podría generar más que el beneficio neto del prepago. Pero ojo: la rentabilidad de la inversión no está garantizada.";
+    const annualRate = simulacion.annualCreditRatePercent.toLocaleString(
+      "es-CL",
+      { maximumFractionDigits: 1 }
+    );
+    const notes = document.createElement("ul");
+    notes.id = "prepago-notas";
+    notes.className = "mt-3 space-y-2 text-xs text-muted";
+    const addNote = (text: string) => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      notes.append(item);
+    };
+    addNote(
+      betterToPrepay
+        ? `Tu crédito cuesta ${annualRate}% anual y la inversión rendiría ${alternativeReturn}. La ventaja de prepagar supone que inviertes cada mes lo que dejas de pagar.`
+        : `Tu crédito cuesta ${annualRate}% anual y la inversión rendiría ${alternativeReturn}. Esa rentabilidad no está garantizada; el ahorro por prepagar sí.`
+    );
+    if (isUF) {
+      addNote(
+        "Tu crédito está en UF. Si tu inversión rinde en pesos, descuenta la inflación antes de elegir la rentabilidad."
+      );
+    }
+    if (Math.abs(simulacion.comparisonMonths - mesesRestantes) > 1) {
+      addNote(
+        `Con esa cuota y tasa, el crédito termina en ${simulacion.comparisonMonths} meses, no en ${mesesRestantes}. Revisa los datos en tu última liquidación.`
+      );
+    }
+    if (costoPrepago === 0) {
+      const maxCommission = maxPrepaymentCommission({
+        prepaidPrincipal: montoPrepago,
+        monthlyRateDecimal: tasa,
+        isIndexed: isUF,
+      });
+      addNote(
+        `Calculamos sin comisión. En créditos de hasta 5.000 UF, la ley permite cobrar hasta ${isUF ? "un mes y medio" : "un mes"} de intereses sobre el abono: ${fmtR(maxCommission)}.`
+      );
+    }
+    if (requiresCreditorConsent(montoPrepago, saldo)) {
+      addNote(
+        "El abono es menor al 10% del saldo: la ley exige que el acreedor lo acepte."
+      );
+    }
 
     const conditionalRow =
       efecto === "reducir-plazo"
@@ -717,14 +750,14 @@ const calculatorNextStepItems = [
           : "text-danger"
       ),
       investmentBox,
-      finalNote
+      notes
     );
     markResultState(container, "result");
 
     document.dispatchEvent(
       new CustomEvent("calculator:result", {
         detail: {
-          summaryText: `Prepago crédito: ahorro neto ${fmtMR(simulacion.netSavingsAfterPrepaymentCost)}`,
+          summaryText: `Prepago crédito: ahorro neto ${fmtR(simulacion.netSavingsAfterPrepaymentCost)}`,
         },
       })
     );
@@ -793,6 +826,12 @@ const calculatorNextStepItems = [
 
   function updateCurrencyLabels(): void {
     const uf = isUFMode();
+    const returnLabel = document.getElementById("rentabilidad-label");
+    if (returnLabel) {
+      returnLabel.textContent = uf
+        ? "Rentabilidad alternativa sobre la UF (% anual)"
+        : "Rentabilidad alternativa (% anual)";
+    }
     for (const [fieldId, texts] of Object.entries(labelFields)) {
       const label = document.querySelector(`label[for="${fieldId}"]`);
       const input = document.getElementById(fieldId) as HTMLInputElement | null;
