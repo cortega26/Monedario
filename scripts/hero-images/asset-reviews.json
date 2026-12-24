@@ -699,7 +699,7 @@
     "primer-empleo-chile-guia-completa": {
       "slug": "primer-empleo-chile-guia-completa",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "f5dc0ab8e450c606503b17dbe8ab031006e5f953bef38db050967f4c5e29fe5d",
+      "sourceContentHash": "52a5879b9fa14ab75a3193d7635d7f7034cf8e5ce120d780f031aa3307539e35",
       "prompt": "Edit the supplied original illustration: remove only the black side bars by extending the existing flat teal background edge-to-edge. Preserve the original person, doorway, briefcase, composition, proportions and flat palette. Do not restyle, add faces, objects or text.\nCanvas: 1200x630 pixels, landscape. Keep the existing subject size and position; fill only the side-bar areas with the original background. Preserve the original flat illustration style.",
       "promptHash": "1d7b5948d6f3e4522933d3d7e787fda8ef96f553d2cdd844046e7215ff3441aa",
       "source": {
@@ -725,7 +725,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo de ahorro de emergencia como orientación, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo.",
+        "method": "Cotejo del 2026-12-23 entre la guía con la frase sobre la regla 50/30/20 acotada a cada caso, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo.",
         "note": "Aceptada reparación reproducible de127/128px laterales con el color del fondo original. El área central conserva exactamente sus píxeles decodificados antes de la compresión de entrega. Procedimiento local autorizado al continuar tras la propuesta; imagegen no podía leer la referencia por el fallo del sandbox. No se generó una ilustración nueva. La revalidación de contenido del 2026-10-20 no cambió el mensaje visual ni requiere regeneración; la imagen existente sigue aceptada. La revalidación del 2026-10-28 no cambió el mensaje visual ni requiere regeneración."
       },
       "generation": {

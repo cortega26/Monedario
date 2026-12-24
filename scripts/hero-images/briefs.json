@@ -1112,7 +1112,7 @@
         "Empleo equivale a riqueza inmediata"
       ],
       "alt": "",
-      "sourceContentHash": "f5dc0ab8e450c606503b17dbe8ab031006e5f953bef38db050967f4c5e29fe5d",
+      "sourceContentHash": "52a5879b9fa14ab75a3193d7635d7f7034cf8e5ce120d780f031aa3307539e35",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "image-edit",
@@ -1120,7 +1120,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el párrafo de ahorro de emergencia como orientación, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo."
+        "method": "Cotejo del 2026-12-23 entre la guía con la frase sobre la regla 50/30/20 acotada a cada caso, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo."
       },
       "referenceImagePath": "scripts/hero-images/references/primer-empleo-original.avif",
       "referenceImageHash": "2a239bb71a8e74d7418aeb98e898e57b74502d02547294b5b646c158ffb34abc"

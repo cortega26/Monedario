@@ -1,6 +1,57 @@
 {
   "corrections": [
     {
+      "id": "renta-fija-fondos-de-deuda",
+      "date": "2026-12-23",
+      "title": "Fondos mutuos de deuda descritos con rentabilidad fija",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía incluía los fondos mutuos de deuda entre los instrumentos de renta fija con rentabilidad fija y conocida si se mantienen hasta el vencimiento."
+      ],
+      "fixed": [
+        "Retiramos los fondos mutuos de deuda de esa frase, que ahora se refiere a depósitos a plazo y bonos."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-518.html",
+      "affected": "Personas que comparan instrumentos según su riesgo.",
+      "prevention": "Comprobar que la fuente citada cubre cada instrumento que se enumera."
+    },
+    {
+      "id": "ahorro-emergencia-afirmaciones-sin-respaldo",
+      "date": "2026-12-23",
+      "title": "Afirmaciones sobre gastos y fondo de emergencia sin respaldo",
+      "pages": [
+        {
+          "href": "/posts/primer-empleo-chile-guia-completa/",
+          "label": "Guía del primer empleo"
+        },
+        {
+          "href": "/posts/como-hacer-presupuesto-mensual-chile/",
+          "label": "Cómo hacer un presupuesto"
+        },
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía del primer empleo decía que la mayoría de las personas subestima entre 20 y 40 % sus gastos variables.",
+        "La guía de presupuesto decía que $360.000 pueden equivaler a uno o dos meses de gastos esenciales básicos.",
+        "La guía de fondo de emergencia atribuía el rango de 3 a 6 meses a organismos internacionales y programas de educación financiera, y asociaba la meta de 3 meses a contar con seguro de cesantía."
+      ],
+      "fixed": [
+        "Retiramos la cifra de 20 a 40 % y la equivalencia en meses.",
+        "Presentamos el rango de 3 a 6 meses como una referencia habitual y orientativa, sin esa atribución ni esa condición."
+      ],
+      "sources": "Corrección por falta de respaldo; el rango de meses se presenta como orientación y no como norma.",
+      "affected": "Personas que usaron esas cifras para planificar su ahorro.",
+      "prevention": "No publicar cifras ni atribuciones sin respaldo; presentar las reglas habituales como orientación."
+    },
+    {
       "id": "deposito-a-plazo-ejemplo-inflacion",
       "date": "2026-12-23",
       "title": "Poder de compra en el ejemplo de depósito en pesos",
