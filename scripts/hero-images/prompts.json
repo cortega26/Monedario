@@ -2013,13 +2013,13 @@
       "targetImagePath": "/images/hero/que-es-el-apv.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
-      "briefHash": "75a263e53492b4e3487e87e5b3af97b8ce9afb4b3f2ff9b2f51351a5c56972ce",
+      "sourceContentHash": "e66b0bac1fc2e5d434dda42cc5ad7adc7a1e4b607d807b53ab7ac1bfedde29b0",
+      "briefHash": "476f2903098866cbe430bde52800fdba2d8bb99fb23788e4a8febdea5a3a4ab6",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. La persona compara dos alternativas de ahorro sin que la imagen recomiende un régimen."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La persona, las dos carpetas y el sobre siguen ilustrando la comparación entre regímenes sin destacar un ganador."
       },
       "template": "A",
       "promptTrack": "A",
@@ -2063,13 +2063,13 @@
       "targetImagePath": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "a79781f88954f09ceba9f3958235b1f70a89a2c30bc695035f8d1168148c30a7",
-      "briefHash": "323b5ad3e16c72fe1cc8289c51071906feba2a6cc0d8647a4da69f06026f9301",
+      "sourceContentHash": "0014751fd1b50204bcf06fd360532c503381d1c6a6bbc74cb6635b681c69a9d8",
+      "briefHash": "fa0f268c56927f1c9480a2f3b2f46258efd9906a1e2dfef415a8a1c6546950e5",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el ancla de la tabla del INE corregida, el brief y la imagen vista a 600 px. La canasta sigue ilustrando los grupos de consumo."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La canasta y las etiquetas de gasto siguen ilustrando precios que varían de forma distinta."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2163,13 +2163,13 @@
       "targetImagePath": "/images/hero/que-es-la-uf.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
-      "briefHash": "4526938518b394855be632a91e587ae2290f1f29c5ad0862eaafe1f4cf0ef329",
+      "sourceContentHash": "cfa0f7b4c0a95c457a6fe31454bb801e6c711cd20f2486480876439d43b6c1af",
+      "briefHash": "c086674b50bc396125987ea66841ff0583b16a4c2fd8b50acbbb1c4d49815899",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato y las hojas sucesivas siguen ilustrando un reajuste por períodos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de corte renovada, el brief y la imagen vista a 600 px. El contrato, las hojas de calendario y las franjas siguen ilustrando una equivalencia que cambia en el tiempo."
       },
       "template": "C",
       "promptTrack": "C",
@@ -2213,13 +2213,13 @@
       "targetImagePath": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
-      "briefHash": "d85152f67cb947b4e03fee28e7d7d610459de1ffbf5bb1d39163f1c6d3cd4512",
+      "sourceContentHash": "2c91762720fae4d25f3788d68edfd75b19cbc68e148485f5aaa518f796a99446",
+      "briefHash": "921a5552d2a61621e68a06b8d6351082bd7b56eec56aad5560e606b5fbd9e57d",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato, las llaves y el calendario siguen ilustrando la cláusula de reajuste."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La llave, la cláusula destacada y el calendario siguen ilustrando la revisión de lo pactado."
       },
       "template": "B",
       "promptTrack": "B",

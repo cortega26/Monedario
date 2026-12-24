@@ -69,3 +69,11 @@ Véase el [diagnóstico operativo](../backlog/DIAGNOSTICO-mantenimiento-2026-12-
 El mandato pide reproducir y corregir el contrato directamente. El ensayo comparativo en copias aisladas sustituye el período de observación en producción. El PR queda en borrador mientras existan vencimientos sin resolver. effectiveReviewDate permanece nulo como campo legado, sin sustituir reviewDate. Para contenido con SLA se rechaza la ausencia de validAsOf y una fecha futura. El modo evergreen conserva su excepción. Sin automatización nueva. El estado histórico del snapshot y los datos públicos no se modifican. La configuración de CI permite el error en PR y sigue bloqueando la ejecución programada. Un PR verde no autoriza integrar este cambio.
 
 En el ensayo sobre la base vigente se reprodujeron exactamente los cinco plazos de este ADR. El build de control y el candidato solo difieren por generatedAt, versión de sw.js y el identificador aleatorio del SVG de uf-hoy. Artículos, índice, RSS y LLMS se conservan. Derivar los cinco casos a HumanEditor para verificación individual con fuentes y expediente antes de integrar. Si hay desviación sustantiva aplicar separación de funciones y registro de correcciones.
+
+## Revisión de los vencimientos y activación · 23 de diciembre de 2026
+
+Esta sección reemplaza el estado «sin activación ni firma» del encabezado.
+
+Quedaban cuatro vencimientos: APV, IPC, UF y reajuste de arriendo; `deposito-a-plazo-uf-vs-pesos` ya contaba con una revisión posterior. Las fuentes se comprobaron el 23 de diciembre de 2026 sin hallar cambios que los afecten. Alcance, fuentes y límites: [informe de vigencia](../../artifacts/editorial/que-es-el-apv/20261213-0917-cierre/vigencia-20261223.md).
+
+Firma: la persona propietaria, como editora, firmó la revisión de los cuatro artículos al 2026-12-23 y autorizó actualizar sus fechas y fusionar #872 («Sí» en la sesión de trabajo, registrado también en el PR). Próximo vencimiento: 2027-01-22.
