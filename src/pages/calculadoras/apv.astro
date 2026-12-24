@@ -897,17 +897,13 @@ const calculatorNextStepItems = [
           ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen A."
           : strategy === "B"
             ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen B."
-            : ` Podría convenirte dividir el aporte: ${fmt(
-                resultado.mixedStrategy.contributionToRegimeA
-              )} en A y ${fmt(resultado.mixedStrategy.contributionToRegimeB)} en B.`;
+            : strategy === undefined
+              ? " No calculamos una combinación dentro del límite conjunto de 600 UF anuales. Repartir entre A y B podría rendir más que cualquiera de las dos opciones por separado."
+              : ` Podría convenirte dividir el aporte: ${fmt(
+                  resultado.mixedStrategy.contributionToRegimeA
+                )} en A y ${fmt(resultado.mixedStrategy.contributionToRegimeB)} en B.`;
 
       strategyMessage.append(strategyLabel, strategyCopy);
-      if (mixedExceedsJointCap) {
-        strategyMessage.append(
-          " No mostramos la combinación A y B porque el reparto calculado superaría el límite conjunto de 600 UF anuales."
-        );
-      }
-
       const regimeACard = buildCard(
         "Régimen A — Bono del Estado",
         "text-blue-700 dark:text-blue-400",
@@ -1036,7 +1032,9 @@ const calculatorNextStepItems = [
       document.dispatchEvent(
         new CustomEvent("calculator:result", {
           detail: {
-            summaryText: `Simulador APV: régimen recomendado ${strategy} — beneficio anual estimado ${fmt(_annualBenefit)}`,
+            summaryText: strategy
+              ? `Simulador APV: régimen recomendado ${strategy} — beneficio anual estimado ${fmt(_annualBenefit)}`
+              : "Simulador APV: sin recomendación, el reparto supera el límite conjunto de 600 UF anuales",
           },
         })
       );

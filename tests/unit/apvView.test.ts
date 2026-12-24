@@ -21,8 +21,10 @@ describe("visibleApvStrategy", () => {
     });
   });
 
-  it("no ofrece un reparto sobre el límite conjunto", () => {
-    expect(visibleApvStrategy(result(101, 500, 1, 2)).strategy).toBe("B");
-    expect(visibleApvStrategy(result(101, 500, 3, 2)).strategy).toBe("A");
+  it("no recomienda ninguna opción si el reparto supera el límite", () => {
+    expect(visibleApvStrategy(result(101, 500, 1, 2))).toEqual({
+      strategy: undefined,
+      mixedExceedsJointCap: true,
+    });
   });
 });
