@@ -1,6 +1,36 @@
 {
   "corrections": [
     {
+      "id": "calculadora-finiquito-feriado-afc-y-causales",
+      "date": "2026-12-24",
+      "title": "Vacaciones, aporte a la AFC, plazo fijo y gratificación en la calculadora de finiquito",
+      "pages": [
+        {
+          "href": "/calculadoras/finiquito-indemnizacion/",
+          "label": "Calculadora de finiquito"
+        }
+      ],
+      "wrong": [
+        "Pagaba las vacaciones proporcionales por días hábiles, sin sumar sábados, domingos ni festivos: con $900.000 y 8 meses entregaba $300.000.",
+        "Reunía el vencimiento de plazo fijo y el término de obra o faena en una sola opción, y sumaba en ambos la indemnización que solo corresponde a obra o faena.",
+        "No advertía que el empleador puede descontar de la indemnización lo que aportó a la cuenta de cesantía del trabajador.",
+        "Calculaba la gratificación anual como un doceavo del sueldo por mes, aunque declaraba un 25 %.",
+        "No permitía ingresar los días que exceden seis meses, por lo que podía faltar un año de indemnización.",
+        "El ejemplo inicial mostraba un total de $3.600.000 con partidas que sumaban $4.500.000, y la página citaba el artículo 71 para el feriado proporcional."
+      ],
+      "fixed": [
+        "Convierte los días hábiles a días corridos desde el día siguiente al término, con sábados, domingos y festivos nacionales. En el mismo caso, con término el 24 de diciembre de 2026, son 18 días y $540.000.",
+        "Plazo fijo y obra o faena son causales separadas; el plazo fijo vencido no suma indemnización. En obra o faena también cuenta la fracción superior a 15 días.",
+        "Permite ingresar el aporte del empleador a la AFC y lo descuenta hasta el monto de la indemnización. Si falta, lo advierte junto al total.",
+        "La gratificación del artículo 50 es el 25 % de lo devengado en el año, con tope proporcional de 4,75 ingresos mínimos. La del artículo 47 no se estima, porque depende de las utilidades.",
+        "Permite ingresar los días adicionales de servicio y las vacaciones pendientes de años anteriores.",
+        "El ejemplo inicial sale del mismo cálculo y el feriado proporcional cita el artículo 73."
+      ],
+      "affected": "Quienes estimaron su finiquito con vacaciones por compensar, a quienes se les mostró un monto menor. También quienes terminaron un plazo fijo, fueron despedidos por necesidades de la empresa con saldo en la AFC, reciben gratificación anual o tenían una fracción de seis meses y días.",
+      "sources": "Dirección del Trabajo, cálculo del feriado proporcional (https://www.dt.gob.cl/portal/1628/w3-article-60200.html); Código del Trabajo, arts. 47, 50, 69, 73 y 163 (https://www.bcn.cl/leychile/navegar?idNorma=207436); Ley 19.728, art. 13 (https://www.bcn.cl/leychile/navegar?idNorma=184979).",
+      "prevention": "Pruebas con el ejemplo resuelto de la Dirección del Trabajo, una tabla de feriados contrastada con las reglas legales de traslado y casos en el navegador para cada regla."
+    },
+    {
       "id": "calculadora-apv-reparto-limite-conjunto",
       "date": "2026-12-24",
       "title": "Reparto sobre las 600 UF, traspaso y fuente en la calculadora APV",

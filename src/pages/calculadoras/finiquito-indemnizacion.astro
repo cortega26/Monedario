@@ -4,7 +4,11 @@ import Header from "@/components/Header.astro";
 import CalculatorJsonLd from "@/components/CalculatorJsonLd.astro";
 import Footer from "@/components/Footer.astro";
 import MethodologyBlock from "@/components/MethodologyBlock.astro";
-import { finiquitoWorkedExample } from "@/application/use-cases/EstimateFiniquito.methodology";
+import { estimateFiniquito } from "@/application/use-cases/EstimateFiniquito";
+import {
+  finiquitoInitialExampleInput,
+  finiquitoWorkedExample,
+} from "@/application/use-cases/EstimateFiniquito.methodology";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
 import CalculatorResultNextActions from "@/components/CalculatorResultNextActions.astro";
@@ -20,8 +24,31 @@ import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.a
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
+import {
+  FIRST_HOLIDAY_YEAR,
+  LAST_HOLIDAY_YEAR,
+} from "@/domain/labor/chileanHolidays";
 
 const { parameters: economicParameters } = await getEconomicParameters();
+
+const example = estimateFiniquito(finiquitoInitialExampleInput);
+const formatClp = (value: number) =>
+  `$${Math.round(value).toLocaleString("es-CL")}`;
+const exampleRows = [
+  [
+    `Sueldo pendiente (${example.pendingSalaryDays} días)`,
+    example.pendingSalaryAmount,
+  ],
+  [
+    `Feriado (${example.vacationCalendarDays} días corridos)`,
+    example.proportionalVacationAmount,
+  ],
+  ["Aviso previo", example.substituteNoticeIndemnity],
+  [
+    `Indemnización (${example.cappedServiceYears} años)`,
+    example.yearsOfServiceIndemnity,
+  ],
+] as const;
 
 const finiquitoGuidePath = getPath(
   "/posts/finiquito-e-indemnizaciones-en-chile/"
@@ -31,22 +58,22 @@ const finiquitoFaqs = [
   {
     question: "¿Cuántos días de vacaciones proporcionales me corresponden?",
     answer:
-      "Según el art. 71 del Código del Trabajo, te corresponden 1,25 días hábiles por cada mes trabajado desde tu último ciclo de vacaciones. Por ejemplo, con 8 meses transcurridos: 8 × 1,25 = 10 días proporcionales. Esta calculadora incluye un modo 'Vacaciones proporcionales' para estimarlo directamente.",
+      "Te corresponden 1,25 días hábiles por cada mes trabajado desde que cumpliste tu último año de servicio (art. 73 del Código del Trabajo). Con 8 meses son 10 días hábiles. Para pagarlos se convierten a días corridos: se cuentan desde el día siguiente al término y se suman los sábados, domingos y festivos de ese período.",
   },
   {
     question: "¿Cómo se calcula el monto por feriado proporcional?",
     answer:
-      "El valor diario equivale a la última remuneración mensual dividida por 30. Ese valor se multiplica por los días proporcionales. Ejemplo: sueldo $900.000, 10 días proporcionales → $900.000 ÷ 30 × 10 = $300.000.",
+      "Se multiplica el valor diario (remuneración mensual ÷ 30) por los días corridos, no por los días hábiles. Ejemplo: con un sueldo de $900.000, 8 meses trabajados y término el 30 de noviembre de 2026, los 10 días hábiles terminan el 15 de diciembre. Con 4 días de fin de semana y el festivo del 8 son 15 días corridos: $900.000 ÷ 30 × 15 = $450.000.",
   },
   {
     question: "¿Corresponde feriado proporcional si renuncio?",
     answer:
-      "Sí. El derecho al pago proporcional de vacaciones no tomadas existe en todas las causales de término: renuncia voluntaria, despido, mutuo acuerdo o vencimiento de plazo. Es exigible siempre que hayas trabajado al menos un período proporcional desde el último ciclo de vacaciones.",
+      "Sí. El derecho al pago proporcional de vacaciones no tomadas existe en todas las causales de término: renuncia voluntaria, despido, mutuo acuerdo o vencimiento de plazo. También se pagan los días de vacaciones pendientes de años anteriores.",
   },
   {
     question: "¿Qué incluye el finiquito en Chile?",
     answer:
-      "El finiquito puede incluir: sueldo pendiente del mes, feriado proporcional (vacaciones no tomadas), indemnización por años de servicio (art. 163 CT), aviso previo sustitutivo si aplica (art. 161) y gratificación proporcional si tu empresa la paga anualmente. El monto final depende de la causal de término.",
+      "El finiquito puede incluir: sueldo pendiente del mes, feriado proporcional (vacaciones no tomadas), indemnización por años de servicio (art. 163 CT), aviso previo sustitutivo si aplica (art. 162) y gratificación si tu empresa la paga una vez al año. El empleador puede descontar de la indemnización lo que aportó a tu cuenta de la AFC. El monto final depende de la causal de término.",
   },
 ];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -136,11 +163,21 @@ const calculatorNextStepItems = [
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
         />
 
-        <div class="grid gap-4 sm:grid-cols-2" data-finiquito-only>
+        <CalculatorField
+          id="termination-date"
+          type="date"
+          label="Último día de contrato"
+          min={`${FIRST_HOLIDAY_YEAR}-01-01`}
+          max={`${LAST_HOLIDAY_YEAR}-12-31`}
+          hint="Define cuántos sábados, domingos y festivos se suman a tus vacaciones."
+        />
+
+        <div class="grid items-end gap-4 sm:grid-cols-3" data-finiquito-only>
           <CalculatorField
             id="years-worked"
             label="Años completos trabajados"
             min="0"
+            max="60"
             value="0"
           />
           <CalculatorField
@@ -150,7 +187,18 @@ const calculatorNextStepItems = [
             max="11"
             value="0"
           />
+          <CalculatorField
+            id="days-worked"
+            label="Días adicionales"
+            min="0"
+            max="30"
+            value="0"
+          />
         </div>
+        <p class="-mt-2 mb-4 text-xs text-muted" data-finiquito-only>
+          Desde el primer año de contrato, un solo día sobre seis meses suma
+          otro año de indemnización.
+        </p>
 
         <CalculatorField
           id="termination-cause"
@@ -169,8 +217,11 @@ const calculatorNextStepItems = [
             <option value="disciplinaria">
               Despido por causal disciplinaria
             </option>
+            <option value="vencimiento-plazo">
+              Vencimiento de plazo fijo (art. 159 N°4)
+            </option>
             <option value="vencimiento-obra">
-              Vencimiento de plazo / fin de obra
+              Término de obra o faena (art. 159 N°5)
             </option>
             <option value="judicial">
               Despido injustificado declarado judicialmente
@@ -201,9 +252,19 @@ const calculatorNextStepItems = [
           </select>
         </CalculatorField>
 
+        <CalculatorField
+          id="employer-afc-balance"
+          format="pesos"
+          label="Aporte del empleador en tu cuenta AFC ($, opcional)"
+          wrapperId="employer-afc-field"
+          placeholder="Ej: 1.900.000"
+          hint="El empleador puede descontarlo de la indemnización. Pide a la AFC el saldo aportado por tu empleador; no incluyas tu propio aporte."
+        />
+
         <div
           id="economic-parameters"
           data-uf={String(economicParameters.uf)}
+          data-imm={String(economicParameters.imm)}
           class="hidden"
           aria-hidden="true"
         ></div>
@@ -231,31 +292,46 @@ const calculatorNextStepItems = [
           />
           <CalculatorField
             id="vacation-months"
-            label="Meses desde el último ciclo de vacaciones"
+            label="Meses desde tu último año cumplido"
             min="0"
             max="12"
             value="0"
+            hint="Cuenta desde el último aniversario de tu contrato."
           />
         </div>
 
         <CalculatorField
           id="vacation-extra-days"
-          label="Días adicionales trabajados en el ciclo"
+          label="Días adicionales a esos meses"
           min="0"
           max="30"
           value="0"
           hint="Si no sabes este dato exacto, usa 0 y revisa luego con tus fechas reales."
         />
 
+        <CalculatorField
+          id="vacation-pending-days"
+          label="Días hábiles pendientes de años anteriores"
+          min="0"
+          max="60"
+          value="0"
+          hint="Vacaciones de años ya cumplidos que no tomaste. Un año completo son 15 días hábiles."
+        />
+
         <CalculatorRadioGroup
-          legend="¿Tu empresa paga gratificación anual (art. 47)?"
+          legend="¿Tu empresa paga la gratificación una vez al año?"
           name="gratificacion-anual"
           class="mb-4"
           data-finiquito-only
-          hint="Solo si la gratificación se paga en una suma anual en balance, no integrada en el sueldo mensual."
+          hint="Si la recibes cada mes en tu liquidación, elige «No»."
           options={[
             { id: "grat-no", value: "no", label: "No / No sé", checked: true },
-            { id: "grat-si", value: "si", label: "Sí, pago anual" },
+            { id: "grat-50", value: "art-50", label: "Sí, el 25% (art. 50)" },
+            {
+              id: "grat-47",
+              value: "art-47",
+              label: "Sí, según utilidades (art. 47)",
+            },
           ]}
         />
 
@@ -279,29 +355,25 @@ const calculatorNextStepItems = [
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
               Total estimado (Ejemplo ilustrativo)
             </p>
-            <p class="text-4xl font-bold text-foreground/80">$3.600.000</p>
+            <p class="text-4xl font-bold text-foreground/80">
+              {formatClp(example.totalEstimate)}
+            </p>
           </div>
           <div class="space-y-2 text-sm">
-            <div class="flex justify-between">
-              <span class="text-secondary">Sueldo pendiente (15 días)</span>
-              <span class="font-medium text-foreground/80">$450.000</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-secondary">Feriado proporcional</span>
-              <span class="font-medium text-foreground/80">$450.000</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-secondary">Aviso previo</span>
-              <span class="font-medium text-foreground/80">$900.000</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-secondary">Indemnización (3 años)</span>
-              <span class="font-medium text-foreground/80">$2.700.000</span>
-            </div>
+            {exampleRows.map(([label, amount]) => (
+              <div class="flex justify-between gap-3">
+                <span class="text-secondary">{label}</span>
+                <span class="font-medium text-foreground/80">
+                  {formatClp(amount)}
+                </span>
+              </div>
+            ))}
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: sueldo $900.000, 3 años, necesidades de la empresa, sin
-            aviso previo. Ingresa tus datos para ver tu resultado.
+            Ejemplo: sueldo $900.000, 3 años, 8 meses de vacaciones por
+            compensar, término el 30-11-2026 por necesidades de la empresa y sin
+            aviso previo. No incluye el descuento del aporte del empleador a la
+            AFC. Ingresa tus datos para ver tu resultado.
           </p>
         </div>
       </CalculatorResultPanel>
@@ -366,19 +438,28 @@ const calculatorNextStepItems = [
         .
       </p>
 
-      <h2>Vacaciones proporcionales (art. 71 CT)</h2>
+      <h2>Vacaciones proporcionales (art. 73 CT)</h2>
       <p>
         Al término de la relación laboral, el trabajador tiene derecho al pago
-        del feriado proporcional por los días trabajados desde el último ciclo
-        completo de vacaciones. La fórmula es:{" "}
-        <strong>1,25 días hábiles × meses trabajados</strong> desde el último
-        ciclo. El valor diario se calcula dividiendo la última remuneración
-        mensual por 30.
+        del feriado proporcional por el tiempo trabajado desde su último año
+        cumplido. Son <strong>1,25 días hábiles por mes</strong>, que se cuentan
+        en el calendario desde el día siguiente al término. A ellos se suman los
+        sábados, domingos y festivos de ese período. El total de días corridos
+        se multiplica por la remuneración mensual dividida por 30.
       </p>
       <p>
         Usa el modo <strong>Vacaciones proporcionales</strong> de esta
         calculadora para estimar solo ese componente sin ingresar todos los
         datos del finiquito.
+      </p>
+
+      <h2>Descuento del aporte a la AFC</h2>
+      <p>
+        Si te despiden por necesidades de la empresa o termina tu obra o faena,
+        el empleador puede descontar de la indemnización lo que aportó a tu
+        cuenta individual de cesantía, más su rentabilidad (Ley 19.728, art.
+        13). Ese dinero sigue en tu cuenta de la AFC, así que no lo sumes dos
+        veces. Tu propio aporte no se puede descontar.
       </p>
     </CalculatorExplainerSection>
 
@@ -406,17 +487,22 @@ const calculatorNextStepItems = [
     />
     <MethodologyBlock
       example={finiquitoWorkedExample.example}
-      notes="Esta calculadora estima el finiquito según las reglas del Código del Trabajo de Chile: indemnización por años de servicio (art. 163), aviso previo (art. 161), vacaciones proporcionales (art. 71 — 1,25 días/mes) y sueldo pendiente del mes. El modo Vacaciones proporcionales aplica solo la lógica del art. 71 CT. Los montos son orientativos; remuneraciones variables o cláusulas especiales requieren revisión profesional."
+      notes="Esta calculadora estima el finiquito según las reglas del Código del Trabajo de Chile: indemnización por años de servicio (art. 163), aviso previo (art. 162), vacaciones proporcionales (art. 73: 1,25 días hábiles por mes, más los sábados, domingos y festivos del período) y sueldo pendiente del mes. Si ingresas el aporte del empleador a la AFC, lo descuenta de la indemnización (Ley 19.728, art. 13). Los montos son orientativos; remuneraciones variables o cláusulas especiales requieren revisión profesional."
       sources={[
         {
-          name: "Código del Trabajo — Artículos 159, 160, 161, 163",
+          name: "Código del Trabajo — Artículos 50, 69, 73, 159 a 163, 168 y 172",
           url: "https://www.bcn.cl/leychile/navegar?idNorma=207436",
           date: "2025-12",
         },
         {
-          name: "Código del Trabajo — Art. 71 (feriado proporcional al término)",
-          url: "https://www.bcn.cl/leychile/navegar?idNorma=207436",
-          date: "2025-12",
+          name: "Dirección del Trabajo — Cálculo del feriado proporcional",
+          url: "https://www.dt.gob.cl/portal/1628/w3-article-60200.html",
+          date: "2026-12",
+        },
+        {
+          name: "Ley 19.728 — Art. 13 (imputación del aporte a la AFC)",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+          date: "2026-12",
         },
         {
           name: "Dirección del Trabajo — Plazo y formalidades del finiquito",
@@ -442,7 +528,12 @@ const calculatorNextStepItems = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
-  import { estimateFiniquito } from "@/application/use-cases/EstimateFiniquito";
+  import {
+    estimateFiniquito,
+    type EstimateFiniquitoOutput,
+    type FiniquitoTerminationCause,
+  } from "@/application/use-cases/EstimateFiniquito";
+  import { LAST_HOLIDAY_YEAR } from "@/domain/labor/chileanHolidays";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
   import {
@@ -463,6 +554,10 @@ const calculatorNextStepItems = [
     maximumFractionDigits: 0,
   });
 
+  function formatDays(value: number): string {
+    return value.toLocaleString("es-CL", { maximumFractionDigits: 2 });
+  }
+
   function fmtCurrency(value: number): string {
     return currencyFormatter.format(Math.round(value));
   }
@@ -474,12 +569,13 @@ const calculatorNextStepItems = [
   ): HTMLDivElement {
     const line = document.createElement("div");
     line.className =
-      "flex items-center justify-between border-b border-border py-2 text-sm last:border-0";
+      "flex items-center justify-between gap-3 border-b border-border py-2 text-sm last:border-0";
     const labelElement = document.createElement("span");
     labelElement.className = "text-secondary";
     labelElement.textContent = label;
     const valueElement = document.createElement("span");
-    valueElement.className = `font-mono font-semibold ${colorClass}`.trim();
+    valueElement.className =
+      `font-mono font-semibold whitespace-nowrap ${colorClass}`.trim();
     valueElement.textContent = value;
     line.append(labelElement, valueElement);
     return line;
@@ -498,6 +594,62 @@ const calculatorNextStepItems = [
     if (!errorBox) return;
     errorBox.textContent = "";
     errorBox.classList.add("hidden");
+  }
+
+  function readInteger(id: string): number {
+    return Number((document.getElementById(id) as HTMLInputElement).value);
+  }
+
+  /** Mensaje del primer campo visible fuera de rango, o `null`. */
+  function outOfRangeMessage(): string | null {
+    const inputs = document.querySelectorAll<HTMLInputElement>(
+      "#calculator-form-card input[type='number'], #termination-date"
+    );
+    for (const input of inputs) {
+      if (input.closest(".hidden")) continue;
+      const label = input.labels?.[0]?.textContent?.trim() ?? "el campo";
+      if (input.type === "date") {
+        if (input.value && input.validity.valid) continue;
+        const [first, last] = [input.min, input.max].map(d => d.slice(0, 4));
+        return `Revisa «${label}»: ingresa una fecha entre ${first} y ${last}.`;
+      }
+      const value = Number(input.value);
+      const inRange = value >= Number(input.min) && value <= Number(input.max);
+      if (Number.isInteger(value) && inRange && !input.validity.badInput)
+        continue;
+      const help =
+        input.id === "vacation-months"
+          ? " Si te deben vacaciones de años ya cumplidos, ingrésalas en «Días hábiles pendientes de años anteriores»."
+          : "";
+      return `Revisa «${label}»: ingresa un número entero entre ${input.min} y ${input.max}.${help}`;
+    }
+    return null;
+  }
+
+  function calculationErrorMessage(error: unknown): string {
+    return error instanceof RangeError
+      ? `Las vacaciones terminan después de ${LAST_HOLIDAY_YEAR} y aún no tenemos los festivos de ese año. Usa una fecha de término anterior.`
+      : "No se pudo calcular con estos datos. Revisa los campos e intenta de nuevo.";
+  }
+
+  function vacationRows(result: EstimateFiniquitoOutput): HTMLDivElement[] {
+    return [
+      buildRow(
+        "Días hábiles de vacaciones",
+        formatDays(result.vacationWorkingDays),
+        "text-secondary"
+      ),
+      buildRow(
+        "Sábados, domingos y festivos",
+        formatDays(result.vacationNonWorkingDays),
+        "text-secondary"
+      ),
+      buildRow(
+        "Días corridos a pagar",
+        formatDays(result.vacationCalendarDays),
+        "text-secondary"
+      ),
+    ];
   }
 
   function getModo(): "finiquito" | "vacaciones" {
@@ -538,6 +690,26 @@ const calculatorNextStepItems = [
       "hidden",
       esVacaciones || cause !== "judicial"
     );
+    // La AFC solo se descuenta de la indemnización del art. 161 y de obra.
+    document
+      .getElementById("employer-afc-field")
+      ?.classList.toggle(
+        "hidden",
+        esVacaciones || (cause !== "necesidad" && cause !== "vencimiento-obra")
+      );
+  }
+
+  // Fecha local: en UTC, la noche chilena ya marca el día siguiente.
+  const terminationDateInput = document.getElementById(
+    "termination-date"
+  ) as HTMLInputElement;
+  if (!terminationDateInput.value) {
+    const now = new Date();
+    terminationDateInput.value = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join("-");
   }
 
   // Run on load to handle browser form state restoration (e.g. after refresh).
@@ -558,7 +730,7 @@ const calculatorNextStepItems = [
   });
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
-    const invalid = invalidFieldMessage();
+    const invalid = invalidFieldMessage() ?? outOfRangeMessage();
     if (invalid) {
       showInlineError(invalid);
       return;
@@ -566,15 +738,10 @@ const calculatorNextStepItems = [
     clearInlineError();
 
     const monthlySalary = parseFloat(fieldValue("monthly-salary")) || 0;
-    const vacationMonths =
-      parseInt(
-        (document.getElementById("vacation-months") as HTMLInputElement).value
-      ) || 0;
-    const vacationExtraDays =
-      parseInt(
-        (document.getElementById("vacation-extra-days") as HTMLInputElement)
-          .value
-      ) || 0;
+    const vacationMonths = readInteger("vacation-months");
+    const vacationExtraDays = readInteger("vacation-extra-days");
+    const pendingVacationDays = readInteger("vacation-pending-days");
+    const terminationDate = terminationDateInput.value;
 
     if (monthlySalary <= 0) {
       showInlineError(
@@ -585,27 +752,21 @@ const calculatorNextStepItems = [
 
     const modo = getModo();
 
-    // --- Modo vacaciones proporcionales (art. 71 CT) ---
+    // --- Modo vacaciones proporcionales (art. 73 CT) ---
     if (modo === "vacaciones") {
       let result;
       try {
         result = estimateFiniquito({
           monthlySalary,
           yearsWorked: 0,
-          additionalMonthsWorked: 0,
-          pendingSalaryDays: 0,
           monthsSinceLastVacationCycle: vacationMonths,
           additionalVacationDaysWorked: vacationExtraDays,
+          pendingVacationDays,
+          terminationDate,
           terminationCause: "renuncia",
-          noticeGiven: true,
-          gratificacionAnual: false,
         });
       } catch (error) {
-        showInlineError(
-          error instanceof Error
-            ? error.message
-            : "No se pudo calcular las vacaciones proporcionales."
-        );
+        showInlineError(calculationErrorMessage(error));
         return;
       }
 
@@ -618,7 +779,7 @@ const calculatorNextStepItems = [
       headlineLabel.textContent = "Feriado proporcional estimado";
       const headlineDays = document.createElement("p");
       headlineDays.className = "text-2xl font-semibold mt-1";
-      headlineDays.textContent = `${result.proportionalVacationDays.toFixed(2)} días`;
+      headlineDays.textContent = `${formatDays(result.vacationCalendarDays)} días corridos`;
       const headlineValue = document.createElement("p");
       headlineValue.className = "text-4xl font-bold mt-1";
       headlineValue.textContent = fmtCurrency(
@@ -636,18 +797,14 @@ const calculatorNextStepItems = [
       const note = document.createElement("p");
       note.className = "mt-4 text-xs text-muted";
       note.textContent =
-        "Base: 1,25 días hábiles por mes trabajado (art. 71 CT). Valor diario = remuneración mensual ÷ 30.";
+        "Base: 1,25 días hábiles por mes trabajado, más los sábados, domingos y festivos nacionales desde el día siguiente al término (art. 73 CT y Dirección del Trabajo). Valor diario = remuneración mensual ÷ 30.";
 
       const vacationContainer = document.getElementById("resultado-contenido");
       vacationContainer?.replaceChildren(
         headline,
         buildRow("Meses transcurridos", `${vacationMonths}`, "text-secondary"),
         buildRow("Días adicionales", `${vacationExtraDays}`, "text-secondary"),
-        buildRow(
-          "Días proporcionales",
-          `${result.proportionalVacationDays.toFixed(2)}`,
-          "text-accent"
-        ),
+        ...vacationRows(result),
         buildRow(
           "Valor diario",
           fmtCurrency(monthlySalary / 30),
@@ -665,7 +822,7 @@ const calculatorNextStepItems = [
       document.dispatchEvent(
         new CustomEvent("calculator:result", {
           detail: {
-            summaryText: `Feriado proporcional: ${result.proportionalVacationDays.toFixed(2)} días — ${fmtCurrency(result.proportionalVacationAmount)}`,
+            summaryText: `Feriado proporcional: ${formatDays(result.vacationCalendarDays)} días corridos — ${fmtCurrency(result.proportionalVacationAmount)}`,
           },
         })
       );
@@ -680,36 +837,28 @@ const calculatorNextStepItems = [
     }
 
     // --- Modo finiquito completo ---
-    const yearsWorked =
-      parseInt(
-        (document.getElementById("years-worked") as HTMLInputElement).value
-      ) || 0;
-    const monthsWorked =
-      parseInt(
-        (document.getElementById("months-worked") as HTMLInputElement).value
-      ) || 0;
-    const pendingSalaryDays =
-      parseInt(
-        (document.getElementById("pending-salary-days") as HTMLInputElement)
-          .value
-      ) || 0;
     const terminationCause = (
       document.getElementById("termination-cause") as HTMLSelectElement
-    ).value;
+    ).value as FiniquitoTerminationCause;
     const noticeGiven =
       (
         document.querySelector(
           "input[name='notice-given']:checked"
         ) as HTMLInputElement
       )?.value === "si";
-    const gratificacionAnualEl = document.querySelector(
+    const gratification = document.querySelector<HTMLInputElement>(
       'input[name="gratificacion-anual"]:checked'
-    ) as HTMLInputElement | null;
-    const gratificacionAnual = gratificacionAnualEl?.value === "si";
-    const ufValue = Number(
-      (document.getElementById("economic-parameters") as HTMLElement | null)
-        ?.dataset?.uf
-    );
+    )?.value;
+    const annualGratification =
+      gratification === "art-50" || gratification === "art-47"
+        ? gratification
+        : undefined;
+    const economicData = document.getElementById(
+      "economic-parameters"
+    )?.dataset;
+    const ufValue = Number(economicData?.uf);
+    const employerAfcBalance = fieldValue("employer-afc-balance");
+
     const judicialDeclarationType = (
       document.getElementById("judicial-declaration") as HTMLSelectElement
     )?.value as "improcedente-161" | "injustificada-159" | "indebida-160" | "";
@@ -719,29 +868,25 @@ const calculatorNextStepItems = [
       result = estimateFiniquito({
         monthlySalary,
         ufValue: Number.isFinite(ufValue) && ufValue > 0 ? ufValue : undefined,
-        yearsWorked,
-        additionalMonthsWorked: monthsWorked,
-        pendingSalaryDays,
+        yearsWorked: readInteger("years-worked"),
+        additionalMonthsWorked: readInteger("months-worked"),
+        additionalDaysWorked: readInteger("days-worked"),
+        pendingSalaryDays: readInteger("pending-salary-days"),
         monthsSinceLastVacationCycle: vacationMonths,
         additionalVacationDaysWorked: vacationExtraDays,
-        terminationCause: terminationCause as
-          | "necesidad"
-          | "mutuo-acuerdo"
-          | "renuncia"
-          | "disciplinaria"
-          | "vencimiento-obra"
-          | "judicial",
+        pendingVacationDays,
+        terminationDate,
+        terminationCause,
         noticeGiven,
         judicialDeclarationType:
           judicialDeclarationType === "" ? undefined : judicialDeclarationType,
-        gratificacionAnual,
+        annualGratification,
+        imm: Number(economicData?.imm),
+        employerAfcBalance:
+          employerAfcBalance === "" ? undefined : Number(employerAfcBalance),
       });
     } catch (error) {
-      showInlineError(
-        error instanceof Error
-          ? error.message
-          : "No se pudo calcular el finiquito."
-      );
+      showInlineError(calculationErrorMessage(error));
       return;
     }
 
@@ -756,6 +901,20 @@ const calculatorNextStepItems = [
     headlineValue.className = "text-4xl font-bold";
     headlineValue.textContent = fmtCurrency(result.totalEstimate);
     headline.append(headlineLabel, headlineValue);
+    const warnings = [
+      result.afcDeductionUnknown &&
+        "El pago puede ser menor: el empleador puede descontar de la indemnización lo que aportó a tu cuenta AFC. Ingresa ese saldo para incluirlo.",
+      terminationCause === "judicial" &&
+        "No incluye un posible descuento del aporte del empleador a la AFC: revísalo con un profesional.",
+      annualGratification === "art-47" &&
+        "No incluye la gratificación: depende de las utilidades de tu empresa.",
+    ].filter(text => typeof text === "string");
+    for (const text of warnings) {
+      const warning = document.createElement("p");
+      warning.className = "mt-2 text-sm text-foreground";
+      warning.textContent = text;
+      headline.append(warning);
+    }
 
     const notes = document.createElement("ul");
     notes.className = "mt-4 space-y-2 text-xs leading-relaxed text-muted";
@@ -817,11 +976,7 @@ const calculatorNextStepItems = [
         fmtCurrency(result.pendingSalaryAmount),
         "text-secondary"
       ),
-      buildRow(
-        "Feriado proporcional",
-        `${result.proportionalVacationDays.toFixed(2)} días`,
-        "text-secondary"
-      ),
+      ...vacationRows(result),
       buildRow(
         "Monto por feriado proporcional",
         fmtCurrency(result.proportionalVacationAmount),
@@ -837,6 +992,15 @@ const calculatorNextStepItems = [
         fmtCurrency(result.obraFaenaIndemnity),
         result.obraFaenaIndemnity > 0 ? "text-accent" : "text-secondary"
       ),
+      ...(result.afcDeduction > 0
+        ? [
+            buildRow(
+              "Descuento por aporte del empleador a la AFC",
+              `− ${fmtCurrency(result.afcDeduction)}`,
+              "text-secondary"
+            ),
+          ]
+        : []),
       ...(result.baseSalaryCappedByUf
         ? [
             buildRow(
@@ -852,7 +1016,7 @@ const calculatorNextStepItems = [
         result.substituteNoticeIndemnity > 0 ? "text-accent" : "text-secondary"
       ),
       buildRow(
-        "Gratificación proporcional (art. 47)",
+        "Gratificación proporcional (art. 50)",
         fmtCurrency(result.gratificacionProporcionalAmount),
         result.gratificacionProporcionalAmount > 0
           ? "text-accent"
