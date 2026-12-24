@@ -190,7 +190,7 @@ Si tu Formulario 22 muestra un saldo positivo (diferencia a pagar), tienes estas
 
 ### Pagar en línea (recomendado)
 
-Directamente en el portal SII al momento de enviar el formulario, mediante Webpay o transferencia bancaria. Es el método más simple y evita multas siempre que pagues antes del **8 de mayo de 2026**.
+Directamente en el portal SII al momento de enviar el formulario, mediante Webpay o transferencia bancaria. Es el método más simple. En AT2026, el plazo para declarar con pago venció el **30 de abril de 2026**.
 
 ### Convenio de pago
 
@@ -198,7 +198,7 @@ Si no puedes pagar el monto completo, revisa los [convenios de pago de la TGR](h
 
 ### Si no declaras ni pagas: multas y recargos
 
-Declarar fuera de plazo tiene sanciones. Si la declaración atrasada arroja pago, el SII indica multa de 10% sobre los impuestos reajustados cuando el atraso no supera 5 meses; después sube 2% por cada mes o fracción, hasta 30%, y se agrega interés penal. Si arroja devolución o queda sin pago, indica una multa de 1 UTM a 1 UTA. Si estabas obligado y no declaras, el SII puede citarte y dejarte con la anotación «No declarante F22». ([SII FAQ 001_140_3095](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm))
+Declarar fuera de plazo tiene sanciones. Si la declaración atrasada arroja pago, el SII indica multa de 10% sobre los impuestos reajustados cuando el atraso no supera 5 meses; después sube 2% por cada mes o fracción, hasta 30%, y se agrega interés penal. Si arroja devolución o queda sin pago, indica una multa de 1 UTM a 1 UTA. Si estabas obligado y no declaras, el SII puede citarte y dejarte con la anotación «No declarante F22» ([SII: qué pasa si no declaré](https://www.sii.cl/contribuyentes/p7renta.htm)). ([SII FAQ 001_140_3095](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm))
 
 > **Nota de alcance:** Esta guía describe el procedimiento general. No es asesoría tributaria. Si tu situación es compleja (varios empleadores, rentas del exterior, ganancias de capital significativas), considera consultar con un contador o revisor tributario habilitado.
 
