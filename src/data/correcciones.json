@@ -1,6 +1,32 @@
 {
   "corrections": [
     {
+      "id": "calculadora-seguro-cesantia-giros-y-fondo",
+      "date": "2026-12-24",
+      "title": "Pagos hasta agotar el saldo, tope de 11 años y Fondo Solidario en la calculadora de cesantía",
+      "pages": [
+        {
+          "href": "/calculadoras/seguro-cesantia/",
+          "label": "Calculadora de seguro de cesantía"
+        }
+      ],
+      "wrong": [
+        "Terminaba los pagos en el sexto mes aunque quedara saldo: con $5.000.000 y un sueldo de $1.000.000 mostraba $2.800.000 en 6 meses.",
+        "Al estimar el saldo sumaba aportes sin límite de tiempo, aunque la cuenta individual los recibe por un máximo de 11 años en cada trabajo.",
+        "Indicaba que se cumplía el filtro del Fondo Solidario sin revisar si el saldo individual era suficiente.",
+        "No permitía elegir un contrato de casa particular ni explicaba que los pagos usan el promedio de las últimas remuneraciones."
+      ],
+      "fixed": [
+        "Paga el 30 % desde el sexto giro hasta agotar el saldo. En el mismo caso muestra $5.000.000 en 14 meses.",
+        "La estimación considera hasta 132 meses de aportes.",
+        "Si el saldo cubre los cinco pagos ordinarios del Fondo Solidario, indica que no se cumple el requisito de insuficiencia.",
+        "Incluye casa particular y pide el promedio de los últimos 10 meses cotizados, o 5 a plazo fijo."
+      ],
+      "affected": "Quienes consultaron con un saldo superior a 2,8 sueldos, estimaron su saldo con más de 11 años cotizados o revisaron el acceso al Fondo Solidario.",
+      "sources": "Ley 19.728, arts. 5, 9, 15, 24 y 25 (https://www.bcn.cl/leychile/navegar?idNorma=184979); AFC, beneficios (https://www.afc.cl/mi-seguro-de-cesantia/beneficios/). La AFC informa entre 1 y 13 pagos de la cuenta individual y no explica ese máximo; la calculadora sigue el texto de la ley, por lo que en saldos muy altos puede mostrar más pagos.",
+      "prevention": "Pruebas con saldos que superan seis giros, el último giro de hasta 20 %, el límite de 11 años y el umbral de suficiencia del Fondo Solidario por tipo de contrato."
+    },
+    {
       "id": "gratificacion-utilidades-sin-tope",
       "date": "2026-12-24",
       "title": "Gratificación por utilidades (art. 47): sin tope por trabajador",
