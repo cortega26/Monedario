@@ -59,10 +59,20 @@ describe("página «Cómo usamos los datos» vs. Worker de actualización", () =
     expect(normalized).toContain("nombra el proveedor efectivo registrado");
   });
 
-  it("la TMC sigue sin respaldo oficial y con valor de referencia interno", () => {
-    expect(workerIndex).not.toContain("fetchTmcOverride");
-    expect(workerBuild).toContain("DEFAULT_TMC_FALLBACK");
-    expect(normalized).toContain("solo desde mindicador.cl");
+  it("la TMC que se muestra viene del certificado de la CMF, no del snapshot", () => {
+    for (const file of [
+      "src/pages/guias/deuda-credito/index.astro",
+      "src/pages/guias/uf-costo-de-vida/indicadores-economicos.astro",
+      "src/pages/calculadoras/credito-consumo.astro",
+      "src/pages/calculadoras/tarjeta-credito.astro",
+      "src/pages/calculadoras/prepago-credito.astro",
+    ]) {
+      const source = read(file);
+      expect(source, file).toContain("domain/credit/maxConventionalRates");
+      expect(source, file).not.toContain("parameters.tmc");
+      expect(source, file).not.toMatch(/3[.,]49|51[.,]5/);
+    }
+    expect(normalized).toContain("certificado que la CMF publica cada mes");
   });
 
   it("la frecuencia declarada coincide con los cron del Worker", () => {

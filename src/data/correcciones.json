@@ -1,6 +1,52 @@
 {
   "corrections": [
     {
+      "id": "calculadora-credito-cae-y-tasa-maxima",
+      "date": "2026-12-24",
+      "title": "Fórmula de la CAE y tasa máxima convencional en créditos",
+      "pages": [
+        {
+          "href": "/calculadoras/credito-consumo/",
+          "label": "Calculadora de crédito de consumo"
+        },
+        {
+          "href": "/calculadoras/tarjeta-credito/",
+          "label": "Calculadora de tarjeta de crédito"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Simulador de prepago"
+        },
+        {
+          "href": "/guias/deuda-credito/",
+          "label": "Guía de deuda y crédito"
+        },
+        {
+          "href": "/guias/uf-costo-de-vida/indicadores-economicos/",
+          "label": "Indicadores económicos"
+        },
+        {
+          "href": "/como-usamos-los-datos/",
+          "label": "Cómo usamos los datos"
+        }
+      ],
+      "wrong": [
+        "Calculaba la CAE capitalizando la tasa mensual. Con $2.000.000 a 24 meses al 2 % mensual, seguro de $5.000 y gastos de $50.000 mostraba 36,73 %.",
+        "Informaba una tasa máxima convencional de 3,49 % mensual, o 51,5 % anual, para créditos de hasta 200 UF, sin fecha propia.",
+        "Convertía la tasa anual a mensual como si fuera compuesta, sin decirlo.",
+        "Llamaba «hoja TCEA» al documento que en Chile se llama Hoja de Resumen."
+      ],
+      "fixed": [
+        "La CAE es la tasa mensual que iguala lo recibido con los pagos, multiplicada por 12. En el mismo caso muestra 31,70 %.",
+        "Muestra las tasas máximas vigentes desde el 15 de diciembre de 2026 para créditos en pesos a 90 días o más: 41,02 % anual hasta 50 UF, 34,02 % hasta 200 UF y 30,03 % hasta 5.000 UF. La calculadora de crédito avisa si la tasa ingresada las supera.",
+        "Divide por 12 la tasa anual e indica qué hacer si el banco informa una tasa compuesta.",
+        "Usa el nombre Hoja de Resumen."
+      ],
+      "affected": "Quienes compararon la CAE de la calculadora con la de una oferta, usaron la opción de tasa anual o tomaron 3,49 % mensual como máximo legal.",
+      "sources": "CMF, Certificado 12/2026, Diario Oficial del 15-12-2026 (https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/15/44624/01/2918444.pdf); Decreto 43 de 2012 del Ministerio de Economía, definición 23, ecuaciones 1 a 3 (https://www.bcn.cl/leychile/navegar?idNorma=1041744); SERNAC, Hoja de Resumen (https://www.sernac.cl/proteccion-al-consumidor/consumidor-financiero/hoja-resumen-de-cotizacion/).",
+      "prevention": "Pruebas que comprueban que la CAE iguala lo recibido con el valor presente de los pagos, los límites de cada tramo de la tasa máxima y que las páginas la tomen del certificado de la CMF."
+    },
+    {
       "id": "calculadora-tarjeta-pago-minimo",
       "date": "2026-12-24",
       "title": "Pago mínimo y pagos fijos insuficientes en la calculadora de tarjeta de crédito",

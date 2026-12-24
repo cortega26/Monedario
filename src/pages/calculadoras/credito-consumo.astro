@@ -19,12 +19,18 @@ import CalculatorField from "@/components/calculator/CalculatorField.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { calculateConsumerCredit } from "@/application/use-cases/CalculateConsumerCredit";
 import { consumerCreditWorkedExample } from "@/application/use-cases/CalculateConsumerCredit.methodology";
+import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
+import {
+  TMC_CERTIFICATE,
+  TMC_TEXT,
+} from "@/domain/credit/maxConventionalRates";
 import { formatCLP } from "@/utils/formatCLP";
+const { parameters: economicParameters } = await getEconomicParameters();
 const fmtClp = formatCLP;
 const exampleResult = calculateConsumerCredit({
   principal: 2_000_000,
   termMonths: 24,
-  rateValue: 3.49,
+  rateValue: 2,
   rateType: "mensual",
   monthlyInsurance: 0,
   operatingCosts: 0,
@@ -62,23 +68,23 @@ const creditoConsumoFaqs = [
   {
     question: "¿Cómo se calcula el CAE de un crédito de consumo?",
     answer:
-      "La Carga Anual Equivalente (CAE) expresa el costo total del crédito como porcentaje anual. Esta calculadora estima el CAE sumando la cuota mensual (calculada con amortización francesa), los intereses, los seguros y los gastos operacionales, y convierte ese costo a una tasa anual equivalente. Así puedes comparar ofertas de crédito con distinta tasa, plazo o seguros usando un solo número.",
+      "La Carga Anual Equivalente (CAE) expresa el costo total del crédito como porcentaje anual. Se busca la tasa mensual que iguala el dinero que recibes con todos los pagos que harás, incluidos seguros y gastos, y se multiplica por 12. Así puedes comparar ofertas de crédito con distinta tasa, plazo o seguros usando un solo número.",
   },
   {
     question: "¿Qué datos necesito para usar la calculadora de CAE?",
     answer:
-      "Necesitas cuatro datos de la oferta de crédito: el monto que te prestan, el plazo en meses, la tasa de interés (mensual o anual) y, si aplica, el costo mensual del seguro y los gastos notariales u operacionales. La tasa y el seguro vienen en la hoja TCEA que el ejecutivo debe entregarte por ley.",
+      "Necesitas cuatro datos de la oferta de crédito: el monto que te prestan, el plazo en meses, la tasa de interés (mensual o anual) y, si aplica, el costo mensual del seguro y los gastos notariales u operacionales. La tasa y el seguro vienen en la Hoja de Resumen de la cotización.",
   },
   {
-    question: "¿La calculadora de CAE reemplaza la hoja TCEA del banco?",
+    question: "¿La calculadora de CAE reemplaza la Hoja de Resumen del banco?",
     answer:
-      "No. Esta calculadora te da una estimación del CAE para comparar ofertas antes de firmar, pero el CAE oficial lo calcula la institución financiera según la metodología de la CMF. Para la decisión final, revisa la hoja TCEA de cada oferta real y compara los CAE oficiales.",
+      "No. Esta calculadora te da una estimación del CAE para comparar ofertas antes de firmar, pero el CAE oficial lo calcula la institución financiera con las fechas y cobros exactos de tu crédito. Para la decisión final, revisa la Hoja de Resumen de cada oferta real y compara los CAE oficiales.",
   },
   {
     question:
       "¿Por qué el CAE es más alto que la tasa de interés que me ofrecen?",
     answer:
-      "Porque la tasa de interés solo refleja el costo de pedir prestado, mientras que el CAE incluye además los seguros, los gastos notariales y el efecto del plazo. Una tasa mensual del 3,49% equivale a una tasa anual cercana al 51,5%, y al sumar seguros y gastos el CAE sube todavía más. Por eso el CAE es el número que realmente importa para comparar.",
+      "Porque la tasa de interés solo refleja el costo de pedir prestado, mientras que el CAE incluye además los seguros, y los gastos notariales y operacionales. Una tasa de 2% mensual equivale a 24% anual; sin otros cobros, el CAE también es 24%. Al sumar seguros y gastos, el CAE sube. Por eso el CAE es el número que realmente importa para comparar.",
   },
 ];
 ---
@@ -169,15 +175,17 @@ const creditoConsumoFaqs = [
             id="tasa"
             format="decimal"
             label="Tasa de interés (%)"
-            placeholder="Ej: 3.49"
+            placeholder="Ej: 2"
             min="0"
             step="0.01"
-            value="3.49"
+            value="2"
             class="mt-2"
           />
           <p class="mt-1 text-xs text-muted">
-            TMC para créditos hasta 200 UF: ~3.49% mensual (~51.5% anual).
-            Verifica la tasa exacta de tu oferta.
+            Si es anual, la dividimos por 12, como expresa la CMF las tasas en
+            pesos. Máximo legal (TMC) desde el {TMC_TEXT.effectiveFrom}, a 90
+            días o más: {TMC_TEXT.small} hasta 50 UF; {TMC_TEXT.medium} hasta
+            200 UF; {TMC_TEXT.large} hasta 5.000 UF. Cambia cada mes.
           </p>
         </div>
 
@@ -215,7 +223,12 @@ const creditoConsumoFaqs = [
 
       <!-- RESULTADO -->
       <CalculatorResultPanel title="Desglose del crédito" disclaimer>
-        <div id="resultado-contenido" data-is-example="true" aria-live="polite">
+        <div
+          id="resultado-contenido"
+          data-uf={String(economicParameters.uf)}
+          data-is-example="true"
+          aria-live="polite"
+        >
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
               Cuota mensual (Ejemplo ilustrativo)
@@ -228,7 +241,11 @@ const creditoConsumoFaqs = [
             <div class="flex justify-between">
               <span class="text-secondary">CAE</span>
               <span class="font-medium text-foreground/80">
-                {exampleResult.caePercent.toFixed(2)}%
+                {exampleResult.caePercent.toLocaleString("es-CL", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+                %
               </span>
             </div>
             <div class="flex justify-between">
@@ -245,7 +262,7 @@ const creditoConsumoFaqs = [
             </div>
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: crédito de $2.000.000 a 24 meses con tasa 3,49% mensual.
+            Ejemplo: crédito de $2.000.000 a 24 meses con tasa 2% mensual.
             Ingresa tus datos para ver tu resultado.
           </p>
         </div>
@@ -278,9 +295,9 @@ const creditoConsumoFaqs = [
         </li>
       </ul>
       <p class="text-sm text-muted">
-        ⚠️ El CAE calculado aquí es aproximado. El CAE oficial de un crédito lo
-        calcula la institución financiera según metodología CMF. Para comparar
-        ofertas reales usa{" "}
+        ⚠️ Este CAE supone cuotas mensuales iguales y la primera a un mes. El
+        oficial puede variar levemente, porque la institución financiera usa las
+        fechas y cobros exactos de tu crédito. Para comparar ofertas reales usa{" "}
         <a
           href="https://www.comparaonline.cl"
           target="_blank"
@@ -288,7 +305,16 @@ const creditoConsumoFaqs = [
         >
           ComparaOnline
         </a>{" "}
-        o solicita la hoja TCEA a tu banco.
+        o solicita la Hoja de Resumen a tu banco. En el «crédito universal» de
+        las cajas de compensación, la{" "}
+        <a
+          href="https://www.suseso.gob.cl/620/w3-propertyvalue-593703.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SUSESO define el CAE con una tasa compuesta
+        </a>
+        , por lo que ese porcentaje no es comparable con el de esta calculadora.
       </p>
       <p class="text-sm text-muted">
         Si tu duda no es una oferta nueva sino una deuda ya usada, cambia de
@@ -329,17 +355,17 @@ const creditoConsumoFaqs = [
     />
     <MethodologyBlock
       example={consumerCreditWorkedExample.example}
-      notes="La cuota mensual se calcula con la fórmula de amortización francesa (cuota fija). El CAE se estima integrando gastos asociados. Las tasas de referencia corresponden a la tasa máxima convencional vigente publicada por la CMF para operaciones de crédito de consumo."
+      notes="La cuota mensual se calcula con la fórmula de amortización francesa (cuota fija). El CAE es la tasa mensual que iguala el monto líquido recibido con el valor presente de todos los pagos, incluidos seguros y gastos, multiplicada por 12. Las tasas anuales se convierten a mensuales dividiéndolas por 12, porque la CMF expresa en forma lineal las tasas en pesos. Si tu banco informa una tasa anual compuesta, ingresa la mensual."
       sources={[
         {
-          name: "CMF Chile — Tasa máxima convencional",
-          url: "https://www.cmfchile.cl/portal/principal/623/w4-channel.html",
-          date: "2026-03",
+          name: `CMF — Certificado ${TMC_CERTIFICATE.number}, tasa máxima convencional`,
+          url: TMC_CERTIFICATE.url,
+          date: "2026-12",
         },
         {
-          name: "BCCh — Ley 18.010 art. 6 (tasas y CAE)",
-          url: "https://www.bcn.cl/leychile/navegar?idNorma=29438",
-          date: "2026-01",
+          name: "Decreto 43 de 2012, Economía — Información de créditos de consumo (CAE)",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=1041744",
+          date: "2026-12",
         },
       ]}
     />
@@ -375,6 +401,12 @@ const creditoConsumoFaqs = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import { calculateConsumerCredit } from "@/application/use-cases/CalculateConsumerCredit";
+  import {
+    TMC_MIN_TERM_MONTHS,
+    TMC_TEXT,
+    exceedsTmc,
+    tmcAnnualPercentFor,
+  } from "@/domain/credit/maxConventionalRates";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
   import { formatCLP } from "@/utils/formatCLP";
@@ -401,6 +433,10 @@ const creditoConsumoFaqs = [
 
   function fmt(n: number): string {
     return formatCLP(n);
+  }
+
+  function fmtPercent(value: number): string {
+    return `${value.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
   }
 
   function showError(message: string) {
@@ -538,17 +574,14 @@ const creditoConsumoFaqs = [
     const rows = [
       buildRow("Monto solicitado", fmt(monto)),
       buildRow("Plazo", `${plazo} meses`),
+      buildRow("Tasa mensual", fmtPercent(resultado.monthlyRateDecimal * 100)),
       buildRow(
-        "Tasa mensual",
-        `${(resultado.monthlyRateDecimal * 100).toFixed(4)}%`
-      ),
-      buildRow(
-        "Tasa anual equivalente",
-        `${resultado.annualEquivalentRatePercent.toFixed(2)}%`
+        "Tasa anual (mensual × 12)",
+        fmtPercent(resultado.annualRatePercent)
       ),
       buildRow(
         "CAE (Carga Anual Equiv.)",
-        `${resultado.caePercent.toFixed(2)}%`,
+        fmtPercent(resultado.caePercent),
         "text-accent"
       ),
       buildRow("Total intereses", fmt(resultado.totalInterest), "text-danger"),
@@ -559,7 +592,24 @@ const creditoConsumoFaqs = [
     ];
 
     const resultContainer = document.getElementById("resultado-contenido");
-    resultContainer?.replaceChildren(headline, ...rows, insight);
+    const amountUf = monto / parseFloat(resultContainer?.dataset.uf ?? "");
+    const monthlyPercent = resultado.monthlyRateDecimal * 100;
+    const tmcWarning = document.createElement("p");
+    tmcWarning.id = "aviso-tmc";
+    tmcWarning.className = "mt-4 text-sm text-danger";
+    const isOverTmc =
+      plazo >= TMC_MIN_TERM_MONTHS &&
+      Number.isFinite(amountUf) &&
+      exceedsTmc(monthlyPercent, amountUf);
+    if (isOverTmc) {
+      tmcWarning.textContent = `Esta tasa supera el máximo legal para un crédito en pesos de este monto: ${fmtPercent(tmcAnnualPercentFor(amountUf))} anual, vigente desde el ${TMC_TEXT.effectiveFrom}. Pide una explicación antes de firmar.`;
+    }
+    resultContainer?.replaceChildren(
+      headline,
+      ...(isOverTmc ? [tmcWarning] : []),
+      ...rows,
+      insight
+    );
     markResultState(resultContainer, "result");
     scenarioLastInputs = scenarioCandidateInputs;
 
@@ -588,11 +638,11 @@ const creditoConsumoFaqs = [
       )?.value;
       const input = document.getElementById("tasa") as HTMLInputElement;
       if (tipo === "mensual") {
-        input.value = "3.49";
-        input.placeholder = "Ej: 3.49";
+        input.value = "2";
+        input.placeholder = "Ej: 2";
       } else {
-        input.value = "51.5";
-        input.placeholder = "Ej: 51.5";
+        input.value = "24";
+        input.placeholder = "Ej: 24";
       }
     });
   });
@@ -610,7 +660,7 @@ const creditoConsumoFaqs = [
         const r = scenarioLastResult;
         return [
           { label: "Cuota mensual", value: fmt(r.monthlyPaymentTotal) },
-          { label: "CAE", value: `${r.caePercent.toFixed(2)}%` },
+          { label: "CAE", value: fmtPercent(r.caePercent) },
           { label: "Total intereses", value: fmt(r.totalInterest) },
           { label: "Total a pagar", value: fmt(r.totalPaid) },
         ];

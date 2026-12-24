@@ -20,8 +20,8 @@ describe("calculateConsumerCredit", () => {
     expect(result.monthlyPaymentTotal).toBeCloseTo(expectedMonthlyBase, 1);
     expect(result.totalPaid).toBeCloseTo(expectedMonthlyBase * 12, 1);
     expect(result.totalInterest).toBeCloseTo(expectedMonthlyBase * 12 - 1_000_000, 1);
-    // CAE ≥ annual equivalent rate (adds no insurance/costs here, should be equal)
-    expect(result.caePercent).toBeCloseTo(result.annualEquivalentRatePercent, 0);
+    // Sin seguros ni gastos, la CAE es la tasa mensual × 12.
+    expect(result.caePercent).toBeCloseTo(18, 6);
   });
 
   it("computes high-interest revolving credit (annual rate 48%)", () => {
@@ -33,13 +33,12 @@ describe("calculateConsumerCredit", () => {
       rateType: "anual",
     });
 
-    // Monthly rate from annual: (1+0.48)^(1/12) - 1
-    const expectedMonthlyRate = Math.pow(1.48, 1 / 12) - 1;
-    expect(result.monthlyRateDecimal).toBeCloseTo(expectedMonthlyRate, 6);
+    // Tasa anual lineal: 48 % / 12
+    expect(result.monthlyRateDecimal).toBeCloseTo(0.04, 10);
     expect(result.totalInterest).toBeGreaterThan(0);
     // CAE > 0 and > monthly equivalent annualized rate when no extra costs
     expect(result.caePercent).toBeGreaterThan(0);
-    expect(result.annualEquivalentRatePercent).toBeGreaterThan(40);
+    expect(result.annualRatePercent).toBeGreaterThan(40);
   });
 
   it("applies monthly insurance and operating costs to total paid", () => {
@@ -63,7 +62,7 @@ describe("calculateConsumerCredit", () => {
     // Total paid = monthly × n + operating costs
     expect(result.totalPaid).toBeCloseTo((expectedBase + 10_000) * 24 + 50_000, 1);
     // CAE > rate without costs (insurance & operating costs inflate effective rate)
-    expect(result.caePercent).toBeGreaterThan(result.annualEquivalentRatePercent);
+    expect(result.caePercent).toBeGreaterThan(result.annualRatePercent);
   });
 
   it("CAE reflects the true cost including operating costs (net disbursed principal)", () => {
@@ -79,7 +78,7 @@ describe("calculateConsumerCredit", () => {
     });
 
     // CAE should be larger than the nominal equivalent annual rate
-    expect(result.caePercent).toBeGreaterThan(result.annualEquivalentRatePercent);
+    expect(result.caePercent).toBeGreaterThan(result.annualRatePercent);
     // totalInterest = totalPaid - principal (includes operating costs effect)
     expect(result.totalInterest).toBeCloseTo(result.totalPaid - principal, 1);
   });
@@ -104,7 +103,7 @@ describe("calculateConsumerCredit", () => {
         rateValue: 1.5,
         rateType: "mensual",
       })
-    ).toThrow("principal");
+    ).toThrow("El monto del crédito");
   });
 
   it("throws when operating costs exceed principal", () => {
@@ -116,7 +115,58 @@ describe("calculateConsumerCredit", () => {
         rateType: "mensual",
         operatingCosts: 200_000,
       })
-    ).toThrow("operatingCosts");
+    ).toThrow("Los gastos deben ser menores que el monto");
+  });
+
+  describe("CAE = tasa mensual × 12 (CON-01)", () => {
+    const base = {
+      principal: 2_000_000,
+      termMonths: 24,
+      rateValue: 2,
+      rateType: "mensual",
+    } as const;
+
+    it("incluye seguros y gastos: 31,70 % en el caso auditado", () => {
+      const result = calculateConsumerCredit({
+        ...base,
+        monthlyInsurance: 5_000,
+        operatingCosts: 50_000,
+      });
+      expect(result.caePercent).toBeCloseTo(31.7, 2);
+      // La tasa hallada iguala lo recibido con el valor presente de los pagos.
+      const i = result.caePercent / 1200;
+      let presentValue = 0;
+      for (let m = 1; m <= 24; m += 1) {
+        presentValue += result.monthlyPaymentTotal / Math.pow(1 + i, m);
+      }
+      expect(presentValue).toBeCloseTo(1_950_000, 2);
+    });
+
+    it("sin otros cobros coincide con la tasa anual", () => {
+      expect(calculateConsumerCredit(base).caePercent).toBeCloseTo(24, 6);
+    });
+
+    it("resuelve gastos cercanos al monto sin toparse con un máximo", () => {
+      // Un pago de $102.000 a un mes por $1.000 recibidos: 10.100 % mensual.
+      const result = calculateConsumerCredit({
+        ...base,
+        principal: 100_000,
+        termMonths: 1,
+        operatingCosts: 99_000,
+      });
+      expect(result.caePercent).toBeCloseTo(121_200, 4);
+    });
+  });
+
+  it("convierte la tasa anual en forma lineal (CON-03)", () => {
+    const result = calculateConsumerCredit({
+      principal: 2_000_000,
+      termMonths: 24,
+      rateValue: 24,
+      rateType: "anual",
+    });
+    expect(result.monthlyRateDecimal).toBeCloseTo(0.02, 12);
+    expect(Math.round(result.monthlyPaymentTotal)).toBe(105_742);
   });
 
   describe("ejemplo de metodología — anti-drift", () => {

@@ -18,6 +18,7 @@ import { creditPrepaymentWorkedExample } from "@/application/use-cases/SimulateC
 import { resolveEconomicIndicatorDate } from "@/domain/economic/EconomicParameters";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
+import { TMC_TEXT } from "@/domain/credit/maxConventionalRates";
 import { formatCLP } from "@/utils/formatCLP";
 const { parameters: economicParameters } = await getEconomicParameters();
 const ufLastUpdated = resolveEconomicIndicatorDate(economicParameters, "uf");
@@ -157,7 +158,7 @@ const calculatorNextStepItems = [
           max="5"
           step="0.01"
           value="0.8"
-          hint="Hipotecarios: ~0.4–0.8% mensual. Consumo: ~1.5–3.5% mensual."
+          hint="Hipotecarios: ~0.4–0.8% mensual. Consumo: ~1.5–3.4% mensual."
         />
         <div class="mb-4">
           <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
@@ -338,9 +339,9 @@ const calculatorNextStepItems = [
       </p>
       <ul>
         <li>
-          <strong>Crédito de consumo (tasa alta ~3% mensual):</strong> Casi
-          siempre conviene prepagar. Ninguna inversión segura renta más que el
-          36–50% anual que cobran estas deudas.
+          <strong>Crédito de consumo (tasa alta):</strong> Casi siempre conviene
+          prepagar. El máximo legal es de {TMC_TEXT.small} hasta 50 UF, y es
+          difícil que una inversión segura rinda tanto como estas deudas cobran.
         </li>
         <li>
           <strong>Crédito hipotecario (tasa baja ~0.5% mensual):</strong> La

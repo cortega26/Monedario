@@ -1,9 +1,11 @@
+import { monthlyFromLinearAnnual } from "@/domain/credit/maxConventionalRates";
 import { calculateAnnuityPayment } from "@/application/use-cases/shared/creditAmortization";
 
 export interface ConsumerCreditInput {
   principal: number;
   termMonths: number;
   rateValue: number;
+  /** La anual es lineal (mensual × 12), como la expresa la CMF en pesos. */
   rateType: "mensual" | "anual";
   monthlyInsurance?: number;
   operatingCosts?: number;
@@ -15,52 +17,54 @@ export interface ConsumerCreditOutput {
   monthlyPaymentTotal: number;
   totalPaid: number;
   totalInterest: number;
-  annualEquivalentRatePercent: number;
+  /** Tasa mensual × 12. */
+  annualRatePercent: number;
   caePercent: number;
 }
 
 function assertInput(input: ConsumerCreditInput): void {
   if (!Number.isFinite(input.principal) || input.principal <= 0) {
-    throw new Error("principal must be a finite number greater than 0.");
+    throw new Error("El monto del crédito debe ser mayor que 0.");
   }
   if (!Number.isFinite(input.termMonths) || input.termMonths <= 0) {
-    throw new Error("termMonths must be a finite number greater than 0.");
+    throw new Error("El plazo debe ser mayor que 0 meses.");
   }
   if (!Number.isFinite(input.rateValue) || input.rateValue <= 0) {
-    throw new Error("rateValue must be a finite number greater than 0.");
+    throw new Error("La tasa de interés debe ser mayor que 0.");
   }
   if (
     input.operatingCosts !== undefined &&
     input.operatingCosts >= input.principal
   ) {
-    throw new Error(
-      "operatingCosts must be strictly less than principal to avoid negative or zero net disbursed principal."
-    );
+    throw new Error("Los gastos deben ser menores que el monto del crédito.");
   }
 }
 
-function estimateCaePercent(
+/**
+ * CAE = i_f × 12, donde i_f es la tasa mensual que iguala el monto líquido
+ * recibido con el valor presente de todos los pagos. No se capitaliza.
+ */
+function calculateCaePercent(
   netDisbursedPrincipal: number,
   monthlyPaymentTotal: number,
   termMonths: number
 ): number {
   let low = 0;
-  let high = 2;
-  let monthlyRate = 0.05;
+  let high = 1;
+  const presentValueAt = (rate: number) =>
+    (monthlyPaymentTotal * (1 - Math.pow(1 + rate, -termMonths))) / rate;
 
-  for (let i = 0; i < 50; i += 1) {
-    monthlyRate = (low + high) / 2;
-    const presentValue =
-      (monthlyPaymentTotal * (1 - Math.pow(1 + monthlyRate, -termMonths))) /
-      monthlyRate;
-    if (presentValue > netDisbursedPrincipal) {
-      low = monthlyRate;
+  while (presentValueAt(high) > netDisbursedPrincipal) high *= 2;
+  for (let i = 0; i < 60; i += 1) {
+    const middle = (low + high) / 2;
+    if (presentValueAt(middle) > netDisbursedPrincipal) {
+      low = middle;
     } else {
-      high = monthlyRate;
+      high = middle;
     }
   }
 
-  return (Math.pow(1 + monthlyRate, 12) - 1) * 100;
+  return high * 12 * 100;
 }
 
 export function calculateConsumerCredit(
@@ -72,7 +76,7 @@ export function calculateConsumerCredit(
   const operatingCosts = input.operatingCosts ?? 0;
   const monthlyRateDecimal =
     input.rateType === "anual"
-      ? Math.pow(1 + input.rateValue / 100, 1 / 12) - 1
+      ? monthlyFromLinearAnnual(input.rateValue) / 100
       : input.rateValue / 100;
 
   const monthlyPaymentBase = calculateAnnuityPayment(
@@ -91,9 +95,8 @@ export function calculateConsumerCredit(
     monthlyPaymentTotal,
     totalPaid,
     totalInterest,
-    annualEquivalentRatePercent:
-      (Math.pow(1 + monthlyRateDecimal, 12) - 1) * 100,
-    caePercent: estimateCaePercent(
+    annualRatePercent: monthlyRateDecimal * 12 * 100,
+    caePercent: calculateCaePercent(
       netDisbursedPrincipal,
       monthlyPaymentTotal,
       input.termMonths
