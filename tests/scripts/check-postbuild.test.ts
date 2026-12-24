@@ -25,6 +25,7 @@ import {
   findRawEconomicInterpolations,
   findSitemapLastmodIssues,
   findTrackingParamLocs,
+  findUnresolvedIslands,
   hasNoindex,
   hasNoindexFollow,
   ogImageDistPath,
@@ -329,6 +330,18 @@ describe("parseScriptSrc", () => {
     const result = parseScriptSrc(headers);
     expect(result.hasHashes).toBe(false);
     expect(result.hasUnsafeInline).toBe(false);
+  });
+});
+
+describe("findUnresolvedIslands", () => {
+  it("reports a placeholder left without its component", () => {
+    expect(findUnresolvedIslands('<div data-island="inversion-checklist"></div>')).toEqual([
+      "inversion-checklist",
+    ]);
+  });
+
+  it("ignores a page where the component replaced it", () => {
+    expect(findUnresolvedIslands('<div class="checklist-inversion"></div>')).toEqual([]);
   });
 });
 

@@ -1,0 +1,2498 @@
+---
+title: "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta"
+seoTitle: "Bancos y Fintech en Chile: Cómo Elegir | Monedario"
+author: "Equipo Monedario"
+description: "Guía neutral para elegir dónde tener tu dinero en Chile: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada."
+slug: bancos-y-fintech-chile
+pubDate: 2026-06-17T12:00:00-04:00
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - bancos
+  - fintech
+  - cuenta-vista
+  - cuentarut
+  - finanzas-personales
+category: general
+cluster: bancos-fintech
+topicRole: owner
+canonicalTopic: tipos-de-cuenta-banco-vs-fintech-chile
+lang: es-CL
+heroImage: /images/hero/bancos-y-fintech-chile.avif
+featured: false
+draft: false
+articleAdvisory: "Contenido educativo. Tarifas y productos cambian; verifica directamente con cada banco o fintech antes de contratar."
+articleLead:
+  answer: "Si no se necesitan cheques, para el uso diario corresponde una cuenta vista, como la CuentaRUT de BancoEstado: según la CMF permite débito, remuneraciones y giros, y no admite cheques. Si se necesitan cheques, corresponde la cuenta corriente; para juntar dinero, la cuenta de ahorro. Antes de contratar con una app, conviene anotar la razón social de quien presta el servicio y buscarla en la CMF: en el listado de bancos, en la lista de emisores no bancarios de tarjetas de pago con provisión de fondos o, para los servicios profesionales enumerados en la Ley 21.521, en el Registro de Prestadores de Servicios Financieros."
+  validAsOf: 2026-12-17
+  officialSources:
+    - label: "CMF Educa — Cuenta vista"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-27449.html"
+    - label: "BancoEstado — CuentaRUT"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+    - label: "CMF — Registro de Prestadores de Servicios Financieros"
+      href: "https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O"
+    - label: "CMF — Listado de bancos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/"
+    - label: "CMF — Emisores no bancarios de tarjetas de pago con provisión de fondos"
+      href: "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/"
+  covers:
+    - "Qué tipos de cuenta existen y para qué sirve cada una."
+    - "En qué se diferencia un banco de una fintech."
+    - "Cómo abrir una cuenta básica (CuentaRUT) y qué pide."
+    - "Cuánto cuesta usar la CuentaRUT y reponer la tarjeta."
+    - "Cómo verificar quién presta el servicio: banco, servicio de la Ley 21.521 o tarjeta prepago."
+  limits:
+    - "No compara tarifas entre entidades ni rankea bancos o fintech específicos."
+    - "No reemplaza asesoría financiera personalizada."
+    - "Las tarifas y condiciones cambian; verifica directamente con cada entidad."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.bancos-y-fintech-chile
+  computedAt: "2026-07-01"
+---
+
+> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.
+
+Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.
+
+## ¿Qué cuenta me conviene?
+
+> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF.
+>
+> **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
+
+### Cuenta vista
+
+Según la CMF, quien la tiene «no tiene la posibilidad de tener cheques». Con ella puedes recibir remuneraciones, usar tarjeta de débito y hacer giros.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html)._
+
+### Cuenta corriente
+
+Funciona con «cheques, tarjeta de débito u otros». Según la CMF, un requisito frecuente es que el cliente «demuestre solvencia económica», y la evaluación varía según el banco. Conviene consultar el criterio del banco que te interese.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
+
+### Cuenta de ahorro
+
+En la cuenta de ahorro a plazo con giro diferido, la CMF establece una «anticipación mínima de 30 días corridos» para avisar al banco. Como excepción, el banco puede permitir a las personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos.
+
+_Vigencia: 2026-12-17. Fuente: [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html)._
+
+## Banco o fintech: qué cambia
+
+Tener una app no define el régimen. Importa qué servicio específico presta la entidad y bajo qué marco. La Ley 21.521 (Ley Fintec) se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Estas son sus reglas clave, con el texto primero y la explicación después:
+
+- **Art. 5, Ley 21.521:** para los servicios profesionales que enumera, rige como regla general que los prestadores estén «inscritos en el Registro». La misma norma admite excepciones «sin necesidad de estar inscritos», según el marco propio de cada entidad. Por ejemplo, sus numerales 3, 5 y 7 incluyen a los bancos: enrutamiento de órdenes e intermediación de instrumentos financieros (3), asesoría de inversión (5) e intermediación y custodia de instrumentos financieros (7).
+- **Art. 7, Ley 21.521:** para los prestadores sujetos al régimen del Registro de Prestadores de Servicios Financieros (RPSF) que prestan los servicios enumerados, «se deberá contar con la autorización respectiva de la Comisión». Esta exigencia se refiere solo a ese régimen: no se extiende a las entidades que operan sin necesidad de estar inscritas según su marco propio.
+- **Art. 23, Ley 21.521 (a futuro):** los proveedores de servicios basados en información o de iniciación de pagos del sistema de finanzas abiertas, según corresponda, deberán «obtener su consentimiento previo y explícito» antes de consultar información o iniciar pagos en tu nombre.
+- **NCG 502 (CMF):** «La presente normativa entra en vigor a contar del 3 de febrero de 2024» (p. 126). Desarrolla el régimen de inscripción y autorización del título II.
+
+> **Nota (resumen orientativo):** Esta síntesis simplifica la norma para fines informativos y no reemplaza su texto. Su aplicación puede depender del servicio, del prestador y de la interpretación administrativa o judicial. Revisa la fuente oficial o asesórate si es un caso complejo.
+
+_Vigencia: 2026-12-17. Fuentes: [Ley 21.521, BCN](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03), [NCG 502 CMF](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf)._
+
+## Cómo verificar quién presta el servicio
+
+> **Respuesta rápida:** busca la razón social exacta de la entidad, no el nombre de la app, en la lista de la CMF que corresponde a su servicio: bancos, emisores de prepago no bancarios o, para los servicios profesionales enumerados en la Ley 21.521, el Registro de Prestadores de Servicios Financieros.
+>
+> **Excepciones frecuentes:** la inscripción en el registro no equivale a autorización. La CMF dice: «La sola inscripción en el RPSF no habilita». El art. 5 permite a los bancos prestar sin esa inscripción, conforme a su marco legal, los servicios de enrutamiento de órdenes, intermediación y custodia de instrumentos financieros y asesoría de inversión (n.º 3, 5 y 7).
+>
+> **Vigencia:** 2026-12-17.
+>
+> **Fuente(s):** [CMF, trámite de inscripción y autorización](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios), [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O).
+
+**Pasos de verificación** (regla general: usar la lista que corresponde al servicio; excepción: la inscripción por sí sola no basta, ver paso 5):
+
+1. **Anota la razón social exacta.** Por ejemplo, BancoEstado figura como «BANCO DEL ESTADO DE CHILE».
+2. **Si dice ser banco**, búscalo en el [listado de bancos de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Bancos/).
+3. **Si ofrece tarjeta de prepago o «Cuenta de Provisión de Fondos» de un emisor no bancario**, búscalo en la [lista de emisores no bancarios de la CMF](https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Bancos-e-Instituciones-Financieras/Emisores-de-Tarjetas-de-Pago-con-Provision-de-Fondos-no-Bancarias/), que son «Sociedades Anónimas Especiales autorizadas por la CMF».
+4. **Para los servicios profesionales enumerados en el art. 5 de la Ley 21.521**, consulta el [Registro de Prestadores de Servicios Financieros](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y comprueba qué servicio figura autorizado para la entidad. Si invoca una excepción, contrástala por separado con el art. 5 y su normativa específica. La ausencia en el registro no acredita una exención.
+5. **Distingue inscripción de autorización.** El [trámite de inscripción](https://www.cmfchile.cl/cmf/principal/Atencion-supervisados/Tramites-de-otras-entidades/Registros-publicos/60920:Inscripcion-en-Registro-de-Prestadores-de-Servicios-Financieros-y-solicitud-de-autorizacion-de-servicios) y la autorización para un servicio son cosas distintas.
+6. **Si no encuentras a la entidad o el servicio** en la lista que corresponde, no tienes verificación de que esté regulada para eso. Antes de concluir algo, comprueba si el servicio cuenta con autorización específica o si aplica una excepción.
+
+_Vigencia: 2026-12-17._
+
+## Calendario: finanzas abiertas y normativa CMF
+
+### Qué cambia entre 2023 y 2027
+
+- **Qué está aprobado (ley y normas):** la Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. La CMF la desarrolla con la [NCG 502](https://www.cmfchile.cl/normativa/ncg_502_2024.pdf), la [NCG 514](https://www.cmfchile.cl/normativa/ncg_514_2024.pdf), dictada por primera vez el 3 de julio de 2024, y la [NCG 569](https://www.cmfchile.cl/normativa/ncg_569_2026.pdf), que modifica la NCG 514.
+- **Desde cuándo rige (vigencia legal):** el primero transitorio de la ley fija «treinta días después de su publicación», es decir, vigencia general desde el 3 de febrero de 2023, con excepciones; entre ellas, los títulos II y III quedan sujetos a normativa de la CMF (artículo primero transitorio de la ley). La NCG 502, sobre el régimen de inscripción y autorización del título II, «entra en vigor a contar del 3 de febrero de 2024».
+- **Implementación operativa.** La NCG 569 menciona 36 meses desde la primera publicación de la NCG 514 (§ D, p. 39) y también desde su primera dictación (p. 41). Son referencias distintas. Para finanzas abiertas, la CMF comunicó una «entrada en vigencia prevista para julio de 2027», precedida por pruebas en el [sandbox ATENA](https://www.cmfchile.cl/cmf/prensa/Comunicados/113897:CMF-lanza-Sandbox-Tecnologico-ATENA-para-la-implementacion-del-Sistema-de-Finanzas-Abiertas). Julio de 2027 es una previsión, no una fecha cierta.
+- **Julio de 2027 sería solo el inicio.** Según la NCG 569 (§ D, pp. 39-41), una vez vigente la norma hay una implementación gradual, con plazos para habilitar las interfaces de datos (API): entre 5 y 18 meses para bancos y emisores de tarjetas de crédito y de prepago, y entre 20 y 30 meses para las demás entidades que indica la norma.
+- **Qué cambia hoy y después (comparación):** hoy rigen la Ley 21.521 (vigencia general desde el 3 de febrero de 2023, con excepciones) y la NCG 502 (desde el 3 de febrero de 2024). Después, si se cumple la previsión de julio de 2027, las conexiones se habilitarían por etapas y el art. 23 aplicaría a los proveedores de servicios basados en información o de iniciación de pagos, según corresponda. No des por disponible una conexión solo porque llegó esa fecha: confirma que la entidad y la función que te interesan ya estén habilitadas.
+- **Fuentes oficiales:** las enlazadas en este bloque. Vigencia: 2026-12-17.
+
+## Cómo abrir una CuentaRUT
+
+La CuentaRUT es una cuenta vista de BancoEstado. Las condiciones de este bloque son solo de este producto.
+
+- **Renta y antecedentes:** BancoEstado no exige acreditar renta ni antecedentes comerciales.
+- **Identificación:** BancoEstado pide «Cédula de Identidad Nacional vigente». ChileAtiende indica cédula de identidad vigente para chilenos y extranjeros. El RUT por sí solo no basta.
+- **Edad mínima:** 12 años.
+- **Sucursal, a cualquier edad:** BancoEstado indica que debes [ir en persona](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html) si tus nombres o apellidos tienen caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas que te represente un familiar directo o si tienes más de 100 años.
+
+### Entre 12 y 17 años
+
+Antes de empezar, revisa [cuándo BancoEstado exige ir a una sucursal](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html). Debes ir si eres extranjero o si tu padre o tu madre es extranjero, si el progenitor que te representa no es cliente del banco o si te representa una persona distinta de tu padre o madre.
+
+Si no estás en esos casos ni en los generales de arriba, tienes dos opciones:
+
+- **Por la app.** Tu padre o madre debe ser cliente de BancoEstado y tener la aplicación activa. Puedes iniciar la solicitud en tu teléfono para que la autorice en su app. También puede iniciarla desde su app para que tú completes la activación en la tuya.
+- **Por la web.** Puedes [iniciar la solicitud en línea](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html) y terminar el trámite en persona junto a tu representante legal.
+
+Para el trámite presencial, lleven ambas cédulas vigentes. Para acreditar la filiación o representación, lleven el certificado de nacimiento o la libreta de familia que identifique al representante. Si corresponde, presenten la resolución judicial ejecutoriada que otorga la representación. Si el certificado, la libreta o la resolución se emitió en el extranjero, BancoEstado pide legalización o apostilla.
+
+Si llegaste recién al país, consulta la [guía de finanzas para migrantes en Chile](/posts/finanzas-para-migrantes-chile/).
+
+_Fuentes al 23 de diciembre de 2026: [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html) y [ChileAtiende, ficha de BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)._
+
+## Tarifas de la CuentaRUT
+
+**Transferencias electrónicas nacionales a otros bancos.** Son gratuitas desde el 15 de abril de 2026. No hay que activar el beneficio. Así lo indican el [anuncio fechado del banco](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html) y la [respuesta específica sobre transferencias](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html).
+
+**Cajeros de otros bancos.** Cada giro cuesta $300 y cada consulta de saldo cuesta $100. En los cajeros de BancoEstado ambas operaciones son gratuitas.
+
+**Compras internacionales y uso en el extranjero.** Cada transacción cuesta 1,9% del monto, con un mínimo de US$0,5. Aplica a las compras internacionales por internet desde Chile y a las compras o retiros de efectivo en el extranjero.
+
+**Duplicado de cartola.** Pedirlo en una sucursal BancoEstado o en BancoEstado Express cuesta UF 0,05 más IVA por cada emisión.
+
+### Cuánto cuesta reponer la tarjeta
+
+- **En persona.** Por extravío, robo o hurto cuesta $1.000 en sucursales BancoEstado, oficinas BancoEstado Express y Centros de Tarjetas del Metro. Por deterioro, el cambio es gratis si entregas la tarjeta anterior.
+- **Con despacho a domicilio.** El [trámite de reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html) y [ChileAtiende](https://www.chileatiende.gob.cl/fichas/70638/1/pdf) indican $4.900. Si cambias una tarjeta de banda magnética sin chip por una con chip, BancoEstado indica que el cambio es gratuito incluso con despacho.
+
+**Antes de pagar**, revisa el importe en la app, porque el banco puede reajustar sus tarifas. La [respuesta general sobre reposición](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y la [pregunta frecuente sobre despacho](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html) indican $4.900 para la reposición con despacho.
+
+_Tarifas contrastadas el 23 de diciembre de 2026._
+
+=====
+---
+title: "Cómo ordenar tus finanzas en Chile siendo migrante"
+author: "Equipo Monedario"
+description: "Guía práctica para extranjeros en Chile: cómo obtener el RUT, abrir una cuenta básica (CuentaRUT) y arrendar una vivienda. Pasos orientativos con remisión a fuentes oficiales."
+heroImage: /images/hero/finanzas-para-migrantes-chile.avif
+slug: finanzas-para-migrantes-chile
+pubDate: 2026-06-22T12:00:00-04:00
+tags:
+  - migrantes
+  - rut
+  - cuentarut
+  - arriendo
+  - finanzas-personales
+category: general
+cluster: finanzas-migrantes
+topicRole: owner
+canonicalTopic: finanzas-iniciales-migrantes-chile
+lang: es-CL
+featured: false
+updatedDate: 2026-12-23T12:00:00-03:00
+draft: false
+articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
+articleLead:
+  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Si eres mayor de edad, con cédula vigente puedes solicitar una CuentaRUT en BancoEstado; algunos casos exigen ir a una sucursal. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
+  validAsOf: 2026-06-22
+  officialSources:
+    - label: "SII — Obtención de RUT (inscripción)"
+      href: "https://www.sii.cl/destacados/educacion/ciclo_vida_contribuyente/paso_01.html"
+    - label: "SII — Documentos para inscribirse en el RUT"
+      href: "https://www.sii.cl/preguntas_frecuentes/rut_inicio_actividades/001_105_0135.htm"
+    - label: "ChileAtiende — Cédula de identidad para extranjeros (RUN)"
+      href: "https://www.chileatiende.gob.cl/fichas/3337"
+    - label: "BancoEstado — CuentaRUT"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+    - label: "ChileAtiende — CuentaRUT BancoEstado"
+      href: "https://www.chileatiende.gob.cl/fichas/70638/1/pdf"
+    - label: "BCN — Ley N° 20.609 (no discriminación arbitraria)"
+      href: "https://www.bcn.cl/leychile/navegar?idNorma=1042092"
+  covers:
+    - "Cómo obtener el RUT en Chile siendo extranjero."
+    - "Cómo abrir la CuentaRUT con cédula de identidad vigente."
+    - "Qué documentos puede pedirte un propietario al arrendar."
+  limits:
+    - "No cubre visados ni estatus migratorio."
+    - "No cubre AFP, cotizaciones de salud ni remesas."
+    - "Los procedimientos de trámites cambian; verifica en la fuente oficial antes de actuar."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.finanzas-para-migrantes-chile
+  computedAt: "2026-07-01"
+---
+
+> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar.
+> Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl),
+> Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl).
+
+Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad
+tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos
+que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar,
+así que te indicamos dónde confirmar cada uno antes de actuar.
+
+---
+
+## Paso 1 — El RUT y la cédula de extranjero
+
+El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas
+y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes
+residencia en Chile o no.
+
+### ¿Necesitas solicitar un RUT?
+
+**Si ya tienes residencia y cédula de identidad para extranjeros:**
+No debes solicitar un RUT por separado. El SII registra automáticamente a las personas
+extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para
+efectos tributarios. Tu cédula de extranjero ya incluye ese número.
+
+Fuente: [SII — Obtención de RUT](https://www.sii.cl/destacados/educacion/ciclo_vida_contribuyente/paso_01.html),
+[SII — RUT para personas extranjeras](https://www.sii.cl/contribuyentes/contribuyentes_individuales/chilenos_extranjero/rol_unico_tributario.htm)
+
+**Si no tienes residencia y causas o puedes causar impuestos en Chile:**
+Puedes solicitar tu inscripción en el RUT por internet en [sii.cl](https://www.sii.cl). Esta
+vía está pensada para quien tiene una situación tributaria que la justifique, no para toda
+persona extranjera sin residencia. Los documentos exigidos dependen de tu situación y del
+tipo de trámite tributario. Verifica los requisitos actuales en
+[sii.cl](https://www.sii.cl/preguntas_frecuentes/rut_inicio_actividades/001_105_0135.htm) antes de actuar.
+
+> **Verificado con fuente oficial al 2026-06-22.** Fuente: SII (O9, O10, O11). Los requisitos
+> pueden cambiar; consulta sii.cl para la información más reciente.
+
+### ¿Para qué se usa el RUT en la práctica?
+
+Algunos bancos, propietarios y empleadores lo solicitan. Sin embargo, no tener cédula o RUN
+definitivo no impide por sí solo trabajar formalmente ni cotizar: la Dirección del Trabajo
+permite registrar trabajadores migrantes con pasaporte o DNI extranjero mientras no tienen
+RUT del Registro Civil; la Superintendencia de Pensiones permite cotizar en AFP con
+identificación provisoria; Fonasa admite trámites con RUT provisorio y pasaporte. Los
+detalles de cada trámite están fuera del alcance de este artículo — verifica con la entidad
+correspondiente.
+
+Fuentes: [DT](https://www.dt.gob.cl/portal/1628/w3-article-119155.html),
+[SP](https://www.spensiones.cl/portal/institucional/594/w3-article-12267.html),
+[ChileAtiende — Fonasa](https://www.chileatiende.gob.cl/fichas/5241)
+
+---
+
+## Paso 2 — Cuenta bancaria: la CuentaRUT es la puerta de entrada
+
+La **CuentaRUT de BancoEstado** es una cuenta de depósito a la vista disponible para
+extranjeros en Chile.
+
+### ¿Qué necesitas para abrirla?
+
+- **Cédula de identidad vigente.** El número de RUT por sí solo no basta.
+- **Por la app:** confirma los requisitos según tu edad y situación antes de iniciar el trámite.
+- **Vía web:** puedes iniciar la solicitud en línea, pero el contrato debe firmarse
+  presencialmente en una sucursal.
+
+> Fuente: [BancoEstado — CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
+
+**¿Hay edad mínima?**
+Sí: la CuentaRUT se puede abrir desde los 12 años. Entre los 12 y 17 años interviene un
+representante legal. Para usar la app, el padre o la madre debe ser cliente y tener la app activa.
+Debes acudir a una sucursal si eres menor extranjero, si tu padre o madre es extranjero,
+si el progenitor no es cliente o si te representa otra persona. Lleva ambas cédulas
+y el documento que acredite la filiación o representación. Si se emitió en el extranjero, debe estar legalizado o apostillado.
+A cualquier edad, BancoEstado también pide ir a una sucursal si tus nombres o apellidos tienen
+caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas
+que te represente un familiar directo o si tienes más de 100 años.
+
+> Fuente: [BancoEstado — menores](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html) y [documentación](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
+> Revisión parcial de CuentaRUT del 23 de diciembre de 2026. El resto de la guía conserva su fecha de corte.
+
+### ¿Hay otras opciones?
+
+Otros bancos y fintech también operan en Chile. Los requisitos para extranjeros varían por
+institución:
+
+- **Santander** (Cuenta Más Lucas): requiere cédula vigente y evaluación comercial. Su página
+  no garantiza que toda persona extranjera califique.
+- **BCI** (Cuenta Digital): requiere cédula vigente, acreditación de ingresos y evaluación
+  comercial. Verifica la elegibilidad directamente con el banco.
+- **Tenpo:** requiere RUT y cédula chilena vigente y física para el registro — puede ser un
+  requisito bloqueante si aún no tienes cédula de extranjero.
+
+Verifica las condiciones actuales directamente con cada banco o fintech antes de intentar
+la apertura, ya que los requisitos cambian con frecuencia.
+
+Fuentes: [Santander](https://banco.santander.cl/personas/planes/cuenta-mas-lucas/),
+[BCI](https://www.bci.cl/personas/abrir-cuenta-corriente/cuenta-digital/preguntas-frecuentes),
+[Tenpo](https://www.tenpo.cl/como-abrir-tu-cuenta)
+
+---
+
+## Paso 3 — Arrendar: qué te pueden pedir y cómo prepararte
+
+El SII indica que incluso un turista extranjero puede figurar en un contrato privado de
+arriendo usando su pasaporte o documento de identidad extranjero, sin necesitar un RUT.
+
+> **Resumen orientativo — marco legal** (BCN 2026-06-22; verifica el texto vigente antes de actuar):
+>
+> - **Ley N° 18.101** (arrendamientos urbanos): no establece un requisito general de
+>   nacionalidad para el arrendatario.
+> - **Ley N° 21.461** (restitución y cobro): modificó los procedimientos de restitución
+>   del inmueble arrendado; no establece requisitos especiales de acceso para personas extranjeras.
+> - **Ley N° 20.609, art. 2** (no discriminación arbitraria): define la discriminación
+>   arbitraria, según su texto, como toda “distinción, exclusión o restricción que carezca de
+>   justificación razonable, efectuada por agentes del Estado o particulares”, y enumera la
+>   nacionalidad entre los motivos relevantes. Esto no significa que toda distinción por
+>   nacionalidad sea automáticamente ilícita: para serlo debe carecer de justificación
+>   razonable y afectar el ejercicio legítimo de derechos fundamentales.
+>
+> Este resumen tiene fines orientativos, su aplicación depende de las circunstancias de cada
+> caso y no reemplaza asesoría legal profesional.
+
+Fuentes: [BCN — Ley N° 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526),
+[BCN — Ley N° 21.461](https://www.bcn.cl/leychile/Navegar?idNorma=1178004),
+[BCN — Ley N° 20.609](https://www.bcn.cl/leychile/navegar?idNorma=1042092),
+[SII — RUT para personas extranjeras](https://www.sii.cl/contribuyentes/contribuyentes_individuales/chilenos_extranjero/rol_unico_tributario.htm)
+
+### ¿Qué documentos puede pedirte el propietario?
+
+Los antecedentes económicos y garantías se acuerdan en cada contrato, dentro de los límites
+legales y sin discriminación arbitraria. Lo que cada propietario exige varía — consulta
+directamente con él:
+
+- **Cédula de identidad** (chilena o de extranjero) o pasaporte.
+- **RUT**, en los casos en que el propietario lo solicite como parte de sus condiciones.
+- **Comprobante de ingresos**, para acreditar capacidad de pago.
+- **Garantías adicionales:** consulta directamente con el propietario qué condiciones exige.
+
+### Consejo práctico
+
+Si llevas poco tiempo en Chile, conversa con el propietario sobre las condiciones que pueden
+acordar. Tener documentos de identidad e ingresos en orden facilita el proceso.
+
+### ¿El arriendo puede ir en UF?
+
+Sí, es una práctica que existe en el mercado de arriendo chileno. Según el Banco Central, la
+UF (Unidad de Fomento) es un índice de reajustabilidad: su valor se reajusta diariamente entre
+el día 10 de cada mes y el día 9 del siguiente, de acuerdo con la variación del IPC del mes
+calendario anterior. Si el contrato fija el arriendo en UF, su equivalente en pesos dependerá
+del valor vigente y de lo pactado en el contrato. Puedes convertir cualquier valor en UF a
+pesos con la [calculadora de UF](/calculadoras/conversor-uf/).
+
+Fuente: [Banco Central de Chile — metodología de la Unidad de Fomento](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)
+
+---
+
+## Lo que viene después
+
+Una vez que tienes RUT, cuenta y vivienda, los siguientes pasos comunes son:
+
+- **Contrato de trabajo y cotizaciones:** la Dirección del Trabajo permite registrar
+  trabajadores migrantes con pasaporte o DNI extranjero mientras no tienen RUT del Registro
+  Civil. No tener aún la cédula de extranjero no impide por sí solo iniciar un proceso
+  laboral formal. Los detalles de AFP, salud y contratos están fuera del alcance de este
+  artículo — verifica con la entidad correspondiente.
+- **Ampliar tu acceso bancario:** la CuentaRUT es el punto de partida. Qué productos
+  adicionales puedes llegar a acceder depende de cada banco y de tu historial — consulta
+  condiciones directamente con cada entidad. La guía
+  [bancos y fintech en Chile: cómo elegir dónde tener tu cuenta](/posts/bancos-y-fintech-chile/)
+  profundiza en las opciones disponibles.
+- **Remesas:** enviar dinero a tu país de origen tiene sus propias herramientas y costos —
+  también escapa al alcance de este artículo.
+
+---
+
+## Preguntas frecuentes
+
+**¿Necesito residencia definitiva para abrir la CuentaRUT?**
+BancoEstado exige cédula de identidad vigente. Si eres extranjero, confirma con el banco qué documento acepta en tu caso y si debes acudir a una sucursal.
+
+**¿Puedo obtener RUT sin haber vivido en Chile?**
+Depende de tu situación. Si ya tienes residencia y cédula de extranjero, el SII te registra
+automáticamente con tu RUN — no necesitas tramitar un RUT por separado. Si no tienes
+residencia y causas o puedes causar impuestos en Chile, el SII dispone de inscripción por
+internet en sii.cl; los documentos exigidos dependen de tu caso. No es una vía abierta a toda
+persona extranjera sin residencia. Verifica los requisitos actuales en sii.cl antes de actuar.
+
+**¿Cuánto tarda el RUT del Registro Civil?**
+El plazo varía según el flujo del Registro Civil y el tipo de permiso. Para saber el plazo
+actual, consulta directamente en registrocivil.cl o llama a sus sucursales.
+
+**¿Puedo arrendar si recién llegué y no tengo historial crediticio?**
+La legislación de arrendamientos urbanos no establece un requisito de historial crediticio
+ni de nacionalidad. Los antecedentes que el propietario puede exigirte se acuerdan en cada
+contrato; consulta directamente con él qué condiciones acepta.
+
+**¿Cuáles son las cuentas más fáciles de abrir para un migrante?**
+La CuentaRUT de BancoEstado es la opción que cubrimos en este artículo con respaldo de
+fuente verificada. Para otras opciones — fintechs como MACH o Tenpo, u otros bancos —
+verifica directamente con cada entidad, ya que los requisitos para extranjeros varían y
+cambian con frecuencia.
+
+=====
+---
+title: "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo"
+seoTitle: "Fondo de Emergencia en Chile: Cuánto Ahorrar | Monedario"
+author: "Equipo Monedario"
+description: "Guía práctica para construir tu colchón de emergencia en Chile: cuánto ahorrar, en qué instrumentos con liquidez real y cómo hacerlo paso a paso."
+slug: fondo-emergencia-chile
+pubDate: 2026-05-03T12:00:00-04:00
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - fondo-emergencia
+  - ahorro
+  - presupuesto
+  - finanzas-personales
+  - liquidez
+category: general
+cluster: presupuesto-control-financiero
+lang: es-CL
+featured: false
+draft: false
+heroImage: /images/hero/fondo-emergencia-chile.avif
+topicRole: owner
+canonicalTopic: fondo-emergencia-colchon
+articleAdvisory: "Contenido educativo. Las cifras de referencia son orientativas; ajusta la meta a tus gastos reales y situación laboral."
+articleLead:
+  answer: "Un fondo de emergencia es dinero accesible para cubrir gastos urgentes inesperados. Una referencia habitual, no una norma, es juntar entre 3 y 6 meses de gastos esenciales, según tu situación, en un instrumento con liquidez inmediata o de muy corto plazo."
+  nextStepHref: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/"
+  nextStepLabel: "Ver opciones de ahorro e inversión"
+  validAsOf: 2026-09-29
+  officialSources:
+    - label: "CMF — Comisión para el Mercado Financiero"
+      href: "https://www.cmfchile.cl/portal/principal/613/w3-channel.html"
+    - label: "BancoEstado — Cuenta RUT"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+  covers:
+    - "Por qué necesitas un fondo de emergencia antes de invertir."
+    - "Cómo estimar tu meta según tu situación laboral."
+    - "Qué instrumentos chilenos tienen la liquidez que necesitas."
+    - "Errores comunes y cómo evitar usarlo mal."
+  limits:
+    - "No compara tasas de interés entre bancos ni productos específicos."
+    - "No reemplaza asesoría financiera personalizada."
+    - "Las características operativas de cada instrumento pueden cambiar; verifica directamente con tu banco."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.fondo-emergencia-chile
+  computedAt: "2026-05-12"
+---
+
+> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo.
+
+Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que conviene no saltarse: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo.
+
+Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días.
+
+Si ya tienes un [presupuesto mensual ordenado](/posts/como-hacer-presupuesto-mensual-chile/), el fondo de emergencia es el siguiente paso natural. Es el puente entre el control de gastos del día a día y la decisión de empezar a invertir.
+
+## ¿Qué es un fondo de emergencia y para qué sirve?
+
+Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubrir gastos urgentes e imprevistos. No es ahorro para vacaciones. No es el enganche de una cuenta de ahorro a largo plazo. No es capital de inversión.
+
+Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que endeudarte, liquidar inversiones o pedir plata prestada.
+
+## ¿Cuánto debe tener? La referencia de 3 a 6 meses
+
+Una referencia habitual, no una norma, es juntar entre **3 y 6 meses de gastos esenciales**. Es orientativa: la meta depende de tus gastos, la estabilidad de tus ingresos y las personas que dependen de ti.
+
+**¿Qué son los gastos esenciales?**
+
+No son todos tus gastos: son los mínimos que necesitas para mantener tu vida funcionando.
+
+- Arriendo o dividendo hipotecario
+- Alimentación básica
+- Servicios básicos (agua, luz, gas, internet)
+- Transporte laboral
+- Salud (medicamentos esenciales, copagos regulares)
+
+No incluyen: suscripciones de entretenimiento, gastos de ocio, cuotas de deudas de consumo que podrías renegociar.
+
+**¿Cuántos meses apuntar?**
+
+Como orientación, que puedes ajustar a tu caso:
+
+- **Cerca de 3 meses** si tienes trabajo dependiente estable con contrato indefinido.
+- **De 4 a 6 meses** si tienes ingresos variables, trabajas como independiente o tienes carga familiar relevante.
+
+## ¿Dónde guardarlo en Chile? Instrumentos con liquidez real
+
+El criterio principal no es la rentabilidad — es la liquidez. Necesitas poder acceder a ese dinero cuando lo necesites, sin esperar días ni pagar penalizaciones excesivas.
+
+**Cuenta vista o Cuenta RUT**
+
+Liquidez inmediata: puedes girar en cualquier momento. En CuentaRUT, los giros en cajeros de BancoEstado no tienen costo y en cajeros de otros bancos cuestan $300. La desventaja es que normalmente no paga intereses. Sirve para el tramo de "acceso de emergencia rápida" — la plata que quieres poder tocar hoy mismo. _Costo de los giros revisado el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+
+**Cuenta de ahorro bancaria**
+
+La liquidez depende del tipo de cuenta. La [CMF](https://www.cmfchile.cl/educa/621/w3-article-27325.html) distingue, entre otras, estas tres:
+
+- **A la vista:** no paga intereses ni reajustes, y puede tener comisiones.
+- **A plazo con giro incondicional:** puedes girar en cualquier momento. Permite hasta seis giros en doce meses sin perder los intereses del período y, si es reajustable, hasta cuatro sin perder el reajuste.
+- **A plazo con giro diferido:** hay que avisar al banco con al menos 30 días corridos de anticipación. El banco puede permitir a las personas naturales retiros a la vista de hasta 30 UF cada vez, en días distintos.
+
+Revisa qué tipo tienes antes de destinarla a este fin: con giro diferido no conviene contar con disponer de todo el saldo de inmediato. _Este apartado se revisó el 23 de diciembre de 2026._
+
+**Depósito a plazo (DAP) de corto plazo (30–90 días)**
+
+No sirve para el acceso inmediato. Según [CMF Educa](https://www.cmfchile.cl/educa/621/w3-article-27170.html), en el depósito a plazo fijo la institución se obliga a pagar en un día prefijado; el renovable puede prorrogarse automáticamente si no lo retiras. Consulta las condiciones con tu banco antes de contratarlo. _Este apartado se revisó el 23 de diciembre de 2026._
+
+**Lo que NO usar para el fondo de emergencia:**
+
+- **Fondos mutuos de renta variable:** el valor oscila diariamente. En una crisis económica, cuando más necesitas el dinero, pueden estar más bajos.
+- **APV (Ahorro Previsional Voluntario):** el retiro anticipado puede tener implicancias tributarias.
+- **Inversiones en activos especulativos:** incompatibles con la función de este fondo.
+
+La regla para el tramo de acceso inmediato es simple: si no sabes cuánto vas a recuperar mañana o el retiro puede tardar días, ese instrumento no sirve.
+
+## Errores comunes al armar el fondo
+
+**Invertirlo buscando rentabilidad.** Un fondo de emergencia no es capital de inversión. Si lo pones en renta variable para "que trabaje solo", en el momento que necesites liquidez puede valer bastante menos. Acepta la menor rentabilidad; el costo es la tranquilidad operativa.
+
+**Mezclarlo con el ahorro de largo plazo.** Son objetivos distintos con horizontes de tiempo distintos. El fondo de emergencia es para hoy. El ahorro de largo plazo (APV, fondos mutuos, ETFs) es para en 5, 10 o 20 años. Mantenerlos separados evita confusión y la tentación de "tomarlo prestado".
+
+**Usarlo para gastos previsibles.** La navidad es predecible. Las vacaciones también. Para esos gastos usa ahorro planificado — no el fondo de emergencia. El fondo es para imprevistos, no para postergaciones del presupuesto.
+
+**No reponerlo tras usarlo.** Si lo usas, reponer es la siguiente prioridad antes de retomar cualquier otra meta financiera. Un fondo que usaste y nunca repusiste es un fondo que ya no cumple su función.
+
+## Cómo construirlo desde cero: pasos concretos
+
+No necesitas tener la meta completa de entrada. El fondo se construye gradualmente.
+
+**Paso 1: Calcula cuánto son tus gastos esenciales mensuales.**
+Usa tu presupuesto mensual o revisa los últimos 3 meses de movimientos para identificar el piso real de gasto.
+
+**Paso 2: Define tu meta según tu situación.**
+Como orientación: con trabajo dependiente estable, cerca de 3 meses; con ingresos variables o trabajo independiente, cerca de 6. Ajústalo a tu caso.
+
+**Paso 3: Elige el instrumento.**
+Cuenta vista para el acceso inmediato. Para el resto puedes evaluar un instrumento de corto plazo, revisando antes cuándo podrás disponer del dinero.
+
+**Paso 4: Automatiza un aporte mensual.**
+Define un monto fijo, aunque sea pequeño, que salga automáticamente de tu cuenta corriente a la cuenta destinada al fondo. La consistencia importa más que el monto inicial.
+
+**Paso 5: Repón el fondo cada vez que lo uses.**
+Incorporarlo como hábito protege la función del fondo en el largo plazo.
+
+Una vez que el fondo esté consolidado, el paso siguiente es explorar [opciones de ahorro e inversión de mayor plazo](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/).
+
+## Preguntas frecuentes
+
+**¿Puedo usar la cuenta RUT de BancoEstado como fondo de emergencia?**
+Sí, cumple con el criterio de liquidez inmediata. La desventaja es que normalmente no paga intereses. Si lo usas para este fin, asegúrate de que el saldo esté separado de tu sueldo y gastos cotidianos para no confundir montos.
+
+**¿El fondo de emergencia paga impuestos?**
+Según el [SII](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm), los intereses de un depósito a plazo que recibe una persona natural están afectos al Impuesto Global Complementario y deben incorporarse en su determinación, considerando los montos exentos que la misma respuesta describe.
+
+**¿Cuánto tiempo tarda en formarse?**
+Depende del monto que puedas destinar cada mes. No hay un plazo único correcto: lo importante es empezar, aunque sea con un monto pequeño, y mantener la consistencia.
+
+=====
+---
+title: "Cómo elegir una inversión en Chile: plazo, riesgo y objetivos"
+seoTitle: "Cómo Elegir una Inversión en Chile | Monedario"
+author: "Equipo Monedario"
+description: "Antes de elegir instrumento importan el horizonte, la liquidez, la tolerancia a pérdida y la tributación. Marco educativo con checklist interactivo."
+slug: como-elegir-inversion-segun-plazo-riesgo-objetivos
+heroImage: /images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif
+pubDate: 2026-06-25T12:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - inversiones
+  - ahorro
+  - educacion-financiera
+  - plazo
+  - riesgo
+category: ahorro-inversion
+cluster: ahorro-e-inversion
+topicRole: support
+canonicalTopic: elegir-instrumento-ahorro-inversion
+lang: es-CL
+featured: false
+draft: false
+articleAdvisory: "Contenido educativo. No constituye asesoría financiera, tributaria ni previsional personalizada. Las decisiones de inversión dependen de tu situación, horizonte, tolerancia a pérdidas, liquidez y costos."
+articleLead:
+  answer: "Antes de elegir instrumento, responde estas cinco preguntas: ¿tienes un fondo de emergencia separado?, ¿cuál es tu horizonte real?, ¿necesitarás liquidez en el camino?, ¿cuánta caída puedes tolerar sin vender?, ¿sabes cómo tributa lo que vas a comprar? Con ese marco claro, la elección de instrumento tiene sentido."
+  nextStepHref: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/"
+  nextStepLabel: "Comparar DAP, fondos mutuos y ETFs"
+  validAsOf: 2026-06-25
+  officialSources:
+    - label: "CMF — Renta fija y variable (art. 518)"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-518.html"
+    - label: "CMF — Tipos de Fondos Mutuos (art. 1655)"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-1655.html"
+    - label: "CMF — Perfil del inversionista (art. 1252)"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-1252.html"
+    - label: "BCN — Ley sobre Impuesto a la Renta (DL 824)"
+      href: "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    - label: "SII — Impuesto a la Renta"
+      href: "https://www.sii.cl/"
+  covers:
+    - "Por qué los criterios previos importan más que el instrumento."
+    - "Las cinco preguntas que deberías poder responder antes de invertir."
+    - "Cuatro escenarios chilenos con criterios orientativos."
+    - "Qué hacer con esta información como paso siguiente."
+  limits:
+    - "No recomienda productos, instituciones ni porcentajes de asignación."
+    - "No reemplaza asesoría financiera, tributaria ni previsional personalizada."
+    - "El tratamiento tributario de cada instrumento debe verificarse en el SII."
+    - "El plazo de rescate y las condiciones de cada instrumento varían; revisa el contrato específico."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.como-elegir-inversion-segun-plazo-riesgo-objetivos
+  computedAt: "2026-06-25"
+---
+
+> **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones
+> de los instrumentos financieros, verifica en las fuentes oficiales referenciadas
+> al final de este artículo.
+
+La pregunta "¿dónde invierto mi plata?" tiene una respuesta difícil de dar y una respuesta
+fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas:
+¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para
+no tocar esa inversión?
+
+Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes —
+para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el
+producto.
+
+Si todavía no tienes un [fondo de emergencia separado](/posts/fondo-emergencia-chile/),
+ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en
+paralelo.
+
+> **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional
+> personalizada. Las decisiones de inversión dependen de tu situación, horizonte,
+> tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja,
+> considera consultar a un asesor de inversión y comprobar que puede prestar ese servicio.
+
+**Las cinco preguntas que deberías poder responder antes de elegir un instrumento:**
+
+1. ¿Tienes un fondo de emergencia separado del dinero que vas a invertir?
+2. ¿Cuál es tu horizonte real, es decir, cuándo necesitas ese dinero?
+3. ¿Necesitarás liquidez parcial antes de ese plazo?
+4. ¿Cuánta caída de valor puedes tolerar sin vender?
+5. ¿Sabes cómo tributa en Chile el instrumento que estás evaluando?
+
+Si puedes responderlas con claridad, ya tienes el marco para comparar instrumentos. Si
+alguna te hace dudar, esta guía desarrolla cada una más abajo.
+
+## Por qué esta guía no te dice en qué invertir
+
+Hay un patrón muy común en Chile: alguien lee sobre inversiones, ve que los ETFs dan
+buenos retornos históricos o que el DAP es "seguro", y decide entrar sin haber respondido
+preguntas básicas sobre su propia situación.
+
+El resultado no siempre es catastrófico, pero sí es frecuente: rescatar un fondo mutuo
+cuando ya bajó porque surgió una emergencia. O poner plata en renta variable con un
+horizonte de dos años y vender en pánico a los seis meses cuando el mercado cae.
+
+La elección del instrumento no es el error más común. El error más común es elegir sin
+marco.
+
+Esta pieza no es una guía de instrumentos — para eso está la
+[guía completa de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/).
+Lo que hace es algo distinto: ordenar las preguntas que deberías tener respondidas antes
+de comparar cualquier instrumento.
+
+## ¿Estás listo para invertir?
+
+Antes de revisar qué dice cada instrumento, cinco preguntas básicas. No hay respuesta
+correcta universal — hay respuestas que definen qué tipo de inversión tiene sentido
+para tu situación.
+
+<div data-island="inversion-checklist"></div>
+
+## Las cinco preguntas que importan antes de elegir
+
+### 1. ¿Tienes el fondo de emergencia separado?
+
+El fondo de emergencia no es inversión. Es el colchón que te permite tomar decisiones
+financieras con calma cuando algo sale mal — un despido, un gasto de salud, una reparación
+urgente.
+
+Su función específica es impedir que tengas que rescatar una inversión en el peor momento.
+Quien invierte sin tenerlo corre el riesgo de necesitar sacar plata justo cuando los
+mercados están abajo o cuando su instrumento tiene penalización por retiro anticipado.
+
+En términos prácticos: si no tienes ese colchón separado, el capital que estás pensando
+invertir es, en realidad, tu plan de emergencia disfrazado. Y esos dos propósitos no son
+compatibles. Como referencia orientativa, no una norma, se suele hablar de tres o más meses
+de gastos esenciales antes de invertir; depende de tu caso. Por gastos esenciales se entiende lo que necesitas para
+vivir mes a mes: arriendo o dividendo, alimentación, servicios básicos (luz, agua, gas,
+internet), salud y transporte. No incluye gastos discrecionales como entretenimiento,
+vacaciones o compras no urgentes.
+
+¿No tienes aún el fondo de emergencia? Lee primero
+[cómo construirlo en Chile](/posts/fondo-emergencia-chile/).
+
+### 2. ¿Cuál es tu horizonte real?
+
+El horizonte de inversión es la fecha en que genuinamente necesitas ese dinero — no la
+que quisieras tener. La diferencia importa.
+
+"Largo plazo" dicho en abstracto no es un horizonte. "En tres años para el pie del
+departamento" sí lo es. "No lo voy a necesitar en los próximos doce años" también.
+
+Por qué importa: en términos generales, a mayor plazo, mayor es la capacidad de absorber
+la volatilidad de corto plazo sin que eso afecte el resultado final. Un instrumento de
+renta variable puede bajar de valor en un año y recuperarse en varios. Si tu horizonte es
+ese año, esa recuperación no sirve.
+
+Lo que cambia según el horizonte no es el instrumento óptimo — es el marco de riesgo
+que tiene sentido analizar.
+
+### 3. ¿Necesitarás liquidez en el camino?
+
+Horizonte y liquidez no son lo mismo. Puedes tener un objetivo a tres años y necesitar
+acceso parcial al capital en seis meses.
+
+Esto importa porque algunos instrumentos tienen restricciones de rescate o penalización
+por salida anticipada. Los fondos mutuos tienen plazos de rescate definidos en el reglamento interno de
+cada fondo. Los ETFs se compran y venden en bolsa, pero la liquidez depende del volumen del
+mercado y del intermediario.
+
+Si existe la posibilidad real de necesitar ese dinero antes del horizonte previsto,
+la liquidez del instrumento pasa a ser un criterio de selección, no una variable secundaria.
+
+### 4. ¿Cuánta caída puedes tolerar sin vender?
+
+Esta pregunta no es "¿cuál es tu perfil de riesgo?". Es más concreta: si el valor de tu
+inversión cae 20% en un mes, ¿venderías?
+
+La respuesta honesta importa más que la respuesta correcta teóricamente. Quien dice que
+toleraría una caída del 30% pero vende a los dos meses de la primera baja relevante no
+pierde por haber elegido mal el instrumento — pierde por haberse sobreestimado.
+
+La diferencia entre renta variable y renta fija, en términos prácticos, es esta:
+
+- **Renta variable** ([ETFs](/posts/como-invertir-en-etfs-desde-chile/), acciones, algunos
+  fondos mutuos): el capital puede disminuir, no solo dejar de crecer. El mayor retorno esperado viene acompañado de mayor volatilidad.
+  La [CMF la describe](https://www.cmfchile.cl/educa/621/w3-article-518.html) como inversiones cuya rentabilidad varía según el precio del
+  instrumento, sin certeza de que sea positiva o negativa.
+- **Renta fija** (depósitos a plazo, bonos): [rentabilidad fija y
+  conocida](https://www.cmfchile.cl/educa/621/w3-article-518.html) en la medida en que se mantenga hasta el vencimiento, según la misma fuente CMF, con menor exposición a
+  pérdida de capital en condiciones normales, pero también menor retorno esperado.
+
+Ninguna es mejor en abstracto. La que corresponde depende de tu horizonte, tu liquidez
+y tu tolerancia real — no la declarada.
+
+### 5. ¿Sabes cómo tributa lo que vas a comprar?
+
+En Chile, los distintos instrumentos tienen tratamientos tributarios distintos. Los
+intereses de un depósito a plazo son rentas de capitales mobiliarios y tributan según el
+[Art. 20 N°2 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368).
+El mayor valor obtenido en el [rescate de fondos mutuos](/posts/fondos-mutuos-comisiones-rescate-impuestos/)
+se rige por los [Art. 108 y 109 de la LIR](https://www.bcn.cl/leychile/navegar?idNorma=6368).
+Los ETFs y otros instrumentos con presencia bursátil pueden calificar para el tratamiento
+del [Art. 107 de la LIR](https://www.bcn.cl/leychile/navegar?idNorma=6368), bajo
+condiciones específicas que detalla la normativa vigente del SII.
+
+Conocer el tratamiento tributario antes de invertir no es un detalle administrativo — afecta
+el retorno neto real de la operación. Y corregirlo después, al momento de declarar, es
+más costoso que haberlo revisado antes.
+
+Esta guía no detalla las condiciones exactas de cada instrumento, porque esas condiciones
+pueden cambiar y deben verificarse en el SII y CMF con la normativa vigente. Lo que sí
+aplica siempre: revisar la tributación del instrumento que estás evaluando antes de entrar,
+no al momento de salir.
+
+Recursos gratuitos para revisarlo: [CMF Educa](https://www.cmfchile.cl/educa/) y el portal
+del [SII](https://www.sii.cl/).
+
+## Cuatro escenarios: criterios, no carteras
+
+Estos escenarios no son recomendaciones de producto. Son ejemplos de cómo los criterios
+anteriores cambian según el objetivo — para ayudarte a identificar cuál se parece más
+a tu situación.
+
+> **Resumen orientativo.** Esta tabla ordena criterios, no productos, y puede variar según
+> tu situación particular, los costos y las condiciones de cada instrumento. No es una
+> recomendación ni una regla normativa.
+
+| Escenario                                 | Horizonte típico | Criterio dominante                                         | Consideraciones clave                                                                                                                                                            |
+| ----------------------------------------- | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pie de departamento**                   | 2–4 años         | Liquidez al vencimiento; bajo riesgo de pérdida de capital | La fecha límite es real. La volatilidad de corto plazo no es una oportunidad en este caso — es un riesgo.                                                                        |
+| **Jubilación complementaria**             | +10 años         | Horizonte largo; capacidad de absorber volatilidad         | Mayor plazo no significa "sin criterios". Los costos, la diversificación y la tributación siguen siendo relevantes.                                                              |
+| **Excedente sin objetivo definido**       | Indefinido       | Liquidez conservadora como default                         | Mientras el objetivo no está claro, el criterio conservador aplica. Definir el objetivo antes de elegir el instrumento, no al revés.                                             |
+| **Primer acercamiento / capital pequeño** | Variable         | Costos proporcionales al monto                             | Las comisiones, los derechos de bolsa y los mínimos de entrada impactan más cuando el capital es bajo. Revisar el costo total antes de entrar, no solo la rentabilidad esperada. |
+
+**Excepciones comunes.** El marco anterior tiene matices frecuentes: si tienes una deuda de
+alto costo (tarjeta o crédito de consumo), suele convenir resolverla antes de invertir,
+porque su costo es cierto y el retorno de la inversión no; una deuda de bajo costo puede
+mantenerse en paralelo. Y aportar un monto periódico no es lo mismo que invertir un monto
+único: el horizonte y la liquidez se evalúan sobre cada aporte, no solo sobre el total.
+
+Para comparar los instrumentos que aplican según el escenario que te identifica, el
+siguiente paso es la
+[guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/).
+
+## Qué hacer con esta información
+
+El marco de criterios no reemplaza la elección — la informa. Una vez que tienes claros
+tu horizonte, tu liquidez, tu tolerancia real al riesgo y el tratamiento tributario,
+la comparación de instrumentos tiene un eje concreto.
+
+**Secuencia práctica:**
+
+1. Confirmar que el fondo de emergencia está separado y completo.
+2. Definir el horizonte real (no el deseado).
+3. Evaluar honestamente la tolerancia a la pérdida de capital.
+4. Verificar si necesitas liquidez parcial antes del vencimiento.
+5. Revisar cómo tributa el instrumento que estás considerando en el SII.
+6. Con ese marco, comparar instrumentos según plazo, riesgo y costo en la
+   [guía de instrumentos](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/).
+
+Si tu situación incluye rentas mixtas, patrimonio significativo o instrumentos
+internacionales, considera consultar un
+[asesor de inversión](https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html)
+antes de tomar decisiones con montos relevantes. Según la
+[Ley 21.521](https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03),
+que no incluye en esta actividad la asesoría previsional, para prestar asesoría
+de inversión en forma profesional hay que estar inscrito en el Registro de Prestadores de
+Servicios Financieros de la CMF y contar con su autorización; los bancos, las aseguradoras
+y otras entidades que la ley enumera pueden hacerlo sin esa inscripción. Comprueba qué servicio
+figura autorizado y, si la entidad invoca una excepción, contrástala por separado. La
+[guía de bancos y fintech](/posts/bancos-y-fintech-chile/) explica cómo. _Este párrafo se revisó el 23 de
+diciembre de 2026; el resto de la guía conserva su fecha de corte._
+
+## Preguntas frecuentes
+
+### ¿Existe una edad ideal para empezar a invertir?
+
+No existe una edad correcta. Lo que sí existe es una secuencia de prerequisitos: fondo
+de emergencia, horizonte definido y tolerancia al riesgo clara. La edad afecta el
+horizonte disponible —a mayor edad antes de la jubilación, menor puede ser el horizonte
+para ciertos objetivos— pero no define por sí sola si es o no el momento de invertir.
+Las carteras modelo por edad son orientaciones generales que simplifican factores que
+varían mucho entre personas.
+
+### ¿Puedo invertir si tengo deudas?
+
+Depende del costo de la deuda. En términos generales, pagar una deuda de alto costo
+(tarjeta de crédito con tasa alta, crédito de consumo caro) antes de invertir reduce el
+costo financiero de forma predecible. La inversión tiene retorno incierto; la deuda tiene
+costo cierto. Eso no significa que siempre corresponda pagar primero toda la deuda —
+hay casos donde conviene hacer ambas cosas en paralelo— pero el costo de la deuda es el
+criterio central, no un detalle.
+
+### ¿Cuánto capital mínimo necesito para invertir?
+
+No hay un mínimo universal — depende del instrumento y de las condiciones del intermediario.
+Lo que sí aplica siempre: los costos de transacción, custodia y comisiones impactan
+proporcionalmente más cuando el capital es bajo. Antes de entrar, revisar el costo total
+del instrumento (no solo la rentabilidad esperada) es especialmente importante con
+montos pequeños.
+
+### ¿Esta guía aplica para el APV?
+
+El APV tiene criterios adicionales: beneficio tributario, plazo de retiro, relación con
+la jubilación y regulación de la Superintendencia de Pensiones. Esta guía no lo cubre en
+profundidad. Si el APV es parte de tu evaluación, revisa
+[qué es el APV y cuándo conviene](/posts/que-es-el-apv/) antes de aplicar este marco
+de criterios.
+
+---
+
+_Información vigente al 2026-06-25. Fuentes: [CMF — Renta fija y variable](https://www.cmfchile.cl/educa/621/w3-article-518.html),
+[CMF — Tipos de Fondos Mutuos](https://www.cmfchile.cl/educa/621/w3-article-1655.html),
+[CMF — Perfil del inversionista](https://www.cmfchile.cl/educa/621/w3-article-1252.html),
+[BCN — Ley sobre Impuesto a la Renta (DL 824)](https://www.bcn.cl/leychile/navegar?idNorma=6368),
+[SII — Impuesto a la Renta](https://www.sii.cl/),
+[CMF — Registro de entidades supervisadas](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=TODAS&mercado=V)._
+
+=====
+---
+title: "Depósito a plazo: UF vs pesos — qué conviene y cuándo"
+description: "Comparativa práctica para elegir depósito a plazo en UF o pesos según inflación, plazo, liquidez y costo de oportunidad real en Chile 2026."
+slug: deposito-a-plazo-uf-vs-pesos
+author: "Equipo Monedario"
+pubDate: 2026-02-28T16:10:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - deposito-a-plazo
+  - uf
+  - ahorro
+  - inversiones
+category: ahorro-inversion
+cluster: ahorro-e-inversion
+topicRole: owner
+canonicalTopic: deposito-plazo-uf-vs-pesos
+lang: es-CL
+featured: false
+draft: false
+heroImage: /images/hero/deposito-a-plazo-uf-vs-pesos.avif
+volatileData:
+  - id: "economic.uf.value"
+    sync: reference
+  - id: "economic.ipc.monthly_variation"
+    sync: reference
+articleLead:
+  answer: "En depósito a plazo no conviene mirar solo la tasa publicada. La decisión entre UF y pesos depende de inflación esperada, plazo real y resultado neto después de impuestos."
+  calculatorHref: "/calculadoras/deposito-a-plazo/"
+  calculatorLabel: "Calcular interés neto de un DAP"
+  nextStepHref: "/calculadoras/interes-compuesto/"
+  nextStepLabel: "Comparar con interés compuesto"
+  validAsOf: 2026-08-03
+  officialSources:
+    - label: "CMF Educa — Depósitos a plazo"
+      href: "https://www.cmfchile.cl/educa/621/w3-article-27170.html"
+    - label: "SII — Preguntas frecuentes renta"
+      href: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm"
+  covers:
+    - "Cómo comparar DAP UF vs pesos según inflación esperada."
+    - "Cómo cambia el resultado cuando ajustas plazo y tasa."
+    - "Qué revisar para estimar retorno neto en tu caso."
+  limits:
+    - "No compara ofertas específicas entre bancos."
+    - "No proyecta portafolios con reinversión de largo plazo."
+    - "No reemplaza asesoría tributaria individual."
+reviewPolicy:
+  cadenceLabel: monthly
+  maxDays: 30
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.deposito-a-plazo-uf-vs-pesos
+  computedAt: "2026-05-14"
+---
+
+La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.
+
+> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
+
+Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/).
+
+## Antes de comparar: lo que esta guía asume
+
+Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada.
+
+## Qué cambia entre UF y pesos
+
+La diferencia estructural es simple:
+
+- **DAP en pesos:** el retorno nominal queda definido al pactar. Lo que ves es lo que recibes, sin sorpresas ni cálculos intermedios.
+- **DAP en UF:** el retorno se compone de dos partes: el reajuste por inflación (que varía) más la tasa real pactada. El número final depende de cuánto suba la UF durante el plazo.
+
+Según el Banco Central, la UF es una unidad reajustable por IPC que se actualiza diariamente. En períodos de inflación elevada, eso puede ser una ventaja considerable sobre una tasa nominal fija baja.
+
+## Matriz de decisión
+
+| Variable                       | DAP en pesos                                   | DAP en UF                                                |
+| ------------------------------ | ---------------------------------------------- | -------------------------------------------------------- |
+| Inflación esperada baja        | Suele ser competitivo                          | Puede quedar por debajo en términos nominales            |
+| Inflación esperada alta        | Puede perder poder de compra real              | Suele proteger mejor el poder de compra                  |
+| Plazo corto (menos de 90 días) | Más flexible según oferta                      | Puede no ser viable: plazo mínimo reajustable es 90 días |
+| Simplicidad del resultado      | Alta: el número final es claro desde el inicio | Requiere mirar reajuste + tasa real al cierre            |
+
+> **Dato clave (CMF Educa):** el plazo mínimo de pago de intereses no puede ser inferior a 7 días en depósitos no reajustables, ni a 90 días en depósitos reajustables. Si necesitas el dinero antes de 90 días, UF puede no ser opción.
+
+## Cómo decidir paso a paso
+
+1. **Define el plazo exacto** del objetivo: 4, 8 o 12 meses no es lo mismo para este cálculo.
+2. **Estima la inflación del período** en tres escenarios: baja, base y alta. No necesita ser preciso, solo orientador.
+3. **Convierte las tasas a una misma base temporal** para poder compararlas en igualdad de condiciones.
+4. **Calcula el resultado nominal y el resultado real** en cada escenario y compara.
+5. **Evalúa liquidez:** ¿puedes llegar al vencimiento sin necesitar ese dinero? Si la respuesta es "no estoy seguro", eso cambia la decisión.
+6. **Elige la alternativa que mejor protege tu objetivo,** no la que tiene el número más llamativo en el aviso.
+
+### Ejemplo completo: $1.000.000 por 180 días
+
+Dos opciones sobre la mesa:
+
+- **Opción A:** DAP en pesos, tasa 8,0% anual nominal.
+- **Opción B:** DAP en UF, tasa real 2,0% anual.
+
+**Escenario 1: inflación anualizada 4,0%**
+
+- Opción A (pesos): retorno aprox. 3,95% en 180 días → **$1.039.500**
+- Opción B (UF): 0,99% real + 1,97% de reajuste → aprox. 2,98% → **$1.029.800**
+
+En inflación moderada, los pesos ganan por simplicidad y resultado nominal.
+
+**Escenario 2: inflación anualizada 8,0%**
+
+- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero no gana poder de compra real.
+- Opción B (UF): 0,99% real + 3,95% de reajuste → aprox. 4,97% → **$1.049.700**
+
+En inflación alta, UF supera en resultado nominal y protege mejor el poder de compra.
+
+**Conclusión:** el instrumento ganador cambia según la inflación del período. Elegir sin estimar ese escenario es apostar a ciegas.
+
+## Cómo encaja esto según tu perfil
+
+**Si priorizas previsibilidad** (perfil conservador): en plazos cortos y con inflación esperada contenida, los pesos simplifican el cálculo y suelen ser competitivos. Sabes exactamente cuánto recibirás.
+
+**Si quieres cubrirte de distintos escenarios** (perfil balanceado): puedes dividir el objetivo en dos tramos, uno en pesos y otro en UF, sin quedar totalmente expuesto a un solo escenario inflacionario.
+
+**Si buscas optimizar el retorno real** (perfil agresivo): en contextos de inflación elevada o incierta, la UF protege mejor el poder adquisitivo, aunque requiere más atención al momento de calcular el resultado efectivo.
+
+## Errores frecuentes
+
+1. **Comparar solo la tasa anual sin ajustar por el plazo real** del depósito.
+2. **Ignorar el efecto de la inflación esperada** en el resultado real final.
+3. **Elegir UF para un plazo menor a 90 días** sin verificar si el banco lo permite bajo esas condiciones.
+4. **Dejarse llevar por la oferta "de moda"** sin mirar el vencimiento ni las condiciones de rescate.
+5. **Confundir tasa nominal alta con mejor retorno real:** en inflación alta, la tasa nominal puede no compensar.
+6. **No considerar la tributación** de las rentas al momento de elegir, lo que cambia el resultado neto al declarar renta.
+
+## Preguntas frecuentes
+
+<details>
+<summary>¿La UF siempre le gana a los pesos?</summary>
+
+No. Depende del plazo, la tasa real pactada y la trayectoria de inflación durante ese período.
+
+</details>
+
+<details>
+<summary>¿Pesos significa menos riesgo?</summary>
+
+Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposición a que la inflación erosione el valor real de lo que recibiste.
+
+</details>
+
+<details>
+<summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
+
+Revisa las condiciones del contrato antes de depositar. _Esta respuesta y el escenario 2 del ejemplo se revisaron el 23 de diciembre de 2026; el resto conserva su fecha de corte._
+
+</details>
+
+<details>
+<summary>¿Cuál es el plazo mínimo en un DAP reajustable?</summary>
+
+CMF Educa indica 90 días como plazo mínimo de referencia en depósitos reajustables.
+
+</details>
+
+<details>
+<summary>¿Cómo comparo dos tasas con plazos distintos?</summary>
+
+Llévalas a una misma base temporal y calcula el resultado estimado para el mismo horizonte.
+
+</details>
+
+## Siguiente lectura
+
+Si quieres integrar esta decisión en una estrategia más amplia de instrumentos y costos, vuelve a la guía general: [Ahorro e inversión en Chile: instrumentos, costos e impuestos (guía 2026)](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/).
+
+## Fuentes y referencias primarias
+
+- Banco Central, valor diario de la UF: https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx
+- Banco Central, metodología oficial de la UF (mecanismo de reajuste): https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf
+- CMF Educa, Depósitos a plazo (definiciones y plazos mínimos): <https://www.cmfchile.cl/educa/621/w3-article-27170.html>
+- SII FAQ, obligación de declarar rentas de inversiones: https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
+
+## Información de vigencia
+
+- Revisado el: 2026-08-03.
+- Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables.
+
+=====
+---
+title: "Presupuesto mensual en Chile: método práctico sin plantilla mágica"
+seoTitle: "Presupuesto Mensual en Chile: Método Práctico | Monedario"
+author: "Equipo Monedario"
+description: "Guía para crear un presupuesto mensual en Chile: clasificar ingresos y gastos, detectar fugas y construir hábitos de control financiero."
+slug: como-hacer-presupuesto-mensual-chile
+pubDate: 2026-03-03T23:45:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
+tags:
+  - presupuesto
+  - finanzas-personales
+  - ahorro
+  - gasto-hormiga
+  - control-financiero
+category: general
+cluster: presupuesto-control-financiero
+lang: es-CL
+featured: false
+draft: false
+heroImage: /images/hero/como-hacer-presupuesto-mensual-chile.avif
+topicRole: owner
+canonicalTopic: presupuesto-mensual-control-financiero
+articleAdvisory: "Contenido educativo; las proporciones y ejemplos deben ajustarse a tus ingresos y gastos reales."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:slugOverrides.como-hacer-presupuesto-mensual-chile
+  computedAt: "2026-05-06"
+---
+
+> **Respuesta rápida:** Una guía de base ampliamente utilizada en educación financiera es la regla 50/30/20: destinar hasta un 50% del ingreso neto a gastos fijos (arriendo, deudas, servicios), hasta un 30% a gastos variables (alimentación, ocio) y al menos un 20% a ahorro o reducción de deudas. Es un punto de partida, no una obligación, y debe ajustarse a tu situación real.
+>
+> **Resumen orientativo:** Esta distribución es una referencia orientativa de educación financiera, no una norma legal. Adáptala según tu ingreso, carga familiar y metas.
+
+Antes de invertir en algo, antes de ahorrar para algo, antes de salir de una deuda, necesitas saber a dónde va tu plata. La mayoría de los problemas financieros personales no son de ingreso — son de control. Este artículo te da un método concreto para hacer un presupuesto que funcione en la realidad chilena, no en una hoja teórica.
+
+Si ya tienes claro cuánto recibes de sueldo líquido, complementa con la [guía de cómo calcular tu sueldo líquido](/posts/como-calcular-sueldo-liquido/). Si es tu primer empleo, la [guía integral del primer empleo en Chile](/posts/primer-empleo-chile-guia-completa/) te explica además contrato, AFP y Fonasa antes de llegar al presupuesto.
+
+> **Resumen orientativo:** Los patrones de gasto descritos a continuación son referencias de educación financiera basadas en comportamiento general del consumidor. No representan datos estadísticos oficiales de Chile.
+
+## Por qué los presupuestos fallan (y cómo evitarlo)
+
+El error más común: hacer un presupuesto mirando ingresos y gastos fijos, olvidando todo lo irregular. El TAG que se carga una vez al mes. La revisión del auto que aparece en octubre. Las fiestas de fin de año. Los "gastos hormiga" diarios (café, colaciones, suscripciones olvidadas).
+
+Un presupuesto que solo captura los gastos que recuerdas es inútil. El objetivo es capturar **todo** — con la mayor honestidad posible durante al menos un mes completo antes de "optimizar".
+
+---
+
+## Paso 1: Mide tus ingresos reales
+
+El punto de partida es cuánto entra efectivamente a tu cuenta, no cuánto te pagan en bruto.
+
+**Ingresos a incluir:**
+
+- Sueldo líquido (lo que ves depositado, no el bruto)
+- Honorarios cobrados y cobrados (los que ya llegaron, no los pendientes)
+- Arriendos recibidos
+- Pensiones o subsidios
+- Cualquier otro ingreso regular o semi-regular
+
+Si tus ingresos varían (honorarios, comisiones, trabajo independiente), usa el promedio de los últimos 3 meses como base conservadora. No proyectes el mejor mes.
+
+---
+
+## Paso 2: Clasifica tus gastos
+
+Hay dos clasificaciones que importan:
+
+### Por comportamiento
+
+| Tipo                       | Descripción                  | Ejemplos                                     |
+| -------------------------- | ---------------------------- | -------------------------------------------- |
+| **Fijos**                  | Mismo monto, mismo día       | Arriendo, dividendo, cuota préstamo, seguro  |
+| **Variables controlables** | Fluctúan pero los decides tú | Supermercado, transporte, ropa, ocio         |
+| **Irregulares**            | Aparecen esporádicamente     | Revisión auto, dentista, regalos, vacaciones |
+
+El error clásico: presupuesto solo con fijos. Los variables y los irregulares son la causa de la mayoría de los desbalances.
+
+Los precios que ves en Chile incluyen IVA (19%). Si necesitas desglosarlo —por ejemplo, para separar el impuesto de un gasto— usa la [calculadora de IVA](/calculadoras/iva/).
+
+### Por prioridad
+
+1. **No negociables:** arriendo/dividendo, alimentación básica, servicios básicos.
+2. **Compromisos adquiridos:** cuotas de deudas, seguros obligatorios.
+3. **Necesarios pero ajustables:** transporte, salud electiva, telefonía.
+4. **Discrecionales:** ocio, ropa no urgente, suscripciones.
+
+---
+
+## Paso 3: Registra un mes completo (en serio)
+
+No puedes presupuestar lo que no conoces. Antes de cortar o reasignar, pasa un mes registrando **cada gasto**:
+
+- Usa una app (Fintual, YNAB, Google Sheets, incluso notas del celular).
+- Guarda tickets o activa notificaciones de pago.
+- Incluye gastos con tarjeta, transferencias Y efectivo.
+
+Al cabo de 30 días tendrás una foto real de tus gastos. Probablemente te sorprenderás — y esa sorpresa es exactamente el dato que necesitas para empezar a decidir.
+
+---
+
+> **Resumen orientativo:** Los patrones de gasto descritos a continuación son referencias de educación financiera basadas en comportamiento general del consumidor. No representan datos estadísticos oficiales de Chile.
+
+## Paso 4: Identifica fugas
+
+Las fugas más comunes en presupuestos chilenos:
+
+- **Suscripciones olvidadas:** Netflix, Spotify, apps de fitness, Dropbox, iCloud. Revisa tus estados de cuenta de los últimos 3 meses y busca cobros recurrentes.
+- **Gasto hormiga:** cafés durante la semana, delivery frecuente, snacks. No es malo — pero tiene que ser consciente.
+- **Cuotas de tarjetas de crédito no contabilizadas:** si usas la tarjeta del mall o el banco y no la incluiste en tus compromisos fijos, es una fuga estructural.
+- **Gastos de "me lo presto yo mismo":** tomar del sobre de emergencia para gastos corrientes.
+
+---
+
+## Paso 5: El método 50/30/20 y por qué no siempre aplica en Chile
+
+El método 50/30/20 dice: 50% a necesidades, 30% a deseos, 20% a ahorro/deuda. Es un punto de partida útil, no una ley universal.
+
+**En Chile, el 50% para necesidades es difícil** si:
+
+- Arriendas en Santiago (un arriendo decente puede ser el 40–50% del sueldo solo).
+- Tienes hijos en colegio particular subvencionado o privado.
+- Pagas créditos estudiantiles CAE.
+
+**Adapta el método a tu realidad:**
+
+| Situación                                  | Sugerencia                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| Arriendo alto                              | Sube prioridad a necesidades, baja discrecional antes que ahorro |
+| Deudas con interés alto (tarjeta, consumo) | Redirige discrecional al pago de deuda antes que ahorro          |
+| Sin deudas, ingresos estables              | Apunta a 20% ahorro e inversión                                  |
+| Ingresos variables                         | Guarda primero (al recibir), gasta después                       |
+
+---
+
+## Paso 6: Construye el presupuesto del mes siguiente
+
+Con los datos de registro en mano:
+
+1. **Lista todos los ingresos esperados** (conservador si varían).
+2. **Suma todos los compromisos fijos** y descuéntalos.
+3. **Lo que queda es tu presupuesto libre** para variables y ahorro.
+4. **Asigna una cifra a cada categoría variable** antes de que empiece el mes.
+5. **Reserva para irregulares:** divide el gasto anual estimado en cuotas mensuales (si el SOAP de tu auto cuesta entre $10.000 y $13.500 en marzo, reserva entre $833 y $1.125/mes todo el año).
+
+---
+
+## Herramientas que funcionan
+
+No importa cuál uses — lo que importa es que la uses consistentemente.
+
+| Herramienta                       | Para quién                                             |
+| --------------------------------- | ------------------------------------------------------ |
+| Google Sheets con template simple | Quien quiere control total y le gusta ver los números  |
+| YNAB (You Need A Budget)          | Quienes quieren estructura con metodología + app móvil |
+| Fintual                           | Quien quiere lo básico integrado con inversión         |
+| Notas del celular                 | Punto de partida para el primer mes de registro        |
+
+---
+
+### Fuentes y recursos oficiales
+
+- [CMF Educa — Educación financiera](https://www.cmfeduca.cl/educa/) — Comisión para el Mercado Financiero
+- [SERNAC — Guías de finanzas personales](https://www.sernac.cl/) — Servicio Nacional del Consumidor
+- [Banco Central de Chile](https://www.bcentral.cl/) — contexto macroeconómico de referencia
+
+---
+
+## Preguntas frecuentes
+
+**¿Con cuánto ingreso tiene sentido hacer presupuesto?**
+Con cualquier ingreso. El presupuesto no es una herramienta para ricos — es la herramienta más básica de control financiero sin importar el monto.
+
+**¿Qué hago si me quedo sin dinero antes de fin de mes?**
+Ese es exactamente el dato que necesitas. Significa que gastas más de lo que ingresa, o que tienes compromisos que superan tu capacidad. El primer paso es registrar dónde se fue el dinero, no solo saber que se fue.
+
+**¿El fondo de emergencia entra al presupuesto?**
+Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez construido (como referencia orientativa, 3–6 meses de gastos esenciales, según tu caso), puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/). _Las dos respuestas sobre el fondo de emergencia se revisaron el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+
+**¿Cuánto debería crecer mi fondo de emergencia mes a mes?**
+Lo mínimo que te permita tu presupuesto, pero de forma constante. Consistencia importa más que monto. Si puedes reservar $30.000/mes, en un año tienes $360.000.
+
+**¿Puedo incluir a mi pareja en el presupuesto?**
+Sí, y es recomendable para hogares con ingresos compartidos. Lo más simple: un presupuesto de hogar conjunto para gastos comunes, y niveles de "plata propia" definidos para gastos personales de cada uno.
+
+---
+
+## Siguiente paso
+
+Esta guía forma parte de la sección [Presupuesto y control financiero](/guias/presupuesto-control-financiero/), donde encontrarás la ruta completa y las herramientas asociadas.
+
+Una vez que tienes el presupuesto bajo control, el paso siguiente es poner el excedente a trabajar. El [artículo de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/) te da una visión de los instrumentos disponibles según plazo y riesgo.
+
+=====
+---
+title: "Primer empleo en Chile: qué firmar, descuentos y cómo empezar"
+seoTitle: "Primer Empleo en Chile: Guía Completa | Monedario"
+author: "Equipo Monedario"
+pubDate: 2026-04-09T12:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
+slug: primer-empleo-chile-guia-completa
+featured: false
+lang: es-CL
+draft: false
+tags:
+  - primer-empleo
+  - contrato
+  - liquidacion
+  - afp
+  - presupuesto
+category: empleo-ingresos
+cluster: empleo-ingresos
+topicRole: owner
+canonicalTopic: primer-empleo-integral
+description: "Primer empleo formal en Chile: qué revisar en el contrato, cómo leer la liquidación, AFP, Fonasa, seguro de cesantía y primer sueldo."
+heroImage: /images/hero/primer-empleo-chile-guia-completa.avif
+articleLead:
+  answer: "Tu primer empleo formal tiene cuatro pasos críticos en el primer mes: firmar el contrato revisado, verificar la primera liquidación, afiliar o confirmar AFP, y armar un presupuesto con el sueldo líquido real."
+  nextStepHref: "/posts/liquidacion-de-sueldo/"
+  nextStepLabel: "Cómo auditar tu liquidación"
+  validAsOf: 2026-10-28
+  officialSources:
+    - label: "Dirección del Trabajo — contratos de trabajo"
+      href: "https://www.dt.gob.cl/portal/1626/w3-propertyvalue-22777.html"
+    - label: "Superintendencia de Pensiones"
+      href: "https://www.spensiones.cl"
+    - label: "Fonasa — afiliación"
+      href: "https://www.fonasa.cl"
+faqs:
+  - q: "¿Cuándo debo firmar el contrato?"
+    a: "La ley exige que el empleador escriture el contrato dentro de los 15 días siguientes al inicio de la relación laboral (o 5 días si es por obra o faena). Si al décimo sexto día no tienes nada firmado, el empleador puede ser multado. No esperes pasivo: solicita el contrato por escrito antes de esa fecha límite."
+  - q: "¿Qué pasa si mi empleador no me hace contrato en los primeros 15 días?"
+    a: "Si el empleador no escritura el contrato en el plazo legal, se presume que son estipulaciones del contrato las que declare el trabajador. Eso te da argumentos legales importantes. Puedes denunciar la infracción ante la Dirección del Trabajo sin que esto termine la relación laboral."
+  - q: "¿Puedo elegir mi AFP?"
+    a: "Sí. Si es tu primera afiliación al sistema previsional obligatorio —lo habitual al empezar un primer empleo formal—, el sistema te asigna la AFP de menor comisión (en la licitación vigente, AFP Uno, desde el 1 de octubre de 2025 y hasta el 30 de septiembre de 2027) y debes permanecer en ella **24 meses**, salvo que suba su comisión o que otra AFP ofrezca una comisión menor. Pasado ese plazo puedes cambiarte; la ley no exige esperar 12 meses entre cambios. Compara comisiones en la Superintendencia de Pensiones antes de decidir."
+  - q: "¿Qué cubre Fonasa de partida?"
+    a: "Fonasa cubre atención ambulatoria y hospitalaria en la red pública (consultas, urgencias, exámenes) desde el primer día en que cotizas. El porcentaje de cobertura depende del tramo al que pertenezcas. Con la modalidad de libre elección puedes atenderte con médicos del convenio fuera de la red pública, pero el copago es mayor."
+  - q: "¿Cuándo me pagan el primer sueldo?"
+    a: "El contrato debe especificar la fecha de pago. Por ley, las remuneraciones deben pagarse por períodos no superiores a un mes. Si ingresas a mitad de mes, el primer pago puede ser proporcional. Confirma la fecha exacta en tu contrato antes de firmar y consulta si el primer mes se paga fraccionado."
+  - q: "¿Cuánto termina descontándoseme del bruto?"
+    a: "En un contrato indefinido típico, los descuentos legales sobre la remuneración imponible son: 10 % de ahorro previsional, la comisión de tu AFP (entre 0,46 % y 1,45 %), 7 % de salud y 0,6 % de seguro de cesantía. Eso suma entre 18,06 % y 19,05 % del imponible; si además pagas impuesto único, el total puede llegar al 20–22 % o más según el tramo. Los trabajadores de casa particular no pagan ese 0,6 %: su aporte al seguro de cesantía corre completo por cuenta del empleador. El SIS (Seguro de Invalidez y Sobrevivencia) lo paga el empleador, no tú. Usa la calculadora de sueldo líquido para ver el número exacto."
+  - q: "¿Debo firmar el contrato el primer día?"
+    a: "No es obligatorio firmar el primer día, pero sí debes revisar el documento antes de hacerlo. Pide una copia en borrador, léela con calma y consulta dudas antes de estampar tu firma. Una vez firmado, las condiciones quedan vigentes hasta que se acuerde una modificación por escrito."
+reviewPolicy:
+  cadenceLabel: semiannual
+  maxDays: 180
+  dataTriggers: []
+  derivationFactors:
+    - registry:categoryPolicies.empleo-ingresos
+  computedAt: "2026-05-06"
+---
+
+Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo neto.
+
+> **Información vigente al 2026-10-28.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
+
+Si llegas aquí recién iniciando la búsqueda de empleo, complementa con la guía completa sobre [descuentos de sueldo en Chile](/posts/descuentos-de-sueldo/) para entender de entrada qué parte del bruto no llega a tu cuenta.
+
+## Antes de firmar: qué revisar en el contrato
+
+El contrato de trabajo es el documento que define las reglas de la relación laboral. Firmarlo sin leerlo es el error más frecuente en el primer empleo — y también el que más cuesta corregir después.
+
+### Plazo legal para escriturar
+
+El empleador tiene **15 días corridos** desde el inicio de la relación laboral para entregarte el contrato escrito (5 días si el contrato es por obra o faena). Si no lo cumple, te expone a multas de la Dirección del Trabajo y tú adquieres el derecho de declarar tus propias condiciones en caso de disputa.
+
+Acción concreta: si al décimo día laborado no tienes contrato, solicítalo por escrito (correo electrónico con acuse de recibo es suficiente).
+
+### Datos que debes verificar antes de firmar
+
+Antes de estampar tu firma, revisa estos campos clave:
+
+**Identidad de las partes:** tu RUT, el RUT del empleador y la razón social correcta. Un error aquí puede complicar cobros futuros de indemnización.
+
+**Fecha de inicio y tipo de contrato:** indefinido, plazo fijo o por obra/faena. Cada modalidad tiene reglas distintas de término y de acceso al seguro de cesantía.
+
+**Sueldo base e imponible:** el sueldo base es la cifra sobre la que se calculan AFP, salud, seguro de cesantía e impuesto. Las asignaciones de colación y movilización no son imponibles (dentro de límites legales) — asegúrate de que aparezcan separadas.
+
+**Jornada y horario:** horas semanales pactadas, días libres, sistema de turnos si aplica. El máximo legal ordinario bajó a 42 horas semanales en abril de 2026 (Ley 21.561, Ley 40h); la reducción continúa hasta llegar a 40 h semanales en 2028. Ten en cuenta que aunque la Ley 40h no cambia tu sueldo mensual pactado, sí eleva el valor de cada hora: el mismo bruto dividido entre menos horas resulta en un precio por hora más alto, lo que encarece las horas extra (pagadas con recargo mínimo del 50% sobre el valor hora ordinaria, según Art. 32 del Código del Trabajo).
+
+**Funciones y lugar de trabajo:** una descripción vaga te expone a ser reasignado a tareas distintas sin fundamento. Busca que las funciones correspondan a lo conversado en la entrevista.
+
+**Cláusulas de confidencialidad y no competencia:** evalúa si son razonables. Una cláusula de no competencia muy amplia puede limitar tu empleabilidad futura.
+
+Si tienes dudas sobre cláusulas específicas, la Dirección del Trabajo tiene orientación gratuita online y presencial. No necesitas abogado para consultas básicas.
+
+Para una revisión detallada de los descuentos que aparecerán en tu liquidación, lee la guía de [descuentos de sueldo legales, autorizados y prohibidos](/posts/descuentos-de-sueldo/).
+
+---
+
+## La primera liquidación de sueldo: líneas que debes entender
+
+La liquidación es el comprobante mensual que el empleador debe entregarte junto con el pago. No es opcional: el artículo 54 del Código del Trabajo lo obliga.
+
+Cuando llegue la primera, no la firmes por inercia. Tómate 10 minutos para verificar que las cifras cuadran.
+
+### Estructura básica
+
+Una liquidación bien emitida tiene al menos cuatro bloques:
+
+**Haberes imponibles:** sueldo base, horas extras, bonos que cotizan. Son la base de cálculo previsional.
+
+**Haberes no imponibles:** colación, movilización y otros beneficios que no cotizan (dentro de los topes legales). Aparecen en el bruto pero no afectan el cálculo de AFP ni salud.
+
+**Descuentos legales:** AFP (10 % de ahorro previsional más la comisión de tu administradora, entre 0,46 % y 1,45 %), salud (7 %) y seguro de cesantía (0,6 % trabajador, salvo en casa particular, donde no se descuenta). Estos son fijos e inamovibles — el empleador no puede eliminarlos ni reducirlos.
+
+**Descuentos voluntarios o autorizados por ti:** créditos de consumo retenidos en nómina y otros pagos que pediste al empleador. Para cada uno debiste firmar una autorización. La cuota sindical —que también debe quien no está afiliado pero aceptó la extensión de beneficios, y quien se desafilió mientras sigue vigente el instrumento colectivo— y el crédito social de una caja de compensación son distintos: son descuentos obligatorios y no dependen de una autorización mensual; la [guía de descuentos de sueldo](/posts/descuentos-de-sueldo/) explica por qué. Si aparece un descuento que no reconoces, pregunta antes de aceptar.
+
+El monto depositado debe coincidir con el total de haberes menos el total de descuentos. Si no coincide, exige aclaración escrita.
+
+Para una guía completa de auditoría del comprobante, consulta el artículo de [cómo auditar tu liquidación de sueldo](/posts/liquidacion-de-sueldo/).
+
+### Verificación rápida con la calculadora
+
+Antes de dar por buena la primera liquidación, cruza los números en la [calculadora de sueldo líquido](/calculadoras/sueldo-liquido/). Introduce tu sueldo bruto y el sistema te mostrará el líquido teórico. Si hay diferencia relevante con lo depositado, tienes base para preguntar.
+
+---
+
+## AFP: qué es, cómo te afilian y qué hacer si el empleador no lo hace
+
+### Qué es la AFP y para qué sirve
+
+La **Administradora de Fondos de Pensiones (AFP)** es la institución que administra tu fondo previsional obligatorio. Cada mes, el empleador descuenta de tu sueldo bruto el **10 % de la remuneración imponible** y lo deposita en tu cuenta individual en la AFP.
+
+Ese dinero es tuyo. No es un impuesto — es ahorro obligatorio que acumulas para la pensión. Puedes ver tu saldo en cualquier momento en el sitio de la AFP o en el portal de la [Superintendencia de Pensiones](https://www.spensiones.cl).
+
+Además del 10 % para tu cuenta, la AFP cobra una **comisión** que varía entre el 0,46 % y el 1,45 % de tu remuneración imponible (datos vigentes a 2026). Esta comisión sí es un costo tuyo, por eso conviene comparar.
+
+El empleador también paga un **SIS (Seguro de Invalidez y Sobrevivencia)** equivalente al **1,78 % de la remuneración imponible** para trabajadores dependientes desde agosto de 2026, pero ese costo lo asume él, no tú. Para los independientes que cotizan mediante retención de impuestos, la tasa del año tributario 2026 es distinta (1,49 %): son regímenes separados y no conviene mezclarlos.
+
+### Cómo funciona la afiliación en el primer trabajo
+
+Si es tu **primera afiliación al sistema previsional obligatorio** —lo habitual al empezar tu primer empleo formal—, el proceso es automático:
+
+1. El empleador te inscribe en la AFC (seguro de cesantía) desde el primer día.
+2. El sistema te asigna la AFP de menor comisión (en la licitación vigente, AFP Uno, desde el 1 de octubre de 2025 hasta el 30 de septiembre de 2027) en los primeros días — recibirás una carta o notificación electrónica.
+3. Debes permanecer **24 meses** en esa AFP, salvo que suba su comisión o que otra ofrezca una comisión menor. Pasado ese plazo puedes cambiarte cuando quieras: no hay un límite de un cambio por año. Si más adelante te seleccionan en un traspaso masivo por licitación, tendrás 30 días para rechazarlo.
+
+**Qué hacer:** apenas recibas la notificación, compara las comisiones actuales de todas las AFP en el sitio de la Superintendencia de Pensiones. La diferencia entre la AFP más cara y la más barata puede representar varios millones de pesos en pensión acumulada.
+
+Para entender cómo elegir el fondo correcto según tu edad, lee la guía de [fondos AFP A, B, C, D y E](/posts/fondos-afp-a-b-c-d-e/) o [cómo cambiarse de AFP](/posts/como-cambiarse-de-afp/).
+
+### Si el empleador no te afilia
+
+La no afiliación o la no declaración de cotizaciones es una infracción grave. Si sospechas que el empleador no está cotizando, puedes:
+
+- Verificar tu saldo en el portal de tu AFP o en la Superintendencia de Pensiones.
+- Denunciar ante la Superintendencia de Pensiones (tienen formulario online gratuito).
+- El empleador responde por las cotizaciones no enteradas más reajustes e intereses.
+
+---
+
+## Fonasa y cobertura de salud desde el primer día
+
+### Qué es Fonasa
+
+El **Fondo Nacional de Salud (Fonasa)** es el seguro de salud pública al que quedan afiliados automáticamente todos los trabajadores que no suscriben una isapre. Desde el primer día que cotizas, tienes cobertura.
+
+El descuento mensual es el **7 % de la remuneración imponible** — va directamente a Fonasa desde la liquidación, igual que la AFP.
+
+### Tramos y coberturas
+
+Fonasa asigna un tramo según tus ingresos:
+
+- **Tramo A:** personas sin ingresos o indigentes. Atención gratuita en la red pública.
+- **Tramo B:** ingresos hasta ~$415.000 mensuales (referencia 2026, sujeto a actualización). Copago 0 % en la red pública.
+- **Tramo C:** ingresos entre ~$415.000 y ~$552.000. Copago 10 % en la red pública.
+- **Tramo D:** ingresos sobre ~$552.000. Copago 20 % en la red pública.
+
+Con tu primer sueldo formal quedarás probablemente en tramo B o C. El tramo también permite usar la **modalidad de libre elección**: atenderte con médicos privados del convenio, con copago mayor pero más acceso.
+
+### Afiliación automática y carga familiar
+
+Si ya tenías Fonasa antes (por ejemplo, como carga de tus padres), al iniciar trabajo formal pasas automáticamente a ser cotizante independiente. Si tienes cargas familiares (pareja, hijos que dependan de ti), puedes inscribirlas en Fonasa.
+
+Para comparar si más adelante conviene cambiarte a una isapre, lee la [guía comparativa Fonasa vs. Isapre](/posts/fonasa-vs-isapre-comparativa/).
+
+---
+
+## Seguro de cesantía: qué es y cuándo aplica
+
+### De qué se trata
+
+El **Seguro de Cesantía** es obligatorio para todo trabajador con contrato de trabajo vigente en Chile, con las exclusiones legales: aprendices, menores de 18 años y personas pensionadas, salvo las excepciones que fija la ley (Ley 19.728, art. 2). Lo administra la **AFC Chile (Administradora de Fondos de Cesantía)** y cubre dos fondos:
+
+- **Cuenta Individual de Cesantía (CIC):** dinero que solo es tuyo. Con contrato indefinido se financia con el **0,6 % de tu sueldo imponible** (aporte trabajador) más **1,6 % del empleador**. Con contrato a plazo fijo u obra, solo aporta el empleador: **2,8 %**. En casa particular no hay aporte del trabajador: el empleador aporta **2,2 %**.
+- **Fondo de Cesantía Solidario (FCS):** fondo colectivo. Solo el empleador aporta: **0,8 %** en contrato indefinido y en casa particular, **0,2 %** en plazo fijo u obra. Puede complementar tu CIC si cumples criterios de acceso.
+
+En todos los casos el aporte total es **3 % del imponible**: 0,6 % + 1,6 % + 0,8 % en indefinido; 2,8 % + 0,2 % en plazo fijo; 2,2 % + 0,8 % en casa particular ([Ley 19.728, arts. 5 y 9](https://www.bcn.cl/leychile/navegar?idNorma=184979)). Si tienes contrato a plazo fijo, tú no aportas y recibes la CIC cuando termina el contrato.
+
+### Cuándo y cómo cobrar
+
+Para acceder al seguro necesitas al menos **6 cotizaciones continuas o discontinuas** en los últimos 12 meses. Puedes cobrar al momento de quedar sin trabajo por:
+
+- Despido (cualquier causal)
+- Término de contrato a plazo fijo o por obra
+- Renuncia voluntaria (solo CIC, no FCS)
+
+El trámite se hace directamente en el sitio de la AFC o en cualquier sucursal. Los pagos se realizan en cuotas mensuales mientras buscas nuevo empleo.
+
+Para una guía completa con montos y plazos de cobro, revisa el artículo de [seguro de cesantía en Chile](/posts/seguro-de-cesantia/).
+
+---
+
+## Cómo armar tu presupuesto con el primer sueldo
+
+El primer sueldo siempre parece más grande antes de llegar que después de los descuentos. Construir tu presupuesto sobre el **sueldo líquido real** — no el bruto — es la diferencia entre un plan que funciona y uno que colapsa al tercer mes.
+
+### Paso 1: Calcula tu líquido real
+
+Antes de diseñar cualquier presupuesto, tienes que saber exactamente cuánto llega a tu cuenta.
+
+Con un contrato indefinido, los descuentos legales típicos son:
+
+| Descuento                       | % sobre imponible                                        |
+| ------------------------------- | -------------------------------------------------------- |
+| AFP (ahorro previsional)        | 10,0 %                                                   |
+| AFP (comisión)                  | 0,46 %–1,45 %                                            |
+| Salud (Fonasa)                  | 7,0 %                                                    |
+| Seguro de cesantía (trabajador) | 0,6 % (0 % casa particular)                              |
+| **Total descuentos legales**    | **18,06 %–19,05 %** (17,46 %–18,45 % en casa particular) |
+
+Además, si tu renta líquida imponible supera el tramo exento del impuesto a la renta (referencia ~$950.000 mensuales en 2026), habrá retención de impuesto adicional. El total con impuesto puede llegar a 20-22 % o más dependiendo del rango de ingreso.
+
+Usa la [calculadora de sueldo líquido](/calculadoras/sueldo-liquido/) para obtener tu cifra exacta.
+
+### Paso 2: Clasifica tus gastos antes del primer depósito
+
+No esperes recibir el primer sueldo para empezar a presupuestar. Haz la lista antes:
+
+**Gastos fijos (los que no cambian mes a mes):**
+
+- Arriendo o dividendo
+- Transporte (si hay mensualidad fija)
+- Seguros
+- Deudas en cuotas
+
+**Gastos variables (los que fluctúan):**
+
+- Alimentación
+- Entretenimiento
+- Ropa y cuidado personal
+- Urgencias menores
+
+**Ahorro de emergencia:** antes de cualquier gasto variable discrecional, separa una parte para un fondo de emergencia; como orientación, aunque sea un 5-10 % del líquido. Una meta orientativa, no una norma, son unos tres meses de gastos fijos cubiertos; depende de tu caso. _Este párrafo se revisó el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
+
+### Paso 3: Confronta con la realidad
+
+Una referencia útil es la regla 50/30/20: 50 % en gastos fijos necesarios, 30 % en variables y 20 % en ahorro. No es obligatoria y el reparto depende de cada caso, pero da un marco de trabajo.
+
+Lo importante es registrar lo que realmente gastas durante el primer mes, no lo que crees que gastas.
+
+Para el método completo paso a paso, consulta la guía de [cómo hacer un presupuesto mensual en Chile](/posts/como-hacer-presupuesto-mensual-chile/).
+
+---
+
+## Preguntas frecuentes
+
+Las respuestas a las preguntas más comunes están en el bloque de FAQs al inicio de esta página. Aquí encontrarás las más consultadas resumidas:
+
+- **¿Cuándo firmar el contrato?** — Tienes hasta 15 días. No lo firmes sin leerlo.
+- **¿Qué pasa si no hay contrato escrito?** — Puedes declarar tus propias condiciones laborales en disputa.
+- **¿Puedes elegir AFP?** — Sí. La primera afiliación al sistema te deja 24 meses en la AFP de menor comisión, con las excepciones de alza de comisión o de una AFP más barata; después puedes cambiarte sin límite anual.
+- **¿Qué cubre Fonasa?** — Cobertura desde el primer día de cotización.
+- **¿Cuándo se paga el primer sueldo?** — Según el contrato; puede ser proporcional si ingresas a mitad de mes.
+
+---
+
+> **Fuentes oficiales:**
+>
+> - [Dirección del Trabajo — contratos de trabajo](https://www.dt.gob.cl/portal/1626/w3-propertyvalue-22777.html)
+> - [Superintendencia de Pensiones](https://www.spensiones.cl)
+> - [Fonasa — afiliación](https://www.fonasa.cl)
+> - [AFC Chile — Seguro de Cesantía](https://www.afc.cl)
+
+=====
+---
+// InversionReadinessChecklist.astro
+// Checklist de prerequisitos de inversión — 5 preguntas binarias.
+// Devuelve un resultado de preparación, nunca una recomendación de producto.
+// Autocontenido: sin dependencias externas, sin cookies, sin llamadas a API.
+---
+
+<div class="checklist-inversion" id="checklist-inversion">
+  <h3 class="checklist-title">Checklist de prerequisitos</h3>
+  <p class="checklist-subtitle">
+    Responde las siguientes preguntas. El resultado te indica si tienes los
+    prerequisitos básicos — no qué instrumento elegir. Los umbrales numéricos
+    son orientaciones de educación financiera, no normas chilenas, y dependen de
+    cada caso.
+  </p>
+
+  <p class="checklist-advisory checklist-advisory--top">
+    <strong>Contenido educativo.</strong> No constituye asesoría financiera,
+    tributaria ni previsional personalizada. Las decisiones de inversión
+    dependen de tu situación, horizonte, tolerancia a pérdidas, liquidez, costos
+    e impuestos.
+  </p>
+
+  <form id="checklist-form" class="checklist-form" novalidate>
+    <fieldset class="checklist-fieldset">
+      <div class="checklist-question" data-question="1">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">1.</span>
+          ¿Tienes un fondo de emergencia separado, equivalente a al menos 3
+          meses de gastos esenciales?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 1">
+          <label class="checklist-option">
+            <input type="radio" name="q1" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q1" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="2">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">2.</span>
+          ¿Tu horizonte de inversión es de al menos 12 meses?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 2">
+          <label class="checklist-option">
+            <input type="radio" name="q2" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q2" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="3">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">3.</span>
+          ¿Puedes dejar ese dinero sin tocarlo durante todo el período previsto?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 3">
+          <label class="checklist-option">
+            <input type="radio" name="q3" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q3" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="4">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">4.</span>
+          ¿Entiendes y aceptas que podrías perder parte del capital (no solo
+          dejar de ganar)?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 4">
+          <label class="checklist-option">
+            <input type="radio" name="q4" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q4" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-question" data-question="5">
+        <p class="checklist-question-text">
+          <span class="checklist-q-num">5.</span>
+          ¿Sabes cómo tributa el tipo de instrumento que estás evaluando en
+          Chile según el SII?
+        </p>
+        <div class="checklist-options" role="group" aria-label="Pregunta 5">
+          <label class="checklist-option">
+            <input type="radio" name="q5" value="si" required />
+            <span>Sí</span>
+          </label>
+          <label class="checklist-option">
+            <input type="radio" name="q5" value="no" />
+            <span>No</span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="button" id="checklist-submit" class="checklist-btn" disabled>
+      Ver resultado
+    </button>
+  </form>
+
+  <div
+    id="checklist-result"
+    class="checklist-result"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>
+
+<script>
+  const form = document.getElementById("checklist-form");
+  const submitBtn = document.getElementById(
+    "checklist-submit"
+  ) as HTMLButtonElement | null;
+  const resultEl = document.getElementById("checklist-result");
+
+  type Cta = { label: string; href: string; external?: boolean };
+  type ChecklistResult = {
+    icon: string;
+    label: string;
+    text: string;
+    cta?: Cta;
+    ctas?: Cta[];
+  };
+
+  const RESULTS: Record<string, ChecklistResult> = {
+    bloqueante: {
+      icon: "🔴",
+      label: "Hay un paso previo importante",
+      text: "El fondo de emergencia es el colchón que impide que tengas que rescatar tu inversión en el peor momento. Conviene tenerlo antes de invertir.",
+      cta: {
+        label: "Cómo construir tu fondo de emergencia",
+        href: "/posts/fondo-emergencia-chile/",
+      },
+    },
+    horizonte: {
+      icon: "🟡",
+      label: "Para este plazo, los instrumentos adecuados cambian",
+      text: "Con un horizonte corto, una caída de valor puede no alcanzar a recuperarse. Como orientación, conviene priorizar instrumentos de menor riesgo, según tu caso.",
+      ctas: [
+        {
+          label: "Depósito a plazo: cuándo conviene",
+          href: "/posts/deposito-a-plazo-uf-vs-pesos/",
+        },
+        {
+          label: "Calcular un depósito a plazo",
+          href: "/calculadoras/deposito-a-plazo/",
+        },
+      ],
+    },
+    liquidez: {
+      icon: "🟡",
+      label: "La liquidez del instrumento es tu criterio principal",
+      text: "Si puedes necesitar ese dinero antes del horizonte previsto, elegir un instrumento con restricciones de rescate o penalización por salida anticipada puede costarte más que no invertir.",
+      cta: {
+        label: "Ver criterios de liquidez por instrumento",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+    riesgo: {
+      icon: "🟠",
+      label: "Tu marco: instrumentos de renta fija",
+      text: "Sin tolerancia a pérdida de capital, los instrumentos de renta variable —ETFs, acciones, algunos fondos mutuos— no son adecuados para este capital. Eso no es un defecto: define qué instrumentos analizar.",
+      cta: {
+        label: "Ver opciones de menor riesgo",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+    listoConPendiente: {
+      icon: "🟢",
+      label: "Tienes los prerequisitos de preparación",
+      text: "Antes de ejecutar, revisa el tratamiento tributario del instrumento que elijas. Puedes revisarlo en los sitios del SII y de CMF Educa.",
+      ctas: [
+        {
+          label: "Comparar DAP, fondos mutuos y ETFs",
+          href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+        },
+        {
+          label: "CMF Educa",
+          href: "https://www.cmfchile.cl/educa/",
+          external: true,
+        },
+      ],
+    },
+    listo: {
+      icon: "🟢",
+      label: "Tienes los prerequisitos básicos",
+      text: "El siguiente paso es comparar instrumentos según tu horizonte, tu tolerancia real al riesgo y los costos de cada opción.",
+      cta: {
+        label: "Comparar DAP, fondos mutuos y ETFs",
+        href: "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+      },
+    },
+  };
+
+  const ADVISORY =
+    '<p class="checklist-advisory"><strong>Nota educativa:</strong> este resultado no es asesoría financiera ni sustituye la evaluación de tu situación particular.</p>';
+
+  function getAnswers() {
+    if (!form) return {};
+    const q1El = form.querySelector(
+      '[name="q1"]:checked'
+    ) as HTMLInputElement | null;
+    const q2El = form.querySelector(
+      '[name="q2"]:checked'
+    ) as HTMLInputElement | null;
+    const q3El = form.querySelector(
+      '[name="q3"]:checked'
+    ) as HTMLInputElement | null;
+    const q4El = form.querySelector(
+      '[name="q4"]:checked'
+    ) as HTMLInputElement | null;
+    const q5El = form.querySelector(
+      '[name="q5"]:checked'
+    ) as HTMLInputElement | null;
+    return {
+      q1: q1El?.value,
+      q2: q2El?.value,
+      q3: q3El?.value,
+      q4: q4El?.value,
+      q5: q5El?.value,
+    };
+  }
+
+  function allAnswered(answers: Record<string, string | undefined>): boolean {
+    const values = Object.values(answers);
+    return values.length === 5 && values.every(Boolean);
+  }
+
+  function classify(answers: Record<string, string | undefined>): string {
+    if (answers.q1 === "no") return "bloqueante";
+    if (answers.q2 === "no") return "horizonte";
+    if (answers.q3 === "no") return "liquidez";
+    if (answers.q4 === "no") return "riesgo";
+    if (answers.q5 === "no") return "listoConPendiente";
+    return "listo";
+  }
+
+  function escapeHtml(value: string): string {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderResult(key: string): string {
+    const r = RESULTS[key];
+    if (!r) return "";
+    const ctas = r.ctas ?? (r.cta ? [r.cta] : []);
+    const ctaHtml = ctas
+      .map(c => {
+        const ext = c.external ? ' target="_blank" rel="noopener"' : "";
+        return `<a href="${escapeHtml(c.href)}" class="checklist-cta"${ext}>${escapeHtml(c.label)}</a>`;
+      })
+      .join("");
+
+    return `
+      <div class="checklist-result-inner checklist-result--${key}">
+        <div class="checklist-result-header">
+          <span class="checklist-result-icon" aria-hidden="true">${r.icon}</span>
+          <strong class="checklist-result-label">${escapeHtml(r.label)}</strong>
+        </div>
+        <p class="checklist-result-text">${escapeHtml(r.text)}</p>
+        <div class="checklist-result-ctas">${ctaHtml}</div>
+        ${ADVISORY}
+      </div>`;
+  }
+
+  if (form && submitBtn && resultEl) {
+    form.addEventListener("change", () => {
+      submitBtn.disabled = !allAnswered(getAnswers());
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const answers = getAnswers();
+      if (!allAnswered(answers)) return;
+      resultEl.innerHTML = renderResult(classify(answers));
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+</script>
+
+<style>
+  .checklist-inversion {
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    background: var(--color-surface-alt, #f8fafc);
+  }
+
+  .checklist-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary, #64748b);
+    margin: 0 0 1.5rem;
+  }
+
+  .checklist-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .checklist-question {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+
+  .checklist-question-text {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-q-num {
+    font-weight: 700;
+    color: var(--color-accent, #0ea5e9);
+    margin-right: 0.25rem;
+  }
+
+  .checklist-options {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .checklist-option {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-option input[type="radio"] {
+    accent-color: var(--color-accent, #0ea5e9);
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .checklist-btn {
+    margin-top: 1.5rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: var(--color-accent, #0ea5e9);
+    color: #fff;
+    border: none;
+    transition: opacity 0.15s;
+  }
+
+  .checklist-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .checklist-result {
+    margin-top: 1.5rem;
+  }
+
+  .checklist-result-inner {
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid;
+  }
+
+  .checklist-result--bloqueante {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+  .checklist-result--horizonte {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .checklist-result--liquidez {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .checklist-result--riesgo {
+    border-color: #f97316;
+    background: #fff7ed;
+  }
+  .checklist-result--listoConPendiente {
+    border-color: #22c55e;
+    background: #f0fdf4;
+  }
+  .checklist-result--listo {
+    border-color: #22c55e;
+    background: #f0fdf4;
+  }
+
+  .checklist-result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .checklist-result-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .checklist-result-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-result-text {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-primary, #1e293b);
+  }
+
+  .checklist-result-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .checklist-cta {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.375rem;
+    background: var(--color-accent, #0ea5e9);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .checklist-cta:hover {
+    opacity: 0.88;
+  }
+
+  .checklist-advisory {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary, #64748b);
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border, #e2e8f0);
+  }
+
+  .checklist-advisory--top {
+    padding-top: 0;
+    border-top: none;
+    margin: 0 0 1.5rem;
+  }
+</style>
+
+=====
+---
+term: "Cuenta RUT"
+shortDefinition: "Cuenta vista de BancoEstado sin costo de mantención. Algunas operaciones tienen tarifa."
+relatedTerms: ["dicom", "cmf", "sii"]
+relatedLaws:
+  - href: /leyes/ley-21130-modernizacion-bancaria/
+    label: Ley 21.130 — Modernización de la Banca
+---
+
+La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de identidad vigente. Desde los 12 y hasta los 17 años interviene el representante legal. Consulta los [requisitos y tarifas de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
+
+## ¿Qué es una cuenta vista?
+
+Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No está asociada a ningún crédito, salvo que la persona lo contrate voluntariamente.
+
+## ¿Qué permite hacer?
+
+- Recibir el sueldo por transferencia
+- Pagar en comercios con débito (Redcompra)
+- Transferencias a otros bancos (TEF)
+- Pagar cuentas de servicios básicos
+- Girar y consultar saldo sin costo en cajeros BancoEstado
+
+## Limitaciones relevantes
+
+- **Sin crédito asociado:** una cuenta vista no trae un crédito incluido; contratarlo es una decisión aparte.
+- **Intereses:** las cuentas vista normalmente no los pagan.
+
+## ¿Es lo mismo que una cuenta corriente?
+
+No. La cuenta corriente permite usar cheques, además de otros medios como la tarjeta de débito; la cuenta vista no tiene cheques. La Cuenta RUT es una cuenta vista sin costo de mantención, aunque algunas operaciones tienen tarifa.
+
+_Fuentes: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html) y [cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
+
+**Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →
+
+=====
+---
+numero: "21.521"
+title: "Ley Nº 21.521 — Promueve la competencia e inclusión financiera a través de la innovación y tecnología en la prestación de servicios financieros (Ley Fintec)"
+shortName: "Ley Fintech (21.521): qué regula en Chile"
+area: bancaria-y-financiera
+effective: 2023-02-03
+bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1187323
+description: "Registro y autorización de servicios financieros, excepciones y consentimiento en el Sistema de Finanzas Abiertas."
+lastVerified: 2026-12-23
+updateTrigger: "Publicación de normativas secundarias de la CMF que definan requisitos operativos para los nuevos tipos de entidades reguladas."
+relatedArticles:
+  - ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026
+draft: false
+---
+
+La **Ley 21.521** se publicó el 4 de enero de 2023. Su vigencia general comenzó el 3 de febrero de 2023, con excepciones según el artículo primero transitorio.
+
+## Cómo verificar un servicio
+
+- **Artículo 5.** La obligación de inscripción depende del servicio y del prestador. Por ejemplo, su n.º 3 contempla a los bancos para enrutamiento de órdenes e intermediación de instrumentos financieros.
+- **Artículo 7.** Para los servicios sujetos a autorización, la inscripción por sí sola no habilita para operar. Consulta el [registro de la CMF](https://www.cmfchile.cl/institucional/mercados/consulta.php?Estado=VI&entidad=RGPSF&mercado=O) y verifica el servicio autorizado.
+- **Artículo 23.** El acceso a información de clientes en el Sistema de Finanzas Abiertas está sujeto al consentimiento del cliente en los términos de la ley. Este sistema todavía no opera: la CMF prevé su inicio para julio de 2027, con una implementación gradual posterior.
+
+## Texto oficial
+
+Texto completo: [BCN — Ley 21.521](https://www.bcn.cl/leychile/navegar?idNorma=1187323)
+
+---
+
+_Esta ficha es educativa, no asesoría financiera ni de inversión._
+
+=====
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import ContentTypeBadge from "@/components/ContentTypeBadge.astro";
+import { getPath } from "@/utils/getPath";
+
+// Hub del cluster `bancos-fintech`. El pilar educativo
+// (`/posts/bancos-y-fintech-chile/`) pasó auditoría + compliance + sign-off humano
+// (Carlos Ortega, 2026-06-23), por lo que el hub quedó indexable y dentro de la
+// navegación global (GUIDE_HUB_ORDER). Ver docs/adr/ADR-20260617-bancos-fintech-hub.md.
+
+const recursos = [
+  {
+    title: "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
+    description:
+      "La guía completa de la sección: tipos de cuenta, banco vs. fintech, cómo abrir una cuenta básica y cómo saber si una app está regulada.",
+    href: "/posts/bancos-y-fintech-chile/",
+    cta: "Leer la guía completa",
+  },
+  {
+    title: "Ley Fintech (21.521): qué regula en Chile",
+    description:
+      "La ficha de la ley que ordena a las apps y plataformas financieras y crea el registro de la CMF.",
+    href: "/leyes/ley-21521-fintech/",
+    cta: "Ver la ficha de la ley",
+  },
+  {
+    title: "CuentaRUT",
+    description:
+      "Qué es la CuentaRUT, la cuenta vista de BancoEstado, en el glosario de Monedario.",
+    href: "/glosario/cuenta-rut/",
+    cta: "Ver en el glosario",
+  },
+];
+
+const relacionados = [
+  {
+    title: "Sueldo y remuneraciones",
+    description: "Dónde recibir tu sueldo y entender tu liquidación.",
+    href: "/guias/sueldo-remuneraciones/",
+  },
+  {
+    title: "Ahorro e inversión",
+    description:
+      "Qué hacer con el excedente una vez que tu cuenta está ordenada.",
+    href: "/guias/ahorro-e-inversion/",
+  },
+  {
+    title: "Deuda y crédito",
+    description: "Entender el costo real del crédito y ordenar tus deudas.",
+    href: "/guias/deuda-credito/",
+  },
+  {
+    title: "Presupuesto y control financiero",
+    description: "Ordenar tu caja mensual antes de tomar otras decisiones.",
+    href: "/guias/presupuesto-control-financiero/",
+  },
+];
+---
+
+<Layout
+  title="Bancos y fintech en Chile | Monedario"
+  description="Sección sobre bancos y fintech en Chile: dónde tener tu dinero, tipos de cuenta y cómo abrir una cuenta básica."
+>
+  <Header />
+  <Breadcrumb />
+
+  <main id="main-content" class="app-layout">
+    <section class="border-b border-border py-8">
+      <ContentTypeBadge type="Guía" />
+      <h1 class="mb-4 text-3xl font-bold sm:text-4xl">
+        Bancos y fintech en Chile
+      </h1>
+      <p class="max-w-3xl text-secondary">
+        Esta sección te ayuda a entender dónde tener tu dinero y cómo moverlo:
+        los tipos de cuenta que existen, en qué se diferencia un banco de una
+        fintech y cómo abrir y usar una cuenta básica.
+      </p>
+      <p class="mt-3 max-w-3xl text-sm text-secondary">
+        Empieza por la guía completa y apóyate en los recursos relacionados.
+      </p>
+    </section>
+
+    <section class="border-b border-border py-8">
+      <h2 class="mb-4 text-2xl font-bold">Recursos disponibles</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {recursos.map(card => (
+          <article class="rounded-2xl border border-border p-5">
+            <h3 class="text-lg font-semibold">{card.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              {card.description}
+            </p>
+            <a
+              href={getPath(card.href)}
+              class="mt-4 inline-flex text-sm font-semibold text-accent underline underline-offset-4 hover:opacity-80"
+            >
+              {card.cta}
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="py-8">
+      <h2 class="mb-4 text-2xl font-bold">Secciones relacionadas</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {relacionados.map(item => (
+          <article class="rounded-2xl border border-border p-5">
+            <h3 class="mb-2 text-lg font-semibold">{item.title}</h3>
+            <p class="mb-3 text-sm leading-relaxed text-secondary">
+              {item.description}
+            </p>
+            <a
+              href={getPath(item.href)}
+              class="text-sm font-semibold text-accent underline underline-offset-4 hover:opacity-80"
+            >
+              Ir a la sección
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+=====
+[
+  {
+    "id": "deposito-a-plazo-ejemplo-inflacion",
+    "date": "2026-12-23",
+    "title": "Poder de compra en el ejemplo de depósito en pesos",
+    "pages": [
+      {
+        "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "label": "Depósito a plazo en UF o en pesos"
+      }
+    ],
+    "wrong": [
+      "El segundo escenario decía que el depósito en pesos perdía poder de compra real, aunque en el ejemplo la tasa y la inflación se igualan."
+    ],
+    "fixed": [
+      "Con las cifras del ejemplo, el depósito en pesos no gana poder de compra real, antes de impuestos."
+    ],
+    "sources": "Cálculo con las cifras del propio ejemplo.",
+    "affected": "Quienes usaron el ejemplo para comparar depósitos en pesos y en UF.",
+    "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
+  },
+  {
+    "id": "fondo-emergencia-tributacion-intereses",
+    "date": "2026-12-23",
+    "title": "Tributación de los intereses en la guía de fondo de emergencia",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      }
+    ],
+    "wrong": [
+      "La respuesta sobre impuestos daba detalles de retención y declaración sin citar una fuente."
+    ],
+    "fixed": [
+      "La respuesta se limita a lo que indica el SII, con su enlace."
+    ],
+    "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+    "affected": "Personas que guardan su fondo en un depósito a plazo.",
+    "prevention": "Citar la fuente oficial en toda afirmación tributaria."
+  },
+  {
+    "id": "asesores-inversion-registro",
+    "date": "2026-12-23",
+    "title": "Registro de asesores de inversión",
+    "pages": [
+      {
+        "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+        "label": "Cómo elegir una inversión"
+      }
+    ],
+    "wrong": [
+      "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
+    ],
+    "fixed": [
+      "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Además, retiramos el APV de esa recomendación y aclaramos que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
+    ],
+    "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
+    "affected": "Personas que buscan asesoría de inversión.",
+    "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+  },
+  {
+    "id": "deposito-a-plazo-retiro-anticipado",
+    "date": "2026-12-23",
+    "title": "Retiro de un depósito a plazo antes del vencimiento",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      },
+      {
+        "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+        "label": "Cómo elegir una inversión"
+      },
+      {
+        "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "label": "Depósito a plazo en UF o en pesos"
+      }
+    ],
+    "wrong": [
+      "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
+    ],
+    "fixed": [
+      "Retiramos esa afirmación, que no pudimos respaldar."
+    ],
+    "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+    "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",
+    "prevention": "No describir condiciones de retiro anticipado sin una fuente primaria que las respalde."
+  },
+  {
+    "id": "fondo-emergencia-cuenta-de-ahorro",
+    "date": "2026-12-23",
+    "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía decía que la cuenta de ahorro bancaria tiene una liquidez similar a la de la cuenta vista y que algunas limitan los retiros gratuitos por mes."
+    ],
+    "fixed": [
+      "La liquidez depende del tipo de cuenta: la de ahorro a plazo con giro diferido exige avisar con al menos 30 días corridos, salvo retiros de hasta 30 UF que el banco puede permitir a personas naturales. Retiramos la mención a límites mensuales, que no pudimos respaldar."
+    ],
+    "sources": "https://www.cmfchile.cl/educa/621/w3-article-27325.html",
+    "affected": "Personas que guardan su fondo de emergencia en una cuenta de ahorro.",
+    "prevention": "Distinguir el tipo de cuenta antes de afirmar cuándo se puede disponer del dinero, también en las guías relacionadas."
+  },
+  {
+    "id": "fondo-emergencia-giros-cuentarut",
+    "date": "2026-12-23",
+    "title": "Costo de los giros en la guía de fondo de emergencia",
+    "pages": [
+      {
+        "href": "/posts/fondo-emergencia-chile/",
+        "label": "Fondo de emergencia en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía decía que con la CuentaRUT se podía girar en cualquier momento sin costo adicional."
+    ],
+    "fixed": [
+      "Los giros en cajeros de BancoEstado no tienen costo; en cajeros de otros bancos cuestan $300."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "affected": "Personas que mantienen su fondo de emergencia en una CuentaRUT.",
+    "prevention": "Contrastar toda afirmación de gratuidad con el tarifario vigente, incluidas las guías relacionadas."
+  },
+  {
+    "id": "cuentarut-menores-migrantes",
+    "date": "2026-12-23",
+    "title": "CuentaRUT para migrantes",
+    "pages": [
+      {
+        "href": "/posts/finanzas-para-migrantes-chile/",
+        "label": "CuentaRUT para migrantes"
+      }
+    ],
+    "wrong": [
+      "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor.",
+      "Afirmaba, sin respaldo, que la tarjeta se entrega solo en territorio nacional."
+    ],
+    "fixed": [
+      "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa.",
+      "Retiramos esa afirmación."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "cuentarut-requisitos-glosario",
+    "date": "2026-12-23",
+    "title": "Cuenta RUT",
+    "pages": [
+      {
+        "href": "/glosario/cuenta-rut/",
+        "label": "Cuenta RUT"
+      },
+      {
+        "href": "/guias/bancos-fintech/",
+        "label": "Bancos y fintech"
+      }
+    ],
+    "wrong": [
+      "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
+      "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
+      "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
+      "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito.",
+      "Afirmaba que el saldo de una cuenta vista no genera rentabilidad."
+    ],
+    "fixed": [
+      "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
+      "Retiramos ambas menciones.",
+      "Retiramos ambas afirmaciones.",
+      "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques.",
+      "Precisamos que las cuentas vista normalmente no pagan intereses."
+    ],
+    "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "ley-fintech-vigencia-y-registro",
+    "date": "2026-12-23",
+    "title": "Ley Fintech",
+    "pages": [
+      {
+        "href": "/leyes/ley-21521-fintech/",
+        "label": "Ley Fintech"
+      }
+    ],
+    "wrong": [
+      "La ficha confundía publicación y vigencia, generalizaba la inscripción y atribuía reglas a rangos incorrectos.",
+      "La ficha usaba un título que no es el oficial."
+    ],
+    "fixed": [
+      "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento.",
+      "Usamos el título publicado por la Biblioteca del Congreso Nacional."
+    ],
+    "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323",
+    "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+    "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+  },
+  {
+    "id": "bancos-fintech-registro-y-autorizacion",
+    "date": "2026-12-23",
+    "title": "Cómo comprobar qué servicio financiero está autorizado",
+    "pages": [
+      {
+        "href": "/posts/bancos-y-fintech-chile/",
+        "label": "Bancos y fintech en Chile"
+      }
+    ],
+    "wrong": [
+      "La guía generalizaba la inscripción en un registro de la CMF sin distinguir el servicio y la autorización exigible. Confundía las fechas de la Ley 21.521 y presentaba las finanzas abiertas como disponibles de forma general.",
+      "Generalizaba la ausencia de requisitos de renta a las cuentas vista. Al describir el ahorro con giro diferido, podía dar a entender que ninguna cuenta de ahorro ofrecía liquidez inmediata."
+    ],
+    "fixed": [
+      "La Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Hay que identificar la entidad y el servicio, consultar el registro aplicable y comprobar la autorización cuando corresponda. La CMF prevé la entrada en vigor de la normativa de finanzas abiertas en julio de 2027, seguida de una implementación gradual.",
+      "Separamos los requisitos de CuentaRUT de las condiciones de otros bancos y acotamos el aviso de retiro y la opción de giro inmediato al ahorro con giro diferido.",
+      "Precisamos que las transferencias electrónicas nacionales de CuentaRUT a otros bancos son gratuitas desde el 15 de abril de 2026. En cajeros de otros bancos el giro cuesta $300 y la consulta de saldo $100. Distinguimos reposición presencial y despacho y precisamos que la vía digital para menores requiere que el padre o la madre sea cliente y tenga la app activa.",
+      "Retiramos las instrucciones para abrir la CuentaRUT desde el extranjero: no pudimos respaldarlas en esta revisión."
+    ],
+    "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+    "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf).",
+    "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa."
+  }
+]
