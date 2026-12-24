@@ -1009,7 +1009,7 @@
     },
     {
       "slug": "impuesto-global-complementario-chile",
-      "sourceContentHash": "daf27d38014b9d3943e2c30ed743ba6bcd22e8f3f39a73d72d1a712e0ec29b55",
+      "sourceContentHash": "bb722e7a2edcc934c119e72f41b8620ebd33319df69c3ba621f5c7060faf2e9b",
       "title": "Impuesto Global Complementario en Chile: qué es, tramos y quién lo paga",
       "tags": [
         "igc",
@@ -1038,7 +1038,7 @@
         "¿Resultado: pago adicional o devolución?"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-11-20.** Los tramos del IGC se expresan en UTA (Unidad Tributaria Anual), que varía cada año. Verifica la tabla vigente en el antes de tu Operación Renta. Este artículo no cubre ganancias de capital. Tienes sueldo y además emites boletas de honorarios. O eres socio de una empresa y también recibes sueldo. O arriendas una propiedad. En todos esos casos, el Impuesto de Segunda Categoría que te retienen mensualmente no cierra el ciclo: al final del año, el SII suma todas tus rentas y liquida el Impuesto Global Complementario (IGC) en el F22. ## ¿Qué es el Impuesto Global Complementario? El IGC es el impuesto anual que grava la totalidad de las rentas obtenidas durante el año por personas naturales domiciliadas en Chile, regulado en los artículos 52 a 57 de la . El nombre lo explica: \"global\" porque suma todas las fuentes de renta; \"complementario\" porque complementa el ISC que se retuvo mensualmente durante el año. Si tus retenciones durante el año fueron suficientes para cubrir el IGC calculado, no pagas nada adicional — o recibes devolución. Si fueron insuficientes, pagas la diferencia. ## ¿Quiénes deben pagarlo? No todos los contribuyentes liquidan I",
-      "wordCount": 1223,
+      "wordCount": 1220,
       "sourceFile": "impuesto-global-complementario-chile.md"
     },
     {
@@ -1207,7 +1207,7 @@
     },
     {
       "slug": "operacion-renta-centro",
-      "sourceContentHash": "e1ebdc75d9279fa395edeca326eb8306732026991422277c5e7fe54673cba07c",
+      "sourceContentHash": "c1fb9b1ca1d778cd09cb5e9b92bf07f9f5f7db4cb321fa9db4c6f47f522ef580",
       "title": "Operación Renta 2026: orientación inicial y preguntas frecuentes",
       "tags": [
         "impuestos",
@@ -1237,12 +1237,12 @@
         "¿Quién NO necesita declarar?"
       ],
       "bodyExcerpt": "> **Campaña 2026 cerrada.** El plazo para declarar por internet venció el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en . Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Para la información estructurada completa y acceso a la calculadora, visita el . ## Respuesta rápida: ¿debo declarar la renta en 2026? > **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones. > > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuest",
-      "wordCount": 2857,
+      "wordCount": 2726,
       "sourceFile": "operacion-renta-centro.md"
     },
     {
       "slug": "operacion-renta-f22-checklist",
-      "sourceContentHash": "dc8ff0c390b91b1101df03d882c1a376acbe5bf73fece56fd299012b15ab5f2b",
+      "sourceContentHash": "c81b5f76a1ffc6ae1c4fc495bd9acb18072f55190d02b099bfea3c31a0086279",
       "title": "Operación Renta F22: checklist para revisar, enviar y rectificar sin errores",
       "tags": [
         "impuestos",
@@ -1271,7 +1271,7 @@
         "Errores que más atrasan la devolución"
       ],
       "bodyExcerpt": "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución. ## Qué cambió con el cierre de AT2026 **Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): ya cerró.** La plataforma del SII estuvo abierta desde el 1 de abril hasta el 8 de mayo de 2026: declaraciones **con pago**, del 8 al **30 de abril**; declaraciones **sin pago** (con devolución), hasta el **8 de mayo**. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Si ya declaraste, revisa la sección \"Fuera de la ventana AT2026\" más abajo; si no alcanzaste a declarar, esa misma sección explica tus opciones. ## Fuera de la ventana AT2026: qué puedes hacer hoy - **Si tu declaración quedó observada:** entra a sii.cl → Servicios online → Renta → Declaración de Renta → \"Consulta y seguimiento\" → \"Consultar estado de declaración\" para ver el detalle de la observación y rectificar por internet. Este trámite está disponible desde la segunda semana de junio del año en curso — es decir, después del ci",
-      "wordCount": 2563,
+      "wordCount": 2587,
       "sourceFile": "operacion-renta-f22-checklist.md"
     },
     {

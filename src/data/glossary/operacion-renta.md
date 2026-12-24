@@ -11,10 +11,11 @@ La **Operación Renta** es el proceso anual de declaración y ajuste del impuest
 
 ## ¿Quién debe declararla?
 
-- Trabajadores independientes que emitieron boletas de honorarios
-- Personas con más de una fuente de ingresos
-- Personas con ingresos por arriendos, inversiones u otras rentas
-- Quienes tienen APV u otras deducciones que afectan la base tributaria
+- Personas con dos o más empleadores o pagadores simultáneos
+- Personas con honorarios, arriendos u otras rentas afectas que superen en total 13,5 UTA
+- Independientes obligados a cotizar, aunque no superen ese monto
+
+El APV que aportas directamente se rebaja declarando; el descontado por planilla ya tuvo la rebaja.
 
 Los trabajadores dependientes con un solo empleador generalmente no necesitan declarar — el SII propone una declaración que puedes simplemente aceptar si los datos son correctos.
 

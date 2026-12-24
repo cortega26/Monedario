@@ -567,7 +567,7 @@
     "operacion-renta-centro": {
       "slug": "operacion-renta-centro",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "e1ebdc75d9279fa395edeca326eb8306732026991422277c5e7fe54673cba07c",
+      "sourceContentHash": "c1fb9b1ca1d778cd09cb5e9b92bf07f9f5f7db4cb321fa9db4c6f47f522ef580",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Ubicar qué parte de la declaración anual corresponde a su situación.\nEditorial promise: Ofrecer un mapa de obligación, preparación, resultado y seguimiento de Operación Renta.\nVisual message: La declaración se aborda como una secuencia de decisiones y documentos.\nScene: An adult woman seen in side profile begins organizing an annual tax folder, with an elevated oblique camera showing the documents from above. Three staggered unlettered dividers separate income records, a draft declaration and follow-up papers, with a neutral laptop kept secondary. She is at the beginning of a review, not clicking a giant submission button. No dates or refund celebration.\nEssential elements: Carpeta anual; Etapas diferenciadas; Persona preparando revisión.\nAvoid these interpretations: Todos deben declarar de la misma forma; La campaña2026 está abierta ahora; La devolución está garantizada.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "4b15207d410921bfc32b4dc680ccfbba6341282734b84798cb09dbcc5e3424e8",
       "source": {
@@ -593,7 +593,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía con la condición de declarar corregida, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes.",
+        "method": "Cotejo del 2026-12-24 entre la guía con obligación y multas corregidas, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes.",
         "note": "La escena visual no cambia; se actualiza el fingerprint del artículo por la línea de firma."
       }
     },
@@ -1471,7 +1471,7 @@
     "impuesto-global-complementario-chile": {
       "slug": "impuesto-global-complementario-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "daf27d38014b9d3943e2c30ed743ba6bcd22e8f3f39a73d72d1a712e0ec29b55",
+      "sourceContentHash": "bb722e7a2edcc934c119e72f41b8620ebd33319df69c3ba621f5c7060faf2e9b",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender cómo se reúnen rentas y créditos al cierre anual.\nEditorial promise: Explicar el IGC y su relación con retenciones sin simular reglas especiales fuera del alcance.\nVisual message: Fuentes distintas se revisan juntas en la declaración anual.\nScene: Several distinct unlettered income slips converge toward one open annual tax folder. A separate row of smaller credit slips sits alongside the folder rather than disappearing into it. The layout is calm and architectural, with a single broad calendar page in the background and no equation, percentage or guaranteed refund arrow.\nEssential elements: Varias rentas; Carpeta anual; Créditos separados.\nAvoid these interpretations: Todos pagan la misma tasa; Retenciones siempre cubren el impuesto final; Cubre cada régimen especial de ganancias.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "4af44f3a575e6bfebadecfa352a663cc87b8ad2ec45bceb6c3c5f1ab50c26246",
       "source": {
@@ -1495,9 +1495,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-11-22",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Alineación de fuente tras el cambio de SEO title/description (tabla IGC 2026); sin regeneración ni nueva revisión visual. La revisión visual anterior sigue vigente. No es cumplimiento YMYL ni firma humana de publicación.",
+        "method": "Cotejo del 2026-12-24 entre la guía con el tratamiento de las contribuciones corregido, el brief y la imagen vista a 600 px. La escena sigue ilustrando la suma anual de ingresos.",
         "note": "La escena visual no cambia; se actualiza el fingerprint por el metadata SEO."
       }
     },
@@ -1570,7 +1570,7 @@
     "operacion-renta-f22-checklist": {
       "slug": "operacion-renta-f22-checklist",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dc8ff0c390b91b1101df03d882c1a376acbe5bf73fece56fd299012b15ab5f2b",
+      "sourceContentHash": "c81b5f76a1ffc6ae1c4fc495bd9acb18072f55190d02b099bfea3c31a0086279",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Revisar una declaración propuesta y corregir observaciones con respaldo.\nEditorial promise: Separar revisión, envío y rectificación sin asumir que la propuesta automática es correcta.\nVisual message: La comprobación ocurre antes de aceptar y continúa después del envío.\nScene: A close-up hand checks an unlettered tax declaration against two supporting income slips. A short checklist has some completed boxes and one still open, with a pencil hovering over that final item. Keep the papers tangible and legible as shapes, without fabricated official form text, seals or exact dates.\nEssential elements: Declaración contrastada; Respaldos de ingreso; Checklist aún abierto.\nAvoid these interpretations: Propuesta automática equivale a verificación; Enviar concluye siempre el proceso; Calendario anterior válido para todo año.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "1ef6945e185d141ae4eaca723de2a8b1ca57b4ee7a59c48525ebe275a3af5339",
       "source": {
@@ -1596,7 +1596,7 @@
         "status": "accepted",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía corregida, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío.",
+        "method": "Cotejo del 2026-12-24 entre la guía corregida tras la revisión, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },

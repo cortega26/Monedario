@@ -831,15 +831,15 @@
         "Cubre cada régimen especial de ganancias"
       ],
       "alt": "",
-      "sourceContentHash": "daf27d38014b9d3943e2c30ed743ba6bcd22e8f3f39a73d72d1a712e0ec29b55",
+      "sourceContentHash": "bb722e7a2edcc934c119e72f41b8620ebd33319df69c3ba621f5c7060faf2e9b",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-22",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Relectura tras el cambio de SEO title/description (tabla IGC 2026); el mensaje y la escena visual no cambian. Alineación de fuente visual, no cumplimiento YMYL."
+        "method": "Cotejo del 2026-12-24 entre la guía con el tratamiento de las contribuciones corregido, el brief y la imagen vista a 600 px. La escena sigue ilustrando la suma anual de ingresos."
       }
     },
     {
@@ -1001,7 +1001,7 @@
         "La devolución está garantizada"
       ],
       "alt": "",
-      "sourceContentHash": "e1ebdc75d9279fa395edeca326eb8306732026991422277c5e7fe54673cba07c",
+      "sourceContentHash": "c1fb9b1ca1d778cd09cb5e9b92bf07f9f5f7db4cb321fa9db4c6f47f522ef580",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -1009,7 +1009,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía con la condición de declarar corregida, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
+        "method": "Cotejo del 2026-12-24 entre la guía con obligación y multas corregidas, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
       }
     },
     {
@@ -1029,7 +1029,7 @@
         "Calendario anterior válido para todo año"
       ],
       "alt": "",
-      "sourceContentHash": "dc8ff0c390b91b1101df03d882c1a376acbe5bf73fece56fd299012b15ab5f2b",
+      "sourceContentHash": "c81b5f76a1ffc6ae1c4fc495bd9acb18072f55190d02b099bfea3c31a0086279",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
@@ -1037,7 +1037,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía corregida, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío."
+        "method": "Cotejo del 2026-12-24 entre la guía corregida tras la revisión, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío."
       }
     },
     {

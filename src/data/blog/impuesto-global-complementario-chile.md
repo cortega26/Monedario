@@ -52,7 +52,7 @@ reviewPolicy:
     - registry:categoryPolicies.impuestos
     - template:uta
   computedAt: "2026-10-04"
-updatedDate: 2026-10-04T00:00:00Z
+updatedDate: 2026-12-24T03:36:39Z
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -137,7 +137,7 @@ El APV puede reducir el IGC según la modalidad elegida, de acuerdo con el [art�
 Los topes se expresan en UF (la bonificación de la Modalidad A, en UTM) — verifica los valores vigentes en el [SII](https://www.sii.cl/) para confirmar actualizaciones al año tributario correspondiente.
 
 **Contribuciones de bienes raíces** (solo para arrendadores)
-Las contribuciones pagadas pueden ser deducibles como gasto en rentas de arrendamiento — las condiciones exactas dependen del régimen tributario y del año tributario. Consulta las instrucciones del F22 del SII o a un contador para confirmar si aplica a tu situación. Para el contexto del impuesto territorial, revisa la guía de [contribuciones de bienes raíces](/posts/contribuciones-bienes-raices-chile/).
+Si declaras la renta efectiva del arriendo de bienes raíces no agrícolas, las contribuciones pagadas son un crédito contra el IGC, no un gasto ni una rebaja de la base, con el tope que fija el SII ([instrucciones de la línea 39](https://www.sii.cl/servicios_online/renta/2026/archivos/l39_instruccion.pdf)). Para el contexto del impuesto territorial, revisa la guía de [contribuciones de bienes raíces](/posts/contribuciones-bienes-raices-chile/).
 
 ## Cómo se declara: el F22
 

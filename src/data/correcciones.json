@@ -1,6 +1,52 @@
 {
   "corrections": [
     {
+      "id": "operacion-renta-multas-fuera-de-plazo",
+      "date": "2026-12-24",
+      "title": "Multas por declarar la renta fuera de plazo",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Decía que declarar tarde con devolución no generaba multa.",
+        "Citaba un interés de 1,5% mensual, hasta 36 cuotas y multas de hasta 150%."
+      ],
+      "fixed": [
+        "Con devolución o sin pago el SII indica multa de 1 UTM a 1 UTA; con pago, 10% a 30% más interés penal.",
+        "Se quitaron las cifras sin respaldo y se enlaza a la TGR."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm https://tgr.gob.cl/convenios-de-pago/",
+      "affected": "Personas con la declaración atrasada.",
+      "prevention": "Citar la fuente oficial junto a cada multa o plazo."
+    },
+    {
+      "id": "guia-igc-contribuciones-arriendo",
+      "date": "2026-12-24",
+      "title": "Contribuciones en arriendos en la guía del Global Complementario",
+      "pages": [
+        {
+          "href": "/posts/impuesto-global-complementario-chile/",
+          "label": "Guía del Impuesto Global Complementario"
+        }
+      ],
+      "wrong": [
+        "Presentaba las contribuciones como posible gasto deducible del arriendo."
+      ],
+      "fixed": [
+        "En bienes raíces no agrícolas con renta efectiva son un crédito contra el impuesto."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/2026/archivos/l39_instruccion.pdf",
+      "affected": "Personas que declaran arriendos.",
+      "prevention": "Revisar el mismo dato en todas las guías."
+    },
+    {
       "id": "checklist-f22-lineas-creditos-y-obligacion",
       "date": "2026-12-24",
       "title": "Líneas, créditos y obligación de declarar en el checklist F22",
@@ -47,18 +93,30 @@
     {
       "id": "centro-operacion-renta-obligacion",
       "date": "2026-12-24",
-      "title": "Obligación de declarar en el centro de Operación Renta",
+      "title": "Obligación de declarar en guías de Operación Renta",
       "pages": [
         {
           "href": "/posts/operacion-renta-centro/",
           "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        },
+        {
+          "href": "/glosario/operacion-renta/",
+          "label": "Glosario: Operación Renta"
         }
       ],
       "wrong": [
-        "Indicaba declarar con boletas u otras rentas sin mencionar el umbral."
+        "Indicaban declarar con boletas, arriendos, rentas del exterior o APV sin mencionar el umbral.",
+        "Incluían los empleos sucesivos entre los que exigen reliquidar."
       ],
-      "fixed": ["Se indica el umbral de 13,5 UTA."],
-      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm",
+      "fixed": [
+        "Se indica el umbral de 13,5 UTA y el caso de las cotizaciones.",
+        "La reliquidación se describe para empleadores simultáneos."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2712.htm",
       "affected": "Personas con rentas bajo 13,5 UTA.",
       "prevention": "Mantener la misma condición en todas las guías."
     },

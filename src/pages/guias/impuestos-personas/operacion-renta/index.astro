@@ -80,7 +80,7 @@ const subcasos = [
 const faqs = [
   {
     q: "¿Puedo declarar después del 8 de mayo?",
-    a: "Sí. Si debes pagar, el SII aplica multa del 10% del impuesto más interés del 1,5% mensual desde el vencimiento (Art. 97 N°2 y Art. 53 CT). Si tienes devolución a tu favor, declarar tarde no genera multa económica, pero retrasa el pago. Es siempre preferible declarar tarde que no declarar.",
+    a: "Sí. Si la declaración atrasada arroja pago, el SII indica multa de 10% si el atraso no supera 5 meses, luego 2% por cada mes o fracción hasta 30%, más interés penal. Si arroja devolución o queda sin pago, indica una multa de 1 UTM a 1 UTA.",
   },
   {
     q: "¿Qué pasa si tengo deudas con el SII y me corresponde devolución?",
@@ -174,11 +174,12 @@ const faqSchema = {
         </p>
         <h2 class="mb-3 text-xl font-bold">¿Debo declarar la renta en 2026?</h2>
         <p class="mb-3 text-sm text-secondary">
-          Regla general: declaras si en 2025 tuviste dos o más empleadores,
-          emitiste boletas de honorarios, recibiste rentas del exterior,
-          arriendos u otras rentas distintas del sueldo único. Con un solo
-          empleador y sin otros ingresos, normalmente no necesitas declarar. El
-          plazo por internet vence el <strong>8 de mayo de 2026</strong>.
+          Regla general: declaras si en 2025 tuviste dos o más empleadores a la
+          vez, o si emitiste boletas, arrendaste o tuviste otras rentas
+          (incluidas las del exterior) y tus rentas afectas superan 13,5 UTA
+          ($11.265.804). Bajo ese monto, con boletas puede ser necesario
+          declarar para pagar cotizaciones. El plazo por internet vence el{" "}
+          <strong>8 de mayo de 2026</strong>.
         </p>
         <a
           href={getPath("/posts/operacion-renta-centro/")}
@@ -217,7 +218,7 @@ const faqSchema = {
         ¿Quién DEBE declarar el Formulario 22?
       </h2>
       <p class="max-w-3xl text-sm text-secondary">
-        Los cinco casos que obligan a declarar —dos o más empleadores,
+        Los casos en que puede ser obligatorio declarar —dos o más empleadores,
         honorarios, rentas del exterior, arriendos y ganancias de capital— con
         montos, umbrales (13,5 UTA / $11.265.804) y ejemplos están desarrollados
         caso por caso en la{" "}
@@ -340,10 +341,10 @@ const faqSchema = {
         ¿Qué hacer si el resultado es que debes pagar?
       </h2>
       <p class="max-w-3xl text-sm text-secondary">
-        Puedes pagar en línea al enviar el F22 o convenir cuotas con TGR
-        (interés del 1,5% mensual sobre el saldo insoluto, Art. 53 CT). Declarar
-        fuera de plazo agrega multa del 10% del impuesto adeudado (Art. 97 N°2
-        CT). El paso a paso, con opciones de pago y convenio, está en la{" "}
+        Puedes pagar en línea al enviar el F22 o convenir cuotas con TGR (las
+        condiciones dependen de tu deuda). Declarar fuera de plazo tiene multa,
+        y con pago también interés penal. El paso a paso, con opciones de pago y
+        convenio, está en la{" "}
         <a
           href={getPath("/posts/operacion-renta-centro/")}
           class="text-accent underline underline-offset-4 hover:opacity-80"
