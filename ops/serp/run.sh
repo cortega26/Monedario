@@ -17,14 +17,14 @@
 # ni la imprime.
 #
 # Variables opcionales:
-#   MONEDARIO_SERP_REPO        worktree con el repo (default: ~/VS_Code_Projects/products/monedario-ops)
+#   MONEDARIO_SERP_REPO        worktree con el repo (default: ~/VS_Code_Projects/_worktrees/monedario/ops)
 #   MONEDARIO_SERP_NO_UPDATE   1 = no hace git fetch/checkout antes de correr
 #   MONEDARIO_SERP_STALE_DAYS  días sin corrida exitosa antes de avisar (default 8)
 
 set -uo pipefail
 umask 077
 
-REPO="${MONEDARIO_SERP_REPO:-$HOME/VS_Code_Projects/products/monedario-ops}"
+REPO="${MONEDARIO_SERP_REPO:-$HOME/VS_Code_Projects/_worktrees/monedario/ops}"
 STALE_DAYS="${MONEDARIO_SERP_STALE_DAYS:-8}"
 STATE_DIR="$REPO/output/external-intelligence/serp"
 COLLECTOR="$REPO/scripts/collect-serp-snapshot.mjs"

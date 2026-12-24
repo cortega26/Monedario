@@ -25,7 +25,7 @@ Solo cuando la etapa 1 este en verde:
 1. `pnpm run check` — set editorial/contexto ampliado. Incluye
    `check:links` (con red) y `check:images` (regenera assets y borra
    PNGs locales, DX-03). No lo ejecutes antes de `dev` en un checkout
-   limpio.
+   limpio. `pnpm run build` también ejecuta `check:images`.
 2. Python (herramientas auxiliares en `scripts/` y `tests/`):
    `uv sync`, luego humo con `uv run ruff check scripts/ tests/` y
    `uv run pytest`.

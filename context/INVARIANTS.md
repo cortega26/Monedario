@@ -76,7 +76,7 @@ Change log:
 | `INVARIANT.EDITORIAL.NO_MARKDOWN_H1` | Markdown body must not contain H1 headings | Active | `pnpm run check:editorial-structure` |
 | `INVARIANT.EDITORIAL.TITLE_SLUG_COHERENCE` | Title should overlap with significant slug terms | Active | `pnpm run check:editorial-structure` (warning) |
 | `INVARIANT.EDITORIAL.INTERNAL_LINKS_MIN` | Articles should include minimum internal linking | Active | `pnpm run check:editorial` (warning) |
-| `INVARIANT.EDITORIAL.CLUSTER_DECLARED` | Every article declares non-empty string `cluster` in frontmatter | Active (rollout) | `pnpm run check:editorial-structure` (warning-first) |
+| `INVARIANT.EDITORIAL.CLUSTER_DECLARED` | Every article declares non-empty string `cluster` in frontmatter | Active (blocking) | `pnpm run check:frontmatter` + content schema (`src/content.config.ts`); coverage reported by `check:editorial-structure` |
 | `INVARIANT.EDITORIAL.CLUSTER_VALID` | `cluster` belongs to registered cluster set | Active | `pnpm run check:editorial-structure` |
 | `INVARIANT.EDITORIAL.TOPIC_OWNER_UNIQUENESS` | A cluster/topic cannot have two publishable `owner` pages | Active | `pnpm run check:frontmatter` |
 | `INVARIANT.EDITORIAL.TOPIC_OWNERSHIP_METADATA_HARDENED_CLUSTERS` | Hardened clusters require ownership metadata | Active | `pnpm run check:frontmatter`, `pnpm run audit:topic-overlap` |
@@ -394,20 +394,18 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.CLUSTER_DECLARED`
 
-- Statement: Every article should declare frontmatter `cluster` as non-empty string scalar.
-- Canonical source: `scripts/check-editorial-structure.mjs`.
+- Statement: Every article must declare frontmatter `cluster` as non-empty string scalar.
+- Canonical source: `scripts/check-frontmatter.mjs` (blocking) and `src/content.config.ts` (`cluster: z.enum(CLUSTERS)`, fails the build); `scripts/check-editorial-structure.mjs` reports coverage.
 - Rationale:
   - Makes thematic architecture explicit in machine-readable metadata.
   - Prevents silent editorial drift outside declared topical clusters.
   - Enables deterministic cluster-level CI verification.
-- Enforcement: `pnpm run check:editorial-structure`.
+- Enforcement: `pnpm run check:frontmatter` (in `check:ci` and CI) and the content collection schema (`pnpm run build`). Regression tests: `tests/scripts/check-frontmatter.test.ts` (missing/empty `cluster`).
 - Detection:
-  - Current phase (warning-first rollout): `cluster_missing>0` is reported as warning and does not block by itself.
-  - Failure output includes: `missing required "cluster"` or `"cluster" must be a string scalar`.
-  - Summary includes: `cluster_missing=<N>`, `cluster_with_value=<N>`, `cluster_coverage_pct=<N>`.
+  - Blocking output: `Missing required field "cluster"` or `Field "cluster" must be a non-empty string`.
+  - `check:editorial-structure` keeps reporting `cluster_missing=<N>`, `cluster_with_value=<N>`, `cluster_coverage_pct=<N>` as a non-blocking warning.
 - Rollout / Sunset Policy:
-  - This invariant becomes blocking when `cluster_coverage_pct >= 95` for 2 consecutive PRs, or when repository coverage reaches `100%`.
-  - Coverage metric source is the `check:editorial-structure` summary counters.
+  - Completed: coverage reached 100% and the field is required by `check:frontmatter` and the schema. The former warning-first phase no longer applies.
 - Examples:
   - Compliant: frontmatter contains `cluster: ahorro-inversion`.
   - Violation: missing, blank, list/object, boolean/number `cluster`.
@@ -651,7 +649,7 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.NO_UNSOURCED_NUMBERS`
 
-- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`.
+- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`. Common-practice guidance that meets `docs/editorial/NORMA_YMYL.md` §2.5 is not a critical numeric claim.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`, `CONTRACT.EDITORIAL.MATH_AUDIT_REPORT`.
 - Rationale:
   - Prevents unsupported numerical claims in YMYL content.
@@ -667,7 +665,7 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`
 
-- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
+- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. For corrections to published content, one independent reviewer covers stages 05 and 06 (`docs/adr/ADR-20261223-revision-unica-correcciones.md`). Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`.
 - Rationale:
   - Reduces self-verification bias in sensitive YMYL content.

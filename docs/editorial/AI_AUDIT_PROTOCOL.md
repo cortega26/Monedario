@@ -65,12 +65,16 @@ exigibles. Si el impacto no se puede delimitar o la evidencia anterior perdió
 integridad, ampliar a revisión completa. El auditor aplica R1–R8, recalcula cada vector y emite su propio
 dictamen. Ningún PASS se hereda. Un esquema válido no acredita cobertura.
 
+Para correcciones de contenido ya publicado rige
+[ADR-20261223](../adr/ADR-20261223-revision-unica-correcciones.md): una revisión única, sin VM ni liberación, con
+alcance y criterios de bloqueo propios. R1–R8 siguen aplicando a lo revisado.
+
 ## 2. Reglas anti-alucinación (R1–R8)
 
 | # | Regla | Cómo se verifica |
 |---|---|---|
 | R1 | **Nada de aritmética de memoria.** Todo número se obtiene ejecutando código (node/python) y se adjunta la salida cruda. | Cada claim numérico apunta a un comando + salida en `evidence/`. |
-| R2 | **Anclaje a fuente primaria.** Cada parámetro (UTA, UF, IMM, tasas, plazos) con URL oficial, extracto textual y fecha de consulta. | Campos `source.url`, `source.quote`, `source.retrievedAt` completos. |
+| R2 | **Anclaje a fuente primaria.** Cada parámetro (UTA, UF, IMM, tasas, plazos) con URL oficial, extracto textual y fecha de consulta. Las orientaciones de uso común siguen `NORMA_YMYL.md` §2.5. | Campos `source.url`, `source.quote`, `source.retrievedAt` completos. |
 | R3 | **Reimplementación independiente.** El auditor recalcula cada vector por su cuenta y compara con el motor; divergencia = defecto. | `claims[].independentValue` + comparación exacta (tolerancia 0; redondeos documentados). |
 | R4 | **Trazabilidad claim→evidencia.** Ninguna afirmación sin evidencia asociada. | Sin `evidenceRef` → claim inválido. |
 | R5 | **Adversarial, no confirmatorio.** El objetivo es encontrar errores: bordes (topes, límites de tramo, exenciones, negativos, redondeos, períodos). | Lista de casos borde ejecutados en el artefacto. |

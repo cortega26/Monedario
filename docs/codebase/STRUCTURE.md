@@ -16,7 +16,9 @@
 - `tests/domain/`: tests del dominio.
 - `tests/application/`: tests de casos de uso.
 - `tests/infrastructure/`: tests de providers y adapters.
-- `tests/e2e/`: validacion browser-level y de workflows.
+- `tests/static-analysis/`: contratos estaticos de workflows, artefactos y enlaces.
+- `tests/accessibility/`: validacion browser-level (Playwright + axe).
+- `workers/`: Cloudflare Workers (snapshot economico, analytics, CSP, deploy-health), cada uno con su `wrangler.toml`.
 - `.github/workflows/`: CI y jobs operativos programados (sin deploy repo-managed activo en este árbol).
 
 ## Documentation and Governance

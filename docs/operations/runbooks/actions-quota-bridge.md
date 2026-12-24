@@ -1,18 +1,19 @@
 # GitHub Actions quota bridge runbook
 
-Status: active again 2026-10-19. The scheduled fleet moved to the isolated
-self-hosted runner `monedario-ci-isolated`; see
-`docs/adr/ADR-20261019-isolated-self-hosted-runner.md` and
-`docs/operations/runbooks/monedario-isolated-ci.md` for host installation and
-routing. The historical notes below describe the 2026-07/08 bridge and its old
-`monedario-local-bridge` label. Current live configuration:
+**Status: RETIRED on 2026-11-21.** The repository is public and every workflow
+runs on GitHub-hosted runners. Current live configuration:
 
-- Repository variable: `ACTIONS_RUNNER_LABEL=monedario-ci-isolated`
-- Fallback: `ubuntu-24.04` (pinned; do not use `ubuntu-latest`, which migrates
-  to Ubuntu 26 from 2026-10-19)
-- Runner: `monedario-ci-isolated-*`
-- Job routing: every workflow job, enforced by
+- Repository variable: `ACTIONS_RUNNER_LABEL=ubuntu-24.04` (pinned; do not use
+  `ubuntu-latest`)
+- Job routing: every workflow job reads the variable, enforced by
   `tests/static-analysis/actions-runner-portability.e2e.test.ts`
+- Retirement steps and the 2026-10-19 → 2026-11-21 isolated runner
+  (`monedario-ci-isolated`): `docs/operations/runbooks/monedario-isolated-ci.md`
+  and `docs/adr/ADR-20261019-isolated-self-hosted-runner.md`
+
+Everything below is **historical** (the 2026-07/09 `monedario-local-bridge`
+bridge). Keep it only as a rollback reference if hosted minutes ever become a
+constraint again.
 
 History: added 2026-07-16 (minutes exhausted), retired 2026-08-01, reactivated
 2026-08-19/20 (PR #433/#434, minutes exhausted again within 3 weeks of the
@@ -45,7 +46,7 @@ authoritative live values are the four bullets in the Status block above.
 - Persistent credential/work volume: `monedario-actions-runner-data`
 - Local build definition:
   `/home/carlos/.local/share/monedario-actions-runner/`
-- Paused workflow: `.github/workflows/claude-code-review.yml`
+- Paused workflow: `.github/workflows/claude-code-review.yml` (today `claude-code-review.yml.disabled`)
 
 The container mounts only the named runner volume. It does not mount the host
 workspace, development home, SSH directory, cloud credentials, or Docker socket.

@@ -363,10 +363,10 @@ Change log:
   - Article should include at least one internal link to another article sharing the same cluster.
   - Link counting follows existing internal-link rules and ignores fenced code blocks/images.
 - Backward-compat expectations:
-  - `cluster_missing` is warning-only during migration rollout.
+  - `cluster_missing` is warning-only in this gate (blocking lives in `check:frontmatter`).
   - `cluster_invalid` is blocking (exit code `1`) whenever cluster is declared with invalid value/type.
   - `cluster_link_warning` is warning-first and non-blocking (exit code remains `0` when only this counter is positive).
-  - `cluster_missing` returns to blocking according to `INVARIANT.EDITORIAL.CLUSTER_DECLARED` rollout/sunset policy.
+  - A missing `cluster` is blocked by `check:frontmatter` and the content schema (`INVARIANT.EDITORIAL.CLUSTER_DECLARED`, rollout completed); `check:editorial-structure` only reports `cluster_missing`.
   - Policy remains runtime-agnostic and dependency-free.
 - Enforcement:
   - `pnpm run check:editorial-structure`

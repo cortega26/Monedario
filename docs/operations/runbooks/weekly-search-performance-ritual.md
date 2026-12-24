@@ -35,8 +35,10 @@ usar la señal como input primario cuando el export tiene cobertura adecuada. Un
 semana aislada no define dirección: las decisiones deben contrastarse contra
 varias semanas comparables.
 
-El **2026-08-01** se revisará la evidencia operativa y se elegirá explícitamente
-una de tres opciones: mantener colección y revisión semanales; recolectar cada
+**Estado al 2026-12-23:** la revisión prevista para el 2026-08-01 no quedó
+registrada; el workflow sigue corriendo cada lunes (`cron: "15 8 * * 1"`), así
+que la cadencia vigente es la semanal hasta que se registre otra decisión. Las
+opciones siguen siendo: mantener colección y revisión semanales; recolectar cada
 semana pero revisar con personas cada dos semanas; o volver a colección y revisión
 quincenal. La decisión se basa en señal útil, carga real y tiempo de cola, no en el
 umbral histórico. La colección automática y la revisión humana son separables.

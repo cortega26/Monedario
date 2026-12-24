@@ -9,7 +9,6 @@ Inventario breve de riesgos y fricciones visibles desde la documentacion y el si
 
 ## Bootstrap y entorno
 
-- El repositorio fija Node y pnpm, pero no expone una plantilla versionada de entorno local.
 - Parte del comportamiento de datos economicos depende de modo `live` o `snapshot`, lo que conviene hacer mas explicito en bootstrap.
 
 ## Riesgos operativos

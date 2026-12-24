@@ -2,6 +2,7 @@
 
 Date: 2026-12-17
 Status: Accepted
+Modificado por: [ADR-20261223-revision-unica-correcciones](ADR-20261223-revision-unica-correcciones.md) para correcciones de contenido publicado.
 
 Aceptación original expresa del propietario el 2026-12-17 para el parche SHA-256
 `245b123495b14bfdcad9e385379e762959590f1a7a73d7cead5f906cb89b9539`.
