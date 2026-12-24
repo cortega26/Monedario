@@ -63,7 +63,7 @@ Change log:
 | `INVARIANT.EDITORIAL.DIALECT_ES_CL` | Editorial dialect guard for Chilean Spanish | Active | `pnpm run check:dialect` |
 | `INVARIANT.EDITORIAL.CUT_OFF_DATE_REQUIRED` | YMYL content must display explicit cut-off date | Active | Manual review + `context/EDITORIAL_AI_PIPELINE.md` |
 | `INVARIANT.EDITORIAL.NO_UNSOURCED_NUMBERS` | Critical numbers require source traceability or explicit TODO marker before publish | Active | Manual review + MathAuditReport |
-| `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | Drafting cannot be audited/compliance-reviewed by the same agent role | Active | Manual review + publish packet role check |
+| `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | Drafting cannot be audited/compliance-reviewed by the same agent instance or session | Active | Manual review + publish packet role check |
 | `INVARIANT.EDITORIAL.MATH_AUDIT_REQUIRED_WHEN_CALC` | Calculation-heavy content requires math audit before publish | Active | Manual review + `requires_calculation` gate in publish packet |
 | `INVARIANT.EDITORIAL.COMPLIANCE_REVIEW_REQUIRED_WHEN_HIGH_RISK` | High regulatory sensitivity requires compliance report and human sign-off | Active | Manual review + `regulatory_sensitivity=alta` gate |
 | `INVARIANT.EDITORIAL.RISK_TIERS` | Published articles and calculators declare R1–R4; R4 requires primary-source provenance and cut-off date | Active | `pnpm run check:risk-tiers` |
@@ -91,7 +91,7 @@ Change log:
 | `INVARIANT.EDITORIAL.HERO_IMAGE_PUBLISHED_REQUIRED` | Published article must have resolvable hero image and canonical public hero asset | Active | `node scripts/check-hero-images.mjs` |
 | `INVARIANT.EDITORIAL.HERO_IMAGE_TEXT_MATCH_REQUIRED` | Hero image selection must derive from article text and preserve situation-level match | Active | `node scripts/check-hero-prompts.mjs` + artifact review |
 | `INVARIANT.EDITORIAL.INLINE_IMAGE_AVIF_REQUIRED` | Inline article images must use AVIF unless explicitly justified | Active | `pnpm run check:images` |
-| `INVARIANT.URLCHECK.EXTERNAL_LINK_POLICY` | External links to official/trusted hosts must resolve live within the expected host family | Active (phase 1 non-blocking) | `pnpm run check:urls:external:ci` |
+| `INVARIANT.URLCHECK.EXTERNAL_LINK_POLICY` | External links to official/trusted hosts must resolve live within the expected host family | Active (phase 2: blocking for official/trusted hosts) | `pnpm run check:urls:external:ci` (`external-url-check-pr` job) |
 | `INVARIANT.SEO.INDEXABILITY.CONTRACT` | Path-based indexability is declared in one contract consumed by Layout, sitemap and utility pages | Active | `pnpm run build` (check-postbuild guards) + `pnpm run test` |
 | `INVARIANT.PRIVACY.NO_FINANCIAL_EGRESS` | Financial inputs/results never leave the browser (URL, requests, cookies, identifiers) | Active | `pnpm run test:privacy` |
 | `INVARIANT.RESILIENCE.CONTENT_WITHOUT_JS` | Essential content renders without JavaScript | Active | `pnpm run test:resilience` |

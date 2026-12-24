@@ -4,7 +4,7 @@
 Authoritative order: `docs/AI_ENGINEERING_CONSTITUTION.md` → `AGENTS.md` → `context/*.md` → source code.
 When any item here conflicts with those sources, the sources win.
 
-Last updated: 2026-04-23
+Last updated: 2026-12-23
 
 ---
 
@@ -14,11 +14,14 @@ Last updated: 2026-04-23
 |---|---|---|
 | Derive a public URL from `post.id` | Breaks invariant `URL.PUBLIC.NO_POST_ID` | `docs/AI_ENGINEERING_CONSTITUTION.md` + `context/INVARIANTS.md` |
 | Move `fetch` calls into `src/domain/**` | Violates side-effect isolation, Constitution §2.2 | `docs/AI_ENGINEERING_CONSTITUTION.md` |
-| Ship YMYL content without pipeline artifacts | Violates `AGENTS.md` §2.8 and editorial separation-of-duties | `docs/editorial/NORMA_YMYL.md` + `context/EDITORIAL_AI_PIPELINE.md` |
+| Ship YMYL content without pipeline artifacts | Violates Rule 2.8 (`docs/development/AGENT_EXECUTION_PROTOCOL.md`) and editorial separation-of-duties | `docs/editorial/NORMA_YMYL.md` + `context/EDITORIAL_AI_PIPELINE.md` |
 | Change a public slug without route/RSS snapshot + ADR | Silent public URL change | `context/INVARIANTS.md` (`ROUTES.NO_SILENT_CHANGES`, `RSS.NO_REMOVALS`) |
-| Let the same agent instance draft and audit/comply a YMYL piece in one session | Violates `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | `context/INVARIANTS.md` + `AGENTS.md` §2.9 |
-| Mark a gate `[X]` in `07-publish-packet.md` | Only human editors may sign off publication gates | `AGENTS.md` §2.9 + `context/EDITORIAL_AI_PIPELINE.md` §9.5 |
+| Let the same agent instance draft and audit/comply a YMYL piece in one session | Violates `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | `context/INVARIANTS.md` + Rule 2.9 (`docs/development/AGENT_EXECUTION_PROTOCOL.md`) |
+| Mark a gate `[X]` in `07-publish-packet.md` | Only human editors may sign off publication gates | `AGENTS.md` (Hard Stops) + `context/EDITORIAL_AI_PIPELINE.md` §9.5 |
 | Create a new visible/indexable surface without ownership resolution | Violates `INVARIANT.STRATEGY.OWNERSHIP_BEFORE_EXPANSION` | `docs/governance/COMPETITIVE_ADAPTATION_POLICY.md` |
+| Add an indexable URL outside the approved inventory without an approved, unexpired exception | Fails `check:indexable-url-freeze` (build) and `check:routes` | `docs/governance/url-freeze-exceptions.json` + `docs/reports/indexable-url-inventory.json` |
+| Publish a material fix to published content without registering it | Fails the public corrections contract | `src/data/correcciones.json` (`check:correcciones`) + `docs/editorial/NORMA_YMYL.md` §5.4 |
+| Use `console.*` in `src/` | `no-console: "error"` (scripts and workers exempt) | `eslint.config.js` |
 
 ---
 
