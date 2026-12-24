@@ -336,3 +336,15 @@ test("prepago-credito en UF: acepta cuatro decimales", async ({ page }) => {
     );
   expect(await run("15,4407")).toBe(await run("15.4407"));
 });
+
+test("dividendo-hipotecario: acepta decimales en UF sin cambiar de moneda", async ({
+  page,
+}) => {
+  await page.goto("/calculadoras/dividendo-hipotecario/");
+  await page.waitForLoadState("networkidle");
+  await page.locator("#propertyValue").pressSequentially("2850,125");
+  await page.locator("#annualRate").fill("4,8");
+  await page.locator("#calcBtn").click();
+  await expect(page.locator("#calc-error")).toBeHidden();
+  await expect(page.locator("#amort-section")).toBeVisible();
+});
