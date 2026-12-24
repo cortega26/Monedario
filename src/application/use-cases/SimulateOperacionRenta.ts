@@ -1,4 +1,9 @@
 import { calculateAnnualIncomeTax } from "@/domain/taxation/TaxEngine";
+import {
+  calculateIndependentContributions,
+  type HonorariosCoverage,
+  type IndependentContributionsOutput,
+} from "@/domain/taxation/independentContributions";
 import type { TaxYearParameters } from "@/domain/taxation/TaxYearParameters";
 
 export type SueldosBaseMode = "declarada" | "estimada";
@@ -15,7 +20,12 @@ export interface OperacionRentaInput {
   honorariosBrutos: number;
   arriendos: number;
   impuestoUnicoRetenido: number;
+  /** Retenciones y PPM de honorarios. Primero pagan cotizaciones. */
   ppmHonorarios: number;
+  /** Cobertura elegida en el F22; sin opción expresa rige la total. */
+  honorariosCoverage: HonorariosCoverage;
+  /** 10% más comisión de la AFP, en puntos porcentuales. */
+  afpRatePercent: number;
   apvRegimenB: number;
   interesesHipotecarios: number;
   /** Parámetros fiscales congelados del año tributario. */
@@ -41,6 +51,9 @@ export interface OperacionRentaOutput {
   tasaMarginal: number;
   impuestoUnicoRetenido: number;
   ppmHonorarios: number;
+  cotizacionesHonorarios: IndependentContributionsOutput;
+  /** Retención de honorarios que queda tras pagar cotizaciones. */
+  ppmDisponible: number;
   totalCreditosRetenciones: number;
   saldoFinal: number;
   esDevolución: boolean;
@@ -76,6 +89,18 @@ function assertInput(input: OperacionRentaInput): void {
   ) {
     throw new Error("Parámetro UF de diciembre inválido.");
   }
+}
+
+/**
+ * Imponible anual aproximado que ya cotizó como dependiente: la renta neta
+ * viene sin AFP, salud (7%) ni cesantía (0,6%). Solo se usa para saber cuánto
+ * tope imponible queda para los honorarios.
+ */
+function estimateDependentTaxableIncome(
+  netIncome: number,
+  afpRatePercent: number
+): number {
+  return netIncome / (1 - (afpRatePercent / 100 + 0.07 + 0.006));
 }
 
 export function simulateOperacionRenta(
@@ -126,7 +151,22 @@ export function simulateOperacionRenta(
 
   const impuestoUnicoRetenido = Math.max(0, input.impuestoUnicoRetenido);
   const ppmHonorarios = Math.max(0, input.ppmHonorarios);
-  const totalCreditosRetenciones = impuestoUnicoRetenido + ppmHonorarios;
+
+  // La retención de honorarios paga cotizaciones "con preeminencia a otro
+  // cobro, imputación o pago" (DL 3.500 art. 92 F). Solo el resto es crédito.
+  const cotizacionesHonorarios = calculateIndependentContributions({
+    grossFees: input.honorariosBrutos,
+    withheld: ppmHonorarios,
+    coverage: input.honorariosCoverage,
+    afpRatePercent: input.afpRatePercent,
+    dependentTaxableIncome: estimateDependentTaxableIncome(
+      input.sueldosRentaNeta,
+      input.afpRatePercent
+    ),
+    taxYear: input.taxYear,
+  });
+  const ppmDisponible = cotizacionesHonorarios.remainingWithholding;
+  const totalCreditosRetenciones = impuestoUnicoRetenido + ppmDisponible;
 
   // Saldo positivo = pago adicional; negativo = devolución
   const saldoFinal = igcCalculado - totalCreditosRetenciones;
@@ -151,6 +191,8 @@ export function simulateOperacionRenta(
     tasaMarginal,
     impuestoUnicoRetenido,
     ppmHonorarios,
+    cotizacionesHonorarios,
+    ppmDisponible,
     totalCreditosRetenciones,
     saldoFinal,
     esDevolución,

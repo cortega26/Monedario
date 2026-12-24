@@ -16,6 +16,8 @@ function baseInput(overrides: Record<string, unknown> = {}) {
     arriendos: 0,
     impuestoUnicoRetenido: 0,
     ppmHonorarios: 0,
+    honorariosCoverage: "total" as const,
+    afpRatePercent: 11.27,
     apvRegimenB: 0,
     interesesHipotecarios: 0,
     taxYear: AT2026,
@@ -155,6 +157,47 @@ describe("simulateOperacionRenta (AT2026)", () => {
     );
   });
 
+  it("la retención de honorarios paga cotizaciones antes de devolverse", () => {
+    // Caso práctico de la Guía de Renta 2026 del SII: $725.000 retenidos.
+    const run = (honorariosCoverage: "total" | "parcial" | "exento") =>
+      simulateOperacionRenta(
+        baseInput({
+          honorariosBrutos: 5_000_000,
+          ppmHonorarios: 725_000,
+          honorariosCoverage,
+          afpRatePercent: 12,
+        })
+      );
+    expect(run("parcial").montoDevolución).toBeCloseTo(19_800, 6);
+    expect(run("total").montoDevolución).toBe(0);
+    expect(run("exento").montoDevolución).toBe(725_000);
+  });
+
+  it("no usa el impuesto único para pagar cotizaciones de honorarios", () => {
+    const result = simulateOperacionRenta(
+      baseInput({
+        sueldosRentaNeta: 10_000_000,
+        impuestoUnicoRetenido: 300_000,
+        honorariosBrutos: 5_000_000,
+        ppmHonorarios: 725_000,
+      })
+    );
+    expect(result.ppmDisponible).toBe(0);
+    expect(result.totalCreditosRetenciones).toBe(300_000);
+  });
+
+  it("devuelve la retención si el sueldo ya copó el tope imponible", () => {
+    const result = simulateOperacionRenta(
+      baseInput({
+        sueldosRentaNeta: 60_000_000,
+        honorariosBrutos: 5_000_000,
+        ppmHonorarios: 725_000,
+      })
+    );
+    expect(result.cotizacionesHonorarios.obligated).toBe(false);
+    expect(result.ppmDisponible).toBe(725_000);
+  });
+
   it("marca la base de sueldos como declarada o estimada", () => {
     const declarada = simulateOperacionRenta(
       baseInput({ sueldosRentaNeta: 10_000_000 })
@@ -192,7 +235,7 @@ describe("simulateOperacionRenta (AT2026)", () => {
       expect(result.rentaNetaHonorarios).toBe(expected.rentaNetaHonorarios);
       expect(result.baseImponibleIGC).toBe(expected.baseImponibleIGC);
       expect(result.igcCalculado).toBe(expected.igcCalculado);
-      expect(result.montoDevolución).toBe(expected.montoDevolución);
+      expect(result.montoDevolución).toBeCloseTo(expected.montoDevolución, 6);
     });
   });
 });

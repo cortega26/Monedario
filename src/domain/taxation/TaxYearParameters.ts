@@ -21,6 +21,21 @@ export interface TaxYearParameters {
   ufDecember: number;
   /** Tasa de retención/PPM de boletas emitidas en el año comercial. */
   honorariosPpmRate: number;
+  /** Tope imponible mensual de pensión y salud del año comercial, en UF. */
+  pensionAndHealthMonthlyTaxableCapUf: number;
+  /** Cotizaciones obligatorias de honorarios que se pagan en la declaración. */
+  independentContributions: {
+    /** Parte del honorario bruto que es imponible (DL 3.500 art. 90). */
+    taxableShare: number;
+    /** Honorario bruto anual desde el que es obligatorio cotizar. */
+    minAnnualGrossFees: number;
+    /** Factor de salud y pensión si se opta por cobertura parcial. */
+    partialCoverageShare: number;
+    sisRate: number;
+    atepRate: number;
+    sannaRate: number;
+    healthRate: number;
+  };
   /** Fuente y alcance de los valores congelados. */
   source: string;
 }
@@ -35,6 +50,10 @@ export interface TaxYearParameters {
  *   art. 42 bis LIR valora los topes en UF "al 31 de diciembre").
  * - Retención de boletas de honorarios emitidas en 2025: 14,5% (Ley 21.133,
  *   gradual).
+ * - Tope imponible 2025: 87,8 UF mensuales, $41.857.379 al año.
+ * - Cotizaciones de honorarios: umbral, cobertura parcial de 80% y tasas de
+ *   la Guía Práctica de Declaración de Renta 2026 del SII, págs. 58-65
+ *   (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf).
  */
 export const AT2026: TaxYearParameters = {
   taxYear: 2026,
@@ -43,8 +62,18 @@ export const AT2026: TaxYearParameters = {
   uta: 834_504,
   ufDecember: 39_727.96,
   honorariosPpmRate: 0.145,
+  pensionAndHealthMonthlyTaxableCapUf: 87.8,
+  independentContributions: {
+    taxableShare: 0.8,
+    minAnnualGrossFees: 2_645_000,
+    partialCoverageShare: 0.8,
+    sisRate: 0.015,
+    atepRate: 0.009,
+    sannaRate: 0.0003,
+    healthRate: 0.07,
+  },
   source:
-    "SII — tabla IGC AT2026 (rebaja $450.632,16) y UTA dic-2025 $834.504; BCCh — UF 31-12-2025 $39.727,96 (art. 42 bis); Ley 21.133 — retención honorarios 14,5% para boletas 2025.",
+    "SII — tabla IGC AT2026 (rebaja $450.632,16) y UTA dic-2025 $834.504; BCCh — UF 31-12-2025 $39.727,96 (art. 42 bis); Ley 21.133 — retención honorarios 14,5% para boletas 2025; SII — Guía Práctica de Renta 2026, cotizaciones de honorarios y tope de 87,8 UF.",
 };
 
 /** Rebaja del segundo tramo del IGC publicada por el SII para el AT dado. */
