@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 /tmp/fix889
+
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  20:12:06
+   Duration  155ms (transform 52ms, setup 0ms, import 88ms, tests 31ms, environment 0ms)

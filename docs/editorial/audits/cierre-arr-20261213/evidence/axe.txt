@@ -1,0 +1,28 @@
+[
+  {
+    "width": 375,
+    "slug": "reajuste-arriendo-uf-ipc-chile",
+    "overflow": false,
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ],
+    "checked": 255,
+    "min": 6.349268711332702,
+    "low": [],
+    "lowCount": 0
+  },
+  {
+    "width": 1366,
+    "slug": "reajuste-arriendo-uf-ipc-chile",
+    "overflow": false,
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ],
+    "checked": 156,
+    "min": 6.708049019553055,
+    "low": [],
+    "lowCount": 0
+  }
+]

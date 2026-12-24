@@ -1,0 +1,632 @@
+{
+  "auditId": "vigencia-cinco-20261213-compliance",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "4cb7757dddf3ab6caaf034c0018c83d80057c989",
+    "base": "ee247c0d62adbb04dfaf6fe74e938f2b4060effb",
+    "articles": [
+      {
+        "slug": "deposito-a-plazo-uf-vs-pesos",
+        "file": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
+        "packet": "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "slug": "que-es-el-apv",
+        "file": "src/data/blog/que-es-el-apv.mdx",
+        "packet": "artifacts/editorial/que-es-el-apv/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      {
+        "slug": "que-es-el-ipc-chile-como-se-calcula",
+        "file": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
+        "packet": "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      {
+        "slug": "que-es-la-uf",
+        "file": "src/data/blog/que-es-la-uf.md",
+        "packet": "artifacts/editorial/que-es-la-uf/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ]
+      },
+      {
+        "slug": "reajuste-arriendo-uf-ipc-chile",
+        "file": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
+        "packet": "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      }
+    ],
+    "otherFiles": [
+      "src/data/correcciones.json",
+      "src/config/editorial-hub-model.mjs",
+      "src/pages/guias/uf-costo-de-vida/index.astro"
+    ]
+  },
+  "auditor": {
+    "role": "ComplianceAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "30e8abc7-204d-47fe-b488-6a75bf1a09d2",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "Revisión documental de los cinco paquetes y extractos oficiales indicados en 03-report.md"
+    ],
+    "edgeCases": [
+      "Topes, signo, períodos, redondeo y origen de los datos. Ver dictámenes por artículo."
+    ]
+  },
+  "claims": [
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-1",
+      "claim": "No reajustable: mínimo 7 días para intereses",
+      "status": "UNVERIFIED",
+      "evidenceRef": "02-dossier #1 (CMF sin .src)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-2",
+      "claim": "UF/IVP: mínimo 90 días (para intereses y reajustes)",
+      "status": "PARTIAL",
+      "evidenceRef": "02-dossier #2; 04-draft: matriz contradice dato clave; CMF sin .src",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-3",
+      "claim": "La UF se reajusta diariamente",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.1 «en forma diaria»",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-4",
+      "claim": "Reajuste efectivo sustituido por hipótesis explícita",
+      "status": "VERIFIED",
+      "evidenceRef": "04-draft ejemplo; es supuesto, no dato",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-5",
+      "claim": "El impuesto depende del inversionista",
+      "status": "UNVERIFIED",
+      "evidenceRef": "02-dossier #5 (SII FAQ sin .src)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-6-11",
+      "claim": "Saldos y rendimientos reales del ejemplo a 180/365",
+      "status": "VERIFIED",
+      "evidenceRef": "recómputo propio; 05-math-audit CHK/DAP-6..11 (math.txt no anexo)",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "que-es-el-apv-1",
+      "claim": "El APV complementa el ahorro obligatorio",
+      "status": "VERIFIED",
+      "evidenceRef": "guia.src p.30",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-2-7",
+      "claim": "Alternancia A/B; 600 UF conjunto; A sin rebaja inicial; bono 15 % con destino previsional; depósito anual en cuenta especial; 6 UTM al 31-dic",
+      "status": "VERIFIED",
+      "evidenceRef": "7147:20L.src; 7147:20O.src; circ.src p.16 c.5",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-8",
+      "claim": "Base limitada a 10 veces las cotizaciones",
+      "status": "PARTIAL",
+      "evidenceRef": "20O inc.3 «procederá respecto de… que no superen»; el artículo lo lee como umbral y 05 como tope; el texto no lo resuelve",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-9",
+      "claim": "40 UTM elegibles dan 6 UTM",
+      "status": "VERIFIED",
+      "evidenceRef": "recómputo propio 40×0,15=6",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-10-11",
+      "claim": "Restitución del menor entre 15 % del retiro y el saldo; en retiro A el capital no tributa y la rentabilidad sí",
+      "status": "VERIFIED",
+      "evidenceRef": "20O inc.6; guia.src pp.30–31",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-12-15",
+      "claim": "B por empleador hasta 50 UF de fin de mes; depósito directo puede superar 50 UF; reliquidación con descuento de lo usado; UF del día de inversión y del 31-dic",
+      "status": "VERIFIED",
+      "evidenceRef": "6368:42bis N.º1–2; circ.src p.16 c.4; la unidad de «menos lo acogido» no está definida",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-16-17",
+      "claim": "Retiro B no previsional sujeto a impuesto único, con retención a cuenta del 15 %",
+      "status": "VERIFIED",
+      "evidenceRef": "6368:42bis N.º3",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-18",
+      "claim": "Marginal 23 % entre 70 y 90 UTM",
+      "status": "VERIFIED",
+      "evidenceRef": "6368:43.src",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-19",
+      "claim": "Comparar la marginal con 15 %",
+      "status": "PARTIAL",
+      "evidenceRef": "Heurística rotulada «orientativo»; mide solo el incentivo inicial; 05 mixB y mixta no sustentan",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-1-2",
+      "claim": "Canasta con ponderaciones de gasto; seguimiento mensual nacional",
+      "status": "UNVERIFIED",
+      "evidenceRef": "02-dossier INE §5 y nota 43; no están en ine.src",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-3",
+      "claim": "El gasto individual puede diferir del índice",
+      "status": "VERIFIED",
+      "evidenceRef": "Derivación lógica; 05 EDGE/IPC-pesosDrift",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-4-6",
+      "claim": "Variación mensual, acumulada y a doce meses",
+      "status": "VERIFIED",
+      "evidenceRef": "ine.src §8.1.4 a–c (fórmulas son imagen; definiciones textuales sí)",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-7",
+      "claim": "A doce meses y acumulada coinciden en diciembre",
+      "status": "VERIFIED",
+      "evidenceRef": "ine.src nota 83",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-8-13",
+      "claim": "Ponderaciones, contribución, total ficticio, 5 %, 2,94 % y 0,6008 %",
+      "status": "VERIFIED",
+      "evidenceRef": "recómputo propio; 05 CHK/IPC-8..13",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-14-15",
+      "claim": "INE informa a más tardar el día 8; UF reajustada diariamente del 10 al 9",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.2 insumos y normativa",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-16-17",
+      "claim": "Menor poder de compra con ingreso fijo; cuota fija en UF cambia en pesos",
+      "status": "VERIFIED",
+      "evidenceRef": "Derivados; uf.src p.3",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-la-uf-1",
+      "claim": "La UF es una unidad de cuenta en pesos",
+      "status": "PARTIAL",
+      "evidenceRef": "uf.src p.1 dice «índice de reajustabilidad»; «unidad de cuenta» no está en el extracto",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-2-6",
+      "claim": "BCCh calcula la UF para créditos en moneda nacional; INE informa hasta el día 8; publicación hasta el día 9; período del 10 al 9; insumo IPC del mes anterior",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src pp.1–3",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-7-8",
+      "claim": "Media geométrica; factor a 30 días con 0,5 % = 1,005^(1/30)",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.3; recómputo propio",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-9-10",
+      "claim": "Enero rige del 10-feb al 9-mar; el signo del ajuste sigue al de la variación",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.2–3",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-11",
+      "claim": "El valor diario aplicable depende de la fecha",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.1 «en forma diaria»",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-12-13",
+      "claim": "UF del 3 y 4 de agosto de 2026 = 40.844,79 (SII)",
+      "status": "UNVERIFIED",
+      "evidenceRef": "02-dossier #12–13; serie SII sin .src",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-14-22",
+      "claim": "Cuotas, ajuste 1,005, diferencia y conversiones",
+      "status": "VERIFIED",
+      "evidenceRef": "recómputo propio; 05 CHK/UF-14..22; la base 40.844,79 de 17–22 queda sin verificar",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-x1",
+      "claim": "FAQ: valor único nacional y serie histórica «desde décadas atrás»",
+      "status": "UNVERIFIED",
+      "evidenceRef": "No consta en uf.src (solo el vínculo a la base Siete)",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-1",
+      "claim": "Ámbito urbano de la Ley 18.101",
+      "status": "VERIFIED",
+      "evidenceRef": "29526:1.src",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-2",
+      "claim": "El uso comercial no excluye por sí solo",
+      "status": "PARTIAL",
+      "evidenceRef": "29526:2.src: lista de exclusiones sin uso comercial; es inferencia sin rótulo",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-3",
+      "claim": "Estacionamiento como excepción",
+      "status": "VERIFIED",
+      "evidenceRef": "29526:2.src N.º5",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-4",
+      "claim": "Mora: reajuste por variación de la UF entre exigibilidad y pago",
+      "status": "VERIFIED",
+      "evidenceRef": "29526:21.src inc.1; el artículo omite el inc.2 (intereses sobre la suma reajustada)",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-5",
+      "claim": "Reajuste ordinario según pacto",
+      "status": "PARTIAL",
+      "evidenceRef": "172986:1545.src: regla general; «no puede» es inferencia acotada sin rótulo",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-6",
+      "claim": "La ocupación sola no acredita renovación",
+      "status": "PARTIAL",
+      "evidenceRef": "172986:1956.src inc.1 verificado; el inc.3 (mismas condiciones, máx. 3 meses urbanos) está omitido",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-7",
+      "claim": "La UF puede variar en ambos sentidos",
+      "status": "VERIFIED",
+      "evidenceRef": "uf.src p.3 factor",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-8",
+      "claim": "UF y período de IPC del contrato son hipótesis",
+      "status": "VERIFIED",
+      "evidenceRef": "04-draft rotula «hipotético»; ine.src §8.1.4 y nota 83",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-9-13",
+      "claim": "Cálculos del ejemplo UF e IPC",
+      "status": "VERIFIED",
+      "evidenceRef": "recómputo propio; 05 CHK/ARR-9..13",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-x1",
+      "claim": "«No existe reajuste automático por ley a todos los contratos»",
+      "status": "PARTIAL",
+      "evidenceRef": "29526:21.src impone reajuste UF por mora a todo arriendo; falta acotarlo a renta ordinaria",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    }
+  ],
+  "defects": [
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-D1",
+      "severity": "high",
+      "surface": "product",
+      "description": "Sin Respuesta ancla concreta (NORMA §1.1.1–2, §2.3). El lead y la apertura difieren a «depende» y no hay criterio de equilibrio UF vs pesos. La respuesta tampoco trae vigencia ni fuente.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-D2",
+      "severity": "medium",
+      "surface": "product",
+      "description": "La matriz dice «Mínimo de 90 días en UF», lo que contradice el dato clave (90 días = pago de intereses y reajustes, con excepción de otros sistemas). Incumple MUST 8.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-D3",
+      "severity": "medium",
+      "surface": "product",
+      "description": "«Revisado el 2026-08-03» no coincide con updatedDate 2026-03-30 (§1.1.9). Hay 132 días sobre maxDays 30 al 2026-12-13. Las correcciones materiales no tienen updatedDate ni registro verificable (§5.1, §5.4).",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-D4",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Deferrals sin TODO:SOURCE (§2.4) en rescate anticipado y tributación. El lead promete «neto después de impuestos» sin regla tributaria. La obs. 33870 indica que la página CMF trae reglas de rescate, pero el texto no está anexo.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-D5",
+      "severity": "low",
+      "surface": "product",
+      "description": "El paso 3 no define base simple o compuesta (05 D2). 3,8683 % frente a 3,9452 % cambia el resultado real.",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-DAP-A1",
+      "severity": "medium",
+      "surface": "audit-package",
+      "description": "Sin extractos CMF ni SII FAQ (claims 1, 2, 5), sin salidas de superficie ni correcciones.json. El dossier cita dca4264a, ajeno a 4cb7757d/ee247c0d. 05 no registra hash de calc.py ni versión de Python (R7).",
+      "status": "open",
+      "slug": "deposito-a-plazo-uf-vs-pesos"
+    },
+    {
+      "id": "que-es-el-apv-APV-D1",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Vigencia contradictoria: la Respuesta rápida dice «corte 2026-03-12», pero validAsOf es 2026-08-03 y updatedDate 2026-03-12. Pasaron más de 30 días. Las correcciones materiales no tienen updatedDate ni registro verificable (MUST 8–9, §5.1).",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-APV-D2",
+      "severity": "medium",
+      "surface": "product",
+      "description": "El artículo trata las 10 veces las cotizaciones como umbral («para obtener esa bonificación… no pueden superar»). El texto 20 O («procederá respecto de… que no superen») admite también leerlo como tope. No hay norma de carácter general anexa, y el lector no sabe si pierde todo el bono o solo el exceso.",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-APV-D3",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Excepciones omitidas que constan en los .src. Falta la fórmula de tasa del retiro B y la exención de recargos para pensionados (42 bis N.º3). Falta el tope de sueldos empresariales de 6 UF/mes y 72 UF/año (Circ. 51 p.16 (2)(c)). Los topes de B se presentan solo para dependientes y se menciona el Global Complementario sin delimitar (MUST 5).",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-APV-D4",
+      "severity": "low",
+      "surface": "product",
+      "description": "«Se declara y paga en abril del año siguiente» no figura en 42 bis, que dice «misma forma y oportunidad que el global complementario». Tampoco figura en la Guía pp.30–31.",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-apv-APV-A1",
+      "severity": "medium",
+      "surface": "audit-package",
+      "description": "Fuentes citadas por el artículo fuera del dossier y de los .src: Circular 24/2023, SII ja287 (2002) para topes, FAQ 5883, SII impuesto2026 y SP compendio 2929. No hay superficies, correcciones.json ni math.txt. El dossier cita dca4264a. 05 no registra el entorno (R7).",
+      "status": "open",
+      "slug": "que-es-el-apv"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-IPC-D1",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Vigencia no renovada: el banner, validAsOf y updatedDate dicen 2026-08-03. Hay 132 días sobre maxDays 30 al 2026-12-13. Las correcciones materiales (acumulado vs 12 meses, suma de tasas, ponderaciones, reajustes) dejan updatedDate sin cambio y sin registro verificable (§5.1, §5.4).",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-IPC-D2",
+      "severity": "low",
+      "surface": "product",
+      "description": "La apertura no usa la plantilla «Respuesta rápida» con vigencia y fuente (§2.3). El lead habla de «variación mensual» aunque el artículo distingue tres variaciones.",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-IPC-D3",
+      "severity": "low",
+      "surface": "product",
+      "description": "La lista de divisiones de la canasta y el contenido del informe INE se afirman sin extracto en el paquete.",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-IPC-A1",
+      "severity": "medium",
+      "surface": "audit-package",
+      "description": "Sin INE §5, correcciones.json, salidas de actualizador, HTML, JSON-LD ni LLMS. Sin math.txt ni hash o versión (R7). El edge 05 IPC-diciembre es tautológico.",
+      "status": "open",
+      "slug": "que-es-el-ipc-chile-como-se-calcula"
+    },
+    {
+      "id": "que-es-la-uf-UF-D1",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Ancla (§2.3): la regla de reajuste aparece después de «Cuánto vale la UF hoy». Esa sección difiere al BCCh sin valor, fecha ni TODO:SOURCE (§2.4). El lead no trae regla, vigencia ni fuente.",
+      "status": "open",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-UF-D2",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Vigencia no renovada (2026-08-03; 132 días sobre maxDays 30). Los ejemplos y el conversor usan una UF de hace más de 4 meses. Las correcciones materiales no tienen updatedDate ni registro verificable.",
+      "status": "open",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-UF-D3",
+      "severity": "low",
+      "surface": "product",
+      "description": "«Unidad de cuenta» no consta en BCCh. El FAQ de contratos en UF es abstracto y omite que uf.src permite «cualquier forma de reajuste» fuera de las entidades de crédito masivo.",
+      "status": "open",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "que-es-la-uf-UF-A1",
+      "severity": "medium",
+      "surface": "audit-package",
+      "description": "Sin serie SII (claims 12–13), conversor, HTML, JSON-LD ni LLMS. Sin correcciones.json ni math.txt. 05 usa 40.844,79 como entrada, no verificada.",
+      "status": "open",
+      "slug": "que-es-la-uf"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-D1",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Inferencias jurídicas sin rótulo «resumen orientativo» ni limitador (§3.1–3.2, MUST 7): «no puede subir unilateralmente», «no corresponde» y «uso comercial no excluye». CC 1545 no menciona reajustes y art. 2 es una lista.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-D2",
+      "severity": "medium",
+      "surface": "product",
+      "description": "CC 1956 inc.3 omitido: con pago de renta posterior y beneplácito, el contrato se entiende renovado «bajo las mismas condiciones», máximo 3 meses en predios urbanos. El artículo solo dice que las partes «pueden acordar otro monto».",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-D3",
+      "severity": "medium",
+      "surface": "product",
+      "description": "«No existe reajuste automático por ley» no se acota a la renta ordinaria. El art. 21 aplica reajuste UF por mora a todo arriendo, regido o no por la ley.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-D4",
+      "severity": "medium",
+      "surface": "product",
+      "description": "Vigencia no renovada (2026-08-03; 132 días sobre maxDays 30). Las correcciones materiales no tienen updatedDate ni registro verificable (§5.1, §5.4).",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-D5",
+      "severity": "low",
+      "surface": "product",
+      "description": "El FAQ de disputas difiere sin TODO:SOURCE (§2.4). El lead abre con «revisa la cláusula» (meta-proceso) antes de la regla.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-ARR-A1",
+      "severity": "medium",
+      "surface": "audit-package",
+      "description": "Sin superficies (calculadora, HTML, JSON-LD, LLMS), correcciones.json ni math.txt. El dossier cita dca4264a, ajeno a 4cb7757d. Solo se auditó 04-draft, no el blog en el SHA.",
+      "status": "open",
+      "slug": "reajuste-arriendo-uf-ipc-chile"
+    }
+  ],
+  "verdict": "FAIL",
+  "humanSignoff": null
+}

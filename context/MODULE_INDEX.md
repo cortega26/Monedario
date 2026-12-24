@@ -64,7 +64,7 @@ Last updated: 2026-07-16
   - `docs/adr/ADR-20260716-temporary-self-hosted-actions-bridge.md`
   - `ACTIONS_RUNNER_LABEL=ubuntu-24.04`; the self-hosted slots are retired
 - Deprecated redirect URL guard:
-  - `tests/e2e/redirect-links.e2e.test.ts`
+  - `tests/static-analysis/redirect-links.e2e.test.ts`
   - protects `src/` from reintroducing known redirecting official-source URLs
 - Script groups:
   - `scripts/data-signals/` for Search Console and Cloudflare signal ingestion

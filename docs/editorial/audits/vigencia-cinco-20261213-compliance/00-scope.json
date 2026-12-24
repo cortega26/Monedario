@@ -1,0 +1,133 @@
+{
+  "auditId": "vigencia-cinco-20261213-compliance",
+  "protocolVersion": "v1",
+  "status": "blocked-open-defects",
+  "scope": {
+    "commit": "4cb7757dddf3ab6caaf034c0018c83d80057c989",
+    "base": "ee247c0d62adbb04dfaf6fe74e938f2b4060effb",
+    "articles": [
+      {
+        "slug": "deposito-a-plazo-uf-vs-pesos",
+        "file": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
+        "packet": "artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "slug": "que-es-el-apv",
+        "file": "src/data/blog/que-es-el-apv.mdx",
+        "packet": "artifacts/editorial/que-es-el-apv/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      {
+        "slug": "que-es-el-ipc-chile-como-se-calcula",
+        "file": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
+        "packet": "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      {
+        "slug": "que-es-la-uf",
+        "file": "src/data/blog/que-es-la-uf.md",
+        "packet": "artifacts/editorial/que-es-la-uf/20261212-2009-vigencia",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ]
+      },
+      {
+        "slug": "reajuste-arriendo-uf-ipc-chile",
+        "file": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
+        "packet": "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261212-2010-revision",
+        "vectors": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      }
+    ],
+    "otherFiles": [
+      "src/data/correcciones.json",
+      "src/config/editorial-hub-model.mjs",
+      "src/pages/guias/uf-costo-de-vida/index.astro"
+    ]
+  }
+}

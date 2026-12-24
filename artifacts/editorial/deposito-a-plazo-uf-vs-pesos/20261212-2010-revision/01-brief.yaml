@@ -1,0 +1,7 @@
+cut_off_date: '2026-12-12'
+query_anchor: Depósito a plazo en UF o pesos
+regulatory_sensitivity: high
+requires_calculation: true
+slug: deposito-a-plazo-uf-vs-pesos
+target_audience: Ahorrantes que comparan plazos y rentabilidad.
+ymyl: true

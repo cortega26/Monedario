@@ -1,0 +1,10 @@
+src/components/calculator/CalculatorScenarios.astro
+src/pages/calculadoras/credito-consumo.astro
+src/pages/calculadoras/deposito-a-plazo.astro
+src/pages/calculadoras/dividendo-hipotecario.astro
+src/pages/calculadoras/interes-compuesto.astro
+src/pages/calculadoras/simulador-jubilacion.astro
+src/pages/calculadoras/tarjeta-credito.astro
+src/utils/calculatorScenarioSave.ts
+src/utils/calculatorScenariosUI.ts
+src/utils/sueldo-liquido/formController.ts

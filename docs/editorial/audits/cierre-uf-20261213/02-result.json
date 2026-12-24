@@ -1,0 +1,495 @@
+{
+  "auditId": "cierre-uf-20261213",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "a6f37c1f20c7293a5bbd7b3ec1581c2fb4108e89",
+    "files": {
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/01-brief.yaml": "073fecd93a1a5a4e9916b59ac678a498cad5cc12131748b285400a0d12a7096f",
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/02-dossier.md": "a9c784222112d75fa90613a3851169f58ac932f7cf15826a11266f561b7a8421",
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/03-outline.md": "ed854729be5a7382607727c0c6b007dc50d03649043e13e98f797e81103ef019",
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/04-draft.md": "0d1c4e8470de88f5dcd49783265f81c80f75b13db6401e00777ff92205b5f093",
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/07-publish-packet.md": "8200714696f0e8686c2738ca0090a729a1ee188cead3c18230d16ff8b6e4fc84",
+      "artifacts/editorial/que-es-la-uf/20261213-0917-cierre/sources.yaml": "64d228dddbf5b9e3c250d4f441603c36e6c82adf1308683919f5d9bb7ca5b2f2",
+      "dist/calculadoras/conversor-uf/index.html": "368011901eb9cd7be88d80d138fe39aba0bcfea822a39a312deab9ac19fa5cbf",
+      "dist/llms-full.txt": "df393510b525774320541e512f8e5a4296720dc8e16a7500058b786539c4fcaf",
+      "dist/llms.txt": "3087fd2c219c01e75950f7bdfc8c94849a7e5078d4f14b08930f56f484d4c441",
+      "dist/posts/que-es-la-uf/index.html": "54f893b62813995e1331684ff23bc410a07738562b9b54534a0c42594fdb0d6e",
+      "dist/rss.xml": "1e305846551cf52d7eb4b4300529068f38e26c96db608666f02b06dde5f61755",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/axe.txt": "699351df236477d6875eeeda08299efa7a4fdba559230b5f67a1327be7fd3102",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/calc.py.txt": "9b7b21adf123d69ba361f2fe64d1b0a1e1662436f79d9f345cd400d61c54ca57",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/calc.txt": "f5cc9aae15afa72c4a8897044341f45f9d41a0cfa460380337e0e9d49da20ddb",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/corrections.txt": "e2a896022211259b417a9084559666452e53089fb149447111cd1595af6ff57d",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/html.txt": "2278d03b5b77e652f711a9b9bb37496298072cb057818067a91ce52ab1b29a65",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/llms.txt": "5a5b7c0882e0885cbd132111f4762e27892caec6e012844d20feb16e307cee71",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/motor.txt": "228ddf706c50c6f5c78c832d9318ba3826b85c615cbd3858a722167cd3bed3f7",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/schema.txt": "c2fb384574e7cce9d41990d86398c55b547feb4e8e3f44d2305d0b1b928111ac",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/tool.txt": "821488d2c311f1af2965b71c09292762798cedd900daf0d47fa9b9a83eb97944",
+      "src/data/blog/que-es-la-uf.md": "0d1c4e8470de88f5dcd49783265f81c80f75b13db6401e00777ff92205b5f093",
+      "src/data/correcciones.json": "da667dd62472b1366f9cb3cf47f5f6d506e4d2a48aad7672d0b20aee157bc9b0",
+      "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
+      "src/pages/calculadoras/conversor-uf.astro": "5512a8add56c2875b295760e29aa69146422b49f022f7134aae6e41e5e52a9a2",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/independent.py.txt": "78caee689b13386e4e6c553976217f84fe678452cfd087efbfafe1e51cea62c6",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/independent.txt": "4de3d8bd82f41d96580890ed0f795bbad44a427239099d47687df1e3aea08514",
+      "docs/editorial/audits/cierre-uf-20261213/evidence/runtime-independent.txt": "67f8e9972f5ffd98b1fb2aaaeecc3038156035f38c866b006000e3cc1d6e1efa"
+    },
+    "vectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "slug": "que-es-la-uf",
+    "packet": "artifacts/editorial/que-es-la-uf/20261213-0917-cierre"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "node": "v22.24.0",
+    "pnpm": "11.7.0"
+  },
+  "status": "blocked-until-audited",
+  "auditor": {
+    "role": "MathAuditAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "6cbe4542-b8a6-400b-92e1-ab33f5b972e8",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "python3 -I evidence/independent.py.txt"
+    ],
+    "edgeCases": [
+      "Véase 03-report.md y evidencia del artículo"
+    ]
+  },
+  "humanSignoff": null,
+  "verdict": "FAIL",
+  "claims": [
+    {
+      "id": "1",
+      "claim": "La UF es una unidad de cuenta en pesos",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "«La Unidad de Fomento (UF) es un índice de reajustabilidad» (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md matriz fila 1 y Fuentes; 04-draft.md frontmatter articleLead.answer",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "2",
+      "claim": "BCCh calcula la UF para créditos en moneda nacional",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "«Abarca créditos en moneda nacional de bancos y cooperativas y contempla otros colocadores» (parafraseo del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes y extractos",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "3",
+      "claim": "El INE informa el IPC a más tardar el día 8",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "IPC del mes previo informado por el INE a más tardar el día 8 (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/html.txt; evidence/tool.txt",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "4",
+      "claim": "Publicación en el Diario Oficial a más tardar el día 9",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf#page=2",
+        "quote": "Publicación en Diario Oficial a más tardar el 9 (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/html.txt; evidence/tool.txt",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "5",
+      "claim": "Período de reajuste del 10 al 9 inclusive",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "Desde el día 10 al 9 siguiente se distribuye geométricamente el IPC del mes previo (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/html.txt; evidence/llms.txt; evidence/tool.txt",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "6",
+      "claim": "El insumo es el IPC del mes calendario anterior al inicio del período",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "IPC del mes previo (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/html.txt (FAQ período 10 al 9)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "7",
+      "claim": "El ajuste usa media geométrica",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "se distribuye geométricamente (extracto del dossier)",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/independent.txt (f^30 = 1,005)",
+      "independentValue": "f^30 = 1.005000000000000000000000005",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "8",
+      "claim": "Factor diario a 30 días con 0,5% hipotético: 1,005 elevado a 1/30",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (v8); evidence/calc.txt línea 30",
+      "independentValue": "1.000166265204228477063643141",
+      "engineValue": "1.000166265204228477063643141",
+      "status": "OK"
+    },
+    {
+      "id": "9",
+      "claim": "La variación de enero se aplica del 10 de febrero al 9 de marzo",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (período 10-feb a 9-mar de 2027 = 28 días); evidence/tool.txt",
+      "independentValue": "28 días en 2027; 29 en 2028",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "10",
+      "claim": "El signo del ajuste sigue el signo de la variación del IPC",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (v10)",
+      "independentValue": "IPC 0 → factor 1; IPC -0,3% → menor que 1; IPC +0,5% → mayor que 1",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "11",
+      "claim": "El valor diario aplicable depende de la fecha",
+      "source": null,
+      "evidenceRef": "evidence/motor.txt (03/08 frente a 13/12); evidence/html.txt",
+      "independentValue": "40.844,79 (03/08) y 41.533,99 (13/12)",
+      "engineValue": "40.844,79 y 41.533,99",
+      "status": "OK"
+    },
+    {
+      "id": "12",
+      "claim": "UF del 3 de agosto de 2026: $40.844,79 (SII)",
+      "source": {
+        "url": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
+        "quote": "03/08/2026 $40.844,79 (extracto del dossier)",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/motor.txt; preflight.md (reproducibilidad no asumida)",
+      "independentValue": null,
+      "engineValue": "40.844,79",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "13",
+      "claim": "Estabilidad observada: la UF del 4 de agosto es igual a la del 3",
+      "source": {
+        "url": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
+        "quote": "Solo en la matriz: «40.844,79». No figura en el extracto SII.",
+        "retrievedAt": null
+      },
+      "evidenceRef": "02-dossier.md matriz fila 13; evidence/independent.txt (INFO v13)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "14",
+      "claim": "Cuota inicial ficticia: 12 × 35.000 = 420.000",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt (v14)",
+      "independentValue": "420000",
+      "engineValue": "420000",
+      "status": "OK"
+    },
+    {
+      "id": "15",
+      "claim": "Base alternativa: 12 × 40.000 = 480.000",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v15)",
+      "independentValue": "480000",
+      "engineValue": "480000",
+      "status": "OK"
+    },
+    {
+      "id": "16",
+      "claim": "Cambio ficticio: 12 × 41.000 = 492.000",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v16)",
+      "independentValue": "492000",
+      "engineValue": "492000",
+      "status": "OK"
+    },
+    {
+      "id": "17",
+      "claim": "12 UF históricas: 12 × 40.844,79 = 490.137,48",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v17)",
+      "independentValue": "490137.48",
+      "engineValue": "490137.48",
+      "status": "OK"
+    },
+    {
+      "id": "18",
+      "claim": "UF ajustada: 40.844,79 × 1,005 = 41.049,01395",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v18)",
+      "independentValue": "41049.01395",
+      "engineValue": "41049.01395",
+      "status": "OK"
+    },
+    {
+      "id": "19",
+      "claim": "Cuota ajustada: 12 × 41.049,01395 = 492.588,1674 (tabla 492.588,17)",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v19)",
+      "independentValue": "492588.1674 → 492588.17",
+      "engineValue": "492588.17",
+      "status": "OK"
+    },
+    {
+      "id": "20",
+      "claim": "Diferencia: 490.137,48 × 0,005 = 2.450,6874 (tabla +2.450,69)",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v20)",
+      "independentValue": "2450.6874 exacto; 2450.69 con redondeo final",
+      "engineValue": "2450.69",
+      "status": "OK"
+    },
+    {
+      "id": "21",
+      "claim": "1.000.000 / 40.844,79 ≈ 24,48 UF",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v21)",
+      "independentValue": "24.4829267… → 24.48",
+      "engineValue": "24.48",
+      "status": "OK"
+    },
+    {
+      "id": "22",
+      "claim": "15 UF × 40.844,79 = 612.671,85",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v22)",
+      "independentValue": "612671.85",
+      "engineValue": "612671.85",
+      "status": "OK"
+    },
+    {
+      "id": "23",
+      "claim": "UF observada del 13 de diciembre de 2026: $41.533,99",
+      "source": {
+        "url": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
+        "quote": "13/12/2026 $41.533,99 (extracto del dossier)",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/motor.txt; evidence/tool.txt; preflight.md",
+      "independentValue": null,
+      "engineValue": "41.533,99",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "24",
+      "claim": "12 UF al 13 de diciembre: 498.408 pesos (redondeo a peso)",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v24); evidence/motor.txt",
+      "independentValue": "498407.88 → 498408",
+      "engineValue": "498408",
+      "status": "OK"
+    },
+    {
+      "id": "25",
+      "claim": "Cambio relativo desde agosto: 1,7%",
+      "source": null,
+      "evidenceRef": "evidence/calc.txt; evidence/independent.txt (v25); evidence/motor.txt",
+      "independentValue": "1.687363… → 1.7",
+      "engineValue": "+1.7%",
+      "status": "OK"
+    },
+    {
+      "id": "26",
+      "claim": "En crédito sin las entidades descritas puede convenirse libremente cualquier forma de reajuste",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf#page=2",
+        "quote": "«podrá convenirse libremente cualquier forma de reajuste»",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "02-dossier.md Fuentes; evidence/html.txt (FAQ de contratos en UF)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "27",
+      "claim": "Elegir una fecha histórica mantiene la conversión principal",
+      "source": null,
+      "evidenceRef": "evidence/motor.txt (fecha-historica 2026-08-03, resultado 498.408 al 2026-12-13)",
+      "independentValue": "498408 (12 × 41.533,99)",
+      "engineValue": "498408",
+      "status": "OK"
+    },
+    {
+      "id": "T1",
+      "claim": "Tabla del conversor para 1, 10, 50, 80, 100, 500, 600, 1.000 y 2.000 UF con 41.533,99",
+      "source": null,
+      "evidenceRef": "evidence/tool.txt; evidence/independent.txt (tool tabla)",
+      "independentValue": "41534; 415340; 2076700; 3322719; 4153399; 20766995; 24920394; 41533990; 83067980",
+      "engineValue": "los mismos 9 valores",
+      "status": "OK"
+    },
+    {
+      "id": "T2",
+      "claim": "Ejemplo paso a paso del conversor: 1.000 × 39.773,62 = 39.773.620",
+      "source": null,
+      "evidenceRef": "evidence/tool.txt; evidence/independent.txt",
+      "independentValue": "39773620",
+      "engineValue": "39773620",
+      "status": "OK"
+    },
+    {
+      "id": "T3",
+      "claim": "Etiquetas regulatorias del conversor: 50 UF tope Ley fraude, 80 UF mínimo Superir, 600 UF tope APV anual, 2.000 UF precio aprox. depto. chico",
+      "source": null,
+      "evidenceRef": "evidence/tool.txt (sin fila de matriz ni fuente)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X1",
+      "claim": "El período del 10 al 9 está establecido en el capítulo II.B.3 del Compendio de Normas Financieras",
+      "source": null,
+      "evidenceRef": "evidence/html.txt (FAQ); no figura en 02-dossier.md",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X2",
+      "claim": "El BCCh menciona a cajas de compensación y aseguradoras como otros colocadores",
+      "source": null,
+      "evidenceRef": "evidence/html.txt (FAQ); el extracto del dossier solo dice «otros colocadores»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "defects": [
+    {
+      "id": "C-UF-D1",
+      "severity": "media",
+      "surface": "product",
+      "description": "Abierto con alcance reducido. La regla del 10 al 9 ya está en la «Respuesta rápida», con fuente. Pero «Cuánto vale la UF hoy» sigue sin valor ni fecha, aunque el dossier tiene la UF del 13/12/2026 (41.533,99). La respuesta ancla no lista excepciones ni una vigencia actual, y el lead del frontmatter no trae la regla (NORMA §2.3 y §2.4).",
+      "status": "open"
+    },
+    {
+      "id": "C-UF-D2",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Vigencia no renovada. validAsOf y fecha de corte son 2026-08-03. La antigüedad total es de 132 días frente a maxDays 30 (221 días desde computedAt 2026-05-06). No se interpretan como retraso adicional sobre los 30 días. La revisión normativa y el dato económico siguen sin renovarse, aunque updatedDate y el registro de correcciones existen.",
+      "status": "open"
+    },
+    {
+      "id": "C-UF-D3",
+      "severity": "media",
+      "surface": "product",
+      "description": "Abierto con alcance reducido. La FAQ de crédito ya queda acotada. Pero articleLead.answer del frontmatter conserva «unidad de cuenta» y «reajusta a diario según el IPC». Contradice el cuerpo («índice de reajustabilidad», período 10 al 9) y el extracto BCCh (NORMA MUST 8). La fila 1 del dossier arrastra el mismo término. No consta si ese lead se renderiza.",
+      "status": "open"
+    },
+    {
+      "id": "C-UF-A1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Abierto con alcance reducido. Faltan: serie SII cruda para las filas 12, 13 y 23; contenido y fecha del snapshot económico; salidas de rss.xml y llms.txt (índice) y la superficie calculatorPortfolio.ts; ausencia de noindex y href renderizados (html.txt solo trae texto y canonical); comandos que generaron html, schema, tool, motor y axe (R7); guardas de regresión; los archivos independent* en los hashes de 00-scope; y un 00-scope.json que siga el esquema del protocolo (files es un mapa, no una lista).",
+      "status": "open"
+    },
+    {
+      "id": "M-D2",
+      "severity": "media",
+      "surface": "product",
+      "description": "El conversor conserva generalizaciones que la corrección del 2026-12-12 retiró del artículo: «Se usa en arriendos, créditos hipotecarios, multas y contratos de largo plazo» y «Útil para contratos, finiquitos, reliquidaciones y demandas». Falló el barrido de superficies (§5).",
+      "status": "open"
+    },
+    {
+      "id": "M-D3",
+      "severity": "baja",
+      "surface": "product",
+      "description": "El ejemplo «paso a paso» del conversor presenta un «arriendo de 1.000 UF» con una UF de referencia sin fecha ni fuente (39.773,62), 4,426 % por debajo de la UF actual. Los sellos «Verificado: 2026-05», «2025-12» y «2026-04» están desactualizados frente a las consultas del 12 y 13 de diciembre de 2026.",
+      "status": "open"
+    },
+    {
+      "id": "M-D4",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La salida del motor muestra «+1.7%» con punto decimal, mientras el sitio usa coma en es-CL. También mezcla fechas ISO (2026-12-13), dd/mm/aaaa (03/08/2026) y en texto largo.",
+      "status": "open"
+    },
+    {
+      "id": "M-D5",
+      "severity": "baja",
+      "surface": "product",
+      "description": "El JSON-LD BreadcrumbList nombra la página «Que es la uf» (derivado del slug, sin mayúscula ni tildes).",
+      "status": "open"
+    },
+    {
+      "id": "M-D6",
+      "severity": "media",
+      "surface": "product",
+      "description": "La entrada de correcciones del 2026-12-13 es genérica. No registra los cambios materiales de definición y alcance de este cierre: el cambio de «unidad de cuenta» a «índice de reajustabilidad», el alcance de crédito de la FAQ y el anclaje de la regla (§5.4, en caso de duda se registra).",
+      "status": "open"
+    },
+    {
+      "id": "M-A1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Afirmaciones sin fila de matriz ni extracto: capítulo II.B.3 del Compendio, «cajas de compensación y aseguradoras», las etiquetas 50, 80, 600 y 2.000 UF del conversor, y la fila 13 (UF del 04/08), que figura en la matriz pero no en el artículo.",
+      "status": "open"
+    }
+  ]
+}

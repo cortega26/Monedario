@@ -1,0 +1,83 @@
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP, ROUND_HALF_EVEN
+import math
+getcontext().prec = 60
+st = {"n": 0, "bad": 0}
+
+def chk(n, got, exp):
+    ok = got == exp
+    st["n"] += 1
+    st["bad"] += not ok
+    print(f"{n}: independiente={got} suministrado={exp} {'OK' if ok else 'DIVERGENT'}")
+
+def r0(x, m=ROUND_HALF_UP):
+    return x.quantize(D(1), rounding=m)
+
+def dn(y, m, d):  # días desde 1970-01-01 (calendario gregoriano propio)
+    y -= m <= 2
+    era = y // 400
+    yoe = y - era * 400
+    doy = (153 * (m + (-3 if m > 2 else 9)) + 2) // 5 + d - 1
+    return era * 146097 + yoe * 365 + yoe // 4 - yoe // 100 + doy - 719468
+
+pc = lambda xs: math.prod(1 + x for x in xs) - 1
+
+print("== Sanidad del calendario propio")
+chk("epoch", dn(1970, 1, 1), 0)
+chk("2000 bisiesto", dn(2000, 3, 1) - dn(2000, 2, 28), 2)
+chk("1900 no bisiesto", dn(1900, 3, 1) - dn(1900, 2, 28), 1)
+
+print("== Vectores UF (filas 9, 10, 11, 8, 19 y motor.txt)")
+u, a, b = D(12), D(38500), D(40425)
+chk("V9 ene", u * a, D(462000))
+chk("V10 jul", u * b, D(485100))
+chk("V11 dif", u * b - u * a, D(23100))
+chk("V8 UF 5% mayor", a * D("1.05"), b)
+chk("motor var UF %", ((b / a - 1) * 100).quantize(D("0.01")), D("5.00"))
+chk("UF constante en UF", u * b / b, D(12))
+bj = D(37000)
+print("borde UF baja: dif pesos =", u * bj - u * a, "var% =", ((bj / a - 1) * 100).quantize(D("0.01")))
+x = u * D("40425.375")
+print("borde redondeo 485104,5: half-up", r0(x), "half-even", r0(x, ROUND_HALF_EVEN))
+
+print("== Vectores IPC (filas 12, 13, 19; motor.txt; tool.txt)")
+p, i = D(480000), D("5.8") / 100
+chk("V12 reajuste", p * i, D(27840))
+chk("V13 nuevo", p * (1 + i), D(507840))
+chk("aumento anual (x12)", p * i * 12, D(334080))
+chk("factor", (1 + i).quantize(D("0.0001")), D("1.0580"))
+chk("tool 400000x1,035", D(400000) * D("1.035"), D(414000))
+chk("tool alza", D(400000) * D("1.035") - 400000, D(14000))
+chk("IPC 0% no cambia", p * (1 + D(0)), p)
+print("borde IPC -0,3%:", p * (1 - D("0.003")), "(el texto no trata deflación)")
+
+print("== M-D2: ventanas con serie no permutable (18 meses: ene a-1 .. jun a)")
+r = [D(s) / 100 for s in "0.4 0.3 0.5 0.2 0.6 0.4 0.3 0.5 0.7 0.4 0.2 0.8 0.1 0.9 0.3 0.6 0.2 0.4".split()]
+prev, l12 = pc(r[0:12]), pc(r[6:18])
+print("año anterior ene-dic:", (prev * 100).quantize(D("0.0001")), "% | últimos 12 meses jul-jun:", (l12 * 100).quantize(D("0.0001")), "%")
+chk("ventanas difieren", prev != l12, True)
+chk("permutar no cambia el compuesto", pc(r[0:12][::-1]), prev)
+chk("suma != compuesto", sum(r[0:12]) != prev, True)
+print("renta 480000 con cada ventana:", r0(p * (1 + prev)), "vs", r0(p * (1 + l12)))
+chk("INE acumulada != anual en junio", pc(r[12:18]) != pc(r[6:18]), True)
+chk("UF desfase (dic-may) != IPC (ene-jun)", pc(r[11:17]) != pc(r[12:18]), True)
+
+print("== UF geométrica diaria BCCh (día 10 al 9, n=30)")
+for ip in (D("0.005"), D(0), D("-0.003")):
+    f = (1 + ip) ** (D(1) / 30)
+    dire = "sube" if f > 1 else "baja" if f < 1 else "constante"
+    print("IPC", ip, "factor diario", f.quantize(D("1e-12")), dire, "cierra:", abs(f ** 30 - (1 + ip)) < D("1e-40"))
+
+print("== Art. 21 Ley 18.101: mora (deuda 480000, UF 38500 a UF 40425)")
+d, u1, u2 = D(480000), D(38500), D(40425)
+chk("reajuste mora", d * (u2 / u1 - 1), D(24000))
+chk("base intereses = deuda + reajuste", d + d * (u2 / u1 - 1), D(504000))
+print("interés ilustrativo 0,5%: base reajustada", D(504000) * D("0.005"), "vs base original", d * D("0.005"))
+print("borde UF baja en mora: reajuste", (d * (bj / u1 - 1)).quantize(D("0.01")), "(el art. 21 no se evalúa aquí)")
+
+print("== Vigencia (C-ARR-D4)")
+age = dn(2026, 12, 13) - dn(2026, 8, 3)
+chk("edad validAsOf 2026-08-03", age, 132)
+chk("exceso sobre maxDays=30 (no 132)", age - 30, 102)
+print("edad desde computedAt 2026-05-06:", dn(2026, 12, 13) - dn(2026, 5, 6), "días")
+print("pubDate 2026-03-12 a updatedDate 2026-12-13:", dn(2026, 12, 13) - dn(2026, 3, 12), "días")
+print("RESUMEN: comprobaciones =", st["n"], "divergentes =", st["bad"])

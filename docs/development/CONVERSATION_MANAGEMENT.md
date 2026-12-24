@@ -1,7 +1,7 @@
 # Conversation Management Rules
 
 Rules for managing conversation scope, continuity, and state across agent sessions.
-Referenced from `AGENTS.md §9`. Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Rule 9.1 - Start a new conversation when architectural context changes
 - Rationale: Separates decision domains and limits cross-contamination.
@@ -17,7 +17,7 @@ Referenced from `AGENTS.md §9`. Constitutional precedence applies — see `docs
 
 ## Rule 9.3 - Checkpoint architectural state explicitly
 - Rationale: Durable checkpoints prevent loss of rationale between sessions.
-- Enforcement: When architecture-affecting work completes, update checkpoint in `context/PROJECT_CONTEXT_MASTER.md` or add `context/PHASE*_CLOSURE_REPORT.md` entry referencing ADR/PR.
+- Enforcement: When architecture-affecting work completes, record the decision in an ADR (`docs/adr/`) and update the plan that drove the work (Rule 2.13). Historical checkpoints live in `context/PROJECT_CONTEXT_MASTER.md` and `archive/context/`.
 - Compliant behavior: Add decision note summarizing preserved invariants and changed contracts.
 - Violation: Finishing architecture change with no persistent checkpoint.
 

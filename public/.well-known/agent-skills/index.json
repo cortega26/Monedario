@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "indicadores-economicos-chile",
+      "type": "skill-md",
+      "description": "Consultar UF, UTM y dólar observado de Chile desde el endpoint estático público de Monedario, parsear su formato es-CL y respetar sus límites de vigencia y atribución.",
+      "url": "https://monedario.cl/.well-known/agent-skills/indicadores-economicos-chile/SKILL.md",
+      "digest": "sha256:66d3e31bc55da00bc0090b831ee099aa4b814f89372b5d94d3cb45194beb2f69"
+    }
+  ]
+}

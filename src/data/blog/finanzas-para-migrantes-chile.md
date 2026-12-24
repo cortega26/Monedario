@@ -17,10 +17,11 @@ topicRole: owner
 canonicalTopic: finanzas-iniciales-migrantes-chile
 lang: es-CL
 featured: false
+updatedDate: 2026-12-23T12:00:00-03:00
 draft: false
 articleAdvisory: "Contenido educativo. Los requisitos de trámites del Estado pueden cambiar; verifica siempre en las fuentes oficiales (SII, Registro Civil, BancoEstado) antes de actuar."
 articleLead:
-  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Con cédula vigente puedes abrir una CuentaRUT en BancoEstado. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
+  answer: "Si ya tienes residencia y cédula de extranjero, el SII te registra automáticamente con tu RUN — no necesitas solicitar un RUT adicional. Si no tienes residencia y causas o puedes causar impuestos en Chile, puedes inscribirte en el RUT por internet en sii.cl. Si eres mayor de edad, con cédula vigente puedes solicitar una CuentaRUT en BancoEstado; algunos casos exigen ir a una sucursal. Para arrendar, la Ley N° 18.101 no establece requisito de nacionalidad; los antecedentes los fija cada propietario dentro de los límites legales."
   validAsOf: 2026-06-22
   officialSources:
     - label: "SII — Obtención de RUT (inscripción)"
@@ -30,9 +31,9 @@ articleLead:
     - label: "ChileAtiende — Cédula de identidad para extranjeros (RUN)"
       href: "https://www.chileatiende.gob.cl/fichas/3337"
     - label: "BancoEstado — CuentaRUT"
-      href: "https://start.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html"
     - label: "ChileAtiende — CuentaRUT BancoEstado"
-      href: "https://www.chileatiende.gob.cl/fichas/70638-cuenta-rut-bancoestad"
+      href: "https://www.chileatiende.gob.cl/fichas/70638/1/pdf"
     - label: "BCN — Ley N° 20.609 (no discriminación arbitraria)"
       href: "https://www.bcn.cl/leychile/navegar?idNorma=1042092"
   covers:
@@ -112,27 +113,27 @@ extranjeros en Chile.
 
 ### ¿Qué necesitas para abrirla?
 
-- **Cédula de identidad vigente** (incluye la cédula de extranjero emitida por el Registro Civil).
-- **Vía App:** si tienes la App BancoEstado activada en Chile y un número de celular chileno,
-  puedes abrirla y habilitarla directamente desde el teléfono.
+- **Cédula de identidad vigente.** El número de RUT por sí solo no basta.
+- **Por la app:** confirma los requisitos según tu edad y situación antes de iniciar el trámite.
 - **Vía web:** puedes iniciar la solicitud en línea, pero el contrato debe firmarse
   presencialmente en una sucursal.
-- **Tarjeta física:** el plástico de la CuentaRUT se entrega solo en territorio nacional.
 
-> Fuente: [BancoEstado — CuentaRUT](https://start.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
-> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638-cuenta-rut-bancoestad)
-> (addendum humano 2026-06-22, HTTP 200; base Scrapling 2026-06-17). Sin cambios conocidos al 2026-06-22.
+> Fuente: [BancoEstado — CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
 
 **¿Hay edad mínima?**
 Sí: la CuentaRUT se puede abrir desde los 12 años. Entre los 12 y 17 años interviene un
-representante legal; existe además una alternativa por la App si el padre o la madre también
-es cliente de BancoEstado. Esa vía por App no es universal para todo menor migrante: si el
-menor o su padre o madre son extranjeros, BancoEstado indica que debe acudirse a una sucursal
-con la documentación correspondiente. Los adultos pueden solicitarla directamente.
+representante legal. Para usar la app, el padre o la madre debe ser cliente y tener la app activa.
+Debes acudir a una sucursal si eres menor extranjero, si tu padre o madre es extranjero,
+si el progenitor no es cliente o si te representa otra persona. Lleva ambas cédulas
+y el documento que acredite la filiación o representación. Si se emitió en el extranjero, debe estar legalizado o apostillado.
+A cualquier edad, BancoEstado también pide ir a una sucursal si tus nombres o apellidos tienen
+caracteres especiales no reconocidos por el Registro Civil, si no puedes comunicarte y necesitas
+que te represente un familiar directo o si tienes más de 100 años.
 
-> Fuente: [BancoEstado — CuentaRUT](https://start.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)
-> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638-cuenta-rut-bancoestad)
-> (addendum humano 2026-06-22).
+> Fuente: [BancoEstado — menores](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html) y [documentación](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html)
+> y [ChileAtiende — CuentaRUT BancoEstado](https://www.chileatiende.gob.cl/fichas/70638/1/pdf)
+> Revisión parcial de CuentaRUT del 23 de diciembre de 2026. El resto de la guía conserva su fecha de corte.
 
 ### ¿Hay otras opciones?
 
@@ -232,7 +233,7 @@ Una vez que tienes RUT, cuenta y vivienda, los siguientes pasos comunes son:
 ## Preguntas frecuentes
 
 **¿Necesito residencia definitiva para abrir la CuentaRUT?**
-No. Basta con cédula de identidad vigente — esto incluye la cédula de extranjero.
+BancoEstado exige cédula de identidad vigente. Si eres extranjero, confirma con el banco qué documento acepta en tu caso y si debes acudir a una sucursal.
 
 **¿Puedo obtener RUT sin haber vivido en Chile?**
 Depende de tu situación. Si ya tienes residencia y cédula de extranjero, el SII te registra

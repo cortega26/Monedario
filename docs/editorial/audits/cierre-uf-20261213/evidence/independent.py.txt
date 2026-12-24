@@ -1,0 +1,72 @@
+from decimal import Decimal as D, ROUND_HALF_UP, ROUND_HALF_EVEN
+import math
+
+def q(x, p="1"): return x.quantize(D(p), rounding=ROUND_HALF_UP)
+bad = [0]
+def chk(label, got, exp):
+    ok = got == exp
+    bad[0] += (not ok)
+    print("OK       " if ok else "DIVERGENTE", label, "| indep =", got, "| suministrado =", exp)
+
+def dn(y, m, d):  # dias desde epoca civil (algoritmo de Hinnant), sin datetime
+    y -= m <= 2
+    era = y // 400
+    yoe = y - era * 400
+    doy = (153 * (m + (-3 if m > 2 else 9)) + 2) // 5 + d - 1
+    return era * 146097 + yoe * 365 + yoe // 4 - yoe // 100 + doy
+
+UF8, UF12 = D("40844.79"), D("41533.99")
+print("== Ejemplos del articulo (vectores 14-22) ==")
+chk("v14 12x35000", D(12) * 35000, D("420000"))
+chk("v15 12x40000", D(12) * 40000, D("480000"))
+chk("v16 12x41000", D(12) * 41000, D("492000"))
+chk("v17 12xUF 3-ago", q(12 * UF8, "0.01"), D("490137.48"))
+adj = UF8 * D("1.005")
+chk("v18 UF ajustada exacta", adj, D("41049.01395"))
+chk("v19 cuota exacta", 12 * adj, D("492588.1674"))
+chk("v19 cuota redondeada final", q(12 * adj, "0.01"), D("492588.17"))
+chk("v20 diferencia exacta", 12 * UF8 * D("0.005"), D("2450.6874"))
+chk("v20 diferencia tabla (redondeo final)", q(12 * adj, "0.01") - q(12 * UF8, "0.01"), D("2450.69"))
+trap = q(adj, "0.01") * 12
+print("INFO trampa (redondear UF antes):", trap, "dif", trap - 12 * UF8, "-> distinto de 2450.69")
+chk("v21 1.000.000/UF", q(D(1000000) / UF8, "0.01"), D("24.48"))
+print("INFO v21 sin redondear:", D(1000000) / UF8)
+chk("v22 15 UF", 15 * UF8, D("612671.85"))
+
+print("== Conversor / motor (vectores 23-27) ==")
+chk("v24 12 UF al 13-dic (peso)", q(12 * UF12), D("498408"))
+print("INFO 12xUF13dic sin redondear:", 12 * UF12)
+pct = (UF12 / UF8 - 1) * 100
+chk("v25 variacion % (1 decimal)", q(pct, "0.1"), D("1.7"))
+print("INFO variacion sin redondear:", pct, "| base final:", q((UF12 - UF8) / UF12 * 100, "0.001"))
+print("INFO motor imprime '+1.7%' con punto decimal; el sitio usa coma en es-CL (revisar formato)")
+tabla = {1: 41534, 10: 415340, 50: 2076700, 80: 3322719, 100: 4153399,
+         500: 20766995, 600: 24920394, 1000: 41533990, 2000: 83067980}
+for n, s in tabla.items():
+    chk("tool tabla %d UF" % n, q(n * UF12), D(s))
+print("INFO 50 UF exacto:", 50 * UF12, "half-up", q(50 * UF12), "half-even", (50 * UF12).quantize(D(1), rounding=ROUND_HALF_EVEN))
+ref = D("39773.62")
+chk("tool 'paso a paso' 1000xUF ref", 1000 * ref, D("39773620"))
+print("INFO ejemplo de la herramienta usa UF", ref, "distinta de la UF de hoy", UF12, "| brecha %:", q((UF12 / ref - 1) * 100, "0.001"))
+
+print("== Factor diario y periodos (vectores 8-10) ==")
+f = D("1.005") ** (D(1) / D(30))
+print("factor 30d:", f, "| f^30:", f ** 30)
+chk("v8 f^30 ~ 1,005 (tol 1e-20)", abs(f ** 30 - D("1.005")) < D("1e-20"), True)
+chk("v8 vs float math.pow", math.isclose(float(f), math.pow(1.005, 1 / 30), rel_tol=1e-12), True)
+chk("v10 IPC 0% -> factor 1", D(1) ** (D(1) / D(30)) == 1, True)
+chk("v10 IPC -0,3% -> factor < 1", (D("0.997") ** (D(1) / D(30))) < 1, True)
+chk("v10 IPC +0,5% -> factor > 1", f > 1, True)
+print("INFO v13 UF 4-ago == UF 3-ago exige factor 1 (IPC junio 0%); no verificable sin serie SII")
+for nom, a, b in (("10-feb-2027..9-mar-2027", (2027, 2, 10), (2027, 3, 10)),
+                  ("10-feb-2028..9-mar-2028", (2028, 2, 10), (2028, 3, 10)),
+                  ("10-jul-2026..9-ago-2026", (2026, 7, 10), (2026, 8, 10))):
+    n = dn(*b) - dn(*a)
+    print("INFO periodo", nom, "=", n, "dias; factor 0,5%:", D("1.005") ** (D(1) / D(n)))
+print("INFO el ejemplo 'enero 0,5%' abarca 28 dias en 2027, no 30; el articulo condiciona '30 dias' como hipotesis")
+
+print("== Vigencia (v11, C-UF-D2) ==")
+chk("dias 2026-08-03 -> 2026-12-13", D(dn(2026, 12, 13) - dn(2026, 8, 3)), D(132))
+print("INFO dias desde computedAt 2026-05-06:", dn(2026, 12, 13) - dn(2026, 5, 6), "| maxDays 30")
+print("INFO validAsOf/fecha de corte del articulo 2026-08-03 vs corte brief 2026-12-13: desfase", dn(2026, 12, 13) - dn(2026, 8, 3), "dias")
+print("divergencias aritmeticas:", bad[0])

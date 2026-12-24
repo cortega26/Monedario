@@ -1,0 +1,7 @@
+cut_off_date: '2026-12-13'
+query_anchor: ¿Cómo se reajusta la UF?
+regulatory_sensitivity: high
+requires_calculation: true
+slug: que-es-la-uf
+target_audience: Hogares en Chile con pagos reajustables
+ymyl: true

@@ -34,7 +34,7 @@ Un articulo se considera **>= 9.5/10** si cumple **TODOS** los requisitos MUST y
    Cada regla debe indicar su **marco temporal**: "vigente a 2026-03-02" o "desde/hasta".
 4. **Fuentes oficiales minimas**  
    Para cada regla critica YMYL: al menos **1 fuente oficial** (SII, SUSESO, ChileAtiende, BCN, SPensiones, CMF, etc.).  
-   Si la fuente oficial es publica y accesible en web, el agente debe **fetchearla** y citar el texto literal o valor concreto. No se admite deferral de informacion fetcheable — es un defecto de pipeline equivalente a un `TODO:SOURCE` no resuelto. Ver §2.4 para la politica completa de deferral.
+   Si la fuente oficial es publica y accesible en web, el agente debe **fetchearla** y citar el texto literal o valor concreto. No se admite deferral de informacion fetcheable — es un defecto de pipeline equivalente a un `TODO:SOURCE` no resuelto. Ver §2.4 para la politica completa de deferral. Las orientaciones de uso comun se rigen por §2.5.
 5. **Excepciones relevantes**  
    Si existen excepciones comunes o condiciones, se enumeran (aunque sea breve).
 6. **No confundir**: aprobacion, vigencia, implementacion  
@@ -111,6 +111,29 @@ Este marcador debe aparecer en el artifact (04-draft.md), no en el blog file. El
 - Tramos ISC (tabla publica en SII)
 - Topes APV en UF (art. 42 bis LIR, texto en BCN)
 - Ley creadora de un beneficio (BCN tiene todos los textos legales chilenos)
+
+---
+
+### 2.5 Orientaciones de uso comun
+
+Una orientacion de consenso en finanzas personales (por ejemplo, cuanto juntar
+en un fondo de emergencia o como repartir un presupuesto) no requiere fuente
+oficial ni cita cuando cumple **todo** lo siguiente:
+
+- se presenta como referencia orientativa y no como norma ni como obligacion;
+- avisa que depende de cada caso;
+- no se atribuye a una institucion, norma o estudio (una expresion generica como
+  "referencia habitual" si es admisible);
+- no contradice una fuente oficial.
+
+Impuestos, plazos legales, tarifas, tasas, topes y condiciones de productos o
+contratos **siguen exigiendo fuente primaria**. Tampoco entran aqui los datos de
+hecho (estadisticas, rentabilidades, comportamiento de un instrumento).
+
+En el math audit, una orientacion que cumple estos requisitos se registra como
+`VERIFIED` con la nota `ORIENTACION 2.5`; no es un `TODO:SOURCE`. El auditor
+decide si la afirmacion califica. La regla rige para auditorias nuevas y no
+recalifica dictamenes anteriores.
 
 ---
 
@@ -221,7 +244,7 @@ requisito o conclusion visible es material. En caso de duda, se registra.
 
 ### 6.2 Precision y trazabilidad
 
-- [ ] Cada regla critica tiene **fuente oficial**.
+- [ ] Cada regla critica tiene **fuente oficial**; las orientaciones de uso comun cumplen §2.5.
 - [ ] Se indica **vigencia** o marco temporal.
 - [ ] No hay contradicciones entre secciones/FAQ.
 - [ ] Todo valor con status `VERIFIED` en el math audit (05) esta presente en el articulo con su fuente citada.
@@ -272,11 +295,10 @@ Calificar 0-10 con esta ponderacion:
 
 ---
 
-## 9) Implementacion recomendada (minima, sin tocar runtime)
+## 9) Aplicacion
 
-- Guardar este archivo como `docs/editorial/NORMA_YMYL.md` (o similar).
-- Referenciarlo desde tu prompt base / `AGENTS.md` editorial.
-- GATE de PR: checklist marcada + scorecard pegado en el PR.
+- Referenciada desde `AGENTS.md` y `context/EDITORIAL_AI_PIPELINE.md` §7.
+- GATE de PR: checklist marcada + scorecard pegado en el PR o en el publish packet.
 
 ---
 

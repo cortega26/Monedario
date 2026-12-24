@@ -1,6 +1,586 @@
 {
   "corrections": [
     {
+      "id": "calculadora-apv-montos-y-limites",
+      "date": "2026-12-23",
+      "title": "Montos y límites en la calculadora APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "Un monto escrito como 1.500.000 se calculaba como 1,5 pesos.",
+        "La estrategia mixta podía sugerir aportes sobre el límite conjunto de 600 UF anuales.",
+        "Una respuesta presentaba las 600 UF como tope solo del Régimen B.",
+        "Decía que al retirar en el Régimen A se devolvía la bonificación recibida."
+      ],
+      "fixed": [
+        "Los montos aceptan separador de miles.",
+        "El reparto mixto no se muestra cuando supera el límite conjunto.",
+        "Las 600 UF se presentan como límite conjunto de A y B.",
+        "Se devuelve el 15% del monto retirado, o el saldo de bonificaciones si es menor."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01 https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30",
+      "affected": "Personas que simularon su APV.",
+      "prevention": "Probar las calculadoras con los formatos de monto que ellas mismas sugieren y revisar los textos repetidos."
+    },
+    {
+      "id": "calculadora-arriendo-uf-y-periodicidad",
+      "date": "2026-12-23",
+      "title": "UF y periodicidad en la calculadora de arriendo",
+      "pages": [
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Calculadora de reajuste de arriendo"
+        }
+      ],
+      "wrong": [
+        "Decía que el arriendo en UF subía automáticamente cada mes, que se usaba la UF del día de pago y que el reajuste por IPC solo procedía en la renovación anual."
+      ],
+      "fixed": [
+        "Se usa la UF de la fecha pactada, el monto en pesos puede subir, bajar o mantenerse y el IPC se aplica con la periodicidad del contrato."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "affected": "Arrendatarios y arrendadores que usaron la calculadora.",
+      "prevention": "Revisar las calculadoras enlazadas al corregir un artículo."
+    },
+    {
+      "id": "sueldo-imponible-retiro-apv-retencion",
+      "date": "2026-12-23",
+      "title": "Retención del 15% al retirar APV",
+      "pages": [
+        {
+          "href": "/posts/sueldo-imponible-chile/",
+          "label": "Sueldo imponible en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba el 15% como el impuesto por retirar APV del Régimen B."
+      ],
+      "fixed": [
+        "El 15% es una retención a cuenta; el impuesto final puede ser distinto."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=31",
+      "affected": "Personas que evaluaban retirar su APV.",
+      "prevention": "Distinguir retención de impuesto final."
+    },
+    {
+      "id": "que-es-la-uf-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre Unidad de Fomento",
+      "pages": [
+        {
+          "href": "/posts/que-es-la-uf/",
+          "label": "Unidad de Fomento"
+        }
+      ],
+      "wrong": [
+        "Podían confundirse conversiones de fechas distintas y ejemplos con observaciones reales."
+      ],
+      "fixed": [
+        "Se identifican la fecha de la serie, los supuestos de conversión y el valor que corresponde a cada operación."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "SII https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y BCCh https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Faltaba explicar la diferencia entre períodos y el alcance del ejemplo de canasta."
+      ],
+      "fixed": [
+        "Se documentan los índices de referencia y la composición de las variaciones de períodos diferentes."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre Reajuste del arriendo en UF o IPC",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "No se diferenciaban todos los supuestos de renovación, intereses y cambio de renta."
+      ],
+      "fixed": [
+        "Se precisa el tratamiento de la mora y la renovación según contrato y conducta de las partes."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 art. 21 https://www.bcn.cl/leychile/navegar?idNorma=29526 y Código Civil https://www.bcn.cl/leychile/navegar?idNorma=172986",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "que-es-el-apv-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Precisiones sobre APV en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        },
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora APV"
+        }
+      ],
+      "wrong": [
+        "El límite de cotizaciones podía interpretarse como exclusión total. Faltaban excepciones del retiro y distinción entre valorizaciones."
+      ],
+      "fixed": [
+        "Se distingue la parte bonificable, la rebaja por vía de aporte y la tributación de retiros según requisitos.",
+        "La calculadora explicita el supuesto de elegibilidad y el uso de valores de referencia."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500 arts. 20 L y 20 O https://www.bcn.cl/leychile/navegar?idNorma=7147 y LIR 42 bis https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+    },
+    {
+      "id": "reajuste-arriendo-uf-ipc-chile-precision-20261212",
+      "date": "2026-12-23",
+      "title": "Precisamos cuándo cambia el arriendo y cómo se trata la mora",
+      "pages": [
+        {
+          "href": "/posts/reajuste-arriendo-uf-ipc-chile/",
+          "label": "Reajuste del arriendo en UF o IPC"
+        }
+      ],
+      "wrong": [
+        "Se asumía que la UF siempre sube, que el IPC se aplica cada año y que los locales comerciales quedan fuera del régimen urbano. Se presumía renovación por mera ocupación."
+      ],
+      "fixed": [
+        "La conversión depende de la fecha pactada y el IPC del período acordado. La mora tiene una regla específica. El uso comercial no basta para excluir un inmueble urbano y seguir ocupándolo no prueba por sí solo renovación."
+      ],
+      "affected": "Personas que arriendan inmuebles urbanos.",
+      "sources": "Ley 18.101 (https://www.bcn.cl/leychile/navegar?idNorma=29526); Código Civil (https://www.bcn.cl/leychile/navegar?idNorma=172986); BCCh (https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)",
+      "prevention": "Separar renta ordinaria, mora, renovación y exclusiones legales."
+    },
+    {
+      "id": "que-es-el-apv-precision-20261212",
+      "date": "2026-12-23",
+      "title": "Distinguimos los topes del APV según la vía de aporte",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-apv/",
+          "label": "APV en Chile"
+        }
+      ],
+      "wrong": [
+        "El resumen trataba 50 UF como límite mensual común y los equivalentes en pesos podían confundirse con los topes legales."
+      ],
+      "fixed": [
+        "Las 50 UF limitan la rebaja mensual por planilla. El límite conjunto anual es 600 UF. La bonificación del A depende del ahorro elegible, las cotizaciones y la UTM de cierre."
+      ],
+      "affected": "Trabajadores que comparan APV A y B.",
+      "sources": "DL 3500, arts. 20 L y O (https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01); LIR, arts. 42 bis y 43 (https://www.bcn.cl/leychile/navegar?idNorma=6368); SII Circular 51 p. 16 (https://www.sii.cl/documentos/circulares/2008/circu51.pdf#page=16); SII Guía Renta pp. 30–31 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf#page=30); SP (https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9929.html)",
+      "prevention": "Distinguir aporte, descuento, reliquidación y fecha de valorización."
+    },
+    {
+      "id": "que-es-la-uf-periodos-reajuste",
+      "date": "2026-12-23",
+      "title": "Precisamos los períodos y ejemplos de Unidad de Fomento",
+      "pages": [
+        {
+          "href": "/posts/que-es-la-uf/",
+          "label": "Unidad de Fomento"
+        }
+      ],
+      "wrong": [
+        "Se asumían alzas diarias y una fecha de conversión universal. Se presentaban $35.000 como dato histórico y se extrapolaba un solo reajuste al año."
+      ],
+      "fixed": [
+        "Se aclaran los tres sentidos del reajuste, la fecha aplicable y los supuestos. Se conserva la referencia histórica del 3 de agosto, sin extrapolación anual. Se retiran generalizaciones sobre contratos, multas y salarios."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "SII, UF 2026 https://www.sii.cl/valores_y_fechas/uf/uf2026.htm y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+    },
+    {
+      "id": "que-es-el-ipc-chile-como-se-calcula-periodos-reajuste",
+      "date": "2026-12-23",
+      "title": "Precisamos los períodos y ejemplos de IPC en Chile",
+      "pages": [
+        {
+          "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+          "label": "IPC en Chile"
+        }
+      ],
+      "wrong": [
+        "Se confundían el acumulado del año y la variación a doce meses. Se sugería sumar tasas y se presentaban ponderaciones sin aclarar su origen. Se generalizaban reajustes de sueldos y pensiones."
+      ],
+      "fixed": [
+        "Se distinguen los meses base, se calculan las variaciones con índices y se identifican los pesos ficticios. Se retiran cifras de cobertura, reglas salariales y generalizaciones previsionales sin respaldo."
+      ],
+      "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+      "sources": "INE, metodología 2023, §8.1.4 https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=90 y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+      "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+    },
+    {
+      "id": "fondo-emergencia-chile-intereses-dap-20261214",
+      "date": "2026-12-23",
+      "title": "Cuándo declarar los intereses de un depósito a plazo",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/correcciones/",
+          "label": "Aclaración sobre la retención del 29 de septiembre"
+        }
+      ],
+      "wrong": [
+        "La guía y la explicación de la corrección sobre retención daban a entender que residir en Chile bastaba para tener que declarar los intereses."
+      ],
+      "fixed": [
+        "Si mantienes tu condición de trabajador dependiente y solo percibes sueldo e intereses bancarios, no tienes que declarar esos intereses en el Formulario 22 cuando el total de los intereses obtenidos entre todas las instituciones no supera las 20 UTM de diciembre del año respectivo. El sueldo no se incluye en el cálculo de este límite. La guía detalla las condiciones del artículo 57 y distingue entre declarar y pagar impuestos."
+      ],
+      "affected": "Personas que mantienen su fondo de emergencia en depósitos a plazo.",
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1289.htm https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "prevention": "Contrastar la regla general con la excepción para trabajadores dependientes y comprobar el límite conjunto en la guía."
+    },
+    {
+      "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
+      "date": "2026-12-23",
+      "title": "Depósitos a plazo en UF y pesos, rendimiento bruto y retiro",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósitos en UF o pesos"
+        },
+        {
+          "href": "/calculadoras/deposito-a-plazo/",
+          "label": "Calculadora de depósito a plazo"
+        },
+        {
+          "href": "/guias/ahorro-e-inversion/",
+          "label": "Guía de ahorro e inversión"
+        }
+      ],
+      "wrong": [
+        "La conversión numérica podía ocultar fracciones inválidas. El redondeo podía restar pesos al interés, saldo y diferencia entre simulaciones. La respuesta, el catálogo y la tarjeta de la guía de ahorro prometían un resultado neto después de impuestos. La herramienta anualizaba linealmente y lo llamaba tasa efectiva. Faltaban el equilibrio, los mínimos de contratación, las condiciones del rescate y el alcance de la exención."
+      ],
+      "fixed": [
+        "Se valida la escritura original y se comparan los saldos visibles. Los importes se calculan con fracciones exactas hasta redondear al peso. La comparación usa factores a igual horizonte y separa rendimiento nominal, real y saldo bruto. El simulador usa interés simple sobre 365 días y coma decimal. Se explican los plazos, la autorización de retiro y el límite conjunto del artículo 57."
+      ],
+      "affected": "Personas que comparan ofertas de depósitos bancarios a plazo fijo.",
+      "sources": "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2 https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      "prevention": "Contrastar artículo, catálogo, salidas del motor y fuentes primarias en cada revisión."
+    },
+    {
+      "id": "ejemplo-retorno-neto-costos",
+      "date": "2026-12-23",
+      "title": "Retorno neto en el ejemplo de costos",
+      "pages": [
+        {
+          "href": "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+          "label": "ETF, DAP o fondo mutuo"
+        }
+      ],
+      "wrong": [
+        "El ejemplo decía que un retorno bruto de 6,4% con costos de 1,0% daba un retorno neto de 5,0% y $150.000."
+      ],
+      "fixed": [
+        "El retorno neto es 5,4% y el resultado, $162.000. Precisamos además que las tasas del ejemplo son para todo el plazo."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar costos.",
+      "prevention": "Recalcular las cifras de cada ejemplo numérico."
+    },
+    {
+      "id": "renta-fija-fondos-de-deuda",
+      "date": "2026-12-23",
+      "title": "Fondos mutuos de deuda descritos con rentabilidad fija",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía incluía los fondos mutuos de deuda entre los instrumentos de renta fija con rentabilidad fija y conocida si se mantienen hasta el vencimiento."
+      ],
+      "fixed": [
+        "Retiramos los fondos mutuos de deuda de esa frase, que ahora se refiere a depósitos a plazo y bonos."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-518.html",
+      "affected": "Personas que comparan instrumentos según su riesgo.",
+      "prevention": "Comprobar que la fuente citada cubre cada instrumento que se enumera."
+    },
+    {
+      "id": "ahorro-emergencia-afirmaciones-sin-respaldo",
+      "date": "2026-12-23",
+      "title": "Afirmaciones sobre gastos y fondo de emergencia sin respaldo",
+      "pages": [
+        {
+          "href": "/posts/primer-empleo-chile-guia-completa/",
+          "label": "Guía del primer empleo"
+        },
+        {
+          "href": "/posts/como-hacer-presupuesto-mensual-chile/",
+          "label": "Cómo hacer un presupuesto"
+        },
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía del primer empleo decía que la mayoría de las personas subestima entre 20 y 40 % sus gastos variables.",
+        "La guía de presupuesto decía que $360.000 pueden equivaler a uno o dos meses de gastos esenciales básicos.",
+        "La guía de fondo de emergencia atribuía el rango de 3 a 6 meses a organismos internacionales y programas de educación financiera, y asociaba la meta de 3 meses a contar con seguro de cesantía."
+      ],
+      "fixed": [
+        "Retiramos la cifra de 20 a 40 % y la equivalencia en meses.",
+        "Presentamos el rango de 3 a 6 meses como una referencia habitual y orientativa, sin esa atribución ni esa condición."
+      ],
+      "sources": "Corrección por falta de respaldo; el rango de meses se presenta como orientación y no como norma.",
+      "affected": "Personas que usaron esas cifras para planificar su ahorro.",
+      "prevention": "No publicar cifras ni atribuciones sin respaldo; presentar las reglas habituales como orientación."
+    },
+    {
+      "id": "deposito-a-plazo-ejemplo-inflacion",
+      "date": "2026-12-23",
+      "title": "Poder de compra en el ejemplo de depósito en pesos",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "El segundo escenario decía que el depósito en pesos perdía poder de compra real, aunque en el ejemplo la tasa y la inflación se igualan."
+      ],
+      "fixed": [
+        "Con las cifras del ejemplo, el depósito en pesos no gana poder de compra real, antes de impuestos."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar depósitos en pesos y en UF.",
+      "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
+    },
+    {
+      "id": "fondo-emergencia-tributacion-intereses",
+      "date": "2026-12-23",
+      "title": "Tributación de los intereses en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La respuesta sobre impuestos daba detalles de retención y declaración sin citar una fuente."
+      ],
+      "fixed": [
+        "La respuesta se limita a lo que indica el SII, con su enlace."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      "affected": "Personas que guardan su fondo en un depósito a plazo.",
+      "prevention": "Citar la fuente oficial en toda afirmación tributaria."
+    },
+    {
+      "id": "asesores-inversion-registro",
+      "date": "2026-12-23",
+      "title": "Registro de asesores de inversión",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
+      ],
+      "fixed": [
+        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Además, retiramos el APV de esa recomendación y aclaramos que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
+      "affected": "Personas que buscan asesoría de inversión.",
+      "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+    },
+    {
+      "id": "deposito-a-plazo-retiro-anticipado",
+      "date": "2026-12-23",
+      "title": "Retiro de un depósito a plazo antes del vencimiento",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        },
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
+      ],
+      "fixed": ["Retiramos esa afirmación, que no pudimos respaldar."],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+      "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",
+      "prevention": "No describir condiciones de retiro anticipado sin una fuente primaria que las respalde."
+    },
+    {
+      "id": "fondo-emergencia-cuenta-de-ahorro",
+      "date": "2026-12-23",
+      "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía decía que la cuenta de ahorro bancaria tiene una liquidez similar a la de la cuenta vista y que algunas limitan los retiros gratuitos por mes."
+      ],
+      "fixed": [
+        "La liquidez depende del tipo de cuenta: la de ahorro a plazo con giro diferido exige avisar con al menos 30 días corridos, salvo retiros de hasta 30 UF que el banco puede permitir a personas naturales. Retiramos la mención a límites mensuales, que no pudimos respaldar."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27325.html",
+      "affected": "Personas que guardan su fondo de emergencia en una cuenta de ahorro.",
+      "prevention": "Distinguir el tipo de cuenta antes de afirmar cuándo se puede disponer del dinero, también en las guías relacionadas."
+    },
+    {
+      "id": "fondo-emergencia-giros-cuentarut",
+      "date": "2026-12-23",
+      "title": "Costo de los giros en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía decía que con la CuentaRUT se podía girar en cualquier momento sin costo adicional."
+      ],
+      "fixed": [
+        "Los giros en cajeros de BancoEstado no tienen costo; en cajeros de otros bancos cuestan $300."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que mantienen su fondo de emergencia en una CuentaRUT.",
+      "prevention": "Contrastar toda afirmación de gratuidad con el tarifario vigente, incluidas las guías relacionadas."
+    },
+    {
+      "id": "cuentarut-menores-migrantes",
+      "date": "2026-12-23",
+      "title": "CuentaRUT para migrantes",
+      "pages": [
+        {
+          "href": "/posts/finanzas-para-migrantes-chile/",
+          "label": "CuentaRUT para migrantes"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor.",
+        "Afirmaba, sin respaldo, que la tarjeta se entrega solo en territorio nacional."
+      ],
+      "fixed": [
+        "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa.",
+        "Retiramos esa afirmación."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "cuentarut-requisitos-glosario",
+      "date": "2026-12-23",
+      "title": "Cuenta RUT",
+      "pages": [
+        {
+          "href": "/glosario/cuenta-rut/",
+          "label": "Cuenta RUT"
+        },
+        {
+          "href": "/guias/bancos-fintech/",
+          "label": "Bancos y fintech"
+        }
+      ],
+      "wrong": [
+        "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
+        "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
+        "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
+        "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito.",
+        "Afirmaba que el saldo de una cuenta vista no genera rentabilidad."
+      ],
+      "fixed": [
+        "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
+        "Retiramos ambas menciones.",
+        "Retiramos ambas afirmaciones.",
+        "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques.",
+        "Precisamos que las cuentas vista normalmente no pagan intereses."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "ley-fintech-vigencia-y-registro",
+      "date": "2026-12-23",
+      "title": "Ley Fintech",
+      "pages": [
+        {
+          "href": "/leyes/ley-21521-fintech/",
+          "label": "Ley Fintech"
+        }
+      ],
+      "wrong": [
+        "La ficha confundía publicación y vigencia, generalizaba la inscripción y atribuía reglas a rangos incorrectos.",
+        "La ficha usaba un título que no es el oficial."
+      ],
+      "fixed": [
+        "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento.",
+        "Usamos el título publicado por la Biblioteca del Congreso Nacional."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "bancos-fintech-registro-y-autorizacion",
+      "date": "2026-12-23",
+      "title": "Cómo comprobar qué servicio financiero está autorizado",
+      "pages": [
+        {
+          "href": "/posts/bancos-y-fintech-chile/",
+          "label": "Bancos y fintech en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía generalizaba la inscripción en un registro de la CMF sin distinguir el servicio y la autorización exigible. Confundía las fechas de la Ley 21.521 y presentaba las finanzas abiertas como disponibles de forma general.",
+        "Generalizaba la ausencia de requisitos de renta a las cuentas vista. Al describir el ahorro con giro diferido, podía dar a entender que ninguna cuenta de ahorro ofrecía liquidez inmediata."
+      ],
+      "fixed": [
+        "La Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Hay que identificar la entidad y el servicio, consultar el registro aplicable y comprobar la autorización cuando corresponda. La CMF prevé la entrada en vigor de la normativa de finanzas abiertas en julio de 2027, seguida de una implementación gradual.",
+        "Separamos los requisitos de CuentaRUT de las condiciones de otros bancos y acotamos el aviso de retiro y la opción de giro inmediato al ahorro con giro diferido.",
+        "Precisamos que las transferencias electrónicas nacionales de CuentaRUT a otros bancos son gratuitas desde el 15 de abril de 2026. En cajeros de otros bancos el giro cuesta $300 y la consulta de saldo $100. Distinguimos reposición presencial y despacho y precisamos que la vía digital para menores requiere que el padre o la madre sea cliente y tenga la app activa.",
+        "Retiramos las instrucciones para abrir la CuentaRUT desde el extranjero: no pudimos respaldarlas en esta revisión."
+      ],
+      "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf).",
+      "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa."
+    },
+    {
       "id": "sueldo-imponible-apv-a-bonificacion-retiro",
       "date": "2026-12-12",
       "title": "Precisamos las condiciones y devolución de la bonificación APV A",
@@ -956,7 +1536,7 @@
         "La calculadora descontaba de los intereses una retención del 4% y el título, la descripción y otras páginas hablaban de un «impuesto del 4%» para cualquier persona."
       ],
       "fixed": [
-        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se declaran en el impuesto global complementario anual, con el tramo exento y, cuando corresponde, la exención de hasta 20 UTM. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos."
+        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se consideran para el Impuesto Global Complementario, con las excepciones del artículo 57. Consulta la aclaración del 23 de diciembre de 2026 sobre cuándo declararlos. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos."
       ],
       "affected": "Quienes compararon depósitos a plazo con la calculadora o con las guías de ahorro: el interés neto se mostraba menor que el real.",
       "sources": "SII, pregunta frecuente 001.140.2738 y Oficio N° 2047; Ley sobre Impuesto a la Renta, art. 59.",

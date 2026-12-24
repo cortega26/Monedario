@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "apv",
+    "inputs": {
+      "sueldo": 1500000,
+      "sueldo-imponible": 1350000,
+      "ahorro": 100000,
+      "aporte-directo-anual": 1000000
+    },
+    "values": [
+      [
+        "sueldo",
+        "1500000"
+      ],
+      [
+        "sueldo-imponible",
+        "1350000"
+      ],
+      [
+        "ahorro",
+        "100000"
+      ],
+      [
+        "aporte-directo-anual",
+        "1000000"
+      ],
+      [
+        "",
+        "indefinido"
+      ],
+      [
+        "",
+        "plazo-fijo"
+      ],
+      [
+        "",
+        "casa-particular"
+      ],
+      [
+        "",
+        "fonasa"
+      ],
+      [
+        "",
+        "isapre"
+      ],
+      [
+        "afp-tasa",
+        "Habitat"
+      ]
+    ],
+    "results": [
+      "Comparación de regímenes\n\nTu tasa marginal de impuesto: 4.0%\n\nImpuesto sin APV: $4.497/mes\n\nAporte mensual para agotar bono A: $242.673\n\nAporte directo anual adicional: $1.000.000\n\nImponible usado: $1.350.000\n\nNo imponible estimado: $150.000\n\nSugerencia orientativa: Tu beneficio estimado es mayor si concentras este aporte en Régimen A.\n\nSUGERENCIA ORIENTATIVA\n\nRégimen A — Bono del Estado\nAporte anual bonificable considerado\n$2.200.000\nImpuesto mensual\n$4.497\nBono Estado anual (15%)\n+ $330.000\nBeneficio mensual equivalente\n$27.500\nAporte anual para bono máximo\n$2.912.080\nRégimen B — Rebaja de impuesto\nAporte anual con beneficio considerado\n$2.200.000\nPromedio mensual equivalente\n$183.333\nDescuento por planilla con beneficio\n$1.200.000\nDepósito directo anual con beneficio\n$1.000.000\nBase imponible reducida (equiv. mensual)\n$911.922\nImpuesto con APV (equiv. mensual)\n$0\nAhorro impuesto mensual equivalente\n$4.497\nAhorro impuesto anual\n$53.965\n\nEl bono del Régimen A se acredita en tu cuenta APV al año siguiente (Operación Renta). En Régimen B, los descuentos por planilla tienen tope mensual de 50 UF (~$2.076.700) y los aportes con beneficio comparten además un tope anual conjunto de 600 UF (~$24.920.394). Si incluyes depósitos directos, esta tarjeta muestra equivalentes mensuales para aproximar un beneficio que normalmente se regulariza en Operación Renta.\n\nEstimación referencial\n\nDatos al 13 de diciembre de 2026 · dato de referencia · UF usada: $41.534 · topes: 50 UF/mes y 600 UF/año. No es una cotización ni una liquidación oficial.",
+      "Tu tasa marginal de impuesto: 4.0%\n\nImpuesto sin APV: $4.497/mes\n\nAporte mensual para agotar bono A: $242.673\n\nAporte directo anual adicional: $1.000.000\n\nImponible usado: $1.350.000\n\nNo imponible estimado: $150.000\n\nSugerencia orientativa: Tu beneficio estimado es mayor si concentras este aporte en Régimen A.\n\nSUGERENCIA ORIENTATIVA\n\nRégimen A — Bono del Estado\nAporte anual bonificable considerado\n$2.200.000\nImpuesto mensual\n$4.497\nBono Estado anual (15%)\n+ $330.000\nBeneficio mensual equivalente\n$27.500\nAporte anual para bono máximo\n$2.912.080\nRégimen B — Rebaja de impuesto\nAporte anual con beneficio considerado\n$2.200.000\nPromedio mensual equivalente\n$183.333\nDescuento por planilla con beneficio\n$1.200.000\nDepósito directo anual con beneficio\n$1.000.000\nBase imponible reducida (equiv. mensual)\n$911.922\nImpuesto con APV (equiv. mensual)\n$0\nAhorro impuesto mensual equivalente\n$4.497\nAhorro impuesto anual\n$53.965\n\nEl bono del Régimen A se acredita en tu cuenta APV al año siguiente (Operación Renta). En Régimen B, los descuentos por planilla tienen tope mensual de 50 UF (~$2.076.700) y los aportes con beneficio comparten además un tope anual conjunto de 600 UF (~$24.920.394). Si incluyes depósitos directos, esta tarjeta muestra equivalentes mensuales para aproximar un beneficio que normalmente se regulariza en Operación Renta."
+    ]
+  }
+]

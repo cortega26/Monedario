@@ -1,0 +1,74 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
+    "headline": "Qué es el IPC en Chile: cómo se calcula y por qué afecta tu bolsillo",
+    "description": "Explicación práctica del IPC chileno: cómo lo calcula el INE, para qué sirve, cómo impacta tu arriendo, sueldo y deudas, y cómo leerlo sin confundirte.",
+    "url": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
+    "image": "https://monedario.cl/images/editorial/que-es-el-ipc-chile-como-se-calcula/419de94f516cc93d183b61179323569a5ed98db1cef2bdabd6fae79a79950956.jpg",
+    "timeRequired": "PT6M",
+    "datePublished": "2026-03-03T23:30:00.000Z",
+    "dateModified": "2026-12-13T16:08:28.000Z",
+    "inLanguage": "es-CL",
+    "author": {
+      "@id": "https://monedario.cl/autor/",
+      "@type": "Organization",
+      "name": "Equipo Monedario",
+      "url": "https://monedario.cl/autor/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://monedario.cl/#organization",
+      "name": "Monedario",
+      "url": "https://monedario.cl",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monedario.cl/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/"
+    },
+    "citation": [
+      "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
+      "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
+    ],
+    "isBasedOn": [
+      "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
+      "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
+    ],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "#article"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://monedario.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "UF, inflación y costo de vida",
+        "item": "https://monedario.cl/guias/uf-costo-de-vida/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Que es el ipc chile como se calcula",
+        "item": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/"
+      }
+    ]
+  }
+]

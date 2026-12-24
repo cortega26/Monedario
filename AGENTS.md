@@ -44,7 +44,7 @@ Rules live in `docs/development/`. This file is the entry map, not the manual.
 - **Search:** Pagefind (`pnpm run build` generates `dist/pagefind/`). Static search index, no backend.
 - **Editorial gates are warn-only locally:** `check:editorial` fails CI (runs with `EDITORIAL_ENFORCE=1`) but only warns in `check:ci`. Same for `check:small-details` (`SMALL_DETAILS_ENFORCE=1`). Green local `check:ci` does not guarantee these pass in CI.
 - **OG images:** generated at build via `src/utils/generateOgImages.ts` (Satori + resvg-js). The `ogImage` property in `SITE` is extensionless to avoid Cloudflare Hotlink Protection blocks.
-- **Workers:** Cloudflare Workers (`workers/`) — `analytics-collector`, `economic-snapshot-refresh` — deploy independently via `pnpm run worker:*:deploy` (wrangler, per-worker `wrangler.toml`), not as part of the Astro build. Root `tsconfig.json` excludes `workers/**`, so typecheck workers via `pnpm run check:workers`.
+- **Workers:** Cloudflare Workers live in `workers/`, one directory per worker with its own `wrangler.toml`. Workers with a `pnpm run worker:*:deploy` script deploy independently through it (wrangler), not as part of the Astro build. Root `tsconfig.json` excludes `workers/**`, so typecheck workers via `pnpm run check:workers`.
 - **Deployment:** Cloudflare Pages (static build). No deploy workflow in repo CI; CI is gate-only.
 - **License:** AGPL-3.0 for code (`LICENSE.md`), CC BY-NC 4.0 for editorial content (`LICENSE-CONTENT.md`).
 - **Pre-commit:** husky + lint-staged runs `prettier --check` + `eslint` on staged files.
@@ -75,7 +75,7 @@ The `scripts/` and `tests/` directories contain Python tools managed with `uv` (
 Before editing or creating YMYL/editorial content, read the workflow:
 
 - `context/EDITORIAL_AI_PIPELINE.md` — full pipeline with role playbooks
-- `context/EDITORIAL_AI_PIPELINE.md` §9 — Blocked Pipeline Protocol (read this when `06-compliance.md` shows `BLOCKED`)
+- `context/EDITORIAL_AI_PIPELINE.md` §9 — before retrying a blocked stage 05 or 06, consolidate all findings, prepare missing evidence and check authorization. Never launch an audit to discover known missing inputs. Apply the functional ADR to in-scope revisions and batch only outstanding human decisions.
 - `docs/editorial/NORMA_YMYL.md` — YMYL quality standard
 
 ## Key Process — URL/Route/RSS Changes
@@ -99,7 +99,7 @@ Snapshots live in `docs/reports/` (baselines) and `output/validation/` (generate
 
 ## Closure Conditions
 
-A change is done only when: scope stayed bounded, Constitution + AGENTS checks pass, CI gates pass, change control record is complete, relevant tracking artifacts updated, and regression risk + rollback are documented. Otherwise: `HALT`.
+A change is done only when: scope stayed bounded, applicable Constitution §6 and AGENTS checks pass, CI gates pass, change control record is complete, relevant tracking artifacts updated, and regression risk + rollback are documented. Otherwise: `HALT`.
 
 ## Context Layer
 

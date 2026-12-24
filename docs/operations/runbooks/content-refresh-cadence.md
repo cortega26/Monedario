@@ -2,7 +2,13 @@
 
 **Version:** 1.0 — 2026-04-11  
 **Scope:** Todos los clusters del sitio (9 hubs activos)  
-**Relacionado:** `docs/development/BACKLOG_EDITORIAL.md`, `context/CURRENT_STATE.md`
+**Relacionado:** `docs/editorial/RISK_TIERS.md`, `src/config/editorial-timeliness-policy.json`
+
+> **Fuente de verdad de las cadencias:** `src/config/editorial-timeliness-policy.json`
+> (`reviewPolicy` por artículo), aplicada por `pnpm run check:editorial-timeliness`.
+> Este runbook describe los **triggers** event-driven (§2, preferidos según
+> `RISK_TIERS.md` §5) y una guía de qué verificar por cluster (§3). Si la tabla
+> del §3 difiere del JSON, manda el JSON.
 
 ---
 
@@ -60,7 +66,7 @@ Estos eventos obligan a revisar los artículos y calculadoras afectados **de inm
 
 ---
 
-## 3. Cadencia programada por cluster
+## 3. Qué verificar por cluster (guía; la cadencia exigida vive en el JSON)
 
 | Cluster | Revisión programada | Qué verificar | Fuente(s) principal(es) |
 |---|---|---|---|
@@ -86,7 +92,7 @@ Aplicar para cada revisión programada o trigger obligatorio:
 - [ ] Verificar que `validAsOf` (si existe en `articleLead`) no ha expirado (>90 días)
 - [ ] Verificar que los links a fuentes oficiales no están rotos (`pnpm run check:urls` o revisión manual)
 - [ ] Verificar que las calculadoras asociadas usan los datos actualizados (revisar constantes del cluster en `src/data/` o `src/config/`)
-- [ ] Si hubo cambio material en un artículo, registrar la revisión en `docs/development/BACKLOG_EDITORIAL.md` (tabla de revisiones) con fecha, slug y naturaleza del cambio
+- [ ] Si hubo cambio material en un artículo publicado, registrarlo en `src/data/correcciones.json` (`NORMA_YMYL.md` §5.4; lo valida `pnpm run check:correcciones`)
 - [ ] Si el cambio es significativo (fórmula, porcentaje, proceso regulatorio), hacer commit con mensaje tipo `chore(content): refresh [cluster] — [descripción corta]`
 
 ---

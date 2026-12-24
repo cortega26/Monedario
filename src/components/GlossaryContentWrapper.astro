@@ -152,7 +152,16 @@ function sanitizeGlossaryHtml(html: string): string {
 
 const rawHtml = await Astro.slots.render("default");
 const safeHtml = sanitizeGlossaryHtml(rawHtml);
-const processedHtml = injectGlossaryLinks(safeHtml);
+let processedHtml = injectGlossaryLinks(safeHtml);
+// Componentes propios con formulario: el saneador los elimina, así que se
+// insertan después, donde el artículo deja `<div data-island="nombre">`.
+if (Astro.slots.has("inversion-checklist")) {
+  const island = await Astro.slots.render("inversion-checklist");
+  processedHtml = processedHtml.replace(
+    '<div data-island="inversion-checklist"></div>',
+    () => island
+  );
+}
 ---
 
 <Fragment set:html={processedHtml} />

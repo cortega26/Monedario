@@ -1,6 +1,6 @@
 # Context Invariants Registry
 
-Last updated: 2026-04-25
+Last updated: 2026-12-13
 Status: Active
 
 ## 1. Introduction
@@ -27,6 +27,7 @@ Change proposal protocol:
 4. If architectural semantics change, create ADR in `docs/adr/`.
 
 Change log:
+- 2026-12-13: clarified isolation and evidence for `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` in new audits.
 - 2026-03-01: initial minimum viable registry for routing/URL/RSS/frontmatter guards.
 - 2026-03-01: added enforceable editorial invariants and gates (`check:editorial-structure`, `check:dialect`).
 - 2026-03-01: editorial hardening v2 (`NO_EMPTY_SECTIONS` raised to 8 real words, substantive H2 filtering, dialect exceptions).
@@ -62,7 +63,7 @@ Change log:
 | `INVARIANT.EDITORIAL.DIALECT_ES_CL` | Editorial dialect guard for Chilean Spanish | Active | `pnpm run check:dialect` |
 | `INVARIANT.EDITORIAL.CUT_OFF_DATE_REQUIRED` | YMYL content must display explicit cut-off date | Active | Manual review + `context/EDITORIAL_AI_PIPELINE.md` |
 | `INVARIANT.EDITORIAL.NO_UNSOURCED_NUMBERS` | Critical numbers require source traceability or explicit TODO marker before publish | Active | Manual review + MathAuditReport |
-| `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | Drafting cannot be audited/compliance-reviewed by the same agent role | Active | Manual review + publish packet role check |
+| `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES` | Drafting cannot be audited/compliance-reviewed by the same agent instance or session | Active | Manual review + publish packet role check |
 | `INVARIANT.EDITORIAL.MATH_AUDIT_REQUIRED_WHEN_CALC` | Calculation-heavy content requires math audit before publish | Active | Manual review + `requires_calculation` gate in publish packet |
 | `INVARIANT.EDITORIAL.COMPLIANCE_REVIEW_REQUIRED_WHEN_HIGH_RISK` | High regulatory sensitivity requires compliance report and human sign-off | Active | Manual review + `regulatory_sensitivity=alta` gate |
 | `INVARIANT.EDITORIAL.RISK_TIERS` | Published articles and calculators declare R1–R4; R4 requires primary-source provenance and cut-off date | Active | `pnpm run check:risk-tiers` |
@@ -75,7 +76,7 @@ Change log:
 | `INVARIANT.EDITORIAL.NO_MARKDOWN_H1` | Markdown body must not contain H1 headings | Active | `pnpm run check:editorial-structure` |
 | `INVARIANT.EDITORIAL.TITLE_SLUG_COHERENCE` | Title should overlap with significant slug terms | Active | `pnpm run check:editorial-structure` (warning) |
 | `INVARIANT.EDITORIAL.INTERNAL_LINKS_MIN` | Articles should include minimum internal linking | Active | `pnpm run check:editorial` (warning) |
-| `INVARIANT.EDITORIAL.CLUSTER_DECLARED` | Every article declares non-empty string `cluster` in frontmatter | Active (rollout) | `pnpm run check:editorial-structure` (warning-first) |
+| `INVARIANT.EDITORIAL.CLUSTER_DECLARED` | Every article declares non-empty string `cluster` in frontmatter | Active (blocking) | `pnpm run check:frontmatter` + content schema (`src/content.config.ts`); coverage reported by `check:editorial-structure` |
 | `INVARIANT.EDITORIAL.CLUSTER_VALID` | `cluster` belongs to registered cluster set | Active | `pnpm run check:editorial-structure` |
 | `INVARIANT.EDITORIAL.TOPIC_OWNER_UNIQUENESS` | A cluster/topic cannot have two publishable `owner` pages | Active | `pnpm run check:frontmatter` |
 | `INVARIANT.EDITORIAL.TOPIC_OWNERSHIP_METADATA_HARDENED_CLUSTERS` | Hardened clusters require ownership metadata | Active | `pnpm run check:frontmatter`, `pnpm run audit:topic-overlap` |
@@ -90,7 +91,7 @@ Change log:
 | `INVARIANT.EDITORIAL.HERO_IMAGE_PUBLISHED_REQUIRED` | Published article must have resolvable hero image and canonical public hero asset | Active | `node scripts/check-hero-images.mjs` |
 | `INVARIANT.EDITORIAL.HERO_IMAGE_TEXT_MATCH_REQUIRED` | Hero image selection must derive from article text and preserve situation-level match | Active | `node scripts/check-hero-prompts.mjs` + artifact review |
 | `INVARIANT.EDITORIAL.INLINE_IMAGE_AVIF_REQUIRED` | Inline article images must use AVIF unless explicitly justified | Active | `pnpm run check:images` |
-| `INVARIANT.URLCHECK.EXTERNAL_LINK_POLICY` | External links to official/trusted hosts must resolve live within the expected host family | Active (phase 1 non-blocking) | `pnpm run check:urls:external:ci` |
+| `INVARIANT.URLCHECK.EXTERNAL_LINK_POLICY` | External links to official/trusted hosts must resolve live within the expected host family | Active (phase 2: blocking for official/trusted hosts) | `pnpm run check:urls:external:ci` (`external-url-check-pr` job) |
 | `INVARIANT.SEO.INDEXABILITY.CONTRACT` | Path-based indexability is declared in one contract consumed by Layout, sitemap and utility pages | Active | `pnpm run build` (check-postbuild guards) + `pnpm run test` |
 | `INVARIANT.PRIVACY.NO_FINANCIAL_EGRESS` | Financial inputs/results never leave the browser (URL, requests, cookies, identifiers) | Active | `pnpm run test:privacy` |
 | `INVARIANT.RESILIENCE.CONTENT_WITHOUT_JS` | Essential content renders without JavaScript | Active | `pnpm run test:resilience` |
@@ -393,20 +394,18 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.CLUSTER_DECLARED`
 
-- Statement: Every article should declare frontmatter `cluster` as non-empty string scalar.
-- Canonical source: `scripts/check-editorial-structure.mjs`.
+- Statement: Every article must declare frontmatter `cluster` as non-empty string scalar.
+- Canonical source: `scripts/check-frontmatter.mjs` (blocking) and `src/content.config.ts` (`cluster: z.enum(CLUSTERS)`, fails the build); `scripts/check-editorial-structure.mjs` reports coverage.
 - Rationale:
   - Makes thematic architecture explicit in machine-readable metadata.
   - Prevents silent editorial drift outside declared topical clusters.
   - Enables deterministic cluster-level CI verification.
-- Enforcement: `pnpm run check:editorial-structure`.
+- Enforcement: `pnpm run check:frontmatter` (in `check:ci` and CI) and the content collection schema (`pnpm run build`). Regression tests: `tests/scripts/check-frontmatter.test.ts` (missing/empty `cluster`).
 - Detection:
-  - Current phase (warning-first rollout): `cluster_missing>0` is reported as warning and does not block by itself.
-  - Failure output includes: `missing required "cluster"` or `"cluster" must be a string scalar`.
-  - Summary includes: `cluster_missing=<N>`, `cluster_with_value=<N>`, `cluster_coverage_pct=<N>`.
+  - Blocking output: `Missing required field "cluster"` or `Field "cluster" must be a non-empty string`.
+  - `check:editorial-structure` keeps reporting `cluster_missing=<N>`, `cluster_with_value=<N>`, `cluster_coverage_pct=<N>` as a non-blocking warning.
 - Rollout / Sunset Policy:
-  - This invariant becomes blocking when `cluster_coverage_pct >= 95` for 2 consecutive PRs, or when repository coverage reaches `100%`.
-  - Coverage metric source is the `check:editorial-structure` summary counters.
+  - Completed: coverage reached 100% and the field is required by `check:frontmatter` and the schema. The former warning-first phase no longer applies.
 - Examples:
   - Compliant: frontmatter contains `cluster: ahorro-inversion`.
   - Violation: missing, blank, list/object, boolean/number `cluster`.
@@ -650,7 +649,7 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.NO_UNSOURCED_NUMBERS`
 
-- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`.
+- Statement: Every critical numeric claim must include source traceability; draft-phase unresolved numbers must be marked `TODO:SOURCE`. Common-practice guidance that meets `docs/editorial/NORMA_YMYL.md` §2.5 is not a critical numeric claim.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`, `CONTRACT.EDITORIAL.MATH_AUDIT_REPORT`.
 - Rationale:
   - Prevents unsupported numerical claims in YMYL content.
@@ -666,21 +665,21 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`
 
-- Statement: `DraftAgent` must not be the same agent instance as `MathAuditAgent` or `ComplianceAgent` for the same editorial run. When the DraftAgent and an audit role share the same model family, the auditor must operate in a fresh session with zero exposure to the draft context or conversation history.
+- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. For corrections to published content, one independent reviewer covers stages 05 and 06 (`docs/adr/ADR-20261223-revision-unica-correcciones.md`). Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`.
 - Rationale:
   - Reduces self-verification bias in sensitive YMYL content.
   - Enforces independent control points before publication.
   - Makes review accountability explicit and auditable.
-  - A fresh-session same-family auditor (e.g. Claude Code with no prior draft context) is genuinely independent because it cannot unconsciously confirm what it generated.
+  - Session isolation limits shared context. Independent calculations and source checks expose shared assumptions.
 - Enforcement: Manual review-enforced (role and session declaration in artifact bundle).
 - Detection:
   - `07-publish-packet.md` must include a role identity map declaring the tool and session for each stage, and an explicit statement that DraftAgent ≠ MathAuditAgent ≠ ComplianceAgent by agent instance.
-  - For same-family auditors, the fresh-session requirement must be documented (e.g. "new Claude Code terminal session, no prior draft context loaded").
-  - Any undeclared role collision blocks publication.
+  - Verify the evidence required by `context/EDITORIAL_AI_PIPELINE.md` §2, including explicit isolation, independent reimplementation where applicable and adversarial source verification for same-family auditors.
+  - Any instance collision or missing proof of independence blocks publication.
 - Examples:
-  - Compliant: `draft_agent=claude`, `math_audit_agent=chatgpt`, `compliance_agent=claude-code-fresh-session`.
-  - Compliant: `draft_agent=claude`, `compliance_agent=claude-code-fresh-session` (same family, but fresh session documented).
+  - Compliant: three isolated instances with §2 evidence, including a Claude Code compliance session documenting isolation from the Claude draft, its own calculation trace and primary-source challenges.
+  - Violation: a new session is declared but the same-family auditor only repeats the author's results.
   - Violation: `draft_agent=claude` and `compliance_agent=claude` in the same continuous session.
   - Violation: `draft_agent` and `math_audit_agent` produced in the same ChatGPT conversation thread.
 

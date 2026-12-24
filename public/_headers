@@ -47,6 +47,37 @@
   Cache-Control: public, max-age=300
   X-Robots-Tag: noindex
 
+# Agentic Resource Discovery (ARD) manifest (ADR-20261220). CORS is enabled
+# strictly on this public discovery catalog per the ARD specification while the
+# global rule retains `! Access-Control-Allow-Origin` for the rest of the site.
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
+
+# Agent Skills Discovery RFC v0.2.0 (ADR-20261220). Exact paths prevent
+# wildcard Content-Type overlap between the JSON index and SKILL.md artifacts.
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
+
+/.well-known/agent-skills/indicadores-economicos-chile/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
+
+# MCP Server Card (SEP-2127, ADR-20261221). Extensionless static file; CORS
+# and 1-hour public cache match the SEP-2127 discovery requirements.
+/mcp/server-card
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
 # The Ko-fi cup image is served locally by the support-page button.
 /apoyar/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://static.cloudflareinsights.com https://api.web3forms.com; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'

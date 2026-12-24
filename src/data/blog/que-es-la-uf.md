@@ -1,9 +1,9 @@
 ---
-title: "UF en simple: qué es, por qué sube todos los días y cómo te afecta"
+title: "UF en simple: qué es, cómo se reajusta y cómo te afecta"
 seoTitle: "Qué Es la UF: Guía Simple | Monedario"
 author: "Equipo Monedario"
 pubDate: 2026-02-24T12:00:00Z
-updatedDate: 2026-08-03T00:00:00Z
+updatedDate: 2026-12-13T16:09:56Z
 slug: que-es-la-uf
 featured: false
 lang: es-CL
@@ -18,7 +18,7 @@ category: general
 cluster: uf-costo-de-vida
 topicRole: owner
 canonicalTopic: uf-reajustes-costo-de-vida
-description: "Qué es la Unidad de Fomento (UF), cómo se calcula, por qué cambia cada día y cómo impacta tu arriendo, dividendo y deudas en Chile."
+description: "Qué es la Unidad de Fomento (UF), cómo se calcula, cómo varía y cómo impacta tu arriendo, dividendo y deudas en Chile."
 heroImage: /images/hero/que-es-la-uf.avif
 volatileData:
   - id: "economic.uf.value"
@@ -33,7 +33,7 @@ reviewPolicy:
     - registry:slugOverrides.que-es-la-uf
   computedAt: "2026-05-06"
 articleLead:
-  answer: "La UF es una unidad de cuenta reajustable según el IPC del mes anterior; su valor lo publica el Banco Central y cambia a diario. Se usa en créditos hipotecarios, arriendos y contratos para preservar el poder de compra: tu dividendo o arriendo en pesos sube cuando la UF sube."
+  answer: "La UF es una unidad de cuenta que el Banco Central reajusta a diario según el IPC. Si debes una cantidad fija de UF, su equivalente en pesos puede subir, bajar o mantenerse."
   nextStepHref: "/calculadoras/conversor-uf/"
   nextStepLabel: "Convierte UF a pesos"
   validAsOf: 2026-08-03
@@ -43,62 +43,58 @@ articleLead:
     - label: "Banco Central de Chile — Metodología UF"
       href: "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
   covers:
-    - "Qué es la UF y por qué cambia todos los días."
+    - "Qué es la UF y cómo se determina su valor diario."
     - "Cómo se calcula a partir del IPC."
     - "Dónde se usa: hipotecas, arriendos y contratos."
   limits:
     - "No proyecta el valor futuro de la UF."
-    - "El valor diario cambia; consulta siempre el publicado por el Banco Central."
+    - "La conversión depende de la fecha aplicable."
 ---
 
-Tu arriendo sube todos los años "por la UF" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
+**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
 
 ## Tabla de contenidos
 
 ## Qué es la UF
 
-La **Unidad de Fomento (UF)** es una unidad de medida del valor del dinero que se ajusta automáticamente con la inflación. No es un tipo de cambio, no es una moneda y no la emite ningún banco privado — la calcula y publica el **Banco Central de Chile** todos los días.
+La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.
 
-La idea detrás de la UF es simple: si precias algo en pesos y hay inflación, ese precio pierde valor real con el tiempo. Pero si lo precias en UF, el valor se mantiene constante en términos de poder adquisitivo, porque la UF sube exactamente lo mismo que sube el costo de vida.
+El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo.
 
-Por eso se usa en contratos de arriendo, créditos hipotecarios, deudas de largo plazo, multas y cualquier obligación donde ambas partes quieren protegerse de la inflación.
+> **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos.
 
 ---
 
 ## Cuánto vale la UF hoy
 
-El valor de la UF cambia todos los días. Para consultar el valor exacto del día de hoy, la fuente oficial es el Banco Central:
+Consulta el valor en pesos y su fecha en el [conversor de UF](/calculadoras/conversor-uf/). El resultado principal usa la fecha que muestra la herramienta. Elegir otra fecha permite comparar la UF histórica con la de referencia, pero no cambia la conversión principal. Para un pago pasado, multiplica la cantidad de UF por el valor histórico de la fecha pactada.
 
 → [si3.bcentral.cl/Indicadoressiete](https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx)
 
-También puedes encontrarlo en el sitio del SII, en cualquier banco y en la mayoría de las aplicaciones financieras. Todos usan el mismo valor — el que publica el Banco Central.
+El [SII también publica la serie diaria de 2026](https://www.sii.cl/valores_y_fechas/uf/uf2026.htm).
 
 ---
 
-## Por qué la UF sube (casi) todos los días
-
-Aquí está la parte que poca gente entiende bien.
+## Cómo se reajusta la UF
 
 La UF no sube de forma arbitraria. Sigue una regla fija, basada en el **IPC (Índice de Precios al Consumidor)** que mide el INE cada mes.
 
 El mecanismo funciona así:
 
-1. Cada mes, el INE mide cuánto subieron los precios en Chile (eso es el IPC mensual). Lo publica a más tardar el día 8 del mes siguiente.
-2. Con ese dato, el Banco Central calcula cuánto debe subir la UF cada día del período siguiente.
+1. El INE informa cuánto variaron los precios en promedio a más tardar el día 8 del mes siguiente.
+2. El Banco Central calcula un factor diario mediante la media geométrica. Si hay 30 días de reajuste y la variación fue 0,5%, el factor es la raíz de orden 30 de 1,005.
 3. Ese ajuste diario se aplica **desde el día 10 de un mes hasta el día 9 del mes siguiente**.
 4. El Banco Central publica esos valores en el Diario Oficial a más tardar el día 9.
 
-En términos simples: **la UF de este mes refleja la inflación del mes pasado**, repartida en pequeñas dosis diarias.
-
 ### El desfase que confunde a todos
 
-Si el IPC de enero fue 0,5%, la UF sube ese 0,5% distribuido entre el 10 de febrero y el 9 de marzo. No entre el 1 y el 31 de febrero.
+Si la variación del IPC de enero fuera de 0,5%, el reajuste se distribuiría entre el 10 de febrero y el 9 de marzo. Hasta el 9 de febrero se aplica la variación de diciembre.
 
-Esto tiene una consecuencia práctica importante: **cuando la inflación está bajando, la UF puede seguir subiendo por algunas semanas** porque todavía está absorbiendo la inflación del mes anterior. Y al revés: si hay un mes con deflación (precios que bajan), la UF puede bajar o quedarse casi estática.
+Una tasa de inflación más baja puede seguir siendo positiva. En ese caso, la UF aún puede subir.
 
 ### ¿Puede la UF bajar?
 
-Sí, aunque es raro. Si el IPC de un mes es negativo (deflación), la UF baja durante el período correspondiente. Ocurrió algunas veces en años recientes. No es lo normal, pero es posible.
+Sí. Una variación mensual negativa del IPC reduce la UF en el período correspondiente. Con una variación de cero, se mantiene.
 
 Fuente: [Banco Central de Chile — Metodología UF](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)
 
@@ -108,9 +104,9 @@ Fuente: [Banco Central de Chile — Metodología UF](https://si3.bcentral.cl/est
 
 ### Arriendo en UF
 
-Es el caso más común. Si tu arriendo es de **12 UF mensuales** y la UF vale $40.000, pagas $480.000. Si la UF sube a $41.000, pagas $492.000 — aunque el contrato diga exactamente lo mismo.
+Si tu arriendo es de **12 UF mensuales** y la UF vale $40.000, pagas $480.000. Si la UF sube a $41.000, pagas $492.000 — aunque el contrato diga exactamente lo mismo.
 
-Esto significa que si hay inflación, tu arriendo **sube automáticamente** sin que el arrendador tenga que hacer nada ni avisarte. Está incorporado al contrato desde el primer día.
+El ejemplo supone que el contrato convierte las 12 UF al valor de cada fecha indicada. Revisa la fecha de conversión y las condiciones de tu contrato.
 
 Por eso es importante saber el valor en UF de tu arriendo, no solo el valor en pesos del mes en que firmaste.
 
@@ -118,66 +114,53 @@ Si recién llegaste al país y estás arrendando por primera vez, revisa [cómo 
 
 **Ejemplo paso a paso:**
 
-Firmaste un contrato de arriendo en enero de 2023 a **12 UF** cuando la UF valía $35.000 → pagabas **$420.000/mes**.
+Supón un valor inicial **hipotético** de $35.000 por UF. El arriendo de 12 UF equivale a **$420.000**.
 
-La UF fue subiendo con la inflación. Al 3 de agosto de 2026, la UF vale **$40.844,79** (fuente: Banco Central) → pagas **$490.137/mes**. El contrato no cambió ni una coma. Solo cambió la UF.
+El [3 de agosto de 2026, según el SII](https://www.sii.cl/valores_y_fechas/uf/uf2026.htm), la UF valía **$40.844,79**. Con ese valor, 12 UF equivalían a **$490.137,48**.
 
 **¿Cómo se calcula el reajuste mes a mes?**
 
-Supón que el IPC de enero fue **0,5%**. Eso significa que la UF sube aproximadamente 0,5% desde el 10 de febrero al 9 de marzo. Si tu arriendo es 12 UF:
+Como ejercicio independiente, aplica una variación hipotética del 0,5% durante un período completo a esa base. Multiplica por 1,005 y redondea solo el resultado final a centavos. No es una proyección.
 
-| Situación                        | Valor UF   | Arriendo en pesos |
-| -------------------------------- | ---------- | ----------------- |
-| Antes del reajuste               | $40.844,79 | $490.137          |
-| Después del reajuste (+0,5%)     | $41.049    | $492.588          |
-| Diferencia mensual               |            | **+$2.451**       |
-| Impacto acumulado anual (aprox.) |            | **~+$29.400**     |
+| Situación      | Valor UF      | Arriendo en pesos |
+| -------------- | ------------- | ----------------- |
+| Base           | $40.844,79    | $490.137,48       |
+| Tras el ajuste | $41.049,01395 | $492.588,17       |
+| Diferencia     |               | **+$2.450,69**    |
 
-Este incremento es automático, sin que el arrendador haga nada. Está incorporado en la fórmula de la UF.
+El valor intermedio conserva cinco decimales para mostrar el cálculo. Para un pago real usa la UF publicada de la fecha aplicable.
 
 ### Crédito hipotecario en UF
 
-La mayoría de los créditos hipotecarios en Chile están pactados en UF. La cuota mensual se expresa en UF y se convierte a pesos el día del pago. Si hay inflación alta, la cuota en pesos sube aunque el banco no haya movido nada.
+Si tu dividendo se expresa en UF, multiplica las UF de la cuota por el valor que corresponda según tu contrato. Distingue ese efecto de cualquier cambio en la cantidad de UF que debes pagar.
 
-Esto es lo que ocurrió entre 2021 y 2023: las cuotas hipotecarias en pesos subieron significativamente no porque las tasas cambiaran, sino porque la inflación fue alta y la UF reflejó ese aumento.
+### Otras deudas en UF
 
-### Deudas y multas en UF
-
-Muchas deudas tributarias, multas y obligaciones legales se expresan o reajustan en UF. Dejar una deuda sin pagar en UF es más caro con el tiempo, porque el monto que debes en pesos crece con la inflación. Si necesitas priorizar pagos con datos concretos, parte por revisar tu [Informe de Deudas CMF](/posts/informe-deudas-cmf-vs-dicom/).
-
-### Sueldos y contratos laborales en UF
-
-Algunos contratos expresan el sueldo en UF para proteger el poder adquisitivo del trabajador. En períodos de alta inflación, esto protege el sueldo real. En períodos de baja inflación o deflación, puede resultar en ajustes mínimos.
+Confirma primero la unidad en que está expresada la deuda. Si necesitas priorizar pagos con datos concretos, parte por revisar tu [Informe de Deudas CMF](/posts/informe-deudas-cmf-vs-dicom/).
 
 ---
 
 ## Conversor rápido: UF a pesos y pesos a UF
 
-La fórmula es directa:
+En ambos ejemplos usamos la UF del 3 de agosto de 2026 publicada por el SII.
 
 **Pesos a UF:**
-Divide el monto en pesos por el valor actual de la UF.
-Ejemplo: $1.000.000 ÷ $40.844,79 = **24,48 UF**
+Divide el monto en pesos por el valor de la UF de referencia.
+Ejemplo: $1.000.000 ÷ $40.844,79 ≈ **24,48 UF**
 
 **UF a pesos:**
-Multiplica la cantidad en UF por el valor actual de la UF.
-Ejemplo: 15 UF × $40.844,79 = **$612.672**
-
-El valor de la UF que debes usar es el del **día en que se realiza la operación**, no el del día en que se pactó el contrato.
+Multiplica la cantidad en UF por el valor de referencia.
+Ejemplo: 15 UF × $40.844,79 = **$612.671,85**
 
 ---
 
 ## La UF y el IPC no son lo mismo
 
-Este es otro error frecuente.
+El IPC es un índice. Una variación del 0,5% indica cuánto cambió ese índice entre dos fechas.
 
-El **IPC** mide cuánto subieron los precios en un período específico — es un porcentaje mensual. Por ejemplo: "el IPC de enero fue 0,5%".
+La UF tiene un valor en pesos. Por el desfase del reajuste, comparar dos valores de la UF al cierre de meses consecutivos puede dar un porcentaje distinto de la variación mensual del IPC.
 
-La **UF** es una unidad de valor que acumula todos los IPC anteriores desde su creación. Refleja el efecto acumulado de la inflación desde 1967 en adelante.
-
-Cuando alguien dice "la UF subió 4% este año", está diciendo que la inflación acumulada del período anterior fue aproximadamente 4%. Son dos formas de medir lo mismo, pero en escalas de tiempo distintas.
-
-Si también quieres entender la UTM — la otra unidad que se reajusta por IPC pero para obligaciones con el Estado (multas, trámites, tramos de impuesto) — revisa [UTM en Chile: qué es y para qué sirve](/posts/utm-chile-que-es-como-funciona/). Si necesitas convertir montos en UTM, usa el [conversor UTM a pesos chilenos](/calculadoras/conversor-utm/).
+Si quieres entender la UTM, revisa [UTM en Chile: qué es y para qué sirve](/posts/utm-chile-que-es-como-funciona/). Si necesitas convertir montos en UTM, usa el [conversor UTM a pesos chilenos](/calculadoras/conversor-utm/).
 
 ---
 
@@ -193,7 +176,7 @@ El Banco Central de Chile, usando la metodología que establece su Compendio de 
 <details>
 <summary>¿Por qué el período es del 10 al 9 y no del 1 al 31?</summary>
 
-Porque el INE publica el IPC mensual a más tardar el día 8 del mes siguiente, y el Banco Central necesita ese dato para calcular y publicar los valores diarios a más tardar el día 9. Es un tema de tiempos de publicación, no de diseño arbitrario.
+Ese es el período establecido en el capítulo II.B.3 del Compendio de Normas Financieras, según la metodología del Banco Central. El cálculo usa el IPC del mes anterior al inicio de ese período.
 
 </details>
 
@@ -207,7 +190,7 @@ Sí. Hay un único valor de UF para todo el país en cada día. No hay UF region
 <details>
 <summary>¿Puedo pactar cualquier contrato en UF?</summary>
 
-No cualquiera. La ley establece que la UF se usa principalmente en operaciones de crédito de dinero con entidades financieras supervisadas. En arriendos y otros contratos privados, las partes pueden acordar libremente usar UF como referencia, pero no están obligadas a hacerlo.
+Para créditos de dinero en moneda nacional, el Banco Central describe sistemas autorizados para bancos y cooperativas y menciona también a otros colocadores, como cajas de compensación y aseguradoras. En operaciones de esa clase sin intervención de las entidades señaladas, su ficha indica que las partes pueden acordar libremente la forma de reajuste. Esta distinción se refiere a operaciones de crédito. Para un arriendo, revisa la cláusula de renta y la fecha de conversión pactada.
 
 </details>
 
@@ -222,11 +205,11 @@ En el sitio del Banco Central: [si3.bcentral.cl/Siete](https://si3.bcentral.cl/S
 
 ## Resumen: lo que debes recordar
 
-- La UF es una unidad que sigue la inflación. Si hay inflación, la UF sube.
+- El Banco Central calcula la UF con la variación mensual del IPC.
 - Se actualiza **diariamente**, del 10 de cada mes al 9 del siguiente.
-- Refleja el IPC del mes **anterior** — hay siempre un desfase de 4 a 6 semanas.
-- Si tienes arriendo o hipoteca en UF, lo que pagas en pesos **sube automáticamente** con la inflación, aunque el contrato no cambie.
-- Puede bajar si hay deflación, aunque es infrecuente.
+- El ajuste que empieza el 10 corresponde al IPC del mes anterior.
+- Para convertir una cuota en UF, usa el valor de la fecha aplicable.
+- La UF puede subir, bajar o mantenerse.
 - El valor oficial lo publica el Banco Central y es el mismo para todos.
 
 Si necesitas convertir montos al instante, usa el [conversor UF a pesos](/calculadoras/conversor-uf/). Si quieres entender primero cómo se traduce esa indexación en una cláusula de vivienda, revisa [reajuste de arriendo en Chile: UF, IPC y cálculo](/posts/reajuste-arriendo-uf-ipc-chile/). Y para aterrizarlo en números, prueba la [calculadora de reajuste de arriendo](/calculadoras/reajuste-arriendo/).

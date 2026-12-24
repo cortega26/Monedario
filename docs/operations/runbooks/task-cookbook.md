@@ -15,11 +15,11 @@ Pasos:
 3. Ejecutar `node scripts/hero-images/build-prompts.mjs` para regenerar `scripts/hero-images/prompts.json`.
 4. Generar manualmente la hero image desde el prompt y guardar `public/images/hero/{slug}.avif` con peso máximo de 80 KB.
 5. Marcar la entrada correspondiente en `scripts/hero-images/status.json` como `{ "state": "done" }`.
-6. Ejecutar `pnpm run check:frontmatter` y confirmar que pasa.
-7. Ejecutar `pnpm run check:hero-prompts` y confirmar que pasa.
-8. Ejecutar `pnpm run check:hero-images` y confirmar que pasa.
-9. Ejecutar `node scripts/scaffold-editorial-artifacts.mjs {slug}` para crear los artefactos editoriales requeridos.
-10. Ejecutar `pnpm run check:editorial-artifacts` y confirmar que pasa antes de merge.
+6. Registrar el nivel de riesgo (R1–R4) del artículo en `src/config/editorial-risk-registry.json` (`docs/editorial/RISK_TIERS.md`); sin nivel, `check:risk-tiers` falla en CI.
+7. Declarar `canonicalTopic`/`topicRole` y, si corresponde, registrar el topic en `CANONICAL_TOPIC_REGISTRY` (`src/config/editorial-topic-policy.mjs`); lo verifican `check:frontmatter` y `check:article-registration`.
+8. Ejecutar `pnpm run scaffold:editorial-artifacts --slug {slug}` para crear los artefactos editoriales requeridos.
+9. Ejecutar `pnpm run check:frontmatter`, `pnpm run check:hero-prompts`, `pnpm run check:hero-images` (con el artículo ya en `draft: false`; `check:hero-images` omite borradores), `pnpm run check:risk-tiers` y `pnpm run check:editorial-artifacts`.
+10. Antes del merge, ejecutar `pnpm run check:ci` (espejo local del CI).
 
 Checklist mínimo de salida:
 
@@ -27,6 +27,7 @@ Checklist mínimo de salida:
 - Hero prompt semánticamente consistente.
 - Hero image publicada y registrada.
 - Artefactos editoriales creados.
+- Nivel de riesgo y topic registrados.
 - Gates editoriales en verde.
 
 ## Cómo agregar o modificar una calculadora
@@ -43,6 +44,7 @@ Pasos:
 4. Ejecutar `pnpm run test` y confirmar que pasa.
 5. Ejecutar `pnpm run check:boundaries` y confirmar que pasa.
 6. Ejecutar `pnpm run lint` y confirmar que pasa.
+7. Si la calculadora es nueva: registrar su nivel de riesgo en `src/config/editorial-risk-registry.json`, su entrada en `src/config/calculatorPortfolio.ts` y su `calculator_id` en `docs/operations/CALCULATOR-REGISTRY.md`; luego `pnpm run check:ci`.
 
 Checklist mínimo de salida:
 - Cambio de dominio cubierto por tests.
@@ -73,12 +75,12 @@ Checklist mínimo de salida:
 ## Suite pre-merge completa
 
 ```sh
-pnpm run lint
-pnpm run check:boundaries
-pnpm run format:check
-pnpm run test
-pnpm run check
+pnpm run check:ci   # espejo local del CI: lint, formato, tests con cobertura y gates
+pnpm run build      # gates post-build (rss, urls, freeze de URLs indexables, editorial-guard)
+pnpm run check:rss  # requiere el build anterior
 ```
+
+`pnpm run check` agrega `check:links` (con red). Ojo: `check` y `build` ejecutan `check:images`, que convierte y **borra** los PNG de `public/images/hero/`.
 
 ## Notas de uso
 

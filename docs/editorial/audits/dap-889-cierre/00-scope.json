@@ -1,0 +1,51 @@
+{
+  "auditId": "dap-889-cierre-c8-17",
+  "environment": {
+    "chromium": "Version 1.65.1",
+    "node": "v22.24.0",
+    "pnpm": "11.7.0",
+    "previewPortUsed": 4339,
+    "python": "3.13"
+  },
+  "humanSignoff": null,
+  "priorMathAudit": {
+    "base": "bed43e30c566019d974b3da7d33759908d516d27",
+    "commit": "4ea3c0d272b9a69ee3fb88e84cb3695fd36eb3bd",
+    "counts": { "total": 98, "VERIFIED": 96, "ERROR": 2, "TODO_SOURCE": 0 },
+    "errorClaimIds": ["17", "C8"],
+    "verdict": "FAIL",
+    "zipSha256": "4445da116a4654ea9eb7d589b8d9671b7cf263ab8d522aa26c888858da6b36b8"
+  },
+  "remediationCommit": "1a2d6bf43ad076b990c0d11eceed1d7344ac8028",
+  "scope": {
+    "filesChangedVsBase": [
+      "src/data/correcciones.json",
+      "tests/static-analysis/dap-no-retention-surfaces.test.ts"
+    ],
+    "preservedByteIdentical": [
+      "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
+      "src/data/blog/fondo-emergencia-chile.md",
+      "src/pages/calculadoras/deposito-a-plazo.astro",
+      "src/application/use-cases/CalculateTermDeposit.ts",
+      "src/utils/calculatorScenarios.ts",
+      "context/page-lastmod-index.json"
+    ],
+    "outOfScope": [
+      "artículo DAP",
+      "guía de fondo de emergencia ya corregida",
+      "motor e ingeniería de persistencia",
+      "fechas, gobernanza y dictámenes históricos"
+    ],
+    "claimsMatrix": "docs/editorial/audits/dap-889-cierre/impact.json",
+    "evidence": [
+      "evidence/red-guard-before-fix.log",
+      "evidence/green-guard-after-fix.log",
+      "evidence/oracle-art57.txt",
+      "evidence/surfaces.json",
+      "evidence/pertinent-tests.log",
+      "evidence/playwright-dap.log",
+      "evidence/postbuild-gates.txt"
+    ]
+  },
+  "status": "Draft. Pendiente de reauditoría independiente sobre el nuevo SHA."
+}

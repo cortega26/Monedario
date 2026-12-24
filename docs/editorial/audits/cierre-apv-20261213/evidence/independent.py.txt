@@ -1,0 +1,70 @@
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP
+getcontext().prec = 40
+UTM, UF, P4 = D(72802), D("41533.99"), D("0.0001")  # motor.txt: UTM=5.096.140/70; UF implícita=24.920.394/600
+Q = lambda x: D(x).quantize(D(1), ROUND_HALF_UP)
+F = lambda x: "n/d (>90 UTM sin ancla)" if x is None else format(D(x).quantize(P4), "f")
+bad = [0]
+def ck(tag, mine, eng=None):
+    ok = "info" if eng is None else ("OK" if mine is not None and abs(D(mine) - D(eng)) < D("1e-9") else "DIV")
+    bad[0] += ok == "DIV"
+    print(tag, "| propio:", F(mine), "| esperado/motor:", eng, "|", ok)
+T = [(D(0), D("13.5"), D(0)), (D("13.5"), D(30), D("0.04")), (D(30), D(50), D("0.08")),
+     (D(50), D(70), D("0.135")), (D(70), D(90), D("0.23"))]  # art. 43, tabla SII 2026 (UTM mensuales)
+def tax(b):
+    u = D(b) / UTM
+    return None if u > 90 else sum((min(u, hi) - lo) * r for lo, hi, r in T if u > lo) * UTM
+def mr(b):
+    u = D(b) / UTM
+    return next((r for lo, hi, r in T if lo <= u < hi), None)
+liq = lambda i, a: D(i) * (1 - D(a) - D("0.07") - D("0.006"))
+print("== Motor: imponible 1.350.000, Habitat 11,27%, Fonasa 7%, cesantía 0,6%")
+L = liq(1350000, "0.1127"); t0 = tax(L); ap = 12 * D(100000) + 1000000
+el = min(ap, 10 * D("0.10") * 1350000 * 12)  # supuesto: cotización art. 17 = 10% del imponible
+bn = min(D("0.15") * el, 6 * UTM); Lb = L - ap / 12
+for t, m, e in (("70 UTM", 70 * UTM, 5096140), ("6 UTM", 6 * UTM, 436812), ("40 UTM", 40 * UTM, 2912080),
+        ("40 UTM/12", 40 * UTM / 12, 242673), ("50 UF", 50 * UF, 2076700), ("600 UF", 600 * UF, 24920394),
+        ("base líquida", L, 1095255), ("impuesto sin APV", t0, 4497), ("A aporte elegible", el, 2200000),
+        ("A bono anual", bn, 330000), ("A bono mensual", bn / 12, 27500), ("B equiv. mensual", ap / 12, 183333),
+        ("B base reducida", Lb, 911922), ("B impuesto con APV", tax(Lb), 0),
+        ("B ahorro mensual", t0 - tax(Lb), 4497), ("B ahorro anual", 12 * (t0 - tax(Lb)), 53965)):
+    ck(t, Q(m), e)
+ck("tasa marginal % (motor 4.0)", mr(L) * 100, 4)
+Lp = L - 100000; ta = lambda a: 12 * tax(a / 12)  # reliquidación anual: la tabla escala x12
+ck("B anual: planilla mensual + directo anual", Q(12 * (t0 - tax(Lp)) + ta(12 * Lp) - ta(12 * Lp - 1000000)), 53965)
+L2 = liq(1500000, "0.1144")
+ck("ejemplo tool B anual", Q(12 * (tax(L2) - tax(L2 - 100000))), 48000)
+ck("ejemplo tool A anual", Q(min(D("0.15") * 1200000, 6 * UTM)), 180000)
+ck("ejemplo paso a paso A mensual", D(50000) * 12 * D("0.15") / 12, 7500)
+print("== Bordes art. 43 (UTM)")
+for u, e in ((D("13.5"), 0), (30, "0.66"), (50, "2.26"), (70, "4.96"), (90, "9.56")):
+    ck("impuesto a %s UTM" % u, tax(u * UTM) / UTM, e)
+ck("marginal en 13,5 UTM", mr(D("13.5") * UTM), "0.04"); ck("marginal en 70 UTM", mr(70 * UTM), "0.135")
+ck("marginal en 70 UTM + $1", mr(70 * UTM + 1), "0.23"); ck("marginal en 90 UTM", mr(90 * UTM))
+ck("impuesto a 91 UTM", tax(91 * UTM)); ck("rebaja 75->65 UTM cruza 70", (tax(75 * UTM) - tax(65 * UTM)) / UTM, "1.825")
+print("== Bono A (UTM): 15% x min(aporte, 10 x cotizaciones), tope 6")
+bo = lambda a, c: min(D("0.15") * min(D(a), 10 * D(c)), 6)
+for a, c, e in ((40, 100, 6), (40, 3, "4.5"), (40, 0, 0), (100, 100, 6), (40, 4, 6), (39, 100, "5.85"), (100, 3, "4.5"), (20, 1, "1.5")):
+    ck("aporte %s cotiz %s" % (a, c), bo(a, c), e)
+ck("imponible mensual mínimo para que 10x no limite 40 UTM", Q(40 * UTM / 12))
+ck("imponible mensual implícito en 3 UTM de cotizaciones anuales", Q(3 * UTM / (D("0.10") * 12)))
+print("== Cupo directo = 600 UF - planilla")
+up = [D(39500) + (UF - 39500) * m / 12 for m in range(1, 13)]
+for nom, ufs in (("UF creciente", up), ("UF decreciente", up[::-1])):
+    pes = [50 * u for u in ufs]
+    ck(nom + " cupo homogéneo en UF", 600 - sum(p / u for p, u in zip(pes, ufs)), 0)
+    ck(nom + " cupo restando pesos a UF 31-dic", 600 - sum(pes) / ufs[-1])
+ck("cupo con 480 UF por planilla", 600 - 480, 120)
+ck("12 x 50 UF - 600 UF", 12 * 50 * UF - 600 * UF, 0); ck("deducible planilla con 2.500.000", Q(min(D(2500000), 50 * UF)), 2076700)
+print("== Retiros")
+rb = lambda d, r, p=False: (D(d) / D(r) if p else D(d) / D(r) * D("1.1") + D("0.03")) * 100
+ck("B retiro tasa 10% -> 14%", rb(100000, 1000000), 14); ck("B tasa 0 -> 3%", rb(0, 1000000), 3)
+ck("B tasa 30% -> 36%", rb(300000, 1000000), 36); ck("B pensionado 10%", rb(100000, 1000000, True), 10)
+ck("tasa incremental con tasa final = retención 15%", (D("0.15") - D("0.03")) / D("1.1") * 100)
+for s, e in ((100000, 100000), (500000, 150000), (0, 0)):
+    ck("A restitución retiro 1.000.000 saldo %s" % s, min(D("0.15") * 1000000, s), e)
+print("== Umbral 23% y estrategia mixta (UTM/año)")
+ck("imponible (UTM) para líquida = 70 UTM, sin topes", 70 / (1 - D("0.1887")))
+val = lambda b, x, a: min(D("0.15") * a, 6) + 12 * (tax(b * UTM) - tax(b * UTM - D(x - a) / 12 * UTM)) / UTM
+for x in (100, 240):
+    print("base 80 UTM/mes, aporte", x, "| solo A", F(min(D("0.15") * x, 6)), "| solo B", F(val(80, x, 0)), "| A40+B", F(val(80, x, 40)))
+print("Divergencias vs motor/fuentes:", bad[0])

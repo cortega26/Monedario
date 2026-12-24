@@ -1,0 +1,430 @@
+{
+  "auditId": "cierre-arr-20261213",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "f2ba3361af5fa6a64214c3ef34a056f467eeab6c",
+    "files": {
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/01-brief.yaml": "ae7c64a55fc03e98aa5ed45dcea9d4bd35fb53b993c3b134ddf627bfbedad84e",
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/02-dossier.md": "d461cc012d4df4c6ada42968f2121f74f04b04295392d1f4175e087b763a285c",
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/03-outline.md": "6cd77672b945dcb7211eec08a57832e9710050cade718cfd71728dc847bbe4d2",
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/04-draft.md": "298ec726cb9ce77ee1810a7d44e3a5da8a15d110e382ecdf1f3e8ce5a853be74",
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/07-publish-packet.md": "e3cb6e6a85c902e4bad51eb6854cb63649d442bd8b972b07a2186f4c3fa1612b",
+      "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre/sources.yaml": "64bd6236646f625335d207dd1130a37ad3ceb39b8a3d62b579109329f4915932",
+      "dist/calculadoras/reajuste-arriendo/index.html": "cb0d039e58df1c693512539d85e428f7b024561f68c26126bc10a3ecef98f666",
+      "dist/llms-full.txt": "5691d67b70a60efedd1bca373fe6b7ba0e971edcf93866ebb6a6b9c90103f522",
+      "dist/llms.txt": "3087fd2c219c01e75950f7bdfc8c94849a7e5078d4f14b08930f56f484d4c441",
+      "dist/posts/reajuste-arriendo-uf-ipc-chile/index.html": "3289d36a3f602f244f283ce4f61644000daac656e0ecc205156060f8a96280e9",
+      "dist/rss.xml": "a261a1f0d099ab9247916dae9e252902730536afdf287f8c15f282602bc1a6c1",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/axe.txt": "d3ca28535c287c02db42be8344a78e458d50e285a1c0e34cf2e24e385ec0c88f",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/calc.py.txt": "ef24c569681ed0397365abb8f28bf09e29642ffcdd07e89400c0933dd338549b",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/calc.txt": "5dfa28688ed6feab8e0eb643066041bc38f253a6892e2aea6014385ed4dfd927",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/corrections.txt": "a096b37ab832b4917d1a76e19a1963d2ad53e47903e949cdf08314633ebe2ac3",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/html.txt": "1b99f492a2d9671d76eee62a88789e7f05c4d00503b3254250098fcd3d1ac6e5",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/llms.txt": "3fed5eea356a0902376a943fa1ab80f728121fb310cfac6ab49d9773d39484c8",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/motor.txt": "ce12e466bf91cdc6e4d3fc6548ae139ae751f7795c463501bd6c40ec5466315e",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/schema.txt": "5d61f7eba592ee90673c4742f44833126ab144b7a3151d184cf1723363f2b082",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/tool.txt": "ff934fcf1a7c4972641907977a7485cfbbd6b84f9155d98a800af80c1570b10c",
+      "src/data/blog/reajuste-arriendo-uf-ipc-chile.md": "298ec726cb9ce77ee1810a7d44e3a5da8a15d110e382ecdf1f3e8ce5a853be74",
+      "src/data/correcciones.json": "a3e5515f0d51ae0cfa75959a199485b0357cf44c3a6791c9217f43b94c464962",
+      "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
+      "src/pages/calculadoras/reajuste-arriendo.astro": "031abf7fd8859c4267dc10ed9aa437f1ab40bf46c184f42e0bcf19bcfb3a3cbc",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/independent.py.txt": "4c1d2001726bdd71c332b6cd588f9afa961ac39c5b1ed3883f90dcf3415309ef",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/independent.txt": "eddcb1ffd51880fd30842193641f956f95f680f6a5f7911ea80ea74df4f7cfc6",
+      "docs/editorial/audits/cierre-arr-20261213/evidence/runtime-independent.txt": "b3d7178161f69333edc9d7f8d921dd2054a04765f9fafa1e4c9452c52e61eb98"
+    },
+    "vectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "slug": "reajuste-arriendo-uf-ipc-chile",
+    "packet": "artifacts/editorial/reajuste-arriendo-uf-ipc-chile/20261213-0917-cierre"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "node": "v22.24.0",
+    "pnpm": "11.7.0"
+  },
+  "status": "blocked-until-audited",
+  "auditor": {
+    "role": "MathAuditAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "50ea78b1-6c67-4795-8626-f4d756c296eb",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "python3 -I evidence/independent.py.txt"
+    ],
+    "edgeCases": [
+      "Véase 03-report.md y evidencia del artículo"
+    ]
+  },
+  "humanSignoff": null,
+  "verdict": "FAIL",
+  "claims": [
+    {
+      "id": "1",
+      "claim": "Ámbito urbano: Ley 18.101 art. 1, «ubicados dentro del radio urbano respectivo»",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": "ubicados dentro del radio urbano respectivo",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 1 y extractos BCN; sin captura del texto primario en evidence/",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "2",
+      "claim": "El uso comercial no excluye por sí solo (art. 2 como lista de exclusiones)",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 2; html.txt FAQ locales comerciales",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "3",
+      "claim": "Estacionamiento de vehículos como excepción (art. 2 N.º 5)",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 3; el extracto solo dice «Art. 2, exclusiones»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "4",
+      "claim": "Mora: reajuste por variación de la UF entre exigibilidad y pago, en todo arriendo, regido o no por la ley",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": "regido o no por esta ley",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 4; independent.txt sección Art. 21",
+      "independentValue": "Ilustración: reajuste 24000 sobre deuda 480000 con UF 38500 a 40425",
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "5",
+      "claim": "Reajuste ordinario según lo pactado (CC 1545), inferencia acotada a renta fija vigente",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+        "quote": "Todo contrato legalmente celebrado es una ley para los contratantes",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 5; html.txt recuadro Resumen orientativo",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "6",
+      "claim": "Seguir ocupando el inmueble no basta por sí solo para acreditar la renovación (CC 1956)",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 6; el extracto dice «mera tolerancia insuficiente»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "7",
+      "claim": "La UF puede subir, bajar o mantenerse (promedio geométrico del IPC del mes previo, del día 10 al 9)",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "La Unidad de Fomento (UF) es un índice de reajustabilidad",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "independent.txt sección UF geométrica diaria; 02-dossier.md fila 7",
+      "independentValue": "Factor diario 1.000166265204 con IPC 0,5 %, 1.000000000000 con 0 % y 0.999899854714 con -0,3 %; cierra a (1+IPC) en 30 días: True",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "8",
+      "claim": "Ejemplo hipotético: UF de 38.500 a 40.425, 5 % mayor, sin serie real",
+      "source": null,
+      "evidenceRef": "independent.txt V8 y motor var UF %; html.txt marca «Ejemplo hipotético» y «variación supuesta»",
+      "independentValue": "38500 × 1,05 = 40425,00; variación 5,00 %",
+      "engineValue": "Variación UF del período 5.00%",
+      "status": "OK"
+    },
+    {
+      "id": "9",
+      "claim": "12 × 38.500 = 462.000",
+      "source": null,
+      "evidenceRef": "independent.txt V9; motor.txt resultado UF; calc.txt línea 1",
+      "independentValue": "462000",
+      "engineValue": "$462.000",
+      "status": "OK"
+    },
+    {
+      "id": "10",
+      "claim": "12 × 40.425 = 485.100",
+      "source": null,
+      "evidenceRef": "independent.txt V10; motor.txt",
+      "independentValue": "485100",
+      "engineValue": "$485.100",
+      "status": "OK"
+    },
+    {
+      "id": "11",
+      "claim": "Diferencia de 23.100",
+      "source": null,
+      "evidenceRef": "independent.txt V11; motor.txt",
+      "independentValue": "23100",
+      "engineValue": "+ $23.100",
+      "status": "OK"
+    },
+    {
+      "id": "12",
+      "claim": "480.000 × 5,8 % = 27.840",
+      "source": null,
+      "evidenceRef": "independent.txt V12; motor.txt resultado IPC",
+      "independentValue": "27840",
+      "engineValue": "+ $27.840",
+      "status": "OK"
+    },
+    {
+      "id": "13",
+      "claim": "Nuevo arriendo 507.840",
+      "source": null,
+      "evidenceRef": "independent.txt V13; motor.txt",
+      "independentValue": "507840",
+      "engineValue": "$507.840",
+      "status": "OK"
+    },
+    {
+      "id": "14",
+      "claim": "Intereses, si proceden, sobre la suma original más el reajuste (art. 21 inciso 2)",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": "la suma primitivamente adeudada, más el reajuste",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 14; independent.txt base intereses; calc.txt última línea",
+      "independentValue": "Base 504000 (480000 + 24000), con otros insumos que el redactor",
+      "engineValue": "No aplica: la calculadora no liquida mora. calc.txt del redactor: 102500 con deuda 100000 y UF 40000 a 41000, no recalculado con esos insumos",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "15",
+      "claim": "Renovación tácita en predios urbanos: máximo tres meses",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+        "quote": "tres meses en los predios urbanos",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 15; html.txt sección sin cláusula de reajuste",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "16",
+      "claim": "La renovación tácita mantiene las condiciones originales y puede repetirse",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=172986",
+        "quote": "tres meses en los predios urbanos",
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 16",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "17",
+      "claim": "Alcance de los ejemplos: vivienda urbana ordinaria",
+      "source": {
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=29526",
+        "quote": null,
+        "retrievedAt": "2026-12-13"
+      },
+      "evidenceRef": "02-dossier.md fila 17; recuadro Resumen orientativo en html.txt",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "18",
+      "claim": "El IPC del año anterior y el de los últimos 12 meses pueden diferir",
+      "source": null,
+      "evidenceRef": "independent.txt sección M-D2; calc.txt líneas 2 a 5 del redactor",
+      "independentValue": "Año anterior ene-dic 5,4286 % frente a últimos 12 meses jul-jun 5,5320 %; renta 480000 → 506057 frente a 506553; la permutación no cambia el compuesto",
+      "engineValue": "No aplica: el motor no calcula ventanas. calc.txt del redactor: 5,8 % frente a 4 %, sin recalcular por separado",
+      "status": "OK"
+    },
+    {
+      "id": "19",
+      "claim": "Aumento anual equivalente de 334.080 y factor ×1,0580 con 12 mensualidades",
+      "source": null,
+      "evidenceRef": "independent.txt aumento anual y factor; motor.txt; calc.txt",
+      "independentValue": "334080; 1.0580",
+      "engineValue": "+ $334.080; ×1.0580",
+      "status": "OK"
+    },
+    {
+      "id": "X1",
+      "claim": "Edad de la vigencia: 132 días desde 2026-08-03, 102 sobre el máximo de 30",
+      "source": null,
+      "evidenceRef": "independent.txt sección Vigencia; 04-draft.md validAsOf y maxDays; html.txt «Información vigente al 2026-08-03»",
+      "independentValue": "132 días; exceso 102",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "X2",
+      "claim": "Ejemplo de la herramienta: 400.000 × 1,035 = 414.000; alza de 14.000",
+      "source": null,
+      "evidenceRef": "independent.txt tool; tool.txt",
+      "independentValue": "414000; 14000",
+      "engineValue": "$414.000; $14.000",
+      "status": "OK"
+    },
+    {
+      "id": "X3",
+      "claim": "La herramienta muestra «Datos al 13 de diciembre de 2026» para UF e IPC de referencia",
+      "source": null,
+      "evidenceRef": "tool.txt; el snapshot económico está en 00-scope.json pero no en evidence/; tool.txt marca además «Verificado: 2026-03»",
+      "independentValue": null,
+      "engineValue": "Datos al 13 de diciembre de 2026",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X4",
+      "claim": "Comportamiento del motor en bordes: UF a la baja, IPC negativo y redondeo de .5",
+      "source": null,
+      "evidenceRef": "independent.txt bordes; motor.txt solo contiene dos vectores favorables",
+      "independentValue": "UF 37000: dif -18000 pesos y -3,90 %; IPC -0,3 %: 478560; redondeo de 485104,5: half-up 485105, half-even 485104",
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X5",
+      "claim": "Fecha de modificación coherente en frontmatter, JSON-LD y llms",
+      "source": null,
+      "evidenceRef": "04-draft.md updatedDate; schema.txt dateModified; llms.txt Actualizado",
+      "independentValue": null,
+      "engineValue": "2026-12-13",
+      "status": "OK"
+    },
+    {
+      "id": "X6",
+      "claim": "rss.xml y el índice llms.txt reflejan el artículo",
+      "source": null,
+      "evidenceRef": "00-scope.json los lista; preflight.md menciona check:rss; no hay salida cruda en evidence/",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "X7",
+      "claim": "La herramienta afirma que en contrato UF la equivalencia en pesos «sube con la inflación automáticamente cada mes»",
+      "source": {
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+        "quote": "La Unidad de Fomento (UF) es un índice de reajustabilidad",
+        "retrievedAt": "2026-12-12"
+      },
+      "evidenceRef": "tool.txt; independent.txt UF geométrica diaria; corrections.txt entrada 20261212",
+      "independentValue": "Con IPC -0,3 % el factor diario es 0.999899854714, por lo que la UF baja",
+      "engineValue": "tool.txt: «su equivalencia en pesos sube con la inflación automáticamente cada mes»",
+      "status": "DIVERGENT"
+    }
+  ],
+  "defects": [
+    {
+      "id": "MA-D1",
+      "severity": "alta",
+      "surface": "product",
+      "description": "La calculadora (dist/calculadoras/reajuste-arriendo, evidence/tool.txt y motor.txt) reintroduce errores que corrections.txt registra como corregidos el 2026-12-12 y contradice el artículo. Dice que en contrato UF la equivalencia en pesos «sube con la inflación automáticamente cada mes», frente a «puede subir, bajar o mantenerse» (claim X7). El resultado del motor en modo IPC dice «Solo puede hacerse en la fecha de renovación anual», frente a «periodicidad pactada». Fija la UF «del día de pago» (el artículo dice fecha pactada), dice que el propietario «solo puede subir el arriendo al renovar o renegociar» y presenta inferencias jurídicas sin rótulo orientativo. Falla el barrido de las seis superficies (§5) y la coherencia (MUST 8).",
+      "status": "open"
+    },
+    {
+      "id": "C-ARR-D4",
+      "severity": "alta",
+      "surface": "product",
+      "description": "El artículo y la entrada llms mantienen «Información vigente al 2026-08-03» y articleLead.validAsOf 2026-08-03. Son 132 días de antigüedad (102 sobre el máximo de 30). computedAt es 2026-05-06. El texto editado el 2026-12-13 no puede quedar cubierto por una vigencia de agosto. El dossier admite que la vigencia sigue pendiente. Incumple el MUST 3 y la política de revisión (claim X1).",
+      "status": "open"
+    },
+    {
+      "id": "C-ARR-D5",
+      "severity": "media",
+      "surface": "product",
+      "description": "La FAQ de disputas difiere el tribunal y el procedimiento sin TODO:SOURCE en 04-draft.md, que es idéntico al blog (§2.4). Son datos públicos en BCN. La calculadora nombra al «Juzgado de Letras con competencia en arrendamiento» sin fuente, lo que contradice la FAQ del artículo. articleLead.answer sigue abriendo con «revisa la cláusula» (meta-proceso); no aparece en html.txt, así que se desconoce si se renderiza.",
+      "status": "open"
+    },
+    {
+      "id": "C-ARR-D1",
+      "severity": "media",
+      "surface": "product",
+      "description": "Residual. El recuadro Resumen orientativo limita su alcance a vivienda urbana, pero la FAQ de locales comerciales afirma que el uso comercial no excluye a un local urbano, sin rótulo ni limitador propio y sin texto literal del art. 2 en el expediente (claims 2 y 3). La calculadora repite inferencias («no puede subir unilateralmente») sin rótulo.",
+      "status": "open"
+    },
+    {
+      "id": "MA-D2",
+      "severity": "media",
+      "surface": "product",
+      "description": "La página de la calculadora muestra «Verificado: 2026-03» para INE y BCCh junto a «Datos al 13 de diciembre de 2026». La fecha del dato económico no se puede comprobar porque el snapshot no está en la evidencia (claim X3).",
+      "status": "open"
+    },
+    {
+      "id": "MA-D5",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La FAQ 1 responde «Solo si el contrato lo permite», pero el cuerpo admite también un nuevo monto acordado al renovar y el reajuste por mora del art. 21. Hay una incoherencia interna menor (MUST 8).",
+      "status": "open"
+    },
+    {
+      "id": "M-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Residual. El expediente ya incluye salidas de calculadora, HTML, JSON-LD y LLMS-full, versión de Python y hashes. Siguen sin entregarse las superficies del §5: src/config/calculatorPortfolio.ts, contenido relacionado (la guía de reajuste, qué es la UF, glosario y hubs), código y tests del motor con la guarda de regresión, el snapshot económico y las salidas de rss.xml y del índice llms.txt (claim X6).",
+      "status": "open"
+    },
+    {
+      "id": "MA-D3",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "El paquete no lista casos borde ejecutados contra el motor (R5). motor.txt solo tiene dos vectores favorables. Los bordes de UF a la baja, IPC negativo y redondeo de .5 existen solo en el script independiente, y el redondeo half-up o half-even del motor no está documentado (claim X4). 00-scope.json no declara method.commands ni edgeCases.",
+      "status": "open"
+    },
+    {
+      "id": "MA-D4",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "preflight.md afirma comprobaciones de noindex, enlaces, check:rss y check:routes sin salida cruda, y menciona «TD-0117» sin definirlo. El comentario de calc.py.txt describe cuatro fechas, pero los cuatro pares calculados son otros casos: 5,8 %, 4 %, cero y −1 %. calc.txt no se recalculó por separado, salvo el caso de 5,8 %.",
+      "status": "open"
+    }
+  ]
+}

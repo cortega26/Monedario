@@ -1,0 +1,39 @@
+159.0.8154.6
+Concepto	638750	9007199254740991
+Monto al vencimiento	$642.310	$22.517.998.136.852.478
+Interés pagado al vencimiento	$3.560	$13.510.798.882.111.487
+[
+  '$642.310',
+  '$3.560',
+  'Escenarios guardados',
+  'Guardar escenario actual',
+  'Escenario "Anterior" cargado.',
+  'Monto al vencimiento: $642.310 · 14 dic',
+  'Anterior',
+  'Monto al vencimiento: $642.310 · 14 dic',
+  'Concepto\t638750\tAnterior',
+  'Monto al vencimiento\t$642.310\t$642.310',
+  'Interés pagado al vencimiento\t$3.560\t$3.560'
+]
+[
+  'Corrige los datos para calcular',
+  'Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo.'
+]
+[
+  'Corrige los datos para calcular',
+  'Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo.'
+]
+[
+  'Corrige los datos para calcular',
+  'Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo.'
+]
+[
+  'Corrige los datos para calcular',
+  'Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo.'
+]
+[ 'Escenario "638750" cargado.' ]
+[ 'Escenario "638750" cargado.' ]
+[
+  'Corrige los datos para calcular',
+  'Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo.'
+]

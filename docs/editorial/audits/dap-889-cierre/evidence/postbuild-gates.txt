@@ -1,0 +1,44 @@
+== postbuild-check:correcciones.log
+$ node scripts/check-correcciones.mjs
+[check-correcciones] OK. 47 entradas válidas en el registro.
+== postbuild-check:economic-snapshot-freshness.log
+$ node scripts/check-economic-snapshot-freshness.mjs
+[check-economic-snapshot-freshness] OK. capturedAt 1.5d old; uf/dólar within daily thresholds, UTM within the monthly 7d gate and IPC series aligned with the snapshot.
+== postbuild-check:editorial-guard.log
+$ node scripts/check-editorial-guard.mjs
+[check-editorial-guard] OK: 54 blog files, 23 calculator files, and 42 page files validated.
+== postbuild-check:indexable-url-freeze.log
+$ node scripts/check-indexable-url-freeze.mjs
+[indexable-url-freeze] PASS approved=185 generated=186 approved_additions=1
+== postbuild-check:rss.log
+$ node scripts/rss-to-json.mjs --in dist/rss.xml --out output/validation/rss_snapshot_after.json && pnpm run rss:compare
+[rss-to-json] Saved 53 items to /tmp/opencode/monedario-889-cierre/output/validation/rss_snapshot_after.json
+$ node scripts/compare-rss.mjs docs/reports/rss_snapshot.json output/validation/rss_snapshot_after.json
+[compare-rss] Added items (1) are allowed:
++ https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/
+[compare-rss] OK. baseline=52 current=53 removed=0 added=1
+== postbuild-check:toc-i18n.log
+$ node scripts/check-toc-i18n.mjs
+[check-toc-i18n] OK: TOC i18n is consistent in source and build output.
+== postbuild-check:urls:ci.log
+$ URLCHECK_MODE=ci node scripts/check-urls.mjs
+URL CHECK REPORT
+mode: ci
+scanned_links: 9856
+
+internal_broken:
+  none: 0
+
+external_failures:
+  none: 0
+
+top_external_hosts_by_failures:
+  none: 0
+
+retries:
+  total_retries: 0
+  by_host:
+    none: 0
+[check-urls] artifacts: output/validation/urlcheck/internal-broken.json, output/validation/urlcheck/internal-broken.csv, output/validation/urlcheck/urlcheck-report.json
+[check-urls] baseline_policy.max_internal_broken_total=0
+[check-urls] OK. scanned=9856 internal_broken=0 external_failures=0

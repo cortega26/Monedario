@@ -1,0 +1,42 @@
+[
+  {
+    "id": "que-es-el-ipc-chile-como-se-calcula-alcance-20261213",
+    "date": "2026-12-13",
+    "title": "Precisiones sobre IPC en Chile",
+    "pages": [
+      {
+        "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+        "label": "IPC en Chile"
+      }
+    ],
+    "wrong": [
+      "Faltaba explicar la diferencia entre períodos y el alcance del ejemplo de canasta."
+    ],
+    "fixed": [
+      "Se documentan los índices de referencia y la composición de las variaciones de períodos diferentes."
+    ],
+    "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+    "sources": "INE https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor",
+    "prevention": "Contrastar cada regla y sus excepciones con fuentes primarias y casos de borde."
+  },
+  {
+    "id": "que-es-el-ipc-chile-como-se-calcula-periodos-reajuste",
+    "date": "2026-12-12",
+    "title": "Precisamos los períodos y ejemplos de IPC en Chile",
+    "pages": [
+      {
+        "href": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+        "label": "IPC en Chile"
+      }
+    ],
+    "wrong": [
+      "Se confundían el acumulado del año y la variación a doce meses. Se sugería sumar tasas y se presentaban ponderaciones sin aclarar su origen. Se generalizaban reajustes de sueldos y pensiones."
+    ],
+    "fixed": [
+      "Se distinguen los meses base, se calculan las variaciones con índices y se identifican los pesos ficticios. Se retiran cifras de cobertura, reglas salariales y generalizaciones previsionales sin respaldo."
+    ],
+    "affected": "Personas que calculan variaciones de precios o convierten cuotas reajustables.",
+    "sources": "INE, metodología 2023, §8.1.4 https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf#page=90 y Banco Central, metodología UF https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf",
+    "prevention": "Identificar el período inicial y final, separar supuestos de datos publicados y recalcular antes de redondear."
+  }
+]

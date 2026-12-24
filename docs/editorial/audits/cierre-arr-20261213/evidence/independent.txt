@@ -1,0 +1,45 @@
+== Sanidad del calendario propio
+epoch: independiente=0 suministrado=0 OK
+2000 bisiesto: independiente=2 suministrado=2 OK
+1900 no bisiesto: independiente=1 suministrado=1 OK
+== Vectores UF (filas 9, 10, 11, 8, 19 y motor.txt)
+V9 ene: independiente=462000 suministrado=462000 OK
+V10 jul: independiente=485100 suministrado=485100 OK
+V11 dif: independiente=23100 suministrado=23100 OK
+V8 UF 5% mayor: independiente=40425.00 suministrado=40425 OK
+motor var UF %: independiente=5.00 suministrado=5.00 OK
+UF constante en UF: independiente=12 suministrado=12 OK
+borde UF baja: dif pesos = -18000 var% = -3.90
+borde redondeo 485104,5: half-up 485105 half-even 485104
+== Vectores IPC (filas 12, 13, 19; motor.txt; tool.txt)
+V12 reajuste: independiente=27840.000 suministrado=27840 OK
+V13 nuevo: independiente=507840.000 suministrado=507840 OK
+aumento anual (x12): independiente=334080.000 suministrado=334080 OK
+factor: independiente=1.0580 suministrado=1.0580 OK
+tool 400000x1,035: independiente=414000.000 suministrado=414000 OK
+tool alza: independiente=14000.000 suministrado=14000 OK
+IPC 0% no cambia: independiente=480000 suministrado=480000 OK
+borde IPC -0,3%: 478560.000 (el texto no trata deflación)
+== M-D2: ventanas con serie no permutable (18 meses: ene a-1 .. jun a)
+año anterior ene-dic: 5.4286 % | últimos 12 meses jul-jun: 5.5320 %
+ventanas difieren: independiente=True suministrado=True OK
+permutar no cambia el compuesto: independiente=0.054286278984188254179386906205593600 suministrado=0.054286278984188254179386906205593600 OK
+suma != compuesto: independiente=True suministrado=True OK
+renta 480000 con cada ventana: 506057 vs 506553
+INE acumulada != anual en junio: independiente=True suministrado=True OK
+UF desfase (dic-may) != IPC (ene-jun): independiente=True suministrado=True OK
+== UF geométrica diaria BCCh (día 10 al 9, n=30)
+IPC 0.005 factor diario 1.000166265204 sube cierra: True
+IPC 0 factor diario 1.000000000000 constante cierra: True
+IPC -0.003 factor diario 0.999899854714 baja cierra: True
+== Art. 21 Ley 18.101: mora (deuda 480000, UF 38500 a UF 40425)
+reajuste mora: independiente=24000.00 suministrado=24000 OK
+base intereses = deuda + reajuste: independiente=504000.00 suministrado=504000 OK
+interés ilustrativo 0,5%: base reajustada 2520.000 vs base original 2400.000
+borde UF baja en mora: reajuste -18701.30 (el art. 21 no se evalúa aquí)
+== Vigencia (C-ARR-D4)
+edad validAsOf 2026-08-03: independiente=132 suministrado=132 OK
+exceso sobre maxDays=30 (no 132): independiente=102 suministrado=102 OK
+edad desde computedAt 2026-05-06: 221 días
+pubDate 2026-03-12 a updatedDate 2026-12-13: 276 días
+RESUMEN: comprobaciones = 25 divergentes = 0

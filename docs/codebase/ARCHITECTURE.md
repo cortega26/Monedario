@@ -83,8 +83,8 @@ Implementa adaptadores de I/O que el dominio define como interfaces.
 
 | Módulo | Descripción |
 |---|---|
-| `economic/EconomicParameterProvider.ts` | Obtiene indicadores económicos desde la API externa **Mindicador** (`mindicador.cl`); fallback a snapshot JSON y a valores hardcoded de emergencia |
-| `economic/economic-parameters.snapshot.json` | Snapshot de parámetros usados como fallback en build y en tests |
+| `economic/EconomicParameterProvider.ts` | Lee el snapshot versionado por defecto (`snapshot`); en modo `live` opcional consulta **Mindicador** (`mindicador.cl`); último recurso: valores hardcoded de emergencia |
+| `economic/economic-parameters.snapshot.json` | Snapshot de parámetros (fuente por defecto en build y tests); lo refresca a diario el Worker `economic-snapshot-refresh` desde BCCh/SiETE e INE |
 | `editorial/editorial-volatile-data.snapshot.json` | Snapshot de datos editoriales volátiles (noticias, alertas) |
 
 **Regla clave:** los efectos secundarios (fetch, filesystem, cache) **solo** viven en `src/infrastructure/**`.
@@ -163,9 +163,9 @@ pnpm run build
 
 | Servicio | URL | Fallback |
 |---|---|---|
-| Mindicador | `https://mindicador.cl/api` | Snapshot JSON en repo |
+| Mindicador | `https://mindicador.cl/api` (solo modo `live`) | Snapshot JSON en repo |
 
-No hay dependencias externas en runtime del navegador (sitio estático puro).
+Fuera del build, el Worker `economic-snapshot-refresh` comitea el snapshot desde BCCh/SiETE e INE (ver `docs/codebase/INTEGRATIONS.md`). En el navegador solo hay llamadas a endpoints propios del mismo dominio (Workers de analytics agregada y CSP); ninguna API de terceros.
 
 ---
 

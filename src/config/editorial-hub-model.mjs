@@ -55,8 +55,7 @@ export const HUB_ARTICLE_ASSIGNMENTS = {
       {
         slug: "que-es-la-uf",
         href: "/posts/que-es-la-uf/",
-        title:
-          "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+        title: "UF en simple: qué es, cómo se reajusta y cómo te afecta",
         summary:
           "Sirve como salida relacionada cuando una cuota, arriendo u otra obligación está en UF y necesitas entender el reajuste antes de decidir qué hacer.",
         rationale:
@@ -123,8 +122,7 @@ export const HUB_ARTICLE_ASSIGNMENTS = {
       {
         slug: "que-es-la-uf",
         href: "/posts/que-es-la-uf/",
-        title:
-          "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+        title: "UF en simple: qué es, cómo se reajusta y cómo te afecta",
         summary:
           "Es la base del frente: explica la unidad que traduce la inflación a arriendos, dividendos y otros montos reajustables.",
       },

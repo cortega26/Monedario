@@ -1,0 +1,33 @@
+{"id":"B1","amount":1000000,"termDays":180,"annualRatePercent":8,"grossInterest":39452.05479452055,"finalAmount":1039452.0547945206,"effectiveAnnualRatePercent":8.162250469500263,"raw":["39452.054794520547","1039452.0547945206"]}
+{"id":"B2","amount":5000000,"termDays":180,"annualRatePercent":5,"grossInterest":123287.67123287672,"finalAmount":5123287.671232876,"effectiveAnnualRatePercent":5.063370543404078,"raw":["123287.67123287672","5123287.6712328764"]}
+{"id":"B3","amount":5000000,"termDays":90,"annualRatePercent":6,"grossInterest":73972.60273972603,"finalAmount":5073972.602739726,"effectiveAnnualRatePercent":6.136996548357582,"raw":["73972.602739726033","5073972.6027397262"]}
+{"id":"B4","amount":36500,"termDays":1,"annualRatePercent":0.5,"grossInterest":0.5,"finalAmount":36500.5,"effectiveAnnualRatePercent":0.5012486441478956,"raw":["0.50000000000000000","36500.500000000000"]}
+{"id":"B5","amount":100000,"termDays":365,"annualRatePercent":2,"grossInterest":2000,"finalAmount":102000,"effectiveAnnualRatePercent":2,"raw":["2000.0000000000000","102000.00000000000"]}
+{"id":"B6","amount":100000,"termDays":1095,"annualRatePercent":50,"grossInterest":150000,"finalAmount":250000,"effectiveAnnualRatePercent":35.720880829745326,"raw":["150000.00000000000","250000.00000000000"]}
+{"id":"B7","amount":1000000,"termDays":7,"annualRatePercent":0.01,"grossInterest":1.9178082191780823,"finalAmount":1000001.9178082192,"effectiveAnnualRatePercent":0.010000490426679297,"raw":["1.9178082191780823","1000001.9178082192"]}
+{"id":"B8","amount":1000000,"termDays":180,"annualRatePercent":2,"grossInterest":9863.013698630137,"finalAmount":1009863.0136986302,"effectiveAnnualRatePercent":2.0101379098428667,"raw":["9863.0136986301368","1009863.0136986302"]}
+{"id":"B9","amount":1000000,"termDays":365,"annualRatePercent":8,"grossInterest":80000,"finalAmount":1080000,"effectiveAnnualRatePercent":8,"raw":["80000.000000000000","1080000.0000000000"]}
+{"id":"B10","amount":1000000,"termDays":1,"annualRatePercent":8,"grossInterest":219.17808219178082,"finalAmount":1000219.1780821917,"effectiveAnnualRatePercent":8.327757179280697,"raw":["219.17808219178082","1000219.1780821917"]}
+{"id":"B11","amount":1000000,"termDays":1,"annualRatePercent":2,"grossInterest":54.794520547945204,"finalAmount":1000054.794520548,"effectiveAnnualRatePercent":2.0200781032895843,"raw":["54.794520547945204","1000054.7945205480"]}
+{"id":"B12","error":"termDays must be a positive integer."}
+{"id":"B13","error":"termDays must be a positive integer."}
+{"id":"B14","amount":100000,"termDays":1096,"annualRatePercent":8,"grossInterest":24021.91780821918,"finalAmount":124021.91780821918,"effectiveAnnualRatePercent":7.433001982685631,"raw":["24021.917808219179","124021.91780821918"]}
+{"id":"B15","amount":100000,"termDays":90,"annualRatePercent":0.001,"grossInterest":0.24657534246575344,"finalAmount":100000.24657534246,"effectiveAnnualRatePercent":0.001000003767129652,"raw":["0.24657534246575344","100000.24657534246"]}
+{"id":"B16","amount":100000,"termDays":90,"annualRatePercent":51,"grossInterest":12575.342465753425,"finalAmount":112575.34246575342,"effectiveAnnualRatePercent":61.67060630983926,"raw":["12575.342465753425","112575.34246575342"]}
+{"id":"B17","error":"amount must be a finite number greater than 0."}
+{"id":"B18","amount":1.5,"termDays":90,"annualRatePercent":5,"grossInterest":0.018493150684931507,"finalAmount":1.5184931506849315,"effectiveAnnualRatePercent":5.094976239141323,"raw":["0.018493150684931507","1.5184931506849315"]}
+{"id":"B19","amount":100000,"termDays":90,"annualRatePercent":1.234,"grossInterest":304.2739726027397,"finalAmount":100304.27397260274,"effectiveAnnualRatePercent":1.2397483786894017,"raw":["304.27397260273972","100304.27397260274"]}
+{"id":"E1","amount":638750,"termDays":180,"annualRatePercent":1.13,"grossInterest":3559.5,"finalAmount":642309.5,"effectiveAnnualRatePercent":1.133236146197026,"raw":["3559.5000000000000","642309.50000000000"]}
+{"id":"E2","amount":2555000,"termDays":393,"annualRatePercent":44.05,"grossInterest":1211815.5,"finalAmount":3766815.5,"effectiveAnnualRatePercent":43.40768005047662,"raw":["1211815.5000000000","3766815.5000000000"]}
+{"id":"E3","amount":1,"termDays":1,"annualRatePercent":0.01,"grossInterest":2.73972602739726e-7,"finalAmount":1.0000002739726028,"effectiveAnnualRatePercent":0.010000498646667327,"raw":["2.7397260273972602e-7","1.0000002739726028"]}
+{"id":"E4","amount":9007199254740991,"termDays":1095,"annualRatePercent":50,"grossInterest":13510798882111486,"finalAmount":22517998136852476,"effectiveAnnualRatePercent":35.720880829745326,"raw":["13510798882111486","22517998136852476"]}
+{"id":"E5","amount":9007199254740992,"termDays":90,"annualRatePercent":5,"grossInterest":111047662044751.95,"finalAmount":9118246916785744,"effectiveAnnualRatePercent":5.094976239141323,"raw":["111047662044751.95","9118246916785744.0"]}
+{"id":"E6","error":"termDays must be a positive integer."}
+{"id":"E7","error":"annualRatePercent must be a finite number greater than 0."}
+{"id":"E8","amount":100000,"termDays":90,"annualRatePercent":4.5,"grossInterest":1109.5890410958905,"finalAmount":101109.5890410959,"effectiveAnnualRatePercent":4.57686591425395,"raw":["1109.5890410958905","101109.58904109590"]}
+{"id":"E9","error":"annualRatePercent must be a finite number greater than 0."}
+{"id":"coordinator","amount":1825000,"termDays":1,"annualRatePercent":0.21,"grossInterest":10.5,"finalAmount":1825010.5,"effectiveAnnualRatePercent":0.21022004905383945,"raw":["10.500000000000000","1825010.5000000000"]}
+{"id":"T","amount":2000000,"termDays":365,"annualRatePercent":4.5,"grossInterest":90000,"finalAmount":2090000,"effectiveAnnualRatePercent":4.5,"raw":["90000.000000000000","2090000.0000000000"]}
+{"id":"NaN","error":"amount must be a finite number greater than 0."}
+{"id":"Inf","error":"annualRatePercent must be a finite number greater than 0."}
+{"id":"overflow","amount":1.7976931348623157e+308,"termDays":1095,"annualRatePercent":50,"grossInterest":null,"finalAmount":null,"effectiveAnnualRatePercent":35.720880829745326,"raw":["Infinity","Infinity"]}

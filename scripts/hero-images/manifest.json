@@ -6,7 +6,7 @@
   "articles": [
     {
       "slug": "ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026",
-      "sourceContentHash": "271f0ab807f06f770ac460e10ded646c3b8b4a96750fd87c054c103aa110554f",
+      "sourceContentHash": "3a43a3c9680f03500a7ff2e33048dbb4dc036606c586ad7f555290cabcdaec1c",
       "title": "¿ETF, DAP o fondo mutuo en Chile? Cómo elegir (2026)",
       "tags": [
         "ahorro",
@@ -40,7 +40,7 @@
     },
     {
       "slug": "bancos-y-fintech-chile",
-      "sourceContentHash": "7facd33d00a82476113c2c6a2386236470b5daff633df281ac923d392377bfe7",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
       "title": "Bancos y fintech en Chile: cómo elegir dónde tener tu cuenta",
       "tags": [
         "bancos",
@@ -53,24 +53,24 @@
       "cluster": "bancos-fintech",
       "sourcePath": "src/data/blog/bancos-y-fintech-chile.md",
       "heroImage": "/images/hero/bancos-y-fintech-chile.avif",
-      "summary": "Información vigente al 2026 06 17. Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar a...",
+      "summary": "Información vigente al 2026 12 17. El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrast...",
       "leadParagraphs": [
-        "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos.",
-        "Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas.",
-        "La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto."
+        "> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar.",
+        "Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas.",
+        "> **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF. > > **Excepciones frecuentes:** si se necesitan cheques, corresponde la cuenta corriente, donde la CMF señala como requisito frecuente que el cliente «demuestre solvencia económica». Para juntar dinero, la cuenta de ahorro: en la modalidad a plazo con giro diferido se exige aviso con «anticipación mínima de 30 días corridos»; como excepción, el banco puede permitir a personas naturales retiros a la vista hasta por el equivalente a 30 UF en cada oportunidad, en días distintos. > > **Vigencia:** 2026-12-17. > > **Fuente(s):** [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html), [CMF Educa, cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html), [CMF Educa, cuenta de ahorro](https://www.cmfchile.cl/educa/621/w3-article-27325.html), [BancoEstado, CuentaRUT](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html)."
       ],
       "headings": [
-        "¿Qué cuenta me conviene para mi dinero del día a día?",
-        "¿Qué tipos de cuenta existen en Chile?",
-        "Cuenta vista: la puerta de entrada",
-        "Cuenta corriente: cheques y más servicios",
-        "Cuenta de ahorro: para juntar, no para mover",
-        "Banco tradicional vs. fintech: ¿qué cambia para ti?",
-        "Cómo abrir una cuenta básica (el caso de la CuentaRUT)",
-        "¿Cuánto cuesta? Comisiones sin sorpresas"
+        "¿Qué cuenta me conviene?",
+        "Cuenta vista",
+        "Cuenta corriente",
+        "Cuenta de ahorro",
+        "Banco o fintech: qué cambia",
+        "Cómo verificar quién presta el servicio",
+        "Calendario: finanzas abiertas y normativa CMF",
+        "Qué cambia entre 2023 y 2027"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-06-17.** Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar aparece un menú que confunde: cuenta vista, cuenta corriente, cuenta de ahorro, CuentaRUT, billeteras digitales, \"cuentas fintech\". Y todas prometen lo mismo: que tu plata esté ahí cuando la necesitas. La buena noticia es que no necesitas entenderlas todas. Necesitas entender **cuál calza con lo que vas a hacer**: recibir el sueldo, mover dinero del día a día, juntar para una meta o probar una app nueva. Esta guía te ayuda a decidir con criterios estables, sin recomendarte una marca ni empujarte a un producto. ## ¿Qué cuenta me conviene para mi dinero del día a día? Si lo que quieres es **recibir tu sueldo y mover plata todos los días**, la cuenta a la que accede prácticamente cualquier persona es una **cuenta vista**. No te pide un nivel de renta y no usa cheques: funciona con tarjeta de débito, transferencias y giros. La CuentaRUT de BancoEstado es el ejemplo más conocido, pero casi todos los bancos ",
-      "wordCount": 1706,
+      "bodyExcerpt": "> **Información vigente al 2026-12-17.** El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrastar los requisitos y las tarifas de la CuentaRUT. El corte general sigue siendo el 17 de diciembre. Confirma las condiciones con la entidad antes de contratar. Cuenta vista, corriente, de ahorro, CuentaRUT: los nombres confunden. Para decidir bien hacen falta dos cosas: saber **qué cuenta calza con lo que vas a hacer** y saber **quién presta realmente el servicio**. Una fintech es una entidad que usa tecnología para prestar servicios financieros; usar tecnología no dice por sí solo si la entidad está regulada ni bajo qué régimen. Esta guía no recomienda marcas. ## ¿Qué cuenta me conviene? > **Respuesta rápida:** si no necesitas cheques, para el uso diario corresponde una cuenta vista (por ejemplo, la CuentaRUT de BancoEstado): según la CMF permite débito, remuneraciones y giros, y no admite cheques. Antes de contratar, conviene anotar la razón social de quien presta el servicio y verificarla en la CMF.",
+      "wordCount": 1943,
       "sourceFile": "bancos-y-fintech-chile.md"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
       "slug": "como-elegir-inversion-segun-plazo-riesgo-objetivos",
-      "sourceContentHash": "bd288dc1b917154a2b91e9f6a9dbed6e01b1f4142bbd03e642369c28e31e847b",
+      "sourceContentHash": "823f9ee182c4d00f311071db2d3abda1cfadaa552d09fe0551f313bec5cf24cc",
       "title": "Cómo elegir una inversión en Chile: plazo, riesgo y objetivos",
       "tags": [
         "inversiones",
@@ -226,11 +226,11 @@
       "cluster": "ahorro-e-inversion",
       "sourcePath": "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
       "heroImage": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
-      "summary": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La...",
+      "summary": "Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta f...",
       "leadParagraphs": [
-        "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\";",
         "> **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo.",
-        "La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión?"
+        "La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión?",
+        "Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto."
       ],
       "headings": [
         "Por qué esta guía no te dice en qué invertir",
@@ -242,13 +242,13 @@
         "4. ¿Cuánta caída puedes tolerar sin vender?",
         "5. ¿Sabes cómo tributa lo que vas a comprar?"
       ],
-      "bodyExcerpt": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; > **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar un asesor de inversión registrado en ",
-      "wordCount": 2063,
+      "bodyExcerpt": "> **Información vigente al 2026-06-25.** Ante cambios normativos o en las condiciones > de los instrumentos financieros, verifica en las fuentes oficiales referenciadas > al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta fácil de dar. La fácil es nombrar instrumentos. La difícil es hacer las preguntas previas: ¿cuándo necesitas ese dinero?, ¿qué pasa si baja su valor?, ¿tienes lo que necesitas para no tocar esa inversión? Esta guía no te da la respuesta fácil. Te ayuda con las preguntas que importan antes — para que cuando compares instrumentos, el criterio sea tuyo y no de quien te vende el producto. Si todavía no tienes un , ese es el primer paso. Esta guía asume que ya lo tienes o que lo estás evaluando en paralelo. > **Contenido educativo.** No constituye asesoría financiera, tributaria ni previsional > personalizada. Las decisiones de inversión dependen de tu situación, horizonte, > tolerancia a pérdidas, liquidez, costos e impuestos. Si tu situación es compleja, > considera consultar a un asesor de inversión y comprobar que puede prestar ese servicio. **Las cinco preguntas que deberías poder responder antes d",
+      "wordCount": 2097,
       "sourceFile": "como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx"
     },
     {
       "slug": "como-hacer-presupuesto-mensual-chile",
-      "sourceContentHash": "59ca4525c883578f70737611351e6e1f5d1241ad9413a3d0bfb84e5a9969b6a3",
+      "sourceContentHash": "fa36f87267176fb1c66f9e775a5a21be4d84cfccdd918ed2f67682a0f8b97caf",
       "title": "Presupuesto mensual en Chile: método práctico sin plantilla mágica",
       "tags": [
         "presupuesto",
@@ -278,7 +278,7 @@
         "Paso 5: El método 50/30/20 y por qué no siempre aplica en Chile"
       ],
       "bodyExcerpt": "> **Respuesta rápida:** Una guía de base ampliamente utilizada en educación financiera es la regla 50/30/20: destinar hasta un 50% del ingreso neto a gastos fijos (arriendo, deudas, servicios), hasta un 30% a gastos variables (alimentación, ocio) y al menos un 20% a ahorro o reducción de deudas. Es un punto de partida, no una obligación, y debe ajustarse a tu situación real. > > **Resumen orientativo:** Esta distribución es una referencia orientativa de educación financiera, no una norma legal. Adáptala según tu ingreso, carga familiar y metas. Antes de invertir en algo, antes de ahorrar para algo, antes de salir de una deuda, necesitas saber a dónde va tu plata. La mayoría de los problemas financieros personales no son de ingreso — son de control. Este artículo te da un método concreto para hacer un presupuesto que funcione en la realidad chilena, no en una hoja teórica. Si ya tienes claro cuánto recibes de sueldo líquido, complementa con la . Si es tu primer empleo, la te explica además contrato, AFP y Fonasa antes de llegar al presupuesto. > **Resumen orientativo:** Los patrones de gasto descritos a continuación son referencias de educación financiera basadas en comportamiento g",
-      "wordCount": 1370,
+      "wordCount": 1392,
       "sourceFile": "como-hacer-presupuesto-mensual-chile.md"
     },
     {
@@ -525,7 +525,7 @@
     },
     {
       "slug": "deposito-a-plazo-uf-vs-pesos",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
+      "sourceContentHash": "3734184ada5c8482398629dbab837a54dfb2f75417fc2a8d219b9c8532161088",
       "title": "Depósito a plazo: UF vs pesos — qué conviene y cuándo",
       "tags": [
         "deposito-a-plazo",
@@ -537,10 +537,10 @@
       "cluster": "ahorro-e-inversion",
       "sourcePath": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
       "heroImage": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
-      "summary": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. Información...",
+      "summary": "Respuesta rápida. Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aprox...",
       "leadParagraphs": [
-        "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos.",
-        "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
+        "**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación.",
+        "> Ejemplo hipotético calculado el 13 de diciembre de 2026. El [Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf) explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la [CMF](https://www.cmfchile.cl/educa/621/w3-article-27170.html). Fuentes normativas consultadas el 13 de diciembre de 2026.",
         "Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/)."
       ],
       "headings": [
@@ -549,12 +549,12 @@
         "Matriz de decisión",
         "Cómo decidir paso a paso",
         "Ejemplo completo: $1.000.000 por 180 días",
-        "Cómo encaja esto según tu perfil",
+        "Liquidez y tributación",
         "Errores frecuentes",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La diferencia estructural es simple: - **DAP en pesos:** el retorno nominal queda definido al pactar. Lo que ves es lo que recibes, sin sorpresas ni cálculos intermedios. - **DAP en UF:** el retorno se compone",
-      "wordCount": 1112,
+      "bodyExcerpt": "**Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación. > Ejemplo hipotético calculado el 13 de diciembre de 2026. El explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la . Fuentes normativas consultadas el 13 de diciembre de 2026. Para una mirada más amplia de instrumentos, revisa primero la . Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la . Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la . ## Antes de comparar: lo que esta guía asume Que tienes claridad del plazo exacto en que necesitas usar ese dinero. Que puedes dejarlo inmovilizado hasta el vencimiento. Y que quieres comparar retorno real, no solo tasa nominal. Si todavía no tienes claro eso, la comparación UF/pesos no va a resolver nada. ## Qué cambia entre UF y pesos La d",
+      "wordCount": 1498,
       "sourceFile": "deposito-a-plazo-uf-vs-pesos.md"
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "slug": "finanzas-para-migrantes-chile",
-      "sourceContentHash": "9b0dfa1e23c770e8299dd69eb37f4410a911cf107a1dd1b329cb8cc9dabec51f",
+      "sourceContentHash": "74afc0f6d14dd94aef317b366c6c2889f8f6b016162ddfa138dfe2121ecae02e",
       "title": "Cómo ordenar tus finanzas en Chile siendo migrante",
       "tags": [
         "migrantes",
@@ -763,7 +763,7 @@
         "¿Qué documentos puede pedirte el propietario?"
       ],
       "bodyExcerpt": "> **Información vigente al 2026-06-22.** Los requisitos de trámites del Estado pueden cambiar. > Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), > Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas concretas para funcionar: un número de identidad tributaria, una cuenta donde recibir tus ingresos, y un techo. Esta guía cubre los aspectos que hemos podido verificar en fuentes oficiales — los pasos de cada trámite pueden cambiar, así que te indicamos dónde confirmar cada uno antes de actuar. --- ## Paso 1 — El RUT y la cédula de extranjero El RUT (Rol Único Tributario) es el número con el que el Estado chileno identifica a personas y empresas para efectos tributarios. Como extranjero, tu situación depende de si ya tienes residencia en Chile o no. ### ¿Necesitas solicitar un RUT? **Si ya tienes residencia y cédula de identidad para extranjeros:** No debes solicitar un RUT por separado. El SII registra automáticamente a las personas extranjeras residentes con el RUN (Rol Único Nacional) de su cédula de identidad para efectos tributarios. Tu cédula de extranjero ya incluye ese número. Fuente: , *",
-      "wordCount": 1500,
+      "wordCount": 1548,
       "sourceFile": "finanzas-para-migrantes-chile.md"
     },
     {
@@ -838,7 +838,7 @@
     },
     {
       "slug": "fondo-emergencia-chile",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
+      "sourceContentHash": "720a914d1a632e9b8f01a96d6d8088e8e740bbbfdfc38744a8a3e74a19ddef9c",
       "title": "Fondo de emergencia en Chile: cuánto necesitas y dónde guardarlo",
       "tags": [
         "fondo-emergencia",
@@ -854,19 +854,19 @@
       "summary": "Información vigente al 2026 05 03. Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay u...",
       "leadParagraphs": [
         "> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo.",
-        "Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que la mayoría salta: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo.",
+        "Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que conviene no saltarse: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo.",
         "Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días."
       ],
       "headings": [
         "¿Qué es un fondo de emergencia y para qué sirve?",
-        "¿Cuánto debe tener? La regla de los 3 a 6 meses",
+        "¿Cuánto debe tener? La referencia de 3 a 6 meses",
         "¿Dónde guardarlo en Chile? Instrumentos con liquidez real",
         "Errores comunes al armar el fondo",
         "Cómo construirlo desde cero: pasos concretos",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que la mayoría salta: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo. Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días. Si ya tienes un , el fondo de emergencia es el siguiente paso natural. Es el puente entre el control de gastos del día a día y la decisión de empezar a invertir. ## ¿Qué es un fondo de emergencia y para qué sirve? Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubrir gastos urgentes e imprevistos. No es ahorro para vacaciones. No es el enganche de una cuenta de ahorro a largo plazo. No es capital de inversión. Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que end",
-      "wordCount": 1366,
+      "bodyExcerpt": "> **Información vigente al 2026-05-03.** Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay un paso que conviene no saltarse: tener un colchón que te permita absorber un golpe inesperado sin destruir el plan financiero que estás construyendo. Un despido repentino. Un gasto de salud no cubierto. Una falla del auto. Una reparación urgente en el arriendo. Todas estas situaciones tienen algo en común: llegan sin aviso y exigen plata disponible hoy, no en 90 días. Si ya tienes un , el fondo de emergencia es el siguiente paso natural. Es el puente entre el control de gastos del día a día y la decisión de empezar a invertir. ## ¿Qué es un fondo de emergencia y para qué sirve? Un fondo de emergencia es una reserva de dinero destinada exclusivamente a cubrir gastos urgentes e imprevistos. No es ahorro para vacaciones. No es el enganche de una cuenta de ahorro a largo plazo. No es capital de inversión. Su propósito es uno: darte tiempo para tomar decisiones con calma cuando algo sale mal, sin tener que",
+      "wordCount": 1353,
       "sourceFile": "fondo-emergencia-chile.md"
     },
     {
@@ -1342,7 +1342,7 @@
     },
     {
       "slug": "primer-empleo-chile-guia-completa",
-      "sourceContentHash": "fc4cce9d311d86416dc59bdbd53805c30d891013d0c4fec594b79f5fe05fdd3f",
+      "sourceContentHash": "52a5879b9fa14ab75a3193d7635d7f7034cf8e5ce120d780f031aa3307539e35",
       "title": "Primer empleo en Chile: qué firmar, descuentos y cómo empezar",
       "tags": [
         "primer-empleo",
@@ -1372,12 +1372,12 @@
         "Qué es la AFP y para qué sirve"
       ],
       "bodyExcerpt": "Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo neto. > **Información vigente al 2026-10-28.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Si llegas aquí recién iniciando la búsqueda de empleo, complementa con la guía completa sobre para entender de entrada qué parte del bruto no llega a tu cuenta. ## Antes de firmar: qué revisar en el contrato El contrato de trabajo es el documento que define las reglas de la relación laboral. Firmarlo sin leerlo es el error más frecuente en el primer empleo — y también el que más cuesta corregir después. ### Plazo legal para escriturar El empleador tiene **15 días corridos** desde el inicio de la relación laboral para entregarte el contrato escrito (5 días si el contrato es por obra o faena). Si no lo cumple, te expone a multas de la Dirección del Trabajo y tú adquieres el derecho de declarar tus propias condiciones en caso de disputa. Acció",
-      "wordCount": 2386,
+      "wordCount": 2412,
       "sourceFile": "primer-empleo-chile-guia-completa.md"
     },
     {
       "slug": "que-es-el-apv",
-      "sourceContentHash": "de71cead33afffcf7bc0b962d0eb3b71be43bf3bb9e7cbe0ce44fead30f23051",
+      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
       "title": "APV en Chile: beneficio tributario, regímenes A y B, y cuándo conviene",
       "tags": [
         "apv",
@@ -1405,13 +1405,13 @@
         "Régimen B: rebaja de base imponible hoy",
         "¿Cuándo suele ganar el Régimen B?"
       ],
-      "bodyExcerpt": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obligatoria. En esta guía te explicamos qué es el APV, cómo funciona el beneficio real y qué mirar para escoger entre Régimen A, Régimen B o una combinación. Si tu duda principal es AFP obligatoria, fondos o traspasos dentro del sistema previsional, cambia de tema. Si el foco es liquidez versus beneficio tributario, compara después con una alternativa previsional más flexible. > **En resumen:** Si tu tasa marginal efectiva supera el 15%, Régimen B (rebaja de base imponible) suele ser más beneficioso. Si no la supera, Régimen A (bonificación estatal del 15%) es la opción general. Tope combinado A+B: 50 UF mensuales (600 UF anuales). ## Tabla de contenidos ## Respuesta rápida: cuándo suele convenir A, B o mixta **Respuesta rápida (regla general):** no uses bandas fijas de sueldo bruto como regla central. Si el peso que quieres ahorrar cae en una **tasa marginal efectiva de 15% o menos** en tu renta líquida impon",
-      "wordCount": 1613,
+      "bodyExcerpt": "import IndicadorEconomico from \"@/components/IndicadorEconomico.astro\"; El APV es un instrumento de ahorro con beneficio tributario. La decisión central aquí es elegir si te conviene usarlo para ahorrar mejor y pagar menos impuesto, no revisar el funcionamiento base de tu AFP obligatoria. En esta guía te explicamos qué es el APV, cómo funciona el beneficio real y qué mirar para escoger entre Régimen A, Régimen B o una combinación. Si tu duda principal es AFP obligatoria, fondos o traspasos dentro del sistema previsional, cambia de tema. Si el foco es liquidez versus beneficio tributario, compara después con una alternativa previsional más flexible. > **En resumen:** Compara el bono del A con la rebaja de impuesto del B por cada tramo de tu aporte. El límite conjunto es 600 UF al año. Las 50 UF mensuales limitan la rebaja por planilla, no todos los depósitos. ## Tabla de contenidos ## Respuesta rápida: cuándo suele convenir A, B o mixta **Respuesta rápida (regla general):** no uses bandas fijas de sueldo bruto como regla central. Si el peso que quieres ahorrar cae en una **tasa marginal efectiva de 15% o menos** en tu renta líquida imponible mensual, el **Régimen A** suele ser más c",
+      "wordCount": 1958,
       "sourceFile": "que-es-el-apv.mdx"
     },
     {
       "slug": "que-es-el-ipc-chile-como-se-calcula",
-      "sourceContentHash": "583cf4dbdf680ff226c0a46185e05567acac1f7bfd0b947038d981381cba1104",
+      "sourceContentHash": "a79781f88954f09ceba9f3958235b1f70a89a2c30bc695035f8d1168148c30a7",
       "title": "Qué es el IPC en Chile: cómo se calcula y por qué afecta tu bolsillo",
       "tags": [
         "ipc",
@@ -1424,9 +1424,9 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md",
       "heroImage": "/images/hero/que-es-el-ipc-chile-como-se-calcula.avif",
-      "summary": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? Inf...",
+      "summary": "Respuesta rápida. El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: ....",
       "leadParagraphs": [
-        "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida?",
+        "**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: [INE, metodología del IPC base anual 2023 = 100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf).",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
         "Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si lo que te interesa es el efecto específico sobre la UF, complementa con [qué es la UF y cómo impacta tu arriendo](/posts/que-es-la-uf/). Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a [reajuste de arriendo UF vs IPC](/posts/reajuste-arriendo-uf-ipc-chile/)."
       ],
@@ -1437,11 +1437,11 @@
         "Por qué el IPC puede bajar pero igual sentirlo más caro",
         "Qué ajusta el IPC en tu vida cotidiana",
         "Arriendos",
-        "Sueldo mínimo",
+        "Sueldo y poder de compra",
         "Deudas y obligaciones en UF"
       ],
-      "bodyExcerpt": "Cuando sale el dato del IPC cada mes, los medios hablan de \"inflación\" y tú ves que las cosas cuestan más. Pero ¿cómo se mide exactamente? ¿Por qué a veces el IPC baja pero igual sientes que todo cuesta más? Y lo más importante: ¿qué decisiones afecta directamente en tu vida? > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. No mide el precio de todo lo que existe — mide la variación de lo que compra una familia \"tipo\" chilena: alimentos, transporte, vivienda, salud, educación, vestuario, comunicaciones y ocio. Lo calcula y publica e",
-      "wordCount": 1086,
+      "bodyExcerpt": "**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: . > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la . Si lo que te interesa es el efecto específico sobre la UF, complementa con . Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a . ## Qué es el IPC El **Índice de Precios al Consumidor (IPC)** es el indicador que mide cuánto cambia, en promedio, el precio de una canasta representativa de bienes y servicios que compran los hogares chilenos. Representa el gasto de referencia de los hogares urbanos. Por ejemplo, la división de alimentos y bebidas no alcohólicas pesa 22,15348% en la . Los pesos del ejercicio siguiente son ficticios. Lo calcula ",
+      "wordCount": 1092,
       "sourceFile": "que-es-el-ipc-chile-como-se-calcula.md"
     },
     {
@@ -1480,8 +1480,8 @@
     },
     {
       "slug": "que-es-la-uf",
-      "sourceContentHash": "a80cd2b26af64445148f62fb5488b93dfd24cca04e269b65b2ffb65e2deab4fe",
-      "title": "UF en simple: qué es, por qué sube todos los días y cómo te afecta",
+      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
+      "title": "UF en simple: qué es, cómo se reajusta y cómo te afecta",
       "tags": [
         "uf",
         "inflacion",
@@ -1493,29 +1493,29 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/que-es-la-uf.md",
       "heroImage": "/images/hero/que-es-la-uf.avif",
-      "summary": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajuste...",
+      "summary": "Respuesta rápida. La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. . Referencia de esta guía al 3 de agosto de 2026. Si quieres ver...",
       "leadParagraphs": [
-        "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
-        "La **Unidad de Fomento (UF)** es una unidad de medida del valor del dinero que se ajusta automáticamente con la inflación. No es un tipo de cambio, no es una moneda y no la emite ningún banco privado — la calcula y publica el **Banco Central de Chile** todos los días.",
-        "La idea detrás de la UF es simple: si precias algo en pesos y hay inflación, ese precio pierde valor real con el tiempo. Pero si lo precias en UF, el valor se mantiene constante en términos de poder adquisitivo, porque la UF sube exactamente lo mismo que sube el costo de vida."
+        "**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).",
+        "La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC.",
+        "El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo."
       ],
       "headings": [
         "Tabla de contenidos",
         "Qué es la UF",
         "Cuánto vale la UF hoy",
-        "Por qué la UF sube (casi) todos los días",
+        "Cómo se reajusta la UF",
         "El desfase que confunde a todos",
         "¿Puede la UF bajar?",
         "Cómo te afecta la UF en la vida cotidiana",
         "Arriendo en UF"
       ],
-      "bodyExcerpt": "Tu arriendo sube todos los años \"por la UF\" y tu dividendo también. Pero casi nadie sabe exactamente qué es la UF ni por qué cambia todos los días. Acá te explicamos de verdad — con números y sin fórmulas intimidantes. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es una unidad de medida del valor del dinero que se ajusta automáticamente con la inflación. No es un tipo de cambio, no es una moneda y no la emite ningún banco privado — la calcula y publica el **Banco Central de Chile** todos los días. La idea detrás de la UF es simple: si precias algo en pesos y hay inflación, ese precio pierde valor real con el tiempo. Pero si lo precias en UF, el valor se mantiene constante en términos de poder adquisitivo, porque la UF sube exactamente lo mismo que sube el costo de vida. Por eso se usa en contratos de arriendo, créditos hipotecarios, deudas de largo plazo, multas y cualquier obligación donde ambas partes quieren protegerse de la inflación. --- ## Cuánto vale la UF hoy",
-      "wordCount": 1591,
+      "bodyExcerpt": "**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. . Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la . Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la . ## Tabla de contenidos ## Qué es la UF La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central de Chile calcula su valor en pesos a partir de la variación mensual del IPC. El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo. > **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos. --- ## Cuánto vale la UF hoy Consulta el valor en pesos y su fecha en el . El resultado principal usa la fecha que muestra la herramienta. Elegir otra fecha permite comparar la UF histórica con la de referencia, pero no cambia la conversión principal. Para un pago pasado, multiplica la cantidad de UF por el valor histórico de la fecha pactada. → E",
+      "wordCount": 1241,
       "sourceFile": "que-es-la-uf.md"
     },
     {
       "slug": "reajuste-arriendo-uf-ipc-chile",
-      "sourceContentHash": "8ff4710a2efb1e18ba79daa22dd5f4b6b21b24ed86045d1ebfe1910d7bc53924",
+      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
       "title": "¿Cuánto puede subir tu arriendo en Chile? UF vs IPC",
       "tags": [
         "arriendos",
@@ -1528,11 +1528,11 @@
       "cluster": "uf-costo-de-vida",
       "sourcePath": "src/data/blog/reajuste-arriendo-uf-ipc-chile.md",
       "heroImage": "/images/hero/reajuste-arriendo-uf-ipc-chile.avif",
-      "summary": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. Información vigente al 2026 08 03. Ante cambios norma...",
+      "summary": "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte. Información vigente al 2026 08 03. Ante cambios normativos...",
       "leadParagraphs": [
-        "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato.",
+        "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte.",
         "> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.",
-        "En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto."
+        "> **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso."
       ],
       "headings": [
         "Dato clave hoy antes de recalcular",
@@ -1544,8 +1544,8 @@
         "Cómo estimar el nuevo monto",
         "Preguntas frecuentes"
       ],
-      "bodyExcerpt": "Llegó el aviso de pago y el arriendo subió. O el arrendador avisa que el próximo mes cambia el monto. La primera reacción suele ser preguntarse si corresponde — y la respuesta depende de una sola cosa: lo que dice el contrato. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. En Chile no existe un reajuste automático de arriendo que aplique por ley a todos los contratos. Lo que existe son distintas formas de pactar el reajuste — y cada una funciona distinto. Entender esa diferencia evita conflictos y permite verificar si el monto que te cobran es correcto. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referencia vigente: - Si tu contrato está en **UF**, confirma el valor del día en el . - Si tu contrato reajusta por **IPC**",
-      "wordCount": 1337,
+      "bodyExcerpt": "En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte. > **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo. > **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso. Si ya tienes la cláusula en la mano y solo necesitas el número, usa la . Si quieres entender primero por qué la UF cambia todos los meses, complementa con . Para entender qué es el IPC y cómo lo mide el INE, lee . Y si recién llegaste al país y estás resolviendo arriendo, cuenta y RUT al mismo tiempo, revisa . ## Dato clave hoy antes de recalcular Antes de discutir un reajuste, valida primero la referenc",
+      "wordCount": 1405,
       "sourceFile": "reajuste-arriendo-uf-ipc-chile.md"
     },
     {
@@ -1723,7 +1723,7 @@
     },
     {
       "slug": "sueldo-imponible-chile",
-      "sourceContentHash": "071e5d03e2ffc7d6fbdfdd4fbb1cd5e2629982cf4851c3bb5149328e55980c32",
+      "sourceContentHash": "0a39a0caa29b1ed0a421e612f0f37d97b63629914d2dd928aa7460da094455a7",
       "title": "Sueldo imponible en Chile: qué es, qué incluye y cómo afecta tus descuentos",
       "tags": [
         "sueldo-imponible",
@@ -1752,7 +1752,7 @@
         "Ejemplo numérico orientativo"
       ],
       "bodyExcerpt": "> **Última revisión normativa y editorial: 2026-12-12.** El ejemplo de Impuesto de Segunda Categoría de la sección final usa la UTM y la tabla del SII de diciembre de 2026. Los topes y demás reglas pueden cambiar; verifica el período aplicable en la Superintendencia de Pensiones y el SII antes de calcular. Revisas tu liquidación y ves dos cifras distintas: \"sueldo bruto\" y \"remuneración imponible\". En algunos casos son iguales. En otros, la imponible es menor. Esa diferencia importa porque AFP, salud y AFC se calculan sobre el imponible; el impuesto de segunda categoría, sobre la renta líquida imponible (el imponible menos esas cotizaciones). Si ya sabes qué es el imponible y quieres calcular el líquido completo, salta a la . Si tienes el número y quieres auditar las líneas del comprobante, ve a . Y si quieres distinguir cuáles de esos descuentos son legales, cuáles autorizaste y cuáles no deberían estar, revisa la guía de . ## ¿Qué es el sueldo imponible? Definición legal El **sueldo imponible** (o remuneración imponible) es la parte de la remuneración que sirve de base a las cotizaciones previsionales y al Impuesto de Segunda Categoría. El define qué es remuneración y qué queda e",
-      "wordCount": 1919,
+      "wordCount": 1923,
       "sourceFile": "sueldo-imponible-chile.md"
     },
     {

@@ -56,12 +56,12 @@ const apvFaqs = [
   {
     question: "¿Puedo retirar mi APV antes de jubilar?",
     answer:
-      "Sí, pero un retiro anticipado tiene costo tributario. En Régimen A debes devolver la bonificación estatal. En Régimen B, el retiro no destinado a pensión paga un impuesto único cuya tasa es la del retiro (el IGC que genera el retiro dividido por su monto reajustado) multiplicada por 1,1 y aumentada en 3 puntos porcentuales (art. 42 bis N°3 LIR); la AFP retiene 15% como abono a ese impuesto. Quienes ya son pensionados o cumplen los requisitos de edad y pensión del DL 3.500 no pagan esos recargos.",
+      "Sí, pero un retiro anticipado tiene costo tributario. En Régimen A se devuelve a Tesorería el 15% del monto retirado, o el saldo de bonificaciones si es menor. En Régimen B, el retiro no destinado a pensión paga un impuesto único cuya tasa es la del retiro (el IGC que genera el retiro dividido por su monto reajustado) multiplicada por 1,1 y aumentada en 3 puntos porcentuales (art. 42 bis N°3 LIR); la AFP retiene 15% como abono a ese impuesto. Quienes ya son pensionados o cumplen los requisitos de edad y pensión del DL 3.500 no pagan esos recargos.",
   },
   {
     question: "¿Cuánto es el monto máximo de APV que puedo aportar al año?",
     answer:
-      "El tope con beneficio tributario es 600 UF anuales en Régimen B. En Régimen A, el bono estatal se topa en 6 UTM anuales (15% sobre lo aportado hasta ese límite).",
+      "El límite conjunto A y B es 600 UF anuales. En A se bonifica el 15% del ahorro elegible hasta 10 veces las cotizaciones obligatorias computables del año, con un bono máximo de 6 UTM.",
   },
   {
     question: "¿El APV reduce mi impuesto en la Operación Renta?",
@@ -135,34 +135,40 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="sueldo"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Sueldo bruto mensual ($)"
           placeholder="Ej: 1.500.000"
-          min="0"
           hint="Ingresa el bruto total. Si tu liquidación separa colación, movilización u otros no imponibles, puedes ajustar el imponible abajo."
         />
 
         <CalculatorField
           id="sueldo-imponible"
+          type="text"
+          inputAttrs={{
+            inputmode: "numeric",
+            "data-profile-bind": "sueldoImponible",
+          }}
           label="Sueldo imponible mensual ($) - opcional"
           placeholder="Ej: 1.350.000"
-          min="0"
-          inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
           hint="Si lo dejas vacío, el simulador usa el bruto como aproximación de imponible."
         />
 
         <CalculatorField
           id="ahorro"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Ahorro APV mensual ($)"
           placeholder="Ej: 100.000"
-          min="0"
           hint={`Para recibir el bono máximo del Régimen A necesitas ahorrar al menos ~${formatCurrency(monthlyRegimeATarget)}/mes (≈ 40 UTM / 12).`}
         />
 
         <CalculatorField
           id="aporte-directo-anual"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Aporte directo adicional anual ($) - opcional"
           placeholder="Ej: 1.000.000"
-          min="0"
           value="0"
           hint={`Úsalo solo si además haces depósitos directos fuera de planilla. En Régimen B ese beneficio suele reflejarse en Operación Renta y comparte el tope anual conjunto de ~${formatCurrency(annualRegimeBContributionCap)} (600 UF) con los descuentos por planilla.`}
         />
@@ -395,7 +401,7 @@ const calculatorNextStepItems = [
           },
           {
             aspecto: "Retiro anticipado",
-            a: "Debes devolver el bono recibido",
+            a: "Se devuelve el 15% de lo retirado, o el saldo de bonificaciones si es menor",
             b: "Impuesto único: tasa media del retiro × 1,1 + 3 pp (AFP retiene 15% como abono)",
           },
         ]}
@@ -429,7 +435,8 @@ const calculatorNextStepItems = [
         </li>
       </ul>
       <p>
-        Si retiras antes de jubilar, en Régimen A devuelves el bono. En Régimen
+        Si retiras antes de jubilar, en Régimen A se devuelve a Tesorería el 15%
+        del monto retirado, o el saldo de bonificaciones si es menor. En Régimen
         B, el retiro no destinado a pensión paga un{" "}
         <strong>impuesto único</strong>: su tasa es la tasa media del retiro
         (ΔIGC ÷ monto retirado) <strong>multiplicada por 1,1</strong> y{" "}
@@ -442,7 +449,11 @@ const calculatorNextStepItems = [
       <p class="text-sm text-muted">
         Valores referenciales. Parámetros económicos vigentes al momento del
         build. Si no ingresas el imponible, este simulador usa tu sueldo bruto
-        como aproximación. En Régimen B trata el tope de 50 UF mensuales para
+        como aproximación. El cálculo supone aportes elegibles. Verifica por
+        separado el límite del ahorro bonificable de 10 veces las cotizaciones
+        obligatorias computables del año y el máximo conjunto de 600 UF entre A
+        y B. La UF de referencia no reproduce la valorización de cada depósito
+        ni el cierre anual. En Régimen B trata el tope de 50 UF mensuales para
         aportes por planilla y el tope conjunto anual de 600 UF como referencias
         normativas para estimar beneficio tributario. Para información oficial
         visita la{" "}
@@ -572,10 +583,11 @@ const calculatorNextStepItems = [
       <h3>¿Puedo retirar mi APV antes de jubilar?</h3>
       <p>
         Sí, puedes retirar el APV antes de pensionarte, pero el retiro
-        anticipado conlleva un costo tributario. Si usaste Régimen A, debes
-        devolver la bonificación estatal recibida. Si usaste Régimen B, el monto
-        retirado no destinado a pensión paga un <strong>impuesto único</strong>{" "}
-        cuya tasa es la tasa media del retiro (ΔIGC ÷ monto retirado){" "}
+        anticipado conlleva un costo tributario. Si usaste Régimen A, se
+        devuelve a Tesorería el 15% del monto retirado, o el saldo de
+        bonificaciones si es menor. Si usaste Régimen B, el monto retirado no
+        destinado a pensión paga un <strong>impuesto único</strong> cuya tasa es
+        la tasa media del retiro (ΔIGC ÷ monto retirado){" "}
         <strong>multiplicada por 1,1</strong> más{" "}
         <strong>3 puntos porcentuales</strong> (art. 42 bis N°3 LIR); la AFP
         retiene 15% como abono. Quienes ya son pensionados o cumplen los
@@ -586,11 +598,10 @@ const calculatorNextStepItems = [
 
       <h3>¿Cuánto es el monto máximo de APV que puedo aportar al año?</h3>
       <p>
-        El tope del APV con beneficio tributario es{" "}
-        <strong>600 UF anuales</strong> en Régimen B. Para el Régimen A, el bono
-        estatal se topa en el equivalente a 6 UTM anuales (15% sobre lo aportado
-        hasta ese tope). Puedes aportar más allá de estos límites, pero el
-        exceso no recibe beneficio tributario.
+        El límite conjunto A y B es <strong>600 UF anuales</strong>. En A se
+        bonifica el 15% del ahorro elegible hasta 10 veces las cotizaciones
+        obligatorias computables del año, con un bono máximo de 6 UTM. Lo que
+        exceda estos límites no recibe beneficio tributario.
       </p>
 
       <h3>¿El APV reduce mi impuesto en la Operación Renta?</h3>
@@ -625,6 +636,8 @@ const calculatorNextStepItems = [
 <script>
   import "@/scripts/calculator-prefill";
   import { calculateApvComparison } from "@/application/use-cases/CalculateApvComparison";
+  import { parseCalculatorPesos } from "@/utils/parseCLNumber";
+  import { visibleApvStrategy } from "@/utils/apvView";
   import { parseContractType } from "@/utils/contractType";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { emitApvError, resetApvErrorDedupe } from "@/utils/apvErrorTelemetry";
@@ -701,30 +714,30 @@ const calculatorNextStepItems = [
       return;
     }
 
-    const bruto =
-      parseFloat(
-        (document.getElementById("sueldo") as HTMLInputElement).value
-      ) || 0;
-    const imponibleRaw = parseFloat(
-      (document.getElementById("sueldo-imponible") as HTMLInputElement).value
-    );
-    const imponible =
-      Number.isFinite(imponibleRaw) && imponibleRaw > 0
-        ? imponibleRaw
-        : undefined;
-    const ahorro =
-      parseFloat(
-        (document.getElementById("ahorro") as HTMLInputElement).value
-      ) || 0;
-    const aporteDirectoAnual =
-      parseFloat(
-        (document.getElementById("aporte-directo-anual") as HTMLInputElement)
-          .value
-      ) || 0;
+    // Montos en pesos: "1.500.000" es un millón y medio; vacío cuenta como 0.
+    const readPesos = (id: string) => {
+      const raw = (document.getElementById(id) as HTMLInputElement).value;
+      if (raw.trim() === "") return 0;
+      const value = parseCalculatorPesos(raw);
+      return value !== undefined && value >= 0 ? value : Number.NaN;
+    };
+    const bruto = readPesos("sueldo");
+    const imponibleRaw = readPesos("sueldo-imponible");
+    const ahorro = readPesos("ahorro");
+    const aporteDirectoAnual = readPesos("aporte-directo-anual");
+    const montosInvalidos = [
+      bruto,
+      imponibleRaw,
+      ahorro,
+      aporteDirectoAnual,
+    ].some(Number.isNaN);
+    const imponible = imponibleRaw > 0 ? imponibleRaw : undefined;
 
-    if (bruto <= 0 || ahorro + aporteDirectoAnual <= 0) {
+    if (montosInvalidos || bruto <= 0 || ahorro + aporteDirectoAnual <= 0) {
       showFormError(
-        "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
+        montosInvalidos
+          ? "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
+          : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
       );
       emitApvError("validation");
       return;
@@ -877,17 +890,20 @@ const calculatorNextStepItems = [
       const strategyLabel = document.createElement("strong");
       strategyLabel.textContent = "Sugerencia orientativa:";
 
+      const { strategy, mixedExceedsJointCap } = visibleApvStrategy(resultado);
+
       const strategyCopy =
-        resultado.recommendedStrategy === "A"
+        strategy === "A"
           ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen A."
-          : resultado.recommendedStrategy === "B"
+          : strategy === "B"
             ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen B."
-            : ` Podría convenirte dividir el aporte: ${fmt(
-                resultado.mixedStrategy.contributionToRegimeA
-              )} en A y ${fmt(resultado.mixedStrategy.contributionToRegimeB)} en B.`;
+            : strategy === undefined
+              ? " No calculamos una combinación dentro del límite conjunto de 600 UF anuales. Repartir entre A y B podría rendir más que cualquiera de las dos opciones por separado."
+              : ` Podría convenirte dividir el aporte: ${fmt(
+                  resultado.mixedStrategy.contributionToRegimeA
+                )} en A y ${fmt(resultado.mixedStrategy.contributionToRegimeB)} en B.`;
 
       strategyMessage.append(strategyLabel, strategyCopy);
-
       const regimeACard = buildCard(
         "Régimen A — Bono del Estado",
         "text-blue-700 dark:text-blue-400",
@@ -913,9 +929,7 @@ const calculatorNextStepItems = [
             value: fmt(resultado.regimeA.annualContributionForMaxBonus),
           },
         ],
-        resultado.recommendedStrategy === "A"
-          ? "Sugerencia orientativa"
-          : undefined
+        strategy === "A" ? "Sugerencia orientativa" : undefined
       );
 
       const regimeBCard = buildCard(
@@ -955,12 +969,11 @@ const calculatorNextStepItems = [
             value: fmt(resultado.regimeB.annualBenefit),
           },
         ],
-        resultado.recommendedStrategy === "B"
-          ? "Sugerencia orientativa"
-          : undefined
+        strategy === "B" ? "Sugerencia orientativa" : undefined
       );
 
       const shouldRenderMixedCard =
+        !mixedExceedsJointCap &&
         resultado.mixedStrategy.contributionToRegimeA > 0 &&
         resultado.mixedStrategy.contributionToRegimeB > 0;
 
@@ -990,9 +1003,7 @@ const calculatorNextStepItems = [
                 value: fmt(resultado.mixedStrategy.monthlyBenefit),
               },
             ],
-            resultado.recommendedStrategy === "MIXED"
-              ? "Sugerencia orientativa"
-              : undefined
+            strategy === "MIXED" ? "Sugerencia orientativa" : undefined
           )
         : null;
 
@@ -1012,16 +1023,18 @@ const calculatorNextStepItems = [
       markResultState(resultContainer, "result");
 
       const _annualBenefit =
-        resultado.recommendedStrategy === "A"
+        strategy === "A"
           ? resultado.regimeA.annualBonus
-          : resultado.recommendedStrategy === "B"
+          : strategy === "B"
             ? resultado.regimeB.annualBenefit
             : resultado.mixedStrategy.monthlyBenefit * 12;
 
       document.dispatchEvent(
         new CustomEvent("calculator:result", {
           detail: {
-            summaryText: `Simulador APV: régimen recomendado ${resultado.recommendedStrategy} — beneficio anual estimado ${fmt(_annualBenefit)}`,
+            summaryText: strategy
+              ? `Simulador APV: régimen recomendado ${strategy} — beneficio anual estimado ${fmt(_annualBenefit)}`
+              : "Simulador APV: sin recomendación, el reparto supera el límite conjunto de 600 UF anuales",
           },
         })
       );

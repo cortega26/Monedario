@@ -1,0 +1,15 @@
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  outputDir: "../proof889/pw",testDir: "./tests/accessibility",
+  timeout: 30000,
+  use: {
+    baseURL: "http://127.0.0.1:48912",
+    headless: true,
+  },
+  webServer: {
+    command: "python3 -m http.server 48912 --bind 127.0.0.1 --directory dist",
+    port: 48912,
+    reuseExistingServer: !process.env.CI,
+  },
+});

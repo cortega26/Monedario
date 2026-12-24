@@ -1,0 +1,369 @@
+{
+  "auditId": "cierre-ipc-20261213",
+  "protocolVersion": "v1",
+  "scope": {
+    "commit": "c10c6445fb2e0cec9a415211d530904778556a7a",
+    "files": {
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/01-brief.yaml": "84557eb6c1e60fa754f65ecf3e04f4fa75653ce3660cf750a927976bbccead7d",
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/02-dossier.md": "afe2f46c55b1716e8019961dd2403f9c41ffd21b35f6d5c21ac43cf762c95e3e",
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/03-outline.md": "77e4d3f3e954f0a791524b1d2d5a4ae1d6723e11c8dacd16d3688c6993e42a77",
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/04-draft.md": "c918257173a10171f7077430c1f7fc0933dc9cdfcf2b18fe659ff09428471fdf",
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/07-publish-packet.md": "c419502b2bf0aa1ae36e1a453b183b0ea1de0f4053ec304a308235aaf014f965",
+      "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre/sources.yaml": "7814fc1cda4e5e7f9b03eb876108cca209006b4d077b93fc3f2a997029182c1c",
+      "dist/calculadoras/actualizador-inflacion/index.html": "18db0da33e55af5d5254e86688b59b396ecd881bc9a688a3f2b66db55c888bbe",
+      "dist/llms-full.txt": "b928126e24219da0a7ca2c56320ee7d3a1a4dfbf10c4c8571e948ef02ad58ac8",
+      "dist/llms.txt": "3087fd2c219c01e75950f7bdfc8c94849a7e5078d4f14b08930f56f484d4c441",
+      "dist/posts/que-es-el-ipc-chile-como-se-calcula/index.html": "a6f3c759bdc99f8c21dac4e0fcce9e2c1fe8bf6088b4fb44449a18f484e6c444",
+      "dist/rss.xml": "9d17121d01be99e2bcd1a32a2a33efca3a4baa8561d580e02f0652a00dca5810",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/axe.txt": "10b2a15ac8ecb05f6a6b5a7337f2c0600cf3f1f4f5c52b9a587db9d007472a52",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/calc.py.txt": "d02966721ca55bb420c46c1b25cc609bffc5d8ab744e025b68b1c6fd85492a33",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/calc.txt": "e253de924a8ad92b4ab2bd423743179db2811b8a1d618a70f6c56dc2f7cd2972",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/corrections.txt": "37e26a10f287bc5efa1ea9611ecf9c58e419297e82d15f1164008d63e922760b",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/html.txt": "138624ecded85fb3dd5be810c945b4ebb290c8c1136a5b9b02b3b492bc853c96",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/llms.txt": "05255e798cd6f12dc66731116cbed309ade9402e308d45a2fa1fe12ee5a2acc7",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/motor.txt": "33d7c5f6a9a386f5770c5482a36fa8a8fa5e51e98f7a880bf21609bf62be4567",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/schema.txt": "413b7f95c84fbd1beb74d9b0238d25fa52fc78eff9515340250ffa01ec1df7b0",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/tool.txt": "f64da7d4168d15382b518f8917bcde137c6c0018359121419a13dee8252062da",
+      "src/data/blog/que-es-el-ipc-chile-como-se-calcula.md": "c918257173a10171f7077430c1f7fc0933dc9cdfcf2b18fe659ff09428471fdf",
+      "src/data/correcciones.json": "3c2dfc468e25727d3cd91a787d4a5b6aa4c0381b62e4629ca404831155af35a6",
+      "src/infrastructure/economic/economic-parameters.snapshot.json": "c8cf858297b0ff9f992f8dbce1fb42efbd59cab4a4c3195787e228cc685d6498",
+      "src/pages/calculadoras/actualizador-inflacion.astro": "a8809167e070ab04e5f5156c85bf00e8ad2bd623d41a34b1f2d49369447fa178",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/independent.py.txt": "e90278dd59d55d5241578b844edf3e08b99991395cb69c4f093ef9f4ef5efa30",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/independent.txt": "b7a2b218b62872a4d21263498834b813847a23373a7ed6c0539a5f27c8c76b1f",
+      "docs/editorial/audits/cierre-ipc-20261213/evidence/runtime-independent.txt": "dc7c08e45b3334242d3b145de51228931f91ac678d1aa517158eede0c3008ec5"
+    },
+    "vectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "slug": "que-es-el-ipc-chile-como-se-calcula",
+    "packet": "artifacts/editorial/que-es-el-ipc-chile-como-se-calcula/20261213-0917-cierre"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "node": "v22.24.0",
+    "pnpm": "11.7.0"
+  },
+  "status": "blocked-until-audited",
+  "auditor": {
+    "role": "MathAuditAgent",
+    "model": "claude-sonnet-5-5",
+    "session": "6f5415d5-1f3e-4e36-a401-547ac6d28e56",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "commands": [
+      "python3 -I evidence/independent.py.txt"
+    ],
+    "edgeCases": [
+      "Véase 03-report.md y evidencia del artículo"
+    ]
+  },
+  "humanSignoff": null,
+  "verdict": "FAIL",
+  "claims": [
+    {
+      "id": "1",
+      "claim": "La canasta usa ponderaciones de gasto (índice de tipo Laspeyres).",
+      "source": "INE metodología base 2023=100, §5 (referencia en la matriz del dossier)",
+      "evidenceRef": "02-dossier.md matriz fila 1; sin extracto en «Fuentes y extractos»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "2",
+      "claim": "El seguimiento es mensual y de alcance nacional.",
+      "source": "INE §5, nota 43 (referencia en la matriz del dossier)",
+      "evidenceRef": "02-dossier.md matriz fila 2; sin extracto",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "3",
+      "claim": "El gasto individual puede diferir del índice porque los pesos del hogar difieren.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt, control V10 (promedio simple frente a ponderado)",
+      "independentValue": "promedio simple 0,4833 distinto del ponderado 0,3666",
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "4",
+      "claim": "La variación mensual compara con el mes anterior.",
+      "source": "INE metodología, §8.1.4 pp. 89–91, consulta 2026-12-13 (paráfrasis en el dossier)",
+      "evidenceRef": "02-dossier.md «Fuentes y extractos»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "5",
+      "claim": "La variación acumulada compara con diciembre del año previo.",
+      "source": "INE metodología, §8.1.4 pp. 89–91, consulta 2026-12-13 (paráfrasis)",
+      "evidenceRef": "02-dossier.md «Fuentes y extractos»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "6",
+      "claim": "La variación a doce meses compara con el mismo mes del año anterior.",
+      "source": "INE metodología, §8.1.4 pp. 89–91, consulta 2026-12-13 (paráfrasis)",
+      "evidenceRef": "02-dossier.md «Fuentes y extractos»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "7",
+      "claim": "En diciembre la variación acumulada y la de doce meses coinciden.",
+      "source": "INE metodología, §8.1.4 y nota 83 (sin extracto literal)",
+      "evidenceRef": "evidence/calc.txt (producto telescópico, m=12 frente a control m=9); evidence/independent.txt V7 (comparación tautológica, no se considera evidencia)",
+      "independentValue": null,
+      "engineValue": "calc.py: acumulada y anual a 12 meses coinciden en m=12 y difieren en m=9 (0,05 frente a 0,0294…)",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "8",
+      "claim": "Las ponderaciones ficticias 19,8 + 11,5 + 12,3 + 9,1 + 5,9 + 41,4 suman 100.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V8",
+      "independentValue": "100,0",
+      "engineValue": "100 (artículo)",
+      "status": "OK"
+    },
+    {
+      "id": "9",
+      "claim": "Aporte de alimentos: 0,198 × 0,8 = 0,1584 pp.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V9",
+      "independentValue": "0,1584",
+      "engineValue": "0,1584 (artículo; calc.txt no imprime aportes individuales)",
+      "status": "OK"
+    },
+    {
+      "id": "10",
+      "claim": "Total ficticio 0,3666 %, redondeado a un decimal 0,4 % (incluye aporte negativo de transporte −0,0615).",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V10; evidence/calc.txt línea «ponderación»",
+      "independentValue": "0,3666; redondeo 0,4; aporte de transporte −0,0615",
+      "engineValue": "0.3666 (calc.txt)",
+      "status": "OK"
+    },
+    {
+      "id": "11",
+      "claim": "Variación anual simulada (105/100 − 1) × 100 = 5 %.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V11; evidence/calc.txt",
+      "independentValue": "5,00",
+      "engineValue": "0.05 (calc.txt)",
+      "status": "OK"
+    },
+    {
+      "id": "12",
+      "claim": "Variación acumulada simulada (105/102 − 1) × 100 ≈ 2,94 %.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V12; evidence/calc.txt",
+      "independentValue": "2,94 (control: distinta de la anual)",
+      "engineValue": "0.029411764705882352941176471 (calc.txt)",
+      "status": "OK"
+    },
+    {
+      "id": "13",
+      "claim": "Dos alzas de 0,4 % y 0,2 % componen (1,004 × 1,002 − 1) × 100 = 0,6008 %.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V13; evidence/calc.txt",
+      "independentValue": "0,600800 (control: la suma ingenua 0,6 es distinta)",
+      "engineValue": "0.006008 (calc.txt)",
+      "status": "OK"
+    },
+    {
+      "id": "14",
+      "claim": "El INE informa la variación a más tardar el día 8.",
+      "source": "Banco Central de Chile, ficha metodológica UF pp. 1–3, consulta 2026-12-12 (paráfrasis en el dossier)",
+      "evidenceRef": "02-dossier.md «Fuentes y extractos»",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "15",
+      "claim": "La UF se reajusta a diario del 10 de un mes al 9 del siguiente con el IPC del mes previo.",
+      "source": "Banco Central de Chile, ficha metodológica UF pp. 1–3 (paráfrasis; solo la primera frase está entre comillas)",
+      "evidenceRef": "evidence/independent.txt V15 (solo conteo de días del período 10→9)",
+      "independentValue": "períodos de 28 (feb 2027), 29 (feb 2028), 31 (dic 2026) y 30 (nov 2026) días, coherentes; la regla normativa no se verifica",
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "16",
+      "claim": "Con ingreso fijo y costo de la canasta creciente, el ingreso compra menos.",
+      "source": null,
+      "evidenceRef": "02-dossier.md fila 16 (identidad analítica: ingreso dividido por costo)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "17",
+      "claim": "Una cuota fija en UF cuesta más pesos si sube la UF y menos si baja.",
+      "source": "Banco Central de Chile, ficha UF: «La Unidad de Fomento (UF) es un índice de reajustabilidad»",
+      "evidenceRef": "02-dossier.md fila 17 (cantidad × valor de referencia)",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "OK"
+    },
+    {
+      "id": "18",
+      "claim": "La división Alimentos y Bebidas no Alcohólicas pesa 22,15348 % (base 2023).",
+      "source": "INE metodología base 2023=100, tabla 4, p. 28, consulta 2026-12-13 (la cifra no está entre comillas en el dossier)",
+      "evidenceRef": "02-dossier.md «Fuentes y extractos»; sin recuperación independiente",
+      "independentValue": null,
+      "engineValue": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "19",
+      "claim": "En diciembre, 107,1 sobre 102 da 5 % tanto acumulado como a doce meses.",
+      "source": null,
+      "evidenceRef": "evidence/independent.txt V19; evidence/calc.txt",
+      "independentValue": "107,1/102 = 1,05 exacto",
+      "engineValue": "0.050000000000000000000000001 (calc.txt; ruido de 1e-27 del contexto decimal de 28 dígitos)",
+      "status": "OK"
+    },
+    {
+      "id": "20",
+      "claim": "Serie del actualizador de inflación de 2025-01 a 2026-11 (23 tasas mensuales; 323 entradas desde 2000-01).",
+      "source": "mindicador.cl y serie BCCh G073.IPC.VAR.2023.M según tool.txt; sin extracto INE en el expediente",
+      "evidenceRef": "evidence/motor.txt; evidence/calc.txt; evidence/calc.py.txt; evidence/independent.txt V20 (circular)",
+      "independentValue": "factor 1,0883; 8,8 %; 323 entradas (coherencia calculada desde la salida del motor; las tasas no se reimplementaron)",
+      "engineValue": "$108.834; factor 1.0883; 23 meses; calc.txt 108834",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "21",
+      "claim": "El simulador encadena desde el mes elegido inclusive; excluir enero deja 22 meses.",
+      "source": null,
+      "evidenceRef": "evidence/motor.txt; evidence/calc.txt; evidence/independent.txt V21",
+      "independentValue": "23 meses inclusive desde 2025-01; 22 excluyendo enero",
+      "engineValue": "motor «23 meses encadenados»; calc.txt 23 meses = 108834 y 22 meses = 107650 (sin corrida del motor desde febrero)",
+      "status": "OK"
+    },
+    {
+      "id": "D1",
+      "claim": "Al 2026-12-13 la vigencia declarada (2026-08-03) tiene 132 días, 102 sobre el SLA de 30.",
+      "source": "04-draft.md: validAsOf 2026-08-03, maxDays 30, banner «Información vigente al 2026-08-03»",
+      "evidenceRef": "evidence/independent.txt D1; evidence/html.txt",
+      "independentValue": "132 días; 102 de exceso",
+      "engineValue": "banner y validAsOf 2026-08-03 frente a updatedDate y dateModified 2026-12-13",
+      "status": "OK"
+    }
+  ],
+  "defects": [
+    {
+      "id": "C-IPC-D1",
+      "severity": "alta",
+      "surface": "product",
+      "description": "Vigencia no renovada. El banner «Información vigente al 2026-08-03», `articleLead.validAsOf` y la línea «base de referencia del artículo a agosto de 2026» siguen en agosto. `updatedDate`, dateModified del JSON-LD y «Actualizado» de llms indican 2026-12-13, y el dossier consultó las fuentes el 2026-12-12 y el 2026-12-13. Son 132 días de antigüedad total, 102 sobre maxDays 30, y `reviewPolicy.computedAt` es 2026-05-06. El dossier admite «SLA pendiente». Hay contradicción de frescura entre superficies (NORMA §1.1 puntos 3, 8 y 9).",
+      "status": "open"
+    },
+    {
+      "id": "C-IPC-D2",
+      "severity": "media",
+      "surface": "product",
+      "description": "Apertura parcialmente corregida. Se agregó la Respuesta rápida, pero `articleLead.answer` sigue diciendo que el IPC mide «la variación mensual», lo que contradice las tres comparaciones que el artículo distingue. La Respuesta rápida no incluye excepciones ni vigencia propias según la plantilla de §2.3; la vigencia queda en un banner aparte y vencido.",
+      "status": "open"
+    },
+    {
+      "id": "C-IPC-D3",
+      "severity": "media",
+      "surface": "product",
+      "description": "Respaldo de canasta incompleto. Los extractos del dossier son paráfrasis (solo se cita entre comillas el nombre de la división), y la cifra 22,15348 % queda fuera de las comillas. Siguen sin extracto la lista de divisiones y la lista de contenidos del informe mensual INE (variación mensual, acumulada, a 12 meses, desglose por división, y las etiquetas «IPC del mes» e «inflación»).",
+      "status": "open"
+    },
+    {
+      "id": "M-D1",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "Evidencia aún incompleta de superficies. Faltan salidas de rss.xml, de dist/llms.txt (resumen) y del snapshot económico, así como las referencias volatileData (economic.ipc.monthly_variation, economic.uf.value), el catálogo calculatorPortfolio.ts, el contenido relacionado, la ausencia de noindex, la resolución de enlaces y las guardas de regresión (§5). El motor se ejecutó con un solo vector (2025-01, 100000), sin origen en febrero, noviembre ni casos inválidos.",
+      "status": "open"
+    },
+    {
+      "id": "C-IPC-A1",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "El expediente sigue sin extracto de INE §5 (Laspeyres) ni de las notas 43 y 83. Faltan los campos R2 (url, quote literal y retrievedAt) de las filas 1, 2, 4 a 7, 14, 15 y 18.",
+      "status": "open"
+    },
+    {
+      "id": "M-D3",
+      "severity": "media",
+      "surface": "audit-package",
+      "description": "La reimplementación independiente contiene comprobaciones tautológicas. V7 «acum dic == anual dic» compara la misma expresión q((idx/102−1)×100, 6) en ambos lados, pese a un comentario que dice lo contrario, y V7-cadena y V15-factor son identidades por construcción. V20 usa 108834 tomado de la salida del motor como valor «independiente». El cierre imprime «Divergencias/tautologías: 0» sin detectarlas. Además declara que las 23 tasas no están en el paquete, cuando calc.py.txt las contiene.",
+      "status": "open"
+    },
+    {
+      "id": "M-D4",
+      "severity": "baja",
+      "surface": "audit-package",
+      "description": "Reproducibilidad R7 incompleta. 00-scope.json no tiene `method.commands`. scope.files omite preflight.md, independent.py.txt, independent.txt, runtime-independent.txt y src/data/economic-history/ipc-historico.json (SHA citado solo en el encabezado de calc.py.txt). La referencia TD-0117 del preflight no está definida en el paquete. Los hashes del alcance no pudieron recomputarse en esta sesión.",
+      "status": "open"
+    },
+    {
+      "id": "M-D5",
+      "severity": "media",
+      "surface": "product",
+      "description": "La serie mensual del actualizador (23 tasas, 2025-01 a 2026-11) no tiene ancla primaria. La página la ingiere del agregador mindicador.cl con relleno BCCh, sin URL INE, extracto ni fecha de recuperación en el expediente, y ipc-historico.json no está en scope.files. Las fuentes de la página muestran «Verificado: 2026-06» junto a datos a noviembre de 2026. La coherencia calc.txt = motor ($108.834) no prueba la veracidad de las tasas.",
+      "status": "open"
+    },
+    {
+      "id": "M-D6",
+      "severity": "media",
+      "surface": "product",
+      "description": "La afirmación «gasto de referencia de los hogares urbanos» no tiene fila en la matriz ni extracto. Es una afirmación de cobertura, tipo de contenido que la corrección del 2026-12-12 retiró por falta de respaldo. Además es incoherente con «hogares chilenos» (misma sección) y con «IPC nacional» (preguntas frecuentes y fila 2).",
+      "status": "open"
+    },
+    {
+      "id": "M-D7",
+      "severity": "baja",
+      "surface": "product",
+      "description": "Datos estructurados desalineados. El BreadcrumbList muestra «Que es el ipc chile como se calcula» (derivado del slug, sin tildes ni mayúsculas). `citation` e `isBasedOn` omiten el PDF de metodología INE base 2023 que el cuerpo declara como fuente primaria.",
+      "status": "open"
+    },
+    {
+      "id": "M-D8",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La entrada correcciones.json del 2026-12-13 es vaga: «Faltaba explicar…» no dice qué dato nuevo se agregó (peso 22,15348 %, ejemplo 107,1/102, semántica inclusive del actualizador). Cita una URL INE (/estadisticas/economia/indices-de-precio-e-inflacion/…) distinta de la del artículo (/estadisticas-por-tema/precios-e-inflacion/…), sin evidencia de cuál resuelve. No cita la metodología §8.1.4, la tabla 4 ni la ficha BCCh usadas en la edición (§5.4).",
+      "status": "open"
+    },
+    {
+      "id": "M-D9",
+      "severity": "baja",
+      "surface": "product",
+      "description": "La pregunta frecuente «¿Cuándo publica el INE el dato?» responde con la ficha UF del Banco Central, que habla de que el INE «informa» a más tardar el día 8. No cita el calendario de publicación del INE, que es público y fetcheable (§2.4), y mezcla informar al Banco Central con publicar.",
+      "status": "open"
+    }
+  ]
+}

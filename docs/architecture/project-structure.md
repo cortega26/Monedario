@@ -19,7 +19,6 @@ Monedario/
 │   │   └── ADR-20260303-editorial-artifacts-gate-phase1.md
 │   ├── architecture/
 │   │   ├── DOMAIN_CONTRACT_BOUNDARIES.md
-│   │   ├── documentation-restructure-workbook.md
 │   │   └── project-structure.md
 │   ├── audits/
 │   ├── development/

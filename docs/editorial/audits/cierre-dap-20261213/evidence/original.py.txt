@@ -1,0 +1,58 @@
+import math
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP, ROUND_HALF_EVEN
+getcontext().prec = 60
+HU, HE = ROUND_HALF_UP, ROUND_HALF_EVEN
+def q(x, p="1", m=HU): return D(x).quantize(D(p), rounding=m)
+def fr(d): return D(d) / D(365)
+def simple(r, d): return 1 + D(r) * fr(d)
+def comp(r, d): return (1 + D(r)) ** fr(d)
+def be(rp, ru, d): return simple(rp, d) / simple(ru, d) - 1
+def pct(x, p="0.01"): return q(x * 100, p)
+CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+def doy(m, d): return CUM[m - 1] + d
+fails = []
+def chk(cid, mine, shown):
+    ok = D(str(mine)) == D(str(shown))
+    if not ok:
+        fails.append(cid)
+    print(f"{cid:34s} independiente={mine} publicado={shown} {'OK' if ok else 'DIVERGENT'}")
+M = D(1000000)
+d = 180
+sp, su1, su2 = simple("0.08", d), simple("0.02", d) * simple("0.04", d), simple("0.02", d) * simple("0.08", d)
+chk("V6 pesos 180d", q(M * sp), 1039452)
+chk("V7 UF esc1 (4%)", q(M * su1), 1029784)
+chk("V8 UF esc2 (8%)", q(M * su2), 1049704)
+chk("V9 pesos real esc1 %", pct(sp / simple("0.04", d) - 1), "1.93")
+chk("V10 pesos real esc2 %", pct(sp / simple("0.08", d) - 1), "0.00")
+chk("V11 UF real esc1 %", pct(su1 / simple("0.04", d) - 1), "0.99")
+chk("V11b UF real esc2 %", pct(su2 / simple("0.08", d) - 1), "0.99")
+b = be("0.08", "0.02", d)
+chk("V12 equilibrio % (lead/ancla)", pct(b), "2.93")
+print("  equilibrio exacto %:", pct(b, "0.0000001"), "| formula errada 0,06*f %:", pct(D("0.06") * fr(d)), "(difiere de 2,93)")
+chk("V13 simple 180d % (4 dec)", pct(sp - 1, "0.0001"), "3.9452")
+chk("V13b efectiva 180d % (4 dec)", pct(comp("0.08", d) - 1, "0.0001"), "3.8683")
+dU1, dU2 = simple("0.04", d) - 1, simple("0.08", d) - 1
+chk("Coherencia esc1: dUF<umbral => pesos gana", (dU1 < b) and (q(M * sp) > q(M * su1)), True)
+chk("Coherencia esc2: dUF>umbral => UF gana", (dU2 > b) and (q(M * su2) > q(M * sp)), True)
+chk("Empate exacto: UF con dUF=umbral", q(M * simple("0.02", d) * (1 + b), "0.000001"), q(M * sp, "0.000001"))
+chk("V19 interes bruto motor", q(M * sp) - M, 39452)
+chk("V19b rentabilidad periodo % (3 dec)", pct(sp - 1, "0.001"), "3.945")
+chk("Calc FAQ 5M 5% 180d interes", q(D(5000000) * D("0.05") * fr(180)), 123288)
+chk("Calc FAQ 5M 5% 180d monto", D(5000000) + q(D(5000000) * D("0.05") * fr(180)), 5123288)
+chk("Calc paso 5M 6% 90d interes", q(D(5000000) * D("0.06") * fr(90)), 73973)
+chk("Calc paso 5M 6% 90d monto", D(5000000) + q(D(5000000) * D("0.06") * fr(90)), 5073973)
+chk("Fechas: 2026-08-03 a 2026-12-13 dias", doy(12, 13) - doy(8, 3), 132)
+chk("Exceso sobre maxDays=30", doy(12, 13) - doy(8, 3) - 30, 102)
+print("--- casos borde (sin valor publicado; el coordinador compara con el motor) ---")
+print("pesos=UF 8%/8% umbral:", be("0.08", "0.08", d))
+print("pesos 2% < UF 8% umbral % (negativo):", pct(be("0.02", "0.08", d), "0.0001"))
+print("plazo 365 umbral % (0,06/1,02):", pct(be("0.08", "0.02", 365), "0.0001"))
+print("plazo 0 umbral:", be("0.08", "0.02", 0), "| plazo 1 dia %:", pct(be("0.08", "0.02", 1), "0.000001"))
+print("tasa 0 en ambos umbral:", be("0", "0", d))
+print("empate half: 365*50%*1/365 =", D(365) * D("0.5") * fr(1), "half-up", q(D(365) * D("0.5") * fr(1)), "half-even", q(D(365) * D("0.5") * fr(1), "1", HE))
+print("redondeo anticipado (tasas a 2 dec) pesos:", q(M * (1 + q(D("0.08") * fr(d), "0.0001"))), "vs", q(M * sp))
+print("compuesto vs simple en pesos 1M 8% 180d:", q(M * comp("0.08", d)), q(M * sp), "dif", q(M * (sp - comp("0.08", d))))
+print("base 366 en vez de 365 (pesos):", q(M * (1 + D("0.08") * D(180) / D(366))), "| base 360:", q(M * (1 + D("0.08") * D(180) / D(360))))
+print("sensibilidad umbral base 360 %:", pct((1 + D("0.08") * D(180) / 360) / (1 + D("0.02") * D(180) / 360) - 1, "0.0001"))
+print("math.isclose factor pesos 1,03945205479:", math.isclose(float(sp), 1.03945205479, rel_tol=0, abs_tol=1e-11))
+print("DISCREPANCIAS:", fails if fails else "ninguna")

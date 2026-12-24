@@ -1,7 +1,7 @@
 # Integraciones externas — Monedario
 
 > Documento descriptivo. Fuente de verdad de dependencias externas del sistema.
-> No hay dependencias externas en runtime de navegador — el sitio es estático puro.
+> El sitio es estático; las únicas llamadas en runtime de navegador van a endpoints propios en el mismo dominio (Workers de analytics agregada y CSP). No hay APIs de terceros en el navegador.
 
 ---
 
@@ -9,13 +9,15 @@
 
 | Integración | Dirección | Cuándo | Fallback |
 |---|---|---|---|
-| **Mindicador** (indicadores económicos) | Outbound fetch | Build-time | Snapshot JSON en repo |
+| **Banco Central (SiETE) + INE** vía Worker `economic-snapshot-refresh` | Commit diario del snapshot | Cron 3×/día | Carry-forward del último valor BCCh o corrida rechazada |
+| **Mindicador** (indicadores económicos) | Outbound fetch | Build-time, solo modo `live`; respaldo de IPC en el Worker | Snapshot JSON en repo |
+| **Cloudflare Workers propios** (`workers/`) | Mismo dominio | Runtime / cron | Ver README de cada worker |
 | **Pagefind** (búsqueda) | Bundled client-side | Runtime navegador | No aplica (JS propio) |
 | **Astro Sitemap** (`@astrojs/sitemap`) | Build-time | Build | No aplica |
 | **TailwindCSS v4** (`@tailwindcss/vite`) | Build-time | Build | No aplica |
 | **Shiki** (syntax highlighting) | Build-time | Build | No aplica |
 
-No hay llamadas a APIs externas en runtime de navegador ni servicios de backend propios.
+No hay llamadas a APIs de terceros en runtime de navegador. Los servicios propios son Cloudflare Workers (`workers/`); el refresco de datos económicos en producción lo hace `economic-snapshot-refresh` (ver su README y `docs/operations/runbooks/economic-data-freshness.md`).
 
 ---
 
@@ -47,7 +49,7 @@ Modo explícito (`live`)
 
 **Snapshot de parámetros:**
 - Ruta: `src/infrastructure/economic/economic-parameters.snapshot.json`
-- Actualización: manual o via script `scripts/refresh-economic-snapshot.mjs`
+- Actualización: diaria por el Worker `economic-snapshot-refresh` (commit de `monedario-snapshot-bot`); manual con `pnpm run economic:snapshot:refresh` (`scripts/refresh-economic-snapshot.mjs`)
 - **Los tests de aplicación usan este snapshot directamente** (no hacen fetch real)
 
 **Telemetría:** El provider expone un `EconomicTelemetryFlag` que indica la fuente usada (`economic_parameters_live | _snapshot | _fallback`). Se registra en build logs.
@@ -99,7 +101,7 @@ Configuradas en `astro.config.ts`:
 - `transformerNotationDiff` — diffs de código con `+`/`-`
 - `transformerNotationHighlight` — líneas resaltadas
 - `transformerNotationWordHighlight` — palabras resaltadas
-- `transformerFileName` (local, `src/utils/transformers/fileName.ts`) — nombre de archivo sobre el bloque
+- `transformerFileName` (local, `src/utils/transformers/fileName.js`) — nombre de archivo sobre el bloque
 
 ---
 
@@ -124,7 +126,7 @@ El script `scripts/check-urls-external.mjs` audita URLs externas en el contenido
 
 ## Dependencias sin integración activa
 
-No hay dependencias externas de bases de datos, colas de mensajes, autenticación OAuth, ni servicios de email. El sitio es estático puro con un único punto de I/O externo en build: Mindicador.
+No hay dependencias externas de bases de datos, colas de mensajes, autenticación OAuth, ni servicios de email. En el build del sitio el único I/O externo opcional es Mindicador (modo `live`); los datos económicos de producción llegan versionados en el snapshot.
 
 ---
 

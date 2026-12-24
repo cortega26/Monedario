@@ -1,6 +1,6 @@
 # Context Contracts Registry
 
-Last updated: 2026-04-15
+Last updated: 2026-12-13
 Status: Active
 
 ## 1. Introduction
@@ -25,6 +25,7 @@ Authority order:
 4. Source code/comments
 
 Change log:
+- 2026-12-13: clarified existing role evidence in `CONTRACT.EDITORIAL.PUBLISH_PACKET`.
 - 2026-03-01: initial minimum viable contract registry for URLs/routes/RSS/frontmatter.
 - 2026-03-01: added editorial structure/tone contracts with automated checks.
 - 2026-03-01: editorial hardening v2 (substantive section rules and controlled dialect exceptions).
@@ -362,10 +363,10 @@ Change log:
   - Article should include at least one internal link to another article sharing the same cluster.
   - Link counting follows existing internal-link rules and ignores fenced code blocks/images.
 - Backward-compat expectations:
-  - `cluster_missing` is warning-only during migration rollout.
+  - `cluster_missing` is warning-only in this gate (blocking lives in `check:frontmatter`).
   - `cluster_invalid` is blocking (exit code `1`) whenever cluster is declared with invalid value/type.
   - `cluster_link_warning` is warning-first and non-blocking (exit code remains `0` when only this counter is positive).
-  - `cluster_missing` returns to blocking according to `INVARIANT.EDITORIAL.CLUSTER_DECLARED` rollout/sunset policy.
+  - A missing `cluster` is blocked by `check:frontmatter` and the content schema (`INVARIANT.EDITORIAL.CLUSTER_DECLARED`, rollout completed); `check:editorial-structure` only reports `cluster_missing`.
   - Policy remains runtime-agnostic and dependency-free.
 - Enforcement:
   - `pnpm run check:editorial-structure`
@@ -535,7 +536,7 @@ Change log:
 - Enforcement: Manual-enforced with existing script evidence attached.
 - Detection:
   - Packet references all mandatory artifacts.
-  - Confirms `DraftAgent != MathAuditAgent != ComplianceAgent`.
+  - Confirms pairwise distinct DraftAgent, MathAuditAgent and ComplianceAgent instances and references the session and verification evidence required by `context/EDITORIAL_AI_PIPELINE.md` §§2 and 4.
   - Confirms unresolved `TODO:SOURCE=0` for publish-ready state.
   - Includes command evidence for `check:frontmatter` and `check:editorial`.
   - Confirms benchmark observations remained separate from official sources.

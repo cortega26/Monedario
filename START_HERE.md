@@ -15,7 +15,8 @@ Etapa 1 (offline, no destructiva):
 Etapa 2 (con red, explícita; solo con la etapa 1 en verde):
 
 1. Ejecuta `pnpm run check` (incluye `check:links` con red y
-   `check:images`, que borra PNGs locales).
+   `check:images`, que borra PNGs locales; `pnpm run build` también lo
+   ejecuta).
 2. Python: `uv sync`, `uv run ruff check scripts/ tests/`,
    `uv run pytest`.
 

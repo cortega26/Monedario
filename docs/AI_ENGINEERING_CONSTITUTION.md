@@ -204,7 +204,24 @@ Mandatory gates:
 - Dependency audit.
 - Boundary checks.
 
-All failures block merge.
+All applicable failures block merge. Determine scope from the complete diff.
+
+### 6.1 Documentation and existing failures
+
+For documentation-only changes confined to AGENTS.md, context Markdown,
+docs Markdown and the declarative policy registry and gate manifest, run
+the docs-governance gates, Docs CI, applicable security checks and all
+required remote checks. Use docs-governance instead of merge-ready for this scope, including this amendment.
+Changes affecting executable checks, CI, product, runtime data or publication
+artifacts require the full gates. If scope is uncertain, use the full gates.
+
+An unrelated editorial or data freshness finding may remain open for merge
+only when the same check on the base and candidate under identical conditions
+shows the same affected items and no worsening. Record the evidence, owner
+and tracked issue. Keep the failure visible. This never overrides a required
+remote check, a security failure, an affected dependency, a regression or a
+publication gate. Missing evidence blocks the exception. Never alter a test,
+threshold or review date to obtain a pass.
 
 ---
 
