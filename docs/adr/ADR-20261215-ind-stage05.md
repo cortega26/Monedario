@@ -2,6 +2,7 @@
 
 Date: 2026-12-15
 Status: Accepted
+Modificado por: [ADR-20261223-revision-unica-correcciones](ADR-20261223-revision-unica-correcciones.md) para correcciones de contenido publicado.
 
 Aceptación expresa del propietario el 2026-12-15 en la conversación de
 coordinación de [#897](https://github.com/cortega26/Monedario/pull/897)

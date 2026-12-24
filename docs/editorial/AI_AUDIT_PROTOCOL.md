@@ -65,6 +65,10 @@ exigibles. Si el impacto no se puede delimitar o la evidencia anterior perdió
 integridad, ampliar a revisión completa. El auditor aplica R1–R8, recalcula cada vector y emite su propio
 dictamen. Ningún PASS se hereda. Un esquema válido no acredita cobertura.
 
+Para correcciones de contenido ya publicado rige
+[ADR-20261223](../adr/ADR-20261223-revision-unica-correcciones.md): una revisión única, sin VM ni liberación, con
+alcance y criterios de bloqueo propios. R1–R8 siguen aplicando a lo revisado.
+
 ## 2. Reglas anti-alucinación (R1–R8)
 
 | # | Regla | Cómo se verifica |
