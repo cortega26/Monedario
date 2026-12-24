@@ -1,6 +1,7 @@
 import type { EconomicParameters } from "@/domain/economic/EconomicParameters";
 import { calculateSecondCategoryTax } from "@/domain/taxation/TaxEngine";
 import {
+  REGIME_B_MONTHLY_PAYROLL_CAP_UF,
   calculateMonthlyPayrollBase,
   type PayrollContractType,
 } from "@/application/use-cases/CalculateMonthlyPayrollBase";
@@ -74,8 +75,8 @@ const REGIME_A_STATE_BONUS_RATE = 0.15;
 const REGIME_A_ANNUAL_BONUS_CAP_UTM = 6;
 const REGIME_A_ANNUAL_CONTRIBUTION_FOR_MAX_BONUS_UTM = 40;
 
-// LIR art. 42 bis: rebaja APV Regimen B con tope 50 UF mensual / 600 UF anual.
-const REGIME_B_MONTHLY_PAYROLL_CAP_UF = 50;
+// LIR art. 42 bis: tope anual de la rebaja APV Regimen B; el mensual (50 UF)
+// viene de CalculateMonthlyPayrollBase.
 const REGIME_B_ANNUAL_CONTRIBUTION_CAP_UF = 600;
 
 // LIR art. 43: tramo superior del IUSC empieza sobre 70 UTM mensuales.

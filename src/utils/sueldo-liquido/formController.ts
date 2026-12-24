@@ -11,17 +11,18 @@ import {
   snapshotInputs,
 } from "@/utils/calculatorScenariosUI";
 import { createScenarioSaveAdapter } from "@/utils/calculatorScenarioSave";
-import {
-  fieldValue,
-  invalidFieldMessage,
-  parseFieldValue,
-} from "@/utils/calculatorFieldValue";
+import { fieldValue, invalidFieldMessage } from "@/utils/calculatorFieldValue";
 import { renderInvalidResultState } from "@/utils/calculatorResultState";
 import {
   renderAfpComparison,
   renderAfpComparisonInverso,
   hideAfpComparison,
 } from "./afpComparison";
+import {
+  fillFromSharedLink,
+  isSharedLink,
+  buildSharedParams,
+} from "./sharedLink";
 import { updateResultDisplay, fmt, fmtPct } from "./resultRenderer";
 
 // ---------------------------------------------------------------------------
@@ -151,12 +152,17 @@ function getCommonInputs() {
       ) as HTMLInputElement
     )?.value
   );
-  const isapreAdicional = parseFloat(fieldValue("isapre-adicional")) || 0;
+  const overElevenYears =
+    contractType === "indefinido" &&
+    (document.getElementById("afc-once-anos") as HTMLInputElement | null)
+      ?.checked === true;
   return {
-    afpTasaPercent,
+    afpRatePercent: afpTasaPercent,
     healthSystem,
     contractType,
-    isapreAdicional,
+    overElevenYears,
+    isapreAdditionalPercent: parseFloat(fieldValue("isapre-adicional")) || 0,
+    economicParameters: getParams(),
   } as const;
 }
 
@@ -261,20 +267,13 @@ function handleCalculate(): void {
     return;
   }
 
-  const { afpTasaPercent, healthSystem, contractType, isapreAdicional } =
-    getCommonInputs();
+  const { afpRatePercent, ...common } = getCommonInputs();
 
   if (modo === "liquido-a-bruto") {
+    const salary = { ...common, targetNetSalary: rawInput };
     let resultado;
     try {
-      resultado = estimateGrossFromNet({
-        targetNetSalary: rawInput,
-        afpRatePercent: afpTasaPercent,
-        healthSystem,
-        contractType,
-        isapreAdditionalPercent: isapreAdicional,
-        economicParameters: getParams(),
-      });
+      resultado = estimateGrossFromNet({ ...salary, afpRatePercent });
     } catch (error) {
       showError(
         error instanceof Error
@@ -298,15 +297,7 @@ function handleCalculate(): void {
     lastOtrosDescuentos = 0;
     lastModoLabel = "Sueldo Bruto Estimado";
     lastBaseBruto = undefined;
-    renderAfpComparisonInverso({
-      targetNetSalary: rawInput,
-      healthSystem,
-      contractType,
-      isapreAdicional,
-      currentAfpRate: afpTasaPercent,
-      formatCLP: fmt,
-      economicParameters: getParams(),
-    });
+    renderAfpComparisonInverso({ salary, formatCLP: fmt });
     focusResultado();
     saveCalculatorResult(
       window.location.pathname,
@@ -352,18 +343,15 @@ function handleCalculate(): void {
             horasExtra
           : undefined;
 
+    const salary = {
+      ...common,
+      grossSalary: grossBase,
+      taxableSalary: taxableAdjusted,
+      apvRegimeB: apvRegimenB > 0 ? apvRegimenB : undefined,
+    };
     let resultado;
     try {
-      resultado = calculateNetSalary({
-        grossSalary: grossBase,
-        taxableSalary: taxableAdjusted,
-        afpRatePercent: afpTasaPercent,
-        healthSystem,
-        contractType,
-        isapreAdditionalPercent: isapreAdicional,
-        apvRegimeB: apvRegimenB > 0 ? apvRegimenB : undefined,
-        economicParameters: getParams(),
-      });
+      resultado = calculateNetSalary({ ...salary, afpRatePercent });
     } catch (error) {
       showError(
         error instanceof Error
@@ -388,16 +376,7 @@ function handleCalculate(): void {
     lastOtrosDescuentos = otrosDescuentos ?? 0;
     lastModoLabel = "Sueldo Líquido";
     lastBaseBruto = rawInputEscalado;
-    renderAfpComparison({
-      grossSalary: grossBase,
-      taxableSalary: taxableAdjusted,
-      healthSystem,
-      contractType,
-      isapreAdicional,
-      currentAfpRate: afpTasaPercent,
-      formatCLP: fmt,
-      economicParameters: getParams(),
-    });
+    renderAfpComparison({ salary, otrosDescuentos, formatCLP: fmt });
     checkMinWage(rawInput, jornadaFraction);
     focusResultado();
     saveCalculatorResult(
@@ -449,6 +428,18 @@ export function setupFormListeners(): void {
     });
   });
 
+  // ── Once años de cesantía: solo cambia el contrato indefinido ──
+  document.querySelectorAll("input[name='tipo-contrato']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      document
+        .getElementById("afc-once-anos-field")
+        ?.classList.toggle(
+          "hidden",
+          getCommonInputs().contractType !== "indefinido"
+        );
+    });
+  });
+
   // ── Toggle Modo Avanzado ──
   document.getElementById("advanced-toggle")?.addEventListener("click", () => {
     const fields = document.getElementById("advanced-fields");
@@ -469,27 +460,7 @@ export function setupFormListeners(): void {
   document
     .getElementById("copy-link-btn")
     ?.addEventListener("click", async () => {
-      const p = new URLSearchParams();
-      const modo = getModo();
-      const sueldoVal = fieldValue("sueldo");
-      p.set(modo === "liquido-a-bruto" ? "liquido" : "bruto", sueldoVal);
-
-      const afpSelect = document.getElementById(
-        "afp-tasa"
-      ) as HTMLSelectElement | null;
-      const afpName =
-        afpSelect?.options[afpSelect.selectedIndex]?.text?.split(" ")?.[0];
-      if (afpName) p.set("afp", afpName);
-
-      const saludChecked = document.querySelector(
-        "input[name='salud']:checked"
-      ) as HTMLInputElement | null;
-      if (saludChecked) p.set("salud", saludChecked.value);
-
-      const contratoChecked = document.querySelector(
-        "input[name='tipo-contrato']:checked"
-      ) as HTMLInputElement | null;
-      if (contratoChecked) p.set("contrato", contratoChecked.value);
+      const p = buildSharedParams(getModo());
 
       const btn = document.getElementById("copy-link-btn") as HTMLButtonElement;
       const btnDefault = btn?.innerHTML ?? "";
@@ -603,99 +574,18 @@ export function setupFormListeners(): void {
   });
 
   // ── URL parameter pre-fill ──
-  const prefillFromUrl = () => {
-    const params = new URLSearchParams(window.location.search);
-
-    const bruto = params.get("bruto");
-    const liquido = params.get("liquido");
-    const imponible = params.get("imponible");
-    const afpParam = params.get("afp");
-    const contrato = params.get("contrato");
-    const salud = params.get("salud");
-
-    // Set mode and fill amount
-    if (bruto || liquido) {
-      const targetMode = liquido ? "liquido-a-bruto" : "bruto-a-liquido";
-      const radio = document.querySelector(
-        `input[name='modo-calculo'][value='${targetMode}']`
-      ) as HTMLInputElement | null;
-      if (radio) {
-        radio.checked = true;
-        updateModoUI();
-      }
-      // Shared Chilean parser (plan 107): standardizes the legacy
-      // first-comma-only replace on global comma handling. Identical on
-      // healthy inputs; malformed multi-comma params now reject
-      // (undefined) instead of parseFloat's partial parse.
-      const amount = parseFieldValue((bruto ?? liquido)!, "pesos");
-      if (amount !== undefined && amount > 0) {
-        const sueldoInput = document.getElementById(
-          "sueldo"
-        ) as HTMLInputElement | null;
-        if (sueldoInput) sueldoInput.value = String(amount);
-      }
+  // Un enlace con monto trae todos sus datos: no se mezcla con los que el sitio
+  // recuerda de quien lo abre.
+  const params = new URLSearchParams(window.location.search);
+  const shared = isSharedLink(params);
+  const root = document.getElementById("main-content");
+  if (shared && root) root.dataset.profilePrefill = "off";
+  document.addEventListener("DOMContentLoaded", () => {
+    fillFromSharedLink(params, updateModoUI);
+    if (shared) {
+      setTimeout(() => document.getElementById("calcBtn")?.click(), 100);
     }
-
-    // Pre-fill imponible (bruto mode only)
-    if (imponible && !liquido) {
-      // Shared Chilean parser (plan 107): see first-comma-only note above.
-      const amount = parseFieldValue(imponible, "pesos");
-      if (amount !== undefined && amount > 0) {
-        const imponibleInput = document.getElementById(
-          "sueldo-imponible"
-        ) as HTMLInputElement | null;
-        if (imponibleInput) imponibleInput.value = String(amount);
-      }
-    }
-
-    // Select AFP by case-insensitive startsWith match
-    if (afpParam) {
-      const select = document.getElementById(
-        "afp-tasa"
-      ) as HTMLSelectElement | null;
-      if (select) {
-        const needle = afpParam.toLowerCase();
-        for (const option of Array.from(select.options)) {
-          if (option.text.toLowerCase().startsWith(needle)) {
-            option.selected = true;
-            break;
-          }
-        }
-      }
-    }
-
-    // Select contract type radio and trigger change
-    if (contrato === "plazo-fijo" || contrato === "indefinido") {
-      const radio = document.querySelector(
-        `input[name='tipo-contrato'][value='${contrato}']`
-      ) as HTMLInputElement | null;
-      if (radio) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    }
-
-    // Select health system radio and trigger change
-    if (salud === "fonasa" || salud === "isapre") {
-      const radio = document.querySelector(
-        `input[name='salud'][value='${salud}']`
-      ) as HTMLInputElement | null;
-      if (radio) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    }
-
-    // Auto-calculate only when a main amount is provided
-    if (bruto || liquido) {
-      setTimeout(() => {
-        (
-          document.getElementById("calcBtn") as HTMLButtonElement | null
-        )?.click();
-      }, 100);
-    }
-  };
-  document.addEventListener("DOMContentLoaded", prefillFromUrl);
+  });
 
   // ── Scenario panel ──
   const scenarioFormCard = document.getElementById("calculator-form-card");

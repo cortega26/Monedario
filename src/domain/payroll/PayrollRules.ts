@@ -20,7 +20,8 @@ export const PAYROLL_CONTRACT_TYPES = [
 
 export type PayrollContractType = (typeof PAYROLL_CONTRACT_TYPES)[number];
 
-export type PayrollRuleId = "afc.worker" | "afc.employer" | "health.legal";
+export type PayrollRuleId =
+  "afc.worker" | "afc.employer" | "health.legal" | "pension.employer";
 
 export interface PayrollRate {
   /** Tasa como fracción: 0.006 = 0,6%. */
@@ -49,6 +50,44 @@ const AFC_TABLE_SOURCE =
   "https://www.afc.cl/empleadores/pagos-y-dudas-sobre-cotizaciones/cotizaciones-cuanto-y-como-se-paga/";
 const SALUD_SOURCE =
   "https://www.superdesalud.gob.cl/tax-materias-isapres/cotizaciones-de-salud-3465/";
+
+const EMPLOYER_PENSION_SOURCE = "https://www.chileatiende.gob.cl/fichas/130987";
+
+/**
+ * Cotización previsional total de cargo del empleador (Ley 21.735): cuenta
+ * individual, rentabilidad protegida y seguro social, que incluye el SIS.
+ * Cada tramo rige desde agosto. No cubre años posteriores a 2044, cuando
+ * cambia el destino de los aportes.
+ */
+const EMPLOYER_PENSION_RULES: readonly PayrollRule[] = (
+  [
+    [2026, 0.035],
+    [2027, 0.0425],
+    [2028, 0.05],
+    [2029, 0.057],
+    [2030, 0.064],
+    [2031, 0.071],
+    [2032, 0.078],
+    [2033, 0.085],
+  ] as const
+).map(([year, rate]) => {
+  const entry: PayrollRate = {
+    rate,
+    legalBasis: `Ley 21.735: cotización del empleador desde agosto de ${year}`,
+  };
+  return {
+    id: "pension.employer",
+    label: "Cotización previsional de cargo del empleador",
+    byContract: {
+      indefinido: entry,
+      "plazo-fijo": entry,
+      "casa-particular": entry,
+    },
+    effectiveFrom: `${year}-08-01`,
+    effectiveTo: `${year === 2033 ? 2045 : year + 1}-08-01`,
+    source: EMPLOYER_PENSION_SOURCE,
+  };
+});
 
 /**
  * Registro. Ordenado de la versión más nueva a la más antigua por `id`.
@@ -120,6 +159,7 @@ export const PAYROLL_RULES: readonly PayrollRule[] = [
     effectiveFrom: "2026-10-27",
     source: SALUD_SOURCE,
   },
+  ...EMPLOYER_PENSION_RULES,
 ] as const;
 
 function toDay(value: Date | string): string {
@@ -178,6 +218,28 @@ export function resolvePayrollRate(
     );
   }
   return entry.rate;
+}
+
+/**
+ * Ley 19.728 art. 9: los aportes a la cuenta individual duran como máximo once
+ * años por relación laboral. Después solo sigue el aporte del empleador al
+ * Fondo de Cesantía Solidario (0,8% en contrato indefinido).
+ */
+const AFC_EMPLOYER_RATE_AFTER_ELEVEN_YEARS = 0.008;
+
+/** Tasas del seguro de cesantía; los once años solo cambian el indefinido. */
+export function resolveAfcRates(
+  contractType: PayrollContractType,
+  overElevenYears = false,
+  on: Date | string = new Date()
+): { worker: number; employer: number } {
+  if (overElevenYears && contractType === "indefinido") {
+    return { worker: 0, employer: AFC_EMPLOYER_RATE_AFTER_ELEVEN_YEARS };
+  }
+  return {
+    worker: resolvePayrollRate("afc.worker", contractType, on),
+    employer: resolvePayrollRate("afc.employer", contractType, on),
+  };
 }
 
 /** Fundamento normativo de una tasa concreta. */

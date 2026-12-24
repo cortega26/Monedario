@@ -92,12 +92,12 @@ const sueldoLiquidoFaqs = [
   {
     question: "¿Cuánto me descuentan de salud?",
     answer:
-      "El 7% del sueldo imponible si estás en Fonasa. Si estás en Isapre y tu plan cuesta más que el 7%, la diferencia adicional también se descuenta directamente de tu sueldo.",
+      "El 7% del sueldo imponible si estás en Fonasa. Si estás en Isapre y tu plan cuesta más que el 7%, la diferencia adicional también se descuenta directamente de tu sueldo. El total rebaja tu impuesto solo hasta el 7% del tope imponible.",
   },
   {
     question: "¿El seguro de cesantía se descuenta en todos los contratos?",
     answer:
-      "Solo si tienes contrato indefinido (0,6% a tu cargo). Con contrato a plazo fijo u obra, y también en casa particular, el trabajador no aporta nada — el empleador paga el 3% completo. En todos los casos acumulas saldo en tu Cuenta Individual de Cesantía.",
+      "Solo si tienes contrato indefinido (0,6% a tu cargo). Con contrato a plazo fijo u obra, y también en casa particular, el trabajador no aporta nada — el empleador paga el 3% completo. Si llevas más de 11 años con contrato indefinido en el mismo empleo, tampoco se descuenta. En todos los casos acumulas saldo en tu Cuenta Individual de Cesantía, por un máximo de 11 años de aportes.",
   },
   {
     question: "¿Desde qué sueldo pago impuesto de segunda categoría?",
@@ -121,7 +121,7 @@ const sueldoLiquidoFaqs = [
   {
     question: "¿La Ley 40h cambia mi sueldo líquido?",
     answer:
-      "No directamente. La Ley 40h (Ley 21.561) reduce la jornada legal ordinaria de 45 a 42 horas semanales en abril de 2026 (con una bajada final a 40 h en 2028), pero no modifica tu sueldo bruto mensual pactado. Lo que cambia es que si trabajas más de 42 horas a la semana, cada hora adicional es hora extra y debe pagarse con un recargo mínimo del 50%. Lo que sí sube es el valor unitario de cada hora ordinaria, porque el denominador (horas semanales × 4,333) se reduce manteniendo el mismo sueldo.",
+      "No directamente. La Ley 40h (Ley 21.561) reduce la jornada legal ordinaria de 45 a 42 horas semanales en abril de 2026 (con una bajada final a 40 h en 2028), pero no modifica tu sueldo bruto mensual pactado. Lo que cambia es que si trabajas más de 42 horas a la semana, cada hora adicional es hora extra y debe pagarse con un recargo mínimo del 50%. Lo que sí sube es el valor de cada hora ordinaria: según la Dirección del Trabajo, es el sueldo mensual dividido por 30, multiplicado por 28 y dividido por las horas de cuatro semanas (168 con jornada de 42 horas).",
   },
   {
     question: "¿Cuánto me corresponde de gratificación legal mensual?",
@@ -296,6 +296,20 @@ const calculatorNextStepItems = [
             El descuento del trabajador por AFC cambia según este dato. En casa
             particular no se descuenta el 0,6%: lo paga completo el empleador.
           </p>
+          <label
+            id="afc-once-anos-field"
+            class="mt-3 flex cursor-pointer items-start gap-2 text-sm text-secondary"
+          >
+            <input
+              id="afc-once-anos"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+            />
+            <span>
+              Llevo más de 11 años en este empleo (ya no se descuenta el 0,6% de
+              cesantía)
+            </span>
+          </label>
         </div>
 
         <div class="mb-4">
@@ -464,16 +478,15 @@ const calculatorNextStepItems = [
               />
               <p id="apv-regimen-b-hint" class="mt-1 text-xs text-muted">
                 Aporte mensual a APV bajo <strong>Régimen B</strong>: reduce tu
-                base imponible mensual y por lo tanto el impuesto de 2ª
-                categoría (art. 42 bis LIR).
+                renta tributable y por lo tanto el impuesto de 2ª categoría,
+                hasta 50 UF al mes (art. 42 bis LIR).
               </p>
               <div class="mt-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-xs text-blue-700 dark:text-blue-400">
                 <strong>Régimen A vs. Régimen B:</strong> El Régimen B reduce
-                directamente tu impuesto mensual al descontar el APV de la renta
-                tributable. El Régimen A en cambio genera un crédito fiscal del
-                15% que se aplica en tu declaración anual de impuestos
-                (Operación Renta), no en tu liquidación mensual; ingrésalo aquí
-                solo si cotizas bajo Régimen B.
+                directamente tu impuesto mensual. El Régimen A no reduce el
+                impuesto: el Estado deposita en tu cuenta de APV un bono del 15%
+                de lo ahorrado, con tope de 6 UTM al año. Ingresa aquí solo
+                aportes en Régimen B.
               </div>
             </div>
           </div>
@@ -834,7 +847,8 @@ const calculatorNextStepItems = [
           <div class="border-t border-border px-4 py-3 text-sm text-secondary">
             El 7% del sueldo imponible si estás en Fonasa. Si estás en Isapre y
             tu plan cuesta más que el 7%, la diferencia adicional también se
-            descuenta directamente de tu sueldo.
+            descuenta directamente de tu sueldo. El total rebaja tu impuesto
+            solo hasta el 7% del tope imponible.
           </div>
         </details>
 
@@ -848,8 +862,10 @@ const calculatorNextStepItems = [
           <div class="border-t border-border px-4 py-3 text-sm text-secondary">
             Solo si tienes contrato indefinido (0,6% a tu cargo). Con contrato a
             plazo fijo u obra, y también en casa particular, el trabajador no
-            aporta nada — el empleador paga el 3% completo. En todos los casos
-            acumulas saldo en tu Cuenta Individual de Cesantía.
+            aporta nada — el empleador paga el 3% completo. Si llevas más de 11
+            años con contrato indefinido en el mismo empleo, tampoco se
+            descuenta. En todos los casos acumulas saldo en tu Cuenta Individual
+            de Cesantía, por un máximo de 11 años de aportes.
           </div>
         </details>
 
@@ -939,19 +955,24 @@ const calculatorNextStepItems = [
             </p>
             <p>
               Lo que sí sube es el <strong>valor unitario de cada hora</strong>.
-              Por doctrina de la Dirección del Trabajo, el precio de la hora
-              ordinaria se obtiene dividiendo el sueldo mensual entre las horas
-              semanales pactadas × 4,333 (semanas promedio por mes). Al bajar la
-              jornada de 45 a 42 horas manteniendo el mismo sueldo —protección
-              que garantiza la propia Ley 21.561—, el denominador disminuye y el
-              valor por hora aumenta cerca de un 7%. En la práctica: con un
-              bruto de $1.200.000, el valor de la hora ordinaria pasa de ≈
-              $6.154 (con 45 h/semana) a ≈ $6.593 (con 42 h/semana), y la hora
-              extra —con el recargo mínimo del 50% que fija el Art. 32 del
-              Código del Trabajo— sube de ≈ $9.231 a ≈ $9.890. Esto no lo
-              calcula la calculadora (que trabaja con montos mensuales totales),
-              pero es el efecto que percibes si negocias horas extra o evalúas
-              un contrato que las contempla.
+              Según la{" "}
+              <a
+                href="https://www.dt.gob.cl/portal/1628/w3-article-95182.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-2 hover:text-foreground"
+              >
+                Dirección del Trabajo
+              </a>
+              , la hora ordinaria se obtiene dividiendo el sueldo mensual por
+              30, multiplicando por 28 y dividiendo por las horas de cuatro
+              semanas: 180 con jornada de 45 horas y 168 con jornada de 42. Con
+              un sueldo de $1.200.000, la hora ordinaria pasa de $6.222 a
+              $6.667. La hora extra, con el recargo mínimo del 50% que fija el
+              art. 32 del Código del Trabajo, sube de $9.333 a $10.000. Esto no
+              lo calcula la calculadora (que trabaja con montos mensuales
+              totales), pero es el efecto que percibes si negocias horas extra o
+              evalúas un contrato que las contempla.
             </p>
           </div>
         </details>
@@ -1030,7 +1051,7 @@ const calculatorNextStepItems = [
     />
     <MethodologyBlock
       example={netSalaryWorkedExample.example}
-      notes="Esta calculadora aplica las tasas de cotización previsional vigentes en Chile: AFP (tasa total según administradora, que incluye 10% fondo personal + comisión), salud (7% Fonasa o cotización diferenciada Isapre), seguro de cesantía (0.6% contrato indefinido; 0% en plazo fijo, obra y casa particular, donde el 3% es del empleador) e impuesto de segunda categoría por tramos UTM según tabla del SII. El sueldo mínimo legal se usa solo como referencia de validación."
+      notes="Esta calculadora aplica las tasas de cotización previsional vigentes en Chile: AFP (tasa total según administradora, que incluye 10% fondo personal + comisión), salud (7% Fonasa o cotización diferenciada Isapre), seguro de cesantía (0.6% contrato indefinido, por un máximo de 11 años; 0% en plazo fijo, obra y casa particular, donde el 3% es del empleador) e impuesto de segunda categoría por tramos UTM según tabla del SII. La cotización de salud rebaja la renta tributable hasta el 7% del tope imponible y el APV Régimen B, hasta 50 UF al mes. El sueldo mínimo legal se usa solo como referencia de validación."
       sources={[
         {
           name: "Superintendencia de Pensiones — Comisiones AFP vigentes",
@@ -1046,6 +1067,21 @@ const calculatorNextStepItems = [
           name: "ChileAtiende (Fonasa) — Cotización obligatoria de salud (7 %)",
           url: "https://www.chileatiende.gob.cl/fichas/5390-7-de-las-cotizaciones-de-salud",
           date: "2026-10",
+        },
+        {
+          name: "SII — Oficio 2406 de 2016 (rebaja de la cotización adicional de salud)",
+          url: "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja2406.htm",
+          date: "2026-12",
+        },
+        {
+          name: "ChileAtiende — Cotización previsional de cargo del empleador",
+          url: "https://www.chileatiende.gob.cl/fichas/130987",
+          date: "2026-12",
+        },
+        {
+          name: "Dirección del Trabajo — Valor de la hora ordinaria y extraordinaria",
+          url: "https://www.dt.gob.cl/portal/1628/w3-article-95182.html",
+          date: "2026-12",
         },
         {
           name: "BCN — Ley 19.728 (cotizaciones del seguro de cesantía)",

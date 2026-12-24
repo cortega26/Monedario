@@ -2,8 +2,7 @@
 // Formateo de valores monetarios y porcentajes
 // ---------------------------------------------------------------------------
 
-import { resolvePayrollRate } from "@/domain/payroll/PayrollRules";
-import type { PayrollContractType } from "@/application/use-cases/CalculateMonthlyPayrollBase";
+import type { NetSalaryOutput } from "@/application/use-cases/CalculateNetSalary";
 import { formatCLP } from "@/utils/formatCLP";
 import { markResultState } from "@/utils/calculatorResultState";
 
@@ -42,30 +41,7 @@ export interface EconomicParams {
 }
 
 export interface UpdateResultOptions {
-  resultado: {
-    grossSalary: number;
-    taxableSalary: number;
-    nonTaxableIncome: number;
-    netSalary: number;
-    effectiveRates: {
-      afpPercent: number;
-      healthPercent: number;
-      unemploymentInsurancePercent: number;
-      marginalTaxPercent: number;
-    };
-    deductions: {
-      afp: number;
-      health: number;
-      unemploymentInsurance: number;
-      tax: number;
-      total: number;
-      apvRegimenB: number;
-    };
-    cappedBases: {
-      unemploymentInsurance: number;
-    };
-    contractType: PayrollContractType;
-  };
+  resultado: NetSalaryOutput;
   modoLabel: string;
   extraNote?: string;
   otrosDescuentos?: number;
@@ -298,19 +274,12 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
     );
   }
   extraRows.append(mkInfoRow("Al año (× 12)", fmt(displayAmount * 12)));
-  // Fuente única: PayrollRules. Antes un ternario acá calculaba 2,4% para casa
-  // particular cuando la ley fija 3% (defecto D10).
-  const afcEmployerRate = resolvePayrollRate(
-    "afc.employer",
-    resultado.contractType
-  );
-  const employerAfc =
-    resultado.cappedBases.unemploymentInsurance * afcEmployerRate;
+  const employer = resultado.employerContributions;
   extraRows.append(
     mkInfoRow(
       "Costo total para tu empleador ①",
-      `≈ ${fmt(resultado.grossSalary + employerAfc)}`,
-      `AFC empleador: ${fmt(employerAfc)}`
+      `≈ ${fmt(resultado.grossSalary + employer.unemploymentInsurance + employer.pension)}`,
+      `Seguro de cesantía: ${fmt(employer.unemploymentInsurance)}; cotización previsional: ${fmt(employer.pension)}`
     )
   );
 
@@ -340,7 +309,31 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
     baseBruto !== undefined
       ? ` ② Tope gratificación = 25% bruto o ${fmt(graticap)}/mes (4,75 × IMM ${fmt(economicParameters.imm)} ÷ 12).`
       : "";
-  assumption.textContent = `${baseNote} ① Solo AFC empleador; no incluye mutual de seguridad ni beneficios pactados.${gratiNote}`;
+  const pct = (value: number) =>
+    `${value.toLocaleString("es-CL", { maximumFractionDigits: 2 })}%`;
+  const employerNote = `① Suma el seguro de cesantía (${pct(employer.unemploymentInsurancePercent)}) y la cotización previsional del empleador (${pct(employer.pensionPercent)}). No incluye el seguro de accidentes del trabajo${resultado.contractType === "casa-particular" ? ", la indemnización a todo evento (1,11%)" : ""} ni beneficios pactados.`;
+  assumption.textContent = `${baseNote} ${employerNote}${gratiNote}`;
+
+  // Aportes que se descuentan completos, pero rebajan impuesto hasta un tope.
+  const { taxDeductible, deductions } = resultado;
+  const capNotes: string[] = [];
+  if (deductions.health > taxDeductible.health) {
+    capNotes.push(
+      `Tu cotización de salud supera el máximo que rebaja impuesto: ${fmt(taxDeductible.healthCap)} al mes, el 7% del tope imponible. El exceso se descuenta, pero no baja tu impuesto.`
+    );
+  }
+  if (deductions.apvRegimenB > taxDeductible.apvRegimenB) {
+    capNotes.push(
+      `Tu APV supera el máximo mensual que rebaja impuesto: 50 UF, unos ${fmt(taxDeductible.apvRegimenBCap)}. El exceso se descuenta, pero no baja tu impuesto.`
+    );
+  }
+  const capWarnings = capNotes.map(text => {
+    const note = document.createElement("p");
+    note.className = "mt-3 text-xs text-warning";
+    note.dataset.note = "tope-tributario";
+    note.textContent = text;
+    return note;
+  });
 
   const resultContainer = document.getElementById("resultado-contenido");
   resultContainer?.replaceChildren(
@@ -348,6 +341,7 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
     bars,
     ...rows,
     totals,
+    ...capWarnings,
     extraRows,
     assumption
   );

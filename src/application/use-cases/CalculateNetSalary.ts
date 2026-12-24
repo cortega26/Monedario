@@ -2,6 +2,7 @@ import type { EconomicParameters } from "@/domain/economic/EconomicParameters";
 import { calculateSecondCategoryTax } from "@/domain/taxation/TaxEngine";
 import {
   calculateMonthlyPayrollBase,
+  type MonthlyPayrollBaseOutput,
   type PayrollContractType,
 } from "@/application/use-cases/CalculateMonthlyPayrollBase";
 
@@ -12,6 +13,7 @@ export interface NetSalaryInput {
   healthSystem: "fonasa" | "isapre";
   isapreAdditionalPercent?: number;
   contractType?: PayrollContractType;
+  overElevenYears?: boolean;
   apvRegimeB?: number;
   economicParameters: Pick<
     EconomicParameters,
@@ -38,6 +40,8 @@ export interface NetSalaryOutput {
     tax: number;
     total: number;
   };
+  taxDeductible: MonthlyPayrollBaseOutput["taxDeductible"];
+  employerContributions: MonthlyPayrollBaseOutput["employerContributions"];
   effectiveRates: {
     afpPercent: number;
     healthPercent: number;
@@ -85,17 +89,11 @@ function assertInput(input: NetSalaryInput): void {
   }
 }
 
-export interface GrossFromNetInput {
-  targetNetSalary: number;
-  afpRatePercent: number;
-  healthSystem: "fonasa" | "isapre";
-  isapreAdditionalPercent?: number;
-  contractType?: PayrollContractType;
-  economicParameters: Pick<
-    EconomicParameters,
-    "uf" | "utm" | "afcTopes" | "previsionalTopes"
-  >;
-}
+/** Datos del cálculo inverso: sin haberes no imponibles ni APV. */
+export type GrossFromNetInput = Omit<
+  NetSalaryInput,
+  "grossSalary" | "taxableSalary" | "apvRegimeB"
+> & { targetNetSalary: number };
 
 /**
  * Estimates the gross salary needed to obtain the desired net salary.
@@ -109,35 +107,22 @@ export function estimateGrossFromNet(
     throw new Error("targetNetSalary must be a finite number greater than 0.");
   }
 
+  const { targetNetSalary, ...salary } = input;
   // Upper bound: at worst ~55% deductions, so gross < net * 3 is safe.
-  let lo = input.targetNetSalary;
-  let hi = input.targetNetSalary * 3;
+  let lo = targetNetSalary;
+  let hi = targetNetSalary * 3;
 
   for (let i = 0; i < 60; i++) {
     const mid = (lo + hi) / 2;
-    const net = calculateNetSalary({
-      grossSalary: mid,
-      afpRatePercent: input.afpRatePercent,
-      healthSystem: input.healthSystem,
-      isapreAdditionalPercent: input.isapreAdditionalPercent,
-      contractType: input.contractType,
-      economicParameters: input.economicParameters,
-    }).netSalary;
-    if (net < input.targetNetSalary) {
+    const net = calculateNetSalary({ ...salary, grossSalary: mid }).netSalary;
+    if (net < targetNetSalary) {
       lo = mid;
     } else {
       hi = mid;
     }
   }
 
-  return calculateNetSalary({
-    grossSalary: (lo + hi) / 2,
-    afpRatePercent: input.afpRatePercent,
-    healthSystem: input.healthSystem,
-    isapreAdditionalPercent: input.isapreAdditionalPercent,
-    contractType: input.contractType,
-    economicParameters: input.economicParameters,
-  });
+  return calculateNetSalary({ ...salary, grossSalary: (lo + hi) / 2 });
 }
 
 export function calculateNetSalary(input: NetSalaryInput): NetSalaryOutput {
@@ -150,6 +135,7 @@ export function calculateNetSalary(input: NetSalaryInput): NetSalaryOutput {
     healthSystem: input.healthSystem,
     isapreAdditionalPercent: input.isapreAdditionalPercent,
     contractType: input.contractType,
+    overElevenYears: input.overElevenYears,
     apvRegimeB: input.apvRegimeB,
     economicParameters: input.economicParameters,
   });
@@ -182,6 +168,8 @@ export function calculateNetSalary(input: NetSalaryInput): NetSalaryOutput {
       tax: taxResult.taxAmount,
       total: totalDeductions,
     },
+    taxDeductible: payroll.taxDeductible,
+    employerContributions: payroll.employerContributions,
     effectiveRates: {
       afpPercent: payroll.effectiveRates.afpPercent,
       healthPercent: payroll.effectiveRates.healthPercent,

@@ -163,7 +163,9 @@ function init(): void {
 
   if (candidates.length === 0) return;
 
-  const profile = getProfile();
+  // Un enlace compartido manda sobre los datos recordados en este navegador.
+  const profile: ProfilePatch =
+    root.dataset.profilePrefill === "off" ? {} : getProfile();
   let prefillCount = 0;
   const prefilledInputs: BindableInput[] = [];
 
