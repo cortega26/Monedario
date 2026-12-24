@@ -58,12 +58,12 @@ const seguroCesantiaFaqs = [
   {
     question: "¿Cómo calculo cuánto me va a pagar el seguro de cesantía?",
     answer:
-      "Esta calculadora estima tu cobertura en dos partes. Primero revisa tu Cuenta Individual de Cesantía (CIC): según tu sueldo, tipo de contrato y meses cotizados, calcula cuánto tienes acumulado y cuántos meses te cubriría. Luego revisa si cumples el filtro base para acceder al Fondo de Cesantía Solidario (FCS), pero los montos exactos del FCS los entrega la AFC según su tabla vigente.",
+      "Esta calculadora estima tu cobertura en dos partes. Primero revisa tu Cuenta Individual de Cesantía (CIC): según tu sueldo, tipo de contrato y meses cotizados, calcula cuánto tienes acumulado y cuántos meses te cubriría. Los pagos son 70%, 60%, 45%, 40% y 35% de tu sueldo, y 30% desde el sexto hasta agotar el saldo. Luego revisa si cumples el filtro base para acceder al Fondo de Cesantía Solidario (FCS), pero los montos exactos del FCS los entrega la AFC según su tabla vigente.",
   },
   {
     question: "¿El simulador de seguro de cesantía incluye el Fondo Solidario?",
     answer:
-      "Verifica si cumples los requisitos mínimos legales para acceder al Fondo de Cesantía Solidario (causal válida, mínimo 10 cotizaciones en 24 meses y las 3 últimas continuas con el mismo empleador), pero no te da un monto exacto del FCS. Los montos del Fondo Solidario los fija y publica la AFC — debes consultar la tabla oficial vigente en afc.cl.",
+      "Verifica si cumples los requisitos mínimos legales para acceder al Fondo de Cesantía Solidario (causal válida, mínimo 10 cotizaciones en 24 meses, las 3 últimas continuas con el mismo empleador y un saldo individual insuficiente), pero no te da un monto exacto del FCS. Los montos del Fondo Solidario los fija y publica la AFC — debes consultar la tabla oficial vigente en afc.cl.",
   },
   {
     question:
@@ -128,6 +128,7 @@ const seguroCesantiaFaqs = [
           label="Sueldo bruto mensual ($)"
           placeholder="Ej: 1.200.000"
           min="0"
+          hint="Si varió, usa el promedio de tus últimos 10 meses cotizados, o de los últimos 5 si tenías plazo fijo u obra."
         />
 
         <div class="mb-4">
@@ -156,6 +157,17 @@ const seguroCesantiaFaqs = [
               />
               <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
                 Plazo fijo / obra
+              </span>
+            </label>
+            <label class="flex-1 cursor-pointer">
+              <input
+                type="radio"
+                name="contrato"
+                value="casa-particular"
+                class="peer sr-only"
+              />
+              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
+                Casa particular
               </span>
             </label>
           </div>
@@ -336,8 +348,9 @@ const seguroCesantiaFaqs = [
         <li>
           <strong>Revisa el filtro del Fondo Solidario:</strong> el simulador
           comprueba si declaras una causal válida, al menos 10 cotizaciones en
-          los últimos 24 meses y las 3 últimas continuas con el mismo empleador.
-          Es un filtro de elegibilidad, no un monto.
+          los últimos 24 meses, las 3 últimas continuas con el mismo empleador y
+          un saldo individual que no alcance para los pagos del fondo. Es un
+          filtro de elegibilidad, no un monto.
         </li>
         <li>
           <strong>Interpreta el resultado:</strong> los pagos de la CIC son una
@@ -366,11 +379,13 @@ const seguroCesantiaFaqs = [
         <li>
           <strong>Casa particular:</strong> no hay aporte de la persona
           trabajadora; el 3% completo es del empleador, cualquiera sea la
-          duración del contrato (Ley 19.728, art. 5).
+          duración del contrato: 2,2% va a la CIC y 0,8% al Fondo Solidario (Ley
+          19.728, arts. 5 y 9).
         </li>
         <li>
           <strong>Mínimo para cobrar CIC:</strong> desde el 1 de agosto de 2025
-          se exigen 10 cotizaciones para indefinido y 5 para plazo fijo/obra.
+          se exigen 10 cotizaciones para indefinido o casa particular y 5 para
+          plazo fijo/obra.
         </li>
         <li>
           <strong>Para revisar FCS:</strong> se requiere causal válida, 10
@@ -426,12 +441,22 @@ const seguroCesantiaFaqs = [
     </section>
     <MethodologyBlock
       example={unemploymentCoverageWorkedExample.example}
-      notes="Las tasas de cotización y los porcentajes de cobertura CIC se calculan según la normativa vigente de la AFC Chile. Los porcentajes de la Cuenta Individual de Cesantía (CIC) son referenciales; el monto real depende del saldo acumulado. El Fondo Solidario aplica criterios adicionales de elegibilidad."
+      notes="Las tasas de cotización y los porcentajes de cobertura CIC se calculan según la normativa vigente de la AFC Chile. Los pagos de la Cuenta Individual de Cesantía (CIC) son 70%, 60%, 45%, 40% y 35% del sueldo promedio, y 30% desde el sexto hasta agotar el saldo (Ley 19.728, art. 15). El Fondo Solidario aplica criterios adicionales de elegibilidad."
       sources={[
         {
           name: "Superintendencia de Pensiones — Fondo de Cesantía Solidario y montos vigentes",
           url: "https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9925.html",
           date: "2026-05",
+        },
+        {
+          name: "Ley 19.728 — Arts. 5, 9, 15, 24 y 25",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=184979",
+          date: "2026-12",
+        },
+        {
+          name: "AFC — Beneficios del seguro de cesantía",
+          url: "https://www.afc.cl/mi-seguro-de-cesantia/beneficios/",
+          date: "2026-12",
         },
         {
           name: "Dirección del Trabajo — Seguro de cesantía",
@@ -456,7 +481,10 @@ const seguroCesantiaFaqs = [
     fieldValue,
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
-  import { estimateUnemploymentCoverage } from "@/application/use-cases/EstimateUnemploymentCoverage";
+  import {
+    estimateUnemploymentCoverage,
+    type UnemploymentContractType,
+  } from "@/application/use-cases/EstimateUnemploymentCoverage";
   import { animateCount } from "@/utils/animateCount";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -497,7 +525,7 @@ const seguroCesantiaFaqs = [
   ): HTMLDivElement {
     const line = document.createElement("div");
     line.className =
-      "flex items-center justify-between border-b border-border py-2 text-sm last:border-0";
+      "flex items-center justify-between gap-3 border-b border-border py-2 text-sm last:border-0";
 
     const labelElement = document.createElement("span");
     labelElement.className = "text-secondary";
@@ -631,7 +659,7 @@ const seguroCesantiaFaqs = [
     try {
       estimacion = estimateUnemploymentCoverage({
         grossSalary: sueldo,
-        contractType: contrato as "indefinido" | "plazo-fijo",
+        contractType: contrato as UnemploymentContractType,
         terminationCause: causal as
           | "necesidad"
           | "vencimiento"
@@ -656,9 +684,9 @@ const seguroCesantiaFaqs = [
       });
     } catch (error) {
       showInlineError(
-        error instanceof Error
-          ? error.message
-          : "No se pudo calcular el seguro de cesantía."
+        error instanceof RangeError
+          ? "Revisa el sueldo y el saldo: ese saldo es demasiado alto para el sueldo ingresado."
+          : "No se pudo calcular con estos datos. Revisa los campos e intenta de nuevo."
       );
       return;
     }
@@ -755,19 +783,22 @@ const seguroCesantiaFaqs = [
           ? "Pagos máximos estimados desde tu CIC"
           : "Pagos orientativos desde la CIC estimada";
 
-      const payoutRows = estimacion.payouts.map(
-        (payout: number, index: number) => {
-          if (payout > 0) {
-            return row(
-              `Mes ${index + 1} (${(estimacion.payoutRates[index] * 100).toFixed(0)}% del sueldo)`,
-              animatedCurrency(payout),
-              index === 0 ? "text-accent" : ""
-            );
-          }
-
-          return row(`Mes ${index + 1}`, "Sin saldo", "text-muted");
-        }
-      );
+      const payoutRows = estimacion.payouts.map((payout, index) => {
+        const target =
+          estimacion.payoutBaseSalaryClp * estimacion.payoutRates[index];
+        const percent = `${(estimacion.payoutRates[index] * 100).toFixed(0)}% del sueldo`;
+        const detail =
+          payout > target + 1
+            ? `${percent} más el saldo final`
+            : payout < target - 1
+              ? "saldo final"
+              : percent;
+        return row(
+          `Mes ${index + 1} (${detail})`,
+          animatedCurrency(payout),
+          index === 0 ? "text-accent" : ""
+        );
+      });
 
       const totalCoverage = document.createElement("div");
       totalCoverage.className =
@@ -796,7 +827,10 @@ const seguroCesantiaFaqs = [
             ? "Cumple mínimo"
             : estimacion.solidarityFundStatus === "requires-continuity-check"
               ? "Revisar continuidad"
-              : "No cumple mínimo",
+              : estimacion.solidarityFundStatus ===
+                  "sufficient-individual-balance"
+                ? "Saldo suficiente"
+                : "No cumple mínimo",
           estimacion.eligibleForSolidarityFund
             ? "bg-green-500/20 text-success"
             : "bg-foreground/10 text-secondary"
@@ -805,12 +839,14 @@ const seguroCesantiaFaqs = [
       const solidarityMessage = document.createElement("p");
       solidarityMessage.className = "text-secondary";
       solidarityMessage.textContent = estimacion.eligibleForSolidarityFund
-        ? `Con causal válida, ${mesesCotizados} cotizaciones y continuidad confirmada, cumples el filtro base del FCS. El monto exacto revísalo en la tabla oficial AFC vigente hasta ${estimacion.solidarityFundReference.validUntil}.`
+        ? `Con causal válida, ${mesesCotizados} cotizaciones y continuidad confirmada y un saldo individual insuficiente, cumples el filtro base del FCS. El monto exacto revísalo en la tabla oficial AFC vigente hasta ${estimacion.solidarityFundReference.validUntil}.`
         : estimacion.solidarityFundStatus === "ineligible-cause"
           ? "La causal seleccionada no habilita el Fondo Solidario. Solo corresponde revisar tu CIC."
-          : estimacion.solidarityFundStatus === "needs-more-contributions"
-            ? `Para revisar FCS necesitas al menos ${estimacion.solidarityFundMinimumContributionsRequired} cotizaciones en los últimos 24 meses. Llevas ${mesesCotizados}.`
-            : "Te falta confirmar que las 3 últimas cotizaciones fueron continuas con el mismo empleador para cerrar el filtro base del FCS.";
+          : estimacion.solidarityFundStatus === "sufficient-individual-balance"
+            ? "Tu saldo individual alcanza para los cinco pagos ordinarios del Fondo Solidario. El fondo exige que sea insuficiente, así que cobrarías solo de tu CIC. La AFC lo confirma al solicitar el seguro."
+            : estimacion.solidarityFundStatus === "needs-more-contributions"
+              ? `Para revisar FCS necesitas al menos ${estimacion.solidarityFundMinimumContributionsRequired} cotizaciones en los últimos 24 meses. Llevas ${mesesCotizados}.`
+              : "Te falta confirmar que las 3 últimas cotizaciones fueron continuas con el mismo empleador para cerrar el filtro base del FCS.";
       const solidaritySource = document.createElement("p");
       solidaritySource.className = "mt-2 text-xs text-muted";
       const solidarityLink = document.createElement("a");
