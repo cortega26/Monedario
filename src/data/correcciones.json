@@ -1,6 +1,176 @@
 {
   "corrections": [
     {
+      "id": "operacion-renta-plazo-con-pago",
+      "date": "2026-12-24",
+      "title": "Plazo de la declaración con pago y rebajas en el glosario",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        },
+        {
+          "href": "/glosario/operacion-renta/",
+          "label": "Glosario: Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Presentaban el 8 de mayo como plazo único, también para declaraciones con pago.",
+        "El glosario incluía gastos rechazados y honorarios como rebajas del impuesto."
+      ],
+      "fixed": [
+        "Con pago el plazo de AT2026 venció el 30 de abril; sin pago, el 8 de mayo.",
+        "Se quitaron esas dos rebajas."
+      ],
+      "sources": "https://www.sii.cl/noticias/2026/310326noti01pcr.htm",
+      "affected": "Personas que consultaron los plazos o las rebajas.",
+      "prevention": "Mostrar juntos los plazos con y sin pago."
+    },
+    {
+      "id": "operacion-renta-multas-fuera-de-plazo",
+      "date": "2026-12-24",
+      "title": "Multas por declarar la renta fuera de plazo",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Decía que declarar tarde con devolución no generaba multa.",
+        "Citaba un interés de 1,5% mensual, hasta 36 cuotas y multas de hasta 150%."
+      ],
+      "fixed": [
+        "Con devolución o sin pago el SII indica multa de 1 UTM a 1 UTA; con pago, 10% a 30% más interés penal.",
+        "Se quitaron las cifras sin respaldo y se enlaza a la TGR."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm https://tgr.gob.cl/convenios-de-pago/",
+      "affected": "Personas con la declaración atrasada.",
+      "prevention": "Citar la fuente oficial junto a cada multa o plazo."
+    },
+    {
+      "id": "guia-igc-contribuciones-arriendo",
+      "date": "2026-12-24",
+      "title": "Contribuciones en arriendos en la guía del Global Complementario",
+      "pages": [
+        {
+          "href": "/posts/impuesto-global-complementario-chile/",
+          "label": "Guía del Impuesto Global Complementario"
+        }
+      ],
+      "wrong": [
+        "Presentaba las contribuciones como posible gasto deducible del arriendo."
+      ],
+      "fixed": [
+        "En bienes raíces no agrícolas con renta efectiva son un crédito contra el impuesto."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/2026/archivos/l39_instruccion.pdf",
+      "affected": "Personas que declaran arriendos.",
+      "prevention": "Revisar el mismo dato en todas las guías."
+    },
+    {
+      "id": "checklist-f22-lineas-creditos-y-obligacion",
+      "date": "2026-12-24",
+      "title": "Líneas, créditos y obligación de declarar en el checklist F22",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-f22-checklist/",
+          "label": "Checklist F22"
+        }
+      ],
+      "wrong": [
+        "Ubicaba los intereses hipotecarios en la línea 69 del F22.",
+        "Presentaba las contribuciones de un arriendo como rebaja de la base imponible.",
+        "Decía que el SII precarga solo el crédito por educación.",
+        "Decía que siempre se debe declarar con honorarios, arriendo, dividendos o fondos mutuos.",
+        "Decía que el APV en Régimen B siempre exige declarar para aplicar la rebaja."
+      ],
+      "fixed": [
+        "Van en la línea 21, código 750.",
+        "En bienes raíces no agrícolas son un crédito contra el impuesto.",
+        "Hay que completar el asistente del crédito.",
+        "Se indica el umbral de 13,5 UTA y los casos que lo matizan.",
+        "El aporte descontado por planilla ya tuvo la rebaja."
+      ],
+      "sources": "https://www.sii.cl/ayudas/formularios/f22_at2026.pdf https://www.sii.cl/servicios_online/renta/2026/archivos/l39_instruccion.pdf https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf https://www.sii.cl/servicios_online/renta/2026/archivos/l23_instruccion.pdf",
+      "affected": "Personas que prepararon su declaración AT2026 con el checklist.",
+      "prevention": "Contrastar cada línea y crédito con el formulario e instrucciones del año."
+    },
+    {
+      "id": "calculadora-operacion-renta-linea-hipotecarios",
+      "date": "2026-12-24",
+      "title": "Línea de los intereses hipotecarios en el simulador",
+      "pages": [
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Simulador Operación Renta"
+        }
+      ],
+      "wrong": ["La ayuda del campo citaba la línea 69 del F22."],
+      "fixed": ["Cita la línea 21, código 750. El cálculo no cambia."],
+      "sources": "https://www.sii.cl/ayudas/formularios/f22_at2026.pdf",
+      "affected": "Personas que usaron la ayuda del campo.",
+      "prevention": "Revisar los datos repetidos en artículos y calculadoras."
+    },
+    {
+      "id": "centro-operacion-renta-obligacion",
+      "date": "2026-12-24",
+      "title": "Obligación de declarar en guías de Operación Renta",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        },
+        {
+          "href": "/glosario/operacion-renta/",
+          "label": "Glosario: Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Indicaban declarar con boletas, arriendos, rentas del exterior o APV sin mencionar el umbral.",
+        "Incluían los empleos sucesivos entre los que exigen reliquidar."
+      ],
+      "fixed": [
+        "Se indica el umbral de 13,5 UTA y el caso de las cotizaciones.",
+        "La reliquidación se describe para empleadores simultáneos."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2712.htm",
+      "affected": "Personas con rentas bajo 13,5 UTA.",
+      "prevention": "Mantener la misma condición en todas las guías."
+    },
+    {
+      "id": "rentas-mixtas-certificado-remuneraciones",
+      "date": "2026-12-24",
+      "title": "Entrega del certificado de remuneraciones",
+      "pages": [
+        {
+          "href": "/posts/rentas-mixtas-sueldo-honorarios/",
+          "label": "Rentas mixtas"
+        }
+      ],
+      "wrong": [
+        "Decía que el empleador debe entregarlo antes de fin de marzo."
+      ],
+      "fixed": [
+        "El SII indica que se emite a petición del trabajador que declara."
+      ],
+      "sources": "https://www.sii.cl/ayudas/ayudas_por_servicios/renta/2026/Cert6_Inst_DJ1887.pdf",
+      "affected": "Personas que esperaban el certificado.",
+      "prevention": "No publicar plazos sin fuente oficial."
+    },
+    {
       "id": "calculadora-apv-montos-y-limites",
       "date": "2026-12-23",
       "title": "Montos y límites en la calculadora APV",

@@ -861,13 +861,13 @@
       "targetImagePath": "/images/hero/devolucion-impuestos-fechas-compensaciones.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "75e95b2ee143016dbcb3a83715d8abbf7416cd8b4a34ee2585595d541e46e1b1",
-      "briefHash": "3961643cadb7bf0cfbf6aa7978382b07ee08656a9c6513ea0a23f539ec4052e2",
+      "sourceContentHash": "1746d3ad7eb4f07b58ffcf2681c0b1d9581155f5d629fe0a68029985f27d70d0",
+      "briefHash": "b6fc811c3ee4e748ff617c41687b3db422eeebad5c1487df2f51f0afb8713690",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Content-correction revalidation for the 2026-10-03 editorial fixes: official sources, APV/F22 wording and AT2027 scope were corrected. The reader need, visual message and scene remain valid; the existing hero image is unchanged. Human editor sign-off is tracked in the editorial PR; this is visual source alignment, not a YMYL audit."
+        "method": "Cotejo del 2026-12-24 entre la guía con la fecha de consulta renovada, el brief y la imagen vista a 600 px. La persona que sigue los pasos en un documento sigue ilustrando la consulta del estado."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1461,13 +1461,13 @@
       "targetImagePath": "/images/hero/impuesto-global-complementario-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "daf27d38014b9d3943e2c30ed743ba6bcd22e8f3f39a73d72d1a712e0ec29b55",
-      "briefHash": "7beaec5b683ee47601062f971211f26d8674100dbf063f91a588163a6cd0c641",
+      "sourceContentHash": "bb722e7a2edcc934c119e72f41b8620ebd33319df69c3ba621f5c7060faf2e9b",
+      "briefHash": "469826ef4c9513e075b42591c979182625483ba3dd1659756690dc5cdb8a2b9f",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-22",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Relectura tras el cambio de SEO title/description (tabla IGC 2026); el mensaje y la escena visual no cambian. Alineación de fuente visual, no cumplimiento YMYL."
+        "method": "Cotejo del 2026-12-24 entre la guía con el tratamiento de las contribuciones corregido, el brief y la imagen vista a 600 px. La escena sigue ilustrando la suma anual de ingresos."
       },
       "template": "C",
       "promptTrack": "C",
@@ -1761,13 +1761,13 @@
       "targetImagePath": "/images/hero/operacion-renta-centro.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "e49d3e3165095af43b1cfe1f2495a4402bc61769d5eaefa38a3dda023946982b",
-      "briefHash": "caf600794c406b4ad998fc52735d2a6bb66e523a7f99a4a3c13388be3c065129",
+      "sourceContentHash": "d4aa78d93f4ae41470b4ec9f12ad569549d9ccce1c789cd28791e7dfa9146fb0",
+      "briefHash": "d7ae424d71df790f7d45f7df6171264c4c494c647ec8375c7c85939ca11bbf09",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-20",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Relectura de la firma editorial (2026-11-20); el mensaje y la escena visual no cambian. Alineación de fuente visual, no cumplimiento YMYL."
+        "method": "Cotejo del 2026-12-24 entre la guía con los plazos con y sin pago corregidos, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1811,13 +1811,13 @@
       "targetImagePath": "/images/hero/operacion-renta-f22-checklist.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "b635ab3025bdb92d9a7f5b21cbf9dfcfe9399eb6d6ab74087da40158cc860510",
-      "briefHash": "aaafb184b87bdcbee0afb6f12a7df0a842d405c11af59d5f56e680d4f10f0eaa",
+      "sourceContentHash": "c81b5f76a1ffc6ae1c4fc495bd9acb18072f55190d02b099bfea3c31a0086279",
+      "briefHash": "e7522f20a1a053d160ce6b6694d339bbf6bd7aafd4bcc3ddfaa7f0807d3e67b9",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-03",
-        "reviewedBy": "agent/brief-review",
-        "method": "Re-review after the 2026-10-02 source-correction diff (penalty-by-outcome rules, IUSC simultaneous-employer condition, SII summons, threshold example, dated AT2027 check): title, lead, headings and hero-relevant meaning re-read; readerNeed, promise, message, scene, elements and alt unchanged, so brief text stands and only the source hash and review are renewed. This is visual source alignment, not a financial or YMYL compliance audit."
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-24 entre la guía corregida tras la revisión, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío."
       },
       "template": "B",
       "promptTrack": "B",
@@ -2363,13 +2363,13 @@
       "targetImagePath": "/images/hero/rentas-mixtas-sueldo-honorarios.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dcf65562e80bcdec571ff62c7cf3ff57735bc344bb35147da5b0090dc4caed74",
-      "briefHash": "49f0ab71d69f393916192aa0d45e6d9278e1eb1ac4762a71b265353c234f6dea",
+      "sourceContentHash": "e3967ef14eb4c46baf24c0326c461c0e4979deb236f4afbebcb896346b0e0083",
+      "briefHash": "90067a6a5815579d0352e4bcc166449d34e8d9990602ce83801f6ba745d3f504",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit."
+        "method": "Cotejo del 2026-12-24 entre la guía con la frase del certificado corregida, el brief y la imagen vista a 600 px. Los dos grupos de comprobantes siguen ilustrando la suma de sueldo y honorarios."
       },
       "template": "B",
       "promptTrack": "B",

@@ -369,7 +369,7 @@
     "devolucion-impuestos-fechas-compensaciones": {
       "slug": "devolucion-impuestos-fechas-compensaciones",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "75e95b2ee143016dbcb3a83715d8abbf7416cd8b4a34ee2585595d541e46e1b1",
+      "sourceContentHash": "1746d3ad7eb4f07b58ffcf2681c0b1d9581155f5d629fe0a68029985f27d70d0",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Saber por qué una devolución no llegó y qué estado revisar.\nEditorial promise: Separar revisión de declaración, autorización, pago y compensaciones sin prometer una fecha futura.\nVisual message: Una devolución pendiente requiere seguimiento, no una expectativa de dinero automático.\nScene: An adult man with short dark hair at a side table checks a neutral phone beside a tax filing receipt and a small closed payment envelope. His index finger points to a pending unlettered status mark on the paper, while an unnumbered calendar is a quiet secondary object. The envelope remains closed and money is not flowing into the scene.\nEssential elements: Declaración presentada; Consulta de estado; Pago todavía pendiente.\nAvoid these interpretations: Declaración aceptada significa depósito inmediato; El calendario2026 sigue abierto; Siempre llega devolución completa.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "4a861005c1b7f60fd1f68d4cf46f6bc69e0921d24011cbf37535d85ed471a623",
       "source": {
@@ -393,9 +393,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-19",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Content-correction revalidation: the article text/sources changed, but the visual brief, scene and image bytes are unchanged. The existing visual review remains valid; no image was regenerated.",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-24 entre la guía con la fecha de consulta renovada, el brief y la imagen vista a 600 px. La persona que sigue los pasos en un documento sigue ilustrando la consulta del estado.",
         "note": "Sin regeneración. La revisión visual previa sigue vigente porque el cambio fue de fuentes/redacción, no del mensaje visual."
       }
     },
@@ -567,7 +567,7 @@
     "operacion-renta-centro": {
       "slug": "operacion-renta-centro",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "e49d3e3165095af43b1cfe1f2495a4402bc61769d5eaefa38a3dda023946982b",
+      "sourceContentHash": "d4aa78d93f4ae41470b4ec9f12ad569549d9ccce1c789cd28791e7dfa9146fb0",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Ubicar qué parte de la declaración anual corresponde a su situación.\nEditorial promise: Ofrecer un mapa de obligación, preparación, resultado y seguimiento de Operación Renta.\nVisual message: La declaración se aborda como una secuencia de decisiones y documentos.\nScene: An adult woman seen in side profile begins organizing an annual tax folder, with an elevated oblique camera showing the documents from above. Three staggered unlettered dividers separate income records, a draft declaration and follow-up papers, with a neutral laptop kept secondary. She is at the beginning of a review, not clicking a giant submission button. No dates or refund celebration.\nEssential elements: Carpeta anual; Etapas diferenciadas; Persona preparando revisión.\nAvoid these interpretations: Todos deben declarar de la misma forma; La campaña2026 está abierta ahora; La devolución está garantizada.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "4b15207d410921bfc32b4dc680ccfbba6341282734b84798cb09dbcc5e3424e8",
       "source": {
@@ -591,9 +591,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-11-20",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Alineación de fuente tras la actualización de la firma editorial; sin regeneración ni nueva revisión visual. La revisión visual anterior sigue vigente. No es cumplimiento YMYL ni firma humana de publicación.",
+        "method": "Cotejo del 2026-12-24 entre la guía con los plazos con y sin pago corregidos, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes.",
         "note": "La escena visual no cambia; se actualiza el fingerprint del artículo por la línea de firma."
       }
     },
@@ -1471,7 +1471,7 @@
     "impuesto-global-complementario-chile": {
       "slug": "impuesto-global-complementario-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "daf27d38014b9d3943e2c30ed743ba6bcd22e8f3f39a73d72d1a712e0ec29b55",
+      "sourceContentHash": "bb722e7a2edcc934c119e72f41b8620ebd33319df69c3ba621f5c7060faf2e9b",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Entender cómo se reúnen rentas y créditos al cierre anual.\nEditorial promise: Explicar el IGC y su relación con retenciones sin simular reglas especiales fuera del alcance.\nVisual message: Fuentes distintas se revisan juntas en la declaración anual.\nScene: Several distinct unlettered income slips converge toward one open annual tax folder. A separate row of smaller credit slips sits alongside the folder rather than disappearing into it. The layout is calm and architectural, with a single broad calendar page in the background and no equation, percentage or guaranteed refund arrow.\nEssential elements: Varias rentas; Carpeta anual; Créditos separados.\nAvoid these interpretations: Todos pagan la misma tasa; Retenciones siempre cubren el impuesto final; Cubre cada régimen especial de ganancias.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "4af44f3a575e6bfebadecfa352a663cc87b8ad2ec45bceb6c3c5f1ab50c26246",
       "source": {
@@ -1495,9 +1495,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-11-22",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Alineación de fuente tras el cambio de SEO title/description (tabla IGC 2026); sin regeneración ni nueva revisión visual. La revisión visual anterior sigue vigente. No es cumplimiento YMYL ni firma humana de publicación.",
+        "method": "Cotejo del 2026-12-24 entre la guía con el tratamiento de las contribuciones corregido, el brief y la imagen vista a 600 px. La escena sigue ilustrando la suma anual de ingresos.",
         "note": "La escena visual no cambia; se actualiza el fingerprint por el metadata SEO."
       }
     },
@@ -1570,7 +1570,7 @@
     "operacion-renta-f22-checklist": {
       "slug": "operacion-renta-f22-checklist",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "b635ab3025bdb92d9a7f5b21cbf9dfcfe9399eb6d6ab74087da40158cc860510",
+      "sourceContentHash": "c81b5f76a1ffc6ae1c4fc495bd9acb18072f55190d02b099bfea3c31a0086279",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Revisar una declaración propuesta y corregir observaciones con respaldo.\nEditorial promise: Separar revisión, envío y rectificación sin asumir que la propuesta automática es correcta.\nVisual message: La comprobación ocurre antes de aceptar y continúa después del envío.\nScene: A close-up hand checks an unlettered tax declaration against two supporting income slips. A short checklist has some completed boxes and one still open, with a pencil hovering over that final item. Keep the papers tangible and legible as shapes, without fabricated official form text, seals or exact dates.\nEssential elements: Declaración contrastada; Respaldos de ingreso; Checklist aún abierto.\nAvoid these interpretations: Propuesta automática equivale a verificación; Enviar concluye siempre el proceso; Calendario anterior válido para todo año.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "1ef6945e185d141ae4eaca723de2a8b1ca57b4ee7a59c48525ebe275a3af5339",
       "source": {
@@ -1594,9 +1594,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-24 entre la guía corregida tras la revisión, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
@@ -1669,7 +1669,7 @@
     "rentas-mixtas-sueldo-honorarios": {
       "slug": "rentas-mixtas-sueldo-honorarios",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dcf65562e80bcdec571ff62c7cf3ff57735bc344bb35147da5b0090dc4caed74",
+      "sourceContentHash": "e3967ef14eb4c46baf24c0326c461c0e4979deb236f4afbebcb896346b0e0083",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Reunir sueldo y honorarios para revisar el resultado tributario anual.\nEditorial promise: Distinguir rentas y retenciones que se consolidan en la declaración.\nVisual message: Dos fuentes separadas durante el año deben mirarse juntas al declarar.\nScene: Use Image 1 as the exact visual reference and recreate the same overhead comparison of a payslip and freelance invoice meeting at one annual folder, with the same hands, calendar, desk, lighting and v5 palette. Change only the two small detached retention slips: remove their repeated bank-building emblems and replace each emblem with plain unlettered horizontal bands. Keep the two main income documents distinct.\nEssential elements: Sueldo y boleta distintos; Carpeta anual común; Retenciones identificables.\nAvoid these interpretations: Dos retenciones cierran siempre el impuesto; Rentas mixtas garantizan devolución; Se usa cualquier tasa sin mirar el año; No bank, government or institutional emblems on the detached retention slips; no logos or readable text..\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "28e8c4f0deb14514d3c39bb75a3f9e5d0bc730461d953349076a0c178a2280b1",
       "source": {
@@ -1693,9 +1693,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-13",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in image edit against the pre-edit reference; inspected against the reviewed edit brief. Revalidated on 2026-10-19 against the current article content; image bytes unchanged. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-24 entre la guía con la frase del certificado corregida, el brief y la imagen vista a 600 px. Los dos grupos de comprobantes siguen ilustrando la suma de sueldo y honorarios.",
         "note": "Edición visual aceptada el 2026-10-13. La revalidación de contenido del 2026-10-19 no cambió el mensaje visual ni requiere regeneración; la imagen existente sigue aceptada."
       },
       "generation": {

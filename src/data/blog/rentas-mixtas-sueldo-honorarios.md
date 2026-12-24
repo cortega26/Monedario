@@ -5,7 +5,7 @@ description: "Con sueldo y boletas de honorarios, revisa cuándo debes presentar
 slug: rentas-mixtas-sueldo-honorarios
 author: "Equipo Monedario"
 pubDate: 2026-04-09T12:00:00Z
-updatedDate: 2026-10-03T00:00:00Z
+updatedDate: 2026-12-24T03:30:10Z
 tags:
   - impuestos
   - rentas-mixtas
@@ -26,7 +26,7 @@ articleLead:
   calculatorLabel: "Simular resultado Operación Renta"
   nextStepHref: "/posts/operacion-renta-f22-checklist/"
   nextStepLabel: "Ir al checklist F22"
-  validAsOf: 2026-10-03
+  validAsOf: 2026-12-24
   officialSources:
     - label: "SII — Boletas de honorarios"
       href: "https://www.sii.cl/destacados/boletas_honorarios/"
@@ -93,13 +93,13 @@ Cuando combinas sueldo y honorarios, los agentes informan por separado sus pagos
 
 **Respuesta rápida:** Tener sueldo y emitir boletas en el mismo año no vuelve obligatorio el F22 en todos los casos. Para AT2026, el SII indica que las personas naturales deben presentar declaración cuando sus rentas afectas al IGC superan 13,5 UTA ($11.265.804); en o bajo el umbral, pueden presentarla voluntariamente para solicitar devolución de retenciones, PPM u otros créditos. Otras circunstancias legales pueden generar una obligación distinta. ([SII FAQ 001.140.0972.009](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm); [SII, Guía Práctica de Declaración de Renta AT2026](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf)).
 
-**Estado del ciclo AT2026:** la ventana de declaración para ingresos de 2025 ya cerró: 30 de abril de 2026 (declaraciones con pago) y 8 de mayo de 2026 (sin pago, con devolución). Si estabas obligado y no presentaste, revisa el [checklist de Operación Renta F22](/posts/operacion-renta-f22-checklist/) para tus opciones fuera de plazo. Si no estabas obligado, puedes revisar si te conviene presentar para pedir devolución de retenciones u otros créditos. En la consulta del sitio de Operación Renta y del índice de noticias del SII realizada el 3 de octubre de 2026, no encontré publicado un calendario AT2027.
+**Estado del ciclo AT2026:** la ventana de declaración para ingresos de 2025 ya cerró: 30 de abril de 2026 (declaraciones con pago) y 8 de mayo de 2026 (sin pago, con devolución). Si estabas obligado y no presentaste, revisa el [checklist de Operación Renta F22](/posts/operacion-renta-f22-checklist/) para tus opciones fuera de plazo. Si no estabas obligado, puedes revisar si te conviene presentar para pedir devolución de retenciones u otros créditos. En la consulta del sitio de Operación Renta y del índice de noticias del SII realizada el 24 de diciembre de 2026, no encontré publicado un calendario AT2027.
 
 **Umbral exento AT2026:** las rentas imponibles anuales iguales o inferiores a 13,5 UTA ($11.265.804) quedan en el tramo exento del IGC. El SII señala que las personas bajo o en ese umbral no están obligadas a presentar por esa regla, aunque pueden declarar para solicitar la devolución de retenciones o PPM. ([SII, información AT2026](https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html); [SII, Guía Práctica de Declaración de Renta AT2026](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf)).
 
 **Ejemplo orientativo (AT2026):** si tus rentas imponibles anuales antes de deducciones son exactamente $11.265.804 (13,5 UTA), quedan en el tramo exento; no estás obligado por el umbral general descrito arriba, pero puedes declarar para pedir la devolución de retenciones. La retención de 14,5% publicada para boletas emitidas en 2025 no permite conocer por sí sola el resultado individual. Este ejemplo aplica cifras y reglas publicadas; no calcula impuesto ni devolución. ([SII, información AT2026](https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html); [SII FAQ 001.140.0972.009](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm); [SII — Boletas de honorarios](https://www.sii.cl/destacados/boletas_honorarios/)).
 
-**Vigencia:** Los umbrales, tasas y calendario de esta página corresponden al Año Tributario 2026 (ingresos enero–diciembre 2025), revisado el 2026-10-03. La obligación de presentar depende de la normativa y de la situación tributaria de cada persona.
+**Vigencia:** Los umbrales, tasas y calendario de esta página corresponden al Año Tributario 2026 (ingresos enero–diciembre 2025), revisado el 2026-12-24. La obligación de presentar depende de la normativa y de la situación tributaria de cada persona.
 
 **Fuentes:** [SII — Boletas de honorarios](https://www.sii.cl/destacados/boletas_honorarios/); [SII — Información AT 2026 Personas Naturales](https://www.sii.cl/valores_y_fechas/renta/2026/personas_naturales.html); [SII — Calendario Operación Renta AT2026](https://www.sii.cl/noticias/2026/310326noti01pcr.htm).
 
@@ -177,7 +177,7 @@ Para entender mejor cómo funciona el Impuesto de Segunda Categoría mensualment
 
 ### Lo que necesitas antes de entrar al SII
 
-- **Certificado de remuneraciones y retenciones** del año (tu empleador debe entregártelo antes de fin de marzo; también aparece en el SII bajo "Agentes informantes").
+- **Certificado de remuneraciones y retenciones** del año (pídelo a tu empleador si vas a declarar, según las [instrucciones del SII](https://www.sii.cl/ayudas/ayudas_por_servicios/renta/2026/Cert6_Inst_DJ1887.pdf); la información también aparece en el SII bajo "Agentes informantes").
 - **Registro de boletas emitidas** (disponible en SII.cl → Registro de boletas electrónicas, o el resumen anual que envía el SII).
 - **Total de retenciones** aplicadas a tus boletas emitidas en 2025 (suma de la tasa de 14,5% aplicable a esas boletas).
 - (Opcional) Comprobante de APV si realizaste aportes durante 2025.
@@ -289,4 +289,4 @@ Los criterios y cifras de obligación tributaria, tramo exento y tabla citados e
 - [Superintendencia de Pensiones — Compendio, Capítulo XII, APV general](https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-2909.html): bonificación fiscal, tope y condición relacionada con cotizaciones obligatorias.
 - [Superintendencia de Pensiones — Compendio, Capítulo XI, APVC](https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-2929.html): reglas aplicables al ahorro previsional voluntario colectivo.
 - [TGR — Convenio para deudas vencidas de Impuestos Fiscales y Aduaneros](https://tgr.gob.cl/convenios-de-pago/): cuotas y pie aplicables al producto descrito en esta guía.
-- [SII — Índice de noticias 2026](https://www.sii.cl/noticias/2026/index.html): página revisada junto al [portal Operación Renta 2026](https://www.sii.cl/destacados/renta/2026/) para comprobar si publicaba un calendario AT2027; consulta realizada el 2026-10-03.
+- [SII — Índice de noticias 2026](https://www.sii.cl/noticias/2026/index.html): página revisada junto al [portal Operación Renta 2026](https://www.sii.cl/destacados/renta/2026/) para comprobar si publicaba un calendario AT2027; consulta realizada el 2026-12-24.

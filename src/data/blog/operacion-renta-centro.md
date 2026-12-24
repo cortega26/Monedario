@@ -5,7 +5,7 @@ description: "Preguntas frecuentes sobre Operación Renta 2026: quién debe decl
 slug: operacion-renta-centro
 author: "Equipo Monedario"
 pubDate: 2026-04-29T00:00:00Z
-updatedDate: 2026-11-20T00:00:00Z
+updatedDate: 2026-12-24T03:30:10Z
 tags:
   - impuestos
   - operacion-renta
@@ -23,7 +23,7 @@ draft: false
 heroImage: /images/hero/operacion-renta-centro.avif
 articleAdvisory: "Esta guía es informativa y no constituye asesoría tributaria. Verifica siempre los plazos y montos vigentes en sii.cl antes de actuar."
 articleLead:
-  answer: "Debes declarar el Formulario 22 en 2026 si en 2025 tuviste dos o más empleadores, emitiste boletas de honorarios, recibiste rentas del exterior, o tuviste ingresos por arriendo u otras rentas distintas al sueldo único. Si trabajaste todo el año con un solo empleador y sin otros ingresos, generalmente estás exento porque tu empleador ya realizó las retenciones."
+  answer: "Debes declarar el Formulario 22 en 2026 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Si trabajaste todo el año con un solo empleador y sin otros ingresos, generalmente estás exento porque tu empleador ya realizó las retenciones."
   validAsOf: 2026-11-20
   officialSources:
     - label: "SII — Operación Renta"
@@ -41,17 +41,17 @@ reviewPolicy:
 
 <!-- markdownlint-disable MD013 -->
 
-> **Campaña 2026 cerrada.** El plazo para declarar por internet venció el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en [sii.cl](https://www.sii.cl/).
+> **Campaña 2026 cerrada.** En AT2026, el plazo con pago venció el **30 de abril de 2026** y el plazo sin pago, el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en [sii.cl](https://www.sii.cl/).
 
 Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Para la información estructurada completa y acceso a la calculadora, visita el [Centro Operación Renta 2026](/guias/impuestos-personas/operacion-renta/).
 
 ## Respuesta rápida: ¿debo declarar la renta en 2026?
 
-> **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores, emitiste boletas de honorarios, recibiste rentas del exterior, o tuviste ingresos por arriendo u otras rentas distintas al sueldo único. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones.
+> **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones.
 >
 > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuesto por ti. Consulta el SII directamente para confirmar si tienes propuesta automática.
 >
-> **Vigencia:** Esta guía cubre la campaña 2026 (año tributario 2026, rentas de 2025), ya cerrada. El plazo de declaración por internet fue el **8 de mayo de 2026**. Los plazos exactos se publican en sii.cl cada año.
+> **Vigencia:** Esta guía cubre la campaña 2026 (año tributario 2026, rentas de 2025), ya cerrada. En AT2026, el plazo con pago venció el **30 de abril de 2026** y el plazo sin pago, el **8 de mayo de 2026**. Los plazos exactos se publican en sii.cl cada año.
 >
 > **Fuentes:** Servicio de Impuestos Internos (sii.cl) — Ley de Impuesto a la Renta (Artículo 65 y siguientes); Tesorería General de la República (tgr.cl).
 
@@ -59,11 +59,11 @@ Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Par
 
 ## ¿Quién DEBE declarar el Formulario 22?
 
-La obligación de declarar depende del tipo de ingresos que tuviste durante 2025. Si te encuentras en cualquiera de los siguientes casos, correspondía presentar el Formulario 22 antes del **8 de mayo de 2026** (plazo ya vencido).
+La obligación de declarar depende del tipo de ingresos que tuviste durante 2025. Si te encuentras en cualquiera de los siguientes casos, correspondía presentar el Formulario 22 (con pago hasta el **30 de abril** y sin pago hasta el **8 de mayo de 2026**; plazos ya vencidos).
 
 ### Trabajadores con dos o más empleadores
 
-Si tuviste dos empleos simultáneos o sucesivos durante 2025 —aunque cada empleador haya retenido impuesto correctamente—, es probable que el impuesto global complementario calculado sobre tus ingresos totales supere la suma de las retenciones individuales. El SII determina esto automáticamente, pero la declaración es tu responsabilidad.
+Si tuviste dos o más empleadores al mismo tiempo durante 2025, debes reliquidar el impuesto en el F22, aunque cada empleador haya retenido correctamente. La reliquidación determina si queda una diferencia.
 
 ### Trabajadores con ingresos por honorarios
 
@@ -71,7 +71,7 @@ Si emitiste boletas de honorarios en 2025, tu cliente retuvo el 14,5% como pago 
 
 ### Personas con rentas del exterior
 
-Cualquier ingreso recibido desde fuera de Chile —sueldos, honorarios, dividendos, arriendos— está sujeto a impuesto en Chile y obliga a declarar, sin importar el monto. Esta regla se mantiene vigente para el año tributario 2026 (rentas de 2025) conforme al artículo 3° de la Ley de Impuesto a la Renta (DL 824); no hubo modificaciones a la obligación de declarar rentas del exterior en la Ley 21.210 ni en reformas posteriores.
+Los ingresos recibidos desde fuera de Chile (sueldos, honorarios, dividendos, arriendos) se suman a tus demás rentas afectas. Debes declarar si el total supera 13,5 UTA ($11.265.804 en AT2026).
 
 ### Personas con ingresos por arriendo
 
@@ -99,7 +99,7 @@ Si trabajaste todo el año 2025 para un único empleador, con contrato de trabaj
 
 ### Pensionados con una sola pensión
 
-Si tu única renta durante 2025 fue una pensión de AFP u otro organismo previsional, y la entidad pagadora realizó las retenciones correspondientes sin otros ingresos adicionales, generalmente no necesitas declarar. Esta condición se mantiene para el año tributario 2026 (rentas de 2025): pensionados con una sola fuente de pensión y retenciones efectuadas por la AFP o entidad pagadora no están obligados a declarar, conforme al Art. 43 N°1 LIR (impuesto de segunda categoría ya retenido en la fuente). Debes declarar si tuviste ingresos adicionales a la pensión (arriendo, honorarios, segunda pensión).
+Si tu única renta durante 2025 fue una pensión de AFP u otro organismo previsional, con las retenciones hechas por la entidad pagadora, generalmente no necesitas declarar. Si tienes además otra pensión o un sueldo simultáneo, corresponde reliquidar. Con arriendo u honorarios, debes declarar si el total de tus rentas afectas supera 13,5 UTA, o si debes pagar cotizaciones.
 
 ### Ingresos inferiores al umbral de exención
 
@@ -114,7 +114,7 @@ El SII abre el portal de Operación Renta generalmente en los últimos días de 
 | Hito                                             | Fecha                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------ |
 | Apertura del portal y propuestas de declaración  | 1 de abril de 2026                                           |
-| Plazo para declarar por internet (Formulario 22) | **8 de mayo de 2026**                                        |
+| Plazo para declarar por internet (Formulario 22) | **30 de abril de 2026** con pago; **8 de mayo** sin pago     |
 | Plazo para declarar en papel                     | Confirmar en sii.cl/normativa_legislacion/resoluciones/2026/ |
 
 > **Importante:** Los plazos exactos los publica el SII en su sitio web cada año mediante Resolución. Antes de actuar, verifica la fecha exacta del año en curso en [sii.cl](https://www.sii.cl).
@@ -190,15 +190,15 @@ Si tu Formulario 22 muestra un saldo positivo (diferencia a pagar), tienes estas
 
 ### Pagar en línea (recomendado)
 
-Directamente en el portal SII al momento de enviar el formulario, mediante Webpay o transferencia bancaria. Es el método más simple y evita multas siempre que pagues antes del **8 de mayo de 2026**.
+Directamente en el portal SII al momento de enviar el formulario, mediante Webpay o transferencia bancaria. Es el método más simple. En AT2026, el plazo para declarar con pago venció el **30 de abril de 2026**.
 
 ### Convenio de pago
 
-Si no puedes pagar el monto completo, el SII y TGR ofrecen convenios de pago en cuotas para el saldo del Formulario 22. Puedes solicitar el convenio en el portal de TGR (tgr.cl) una vez que el SII procese la declaración y el monto quede como deuda tributaria. Los convenios generan un interés del **1,5% mensual** sobre el saldo insoluto, acorde a la tasa legal del Código Tributario (Art. 53 CT). Para montos bajos, el SII puede exigir pago contado; para montos mayores, hasta 36 cuotas.
+Si no puedes pagar el monto completo, revisa los [convenios de pago de la TGR](https://tgr.gob.cl/convenios-de-pago/). Las cuotas, el pie y la aprobación dependen de tu deuda y de las condiciones vigentes.
 
 ### Si no declaras ni pagas: multas y recargos
 
-Declarar fuera de plazo genera multa automática conforme al Art. 97 N°2 del Código Tributario: **10% del impuesto adeudado** como multa base, más **intereses del 1,5% mensual** sobre el impuesto no pagado. No declarar en absoluto puede derivar en multas más severas (hasta 150% del impuesto) y citaciones del SII. Si tienes devolución a tu favor, declarar tarde no genera multa económica —pero sí retrasa tu devolución.
+Declarar fuera de plazo tiene sanciones. Si la declaración atrasada arroja pago, el SII indica multa de 10% sobre los impuestos reajustados cuando el atraso no supera 5 meses; después sube 2% por cada mes o fracción, hasta 30%, y se agrega interés penal. Si arroja devolución o queda sin pago, indica una multa de 1 UTM a 1 UTA. Si estabas obligado y no declaras, el SII puede citarte y dejarte con la anotación «No declarante F22» ([SII: qué pasa si no declaré](https://www.sii.cl/contribuyentes/p7renta.htm)). ([SII FAQ 001_140_3095](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm))
 
 > **Nota de alcance:** Esta guía describe el procedimiento general. No es asesoría tributaria. Si tu situación es compleja (varios empleadores, rentas del exterior, ganancias de capital significativas), considera consultar con un contador o revisor tributario habilitado.
 
@@ -223,7 +223,7 @@ Si emitiste $1.000.000 en boletas de honorarios, tus clientes retuvieron y envia
 ## Preguntas frecuentes
 
 **¿Puedo declarar después del 8 de mayo?**  
-Puedes declarar fuera de plazo. Si **debes pagar**, el SII aplica multa del 10% del impuesto más interés del 1,5% mensual desde el vencimiento (Art. 97 N°2 y Art. 53 CT). Si tienes **devolución a tu favor**, declarar tarde no genera multa económica, pero retrasa el pago. Es siempre preferible declarar tarde que no declarar.
+Puedes declarar fuera de plazo. Si la declaración atrasada arroja pago, el SII indica multa de 10% sobre los impuestos reajustados cuando el atraso no supera 5 meses; después sube 2% por cada mes o fracción, hasta 30%, y se agrega interés penal. Si arroja devolución o queda sin pago, indica una multa de 1 UTM a 1 UTA. ([SII FAQ 001_140_3095](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm))
 
 **¿Qué pasa si tengo deudas con el SII y me corresponde devolución?**  
 Si tienes deudas tributarias vigentes (impuestos atrasados, multas), el SII puede compensar el monto de devolución con la deuda. Lo que quede a tu favor después de la compensación lo transfiere TGR. Si la deuda supera la devolución, recibes $0 y la deuda queda reducida.

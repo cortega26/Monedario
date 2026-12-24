@@ -11,10 +11,11 @@ La **Operación Renta** es el proceso anual de declaración y ajuste del impuest
 
 ## ¿Quién debe declararla?
 
-- Trabajadores independientes que emitieron boletas de honorarios
-- Personas con más de una fuente de ingresos
-- Personas con ingresos por arriendos, inversiones u otras rentas
-- Quienes tienen APV u otras deducciones que afectan la base tributaria
+- Personas con dos o más empleadores o pagadores simultáneos
+- Personas con honorarios, arriendos u otras rentas afectas que superen en total 13,5 UTA
+- Independientes obligados a cotizar, aunque no superen ese monto
+
+El APV que aportas directamente se rebaja declarando; el descontado por planilla ya tuvo la rebaja.
 
 Los trabajadores dependientes con un solo empleador generalmente no necesitan declarar — el SII propone una declaración que puedes simplemente aceptar si los datos son correctos.
 
@@ -30,12 +31,10 @@ El resultado puede ser:
 
 - APV en Régimen B (reduce la base imponible)
 - Intereses de crédito hipotecario (hasta cierto límite)
-- Gastos rechazados por el SII
-- Honorarios de ciertos profesionales (con boleta)
 
 ## Plazos
 
-El SII abre la plataforma normalmente a partir del 1 de abril. La fecha límite suele ser el 30 de abril para personas naturales. Las devoluciones se procesan entre mayo y julio.
+En AT2026 la plataforma abrió el 1 de abril. El plazo con pago venció el 30 de abril de 2026 y el plazo sin pago, el 8 de mayo. Los depósitos de devoluciones comenzaron el 29 de abril.
 
 **Revisa el checklist completo para la Operación Renta:** [Guía F22 y Operación Renta](/posts/operacion-renta-f22-checklist/) →
 
