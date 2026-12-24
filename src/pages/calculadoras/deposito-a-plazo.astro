@@ -46,6 +46,11 @@ const calculatorNextStepItems = [
 
 const dapFaqs = [
   {
+    question: "¿Cómo comparo ofertas con plazos distintos?",
+    answer:
+      "Calcula hasta una misma fecha. Distingue tasa anual simple de tasa efectiva y confirma la base de días. Si reinviertes todo, multiplica los factores de cada tramo. Sin conocer la tasa de renovación solo puedes comparar escenarios.",
+  },
+  {
     question: "¿Cómo se calcula el interés de un depósito a plazo?",
     answer:
       "Multiplica el capital por la tasa anual simple en forma decimal y por los días divididos por 365. Con $5.000.000 al 5% anual simple por 180 días, el interés bruto es $123.288 al peso más cercano.",
@@ -53,7 +58,7 @@ const dapFaqs = [
   {
     question: "¿Los depósitos a plazo pagan impuesto en Chile?",
     answer:
-      "Los intereses se consideran para el Impuesto Global Complementario. La exención del artículo 57 de la Ley sobre Impuesto a la Renta exige que las rentas del artículo 20 N.º 2 no superen juntas 20 UTM de diciembre y que las demás rentas correspondan solo al artículo 22, al 42 N.º 1 o a ambos. La calculadora no determina tu impuesto.",
+      "Para personas naturales domiciliadas o residentes en Chile, los intereses se consideran para el Impuesto Global Complementario. La exención del artículo 57 de la Ley sobre Impuesto a la Renta exige que las rentas del artículo 20 N.º 2 no superen juntas 20 UTM de diciembre y que las demás rentas correspondan solo al artículo 22, al 42 N.º 1 o a ambos. La calculadora no determina tu impuesto.",
   },
   {
     question: "¿Qué tasa anual debo ingresar?",
@@ -105,28 +110,28 @@ const dapFaqs = [
 
         <CalculatorField
           id="monto-dap"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Monto del depósito ($)"
-          placeholder="Ej: 5.000.000"
-          min="1"
+          hint="Sin separadores de miles. Usa punto o coma solo para decimales."
+          placeholder="Ej: 5000000"
         />
 
         <CalculatorField
           id="plazo-dias"
+          type="text"
+          inputAttrs={{ inputmode: "numeric" }}
           label="Plazo (días)"
           placeholder="Ej: 180"
-          min="1"
-          max="1095"
-          step="1"
-          hint="Plazos comunes: 30, 60, 90, 180, 365 días."
+          hint="El cálculo permite simular desde un día. Un DAP bancario sin reajuste requiere al menos 7 días corridos."
         />
 
         <CalculatorField
           id="tasa-tir"
+          type="text"
+          inputAttrs={{ inputmode: "decimal" }}
           label="Tasa anual simple (%)"
-          placeholder="Ej: 4.5"
-          min="0.01"
-          max="50"
-          step="0.01"
+          placeholder="Ejemplo: 4,5"
           hint="Usa la tasa simple con base 365 para el plazo contratado."
         />
 
@@ -183,8 +188,8 @@ const dapFaqs = [
       <p>
         Un depósito a plazo (DAP) es un instrumento de ahorro en el que
         depositas dinero por un período fijo y el banco te paga un interés al
-        vencimiento. El rendimiento se expresa como tasa anual simple y el
-        interés se calcula proporcionalmente al plazo en días.
+        vencimiento. En este simulador se usa una tasa anual simple y el interés
+        se calcula proporcionalmente al plazo en días.
       </p>
       <p>
         <strong>Fórmula:</strong> Interés bruto = Monto × (tasa anual % / 100) ×
@@ -270,24 +275,24 @@ const dapFaqs = [
       notes="Interés simple en pesos sobre 365 días. El saldo bruto incluye el capital y el interés del período. La simulación no calcula impuestos ni reajustes en UF."
       sources={[
         {
-          name: "SII — ¿Cómo tributan los intereses de depósitos a plazo? (FAQ 001.140.2738)",
-          url: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
-          date: "2026-03",
-        },
-        {
-          name: "SII — Oficio N° 2047: Impuesto Adicional a personas sin domicilio ni residencia (art. 59 LIR)",
-          url: "https://www.sii.cl/pagina/jurisprudencia/adminis/2011/renta/ja2047.htm",
-          date: "2011-09",
-        },
-        {
           name: "CMF Educa — Depósitos a plazo",
           url: "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
-          date: "2026-05",
+          date: "2026-12",
         },
         {
-          name: "Banco Central de Chile — Tasas de interés de referencia",
-          url: "https://www.bcentral.cl/web/banco-central/areas/estadisticas/tasas-de-interes",
-          date: "2026-05",
+          name: "CMF — RAN 2-1, plazos mínimos",
+          url: "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf",
+          date: "2026-12",
+        },
+        {
+          name: "BCN — Ley sobre Impuesto a la Renta, artículo 57",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+          date: "2026-12",
+        },
+        {
+          name: "SII — Intereses de depósitos, AT 2026",
+          url: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+          date: "2026-12",
         },
       ]}
     />
@@ -309,16 +314,25 @@ const dapFaqs = [
 <script>
   import {
     calculateTermDeposit,
-    type TermDepositOutput,
+    depositUnits,
+    parseDepositField,
+    visiblePesos,
+    formatDepositCLP,
   } from "@/application/use-cases/CalculateTermDeposit";
   import { trackAnalyticsEvent } from "@/utils/analytics";
-  import { renderHeadlineDelta } from "@/utils/calculatorDelta";
+  import { createDeltaBadge } from "@/utils/calculatorDelta";
   import { saveCalculatorResult } from "@/utils/resumeState";
   import { formatCLP } from "@/utils/formatCLP";
   import {
     initScenarioPanel,
     snapshotInputs,
   } from "@/utils/calculatorScenariosUI";
+  import {
+    depositFields,
+    parseDepositScenario,
+    currentDepositSummary,
+    depositSummary,
+  } from "@/utils/depositScenario";
   import { createScenarioSaveAdapter } from "@/utils/calculatorScenarioSave";
   import {
     markResultState,
@@ -332,8 +346,21 @@ const dapFaqs = [
     }
   }
 
-  let scenarioLastResult: ReturnType<typeof calculateTermDeposit> | null = null;
+  let scenarioLastResult: DapResult | null = null;
   let scenarioLastInputs: Record<string, string> | null = null;
+
+  function duration(days: number): string {
+    return days === 1 ? "1 día" : days.toLocaleString("es-CL") + " días";
+  }
+
+  function percentage(value: number, digits: number): string {
+    return (
+      value.toLocaleString("es-CL", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }) + "%"
+    );
+  }
 
   function fmt(n: number): string {
     return formatCLP(n);
@@ -362,7 +389,9 @@ const dapFaqs = [
     }
   }
 
-  type DapResult = TermDepositOutput;
+  type DapResult = ReturnType<typeof calculateTermDeposit> &
+    ReturnType<typeof depositUnits>;
+  let previousTotal: bigint | undefined;
 
   function renderResultado(result: DapResult) {
     const contenido = document.getElementById("resultado-contenido");
@@ -377,18 +406,22 @@ const dapFaqs = [
     headlineLabel.textContent = "Monto al vencimiento";
     const headlineValue = document.createElement("p");
     headlineValue.className = "text-4xl font-bold";
-    headlineValue.textContent = fmt(result.finalAmount);
+    headlineValue.textContent = formatDepositCLP(result.total);
     const headlineSub = document.createElement("p");
     headlineSub.className = "mt-1.5 text-xs text-muted";
-    headlineSub.textContent = `${result.termDays} días · Tasa anual simple ${result.annualRatePercent.toFixed(2)}%`;
+    headlineSub.textContent = `${duration(result.termDays)} · Tasa anual simple ${percentage(result.annualRatePercent, 2)}`;
     headline.append(headlineLabel, headlineValue, headlineSub);
 
-    const delta = renderHeadlineDelta(
-      window.location.pathname,
-      result.finalAmount,
-      fmt
-    );
-    if (delta) headline.append(delta);
+    if (previousTotal !== undefined) {
+      const diff = visiblePesos(result.total) - previousTotal;
+      headline.append(
+        createDeltaBadge(
+          diff > 0n ? "up" : diff < 0n ? "down" : "same",
+          "$" + (diff < 0n ? -diff : diff).toLocaleString("es-CL")
+        )
+      );
+    }
+    previousTotal = visiblePesos(result.total);
 
     const mkRow = (label: string, value: string, colorClass = "") => {
       const row = document.createElement("div");
@@ -424,7 +457,7 @@ const dapFaqs = [
       mkRow("Monto depositado", fmt(result.amount), "text-secondary"),
       mkRow(
         "Interés pagado al vencimiento",
-        fmt(result.grossInterest),
+        formatDepositCLP(result.interest),
         "text-success"
       )
     );
@@ -434,12 +467,9 @@ const dapFaqs = [
     extras.append(
       mkInfoRow(
         "Rentabilidad del período",
-        `${((result.grossInterest / result.amount) * 100).toFixed(3)}%`
+        percentage((result.grossInterest / result.amount) * 100, 3)
       ),
-      mkInfoRow(
-        "Tasa anual simple",
-        `${result.effectiveAnnualRatePercent.toFixed(2)}%`
-      )
+      mkInfoRow("Tasa anual simple", percentage(result.annualRatePercent, 2))
     );
 
     const note = document.createElement("p");
@@ -451,43 +481,54 @@ const dapFaqs = [
     markResultState(contenido, "result");
   }
 
-  document.getElementById("calcBtn")?.addEventListener("click", () => {
+  function calculateCurrent() {
     hideError();
     scenarioLastInputs = null;
     const scenarioForm = document.getElementById("calculator-form-card");
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const monto = parseFloat(
-      (document.getElementById("monto-dap") as HTMLInputElement).value
+    scenarioLastResult = null;
+    const monto = parseDepositField(
+      "amount",
+      scenarioCandidateInputs?.["monto-dap"] ?? ""
     );
-    const plazo = parseInt(
-      (document.getElementById("plazo-dias") as HTMLInputElement).value
+    const plazo = parseDepositField(
+      "termDays",
+      scenarioCandidateInputs?.["plazo-dias"] ?? ""
     );
-    const tirPct = parseFloat(
-      (document.getElementById("tasa-tir") as HTMLInputElement).value
+    const tirPct = parseDepositField(
+      "annualRatePercent",
+      scenarioCandidateInputs?.["tasa-tir"] ?? ""
     );
-    if (!Number.isFinite(monto) || monto <= 0) {
-      showError("Ingresa un monto válido mayor que 0.");
+    if (monto === null) {
+      showError("Ingresa un monto en pesos enteros de al menos $1.");
       return;
     }
-    if (!Number.isFinite(plazo) || plazo < 1 || plazo > 1095) {
+    if (plazo === null) {
       showError("El plazo debe estar entre 1 y 1.095 días.");
       return;
     }
-    if (!Number.isFinite(tirPct) || tirPct <= 0 || tirPct > 50) {
-      showError("Ingresa una tasa anual simple entre 0.01% y 50%.");
+    if (tirPct === null) {
+      showError(
+        "Ingresa una tasa anual simple entre 0,01% y 50% con hasta dos decimales."
+      );
       return;
     }
 
-    const result = calculateTermDeposit({
+    const input = {
       amount: monto,
       termDays: plazo,
       annualRatePercent: tirPct,
-    });
+    };
+    const result = { ...calculateTermDeposit(input), ...depositUnits(input) };
     scenarioLastResult = result;
     renderResultado(result);
-    scenarioLastInputs = scenarioCandidateInputs;
+    scenarioLastInputs = {
+      "monto-dap": String(monto),
+      "plazo-dias": String(plazo),
+      "tasa-tir": String(tirPct),
+    };
     focusResultado();
     saveCalculatorResult(
       window.location.pathname,
@@ -497,7 +538,7 @@ const dapFaqs = [
     document.dispatchEvent(
       new CustomEvent("calculator:result", {
         detail: {
-          summaryText: `DAP: ${fmt(result.amount)} al ${tirPct}% anual simple por ${plazo} días → ${fmt(result.finalAmount)} (bruto)`,
+          summaryText: `DAP: ${fmt(result.amount)} al ${percentage(tirPct, 2)} anual simple por ${duration(plazo)} → ${formatDepositCLP(result.total)} (bruto)`,
         },
       })
     );
@@ -507,8 +548,11 @@ const dapFaqs = [
       calculator_name: "Calculadora Deposito a Plazo",
       outcome: "success",
     });
-  });
-
+    return true;
+  }
+  document
+    .getElementById("calcBtn")
+    ?.addEventListener("click", calculateCurrent);
   document
     .getElementById("monto-dap")
     ?.addEventListener("keydown", (e: KeyboardEvent) => {
@@ -518,23 +562,35 @@ const dapFaqs = [
 
   const scenarioFormCard = document.getElementById("calculator-form-card");
   if (scenarioFormCard) {
+    const adapter = createScenarioSaveAdapter({
+      getLastInputs: () => scenarioLastInputs,
+      getLastResult: () => scenarioLastResult,
+      formCard: scenarioFormCard,
+    });
     initScenarioPanel({
-      ...createScenarioSaveAdapter({
-        getLastInputs: () => scenarioLastInputs,
-        getLastResult: () => scenarioLastResult,
-        formCard: scenarioFormCard,
-      }),
-      buildSummary: () => {
-        if (!scenarioLastInputs || !scenarioLastResult) return null;
-        const r = scenarioLastResult;
-        return [
-          { label: "Monto al vencimiento", value: fmt(r.finalAmount) },
-          {
-            label: "Interés pagado al vencimiento",
-            value: fmt(r.grossInterest),
-          },
-        ];
+      ...adapter,
+      currentSummary: currentDepositSummary,
+      tryRestore: inputs => {
+        const fields = depositFields.map(id =>
+          scenarioFormCard.querySelector<HTMLInputElement>("#" + id)
+        );
+        if (!parseDepositScenario(inputs) || fields.some(field => !field)) {
+          scenarioLastInputs = null;
+          scenarioLastResult = null;
+          showError(
+            "No se pudo restaurar el escenario. Revisa el monto, el plazo y la tasa."
+          );
+          return false;
+        }
+        fields.forEach((field, i) => {
+          if (field) field.value = inputs[depositFields[i]];
+        });
+        return calculateCurrent() === true;
       },
+      buildSummary: () =>
+        scenarioLastInputs && scenarioLastResult
+          ? depositSummary(scenarioLastResult)
+          : null,
     });
   }
 </script>

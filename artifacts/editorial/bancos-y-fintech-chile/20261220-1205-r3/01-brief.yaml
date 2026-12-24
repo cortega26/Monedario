@@ -1,0 +1,14 @@
+slug: bancos-y-fintech-chile
+query_anchor: "Qué cuenta elegir en Chile y cómo verificar quién presta el servicio"
+ymyl: true
+requires_calculation: false
+regulatory_sensitivity: alta
+target_audience: "Personas que comparan cuentas y aplicaciones financieras en Chile"
+cut_off_date: "2026-12-17"
+scope: "Revisión semestral del artículo existente. Corregir alcance regulatorio, calendario, acceso, liquidez y tarifas. Sin cálculos, comparador ni nuevas rutas."
+ownerTarget: bancos-y-fintech-chile
+sources_file: sources.yaml
+requires_stage_05: true
+reason: "Contraste independiente de montos, edades, topes y cómputo de plazos normativos. Sin motor ni simulación."
+
+partial_review: "2026-12-20, CuentaRUT, fechas de la Ley 21.521 y comparación histórica. Corte general sin cambios."

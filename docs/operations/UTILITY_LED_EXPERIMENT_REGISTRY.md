@@ -190,3 +190,38 @@ empeorar; si «calcular seguro de cesantia» sale del top ~5–6 o degrada >2
 posiciones por 2 semanas consecutivas, revertir **todo** el paquete (sección,
 hero/H2/ancla, labels y anclas internas a su texto previo). Sin veredicto bajo
 `n_min`=149 ni causalidad mientras el spam update siga activo.
+
+### Ejecución SEO-EXP-1 (2026-12-19, autorización del owner)
+
+Cambio de snippet en `src/pages/calculadoras/conversor-utm.astro` (lever
+registrado «Snippet/primer scroll del conversor»), limitado a `title` y sin
+tocar H1, canonical, JSON-LD, FAQ, cuerpo ni rutas:
+
+- `title`: `Valor UTM hoy: $<valor> (<mes de año>) — Convertir a pesos`
+  (62 caracteres; antes: `Valor UTM hoy: $<valor> — Convertir UTM a pesos | Monedario`).
+- Motivo: la muestra SERP del 2026-12-19 (6 consultas, `collect-serp-snapshot`)
+  muestra AI Overview en las consultas UTM y cuadro de respuesta en `uf hoy`,
+  con títulos de competidores que declaran mes/año o fecha; el título propio no
+  declaraba el período.
+
+Mismo ajuste cosmético en `src/pages/calculadoras/conversor-uf.astro`
+(`Valor UF hoy: $<valor> (<dd mmm aaaa>) — Convertir UF a pesos`, 61
+caracteres). Se lee por separado sobre su propia página; UF sigue siendo
+infraestructura, no experimento de growth.
+
+**Intactos**: H1, descriptions, `CalculatorJsonLd`, FAQ, canonical, rutas,
+RSS y sitemap. Metadatos SEO sin cambio de afirmaciones visibles → exento de
+`correcciones.json` (NORMA_YMYL §5.4).
+
+**Ventana y lectura**: el deploy inicia la ventana. Baseline limpio pre-cambio:
+W48–W49 (W50–W51 contaminadas por el incidente de bloqueo 403 de Cloudflare,
+2026-12-09→19). Leer a las 4 semanas comparables post-deploy con los umbrales
+de la fila SEO-EXP-1 (GREEN CTR ≥0,6 %; WATCH 0,4–0,59 %; HALT <0,4 %;
+`n_min`=498). La métrica de la fila es CTR de la banda 8–20; con AI Overview
+en las consultas UTM, la lectura debe separar CTR de posición (la posición no
+debe empeorar).
+
+**Guardarraíl y rollback**: si la posición media de `valor utm` empeora >2
+puestos durante 2 semanas consecutivas o CTR cae bajo 0,4 % tras 4 semanas
+comparables, revertir el commit (sin migración de datos). Sin claims de
+causalidad por AI Overview ni por el incidente.

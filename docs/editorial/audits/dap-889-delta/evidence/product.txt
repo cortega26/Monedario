@@ -1,0 +1,8 @@
+ context/page-lastmod-index.json                   |  2 +-
+ src/application/use-cases/CalculateTermDeposit.ts | 52 ++++++++++++++++++++---
+ src/data/correcciones.json                        |  4 +-
+ src/pages/calculadoras/deposito-a-plazo.astro     | 42 ++++++++++--------
+ src/utils/calculatorDelta.ts                      | 12 +++++-
+ tests/application/CalculateTermDeposit.test.ts    | 26 +++++++++++-
+ tests/application/TermDepositSurfaces.test.ts     |  5 +++
+ 7 files changed, 114 insertions(+), 29 deletions(-)

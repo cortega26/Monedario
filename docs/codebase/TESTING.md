@@ -1,7 +1,7 @@
 # Testing — Monedario
 
 > Documento descriptivo del harness de pruebas. Autoridad normativa: `docs/AI_ENGINEERING_CONSTITUTION.md` §5.
-> Umbrales de cobertura por capa: `AGENTS.md` §5 Regla 5.2.
+> Umbrales de cobertura: `vitest.config.ts` (numérico) y `docs/development/REGRESSION_PREVENTION.md` Regla 5.2 (por capa).
 
 ---
 
@@ -13,7 +13,7 @@
 | **Node environment** | `node` (sin jsdom) | Definido en `vitest.config.ts` |
 | **Alias** | `@` → `src/` | `resolve.alias` en `vitest.config.ts` |
 
-Comando: `pnpm run test` → ejecuta todos los archivos `tests/**/*.test.ts`.
+Comandos: `pnpm run test` (corrida rápida, sin cobertura) y `pnpm run test:coverage` (la que usan CI y `check:ci`, con umbral de cobertura). Vitest ejecuta `tests/**/*.test.ts` salvo `tests/accessibility/**`, que corre con Playwright.
 
 ---
 
@@ -21,13 +21,21 @@ Comando: `pnpm run test` → ejecuta todos los archivos `tests/**/*.test.ts`.
 
 ```
 tests/
-├── domain/               # Tests unitarios de dominio
-├── application/          # Tests unitarios de casos de uso
-├── infrastructure/       # Tests de infraestructura (actualmente .gitkeep)
-├── integration/          # Tests de integración del sistema
-├── scripts/              # Tests de scripts de CI/QA
-└── e2e/                  # Pruebas E2E de artefactos de workflow
+├── domain/               # Funciones puras del dominio
+├── application/          # Casos de uso con el snapshot económico real
+├── infrastructure/       # Providers y adapters (EconomicParameterProvider)
+├── integration/          # Comportamiento del sistema sin servidor
+├── scripts/              # Scripts de CI/QA (gates check:*)
+├── static-analysis/      # Contratos estáticos de workflows, artefactos y enlaces (*.e2e.test.ts)
+├── unit/, utils/, config/, data/, pages/   # Unidades de UI, utilidades, configuración, datos y páginas
+├── privacy/              # INVARIANT.PRIVACY.NO_FINANCIAL_EGRESS (pnpm run test:privacy)
+├── resilience/           # INVARIANT.RESILIENCE.* (pnpm run test:resilience)
+├── workers/              # Cloudflare Workers de workers/
+├── accessibility/        # Playwright + axe (requiere astro preview; fuera de Vitest)
+└── test_*.py, conftest.py  # pytest (herramientas Python de scripts/)
 ```
+
+Las tablas siguientes describen los archivos principales; no son un inventario exhaustivo (`ls tests/<dir>` es la fuente).
 
 ---
 
@@ -105,17 +113,16 @@ Categorías principales:
 
 ---
 
-## Tests E2E (`tests/e2e/`)
+## Tests de análisis estático (`tests/static-analysis/`)
 
-| Archivo | Qué verifica |
-|---|---|
-| `workflow-artifacts.e2e.test.ts` | Presencia de artefactos de workflow editorial en `artifacts/` |
+Contratos sobre workflows, artefactos y enlaces que no requieren navegador (los archivos conservan el sufijo `*.e2e.test.ts`). Ejemplos: `workflow-artifacts.e2e.test.ts` (artefactos editoriales en `artifacts/`), `redirect-links.e2e.test.ts` (URLs oficiales que redirigen), `ci-build-artifact-reuse.e2e.test.ts` (reutilización de `dist/` en CI).
 
 ---
 
-## Cobertura mínima requerida (AGENTS.md §5.2)
+## Cobertura mínima requerida
 
-La cobertura numérica no está configurada en CI. El protocolo vigente exige:
+- **Numérica:** umbral en `vitest.config.ts` (`coverage.thresholds`), aplicado por `pnpm run test:coverage` en CI y en `check:ci`.
+- **Por capa** (`docs/development/REGRESSION_PREVENTION.md` Regla 5.2):
 
 - Si se cambia `src/domain/**` → **al menos un archivo** en `tests/domain/**` debe añadirse o modificarse en el mismo PR.
 - Si se cambia `src/application/**` → **al menos un archivo** en `tests/application/**` debe añadirse o modificarse en el mismo PR.
@@ -147,6 +154,6 @@ tests/<capa>/<NombreModulo>.regression.test.ts  # regresión
 ## Referencias
 
 - Configuración del runner: `vitest.config.ts`
-- Umbrales de cobertura: `AGENTS.md` §5.2
-- Gate de CI: `pnpm run test` (bloqueante en CI — `ci.yml`)
+- Umbrales de cobertura: `vitest.config.ts` y `docs/development/REGRESSION_PREVENTION.md` §5.2
+- Gate de CI: `pnpm run test:coverage` (bloqueante en CI — `ci.yml`)
 - Snapshot económico: `src/infrastructure/economic/economic-parameters.snapshot.json`

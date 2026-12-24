@@ -5,7 +5,7 @@ author: "Equipo Monedario"
 description: "Guía para crear un presupuesto mensual en Chile: clasificar ingresos y gastos, detectar fugas y construir hábitos de control financiero."
 slug: como-hacer-presupuesto-mensual-chile
 pubDate: 2026-03-03T23:45:00Z
-updatedDate: 2026-09-17T00:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - presupuesto
   - finanzas-personales
@@ -177,10 +177,10 @@ Con cualquier ingreso. El presupuesto no es una herramienta para ricos — es la
 Ese es exactamente el dato que necesitas. Significa que gastas más de lo que ingresa, o que tienes compromisos que superan tu capacidad. El primer paso es registrar dónde se fue el dinero, no solo saber que se fue.
 
 **¿El fondo de emergencia entra al presupuesto?**
-Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez construido (3–6 meses de gastos esenciales), puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/).
+Sí, pero como una categoría separada. Trátalo como un gasto fijo mensual: "ahorro de emergencia = $X". Una vez construido (como referencia orientativa, 3–6 meses de gastos esenciales, según tu caso), puedes redirigir esa línea a otros objetivos. Para definir ese colchón con más detalle, revisa la [guía de fondo de emergencia en Chile](/posts/fondo-emergencia-chile/). _Las dos respuestas sobre el fondo de emergencia se revisaron el 23 de diciembre de 2026; el resto de la guía conserva su fecha de corte._
 
 **¿Cuánto debería crecer mi fondo de emergencia mes a mes?**
-Lo mínimo que te permita tu presupuesto, pero de forma constante. Consistencia importa más que monto. Si puedes reservar $30.000/mes, en un año tienes $360.000 — que puede ser 1–2 meses de gastos esenciales básicos.
+Lo mínimo que te permita tu presupuesto, pero de forma constante. Consistencia importa más que monto. Si puedes reservar $30.000/mes, en un año tienes $360.000.
 
 **¿Puedo incluir a mi pareja en el presupuesto?**
 Sí, y es recomendable para hogares con ingresos compartidos. Lo más simple: un presupuesto de hogar conjunto para gastos comunes, y niveles de "plata propia" definidos para gastos personales de cada uno.

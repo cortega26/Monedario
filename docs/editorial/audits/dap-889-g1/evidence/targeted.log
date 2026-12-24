@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 /tmp/g1-889
+
+
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+   Start at  19:28:59
+   Duration  558ms (transform 101ms, setup 0ms, import 175ms, tests 465ms, environment 0ms)

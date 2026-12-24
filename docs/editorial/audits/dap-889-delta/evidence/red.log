@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 /tmp/fix889
+
+ ❯ tests/application/TermDepositSurfaces.test.ts (2 tests | 1 failed) 8ms
+   × incluye la modificación material del DAP en el índice usado por sitemap y JSON-LD 4ms
+ ❯ tests/application/CalculateTermDeposit.test.ts (14 tests | 5 failed) 7ms
+   × redondea al final 638750 a 180 días 2ms
+   × redondea al final 2555000 a 393 días 0ms
+   × redondea al final 1825000 a 1 días 0ms
+   × redondea al final 9007199254740991 a 1095 días 0ms
+   × distingue TEA equivalente de tasa simple 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/application/CalculateTermDeposit.test.ts > redondea al final 638750 a 180 días
+ FAIL  tests/application/CalculateTermDeposit.test.ts > redondea al final 2555000 a 393 días
+ FAIL  tests/application/CalculateTermDeposit.test.ts > redondea al final 1825000 a 1 días
+ FAIL  tests/application/CalculateTermDeposit.test.ts > redondea al final 9007199254740991 a 1095 días
+TypeError: depositUnits is not a function
+ ❯ tests/application/CalculateTermDeposit.test.ts:97:14
+     95|  const input={amount,termDays,annualRatePercent}
+     96|  const result=calculateTermDeposit(input)
+     97|  const exact=depositUnits(input)
+       |              ^
+     98|  if(amount<Number.MAX_SAFE_INTEGER) expect(result.grossInterest%1).toB…
+     99|  expect(formatDepositCLP(exact.interest)).toBe(interest)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/application/CalculateTermDeposit.test.ts > distingue TEA equivalente de tasa simple
+AssertionError: expected 7.999999999999999 to be close to 8.162250469500261, received difference is 0.162250469500262, but expected 5e-13
+ ❯ tests/application/CalculateTermDeposit.test.ts:105:39
+    103|  const r=calculateTermDeposit({amount:1000000,termDays:180,annualRateP…
+    104|  expect(r.annualRatePercent).toBe(8)
+    105|  expect(r.effectiveAnnualRatePercent).toBeCloseTo(8.162250469500262,12)
+       |                                       ^
+    106| })
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/application/TermDepositSurfaces.test.ts > incluye la modificación material del DAP en el índice usado por sitemap y JSON-LD
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/application/TermDepositSurfaces.test.ts:35:73
+     33| it("incluye la modificación material del DAP en el índice usado por si…
+     34|  const index=JSON.parse(readFileSync("context/page-lastmod-index.json"…
+     35|  expect(index.pages["/calculadoras/deposito-a-plazo/"] >= "2026-12-13"…
+       |                                                                         ^
+     36| })
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 10 passed (16)
+   Start at  20:11:12
+   Duration  144ms (transform 54ms, setup 0ms, import 74ms, tests 15ms, environment 0ms)

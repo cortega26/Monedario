@@ -13,10 +13,13 @@ import { afterEach, describe, expect, it } from "vitest";
 const SOURCE_SCRIPT = path.resolve("scripts/check-correcciones.mjs");
 const tempRoots: string[] = [];
 
-function createFixture({
-  includeRoute = true,
-  includeEntry = true,
-}: { includeRoute?: boolean; includeEntry?: boolean } = {}) {
+function createFixture(
+  section: string,
+  {
+    includeRoute = true,
+    includeEntry = true,
+  }: { includeRoute?: boolean; includeEntry?: boolean } = {}
+) {
   const root = mkdtempSync(path.join(tmpdir(), "check-correcciones-"));
   tempRoots.push(root);
 
@@ -26,13 +29,19 @@ function createFixture({
   copyFileSync(SOURCE_SCRIPT, scriptPath);
 
   if (includeRoute) {
-    const routePath = path.join(root, "src", "pages", "glosario", "[slug].astro");
+    const routePath = path.join(root, "src", "pages", section, "[slug].astro");
     mkdirSync(path.dirname(routePath), { recursive: true });
     writeFileSync(routePath, "---\n---\n", "utf8");
   }
 
   if (includeEntry) {
-    const entryPath = path.join(root, "src", "data", "glossary", "utm.md");
+    const entryPath = path.join(
+      root,
+      "src",
+      "data",
+      section === "leyes" ? "laws" : "glossary",
+      "utm.md"
+    );
     mkdirSync(path.dirname(entryPath), { recursive: true });
     writeFileSync(entryPath, "# UTM\n", "utf8");
   }
@@ -47,7 +56,7 @@ function createFixture({
           id: "utm-copy",
           date: "2026-10-29",
           title: "Corrección UTM",
-          pages: [{ href: "/glosario/utm/", label: "Glosario: UTM" }],
+          pages: [{ href: `/${section}/utm/`, label: "Glosario: UTM" }],
           wrong: ["Regla temporal sin respaldo"],
           fixed: ["Reajuste mensual según IPC"],
           affected: "Lectores del glosario",
@@ -72,9 +81,9 @@ afterEach(() => {
   }
 });
 
-describe("check-correcciones dynamic glossary route resolution", () => {
-  it("accepts a glossary route when its template and content entry exist", () => {
-    const { scriptPath } = createFixture();
+describe.each(["glosario", "leyes"])("check-correcciones /%s/", section => {
+  it("accepts a dynamic route when its template and content entry exist", () => {
+    const { scriptPath } = createFixture(section);
     const result = run(scriptPath);
 
     expect(result.status).toBe(0);
@@ -83,12 +92,12 @@ describe("check-correcciones dynamic glossary route resolution", () => {
 
   it.each([
     ["route template", { includeRoute: false, includeEntry: true }],
-    ["glossary entry", { includeRoute: true, includeEntry: false }],
+    ["content entry", { includeRoute: true, includeEntry: false }],
   ])("rejects the route when its %s is missing", (_missing, options) => {
-    const { scriptPath } = createFixture(options);
+    const { scriptPath } = createFixture(section, options);
     const result = run(scriptPath);
 
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain('"/glosario/utm/" no resuelve');
+    expect(result.stderr).toContain(`"/${section}/utm/" no resuelve`);
   });
 });

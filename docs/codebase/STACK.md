@@ -5,12 +5,14 @@ Descripcion factual del stack del repositorio para contributors y agentes.
 ## Runtime principal
 
 - Node 22 (`.nvmrc`)
-- pnpm 10.30.2 (`package.json` -> `packageManager`)
+- pnpm (version exacta en `package.json` -> `packageManager`)
 - ESM (`"type": "module"`)
 
 ## Frameworks y librerias de aplicacion
 
-- Astro 6 (`astro`)
+Las versiones exactas viven en `package.json`; este documento no las fija para no desalinearse.
+
+- Astro (`astro`)
 - React 19 (`react`, `react-dom`)
 - MDX (`@astrojs/mdx`)
 - RSS (`@astrojs/rss`)
@@ -22,17 +24,18 @@ Descripcion factual del stack del repositorio para contributors y agentes.
 
 ## Tooling de calidad
 
-- TypeScript 6
-- Vitest 4
-- ESLint 10
-- Prettier 3
+- TypeScript
+- Vitest (con cobertura v8)
+- ESLint
+- Prettier
 - Astro check (`@astrojs/check`)
 - Pagefind para busqueda estatica
 
 ## Integraciones de build
 
-- Mindicador como fuente externa opcional de datos economicos
-- GitHub Actions para CI y jobs programados
+- Datos economicos: snapshot versionado que refresca a diario el Worker `economic-snapshot-refresh` (BCCh/SiETE como fuente primaria de UF, dolar y UTM; INE para IPC). Mindicador queda como respaldo y como modo `live` opcional del provider
+- GitHub Actions (runners GitHub-hosted `ubuntu-24.04`) para CI y jobs programados
+- Cloudflare Workers (`workers/`) desplegados con wrangler
 - Cloudflare Pages como superficie de publicacion productiva del build estatico generado desde este repositorio
 
 ## Convenciones tecnicas visibles

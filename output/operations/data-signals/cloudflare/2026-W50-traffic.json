@@ -1,0 +1,74 @@
+{
+  "fetchedAt": "2026-12-17T12:40:02Z",
+  "schemaVersion": 1,
+  "source": "cloudflare-traffic",
+  "week": "2026-W50",
+  "window": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+  },
+  "summary": {
+    "bandwidthMB": 799.32,
+    "cacheRatioPct": 25.7,
+    "pageViews": 18122,
+    "requests": 56047
+  },
+  "data": [
+    {
+      "bandwidthMB": 91.07,
+      "cacheRatioPct": 29.8,
+      "cachedRequests": 2277,
+      "date": "2026-12-07",
+      "pageViews": 2263,
+      "requests": 7649
+    },
+    {
+      "bandwidthMB": 99.95,
+      "cacheRatioPct": 31.9,
+      "cachedRequests": 1847,
+      "date": "2026-12-08",
+      "pageViews": 2351,
+      "requests": 5798
+    },
+    {
+      "bandwidthMB": 354.41,
+      "cacheRatioPct": 33.9,
+      "cachedRequests": 4541,
+      "date": "2026-12-09",
+      "pageViews": 5996,
+      "requests": 13410
+    },
+    {
+      "bandwidthMB": 50.16,
+      "cacheRatioPct": 26.1,
+      "cachedRequests": 1823,
+      "date": "2026-12-10",
+      "pageViews": 1629,
+      "requests": 6989
+    },
+    {
+      "bandwidthMB": 63.27,
+      "cacheRatioPct": 22.4,
+      "cachedRequests": 1783,
+      "date": "2026-12-11",
+      "pageViews": 1959,
+      "requests": 7946
+    },
+    {
+      "bandwidthMB": 77.54,
+      "cacheRatioPct": 15,
+      "cachedRequests": 1147,
+      "date": "2026-12-12",
+      "pageViews": 1684,
+      "requests": 7653
+    },
+    {
+      "bandwidthMB": 62.92,
+      "cacheRatioPct": 15,
+      "cachedRequests": 989,
+      "date": "2026-12-13",
+      "pageViews": 2240,
+      "requests": 6602
+    }
+  ]
+}

@@ -44,6 +44,16 @@ export function renderHeadlineDelta(
   const direction: DeltaDirection =
     diff > 0 ? "up" : diff < 0 ? "down" : "same";
 
+  return createDeltaBadge(
+    direction,
+    direction === "same" ? "" : format(Math.abs(diff))
+  );
+}
+
+export function createDeltaBadge(
+  direction: DeltaDirection,
+  magnitude: string
+): HTMLElement {
   const badge = document.createElement("p");
   badge.className =
     "mt-2 inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted/60 px-2.5 py-0.5 text-xs font-medium text-secondary";
@@ -56,6 +66,6 @@ export function renderHeadlineDelta(
 
   const arrow = direction === "up" ? "▲" : "▼";
   const sign = direction === "up" ? "+" : "−";
-  badge.textContent = `${arrow} ${sign}${format(Math.abs(diff))} vs. cálculo anterior`;
+  badge.textContent = `${arrow} ${sign}${magnitude} vs. cálculo anterior`;
   return badge;
 }

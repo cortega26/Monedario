@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /tmp/opencode/monedario-889-cierre
+
+ ❯ tests/static-analysis/dap-no-retention-surfaces.test.ts (6 tests | 1 failed) 19ms
+   × C8/17: la entrada pública aplica el límite del art. 57 solo a los intereses 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/static-analysis/dap-no-retention-surfaces.test.ts > C8/17: la entrada pública aplica el límite del art. 57 solo a los intereses
+AssertionError: expected 'Si mantienes tu condición de trabajad…' to contain 'el total de los intereses obtenidos e…'
+
+Expected: "el total de los intereses obtenidos entre todas las instituciones no supera las 20 UTM de diciembre del año respectivo"
+Received: "Si mantienes tu condición de trabajador dependiente y solo recibes sueldo e intereses bancarios, no tienes que declarar esos intereses en el Formulario 22 si juntos no superan 20 UTM de diciembre. La guía detalla los requisitos del artículo 57 y distingue declarar de pagar."
+
+ ❯ tests/static-analysis/dap-no-retention-surfaces.test.ts:159:21
+    157|
+    158|   // El límite corresponde exclusivamente a las rentas del art. 20 N.º…
+    159|   expect(fixedText).toContain(
+       |                     ^
+    160|     "el total de los intereses obtenidos entre todas las instituciones…
+    161|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  18:52:26
+   Duration  140ms (transform 20ms, setup 0ms, import 29ms, tests 19ms, environment 0ms)
+

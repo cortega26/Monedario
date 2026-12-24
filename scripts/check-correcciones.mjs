@@ -7,7 +7,7 @@
  * - `dateEnd` (opcional) es una fecha válida posterior o igual a `date`;
  * - las entradas están ordenadas por fecha descendente (canon del directorio);
  * - cada `pages[].href` es interna con `/` final y apunta a una ruta que
- *   existe en el repo (página Astro estática, ficha dinámica del glosario,
+ *   existe en el repo (página Astro estática, ficha dinámica del glosario o de leyes,
  *   post del blog o índice de sección).
  *
  * Toda corrección material a contenido publicado debe registrarse aquí
@@ -43,7 +43,7 @@ function resolveInternalHref(href) {
   const segments = normalized.split("/");
 
   if (
-    segments[0] === "glosario" &&
+    ["glosario", "leyes"].includes(segments[0]) &&
     segments.length === 2 &&
     KEBAB_ID.test(segments[1])
   ) {
@@ -51,21 +51,21 @@ function resolveInternalHref(href) {
       REPO_ROOT,
       "src",
       "pages",
-      "glosario",
+      segments[0],
       "[slug].astro"
     );
     if (!existsSync(dynamicRoute)) return null;
 
-    const glossaryEntryCandidates = ["md", "mdx"].map(extension =>
+    const entryCandidates = ["md", "mdx"].map(extension =>
       path.join(
         REPO_ROOT,
         "src",
         "data",
-        "glossary",
+        segments[0] === "leyes" ? "laws" : "glossary",
         segments[1] + "." + extension
       )
     );
-    return glossaryEntryCandidates.find(candidate => existsSync(candidate)) ?? null;
+    return entryCandidates.find(candidate => existsSync(candidate)) ?? null;
   }
 
   const candidates =

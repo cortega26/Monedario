@@ -1,0 +1,274 @@
+{
+  "canonical": "https://monedario.cl/calculadoras/deposito-a-plazo/",
+  "title": "Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto",
+  "meta": [
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "apple-mobile-web-app-title",
+      "content": "Monedario"
+    },
+    {
+      "name": "theme-color",
+      "content": "#1a4f8a"
+    },
+    {
+      "name": "generator",
+      "content": "Astro v7.4.13"
+    },
+    {
+      "name": "title",
+      "content": "Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto"
+    },
+    {
+      "name": "description",
+      "content": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple."
+    },
+    {
+      "name": "author",
+      "content": "Carlos Ortega"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "property": "og:locale",
+      "content": "es_CL"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Monedario"
+    },
+    {
+      "property": "og:title",
+      "content": "Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto"
+    },
+    {
+      "property": "og:description",
+      "content": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple."
+    },
+    {
+      "property": "og:url",
+      "content": "https://monedario.cl/calculadoras/deposito-a-plazo/"
+    },
+    {
+      "property": "og:image",
+      "content": "https://monedario.cl/og-image"
+    },
+    {
+      "property": "og:image:secure_url",
+      "content": "https://monedario.cl/og-image"
+    },
+    {
+      "property": "og:image:type",
+      "content": "image/jpeg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple."
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:site",
+      "content": "@monedario_cl"
+    },
+    {
+      "name": "twitter:url",
+      "content": "https://monedario.cl/calculadoras/deposito-a-plazo/"
+    },
+    {
+      "name": "twitter:title",
+      "content": "Calculadora Depósito a Plazo Chile 2026 | Interés simple y monto bruto"
+    },
+    {
+      "name": "twitter:description",
+      "content": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple."
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://monedario.cl/og-image"
+    },
+    {
+      "name": "twitter:image:alt",
+      "content": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple."
+    },
+    {
+      "name": "theme-color",
+      "content": "#f8f9fb",
+      "id": "theme-color-meta"
+    }
+  ],
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://monedario.cl/#website",
+          "name": "Monedario",
+          "url": "https://monedario.cl",
+          "description": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple.",
+          "inLanguage": "es-CL",
+          "publisher": {
+            "@id": "https://monedario.cl/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://monedario.cl/buscar/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://monedario.cl/#organization",
+          "name": "Monedario",
+          "url": "https://monedario.cl",
+          "description": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo antes de impuestos. Ingresa monto, plazo en días y tasa anual simple.",
+          "foundingDate": "2026-01",
+          "areaServed": "CL",
+          "sameAs": [
+            "https://www.linkedin.com/company/112201468/"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "editorial",
+            "email": "contacto@monedario.cl",
+            "availableLanguage": "es"
+          },
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://monedario.cl/favicon.svg"
+          },
+          "founder": {
+            "@type": "Person",
+            "@id": "https://monedario.cl/autor/",
+            "name": "Carlos Ortega González"
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculadora de Depósito a Plazo Chile",
+      "description": "Calcula el interés y el saldo al vencimiento de tu depósito a plazo en Chile antes de impuestos.",
+      "url": "https://monedario.cl/calculadoras/deposito-a-plazo/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-CL",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CLP"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Monedario",
+        "url": "https://monedario.cl"
+      },
+      "dateModified": "2026-10-01"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo comparo ofertas con plazos distintos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calcula hasta una misma fecha. Distingue tasa anual simple de tasa efectiva y confirma la base de días. Si reinviertes todo, multiplica los factores de cada tramo. Sin conocer la tasa de renovación solo puedes comparar escenarios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula el interés de un depósito a plazo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiplica el capital por la tasa anual simple en forma decimal y por los días divididos por 365. Con $5.000.000 al 5% anual simple por 180 días, el interés bruto es $123.288 al peso más cercano."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Los depósitos a plazo pagan impuesto en Chile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para personas naturales domiciliadas o residentes en Chile, los intereses se consideran para el Impuesto Global Complementario. La exención del artículo 57 de la Ley sobre Impuesto a la Renta exige que las rentas del artículo 20 N.º 2 no superen juntas 20 UTM de diciembre y que las demás rentas correspondan solo al artículo 22, al 42 N.º 1 o a ambos. La calculadora no determina tu impuesto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tasa anual debo ingresar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa una tasa anual simple con base de 365 días. Si el banco informa una tasa efectiva anual, pide la equivalencia simple para el plazo elegido. No son intercambiables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Conviene un DAP en UF o en pesos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A igual plazo y capital, divide el factor de pago en pesos por el factor de pago en UF y resta uno. Si la variación de la UF supera ese umbral, el depósito en UF paga más pesos antes de impuestos."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://monedario.cl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadoras",
+          "item": "https://monedario.cl/calculadoras/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deposito a plazo",
+          "item": "https://monedario.cl/calculadoras/deposito-a-plazo/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    "#",
+    "#calculator-form-card",
+    "/apoyar/?src=general",
+    "/autor/?url=%2Fcalculadoras%2Fdeposito-a-plazo%2F#reportar-error",
+    "/calculadoras/",
+    "/calculadoras/interes-compuesto/",
+    "/metodologia/",
+    "/posts/deposito-a-plazo-uf-vs-pesos/",
+    "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+    "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf",
+    "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm"
+  ],
+  "text": "Calculadora Calculadora de Depósito a Plazo Estima el rendimiento de tu DAP: interés pagado al vencimiento y monto final. Ingresa monto, plazo y tasa anual simple. Datos del depósito Monto del depósito ($) Plazo (días) El cálculo permite simular desde un día. Un DAP bancario sin reajuste requiere al menos 7 días corridos. Tasa anual simple (%) Usa la tasa simple con base 365 para el plazo contratado. Calcular DAP → Resultado Monto al vencimiento (Ejemplo ilustrativo) $5.123.288 Capital $5.000.000 Interés pagado al vencimiento $123.288 Ejemplo de interés simple al 5% anual sobre $5.000.000 por 180 días. No se descuentan impuestos. Ingresa tus datos para ver tu resultado. Estimación referencial. No es una cotización ni una liquidación oficial. ¿Cómo funciona el depósito a plazo en Chile? Un depósito a plazo (DAP) es un instrumento de ahorro en el que depositas dinero por un período fijo y el banco te paga un interés al vencimiento. En este simulador se usa una tasa anual simple y el interés se calcula proporcionalmente al plazo en días. Fórmula: Interés bruto = Monto × (tasa anual % / 100) × (días / 365). Resumen orientativo. Esta estimación es bruta. El impuesto depende de tus otras rentas. La FAQ del SII para el año tributario 2026 explica el tratamiento de intereses. Consulta también el artículo 57 de la Ley sobre Impuesto a la Renta y las instrucciones del año correspondiente. Para comparar si conviene un DAP en UF versus pesos, revisa el artículo Depósito a plazo: UF vs pesos . Esta calculadora es de referencia. El impuesto real depende de tu situación tributaria. Consulta a un asesor tributario si tienes dudas. Preguntas frecuentes ¿Cómo comparo ofertas con plazos distintos? ▼ Calcula hasta una misma fecha. Distingue tasa anual simple de tasa efectiva y confirma la base de días. Si reinviertes todo, multiplica los factores de cada tramo. Sin conocer la tasa de renovación solo puedes comparar escenarios. ¿Cómo se calcula el interés de un depósito a plazo? ▼ Multiplica el capital por la tasa anual simple en forma decimal y por los días divididos por 365. Con $5.000.000 al 5% anual simple por 180 días, el interés bruto es $123.288 al peso más cercano. ¿Los depósitos a plazo pagan impuesto en Chile? ▼ Para personas naturales domiciliadas o residentes en Chile, los intereses se consideran para el Impuesto Global Complementario. La exención del artículo 57 de la Ley sobre Impuesto a la Renta exige que las rentas del artículo 20 N.º 2 no superen juntas 20 UTM de diciembre y que las demás rentas correspondan solo al artículo 22, al 42 N.º 1 o a ambos. La calculadora no determina tu impuesto. ¿Qué tasa anual debo ingresar? ▼ Usa una tasa anual simple con base de 365 días. Si el banco informa una tasa efectiva anual, pide la equivalencia simple para el plazo elegido. No son intercambiables. ¿Conviene un DAP en UF o en pesos? ▼ A igual plazo y capital, divide el factor de pago en pesos por el factor de pago en UF y resta uno. Si la variación de la UF supera ese umbral, el depósito en UF paga más pesos antes de impuestos. Análisis práctico para elegir la modalidad según inflación, plazo y liquidez. ¿DAP en UF o en pesos? Lee la comparativa → Compartir resultado: 📲 WhatsApp 🔗 Copiar enlace ¡Copiado! Escenarios guardados Guarda este cálculo para compararlo después. Se queda solo en este navegador. Guardar escenario actual Nombre del escenario Guardar Cancelar Aún no has guardado escenarios. Comparar escenarios ¿Qué hacer ahora? → Imprimir resultado → Artículo: DAP UF vs pesos → Interés compuesto Cómo se calcula, paso a paso Un depósito a plazo de $5.000.000 a 90 días con una tasa simple de 6% anual, antes de impuestos. 1 Calcula el interés pagado al vencimiento, proporcional a los días (base de 365 días). $5.000.000 × 6% × (90 ÷ 365) = $73.973 2 Suma el interés al capital para obtener el monto al vencimiento. $5.000.000 + $73.973 = $5.073.973 El interés bruto es $73.973 y el monto al vencimiento es $5.073.973 antes de impuestos. Metodología y fuentes Ver fuentes ▾ Interés simple en pesos sobre 365 días. El saldo bruto incluye el capital y el interés del período. La simulación no calcula impuestos ni reajustes en UF. CMF Educa — Depósitos a plazo Verificado: 2026-12 CMF — RAN 2-1, plazos mínimos Verificado: 2026-12 BCN — Ley sobre Impuesto a la Renta, artículo 57 Verificado: 2026-12 SII — Intereses de depósitos, AT 2026 Verificado: 2026-12 ¿Cómo verificamos cada cálculo y mantenemos los datos al día? Lee nuestra metodología y proceso editorial . ¿Encuentras un error? Repórtalo . Qué hacer con este resultado Sigue con una herramienta relacionada o vuelve al índice si necesitas resolver otra pregunta. ↑ Ir al cálculo Relacionado Interés compuesto si quieres proyectar un ahorro en el largo plazo con reinversión, no un DAP de plazo fijo. Calcular → Herramientas Ver todas las calculadoras Compara otra herramienta si tu pregunta cambió. Calcular → ¿Te sirvió esta página? Monedario es gratuito e independiente. Puedes ayudar compartiendo la calculadora de depósito a plazo con alguien a quien le pueda servir, o apoyando el mantenimiento del proyecto. Compartir esta página Apoyar Monedario →"
+}

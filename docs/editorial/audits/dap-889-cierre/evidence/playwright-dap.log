@@ -1,0 +1,8 @@
+
+Running 3 tests using 2 workers
+
+  ✓  2 tests/accessibility/dap-restore.test.ts:2:1 › DAP restaura todo o nada y compara sin usar cifras guardadas (1.8s)
+  ✓  3 tests/accessibility/dap-restore.test.ts:84:1 › DAP guarda la terna validada y solo confirma escrituras verificadas (1.0s)
+  ✓  1 tests/accessibility/dap-contract.test.ts:3:1 › DAP conserva la entrada, los saldos y la diferencia visible (4.6s)
+
+  3 passed (5.4s)

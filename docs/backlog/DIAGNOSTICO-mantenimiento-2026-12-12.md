@@ -131,3 +131,43 @@ Ante fuentes o superficies pendientes no remitir a Compliance ni pedir firma. Pr
 - Validación real de invalidación bloqueada. Se distinguieron 849bc761 y 8bdc7b80 por el JSON de indicadores servido en pages.dev (22:47:01 y 22:50:42 UTC). El inventario de 185 rutas indexables del 2 de agosto no certifica respuestas, redirecciones, assets, variantes ni cabeceras del dominio productivo. Obtener dos inventarios completos acreditados antes de ejecutar el simulador con datos reales. Sin purga.
 - #876 844f8f87d36472dc17e41196368b40825a8c356d. Tres pruebas sintéticas, Push 49036782929 y Pages c724802d correctos. Portada 200 con descubrimiento del catálogo.
 - [#877, registro y comprobantes de cierre](https://github.com/cortega26/Monedario/pull/877). Consultar el evento de integración y los checks del commit resultante para obtener el SHA final y el despliegue de este mismo documento.
+
+## Continuidad · 13 de diciembre de 2026
+
+- Base acreditada dca4264aabee5fdcde50e8786e6f910053efe0d4 y seis ejecuciones satisfactorias de main. #869, #860 y #870 cerrados. El único avance observado a ee247c0d62adbb04dfaf6fe74e938f2b4060effb fue el snapshot económico. [Matriz y cambios de seguridad #878–884](DIAGNOSTICO-dependabot-20261212.md).
+- [#872](https://github.com/cortega26/Monedario/pull/872) Draft bloqueado en 87dab995dad1e86c4a3a3687bb542947ab15de0d. Conserva el HEAD histórico 509eeb5f y ambos avances de main sin reescritura. Coincidió el SHA-256 local registrado arriba. Node 22.24.0 y pnpm 11.7.0, 2359 aprobadas y una omitida. check:editorial-timeliness sigue fallando con 54 publicados, cinco vencidos el 2 de septiembre, cero drift y cero fechas faltantes. TD-0116 sigue abierto.
+- [#886](https://github.com/cortega26/Monedario/pull/886) Draft bloqueado en a08880d0008824179fe4e38b5156e2cb5aba3921 sobre ee247c0d. Candidatos previos 44f67d43 y 198de364 reunidos conservando las cinco correcciones, 50 en total. Producto 4cb7757d y alcance docs/editorial/audits/vigencia-cinco-20261213 en la rama. IPC 17 filas, APV 19, arriendo 13, depósitos 11 y UF 22. Matrices preliminares y fuentes en artifacts/editorial por slug del 12 de diciembre. Quedan sin acreditar exhaustividad, MathAudit y Compliance en sesiones independientes, equivalencia de motores y accesibilidad completa. Sin veredicto ni solicitud de firma. No renovar fechas.
+- #886 local. Build, rutas 54 sin cambios, RSS sin bajas, guard editorial y suite con 2355 aprobadas y una omitida. check:ci sobre producto con avisos de detalles pequeños, resumen externo ausente y selector de sueldo líquido. Tras agregar el alcance se comprobó docs y editorial estricto 48/48. En los cinco HTML locales coinciden H1, headline de BlogPosting y título de llms-full con URL canónica, sin noindex, imágenes del artículo con atributo alt y destinos de calculadora construidos. Revisar en especial el resumen de 50 UF mensuales de la calculadora APV frente a la vía directa. La herramienta de depósitos muestra base 365. Estos controles no certifican los cálculos.
+- [#885](https://github.com/cortega26/Monedario/pull/885) Draft a7a8f3406a4b60bbe4a980fb0d547dcda502e41f sobre dca4264a. Siete pruebas dirigidas, suite 2359 aprobadas y una omitida. Ensayo en dist local de #884 con identificador ficticio, 1228 artefactos, 69 líneas de reglas de cabeceras y 6 redirecciones. Manifiesto parcial. Ningún inventario efectivo completo. Sigue pendiente el par de despliegues acreditados de #876. TD-0117 permanece abierto con criterios de equivalencia en el runbook del candidato. Sin cambios en Cloudflare ni Agent Readiness.
+
+### Propuesta condicionada a resolver TD-0116 e integrar #872 con autorización
+
+Medir dos ciclos de 30 días con la política actual y los expedientes existentes. En las 82 filas preliminares hay 12 estructurales, 31 normativas, 4 dinámicas, 33 derivadas y 2 históricas. Conservar los identificadores de fila y vincular las fuentes repetidas una vez por versión y fecha en sources.yaml. Comparar el hash del pasaje y la versión de la fuente en cada revisión. La ausencia de diferencias solo facilita el cotejo. Verificar las normas y su vigencia expresamente, usar snapshots para observaciones, repetir cálculos cuando cambien entradas o motor y preservar la fecha de cada ejemplo histórico. No propagar aprobaciones.
+
+Registrar por ciclo minutos de revisión, cotejos duplicados, filas modificadas por clase y defectos omitidos detectados en segunda lectura. Objetivo exploratorio de reducir 20 % los cotejos repetidos sin aumentar omisiones. Suspender la reutilización si oculta un cambio material. Todavía no hay serie suficiente para proponer otra periodicidad. Sin cambios de riesgos, puertas o cadencias.
+
+### Actualización tras auditoría independiente · 13 de diciembre
+
+Esta entrada sustituye el estado de espera del apartado anterior. [#886, expediente matemático](https://github.com/cortega26/Monedario/tree/f8cb602c44f4514552494db8cbb8d6ce6c44a004/docs/editorial/audits/vigencia-cinco-20261213) y [dictamen de Compliance](https://github.com/cortega26/Monedario/tree/f8cb602c44f4514552494db8cbb8d6ce6c44a004/docs/editorial/audits/vigencia-cinco-20261213-compliance) sobre el mismo producto 4cb7757d. No solicitar firma. Los 05 y 06 están en los expedientes por slug. Claude revisó en sesiones separadas de la redacción GPT. 34 comparaciones aritméticas reproducidas sin divergencia, 31 filas OK y 51 sin verificar en el alcance matemático. Cinco CONDITIONAL en MathAudit. Compliance registró 20 observaciones de producto y cinco de paquete. No sumar como defectos independientes los dos informes.
+
+| Orden sugerido | Compliance | Siguiente ciclo |
+|---|---|---|
+| Depósitos | FAIL | Regla de decisión, alcance de los 90 días, retorno bruto y tributación |
+| APV | CONDITIONAL | Límites y excepciones en retiros, fechas contradictorias, vía de aporte |
+| Arriendo | CONDITIONAL | Inferencias contractuales, renovación y mora |
+| IPC | CONDITIONAL | Canasta y metodología INE, ejemplo de diciembre |
+| UF | CONDITIONAL | Regla de reajuste, alcance contractual y serie histórica |
+
+Las pruebas de cinco herramientas, HTML, JSON-LD y LLMS son parciales y no modifican los dictámenes. Axe en 375 y 1366 px sin infracciones detectadas. Contraste de color requiere revisión manual. Faltan remediación separada, nuevas auditorías y resolución humana de los puntos reservados. Mantener #872 y #886 bloqueados. #872 y #885 tuvieron 15 éxitos remotos cada uno, y #886 tuvo 15 antes de añadir los informes. Consultar de nuevo los checks por SHA.
+
+## Actualización del 13 de diciembre de 2026
+
+Prevalece sobre los estados históricos. #878 a #885 integrados secuencialmente. Véanse SHA, ejecuciones, despliegues y comprobación de 23 fixed y #277 open en [el corte de Dependabot](DIAGNOSTICO-dependabot-20261212.md). Reversión mediante PR inverso en orden inverso con revisión de rangos y pruebas. No revertir aisladamente el lock acumulado.
+
+#885 conserva el simulador offline, complete=false y la evidencia HTTP separada. Para futuros despliegues de Pages, capturar al terminar el build real el directorio exacto de salida y su manifiesto fuera de dist. Registrar CF_PAGES_COMMIT_SHA, CF_PAGES_BRANCH y CF_PAGES_URL según [Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/). Vincular luego URL única, SHA y UUID del despliegue exitoso. El alias de producción puede cambiar. Conservar archivo comprimido y suma SHA-256 en almacenamiento privado aprobado con retención y verificación de extracción. Sin exportador aprobado solo se puede registrar la huella en el log del build, insuficiente para recuperar los bytes. Un artefacto de CI paralelo no demuestra identidad. Contrastar cabeceras, variantes y redirecciones con observaciones HTTP fechadas. Sin reconstrucción retrospectiva, nuevas rutas, purgas ni cambios de infraestructura.
+
+#872 y #886 continúan bloqueados en Draft. Se conserva #886 como base histórica. Candidato aislado de depósitos 525abc8694d3b298bcd83c1616a6800214d1879c con correcciones de equilibrio y presentación de tasas, pruebas y expediente separado. Ninguno de los cinco artículos habilitado para firma. Mantener TD-0116, TD-0117 y automatización condicionada sin alterar cadencias ni políticas de Agent Readiness.
+
+## Depósitos · candidato aislado del 13 de diciembre
+
+Producto 12e53545c7cc4fe299d40db904ff5334f5328279. Se corrigen la promesa de neto y la comparación de tasas y se separan contratación, pago, rescate y exención según CMF RAN 2-1, BCCh III.B.1 y LIR art. 57. [Expediente y causa raíz](../../artifacts/editorial/deposito-a-plazo-uf-vs-pesos/20261213-1345-dap/02-dossier.md). Sin auditoría ni firma. Mantener en Draft.

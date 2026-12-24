@@ -1,0 +1,4 @@
+Pendientes por ID del dictamen anterior 9
+surface {'product': 7, 'audit-package': 2}
+severity {'media': 5, 'baja': 4}
+Incluyendo antecedentes separados 13

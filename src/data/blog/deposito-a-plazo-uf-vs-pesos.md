@@ -4,7 +4,7 @@ description: "Comparativa práctica para elegir depósito a plazo en UF o pesos 
 slug: deposito-a-plazo-uf-vs-pesos
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:10:00Z
-updatedDate: 2026-12-13T12:24:32Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - deposito-a-plazo
   - uf
@@ -29,12 +29,26 @@ articleLead:
   calculatorLabel: "Calcular el monto bruto en pesos"
   nextStepHref: "/calculadoras/interes-compuesto/"
   nextStepLabel: "Comparar con interés compuesto"
-  validAsOf: 2026-08-03
+  validAsOf: 2026-12-13
   officialSources:
     - label: "CMF Educa — Depósitos a plazo"
       href: "https://www.cmfchile.cl/educa/621/w3-article-27170.html"
-    - label: "SII — Preguntas frecuentes renta"
+    - label: "CMF — RAN 2-1, plazos mínimos"
+      href: "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf"
+    - label: "Banco Central — Compendio III.B.1, captaciones y retiro"
+      href: "https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2"
+    - label: "Banco Central — Metodología UF"
+      href: "https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf"
+    - label: "Banco Central — Indicadores diarios"
+      href: "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
+    - label: "BCN — Ley sobre Impuesto a la Renta, artículo 57"
+      href: "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    - label: "SII — Intereses de depósitos, AT 2026"
+      href: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm"
+    - label: "SII — Declaración de inversiones, AT 2026"
       href: "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm"
+    - label: "BancoEstado — Condiciones de su depósito a plazo"
+      href: "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html"
   covers:
     - "Cómo calcular el reajuste de equilibrio de la UF."
     - "Cómo cambia el resultado cuando ajustas plazo y tasa."
@@ -54,7 +68,7 @@ reviewPolicy:
 
 **Respuesta rápida.** Para comparar dos ofertas por el mismo capital y hasta la misma fecha, calcula cuánto debe variar la UF para empatar. Si un depósito en pesos paga 8% anual simple y uno en UF paga 2% anual simple, ambos a 180 días con base 365, basta una subida de la UF de aproximadamente **2,93% en esos 180 días** para igualar el pago bruto. Sobre el umbral exacto gana UF, bajo él ganan pesos. No es una proyección de inflación.
 
-> Ejemplo hipotético calculado el 13 de diciembre de 2026. El [Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf) explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la [CMF](https://www.cmfchile.cl/educa/621/w3-article-27170.html). Última revisión normativa registrada el 3 de agosto de 2026.
+> Ejemplo hipotético calculado el 13 de diciembre de 2026. El [Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf) explica el desfase entre la UF y el IPC. Para los plazos de pago consulta la [CMF](https://www.cmfchile.cl/educa/621/w3-article-27170.html). Fuentes normativas consultadas el 13 de diciembre de 2026.
 
 Para una mirada más amplia de instrumentos, revisa primero la [guía de ahorro e inversión en Chile](/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/). Si quieres entender cómo funciona la UF antes de comparar tasas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Y si ya tienes tasa, plazo y monto definidos, aterriza el cálculo con la [calculadora de depósito a plazo](/calculadoras/deposito-a-plazo/).
 
@@ -79,7 +93,7 @@ La UF distribuye geométricamente la variación del IPC del mes anterior entre e
 | ¿Cuándo supera a la otra oferta?                   | Con una variación de UF menor al umbral | Con una variación mayor al umbral       |
 | ¿Qué mínimo rige para pagar intereses y reajustes? | 7 días si no es reajustable             | 90 días si se reajusta por UF o IVP     |
 
-La CMF exceptúa del mínimo de 90 días los sistemas de reajuste distintos de UF o IVP. Es una regla sobre el plazo de pago de intereses y reajustes. No garantiza que exista una oferta por ese plazo ni que puedas retirar antes.
+La CMF exceptúa de esos 90 días para el pago a los sistemas distintos de UF o IVP. También hay mínimos de **contratación**. Para los depósitos bancarios a plazo fijo comparados aquí, la [norma bancaria de la CMF](https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf) exige pactar al menos 7 días corridos sin reajuste y 90 días corridos en UF o IVP. No confundas un mínimo legal con una oferta disponible. Las cuentas de ahorro a plazo y las operaciones de retrocompra tienen reglas propias.
 
 ## Cómo decidir paso a paso
 
@@ -97,13 +111,13 @@ En pesos obtienes $1.000.000 × (1 + 0,08 × f) = **$1.039.452**. Para obtener e
 - **Con 4% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,04 × f) = **$1.029.784**. En términos reales, pesos rinde 1,93% y UF 0,99%.
 - **Con 8% anual supuesto**, en UF recibes $1.000.000 × (1 + 0,02 × f) × (1 + 0,08 × f) = **$1.049.704**. UF rinde 0,99% real. En pesos el rendimiento iguala la inflación y el retorno real bruto es **0%**.
 
-Comprueba la base de días de tu oferta antes de reproducir estos ejemplos.
+La rentabilidad nominal en pesos es el saldo bruto en pesos dividido por el capital inicial menos uno. Para obtener la rentabilidad real bruta, divide el factor nominal por uno más la inflación del período en forma decimal y resta uno. Usa el saldo sin redondear.
 
 ## Liquidez y tributación
 
-Si necesitarás el dinero antes del vencimiento, comprueba la cláusula de rescate antes de contratar. Por ejemplo, [BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html) indica que no permite el retiro anticipado en ese producto. No extrapoles esa condición a otro contrato.
+El [Banco Central, capítulo III.B.1, número 3](https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2), permite a la institución autorizar el retiro anticipado. El titular debe solicitarlo formalmente al menos **3 días hábiles bancarios antes del retiro**. El banco puede negarse. Si acepta, paga los intereses y reajustes devengados que correspondan según lo acordado en ese momento, considerando las tasas de mercado para esas operaciones. La entidad debe informar sus condiciones generales. Por ejemplo, [BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html) indica que no permite el retiro anticipado en ese producto. No extrapoles esa condición a otro contrato.
 
-**Resumen orientativo para personas naturales en Chile.** El SII explica para el [año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm) que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368), las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM de diciembre y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. No hay un límite separado por banco. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas.
+**Resumen orientativo para personas naturales domiciliadas o residentes en Chile.** El SII explica para el [año tributario 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm) que los intereses del depósito se consideran para el Impuesto Global Complementario. Según el [artículo 57 de la Ley sobre Impuesto a la Renta](https://www.bcn.cl/leychile/navegar?idNorma=6368), las rentas del artículo 20 N.º 2 están exentas de ese impuesto si juntas no superan 20 UTM vigentes en diciembre del año respectivo y las demás rentas del contribuyente corresponden únicamente al artículo 22 o al 42 N.º 1, o a ambos. Se suman esas rentas de capital mobiliario entre instituciones. El sueldo del artículo 42 N.º 1 condiciona la elegibilidad, pero no se suma a esos intereses para medir el límite. Superar el umbral excluye esa exención específica, sin determinar por sí solo cuánto pagas.
 
 Compara el certificado tributario y las instrucciones del SII del año que te corresponde. No apliques automáticamente una FAQ del año tributario 2026 a un vencimiento posterior. Los saldos del ejemplo no descuentan impuestos ni costos. El rendimiento real calculado con inflación tampoco equivale a la base tributaria.
 
@@ -121,7 +135,7 @@ Compara el certificado tributario y las instrucciones del SII del año que te co
 <details>
 <summary>¿La UF siempre le gana a los pesos?</summary>
 
-No. Depende del plazo, la tasa real pactada y la trayectoria de inflación durante ese período.
+No. Depende de las dos tasas, del plazo y del cambio efectivo de la UF entre las fechas pactadas.
 
 </details>
 
@@ -135,7 +149,7 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Planifica mantenerlo hasta el vencimiento. Antes de contratar, comprueba si la institución ofrece alguna opción de salida anticipada y sus condiciones.
+Solo si la institución lo autoriza. La solicitud formal con al menos 3 días hábiles bancarios de anticipación no garantiza el rescate ni la tasa original.
 
 </details>
 
@@ -149,7 +163,7 @@ Para el pago de intereses y reajustes en UF o IVP, 90 días. La CMF exceptúa ot
 <details>
 <summary>¿Cómo comparo dos tasas con plazos distintos?</summary>
 
-Llévalas a una misma base temporal y calcula el resultado estimado para el mismo horizonte.
+Elige una fecha final común. Para cada tramo usa el factor simple o efectivo que corresponda y su base de días. Si reinviertes capital e intereses, multiplica los factores de los tramos sucesivos. Si desconoces la tasa de renovación, presenta escenarios y no supongas que repetirás la oferta inicial.
 
 </details>
 
@@ -159,12 +173,17 @@ Si quieres integrar esta decisión en una estrategia más amplia de instrumentos
 
 ## Fuentes y referencias primarias
 
-- Banco Central, valor diario de la UF: https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx
-- Banco Central, metodología oficial de la UF (mecanismo de reajuste): https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf
-- CMF Educa, Depósitos a plazo (definiciones y plazos mínimos): <https://www.cmfchile.cl/educa/621/w3-article-27170.html>
-- SII FAQ, obligación de declarar rentas de inversiones (año tributario 2026): https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm
+- [CMF Educa — Depósitos a plazo](https://www.cmfchile.cl/educa/621/w3-article-27170.html)
+- [CMF — RAN 2-1, plazos mínimos](https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf)
+- [Banco Central — Compendio III.B.1, captaciones y retiro](https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2)
+- [Banco Central — Metodología UF](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf)
+- [Banco Central — Indicadores diarios](https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx)
+- [BCN — Ley sobre Impuesto a la Renta, artículo 57](https://www.bcn.cl/leychile/navegar?idNorma=6368)
+- [SII — Intereses de depósitos, AT 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm)
+- [SII — Declaración de inversiones, AT 2026](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0597.htm)
+- [BancoEstado — Condiciones de su depósito a plazo](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/ahorro-e-inversiones-/deposito-a-plazo--bancoestado-persona.html)
 
 ## Información de vigencia
 
-- Última revisión normativa registrada el 3 de agosto de 2026.
+- Fuentes normativas consultadas el 13 de diciembre de 2026.
 - Puede quedar desactualizado cuando: cambios en metodología oficial de UF, modificaciones regulatorias de DAP o cambios en criterios tributarios aplicables.
