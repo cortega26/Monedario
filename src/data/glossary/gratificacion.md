@@ -27,7 +27,7 @@ Si la empresa tuvo pérdidas, no está obligada a pagar gratificación legal.
 ## Dos modalidades de pago
 
 **Artículo 47 — Gratificación legal (variable):**
-Se paga el 25% de las utilidades líquidas del año, distribuido entre los trabajadores a prorrata de los sueldos pagados durante el ejercicio. El tope por trabajador es de **4,75 ingresos mínimos mensuales anuales**.
+Se reparte al menos el **30% de las utilidades líquidas** del año entre los trabajadores, en proporción a lo que ganó cada uno. Esta modalidad no tiene tope por trabajador. La utilidad líquida es la que se determina para el impuesto a la renta, menos el 10% del capital propio del empleador (art. 48).
 
 **Artículo 50 — Gratificación garantizada (fija):**
 La empresa paga mensualmente o en el mes acordado el equivalente al **25% de la remuneración mensual** del trabajador, con un tope de **4,75 IMM / 12** al mes. Este sistema es más frecuente porque simplifica la administración sin necesidad de esperar el balance anual.

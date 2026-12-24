@@ -2,8 +2,8 @@
  * Calculadora de gratificación legal (Código del Trabajo art. 47–50).
  *
  * Modalidad A — Art. 50: 25% de la remuneración mensual, tope 4,75 IMM ÷ 12 al mes.
- * Modalidad B — Art. 47: porcentaje de las utilidades líquidas del empleador,
- *   tope 4,75 IMM anual por trabajador.
+ * Modalidad B — Art. 47: 30% de las utilidades líquidas, a prorrata de las
+ *   remuneraciones. Sin tope: el de 4,75 IMM es exclusivo del art. 50.
  *
  * El IMM es una constante legal gestionada (no la entrega mindicador.cl).
  * Fuente de referencia: DEFAULT_IMM en @/domain/economic/immConstants.
@@ -19,14 +19,13 @@ export interface GratificacionInputModalidadA {
 
 export interface GratificacionInputModalidadB {
   modalidad: "B";
-  /** Utilidades líquidas del empleador del ejercicio en CLP */
+  /** Utilidad líquida del ejercicio: la del impuesto a la renta menos el 10%
+   * del capital propio del empleador (art. 48). */
   utilidadesLiquidasEjercicio: number;
   /** Remuneraciones anuales imponibles del trabajador en CLP */
   remuneracionAnualTrabajador: number;
   /** Remuneraciones imponibles anuales totales de la empresa en CLP */
   remuneracionAnualEmpresa: number;
-  /** IMM vigente en CLP */
-  imm: number;
 }
 
 export type GratificacionInput =
@@ -45,12 +44,9 @@ export interface GratificacionResultModalidadA {
 
 export interface GratificacionResultModalidadB {
   modalidad: "B";
-  baseCalculo: number; // 25% de utilidades como base de reparto
-  gratificacionBruta: number; // proporcional al trabajador antes de tope
-  topeAplicado: boolean;
-  topeAnual: number;
+  /** 30% de las utilidades líquidas, por repartir entre los trabajadores. */
+  baseCalculo: number;
   gratificacionAnual: number;
-  imm: number;
 }
 
 export type GratificacionResult =
@@ -99,26 +95,19 @@ export function calculateGratificacion(
       "remuneracionAnualTrabajador"
     );
     assertPositive(input.remuneracionAnualEmpresa, "remuneracionAnualEmpresa");
-    assertPositive(input.imm, "imm");
 
     // El empleador debe destinar el 30% de las utilidades; de ese 30%, el trabajador
     // recibe proporcional a sus remuneraciones (art. 47 CT).
     const baseCalculo = Math.round(input.utilidadesLiquidasEjercicio * 0.3);
     const proporcion =
       input.remuneracionAnualTrabajador / input.remuneracionAnualEmpresa;
-    const gratificacionBruta = Math.round(baseCalculo * proporcion);
-    const topeAnual = Math.round(4.75 * input.imm);
-    const gratificacionAnual = Math.min(gratificacionBruta, topeAnual);
+    const gratificacionAnual = Math.round(baseCalculo * proporcion);
 
     return {
       ok: true,
       modalidad: "B",
       baseCalculo,
-      gratificacionBruta,
-      topeAplicado: gratificacionBruta > topeAnual,
-      topeAnual,
       gratificacionAnual,
-      imm: input.imm,
     };
   } catch {
     return { ok: false, reason: "invalid_input" };
