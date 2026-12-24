@@ -2,7 +2,7 @@
   "corrections": [
     {
       "id": "fondo-emergencia-chile-intereses-dap-20261214",
-      "date": "2026-12-14",
+      "date": "2026-12-23",
       "title": "Cuándo declarar los intereses de un depósito a plazo",
       "pages": [
         {
@@ -26,7 +26,7 @@
     },
     {
       "id": "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
-      "date": "2026-12-13",
+      "date": "2026-12-23",
       "title": "Depósitos a plazo en UF y pesos, rendimiento bruto y retiro",
       "pages": [
         {
@@ -51,6 +51,303 @@
       "affected": "Personas que comparan ofertas de depósitos bancarios a plazo fijo.",
       "sources": "https://www.cmfchile.cl/portal/normativa/624/articles-28907_doc_pdf.pdf https://www.bcentral.cl/documents/33528/115568/bcch_compendio_091869_es.pdf/68b017bd-259a-d6df-c597-784c20d18a2f?download=true&t=1625765065727&version=1.2 https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
       "prevention": "Contrastar artículo, catálogo, salidas del motor y fuentes primarias en cada revisión."
+    },
+    {
+      "id": "ejemplo-retorno-neto-costos",
+      "date": "2026-12-23",
+      "title": "Retorno neto en el ejemplo de costos",
+      "pages": [
+        {
+          "href": "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+          "label": "ETF, DAP o fondo mutuo"
+        }
+      ],
+      "wrong": [
+        "El ejemplo decía que un retorno bruto de 6,4% con costos de 1,0% daba un retorno neto de 5,0% y $150.000."
+      ],
+      "fixed": [
+        "El retorno neto es 5,4% y el resultado, $162.000. Precisamos además que las tasas del ejemplo son para todo el plazo."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar costos.",
+      "prevention": "Recalcular las cifras de cada ejemplo numérico."
+    },
+    {
+      "id": "renta-fija-fondos-de-deuda",
+      "date": "2026-12-23",
+      "title": "Fondos mutuos de deuda descritos con rentabilidad fija",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía incluía los fondos mutuos de deuda entre los instrumentos de renta fija con rentabilidad fija y conocida si se mantienen hasta el vencimiento."
+      ],
+      "fixed": [
+        "Retiramos los fondos mutuos de deuda de esa frase, que ahora se refiere a depósitos a plazo y bonos."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-518.html",
+      "affected": "Personas que comparan instrumentos según su riesgo.",
+      "prevention": "Comprobar que la fuente citada cubre cada instrumento que se enumera."
+    },
+    {
+      "id": "ahorro-emergencia-afirmaciones-sin-respaldo",
+      "date": "2026-12-23",
+      "title": "Afirmaciones sobre gastos y fondo de emergencia sin respaldo",
+      "pages": [
+        {
+          "href": "/posts/primer-empleo-chile-guia-completa/",
+          "label": "Guía del primer empleo"
+        },
+        {
+          "href": "/posts/como-hacer-presupuesto-mensual-chile/",
+          "label": "Cómo hacer un presupuesto"
+        },
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía del primer empleo decía que la mayoría de las personas subestima entre 20 y 40 % sus gastos variables.",
+        "La guía de presupuesto decía que $360.000 pueden equivaler a uno o dos meses de gastos esenciales básicos.",
+        "La guía de fondo de emergencia atribuía el rango de 3 a 6 meses a organismos internacionales y programas de educación financiera, y asociaba la meta de 3 meses a contar con seguro de cesantía."
+      ],
+      "fixed": [
+        "Retiramos la cifra de 20 a 40 % y la equivalencia en meses.",
+        "Presentamos el rango de 3 a 6 meses como una referencia habitual y orientativa, sin esa atribución ni esa condición."
+      ],
+      "sources": "Corrección por falta de respaldo; el rango de meses se presenta como orientación y no como norma.",
+      "affected": "Personas que usaron esas cifras para planificar su ahorro.",
+      "prevention": "No publicar cifras ni atribuciones sin respaldo; presentar las reglas habituales como orientación."
+    },
+    {
+      "id": "deposito-a-plazo-ejemplo-inflacion",
+      "date": "2026-12-23",
+      "title": "Poder de compra en el ejemplo de depósito en pesos",
+      "pages": [
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "El segundo escenario decía que el depósito en pesos perdía poder de compra real, aunque en el ejemplo la tasa y la inflación se igualan."
+      ],
+      "fixed": [
+        "Con las cifras del ejemplo, el depósito en pesos no gana poder de compra real, antes de impuestos."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar depósitos en pesos y en UF.",
+      "prevention": "Recalcular las conclusiones de cada ejemplo numérico."
+    },
+    {
+      "id": "fondo-emergencia-tributacion-intereses",
+      "date": "2026-12-23",
+      "title": "Tributación de los intereses en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La respuesta sobre impuestos daba detalles de retención y declaración sin citar una fuente."
+      ],
+      "fixed": [
+        "La respuesta se limita a lo que indica el SII, con su enlace."
+      ],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_2738.htm",
+      "affected": "Personas que guardan su fondo en un depósito a plazo.",
+      "prevention": "Citar la fuente oficial en toda afirmación tributaria."
+    },
+    {
+      "id": "asesores-inversion-registro",
+      "date": "2026-12-23",
+      "title": "Registro de asesores de inversión",
+      "pages": [
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        }
+      ],
+      "wrong": [
+        "La guía decía que los asesores de inversión se inscriben en el registro de la CMF y que allí se puede verificar si están habilitados, sin mencionar las excepciones ni la autorización."
+      ],
+      "fixed": [
+        "Precisamos que se requiere inscripción y autorización, que algunas entidades fiscalizadas pueden prestar el servicio sin inscribirse y que la excepción se comprueba por separado. Además, retiramos el APV de esa recomendación y aclaramos que la asesoría de inversión de la Ley 21.521 no comprende la asesoría previsional."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03 https://www.cmfchile.cl/educa/621/w3-propertyvalue-48194.html",
+      "affected": "Personas que buscan asesoría de inversión.",
+      "prevention": "Barrer por tema todas las superficies relacionadas cuando cambia una regla de registro o autorización."
+    },
+    {
+      "id": "deposito-a-plazo-retiro-anticipado",
+      "date": "2026-12-23",
+      "title": "Retiro de un depósito a plazo antes del vencimiento",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        },
+        {
+          "href": "/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
+          "label": "Cómo elegir una inversión"
+        },
+        {
+          "href": "/posts/deposito-a-plazo-uf-vs-pesos/",
+          "label": "Depósito a plazo en UF o en pesos"
+        }
+      ],
+      "wrong": [
+        "Las guías daban a entender que un depósito a plazo se puede retirar antes del vencimiento a cambio de una tasa menor, parte de los intereses o una penalidad; una de ellas lo atribuía a las normas de la CMF."
+      ],
+      "fixed": ["Retiramos esa afirmación, que no pudimos respaldar."],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27170.html",
+      "affected": "Personas que guardan en un depósito a plazo dinero que podrían necesitar antes.",
+      "prevention": "No describir condiciones de retiro anticipado sin una fuente primaria que las respalde."
+    },
+    {
+      "id": "fondo-emergencia-cuenta-de-ahorro",
+      "date": "2026-12-23",
+      "title": "Liquidez de la cuenta de ahorro en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía decía que la cuenta de ahorro bancaria tiene una liquidez similar a la de la cuenta vista y que algunas limitan los retiros gratuitos por mes."
+      ],
+      "fixed": [
+        "La liquidez depende del tipo de cuenta: la de ahorro a plazo con giro diferido exige avisar con al menos 30 días corridos, salvo retiros de hasta 30 UF que el banco puede permitir a personas naturales. Retiramos la mención a límites mensuales, que no pudimos respaldar."
+      ],
+      "sources": "https://www.cmfchile.cl/educa/621/w3-article-27325.html",
+      "affected": "Personas que guardan su fondo de emergencia en una cuenta de ahorro.",
+      "prevention": "Distinguir el tipo de cuenta antes de afirmar cuándo se puede disponer del dinero, también en las guías relacionadas."
+    },
+    {
+      "id": "fondo-emergencia-giros-cuentarut",
+      "date": "2026-12-23",
+      "title": "Costo de los giros en la guía de fondo de emergencia",
+      "pages": [
+        {
+          "href": "/posts/fondo-emergencia-chile/",
+          "label": "Fondo de emergencia en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía decía que con la CuentaRUT se podía girar en cualquier momento sin costo adicional."
+      ],
+      "fixed": [
+        "Los giros en cajeros de BancoEstado no tienen costo; en cajeros de otros bancos cuestan $300."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que mantienen su fondo de emergencia en una CuentaRUT.",
+      "prevention": "Contrastar toda afirmación de gratuidad con el tarifario vigente, incluidas las guías relacionadas."
+    },
+    {
+      "id": "cuentarut-menores-migrantes",
+      "date": "2026-12-23",
+      "title": "CuentaRUT para migrantes",
+      "pages": [
+        {
+          "href": "/posts/finanzas-para-migrantes-chile/",
+          "label": "CuentaRUT para migrantes"
+        }
+      ],
+      "wrong": [
+        "La guía presentaba la cédula como condición suficiente y omitía el requisito de aplicación activa del progenitor.",
+        "Afirmaba, sin respaldo, que la tarjeta se entrega solo en territorio nacional."
+      ],
+      "fixed": [
+        "Precisamos la documentación y los supuestos de atención presencial, junto con la condición de cliente y app activa.",
+        "Retiramos esa afirmación."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "cuentarut-requisitos-glosario",
+      "date": "2026-12-23",
+      "title": "Cuenta RUT",
+      "pages": [
+        {
+          "href": "/glosario/cuenta-rut/",
+          "label": "Cuenta RUT"
+        },
+        {
+          "href": "/guias/bancos-fintech/",
+          "label": "Bancos y fintech"
+        }
+      ],
+      "wrong": [
+        "La definición generalizaba el acceso por RUT y citaba una cifra de titulares sin respaldo.",
+        "Mencionaba un límite de depósitos y la red Maestro sin respaldo.",
+        "Afirmaba, sin respaldo, que la cuenta corriente generalmente tiene comisiones mensuales y, sin citar una fuente en la página, que la CuentaRUT es la cuenta vista más usada del país.",
+        "Decía que la cuenta vista no tiene línea de crédito ni sobregiro y que la cuenta corriente incluye chequera, sobregiro pactado y línea de crédito.",
+        "Afirmaba que el saldo de una cuenta vista no genera rentabilidad."
+      ],
+      "fixed": [
+        "Aclaramos el requisito de identificación, la intervención del representante y la existencia de operaciones con tarifa. Retiramos la cifra sin respaldo.",
+        "Retiramos ambas menciones.",
+        "Retiramos ambas afirmaciones.",
+        "Precisamos que la cuenta vista no trae un crédito asociado salvo contratación voluntaria, y que la diferencia respaldada es el uso de cheques.",
+        "Precisamos que las cuentas vista normalmente no pagan intereses."
+      ],
+      "sources": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html https://www.cmfchile.cl/educa/621/w3-article-27449.html https://www.cmfchile.cl/educa/621/w3-article-27433.html",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "ley-fintech-vigencia-y-registro",
+      "date": "2026-12-23",
+      "title": "Ley Fintech",
+      "pages": [
+        {
+          "href": "/leyes/ley-21521-fintech/",
+          "label": "Ley Fintech"
+        }
+      ],
+      "wrong": [
+        "La ficha confundía publicación y vigencia, generalizaba la inscripción y atribuía reglas a rangos incorrectos.",
+        "La ficha usaba un título que no es el oficial."
+      ],
+      "fixed": [
+        "Distinguimos la vigencia general de sus excepciones y precisamos inscripción, autorización y consentimiento.",
+        "Usamos el título publicado por la Biblioteca del Congreso Nacional."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=1187323",
+      "affected": "Personas que evalúan abrir una cuenta o contratar servicios financieros.",
+      "prevention": "Revisar requisitos por canal y autorización por servicio contra fuente primaria antes de modificar superficies relacionadas."
+    },
+    {
+      "id": "bancos-fintech-registro-y-autorizacion",
+      "date": "2026-12-23",
+      "title": "Cómo comprobar qué servicio financiero está autorizado",
+      "pages": [
+        {
+          "href": "/posts/bancos-y-fintech-chile/",
+          "label": "Bancos y fintech en Chile"
+        }
+      ],
+      "wrong": [
+        "La guía generalizaba la inscripción en un registro de la CMF sin distinguir el servicio y la autorización exigible. Confundía las fechas de la Ley 21.521 y presentaba las finanzas abiertas como disponibles de forma general.",
+        "Generalizaba la ausencia de requisitos de renta a las cuentas vista. Al describir el ahorro con giro diferido, podía dar a entender que ninguna cuenta de ahorro ofrecía liquidez inmediata."
+      ],
+      "fixed": [
+        "La Ley 21.521 se promulgó el 22 de diciembre de 2022 y se publicó el 4 de enero de 2023. Hay que identificar la entidad y el servicio, consultar el registro aplicable y comprobar la autorización cuando corresponda. La CMF prevé la entrada en vigor de la normativa de finanzas abiertas en julio de 2027, seguida de una implementación gradual.",
+        "Separamos los requisitos de CuentaRUT de las condiciones de otros bancos y acotamos el aviso de retiro y la opción de giro inmediato al ahorro con giro diferido.",
+        "Precisamos que las transferencias electrónicas nacionales de CuentaRUT a otros bancos son gratuitas desde el 15 de abril de 2026. En cajeros de otros bancos el giro cuesta $300 y la consulta de saldo $100. Distinguimos reposición presencial y despacho y precisamos que la vía digital para menores requiere que el padre o la madre sea cliente y tenga la app activa.",
+        "Retiramos las instrucciones para abrir la CuentaRUT desde el extranjero: no pudimos respaldarlas en esta revisión."
+      ],
+      "affected": "Personas que eligen una cuenta o evalúan entregar fondos o datos a una aplicación financiera en Chile.",
+      "sources": "Ley 21.521, arts. 5, 7 y 23 (https://www.bcn.cl/leychile/navegar?idNorma=1187323&idVersion=2023-02-03). CMF, NCG 569 (https://www.cmfchile.cl/normativa/ncg_569_2026.pdf) y ahorro (https://www.cmfchile.cl/educa/621/w3-article-27325.html). BancoEstado, CuentaRUT (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html). BancoEstado, anuncio del 6 de abril de 2026 (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html). CMF, NCG 514 (https://www.cmfchile.cl/normativa/ncg_514_2024.pdf) y NCG 502 (https://www.cmfchile.cl/normativa/ncg_502_2024.pdf). BancoEstado, menores (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html), reposición (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html) y despacho (https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html). ChileAtiende (https://www.chileatiende.gob.cl/fichas/70638/1/pdf).",
+      "prevention": "Contrastar la razón social y el servicio con el registro sectorial y la autorización específica. Distinguir publicación, vigencia y despliegue de la normativa."
     },
     {
       "id": "sueldo-imponible-apv-a-bonificacion-retiro",

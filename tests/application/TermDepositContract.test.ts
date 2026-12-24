@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   calculateTermDeposit,
   parseDepositField,
@@ -79,4 +79,17 @@ it("rechaza precisión no representable antes de redondear", () => {
   expect(
     parseDepositField("annualRatePercent", "49.999999999999999")
   ).toBeNull();
+});
+
+describe("monto con separador de miles", () => {
+  it.each(["500.000", "1.000", "1,000", "5.000.000"])("rechaza %s", raw => {
+    expect(parseDepositField("amount", raw)).toBeNull();
+  });
+
+  it.each([
+    ["500000", 500000],
+    ["500000,00", 500000],
+  ])("acepta %s", (raw, expected) => {
+    expect(parseDepositField("amount", raw)).toBe(expected);
+  });
 });

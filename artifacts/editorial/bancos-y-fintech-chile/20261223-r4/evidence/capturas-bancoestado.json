@@ -1,0 +1,69 @@
+{
+  "note": "Capturas de pantalla de la zona visible, Chrome con interfaz. Originales fuera de Git en output/validation/902-r4/bancoestado/ del operador. No incluyen DOM ni el texto plegado: los cargos con monto de la página CuentaRUT requieren abrir «Ver más».",
+  "access": "curl y Chromium headless 159 (Playwright) reciben «Página no encontrada» en las ocho URL. El auditor debe recibir las capturas por el procedimiento instrumental.",
+  "captures": [
+    {
+      "file": "BE01.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "shows": "encabezado",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "a81788b26973967e275f2b92bac1e54734a0690c7b9e7b245318d13361407bdb"
+    },
+    {
+      "file": "BE02.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html",
+      "shows": "requisitos y bloque sin costo",
+      "capturedAt": "2026-12-23T15:09:46Z",
+      "sha256": "3817688a39c08632da158cf36a14d4ccd29a1a11b918a0d0741b87139c09ce07"
+    },
+    {
+      "file": "BE03.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-el-delivery-de-cuentarut-tiene-costo----centro-de-ayuda-bancoes.html",
+      "shows": "respuesta",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "25d9319d6376df6de50789d638d64803840ab96f3c382209c5ba7db756ee79bd"
+    },
+    {
+      "file": "BE04.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-la-reposicion-de-la-tarjeta-mantiene-la-tarifa----centro-de-ayu.html",
+      "shows": "respuesta",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "02e081a0a0940bcc0eca5ae89cef19c9e15f58511fd32ebe8bb7f69379c7885e"
+    },
+    {
+      "file": "BE05.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-hay-que-realizar-alguna-activacion-para-eliminar-el-costo-de-tr.html",
+      "shows": "respuesta",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "49876f147cd5cff8a836737bb7d48935151ab93db643c7840fe5e011b21fc9cf"
+    },
+    {
+      "file": "BE06.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/centro-de-ayuda/productos/cuentas/cuentarut/-puede-un-menor-de-edad-abrir-una-cuentarut-.html",
+      "shows": "respuesta",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "0694ec6faac734be5db095e759968bd3b58dca0db2d76fa6a3e620fc6bd97cc3"
+    },
+    {
+      "file": "BE07.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/solicita-tu-cuentarut---bancoestado-personas.html",
+      "shows": "encabezado",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "0513e2ece148fb15d83f34e740cda6712eba815979b5bca2f18936b9a340bb9a"
+    },
+    {
+      "file": "BE08.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut/reposicion-de-tarjeta-a-domicilio---cuentarut-.html",
+      "shows": "pasos y precio",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "8d6c43c83ba6f01ce919b9bf777cfb8d28a4af65cca35f075f42e4f580eb85f4"
+    },
+    {
+      "file": "BE09.jpg",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-corporativo/noticias/sala-de-prensa-2026---bancoestado-corporativo/abril---bancoestado-corporativo/bancoestado-elimina-cobro-de--300-por-transferencias-desde-cuent.html",
+      "shows": "titular y fecha",
+      "capturedAt": "2026-12-23T15:09:21Z",
+      "sha256": "b11ccd294438ea20df63b6afff800ee9d057075510567c5e7a12557d4bd20683"
+    }
+  ]
+}

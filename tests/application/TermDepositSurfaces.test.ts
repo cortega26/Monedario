@@ -175,7 +175,7 @@ it("Texto DAP: preserva metadatos, FAQ, explicación y correcciones", () => {
   pin(
     "frontmatter",
     article.split("---")[1],
-    "550eaee2792e20f5d7b91902ea5fb5a6e0345de2bb2fafdd59796a13df11f805"
+    "6a8ec3b820fc141625efb4be6a9fbc390c215ae0f163bacaca1295d3e1c2ebf6"
   );
   pin(
     "tributación",
@@ -225,7 +225,7 @@ it("Texto DAP: preserva metadatos, FAQ, explicación y correcciones", () => {
   for (const expected of [
     {
       id: "fondo-emergencia-chile-intereses-dap-20261214",
-      date: "2026-12-14",
+      date: "2026-12-23",
       title: "Cuándo declarar los intereses de un depósito a plazo",
       pages: [
         {
@@ -252,7 +252,7 @@ it("Texto DAP: preserva metadatos, FAQ, explicación y correcciones", () => {
     },
     {
       id: "deposito-a-plazo-uf-vs-pesos-alcance-20261213",
-      date: "2026-12-13",
+      date: "2026-12-23",
       title: "Depósitos a plazo en UF y pesos, rendimiento bruto y retiro",
       pages: [
         {

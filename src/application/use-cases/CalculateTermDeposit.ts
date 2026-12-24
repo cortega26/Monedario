@@ -43,6 +43,8 @@ export function parseDepositField(
   const [whole, fraction = ""] = text.replace(/^\+/, "").split(/[.,]/);
   const places = field === "annualRatePercent" ? 2 : 0;
   if (/[1-9]/.test(fraction.slice(places))) return null;
+  // "500.000" es un separador de miles, no quinientos pesos: se rechaza.
+  if (field === "amount" && fraction.length > 2) return null;
   const digits = (
     whole + fraction.slice(0, places).padEnd(places, "0")
   ).replace(/^0+/, "");

@@ -4,7 +4,7 @@ description: "Comparativa práctica para elegir depósito a plazo en UF o pesos 
 slug: deposito-a-plazo-uf-vs-pesos
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:10:00Z
-updatedDate: 2026-12-13T16:48:01Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - deposito-a-plazo
   - uf
