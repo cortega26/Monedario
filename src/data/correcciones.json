@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "calculadora-apv-reparto-limite-conjunto",
+      "date": "2026-12-24",
+      "title": "Reparto entre Régimen A y B al superar las 600 UF en la calculadora APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Simulador APV"
+        }
+      ],
+      "wrong": [
+        "Con aportes sobre 600 UF anuales, el reparto entre A y B se calculaba por encima del límite conjunto y la página no entregaba una combinación."
+      ],
+      "fixed": [
+        "El reparto usa como máximo 600 UF anuales entre A y B, y la página indica que el excedente no recibe beneficio."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=7147&idVersion=2026-09-01",
+      "affected": "Personas que simularon aportes de APV sobre 600 UF anuales.",
+      "prevention": "Una prueba automática compara el reparto sugerido con todos los demás repartos dentro del límite."
+    },
+    {
       "id": "calculadoras-montos-y-tasas-mal-leidos",
       "date": "2026-12-24",
       "title": "Montos y tasas mal leídos en las calculadoras",
