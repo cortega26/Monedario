@@ -4,7 +4,7 @@ description: "Cómo elegir entre ETF, DAP y fondos mutuos en Chile: criterios de
 slug: ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:00:00Z
-updatedDate: 2026-10-19T00:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - ahorro
   - inversiones
@@ -94,10 +94,10 @@ El error más común no es elegir mal el instrumento —es mezclar platas con pr
 
 ### Ejemplo concreto: cuándo el 6,4% pierde contra el 6,0%
 
-Imagina que inviertes $3.000.000 para una meta a 8 meses. Tienes dos opciones: una con retorno bruto estimado de 6,0% y otra de 6,4%. A primera vista, la segunda gana. Pero si esa segunda opción suma 1,0% en comisiones y fricciones de salida, el resultado cambia:
+Imagina que inviertes $3.000.000 para una meta a 8 meses. Tienes dos opciones: una con retorno bruto estimado de 6,0% y otra de 6,4%, en ambos casos para todo el plazo. A primera vista, la segunda gana. Pero si esa segunda opción suma 1,0% en comisiones y fricciones de salida, el resultado cambia:
 
 - Opción A (6,0% bruto, costos menores): retorno neto ≈ 6,0% → **$180.000**
-- Opción B (6,4% bruto, costos 1,0%): retorno neto ≈ 5,0% → **$150.000**
+- Opción B (6,4% bruto, costos 1,0%): retorno neto ≈ 5,4% → **$162.000**
 
 La diferencia no es trivial. Por eso el costo total importa tanto como el retorno esperado.
 

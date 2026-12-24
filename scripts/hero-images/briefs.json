@@ -18,15 +18,15 @@
         "Rentabilidades futuras aseguradas"
       ],
       "alt": "",
-      "sourceContentHash": "271f0ab807f06f770ac460e10ded646c3b8b4a96750fd87c054c103aa110554f",
+      "sourceContentHash": "3a43a3c9680f03500a7ff2e33048dbb4dc036606c586ad7f555290cabcdaec1c",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit. Rechecked concurrent commits34ce40a6/c4920bce: articleLead additions and AFP transfer timing preserve this visual message; prompt unchanged. Revalidación editorial 2026-10-19: contenido actualizado; el brief visual sigue vigente; no se regeneró la imagen."
+        "method": "Cotejo del 2026-12-23 entre la guía con el cálculo del ejemplo de costos corregido, el brief y la imagen vista a 600 px. La imagen sigue ilustrando la comparación entre instrumentos."
       }
     },
     {

@@ -501,7 +501,7 @@
     "ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026": {
       "slug": "ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "271f0ab807f06f770ac460e10ded646c3b8b4a96750fd87c054c103aa110554f",
+      "sourceContentHash": "3a43a3c9680f03500a7ff2e33048dbb4dc036606c586ad7f555290cabcdaec1c",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Elegir entre DAP, fondos mutuos y ETF según propósito, plazo, costos y liquidez.\nEditorial promise: Comparar instrumentos después de separar la reserva de emergencia y definir un objetivo.\nVisual message: La elección parte de la meta propia y de condiciones comparables, no del retorno más llamativo.\nScene: Overhead hands-only comparison on a clear warm-paper surface. A pair of adult hands arranges three distinct unlettered investment folders around a personal goal card bearing a simple house silhouette. A separate closed reserve envelope stays outside the comparison. The folders have equal visual weight; one hand considers them without declaring a winner. No visible face or avatar, coffee cups or plants.\nEssential elements: Tres alternativas comparables; Meta concreta; Reserva separada.\nAvoid these interpretations: Un instrumento gana para todos; Rentabilidades futuras aseguradas.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "226b3e6002676481ea150d5d5cc0037013414f71f2de536854a6e6168263b2dd",
       "source": {
@@ -525,9 +525,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-09-30",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief. Not a YMYL compliance or human publication signoff. Revalidación editorial 2026-10-19: contenido actualizado; la imagen es byte-idéntica a la aceptada y no se regeneró. No se realizó una nueva inspección visual.",
+        "reviewedAt": "2026-12-23",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-23 entre la guía con el cálculo del ejemplo de costos corregido, el brief y la imagen vista a 600 px. La imagen sigue ilustrando la comparación entre instrumentos.",
         "note": "Aceptada tras inspección ampliada: Comparación de tres opciones de igual jerarquía según objetivo. Los pictogramas no presentan una serie, tasa ni ganador; la reserva queda aparte. Manos naturales y foco legible. Sin cambios visuales por la revalidación de contenido."
       }
     },

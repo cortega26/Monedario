@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "ejemplo-retorno-neto-costos",
+      "date": "2026-12-23",
+      "title": "Retorno neto en el ejemplo de costos",
+      "pages": [
+        {
+          "href": "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+          "label": "ETF, DAP o fondo mutuo"
+        }
+      ],
+      "wrong": [
+        "El ejemplo decía que un retorno bruto de 6,4% con costos de 1,0% daba un retorno neto de 5,0% y $150.000."
+      ],
+      "fixed": [
+        "El retorno neto es 5,4% y el resultado, $162.000. Precisamos además que las tasas del ejemplo son para todo el plazo."
+      ],
+      "sources": "Cálculo con las cifras del propio ejemplo.",
+      "affected": "Quienes usaron el ejemplo para comparar costos.",
+      "prevention": "Recalcular las cifras de cada ejemplo numérico."
+    },
+    {
       "id": "sueldo-imponible-apv-a-bonificacion-retiro",
       "date": "2026-12-12",
       "title": "Precisamos las condiciones y devolución de la bonificación APV A",
