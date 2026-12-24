@@ -1,6 +1,88 @@
 {
   "corrections": [
     {
+      "id": "checklist-f22-lineas-creditos-y-obligacion",
+      "date": "2026-12-24",
+      "title": "Líneas, créditos y obligación de declarar en el checklist F22",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-f22-checklist/",
+          "label": "Checklist F22"
+        }
+      ],
+      "wrong": [
+        "Ubicaba los intereses hipotecarios en la línea 69 del F22.",
+        "Presentaba las contribuciones de un arriendo como rebaja de la base imponible.",
+        "Decía que el SII precarga solo el crédito por educación.",
+        "Decía que siempre se debe declarar con honorarios, arriendo, dividendos o fondos mutuos.",
+        "Decía que el APV en Régimen B siempre exige declarar para aplicar la rebaja."
+      ],
+      "fixed": [
+        "Van en la línea 21, código 750.",
+        "En bienes raíces no agrícolas son un crédito contra el impuesto.",
+        "Hay que completar el asistente del crédito.",
+        "Se indica el umbral de 13,5 UTA y los casos que lo matizan.",
+        "El aporte descontado por planilla ya tuvo la rebaja."
+      ],
+      "sources": "https://www.sii.cl/ayudas/formularios/f22_at2026.pdf https://www.sii.cl/servicios_online/renta/2026/archivos/l39_instruccion.pdf https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf https://www.sii.cl/servicios_online/renta/2026/archivos/l23_instruccion.pdf",
+      "affected": "Personas que prepararon su declaración AT2026 con el checklist.",
+      "prevention": "Contrastar cada línea y crédito con el formulario e instrucciones del año."
+    },
+    {
+      "id": "calculadora-operacion-renta-linea-hipotecarios",
+      "date": "2026-12-24",
+      "title": "Línea de los intereses hipotecarios en el simulador",
+      "pages": [
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Simulador Operación Renta"
+        }
+      ],
+      "wrong": ["La ayuda del campo citaba la línea 69 del F22."],
+      "fixed": ["Cita la línea 21, código 750. El cálculo no cambia."],
+      "sources": "https://www.sii.cl/ayudas/formularios/f22_at2026.pdf",
+      "affected": "Personas que usaron la ayuda del campo.",
+      "prevention": "Revisar los datos repetidos en artículos y calculadoras."
+    },
+    {
+      "id": "centro-operacion-renta-obligacion",
+      "date": "2026-12-24",
+      "title": "Obligación de declarar en el centro de Operación Renta",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Indicaba declarar con boletas u otras rentas sin mencionar el umbral."
+      ],
+      "fixed": ["Se indica el umbral de 13,5 UTA."],
+      "sources": "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0972.htm",
+      "affected": "Personas con rentas bajo 13,5 UTA.",
+      "prevention": "Mantener la misma condición en todas las guías."
+    },
+    {
+      "id": "rentas-mixtas-certificado-remuneraciones",
+      "date": "2026-12-24",
+      "title": "Entrega del certificado de remuneraciones",
+      "pages": [
+        {
+          "href": "/posts/rentas-mixtas-sueldo-honorarios/",
+          "label": "Rentas mixtas"
+        }
+      ],
+      "wrong": [
+        "Decía que el empleador debe entregarlo antes de fin de marzo."
+      ],
+      "fixed": [
+        "El SII indica que se emite a petición del trabajador que declara."
+      ],
+      "sources": "https://www.sii.cl/ayudas/ayudas_por_servicios/renta/2026/Cert6_Inst_DJ1887.pdf",
+      "affected": "Personas que esperaban el certificado.",
+      "prevention": "No publicar plazos sin fuente oficial."
+    },
+    {
       "id": "calculadora-apv-montos-y-limites",
       "date": "2026-12-23",
       "title": "Montos y límites en la calculadora APV",

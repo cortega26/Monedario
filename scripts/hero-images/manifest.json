@@ -594,7 +594,7 @@
     },
     {
       "slug": "devolucion-impuestos-fechas-compensaciones",
-      "sourceContentHash": "75e95b2ee143016dbcb3a83715d8abbf7416cd8b4a34ee2585595d541e46e1b1",
+      "sourceContentHash": "1746d3ad7eb4f07b58ffcf2681c0b1d9581155f5d629fe0a68029985f27d70d0",
       "title": "Devolución de impuestos en Chile: fechas de pago, estado y compensaciones",
       "tags": [
         "impuestos",
@@ -606,9 +606,9 @@
       "cluster": "impuestos-personas",
       "sourcePath": "src/data/blog/devolucion-impuestos-fechas-compensaciones.md",
       "heroImage": "/images/hero/devolucion-impuestos-fechas-compensaciones.avif",
-      "summary": "Estado del ciclo AT2026 (revisado el 3 de octubre de 2026): el calendario ordinario ya cerró. El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el...",
+      "summary": "Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): el calendario ordinario ya cerró. El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es...",
       "leadParagraphs": [
-        "**Estado del ciclo AT2026 (revisado el 3 de octubre de 2026): el calendario ordinario ya cerró.** El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el fin de todo pago posible de devolución de este año tributario: si rectificas tu declaración o regularizas una declaración no presentada, el pago que resulte se procesa después, fuera de ese calendario (detalle más abajo). Si ya declaraste y esperabas tu devolución, esta guía te explica qué hacer hoy: cómo revisar si nunca te llegó el depósito, qué hacer si no alcanzaste a declarar dentro de AT2026 y cuándo se abre el próximo ciclo (AT2027).",
+        "**Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): el calendario ordinario ya cerró.** El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el fin de todo pago posible de devolución de este año tributario: si rectificas tu declaración o regularizas una declaración no presentada, el pago que resulte se procesa después, fuera de ese calendario (detalle más abajo). Si ya declaraste y esperabas tu devolución, esta guía te explica qué hacer hoy: cómo revisar si nunca te llegó el depósito, qué hacer si no alcanzaste a declarar dentro de AT2026 y cuándo se abre el próximo ciclo (AT2027).",
         "El calendario de depósito y cheque de AT2026 (detalle en la sección siguiente) ya se ejecutó por completo. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Qué hacer depende de tu situación:",
         "**Si declaraste dentro de AT2026 y nunca te llegó el depósito:**"
       ],
@@ -621,8 +621,8 @@
         "Fuentes y referencias primarias",
         "Información de vigencia"
       ],
-      "bodyExcerpt": "**Estado del ciclo AT2026 (revisado el 3 de octubre de 2026): el calendario ordinario ya cerró.** El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el fin de todo pago posible de devolución de este año tributario: si rectificas tu declaración o regularizas una declaración no presentada, el pago que resulte se procesa después, fuera de ese calendario (detalle más abajo). Si ya declaraste y esperabas tu devolución, esta guía te explica qué hacer hoy: cómo revisar si nunca te llegó el depósito, qué hacer si no alcanzaste a declarar dentro de AT2026 y cuándo se abre el próximo ciclo (AT2027). ## Ciclo AT2026 cerrado: qué hacer hoy El calendario de depósito y cheque de AT2026 (detalle en la sección siguiente) ya se ejecutó por completo. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Qué hacer depende de tu situación: **Si declaraste dentro de AT2026 y nunca te llegó el depósito:** 1. Revisa en SII si la declaración está aceptada o con observaciones. 2. Si está aceptada y no hay depósito, revisa en TGR si hubo compe",
-      "wordCount": 1982,
+      "bodyExcerpt": "**Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): el calendario ordinario ya cerró.** El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el fin de todo pago posible de devolución de este año tributario: si rectificas tu declaración o regularizas una declaración no presentada, el pago que resulte se procesa después, fuera de ese calendario (detalle más abajo). Si ya declaraste y esperabas tu devolución, esta guía te explica qué hacer hoy: cómo revisar si nunca te llegó el depósito, qué hacer si no alcanzaste a declarar dentro de AT2026 y cuándo se abre el próximo ciclo (AT2027). ## Ciclo AT2026 cerrado: qué hacer hoy El calendario de depósito y cheque de AT2026 (detalle en la sección siguiente) ya se ejecutó por completo. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Qué hacer depende de tu situación: **Si declaraste dentro de AT2026 y nunca te llegó el depósito:** 1. Revisa en SII si la declaración está aceptada o con observaciones. 2. Si está aceptada y no hay depósito, revisa en TGR si hubo co",
+      "wordCount": 1999,
       "sourceFile": "devolucion-impuestos-fechas-compensaciones.md"
     },
     {
@@ -1207,7 +1207,7 @@
     },
     {
       "slug": "operacion-renta-centro",
-      "sourceContentHash": "e49d3e3165095af43b1cfe1f2495a4402bc61769d5eaefa38a3dda023946982b",
+      "sourceContentHash": "e1ebdc75d9279fa395edeca326eb8306732026991422277c5e7fe54673cba07c",
       "title": "Operación Renta 2026: orientación inicial y preguntas frecuentes",
       "tags": [
         "impuestos",
@@ -1236,13 +1236,13 @@
         "Ganancias de capital",
         "¿Quién NO necesita declarar?"
       ],
-      "bodyExcerpt": "> **Campaña 2026 cerrada.** El plazo para declarar por internet venció el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en . Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Para la información estructurada completa y acceso a la calculadora, visita el . ## Respuesta rápida: ¿debo declarar la renta en 2026? > **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores, emitiste boletas de honorarios, recibiste rentas del exterior, o tuviste ingresos por arriendo u otras rentas distintas al sueldo único. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones. > > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuesto por ti. Consulta el SII directamente para confirmar si tienes ",
-      "wordCount": 2845,
+      "bodyExcerpt": "> **Campaña 2026 cerrada.** El plazo para declarar por internet venció el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en . Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Para la información estructurada completa y acceso a la calculadora, visita el . ## Respuesta rápida: ¿debo declarar la renta en 2026? > **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones. > > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuest",
+      "wordCount": 2857,
       "sourceFile": "operacion-renta-centro.md"
     },
     {
       "slug": "operacion-renta-f22-checklist",
-      "sourceContentHash": "b635ab3025bdb92d9a7f5b21cbf9dfcfe9399eb6d6ab74087da40158cc860510",
+      "sourceContentHash": "dc8ff0c390b91b1101df03d882c1a376acbe5bf73fece56fd299012b15ab5f2b",
       "title": "Operación Renta F22: checklist para revisar, enviar y rectificar sin errores",
       "tags": [
         "impuestos",
@@ -1257,7 +1257,7 @@
       "summary": "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución. Qué cambió con el cierre de...",
       "leadParagraphs": [
         "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución.",
-        "**Estado del ciclo AT2026 (revisado el 2 de octubre de 2026): ya cerró.** La plataforma del SII estuvo abierta desde el 1 de abril hasta el 8 de mayo de 2026: declaraciones **con pago**, del 8 al **30 de abril**; declaraciones **sin pago** (con devolución), hasta el **8 de mayo**. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Si ya declaraste, revisa la sección \"Fuera de la ventana AT2026\" más abajo; si no alcanzaste a declarar, esa misma sección explica tus opciones.",
+        "**Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): ya cerró.** La plataforma del SII estuvo abierta desde el 1 de abril hasta el 8 de mayo de 2026: declaraciones **con pago**, del 8 al **30 de abril**; declaraciones **sin pago** (con devolución), hasta el **8 de mayo**. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Si ya declaraste, revisa la sección \"Fuera de la ventana AT2026\" más abajo; si no alcanzaste a declarar, esa misma sección explica tus opciones.",
         "**Ejemplo breve:** si un F22 atrasado determina un pago y el retraso no supera 5 meses, la FAQ del SII ubica el caso en la regla de multa del 10% sobre impuestos reajustados, además del interés penal. Si el F22 da derecho a devolución o queda sin pago ni devolución, la FAQ lista una multa entre 1 UTM y 1 UTA y no enumera interés penal en esos apartados. Esas son reglas publicadas; este ejemplo no calcula un monto individual. ([SII FAQ 001_140_3095](https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3095.htm))."
       ],
       "headings": [
@@ -1270,8 +1270,8 @@
         "Escenarios frecuentes (si te pasa X, haz Y)",
         "Errores que más atrasan la devolución"
       ],
-      "bodyExcerpt": "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución. ## Qué cambió con el cierre de AT2026 **Estado del ciclo AT2026 (revisado el 2 de octubre de 2026): ya cerró.** La plataforma del SII estuvo abierta desde el 1 de abril hasta el 8 de mayo de 2026: declaraciones **con pago**, del 8 al **30 de abril**; declaraciones **sin pago** (con devolución), hasta el **8 de mayo**. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Si ya declaraste, revisa la sección \"Fuera de la ventana AT2026\" más abajo; si no alcanzaste a declarar, esa misma sección explica tus opciones. ## Fuera de la ventana AT2026: qué puedes hacer hoy - **Si tu declaración quedó observada:** entra a sii.cl → Servicios online → Renta → Declaración de Renta → \"Consulta y seguimiento\" → \"Consultar estado de declaración\" para ver el detalle de la observación y rectificar por internet. Este trámite está disponible desde la segunda semana de junio del año en curso — es decir, después del cierr",
-      "wordCount": 2415,
+      "bodyExcerpt": "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución. ## Qué cambió con el cierre de AT2026 **Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): ya cerró.** La plataforma del SII estuvo abierta desde el 1 de abril hasta el 8 de mayo de 2026: declaraciones **con pago**, del 8 al **30 de abril**; declaraciones **sin pago** (con devolución), hasta el **8 de mayo**. Esas fechas quedan como referencia de cómo funcionó el ciclo, no como plazo vigente hoy. Si ya declaraste, revisa la sección \"Fuera de la ventana AT2026\" más abajo; si no alcanzaste a declarar, esa misma sección explica tus opciones. ## Fuera de la ventana AT2026: qué puedes hacer hoy - **Si tu declaración quedó observada:** entra a sii.cl → Servicios online → Renta → Declaración de Renta → \"Consulta y seguimiento\" → \"Consultar estado de declaración\" para ver el detalle de la observación y rectificar por internet. Este trámite está disponible desde la segunda semana de junio del año en curso — es decir, después del ci",
+      "wordCount": 2563,
       "sourceFile": "operacion-renta-f22-checklist.md"
     },
     {
@@ -1620,7 +1620,7 @@
     },
     {
       "slug": "rentas-mixtas-sueldo-honorarios",
-      "sourceContentHash": "dcf65562e80bcdec571ff62c7cf3ff57735bc344bb35147da5b0090dc4caed74",
+      "sourceContentHash": "e3967ef14eb4c46baf24c0326c461c0e4979deb236f4afbebcb896346b0e0083",
       "title": "Rentas mixtas: cómo declarar sueldo y boletas de honorarios",
       "tags": [
         "impuestos",
@@ -1650,7 +1650,7 @@
         "Paso a paso para declarar con rentas mixtas"
       ],
       "bodyExcerpt": "Si en 2025 tuviste sueldo _y_ emitiste boletas de honorarios, revisa que la propuesta del SII incluya la información reportada por todas tus fuentes. La obligación de presentar el F22 depende de tus rentas imponibles y de las demás condiciones legales; también puedes declarar voluntariamente para solicitar la devolución de retenciones. Esta guía explica cómo revisar las rentas y créditos, y qué determina si recibes devolución o pagas más. ## Qué es y qué cambia con las rentas mixtas Cuando combinas sueldo y honorarios, los agentes informan por separado sus pagos y retenciones, mientras el F22 determina el impuesto anual sobre las bases imponibles aplicables y lo compara con los créditos y pagos provisionales. Por eso, sumar los montos brutos no basta para saber si tendrás devolución o un saldo por pagar. ( ; ). ## Cuándo presentar F22 con rentas mixtas **Respuesta rápida:** Tener sueldo y emitir boletas en el mismo año no vuelve obligatorio el F22 en todos los casos. Para AT2026, el SII indica que las personas naturales deben presentar declaración cuando sus rentas afectas al IGC superan 13,5 UTA ($11.265.804); en o bajo el umbral, pueden presentarla voluntariamente para solicitar ",
-      "wordCount": 3204,
+      "wordCount": 3208,
       "sourceFile": "rentas-mixtas-sueldo-honorarios.md"
     },
     {

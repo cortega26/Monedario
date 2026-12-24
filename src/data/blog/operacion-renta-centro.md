@@ -5,7 +5,7 @@ description: "Preguntas frecuentes sobre Operación Renta 2026: quién debe decl
 slug: operacion-renta-centro
 author: "Equipo Monedario"
 pubDate: 2026-04-29T00:00:00Z
-updatedDate: 2026-11-20T00:00:00Z
+updatedDate: 2026-12-24T03:30:10Z
 tags:
   - impuestos
   - operacion-renta
@@ -23,7 +23,7 @@ draft: false
 heroImage: /images/hero/operacion-renta-centro.avif
 articleAdvisory: "Esta guía es informativa y no constituye asesoría tributaria. Verifica siempre los plazos y montos vigentes en sii.cl antes de actuar."
 articleLead:
-  answer: "Debes declarar el Formulario 22 en 2026 si en 2025 tuviste dos o más empleadores, emitiste boletas de honorarios, recibiste rentas del exterior, o tuviste ingresos por arriendo u otras rentas distintas al sueldo único. Si trabajaste todo el año con un solo empleador y sin otros ingresos, generalmente estás exento porque tu empleador ya realizó las retenciones."
+  answer: "Debes declarar el Formulario 22 en 2026 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Si trabajaste todo el año con un solo empleador y sin otros ingresos, generalmente estás exento porque tu empleador ya realizó las retenciones."
   validAsOf: 2026-11-20
   officialSources:
     - label: "SII — Operación Renta"
@@ -47,7 +47,7 @@ Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Par
 
 ## Respuesta rápida: ¿debo declarar la renta en 2026?
 
-> **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores, emitiste boletas de honorarios, recibiste rentas del exterior, o tuviste ingresos por arriendo u otras rentas distintas al sueldo único. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones.
+> **Regla general:** Debes declarar el Formulario 22 si en 2025 tuviste dos o más empleadores a la vez, o si emitiste boletas, arrendaste o tuviste otras rentas y tus rentas afectas superan 13,5 UTA ($11.265.804). Bajo ese monto, con boletas puede ser necesario declarar para pagar cotizaciones. Los trabajadores con un solo empleador, sin otros ingresos, generalmente están exentos porque su empleador ya realizó las retenciones.
 >
 > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuesto por ti. Consulta el SII directamente para confirmar si tienes propuesta automática.
 >

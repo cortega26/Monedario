@@ -861,13 +861,13 @@
       "targetImagePath": "/images/hero/devolucion-impuestos-fechas-compensaciones.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "75e95b2ee143016dbcb3a83715d8abbf7416cd8b4a34ee2585595d541e46e1b1",
-      "briefHash": "3961643cadb7bf0cfbf6aa7978382b07ee08656a9c6513ea0a23f539ec4052e2",
+      "sourceContentHash": "1746d3ad7eb4f07b58ffcf2681c0b1d9581155f5d629fe0a68029985f27d70d0",
+      "briefHash": "b6fc811c3ee4e748ff617c41687b3db422eeebad5c1487df2f51f0afb8713690",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Content-correction revalidation for the 2026-10-03 editorial fixes: official sources, APV/F22 wording and AT2027 scope were corrected. The reader need, visual message and scene remain valid; the existing hero image is unchanged. Human editor sign-off is tracked in the editorial PR; this is visual source alignment, not a YMYL audit."
+        "method": "Cotejo del 2026-12-24 entre la guía con la fecha de consulta renovada, el brief y la imagen vista a 600 px. La persona que sigue los pasos en un documento sigue ilustrando la consulta del estado."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1761,13 +1761,13 @@
       "targetImagePath": "/images/hero/operacion-renta-centro.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "e49d3e3165095af43b1cfe1f2495a4402bc61769d5eaefa38a3dda023946982b",
-      "briefHash": "caf600794c406b4ad998fc52735d2a6bb66e523a7f99a4a3c13388be3c065129",
+      "sourceContentHash": "e1ebdc75d9279fa395edeca326eb8306732026991422277c5e7fe54673cba07c",
+      "briefHash": "69a3406e9a05fb69f60e9c65a30bfcdb9004350b9a183c9d2d0a1bdaa3da7ffa",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-20",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Relectura de la firma editorial (2026-11-20); el mensaje y la escena visual no cambian. Alineación de fuente visual, no cumplimiento YMYL."
+        "method": "Cotejo del 2026-12-24 entre la guía con la condición de declarar corregida, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1811,13 +1811,13 @@
       "targetImagePath": "/images/hero/operacion-renta-f22-checklist.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "b635ab3025bdb92d9a7f5b21cbf9dfcfe9399eb6d6ab74087da40158cc860510",
-      "briefHash": "aaafb184b87bdcbee0afb6f12a7df0a842d405c11af59d5f56e680d4f10f0eaa",
+      "sourceContentHash": "dc8ff0c390b91b1101df03d882c1a376acbe5bf73fece56fd299012b15ab5f2b",
+      "briefHash": "13b3901402686d8c08a0be1e7bd1990014c03f52079825e8f00e8d53b4dd7d78",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-03",
-        "reviewedBy": "agent/brief-review",
-        "method": "Re-review after the 2026-10-02 source-correction diff (penalty-by-outcome rules, IUSC simultaneous-employer condition, SII summons, threshold example, dated AT2027 check): title, lead, headings and hero-relevant meaning re-read; readerNeed, promise, message, scene, elements and alt unchanged, so brief text stands and only the source hash and review are renewed. This is visual source alignment, not a financial or YMYL compliance audit."
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-24 entre la guía corregida, el brief y la imagen vista a 600 px. El formulario, los respaldos y la lista marcada siguen ilustrando la revisión previa al envío."
       },
       "template": "B",
       "promptTrack": "B",
@@ -2363,13 +2363,13 @@
       "targetImagePath": "/images/hero/rentas-mixtas-sueldo-honorarios.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dcf65562e80bcdec571ff62c7cf3ff57735bc344bb35147da5b0090dc4caed74",
-      "briefHash": "49f0ab71d69f393916192aa0d45e6d9278e1eb1ac4762a71b265353c234f6dea",
+      "sourceContentHash": "e3967ef14eb4c46baf24c0326c461c0e4979deb236f4afbebcb896346b0e0083",
+      "briefHash": "90067a6a5815579d0352e4bcc166449d34e8d9990602ce83801f6ba745d3f504",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit."
+        "method": "Cotejo del 2026-12-24 entre la guía con la frase del certificado corregida, el brief y la imagen vista a 600 px. Los dos grupos de comprobantes siguen ilustrando la suma de sueldo y honorarios."
       },
       "template": "B",
       "promptTrack": "B",

@@ -301,7 +301,7 @@
       ],
       "sourcePath": "src/data/blog/devolucion-impuestos-fechas-compensaciones.md",
       "heroImage": "/images/hero/devolucion-impuestos-fechas-compensaciones.avif",
-      "summary": "Estado del ciclo AT2026 (revisado el 3 de octubre de 2026): el calendario ordinario ya cerró. El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es el...",
+      "summary": "Estado del ciclo AT2026 (revisado el 24 de diciembre de 2026): el calendario ordinario ya cerró. El 29 de mayo de 2026 fue la última fecha del calendario ordinario de depósito y cheque para quienes declararon dentro de la ventana AT2026 (1 de abril al 8 de mayo). Esa fecha no es...",
       "updatedDate": "2026-10-03T00:00:00Z"
     },
     {
@@ -603,7 +603,7 @@
       "sourcePath": "src/data/blog/operacion-renta-centro.md",
       "heroImage": "/images/hero/operacion-renta-centro.avif",
       "summary": "Campaña 2026 cerrada. El plazo para declarar por internet venció el 8 de mayo de 2026 . Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026...",
-      "updatedDate": "2026-11-20T00:00:00Z"
+      "updatedDate": "2026-12-24T03:30:10Z"
     },
     {
       "slug": "operacion-renta-f22-checklist",
@@ -619,7 +619,7 @@
       "sourcePath": "src/data/blog/operacion-renta-f22-checklist.md",
       "heroImage": "/images/hero/operacion-renta-f22-checklist.avif",
       "summary": "Abres la propuesta del SII, ves los números y no sabes si aceptar o si algo está mal. Esta guía te ayuda a revisar cada punto antes de enviar el F22 y a reaccionar rápido si aparecen observaciones — para que no pierdas tiempo ni atrases tu devolución. Qué cambió con el cierre de...",
-      "updatedDate": "2026-10-02T00:00:00Z"
+      "updatedDate": "2026-12-24T03:30:10Z"
     },
     {
       "slug": "pgu-pension-garantizada-universal",
@@ -802,7 +802,7 @@
       "sourcePath": "src/data/blog/rentas-mixtas-sueldo-honorarios.md",
       "heroImage": "/images/hero/rentas-mixtas-sueldo-honorarios.avif",
       "summary": "Si en 2025 tuviste sueldo y emitiste boletas de honorarios, revisa que la propuesta del SII incluya la información reportada por todas tus fuentes. La obligación de presentar el F22 depende de tus rentas imponibles y de las demás condiciones legales; también puedes declarar volun...",
-      "updatedDate": "2026-10-03T00:00:00Z"
+      "updatedDate": "2026-12-24T03:30:10Z"
     },
     {
       "slug": "seguro-cesantia-cuenta-individual-vs-fondo-solidario",
