@@ -34,17 +34,18 @@ const formatPeso = formatCLP;
 
 const taxYearParameters = getTaxYearParameters(2026);
 
+// Caso práctico de la Guía de Renta 2026 del SII (págs. 28-29).
 const exampleResult = simulateOperacionRenta({
-  sueldosRentaNeta: 18_000_000,
+  sueldosRentaNeta: 15_500_000,
   sueldosBaseMode: "declarada",
   honorariosBrutos: 0,
   arriendos: 0,
-  impuestoUnicoRetenido: 1_150_000,
+  impuestoUnicoRetenido: 175_213,
   ppmHonorarios: 0,
   honorariosCoverage: "total",
   afpRatePercent: 11.27,
   apvRegimenB: 0,
-  interesesHipotecarios: 0,
+  interesesHipotecarios: 1_560_000,
   taxYear: taxYearParameters,
 });
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -390,6 +391,12 @@ const operacionRentaFaqs = [
               </span>
             </div>
             <div class="flex justify-between">
+              <span class="text-secondary">Intereses hipotecarios</span>
+              <span class="font-medium text-foreground/80">
+                − {formatPeso(exampleResult.interesesAplicados)}
+              </span>
+            </div>
+            <div class="flex justify-between">
               <span class="text-secondary">IGC calculado</span>
               <span class="font-medium text-foreground/80">
                 {formatPeso(exampleResult.igcCalculado)}
@@ -406,8 +413,10 @@ const operacionRentaFaqs = [
             Ejemplo: renta neta por sueldos de{" "}
             {formatPeso(exampleResult.sueldosRentaNeta)} (año comercial 2025),
             imp. único retenido{" "}
-            {formatPeso(exampleResult.impuestoUnicoRetenido)}, sin honorarios ni
-            deducciones adicionales. Ingresa tus datos para ver tu resultado.
+            {formatPeso(exampleResult.impuestoUnicoRetenido)} e intereses
+            hipotecarios de {formatPeso(exampleResult.interesesAplicados)}. La
+            devolución viene de rebajar esos intereses. Ingresa tus datos para
+            ver tu resultado.
           </p>
         </div>
         <CalculatorDataFreshness
@@ -799,12 +808,12 @@ const operacionRentaFaqs = [
       className = ""
     ): HTMLDivElement => {
       const row = document.createElement("div");
-      row.className = `flex justify-between border-b border-border py-1.5 text-sm last:border-0 ${className}`;
+      row.className = `flex justify-between gap-3 border-b border-border py-1.5 text-sm last:border-0 ${className}`;
       const lEl = document.createElement("span");
       lEl.className = "text-secondary";
       lEl.textContent = label;
       const vEl = document.createElement("span");
-      vEl.className = "font-mono font-semibold";
+      vEl.className = "font-mono font-semibold whitespace-nowrap";
       vEl.textContent = value;
       row.append(lEl, vEl);
       return row;
