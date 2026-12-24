@@ -42,6 +42,8 @@ Stage 05 eligibility: [ADR-20261215](../docs/adr/ADR-20261215-ind-stage05.md) go
 
 For the two frozen revisions and their authorized corrective revisions under [ADR-20261217](../docs/adr/ADR-20261217-stage05-functional-eligibility.md), stages 05 and 06 may use its separate instrumental execution procedure after approval and integration. Each auditor retains exclusive control of test design, independent verification and the verdict for that stage.
 
+**Correcciones de contenido publicado:** [ADR-20261223](../docs/adr/ADR-20261223-revision-unica-correcciones.md) reemplaza las etapas 05 y 06 por una revisión independiente única, define qué bloquea y limita las rondas. En ese alcance prevalece sobre las reglas de esta sección y de §4 y §9.6.
+
 Hard rules:
 
 - The author or implementer cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct agent instances. Each auditor starts a new session with access only to the audit package and stage inputs, without the author's conversation history, session state or prior reasoning.

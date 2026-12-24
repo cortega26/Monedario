@@ -665,7 +665,7 @@ Change log:
 
 ### `INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`
 
-- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
+- Statement: Authors and implementers cannot audit their own work. DraftAgent, MathAuditAgent and ComplianceAgent must be distinct instances. For corrections to published content, one independent reviewer covers stages 05 and 06 (`docs/adr/ADR-20261223-revision-unica-correcciones.md`). Both auditors start fresh sessions isolated from the author's history, state and reasoning. Prefer a different model family from the author's.
 - Canonical source: `context/EDITORIAL_AI_PIPELINE.md`.
 - Rationale:
   - Reduces self-verification bias in sensitive YMYL content.
