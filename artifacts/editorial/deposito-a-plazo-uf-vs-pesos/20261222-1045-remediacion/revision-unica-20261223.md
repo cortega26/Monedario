@@ -115,3 +115,14 @@ Ninguno.
 ## Pendiente para integrar
 
 El ADR (punto 6) pide el registro como `05-math-audit.md` en la carpeta de la ejecución. No lo agregué porque no debía modificar la rama. Faltan además la firma humana y la autorización de publicación.
+
+## Verificación posterior (sesión de integración, no es del revisor)
+
+Los dos límites del informe se comprobaron el 2026-12-23 en el Chrome del propietario:
+
+- **BancoEstado:** la pregunta frecuente de la página enlazada dice «No, Banco Estado
+  no permite retiro anticipado. Se debe esperar al vencimiento».
+- **Compendio III.B.1 n.º 3:** el PDF enlazado confirma la autorización facultativa,
+  los 3 días hábiles bancarios, el pago de intereses y reajustes devengados en los
+  términos que se convengan, las tasas de mercado y el deber de informar las
+  condiciones generales. No se comprobó si existe una versión posterior.
