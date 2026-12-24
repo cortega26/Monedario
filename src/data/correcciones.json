@@ -1,6 +1,32 @@
 {
   "corrections": [
     {
+      "id": "calculadora-operacion-renta-cotizaciones-intereses",
+      "date": "2026-12-24",
+      "title": "Devolución por boletas, intereses hipotecarios y topes en el simulador de Operación Renta",
+      "pages": [
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Simulador Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Mostraba como devolución toda la retención de las boletas de honorarios, sin descontar las cotizaciones de seguros, salud y AFP que se pagan primero con ella.",
+        "Rebajaba completos los intereses hipotecarios con rentas de 90 UTA o más. La rebaja disminuye desde ese monto y no existe sobre 150 UTA.",
+        "Al estimar desde el sueldo bruto usaba los topes imponibles de 2026 para rentas de 2025.",
+        "El ejemplo inicial mostraba una retención mucho mayor que el impuesto de esa renta, sin explicar la diferencia."
+      ],
+      "fixed": [
+        "La retención paga primero las cotizaciones, con cobertura total, parcial o exención, y el resultado muestra cada una. Solo el resto cuenta para el impuesto o la devolución.",
+        "La rebaja de intereses se calcula según la renta anual, como indica el artículo 55 bis de la Ley sobre Impuesto a la Renta.",
+        "La estimación desde el sueldo bruto usa los topes de 2025: 87,8 UF para pensión y salud y 131,9 UF para cesantía.",
+        "El ejemplo inicial es el caso práctico de intereses hipotecarios de la guía del SII."
+      ],
+      "sources": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf https://www.bcn.cl/leychile/navegar?idNorma=7147 https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.bcn.cl/leychile/navegar?idNorma=1211185",
+      "affected": "Personas que simularon su declaración de 2026 con boletas de honorarios, intereses hipotecarios y rentas desde 90 UTA, o sueldos sobre el tope imponible.",
+      "prevention": "Pruebas automáticas reproducen los dos casos prácticos publicados por el SII y los límites de cada regla."
+    },
+    {
       "id": "impuesto-segunda-categoria-base",
       "date": "2026-12-24",
       "title": "Base del impuesto en la calculadora de segunda categoría",

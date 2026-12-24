@@ -34,15 +34,18 @@ const formatPeso = formatCLP;
 
 const taxYearParameters = getTaxYearParameters(2026);
 
+// Caso práctico de la Guía de Renta 2026 del SII (págs. 28-29).
 const exampleResult = simulateOperacionRenta({
-  sueldosRentaNeta: 18_000_000,
+  sueldosRentaNeta: 15_500_000,
   sueldosBaseMode: "declarada",
   honorariosBrutos: 0,
   arriendos: 0,
-  impuestoUnicoRetenido: 1_150_000,
+  impuestoUnicoRetenido: 175_213,
   ppmHonorarios: 0,
+  honorariosCoverage: "total",
+  afpRatePercent: 11.27,
   apvRegimenB: 0,
-  interesesHipotecarios: 0,
+  interesesHipotecarios: 1_560_000,
   taxYear: taxYearParameters,
 });
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -75,7 +78,7 @@ const operacionRentaFaqs = [
     question:
       "¿El simulador de Operación Renta 2026 me dice si me devuelven o debo pagar?",
     answer:
-      "Sí. Estima tu Impuesto Global Complementario del año tributario 2026 a partir de tus ingresos (sueldos, honorarios y arriendos) y lo compara con lo que ya pagaste vía retenciones y PPM. Si pagaste de más, hay devolución; si pagaste de menos, debes la diferencia. Es una estimación: la cifra oficial la entrega el SII en tu F22.",
+      "Sí. Estima tu Impuesto Global Complementario del año tributario 2026 a partir de tus ingresos (sueldos, honorarios y arriendos) y lo compara con lo que ya pagaste vía retenciones y PPM. Si tienes boletas, la retención paga primero tus cotizaciones de AFP, salud y seguros, y solo el resto cuenta para el impuesto o la devolución. Si pagaste de más, hay devolución; si pagaste de menos, debes la diferencia. Es una estimación: la cifra oficial la entrega el SII en tu F22.",
   },
   {
     question: "¿Qué necesito para simular mi devolución de impuestos 2026?",
@@ -273,8 +276,50 @@ const operacionRentaFaqs = [
               "es-CL"
             )}
             % que hizo cada pagador de tus boletas emitidas en 2025 (AT2026).
-            Suma el total del año.
+            Suma el total del año. Esta retención paga primero tus cotizaciones;
+            solo el resto se usa para el impuesto o se devuelve.
           </p>
+
+          <CalculatorField
+            id="cobertura-honorarios"
+            label="Cotizaciones por tus boletas"
+            wrapperClass="mt-4 mb-4"
+            hint="La cobertura parcial se elige en el F22 y rebaja tu protección en salud y pensión. No estás obligado, por ejemplo, si estás pensionado por vejez o si tenías 55 años (hombres) o 50 (mujeres) al 1 de enero de 2018."
+          >
+            <select
+              id="cobertura-honorarios"
+              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            >
+              <option value="total" selected>
+                Cobertura total
+              </option>
+              <option value="parcial">Cobertura parcial (80%)</option>
+              <option value="exento">No estoy obligado a cotizar</option>
+            </select>
+          </CalculatorField>
+
+          <CalculatorField
+            id="afp-honorarios"
+            label="Tu AFP"
+            wrapperClass="mb-0"
+            hint="Se usa la comisión vigente de cada AFP para estimar la cotización de tus boletas."
+          >
+            <select
+              id="afp-honorarios"
+              data-profile-bind="afpId"
+              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            >
+              {AFP_COMMISSIONS_PERCENT.map(afp => (
+                <option
+                  value={afp.name}
+                  data-commission={String(afp.total)}
+                  selected={afp.name === "Habitat"}
+                >
+                  {afp.name} – {afp.total.toFixed(2)}%
+                </option>
+              ))}
+            </select>
+          </CalculatorField>
         </div>
 
         <!-- Deducciones -->
@@ -310,7 +355,7 @@ const operacionRentaFaqs = [
             placeholder="Ej: 600000"
             min="0"
             wrapperClass="mb-0"
-            hint="Intereses de crédito hipotecario para vivienda propia. Tope: 8 UTA. Aparecen en el certificado del banco (línea 21, código 750, del F22)."
+            hint="Intereses de créditos hipotecarios para comprar o construir vivienda. Tope: 8 UTA. La rebaja disminuye desde 90 UTA de renta anual y no aplica sobre 150 UTA. Aparecen en el certificado del banco (línea 21, código 750, del F22)."
           />
         </div>
 
@@ -346,6 +391,12 @@ const operacionRentaFaqs = [
               </span>
             </div>
             <div class="flex justify-between">
+              <span class="text-secondary">Intereses hipotecarios</span>
+              <span class="font-medium text-foreground/80">
+                − {formatPeso(exampleResult.interesesAplicados)}
+              </span>
+            </div>
+            <div class="flex justify-between">
               <span class="text-secondary">IGC calculado</span>
               <span class="font-medium text-foreground/80">
                 {formatPeso(exampleResult.igcCalculado)}
@@ -362,8 +413,10 @@ const operacionRentaFaqs = [
             Ejemplo: renta neta por sueldos de{" "}
             {formatPeso(exampleResult.sueldosRentaNeta)} (año comercial 2025),
             imp. único retenido{" "}
-            {formatPeso(exampleResult.impuestoUnicoRetenido)}, sin honorarios ni
-            deducciones adicionales. Ingresa tus datos para ver tu resultado.
+            {formatPeso(exampleResult.impuestoUnicoRetenido)} e intereses
+            hipotecarios de {formatPeso(exampleResult.interesesAplicados)}. La
+            devolución viene de rebajar esos intereses. Ingresa tus datos para
+            ver tu resultado.
           </p>
         </div>
         <CalculatorDataFreshness
@@ -407,14 +460,33 @@ const operacionRentaFaqs = [
         </li>
         <li>
           <strong>Intereses hipotecarios:</strong> deducibles hasta 8 UTA
-          anuales (art. 55 bis DL 824). Solo aplican para vivienda habitacional
-          propia.
+          anuales (art. 55 bis DL 824) si tu renta anual es menor que 90 UTA (
+          {formatPeso(90 * taxYearParameters.uta)}). Entre 90 y 150 UTA (
+          {formatPeso(150 * taxYearParameters.uta)}) se rebaja solo una parte, y
+          sobre ese monto no hay rebaja.
+        </li>
+        <li>
+          <strong>Cotizaciones por boletas:</strong> la retención de tus boletas
+          de 2025 (
+          {(taxYearParameters.honorariosPpmRate * 100).toLocaleString("es-CL")}
+          %) paga primero los seguros de invalidez, accidentes y SANNA, luego
+          salud y al final pensión (DL 3.500, arts. 92 F y 92 G). Se calculan
+          sobre el 80% de tus honorarios brutos, con un tope anual de{" "}
+          {formatPeso(
+            12 *
+              taxYearParameters.pensionAndHealthMonthlyTaxableCapUf *
+              taxYearParameters.ufDecember
+          )}{" "}
+          que incluye lo que ya cotizaste por sueldos. Bajo{" "}
+          {formatPeso(
+            taxYearParameters.independentContributions.minAnnualGrossFees
+          )}{" "}
+          de honorarios anuales no es obligatorio cotizar.
         </li>
         <li>
           <strong>Créditos acreditables:</strong> el impuesto único retenido por
-          el empleador y el PPM de boletas de honorarios emitidas en 2025 (
-          {(taxYearParameters.honorariosPpmRate * 100).toLocaleString("es-CL")}
-          %) se descuentan directamente del IGC calculado.
+          el empleador y lo que sobre de la retención de tus boletas se
+          descuentan del IGC calculado.
         </li>
       </ul>
       <h3>Limitaciones de este simulador</h3>
@@ -422,8 +494,10 @@ const operacionRentaFaqs = [
         Este simulador no incluye dividendos de acciones ni crédito por impuesto
         de primera categoría, retiros de FUT/FUNT, créditos por zona extrema, ni
         la situación especial de dos empleadores simultáneos con liquidación de
-        tramos compartida. Para casos complejos, revisa directamente la
-        propuesta del SII.
+        tramos compartida. Las cotizaciones por boletas son una estimación: no
+        considera saldos previsionales de años anteriores, la tasa adicional de
+        accidentes ni cotizaciones que ya hayas pagado por tu cuenta. Para casos
+        complejos, revisa directamente la propuesta del SII.
       </p>
       <p>
         Antes de enviar el F22, revisa el proceso completo en la{" "}
@@ -498,12 +572,22 @@ const operacionRentaFaqs = [
     />
     <MethodologyBlock
       example={operacionRentaWorkedExample.example}
-      notes="El Impuesto Global Complementario (IGC) se calcula aplicando la tabla de tramos progresivos del SII con la UTA de cierre del año comercial (diciembre de 2025 para el AT2026). La estimación no incluye: crédito de primera categoría, dividendos ni situaciones de dos empleadores simultáneos. Para el cálculo oficial, usa la propuesta del SII en www.sii.cl."
+      notes="El Impuesto Global Complementario (IGC) se calcula aplicando la tabla de tramos progresivos del SII con la UTA de cierre del año comercial (diciembre de 2025 para el AT2026). La estimación no incluye: crédito de primera categoría, dividendos ni situaciones de dos empleadores simultáneos. La retención de honorarios paga primero las cotizaciones previsionales, y solo el resto es crédito contra el impuesto. Para el cálculo oficial, usa la propuesta del SII en www.sii.cl."
       sources={[
         {
           name: "SII — Retención honorarios (Ley 21.133, tasa 2026)",
           url: "https://www.sii.cl/noticias/2025/261225noti01smn.htm",
           date: "2026-03",
+        },
+        {
+          name: "SII — Guía Práctica de Declaración de Renta 2026: cotizaciones de honorarios",
+          url: "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+          date: "2026-12",
+        },
+        {
+          name: "DL 3.500, arts. 90 y 92 F",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=7147",
+          date: "2026-12",
         },
         {
           name: "SII — Gastos presuntos y PPM boletas de honorarios",
@@ -534,9 +618,10 @@ const operacionRentaFaqs = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
-  import { calculateNetSalary } from "@/application/use-cases/CalculateNetSalary";
+  import { estimateAnnualNetEmploymentIncome } from "@/application/use-cases/EstimateAnnualNetEmploymentIncome";
   import { parseContractType } from "@/utils/contractType";
   import { simulateOperacionRenta } from "@/application/use-cases/SimulateOperacionRenta";
+  import { HONORARIOS_COVERAGES } from "@/domain/taxation/independentContributions";
   import { getTaxYearParameters } from "@/domain/taxation/TaxYearRegistry";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -631,19 +716,15 @@ const operacionRentaFaqs = [
       );
 
       try {
-        const payroll = calculateNetSalary({
+        // Renta Total Neta Pagada ≈ imponible menos cotizaciones previsionales
+        // (AFP, salud y AFC del trabajador) × 12, con los topes de 2025.
+        const annualTaxable = estimateAnnualNetEmploymentIncome({
           grossSalary,
           afpRatePercent,
           healthSystem,
           contractType,
-          economicParameters: {
-            uf: taxYearParameters.ufDecember,
-            utm: taxYearParameters.uta / 12,
-          },
+          taxYear: taxYearParameters,
         });
-        // Renta Total Neta Pagada ≈ base imponible mensual menos cotizaciones
-        // previsionales (AFP, salud y AFC del trabajador) × 12.
-        const annualTaxable = Math.round(payroll.taxableBase * 12);
         rentaInput.value = String(annualTaxable);
         sueldosBaseMode = "estimada";
         if (feedback) {
@@ -663,6 +744,20 @@ const operacionRentaFaqs = [
   }
 
   initSueldosEstimacion();
+
+  function readCoverage() {
+    const select = document.getElementById(
+      "cobertura-honorarios"
+    ) as HTMLSelectElement;
+    return HONORARIOS_COVERAGES.find(c => c === select.value) ?? "total";
+  }
+
+  function readAfpRate(): number {
+    const select = document.getElementById(
+      "afp-honorarios"
+    ) as HTMLSelectElement;
+    return Number(select.selectedOptions[0]?.dataset.commission);
+  }
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
     clearFormError();
@@ -692,6 +787,8 @@ const operacionRentaFaqs = [
         arriendos,
         impuestoUnicoRetenido: val("impuesto-unico"),
         ppmHonorarios: val("ppm-honorarios"),
+        honorariosCoverage: readCoverage(),
+        afpRatePercent: readAfpRate(),
         apvRegimenB: val("apv-regimen-b"),
         interesesHipotecarios: val("intereses-hipotecarios"),
         taxYear: taxYearParameters,
@@ -711,12 +808,12 @@ const operacionRentaFaqs = [
       className = ""
     ): HTMLDivElement => {
       const row = document.createElement("div");
-      row.className = `flex justify-between border-b border-border py-1.5 text-sm last:border-0 ${className}`;
+      row.className = `flex justify-between gap-3 border-b border-border py-1.5 text-sm last:border-0 ${className}`;
       const lEl = document.createElement("span");
       lEl.className = "text-secondary";
       lEl.textContent = label;
       const vEl = document.createElement("span");
-      vEl.className = "font-mono font-semibold";
+      vEl.className = "font-mono font-semibold whitespace-nowrap";
       vEl.textContent = value;
       row.append(lEl, vEl);
       return row;
@@ -837,7 +934,10 @@ const operacionRentaFaqs = [
 
     // Tarjeta deducciones (solo si hay alguna)
     let deduccionesCard: HTMLDivElement | null = null;
-    if (resultado.totalDeducciones > 0) {
+    const interesesIngresados = val("intereses-hipotecarios");
+    const interesesReducidos =
+      interesesIngresados > 0 && resultado.interesesPorcentaje < 1;
+    if (resultado.totalDeducciones > 0 || interesesReducidos) {
       const dedRows: Array<{ label: string; value: string }> = [];
       if (resultado.apvAplicado > 0) {
         dedRows.push({
@@ -856,6 +956,15 @@ const operacionRentaFaqs = [
         value: fmt(resultado.baseImponibleIGC),
       });
       deduccionesCard = buildCard("Deducciones", dedRows);
+      if (interesesReducidos) {
+        const detail = document.createElement("p");
+        detail.className = "mt-3 text-xs text-muted";
+        detail.textContent =
+          resultado.interesesPorcentaje === 0
+            ? "Con tu nivel de renta (150 UTA o más) no puedes rebajar intereses hipotecarios (LIR, art. 55 bis)."
+            : `Por tu nivel de renta (entre 90 y 150 UTA) se rebaja el ${fmtPct(resultado.interesesPorcentaje)} de los intereses (LIR, art. 55 bis).`;
+        deduccionesCard.append(detail);
+      }
     }
 
     // Tarjeta impuesto y créditos
@@ -882,8 +991,8 @@ const operacionRentaFaqs = [
     }
     if (resultado.ppmHonorarios > 0) {
       impuestoRows.push({
-        label: "PPM honorarios",
-        value: `− ${fmt(resultado.ppmHonorarios)}`,
+        label: "Retención de honorarios disponible",
+        value: `− ${fmt(resultado.ppmDisponible)}`,
         className: "text-muted",
       });
     }
@@ -900,6 +1009,44 @@ const operacionRentaFaqs = [
     });
     const impuestoCard = buildCard("IGC y créditos", impuestoRows);
 
+    // Tarjeta cotizaciones por boletas
+    const cotizaciones = resultado.cotizacionesHonorarios;
+    let cotizacionesCard: HTMLDivElement | null = null;
+    if (honorariosBrutos > 0) {
+      const labels = {
+        sis: "Seguro de invalidez y sobrevivencia",
+        atep: "Seguro de accidentes del trabajo",
+        sanna: "Seguro SANNA",
+        health: "Salud",
+        pension: "AFP",
+      };
+      cotizacionesCard = buildCard("Cotizaciones por boletas", [
+        {
+          label: "Retención de honorarios",
+          value: fmt(resultado.ppmHonorarios),
+        },
+        ...cotizaciones.items
+          .filter(item => item.paid > 0)
+          .map(item => ({
+            label: labels[item.id],
+            value: `− ${fmt(item.paid)}`,
+            className: "text-muted",
+          })),
+        {
+          label: "Queda para impuesto o devolución",
+          value: fmt(resultado.ppmDisponible),
+        },
+      ]);
+      const detail = document.createElement("p");
+      detail.className = "mt-3 text-xs text-muted";
+      detail.textContent = !cotizaciones.obligated
+        ? "Con estos datos no hay cotizaciones obligatorias por tus boletas."
+        : Math.round(cotizaciones.uncovered) > 0
+          ? `La retención no alcanza para cubrir todas las cotizaciones calculadas (faltan ${fmt(cotizaciones.uncovered)}). El SII las paga en orden: seguros, salud y pensión.`
+          : "La retención cubre todas las cotizaciones calculadas.";
+      cotizacionesCard.append(detail);
+    }
+
     const note = document.createElement("p");
     note.className = "mt-2 text-xs text-muted";
     note.textContent = `Estimación orientativa para el año tributario ${resultado.taxYear} (ingresos del año comercial ${resultado.commercialYear}). Base de sueldos: renta neta ${resultado.sueldosBaseMode === "declarada" ? "declarada en tu certificado de rentas o F22" : "estimada desde tu sueldo bruto"}. No incluye dividendos, crédito 1ª categoría ni situaciones especiales de dos empleadores. Usa la propuesta del SII como fuente oficial.`;
@@ -909,6 +1056,7 @@ const operacionRentaFaqs = [
       banner,
       ingresosCard,
       ...(deduccionesCard ? [deduccionesCard] : []),
+      ...(cotizacionesCard ? [cotizacionesCard] : []),
       impuestoCard,
       note
     );

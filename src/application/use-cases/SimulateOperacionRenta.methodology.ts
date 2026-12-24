@@ -1,11 +1,11 @@
 import type { WorkedExample } from "@/domain/methodology/workedExample";
+import { AT2026 } from "@/domain/taxation/TaxYearParameters";
 import type { OperacionRentaInput } from "./SimulateOperacionRenta";
 
 /**
  * Ejemplo resuelto del simulador de Operación Renta, atado a
- * `simulateOperacionRenta`. Usa un año tributario ilustrativo con UTA/UF de
- * referencia explícitas; el simulador en producción usa el bundle congelado
- * del año tributario correspondiente. El test verifica que el resultado
+ * `simulateOperacionRenta`. Es el caso práctico publicado por el SII en la Guía
+ * Práctica de Declaración de Renta 2026 (págs. 63-65). El test verifica que el resultado
  * documentado siga coincidiendo con la función real (anti-drift).
  */
 export const operacionRentaWorkedExample: {
@@ -21,55 +21,51 @@ export const operacionRentaWorkedExample: {
   input: {
     sueldosRentaNeta: 0,
     sueldosBaseMode: "declarada",
-    honorariosBrutos: 10_000_000,
+    honorariosBrutos: 5_000_000,
     arriendos: 0,
     impuestoUnicoRetenido: 0,
-    ppmHonorarios: 1_450_000,
+    ppmHonorarios: 725_000,
+    honorariosCoverage: "parcial",
+    afpRatePercent: 12,
     apvRegimenB: 0,
     interesesHipotecarios: 0,
-    taxYear: {
-      taxYear: 2026,
-      commercialYear: 2025,
-      filingYear: 2026,
-      uta: 827_076,
-      ufDecember: 40_000,
-      honorariosPpmRate: 0.145,
-      source: "valores ilustrativos del ejemplo resuelto",
-    },
+    taxYear: AT2026,
   },
   expected: {
-    rentaNetaHonorarios: 7_000_000,
-    baseImponibleIGC: 7_000_000,
+    rentaNetaHonorarios: 3_500_000,
+    baseImponibleIGC: 3_500_000,
     igcCalculado: 0,
-    montoDevolución: 1_450_000,
+    montoDevolución: 19_800,
   },
   example: {
     scenario:
-      "Un trabajador a honorarios que emitió $10.000.000 en boletas durante el año comercial 2025, con $1.450.000 retenidos como PPM (tasa 14,5%; UTA de referencia del ejemplo: $827.076).",
+      "Una persona a honorarios que emitió $5.000.000 en boletas durante 2025, con $725.000 retenidos (14,5%), AFP con comisión de 2% y cobertura parcial. Es el caso práctico de la Guía de Renta 2026 del SII.",
     steps: [
       {
-        label: "Aplica el 30% de gastos presuntos (con tope de 15 UTA).",
-        expression: "$10.000.000 × 30%",
-        result: "$3.000.000",
-      },
-      {
-        label: "Resta los gastos presuntos para obtener la renta neta.",
-        expression: "$10.000.000 − $3.000.000",
-        result: "$7.000.000",
-      },
-      {
         label:
-          "Calcula el impuesto: la base ($7.000.000) queda bajo el tramo exento anual (13,5 UTA), así que el IGC es cero.",
+          "Resta el 30% de gastos presuntos. La renta neta queda bajo el tramo exento anual (13,5 UTA), así que el impuesto es cero.",
+        expression: "$5.000.000 − $1.500.000 = $3.500.000",
         result: "$0",
       },
       {
         label:
-          "Compara el impuesto con lo retenido: como el IGC es $0 y se retuvo $1.450.000, todo se devuelve.",
-        expression: "$0 − $1.450.000",
-        result: "−$1.450.000",
+          "Calcula los seguros sobre el 80% del bruto: invalidez (1,5%), accidentes (0,9%) y SANNA (0,03%).",
+        expression: "$4.000.000 × 2,43%",
+        result: "$97.200",
+      },
+      {
+        label:
+          "Calcula salud (7%) y AFP (12%). Con cobertura parcial, sobre el 80% de esa base.",
+        expression: "$3.200.000 × 19%",
+        result: "$608.000",
+      },
+      {
+        label: "Resta de la retención las cotizaciones y el impuesto.",
+        expression: "$725.000 − $97.200 − $608.000 − $0",
+        result: "$19.800",
       },
     ],
     conclusion:
-      "El SII devuelve $1.450.000: la renta neta no alcanza el tramo exento, por lo que el PPM retenido durante el año vuelve íntegro.",
+      "La devolución es de $19.800, no de $725.000: la retención paga primero las cotizaciones. Con cobertura total no quedaría devolución.",
   },
 };
