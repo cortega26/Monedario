@@ -48,6 +48,17 @@ export const finiquitoWorkedExample: {
       },
     ],
     conclusion:
-      "La estimación del finiquito es $4.800.000. Es una referencia: el monto final depende de la causal exacta, días pendientes y feriado proporcional, y debe revisarlo un profesional.",
+      "La estimación del finiquito es $4.800.000. Es una referencia: el monto final depende de la causal exacta, días pendientes, feriado proporcional y el descuento del aporte del empleador a la AFC, y debe revisarlo un profesional.",
   },
+};
+
+/** Datos del resultado de ejemplo que se muestra antes de calcular. */
+export const finiquitoInitialExampleInput: EstimateFiniquitoInput = {
+  monthlySalary: 900_000,
+  yearsWorked: 3,
+  pendingSalaryDays: 15,
+  monthsSinceLastVacationCycle: 8,
+  terminationDate: "2026-11-30",
+  terminationCause: "necesidad",
+  noticeGiven: false,
 };

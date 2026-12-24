@@ -20,7 +20,7 @@ export const secondCategoryTaxWorkedExample: {
   expectedMarginalRate: 0.04,
   example: {
     scenario:
-      "Una base imponible mensual de $1.500.000, con una UTM de referencia de $68.923.",
+      "Una renta líquida imponible mensual de $1.500.000 (el sueldo imponible ya descontadas las cotizaciones de AFP, salud y cesantía), con una UTM de referencia de $68.923.",
     steps: [
       {
         label:
@@ -29,7 +29,7 @@ export const secondCategoryTaxWorkedExample: {
         result: "$37.218",
       },
       {
-        label: "Aplica la tasa del tramo a la base imponible.",
+        label: "Aplica la tasa del tramo a la renta líquida imponible.",
         expression: "$1.500.000 × 4%",
         result: "$60.000",
       },

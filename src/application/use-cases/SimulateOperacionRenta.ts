@@ -1,4 +1,9 @@
 import { calculateAnnualIncomeTax } from "@/domain/taxation/TaxEngine";
+import {
+  calculateIndependentContributions,
+  type HonorariosCoverage,
+  type IndependentContributionsOutput,
+} from "@/domain/taxation/independentContributions";
 import type { TaxYearParameters } from "@/domain/taxation/TaxYearParameters";
 
 export type SueldosBaseMode = "declarada" | "estimada";
@@ -15,7 +20,12 @@ export interface OperacionRentaInput {
   honorariosBrutos: number;
   arriendos: number;
   impuestoUnicoRetenido: number;
+  /** Retenciones y PPM de honorarios. Primero pagan cotizaciones. */
   ppmHonorarios: number;
+  /** Cobertura elegida en el F22; sin opción expresa rige la total. */
+  honorariosCoverage: HonorariosCoverage;
+  /** 10% más comisión de la AFP, en puntos porcentuales. */
+  afpRatePercent: number;
   apvRegimenB: number;
   interesesHipotecarios: number;
   /** Parámetros fiscales congelados del año tributario. */
@@ -35,12 +45,17 @@ export interface OperacionRentaOutput {
   apvCap: number;
   interesesAplicados: number;
   interesesCap: number;
+  /** Porcentaje deducible según la renta bruta anual (art. 55 bis), 0 a 1. */
+  interesesPorcentaje: number;
   totalDeducciones: number;
   baseImponibleIGC: number;
   igcCalculado: number;
   tasaMarginal: number;
   impuestoUnicoRetenido: number;
   ppmHonorarios: number;
+  cotizacionesHonorarios: IndependentContributionsOutput;
+  /** Retención de honorarios que queda tras pagar cotizaciones. */
+  ppmDisponible: number;
   totalCreditosRetenciones: number;
   saldoFinal: number;
   esDevolución: boolean;
@@ -78,6 +93,33 @@ function assertInput(input: OperacionRentaInput): void {
   }
 }
 
+/**
+ * Imponible anual aproximado que ya cotizó como dependiente: la renta neta
+ * viene sin AFP, salud (7%) ni cesantía (0,6%). Solo se usa para saber cuánto
+ * tope imponible queda para los honorarios.
+ */
+function estimateDependentTaxableIncome(
+  netIncome: number,
+  afpRatePercent: number
+): number {
+  return netIncome / (1 - (afpRatePercent / 100 + 0.07 + 0.006));
+}
+
+/**
+ * Parte de los intereses hipotecarios que se puede rebajar (LIR art. 55 bis):
+ * completa bajo 90 UTA de renta bruta, decreciente hasta 150 UTA y nula sobre
+ * ese monto.
+ */
+export function mortgageInterestDeductibleShare(
+  grossAnnualIncome: number,
+  uta: number
+): number {
+  const incomeInUta = grossAnnualIncome / uta;
+  if (incomeInUta < 90) return 1;
+  if (incomeInUta > 150) return 0;
+  return Math.max(0, (250 - 1.667 * incomeInUta) / 100);
+}
+
 export function simulateOperacionRenta(
   input: OperacionRentaInput
 ): OperacionRentaOutput {
@@ -106,12 +148,16 @@ export function simulateOperacionRenta(
   const apvCap = 600 * ufDecember;
   const apvAplicado = Math.min(Math.max(0, input.apvRegimenB), apvCap);
 
-  // Intereses hipotecarios: tope 8 UTA (DL 824 art. 55 bis)
+  // Intereses hipotecarios: tope 8 UTA, reducido según la renta bruta. El SII
+  // la define como las rentas del F22 menos el APV (código 765).
   const interesesCap = 8 * uta;
-  const interesesAplicados = Math.min(
-    Math.max(0, input.interesesHipotecarios),
-    interesesCap
+  const interesesPorcentaje = mortgageInterestDeductibleShare(
+    rentaNetaGlobal - apvAplicado,
+    uta
   );
+  const interesesAplicados =
+    Math.min(Math.max(0, input.interesesHipotecarios), interesesCap) *
+    interesesPorcentaje;
 
   const totalDeducciones = apvAplicado + interesesAplicados;
   const baseImponibleIGC = Math.max(0, rentaNetaGlobal - totalDeducciones);
@@ -126,7 +172,22 @@ export function simulateOperacionRenta(
 
   const impuestoUnicoRetenido = Math.max(0, input.impuestoUnicoRetenido);
   const ppmHonorarios = Math.max(0, input.ppmHonorarios);
-  const totalCreditosRetenciones = impuestoUnicoRetenido + ppmHonorarios;
+
+  // La retención de honorarios paga cotizaciones "con preeminencia a otro
+  // cobro, imputación o pago" (DL 3.500 art. 92 F). Solo el resto es crédito.
+  const cotizacionesHonorarios = calculateIndependentContributions({
+    grossFees: input.honorariosBrutos,
+    withheld: ppmHonorarios,
+    coverage: input.honorariosCoverage,
+    afpRatePercent: input.afpRatePercent,
+    dependentTaxableIncome: estimateDependentTaxableIncome(
+      input.sueldosRentaNeta,
+      input.afpRatePercent
+    ),
+    taxYear: input.taxYear,
+  });
+  const ppmDisponible = cotizacionesHonorarios.remainingWithholding;
+  const totalCreditosRetenciones = impuestoUnicoRetenido + ppmDisponible;
 
   // Saldo positivo = pago adicional; negativo = devolución
   const saldoFinal = igcCalculado - totalCreditosRetenciones;
@@ -145,12 +206,15 @@ export function simulateOperacionRenta(
     apvCap,
     interesesAplicados,
     interesesCap,
+    interesesPorcentaje,
     totalDeducciones,
     baseImponibleIGC,
     igcCalculado,
     tasaMarginal,
     impuestoUnicoRetenido,
     ppmHonorarios,
+    cotizacionesHonorarios,
+    ppmDisponible,
     totalCreditosRetenciones,
     saldoFinal,
     esDevolución,

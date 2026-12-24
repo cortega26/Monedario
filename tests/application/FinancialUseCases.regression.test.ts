@@ -13,6 +13,7 @@ import {
   calculateUfRentAdjustment,
 } from "@/application/use-cases/CalculateRentAdjustment";
 import { simulateRetirementProjection } from "@/application/use-cases/SimulateRetirementProjection";
+import { AT2026 } from "@/domain/taxation/TaxYearParameters";
 import { simulateOperacionRenta } from "@/application/use-cases/SimulateOperacionRenta";
 
 const UTM = 67294;
@@ -570,6 +571,7 @@ describe("Regression - Simulador Operación Renta", () => {
   const UTA_RENTA = UTM_RENTA * 12;
   // Parámetros fiscales congelados e ilustrativos del caso de regresión.
   const TAX_YEAR_REGRESSION = {
+    ...AT2026,
     taxYear: 2026,
     commercialYear: 2025,
     filingYear: 2026,
@@ -596,6 +598,8 @@ describe("Regression - Simulador Operación Renta", () => {
       arriendos: 0,
       impuestoUnicoRetenido: 1_150_000,
       ppmHonorarios: 0,
+      honorariosCoverage: "total",
+      afpRatePercent: 11.27,
       apvRegimenB: 0,
       interesesHipotecarios: 0,
       taxYear: TAX_YEAR_REGRESSION,
@@ -618,8 +622,10 @@ describe("Regression - Simulador Operación Renta", () => {
     //   19_600_000 falls in the 4% bracket (13.5–30 UTA)
     //   d2 = 13.5 × 838_668 × 0.04 = 452_880.72
     //   igcCalculado = 19_600_000 × 0.04 − 452_880.72 = 331_119.28
-    //   totalCréditos = 800_000 + 490_000 = 1_290_000
-    //   saldoFinal = 331_119.28 − 1_290_000 = −958_880.72  → devolución
+    //   cotizaciones de honorarios = 4_000_000 × 0.8 × 20.7% = 662_400, sobre
+    //   los 490_000 retenidos: la retención se consume completa
+    //   totalCréditos = 800_000 + 0 = 800_000
+    //   saldoFinal = 331_119.28 − 800_000 = −468_880.72  → devolución
     const result = simulateOperacionRenta({
       sueldosRentaNeta: 18_000_000,
       sueldosBaseMode: "declarada",
@@ -627,6 +633,8 @@ describe("Regression - Simulador Operación Renta", () => {
       arriendos: 0,
       impuestoUnicoRetenido: 800_000,
       ppmHonorarios: 490_000,
+      honorariosCoverage: "total",
+      afpRatePercent: 11.27,
       apvRegimenB: 1_200_000,
       interesesHipotecarios: 0,
       taxYear: TAX_YEAR_REGRESSION,
@@ -634,7 +642,7 @@ describe("Regression - Simulador Operación Renta", () => {
 
     expect(round2(result.baseImponibleIGC)).toBe(19_600_000);
     expect(round2(result.igcCalculado)).toBe(331_119.28);
-    expect(round2(result.saldoFinal)).toBe(-958_880.72);
+    expect(round2(result.saldoFinal)).toBe(-468_880.72);
   });
 
 });
