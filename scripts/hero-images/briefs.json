@@ -435,7 +435,7 @@
         "Retiro inmediato sin condiciones"
       ],
       "alt": "",
-      "sourceContentHash": "eea088b9254aa8061de6d3fb4a5cb14becf1f42dd01c6e82e896045ee888cb3a",
+      "sourceContentHash": "3734184ada5c8482398629dbab837a54dfb2f75417fc2a8d219b9c8532161088",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
@@ -443,7 +443,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro acotada, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
+        "method": "Cotejo del 2026-12-23 entre la guía integrada con la versión de bancos y fintech, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo."
       }
     },
     {
@@ -689,7 +689,7 @@
         "La emergencia queda resuelta sin costos"
       ],
       "alt": "",
-      "sourceContentHash": "391a2d48cb3d368409617d6f81ac4eaa2d5c6eddabb610acb1494c08293341e1",
+      "sourceContentHash": "720a914d1a632e9b8f01a96d6d8088e8e740bbbfdfc38744a8a3e74a19ddef9c",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -697,7 +697,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con la meta de meses como orientación, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
+        "method": "Cotejo del 2026-12-23 entre la guía integrada con la respuesta tributaria ampliada, el brief y la imagen vista a 600 px. El sobre, la cuenta de reparación y la billetera siguen ilustrando una reserva para imprevistos."
       }
     },
     {

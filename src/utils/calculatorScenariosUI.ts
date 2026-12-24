@@ -7,9 +7,9 @@
 
 import {
   deleteScenario,
-  listScenarios,
+  readScenarios,
+  STORAGE_KEY,
   saveScenario,
-  scenariosAtCapacity,
   type CalculatorScenario,
   type ScenarioSummaryRow,
 } from "./calculatorScenarios";
@@ -21,6 +21,10 @@ export interface ScenarioPanelOptions {
   readInputs: () => Record<string, string> | null;
   /** Writes saved values back into the form and recalculates. */
   applyInputs: (inputs: Record<string, string>) => void;
+  currentSummary?: (
+    inputs: Record<string, string>
+  ) => ScenarioSummaryRow[] | null;
+  tryRestore?: (inputs: Record<string, string>) => boolean;
   /** Builds the result summary; null when there is no current result. */
   buildSummary: () => ScenarioSummaryRow[] | null;
 }
@@ -123,12 +127,34 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     feedback.classList.remove("hidden");
   };
 
+  let scenarios: CalculatorScenario[] = [];
+  let snapshot: ReturnType<typeof readScenarios> | undefined;
+  const failure =
+    "No se pudo confirmar la operación. Revisa los escenarios y el espacio disponible y vuelve a intentarlo.";
+  const comparable = (items: CalculatorScenario[]) =>
+    items.filter(s => !options.currentSummary || s.summary.length);
   const renderList = (): void => {
-    const scenarios = listScenarios(calculatorId);
+    try {
+      snapshot = readScenarios(calculatorId, !!options.currentSummary);
+      scenarios = snapshot.items.map(scenario =>
+        options.currentSummary
+          ? {
+              ...scenario,
+              summary: options.currentSummary(scenario.inputs) ?? [],
+            }
+          : scenario
+      );
+    } catch {
+      snapshot = undefined;
+      scenarios = [];
+      showFeedback(
+        "No se pueden leer los escenarios. Revisa el almacenamiento del navegador y vuelve a intentarlo."
+      );
+    }
     list.replaceChildren();
 
-    if (scenarios.length === 0) {
-      emptyMsg.classList.remove("hidden");
+    if (!snapshot || scenarios.length === 0) {
+      emptyMsg.classList.toggle("hidden", !snapshot);
       list.classList.add("hidden");
       compareToggle.classList.add("hidden");
       compare.classList.add("hidden");
@@ -140,11 +166,11 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     list.classList.remove("hidden");
 
     for (const scenario of scenarios) {
-      list.appendChild(renderItem(scenario));
+      list.appendChild(renderItem(scenario, snapshot.raw));
     }
 
     // Keep the comparison view in sync with the (possibly changed) list.
-    if (scenarios.length < 2) {
+    if (comparable(scenarios).length < 2) {
       compareToggle.classList.add("hidden");
       compare.classList.add("hidden");
       compare.replaceChildren();
@@ -155,7 +181,10 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     }
   };
 
-  const renderItem = (scenario: CalculatorScenario): HTMLLIElement => {
+  const renderItem = (
+    scenario: CalculatorScenario,
+    revision: string | null
+  ): HTMLLIElement => {
     const item = document.createElement("li");
     item.className =
       "flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2";
@@ -174,7 +203,9 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     });
     headline.textContent = firstRow
       ? `${firstRow.label}: ${firstRow.value} · ${date}`
-      : date;
+      : options.currentSummary
+        ? "Datos incompatibles · excluido de la comparación"
+        : date;
     info.append(name, headline);
 
     const actions = document.createElement("div");
@@ -186,7 +217,14 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
       "rounded-md border border-accent/40 px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent/10";
     loadBtn.textContent = "Cargar";
     loadBtn.addEventListener("click", () => {
-      options.applyInputs(scenario.inputs);
+      if (options.tryRestore) {
+        if (!options.tryRestore(scenario.inputs)) {
+          showFeedback(
+            "Escenario rechazado. Datos incompletos o incompatibles. No se realizó el cálculo."
+          );
+          return;
+        }
+      } else options.applyInputs(scenario.inputs);
       showFeedback(`Escenario "${scenario.name}" cargado.`);
     });
 
@@ -197,9 +235,17 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     deleteBtn.textContent = "Eliminar";
     deleteBtn.setAttribute("aria-label", `Eliminar escenario ${scenario.name}`);
     deleteBtn.addEventListener("click", () => {
-      deleteScenario(calculatorId, scenario.id);
+      try {
+        deleteScenario(calculatorId, scenario.id, revision);
+      } catch {
+        renderList();
+        showFeedback(
+          "No se pudo confirmar la eliminación. Revisa si los datos cambiaron o hay identificadores repetidos."
+        );
+        return;
+      }
       renderList();
-      showFeedback("Escenario eliminado.");
+      if (snapshot) showFeedback("Escenario eliminado.");
     });
 
     actions.append(loadBtn, deleteBtn);
@@ -208,14 +254,14 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
   };
 
   const renderCompare = (): void => {
-    const scenarios = listScenarios(calculatorId).slice(0, MAX_COMPARE_COLUMNS);
+    const columns = comparable(scenarios).slice(0, MAX_COMPARE_COLUMNS);
     compare.replaceChildren();
-    if (scenarios.length < 2) return;
+    if (columns.length < 2) return;
 
     // Row labels: union of summary labels, in first-seen order.
     const labels: string[] = [];
     const seen = new Set<string>();
-    for (const scenario of scenarios) {
+    for (const scenario of columns) {
       for (const row of scenario.summary) {
         if (!seen.has(row.label)) {
           seen.add(row.label);
@@ -233,7 +279,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     corner.className = "p-2 text-left text-xs font-semibold text-muted";
     corner.textContent = "Concepto";
     headRow.appendChild(corner);
-    for (const scenario of scenarios) {
+    for (const scenario of columns) {
       const th = document.createElement("th");
       th.className =
         "border-b border-border p-2 text-left text-xs font-semibold";
@@ -250,7 +296,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
       labelCell.className = "border-b border-border/60 p-2 text-secondary";
       labelCell.textContent = label;
       tr.appendChild(labelCell);
-      for (const scenario of scenarios) {
+      for (const scenario of columns) {
         const td = document.createElement("td");
         td.className = "border-b border-border/60 p-2 font-mono font-semibold";
         const row = scenario.summary.find(r => r.label === label);
@@ -278,7 +324,7 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
     feedback.classList.add("hidden");
     saveBtn.classList.add("hidden");
     nameForm.classList.remove("hidden");
-    nameInput.value = `Escenario ${listScenarios(calculatorId).length + 1}`;
+    nameInput.value = `Escenario ${scenarios.length + 1}`;
     nameInput.focus();
     nameInput.select();
   });
@@ -294,10 +340,26 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
       closeNameForm();
       return;
     }
-    const atCapacity = scenariosAtCapacity(calculatorId);
-    saveScenario(calculatorId, { name: nameInput.value, inputs, summary });
+    if (!snapshot) {
+      renderList();
+      showFeedback(failure);
+      return;
+    }
+    const atCapacity = snapshot.full;
+    try {
+      saveScenario(
+        calculatorId,
+        { name: nameInput.value, inputs, summary },
+        snapshot.raw
+      );
+    } catch {
+      renderList();
+      showFeedback(failure);
+      return;
+    }
     closeNameForm();
     renderList();
+    if (!snapshot) return;
     showFeedback(
       atCapacity
         ? "Escenario guardado. Se eliminó el más antiguo (límite alcanzado)."
@@ -314,5 +376,8 @@ export function initScenarioPanel(options: ScenarioPanelOptions): void {
       : "Comparar escenarios";
   });
 
+  window.addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY || event.key === null) renderList();
+  });
   renderList();
 }

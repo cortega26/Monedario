@@ -1,0 +1,4 @@
+sueldo=35 UTM intereses=[12, 8] suma_intereses=20 -> exento_art57=True ; texto_defectuoso_juntos=EXIGE_DECLARAR(mal)
+sueldo=15 UTM intereses=[10] suma_intereses=10 -> exento_art57=True ; texto_defectuoso_juntos=EXIGE_DECLARAR(mal)
+sueldo=99 UTM intereses=[12, 8] suma_intereses=20 -> exento_art57=True ; texto_defectuoso_juntos=EXIGE_DECLARAR(mal)
+sueldo=35 UTM intereses=[12, 9] suma_intereses=21 -> exento_art57=False ; texto_defectuoso_juntos=EXIGE_DECLARAR(mal)

@@ -1,0 +1,95 @@
+build 0
+check:rss 0
+check:routes 0
+check:correcciones 0
+check:editorial-guard 0
+check:toc-i18n 0
+check:indexable-url-freeze 0
+check:economic-snapshot-freshness 0
+check:urls:ci 0
+check:frontmatter 0
+check:ci 0
+
+build
+  by_host:
+    none: 0
+[check-urls] artifacts: output/validation/urlcheck/internal-broken.json, output/validation/urlcheck/internal-broken.csv, output/validation/urlcheck/urlcheck-report.json
+[check-urls] baseline_policy.max_internal_broken_total=0
+[check-urls] OK. scanned=9853 internal_broken=0 external_failures=0
+[check-postbuild] OK. 26 checks passed over 334 HTML pages.
+
+check:rss
+$ node scripts/rss-to-json.mjs --in dist/rss.xml --out output/validation/rss_snapshot_after.json && pnpm run rss:compare
+[rss-to-json] Saved 53 items to output/validation/rss_snapshot_after.json
+$ node scripts/compare-rss.mjs docs/reports/rss_snapshot.json output/validation/rss_snapshot_after.json
+[compare-rss] Added items (1) are allowed:
++ https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/
+[compare-rss] OK. baseline=52 current=53 removed=0 added=1
+
+check:routes
+$ node scripts/snapshot-routes.mjs --out output/validation/routes_snapshot_after.json && pnpm run routes:compare
+[snapshot-routes] No route changes. Kept existing snapshot at output/validation/routes_snapshot_after.json
+$ node scripts/compare-routes.mjs docs/reports/routes_snapshot_before.json output/validation/routes_snapshot_after.json
+[compare-routes] No route changes detected.
+[compare-routes] before=54 after=54
+
+check:correcciones
+$ node scripts/check-correcciones.mjs
+[check-correcciones] OK. 46 entradas válidas en el registro.
+
+check:editorial-guard
+$ node scripts/check-editorial-guard.mjs
+[check-editorial-guard] OK: 54 blog files, 23 calculator files, and 42 page files validated.
+
+check:toc-i18n
+$ node scripts/check-toc-i18n.mjs
+[check-toc-i18n] OK: TOC i18n is consistent in source and build output.
+
+check:indexable-url-freeze
+$ node scripts/check-indexable-url-freeze.mjs
+[indexable-url-freeze] PASS approved=185 generated=186 approved_additions=1
+
+check:economic-snapshot-freshness
+$ node scripts/check-economic-snapshot-freshness.mjs
+[check-economic-snapshot-freshness] OK. capturedAt 0.3d old; uf/dólar within daily thresholds, UTM within the monthly 7d gate and IPC series aligned with the snapshot.
+
+check:urls:ci
+  total_retries: 0
+  by_host:
+    none: 0
+[check-urls] artifacts: output/validation/urlcheck/internal-broken.json, output/validation/urlcheck/internal-broken.csv, output/validation/urlcheck/urlcheck-report.json
+[check-urls] baseline_policy.max_internal_broken_total=0
+[check-urls] OK. scanned=9853 internal_broken=0 external_failures=0
+
+check:frontmatter
+- slug_missing: 0
+- category_missing: 0
+[check-frontmatter] Quality warnings (Level 2):
+- title_range: 0
+- description_range: 0
+[check-frontmatter] OK (no blocking errors).
+
+hero
+$ node scripts/check-hero-images.mjs
+[check-hero-images] Checked published articles: 54
+[check-hero-images] Path mode: legacy-compatible
+[check-hero-images] OK
+
+prompts
+$ node scripts/check-hero-prompts.mjs
+[check-hero-prompts] Checked entries: 54; style: monedario-editorial-v5
+[check-hero-prompts] OK
+
+check:ci
+ Test Files  234 passed (234)
+      Tests  2365 passed | 1 skipped (2366)
+[check-audit-artifacts] 4 artefacto(s) válidos.
+[check-editorial-timeliness] OK.
+[check-small-details] WARN src/pages/calculadoras/sueldo-liquido.astro:474 ASD-101/error-node-without-selector - Error container "calc-error" is not referenced by document.getElementById.
+[check-small-details] WARN output/validation/urlcheck/external-summary.json:1 ASD-002/external-url-summary-missing - External URL audit summary is missing; run pnpm run check:urls:external:audit before trust-detail triage.
+
+Validación estricta del expediente tras normalizar editor y fecha de las fuentes
+[check-editorial-artifacts] mode=strict enforce=1 min_sources=1 allowlist_entries=0 scope=changed diff_range=origin/main...HEAD
+[check-editorial-artifacts] SUMMARY total_posts=1 ymyl_posts=1 compliant=1 non_compliant=0
+[check-editorial-artifacts] OK: strict mode passed.
+[check-prompt-injection-guardrails] OK: 4 guardrail group(s) validated.

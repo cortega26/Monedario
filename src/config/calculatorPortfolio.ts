@@ -581,7 +581,7 @@ export const CALCULATOR_PORTFOLIO: CalculatorPortfolioEntry[] = [
       {
         href: "/calculadoras/deposito-a-plazo/",
         label: "Depósito a plazo",
-        when: "si tu inversión concreta es un DAP y necesitas calcular interés bruto, impuesto y monto neto.",
+        when: "si tu inversión concreta es un DAP y necesitas calcular el interés simple y el monto bruto.",
       },
       {
         href: "/calculadoras/simulador-jubilacion/",
@@ -651,16 +651,15 @@ export const CALCULATOR_PORTFOLIO: CalculatorPortfolioEntry[] = [
     slug: "deposito-a-plazo",
     title: "Calculadora Depósito a Plazo",
     description:
-      "Calcula el interés bruto y el monto neto al vencimiento de tu DAP, y cómo tributa al año siguiente.",
+      "Calcula el interés bruto y el saldo bruto de tu DAP en pesos al vencimiento.",
     icon: "building-bank",
     tag: "Ahorro",
     family: "ahorro-prevision",
-    primaryJtbd:
-      "Saber cuánto ganas bruto y neto en un DAP y cómo tributa al año siguiente.",
+    primaryJtbd: "Saber cuánto recibes antes de impuestos en un DAP en pesos.",
     whenToUse:
-      "Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento al vencimiento y su tributación anual.",
+      "Cuando tienes o evalúas un depósito a plazo y quieres el rendimiento bruto al vencimiento.",
     notFor:
-      "No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa TIR.",
+      "No compara DAPs entre bancos ni cubre instrumentos en UF o dólares — solo pesos y tasa anual simple con base 365.",
     related: [
       {
         href: "/calculadoras/interes-compuesto/",

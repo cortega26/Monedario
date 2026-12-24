@@ -1,0 +1,723 @@
+{
+ "auditId": "dap-889-cierre-c8-17",
+ "base": "4ea3c0d272b9a69ee3fb88e84cb3695fd36eb3bd",
+ "commit": "1a2d6bf43ad076b990c0d11eceed1d7344ac8028",
+ "priorMathAudit": {
+  "verdict": "FAIL",
+  "counts": {
+   "total": 98,
+   "VERIFIED": 96,
+   "ERROR": 2,
+   "TODO_SOURCE": 0
+  },
+  "errorClaimIds": [
+   "17",
+   "C8"
+  ],
+  "zipSha256": "4445da116a4654ea9eb7d589b8d9671b7cf263ab8d522aa26c888858da6b36b8",
+  "zipPath": "/tmp/opencode/mathaudit-4ea3c0d2/MathAudit-889-4ea3c0d2.zip"
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "summary": "correcciones.json sumaba el sueldo a las 20 UTM («si juntos no superan»)",
+   "fix": "fixed[0] sustituido por la redacción del art. 57: solo total de intereses entre instituciones, sueldo excluido, límite inclusivo",
+   "guard": "evidence/red-guard-before-fix.log y evidence/green-guard-after-fix.log"
+  },
+  {
+   "id": "D2",
+   "summary": "guarda C8 con falso verde: no inspeccionaba la entrada pública por ID",
+   "fix": "predicado articulo57RegistryWordingIsCorrect + aserciones por criterio sobre la entrada fondo-emergencia-chile-intereses-dap-20261214; rechaza el texto de 4ea3c0d2 y 6 variantes equivalentes",
+   "guard": "evidence/green-guard-after-fix.log (6/6)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "1",
+   "claim": "Pago sin reajuste",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "2",
+   "claim": "Pago UF o IVP",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "3",
+   "claim": "Reajuste diario",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "14",
+   "claim": "DAP fijo",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "15",
+   "claim": "BancoEstado Personas",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "16",
+   "claim": "Intereses personas naturales residentes o domiciliadas",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación en este delta: guía de fondo, guía DAP y calculadora byte-idénticas a 4ea3c0d2 (git hash-object). La corrección de la entrada pública alinea la superficie relacionada con estas afirmaciones ya correctas. Contraste de superficies en evidence/surfaces.json.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "16b",
+   "claim": "Límite temporal de orientación",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación en este delta: guía de fondo, guía DAP y calculadora byte-idénticas a 4ea3c0d2 (git hash-object). La corrección de la entrada pública alinea la superficie relacionada con estas afirmaciones ya correctas. Contraste de superficies en evidence/surfaces.json.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "17",
+   "claim": "Art. 57 agregado art. 20 Nº 2",
+   "priorStatusMathAudit4ea3c0d2": "ERROR",
+   "impactInCierre": "Corregida en el producto (1a2d6bf4): la entrada pública por ID ahora limita solo el total de intereses entre instituciones, excluye expresamente el sueldo y usa límite inclusivo. Guarda nueva roja/verde en evidence/. Pendiente de dictamen independiente sobre el nuevo SHA; no se hereda VERIFIED.",
+   "pendingIndependentVerdict": true
+  },
+  {
+   "id": "18",
+   "claim": "Rentas adicionales",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación en este delta: guía de fondo, guía DAP y calculadora byte-idénticas a 4ea3c0d2 (git hash-object). La corrección de la entrada pública alinea la superficie relacionada con estas afirmaciones ya correctas. Contraste de superficies en evidence/surfaces.json.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "22",
+   "claim": "Pacto bancario a plazo fijo",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "23",
+   "claim": "Solicitud formal del titular",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "24",
+   "claim": "Decisión y publicidad",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "25",
+   "claim": "Liquidación anticipada",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "S5a",
+   "claim": "UF diaria",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "4",
+   "claim": "UF e IPC pueden diferir",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "5",
+   "claim": "Saldo CLP a tasa fija",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "6",
+   "claim": "Pesos 8% a 180/365 sobre un millón",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "7",
+   "claim": "UF 2% con reajuste 4% × f",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "8",
+   "claim": "UF 2% con reajuste 8% × f",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "9",
+   "claim": "Real pesos supuesto 4%",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "10",
+   "claim": "Real pesos supuesto 8%",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "11",
+   "claim": "Real UF en ambos escenarios",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "12",
+   "claim": "Cambio UF de equilibrio",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "13a",
+   "claim": "8% simple, 180 días",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "13b",
+   "claim": "8% efectivo, 180 días",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "20",
+   "claim": "Reinversión integral",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "21",
+   "claim": "Convención",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X7",
+   "claim": "Signo del diferencial",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NOM",
+   "claim": "Rentabilidad nominal",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "REAL",
+   "claim": "Poder de compra",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "FISC",
+   "claim": "Dos bancos, mismo contribuyente",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B1",
+   "claim": "CLP, días, % anual = [1000000, 180, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B2",
+   "claim": "CLP, días, % anual = [5000000, 180, 5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B3",
+   "claim": "CLP, días, % anual = [5000000, 90, 6]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B4",
+   "claim": "CLP, días, % anual = [36500, 1, 0.5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B5",
+   "claim": "CLP, días, % anual = [100000, 365, 2]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B6",
+   "claim": "CLP, días, % anual = [100000, 1095, 50]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B7",
+   "claim": "CLP, días, % anual = [1000000, 7, 0.01]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B8",
+   "claim": "CLP, días, % anual = [1000000, 180, 2]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B9",
+   "claim": "CLP, días, % anual = [1000000, 365, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B10",
+   "claim": "CLP, días, % anual = [1000000, 1, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B11",
+   "claim": "CLP, días, % anual = [1000000, 1, 2]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B12",
+   "claim": "CLP, días, % anual = [1000000, 0, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B13",
+   "claim": "CLP, días, % anual = [100000, 1.5, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B14",
+   "claim": "CLP, días, % anual = [100000, 1096, 8]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B15",
+   "claim": "CLP, días, % anual = [100000, 90, 0.001]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B16",
+   "claim": "CLP, días, % anual = [100000, 90, 51]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B17",
+   "claim": "CLP, días, % anual = [0, 90, 5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B18",
+   "claim": "CLP, días, % anual = [1.5, 90, 5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "B19",
+   "claim": "CLP, días, % anual = [100000, 90, 1.234]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E1",
+   "claim": "CLP, días, % anual = [638750, 180, 1.13]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E2",
+   "claim": "CLP, días, % anual = [2555000, 393, 44.05]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E3",
+   "claim": "CLP, días, % anual = [1, 1, 0.01]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E4",
+   "claim": "CLP, días, % anual = [9007199254740991, 1095, 50]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E5",
+   "claim": "CLP, días, % anual = [9007199254740992, 90, 5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E6",
+   "claim": "CLP, días, % anual = [100000, -1, 5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E7",
+   "claim": "CLP, días, % anual = [100000, 90, -1]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E8",
+   "claim": "CLP, días, % anual = [100000, 90, 4.5]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E9",
+   "claim": "CLP, días, % anual = [100000, 90, 0]",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X1",
+   "claim": "Título, meta, canonical e indexabilidad",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X2",
+   "claim": "Vigencia del artículo",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X5",
+   "claim": "Formato de resumen",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X6",
+   "claim": "Referencias y FAQ",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "X8",
+   "claim": "Catálogo, guía, RSS y LLMS",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "M",
+   "claim": "Última modificación calculadora",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "TEA",
+   "claim": "Campo effectiveAnnualRatePercent B1 como tasa efectiva equivalente",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "E10",
+   "claim": "1825000 / 1 / 0,21",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "R",
+   "claim": "Restaurar E1 y E4 sin pérdida",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "T",
+   "claim": "Empate de medio peso y vecinos a un paso de numerador",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "N1",
+   "claim": "Rechazar capital 9007199254740990.6",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "N2",
+   "claim": "Rechazar 49.999999999999999%",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "N3",
+   "claim": "Restar saldos visibles sin cero con signo",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "N4",
+   "claim": "Evitar salida monetaria infinita con entrada finita admitida por API",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P1",
+   "claim": "Revalidar la cadena guardada antes de su conversión por el DOM",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P2",
+   "claim": "Distinguir la restauración inválida en la confirmación",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P3",
+   "claim": "Distinguir valores históricos incompatibles en la comparación",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P4",
+   "claim": "Sintaxis y límites del parser puro",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P5",
+   "claim": "Dominio directo y finitud",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "P6",
+   "claim": "Separador decimal conforme al ADR",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C1",
+   "claim": "Límite y liberación de cupo",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C2",
+   "claim": "Columnas tras filtrar",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C3",
+   "claim": "Proyección sin efectos",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C4",
+   "claim": "Recuperación con contenedor lleno",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C5",
+   "claim": "Aislamiento DAP",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C6",
+   "claim": "Adaptadores compartidos en recorridos normales",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C7",
+   "claim": "Capacidad física en consumidor compartido",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "C8",
+   "claim": "Delimitación tributaria y referencias relacionadas",
+   "priorStatusMathAudit4ea3c0d2": "ERROR",
+   "impactInCierre": "Corregida en el producto (1a2d6bf4): la entrada pública por ID ahora limita solo el total de intereses entre instituciones, excluye expresamente el sueldo y usa límite inclusivo. Guarda nueva roja/verde en evidence/. Pendiente de dictamen independiente sobre el nuevo SHA; no se hereda VERIFIED.",
+   "pendingIndependentVerdict": true
+  },
+  {
+   "id": "A1",
+   "claim": "El cálculo guardado por la propia UI puede volver a cargarse",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "A2",
+   "claim": "Eliminar una fila dañada conserva las otras",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "A3",
+   "claim": "Confirmación de persistencia veraz ante cuota agotada",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX1-A1e",
+   "claim": "A1 variantes exteriores adicionales (TAB en monto/tasa, NBSP, VT/FF, +ceros, residuo cero) guardan y recargan",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX2-A3escritura",
+   "claim": "Escritura ignorada/valor distinto detectada; excepcion post-write persiste sin confirmar y deja formulario abierto (incertidumbre declarada, reintentar puede duplicar)",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX3-lectura",
+   "claim": "getItem que lanza en render muestra error de lectura, vacia lista y bloquea guardado; al restituir acceso + re-render se puede guardar en la misma sesion",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX4-concurrencia-detectable",
+   "claim": "Cambio concurrente detectable (revision obsoleta / storage event entre pestanas) bloquea o re-renderiza antes de mutar",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX5-concurrencia-ventana",
+   "claim": "Limitacion declarada: escritura concurrente entre pre-check y setItem (sin exclusion entre pestanas, ADR Proposed) puede perderse con confirmacion; no es defecto abierto del contrato auditado",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX6-idgen",
+   "claim": "randomUUID duplicado/vacio/espacios/que lanza bloquea el guardado sin mutar el store",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX7-idvacio",
+   "claim": "Filas con id vacio/espacios: cargables si inputs validos, borrado bloqueado por contrato (se conservan; salen por desplazamiento de cupo, no por borrado individual)",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  },
+  {
+   "id": "NX8-corrupcion-global",
+   "claim": "Clave de otro calculador no-array bloquea DAP por lectura estricta global, sin sobrescribir ni confirmar (sin perdida); restaurar {} externo permite reintentar (press1 refresca, press2 guarda)",
+   "priorStatusMathAudit4ea3c0d2": "VERIFIED",
+   "impactInCierre": "Sin cambio de implementación: ningún archivo que implementa esta afirmación cambió entre 4ea3c0d2 y 1a2d6bf4 (diff limitado a src/data/correcciones.json y tests/static-analysis/dap-no-retention-surfaces.test.ts). Identidad verificada por hash de blob; evidencia cruda previa sigue siendo reutilizable por el auditor solo tras justificar identidad/vigencia, sin heredar estados.",
+   "pendingIndependentVerdict": false
+  }
+ ],
+ "note": "Matriz de impacto de la remediación, no un dictamen. Ninguna afirmación se marca VERIFIED en este delta por decisión del implementador; corresponde una reauditoría independiente sobre 1a2d6bf4 sin iniciar Compliance ni firmar."
+}

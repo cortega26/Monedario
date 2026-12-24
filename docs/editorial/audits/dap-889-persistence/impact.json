@@ -1,0 +1,362 @@
+{
+  "1": {
+    "claim": "Pago sin reajuste",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "2": {
+    "claim": "Pago UF o IVP",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "3": {
+    "claim": "Reajuste diario",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "14": {
+    "claim": "DAP fijo",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "15": {
+    "claim": "BancoEstado Personas",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "16": {
+    "claim": "Intereses personas naturales residentes o domiciliadas",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "16b": {
+    "claim": "Límite temporal de orientación",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "17": {
+    "claim": "Art. 57 agregado art. 20 Nº 2",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "18": {
+    "claim": "Rentas adicionales",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "22": {
+    "claim": "Pacto bancario a plazo fijo",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "23": {
+    "claim": "Solicitud formal del titular",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "24": {
+    "claim": "Decisión y publicidad",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "25": {
+    "claim": "Liquidación anticipada",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "S5a": {
+    "claim": "UF diaria",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "4": {
+    "claim": "UF e IPC pueden diferir",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "5": {
+    "claim": "Saldo CLP a tasa fija",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "6": {
+    "claim": "Pesos 8% a 180/365 sobre un millón",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "7": {
+    "claim": "UF 2% con reajuste 4% × f",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "8": {
+    "claim": "UF 2% con reajuste 8% × f",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "9": {
+    "claim": "Real pesos supuesto 4%",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "10": {
+    "claim": "Real pesos supuesto 8%",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "11": {
+    "claim": "Real UF en ambos escenarios",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "12": {
+    "claim": "Cambio UF de equilibrio",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "13a": {
+    "claim": "8% simple, 180 días",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "13b": {
+    "claim": "8% efectivo, 180 días",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "20": {
+    "claim": "Reinversión integral",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "21": {
+    "claim": "Convención",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "X7": {
+    "claim": "Signo del diferencial",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "NOM": {
+    "claim": "Rentabilidad nominal",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "REAL": {
+    "claim": "Poder de compra",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "FISC": {
+    "claim": "Dos bancos, mismo contribuyente",
+    "impact": "Documento congelado, contrastar vigencia y fuentes"
+  },
+  "B1": {
+    "claim": "CLP, días, % anual = [1000000, 180, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B2": {
+    "claim": "CLP, días, % anual = [5000000, 180, 5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B3": {
+    "claim": "CLP, días, % anual = [5000000, 90, 6]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B4": {
+    "claim": "CLP, días, % anual = [36500, 1, 0.5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B5": {
+    "claim": "CLP, días, % anual = [100000, 365, 2]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B6": {
+    "claim": "CLP, días, % anual = [100000, 1095, 50]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B7": {
+    "claim": "CLP, días, % anual = [1000000, 7, 0.01]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B8": {
+    "claim": "CLP, días, % anual = [1000000, 180, 2]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B9": {
+    "claim": "CLP, días, % anual = [1000000, 365, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B10": {
+    "claim": "CLP, días, % anual = [1000000, 1, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B11": {
+    "claim": "CLP, días, % anual = [1000000, 1, 2]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B12": {
+    "claim": "CLP, días, % anual = [1000000, 0, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B13": {
+    "claim": "CLP, días, % anual = [100000, 1.5, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B14": {
+    "claim": "CLP, días, % anual = [100000, 1096, 8]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B15": {
+    "claim": "CLP, días, % anual = [100000, 90, 0.001]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B16": {
+    "claim": "CLP, días, % anual = [100000, 90, 51]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B17": {
+    "claim": "CLP, días, % anual = [0, 90, 5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B18": {
+    "claim": "CLP, días, % anual = [1.5, 90, 5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "B19": {
+    "claim": "CLP, días, % anual = [100000, 90, 1.234]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E1": {
+    "claim": "CLP, días, % anual = [638750, 180, 1.13]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E2": {
+    "claim": "CLP, días, % anual = [2555000, 393, 44.05]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E3": {
+    "claim": "CLP, días, % anual = [1, 1, 0.01]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E4": {
+    "claim": "CLP, días, % anual = [9007199254740991, 1095, 50]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E5": {
+    "claim": "CLP, días, % anual = [9007199254740992, 90, 5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E6": {
+    "claim": "CLP, días, % anual = [100000, -1, 5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E7": {
+    "claim": "CLP, días, % anual = [100000, 90, -1]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E8": {
+    "claim": "CLP, días, % anual = [100000, 90, 4.5]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E9": {
+    "claim": "CLP, días, % anual = [100000, 90, 0]",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "X1": {
+    "claim": "Título, meta, canonical e indexabilidad",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "X2": {
+    "claim": "Vigencia del artículo",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "X5": {
+    "claim": "Formato de resumen",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "X6": {
+    "claim": "Referencias y FAQ",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "X8": {
+    "claim": "Catálogo, guía, RSS y LLMS",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "M": {
+    "claim": "Última modificación calculadora",
+    "impact": "Contrastar superficies regeneradas y fechas, evidence/surfaces"
+  },
+  "TEA": {
+    "claim": "Campo effectiveAnnualRatePercent B1 como tasa efectiva equivalente",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "E10": {
+    "claim": "1825000 / 1 / 0,21",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "R": {
+    "claim": "Restaurar E1 y E4 sin pérdida",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "T": {
+    "claim": "Empate de medio peso y vecinos a un paso de numerador",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "N1": {
+    "claim": "Rechazar capital 9007199254740990.6",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "N2": {
+    "claim": "Rechazar 49.999999999999999%",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "N3": {
+    "claim": "Restar saldos visibles sin cero con signo",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "N4": {
+    "claim": "Evitar salida monetaria infinita con entrada finita admitida por API",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "P1": {
+    "claim": "Revalidar la cadena guardada antes de su conversión por el DOM",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "P2": {
+    "claim": "Distinguir la restauración inválida en la confirmación",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "P3": {
+    "claim": "Distinguir valores históricos incompatibles en la comparación",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "P4": {
+    "claim": "Sintaxis y límites del parser puro",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "P5": {
+    "claim": "Dominio directo y finitud",
+    "impact": "Repetir navegador y cálculo, evidence/results y browser-rows"
+  },
+  "P6": {
+    "claim": "Separador decimal conforme al ADR",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C1": {
+    "claim": "Límite y liberación de cupo",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C2": {
+    "claim": "Columnas tras filtrar",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C3": {
+    "claim": "Proyección sin efectos",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C4": {
+    "claim": "Recuperación con contenedor lleno",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C5": {
+    "claim": "Aislamiento DAP",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C6": {
+    "claim": "Adaptadores compartidos en recorridos normales",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C7": {
+    "claim": "Capacidad física en consumidor compartido",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "C8": {
+    "claim": "Delimitación tributaria y referencias relacionadas",
+    "impact": "Relacionado sin cambios. Verificar alcance tributario y fuentes"
+  },
+  "A1": {
+    "claim": "El cálculo guardado por la propia UI puede volver a cargarse",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "A2": {
+    "claim": "Eliminar una fila dañada conserva las otras",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  },
+  "A3": {
+    "claim": "Confirmación de persistencia veraz ante cuota agotada",
+    "impact": "Persistencia y UI, repetir secuencia, evidence/green.jsonl, browser y browser-rows"
+  }
+}
