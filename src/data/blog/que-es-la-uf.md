@@ -36,7 +36,7 @@ articleLead:
   answer: "La UF es una unidad de cuenta que el Banco Central reajusta a diario según el IPC. Si debes una cantidad fija de UF, su equivalente en pesos puede subir, bajar o mantenerse."
   nextStepHref: "/calculadoras/conversor-uf/"
   nextStepLabel: "Convierte UF a pesos"
-  validAsOf: 2026-08-03
+  validAsOf: 2026-12-23
   officialSources:
     - label: "Banco Central de Chile — Valor diario de la UF"
       href: "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
@@ -51,7 +51,7 @@ articleLead:
     - "La conversión depende de la fecha aplicable."
 ---
 
-**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 3 de agosto de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
+**Respuesta rápida.** La UF es un índice de reajustabilidad. Del día 10 al 9 siguiente su valor en pesos incorpora diariamente la variación del IPC del mes anterior. Por eso un pago fijo de 12 UF puede cambiar en pesos. [Fuente y método del Banco Central](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf). Referencia de esta guía al 23 de diciembre de 2026. Si quieres ver esta historia ordenada junto con IPC, reajustes y herramientas prácticas, parte por la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si quieres ver cómo se conecta con créditos y deudas, también puedes complementar con la [sección Deuda y Crédito](/guias/deuda-credito/).
 
 ## Tabla de contenidos
 
@@ -61,7 +61,7 @@ La **Unidad de Fomento (UF)** es un índice de reajustabilidad. El Banco Central
 
 El IPC sigue una canasta de referencia. Tu costo de vida puede cambiar a otro ritmo.
 
-> **Fecha de corte del artículo: 2026-08-03.** Los valores de los ejemplos son históricos o hipotéticos.
+> **Fecha de corte del artículo: 2026-12-23.** Los valores de los ejemplos son históricos o hipotéticos.
 
 ---
 

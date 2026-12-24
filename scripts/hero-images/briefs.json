@@ -1142,14 +1142,14 @@
         "El APV garantiza crecimiento"
       ],
       "alt": "",
-      "sourceContentHash": "f577cc62b36c175fca94337797085e85a1f6bc7c45a42eef3f2ff1a42f9d2a0c",
+      "sourceContentHash": "e66b0bac1fc2e5d434dda42cc5ad7adc7a1e4b607d807b53ab7ac1bfedde29b0",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "review": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. La persona compara dos alternativas de ahorro sin que la imagen recomiende un régimen."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La persona, las dos carpetas y el sobre siguen ilustrando la comparación entre regímenes sin destacar un ganador."
       }
     },
     {
@@ -1169,7 +1169,7 @@
         "El índice siempre aumenta"
       ],
       "alt": "",
-      "sourceContentHash": "a79781f88954f09ceba9f3958235b1f70a89a2c30bc695035f8d1168148c30a7",
+      "sourceContentHash": "0014751fd1b50204bcf06fd360532c503381d1c6a6bbc74cb6635b681c69a9d8",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
@@ -1177,7 +1177,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía con el ancla de la tabla del INE corregida, el brief y la imagen vista a 600 px. La canasta sigue ilustrando los grupos de consumo."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La canasta y las etiquetas de gasto siguen ilustrando precios que varían de forma distinta."
       }
     },
     {
@@ -1227,14 +1227,14 @@
         "Una firma o sello aparenta validación oficial"
       ],
       "alt": "",
-      "sourceContentHash": "7c3b1d3f34fa3a0697ce095d1dc7d3945092c18dafda31aa07f3221cdc513ce5",
+      "sourceContentHash": "cfa0f7b4c0a95c457a6fe31454bb801e6c711cd20f2486480876439d43b6c1af",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "review": {
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato y las hojas sucesivas siguen ilustrando un reajuste por períodos."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de corte renovada, el brief y la imagen vista a 600 px. El contrato, las hojas de calendario y las franjas siguen ilustrando una equivalencia que cambia en el tiempo."
       }
     },
     {
@@ -1254,7 +1254,7 @@
         "El arrendador puede reajustar cuando quiera"
       ],
       "alt": "",
-      "sourceContentHash": "c9c3b68dc787e9de8acb30b1f3575e10442015e5e38e225ee007956b272bd9b9",
+      "sourceContentHash": "2c91762720fae4d25f3788d68edfd75b19cbc68e148485f5aaa518f796a99446",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
@@ -1262,7 +1262,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-23 entre la guía revisada en la rama de cinco artículos, el brief y la imagen vista a 600 px. El contrato, las llaves y el calendario siguen ilustrando la cláusula de reajuste."
+        "method": "Cotejo del 2026-12-23 entre la guía con la fecha de vigencia renovada, el brief y la imagen vista a 600 px. La llave, la cláusula destacada y el calendario siguen ilustrando la revisión de lo pactado."
       }
     },
     {

@@ -37,7 +37,7 @@ articleLead:
   answer: "El IPC mide la variación mensual de los precios de una canasta representativa y lo publica el INE: es la referencia oficial de la inflación en Chile. Afecta reajustes pactados por IPC, el cálculo diario de la UF y tu poder de compra, aunque tu percepción de precios no siempre coincida con el promedio."
   nextStepHref: "/guias/uf-costo-de-vida/"
   nextStepLabel: "Ver la guía UF, inflación y costo de vida"
-  validAsOf: 2026-08-03
+  validAsOf: 2026-12-23
   officialSources:
     - label: "INE — Índice de Precios al Consumidor"
       href: "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
@@ -52,9 +52,9 @@ articleLead:
     - "El dato mensual se actualiza; verifica el último publicado por el INE."
 ---
 
-**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a agosto de 2026: [INE, metodología del IPC base anual 2023 = 100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf).
+**Respuesta rápida.** El IPC mide el cambio promedio de precios de una canasta de referencia. Para interpretar una cifra, identifica primero si compara con el mes anterior, con diciembre o con el mismo mes del año anterior. Fuente y base de referencia del artículo a diciembre de 2026: [INE, metodología del IPC base anual 2023 = 100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/metodologias/base-anual-2023-100/metodolog%C3%ADa-base-anual-2023-%3D-100.pdf).
 
-> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
+> **Información vigente al 2026-12-23.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
 Esta guía lo explica desde cero, con ejemplos concretos y sin economía de facultad. Si quieres ver este frente completo junto con UF, reajustes y herramientas, entra a la [guía UF, inflación y costo de vida](/guias/uf-costo-de-vida/). Si lo que te interesa es el efecto específico sobre la UF, complementa con [qué es la UF y cómo impacta tu arriendo](/posts/que-es-la-uf/). Si lo que necesitas es saber cuánto puede subir tu arriendo según el contrato, ve a [reajuste de arriendo UF vs IPC](/posts/reajuste-arriendo-uf-ipc-chile/).
 

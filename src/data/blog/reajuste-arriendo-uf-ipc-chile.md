@@ -36,7 +36,7 @@ articleLead:
   answer: "Para estimar tu arriendo, revisa la cláusula. Si pactaste UF, convierte a pesos en la fecha acordada. El monto puede subir, bajar o mantenerse. Si pactaste IPC, aplica la variación del período indicado cuando corresponda. La mora se calcula por separado."
   nextStepHref: "/calculadoras/reajuste-arriendo/"
   nextStepLabel: "Calcula el reajuste de tu arriendo"
-  validAsOf: 2026-08-03
+  validAsOf: 2026-12-23
   officialSources:
     - label: "BCN — Ley 18.101 sobre arrendamiento"
       href: "https://www.bcn.cl/leychile/navegar?idNorma=29526"
@@ -53,7 +53,7 @@ articleLead:
 
 En un arriendo urbano en pesos fijos y al día, la inflación por sí sola no aumenta la renta pactada. Si pactaste UF o IPC, el cambio depende de la referencia y del período convenidos. Una deuda en mora se calcula aparte.
 
-> **Información vigente al 2026-08-03.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
+> **Información vigente al 2026-12-23.** Ante cambios normativos o de política pública, verifique en las fuentes oficiales referenciadas al final de este artículo.
 
 > **Resumen orientativo.** Los ejemplos interpretan contratos válidos de vivienda urbana sujetos al régimen general, sin modificaciones posteriores ni disposiciones especiales. Las conclusiones sobre la renta ordinaria se deducen de la fuerza obligatoria del contrato (artículo 1545 del Código Civil). Revisa el ámbito y las exclusiones de los artículos 1 y 2 de la Ley 18.101 antes de aplicarlas a tu caso.
 

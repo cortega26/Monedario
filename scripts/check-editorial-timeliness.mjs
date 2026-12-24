@@ -189,39 +189,21 @@ function buildRecord(filePath, frontmatter, policy, volatileRegistry, volatileSn
       : path.basename(filePath, path.extname(filePath));
   const relativePath = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
   const effectivePolicy = resolveEditorialTimelinessPolicy(frontmatter, slug, policy);
-  const validAsOf = parseOptionalDate(frontmatter.articleLead?.validAsOf);
+  const rawDate = frontmatter.articleLead?.validAsOf;
+  const parsedDate = typeof rawDate === "string" ? parseOptionalDate(rawDate) : null;
+  const validAsOf = parsedDate && formatIsoDate(parsedDate) === rawDate.slice(0, 10)
+    ? parsedDate
+    : null;
   const updatedDate = parseOptionalDate(frontmatter.updatedDate);
   const pubDate = parseOptionalDate(frontmatter.pubDate);
-  const reviewDate = validAsOf ?? updatedDate ?? pubDate;
-
-  // For runtime_snapshot_plus_editorial_review articles the volatile snapshot is
-  // refreshed automatically (daily workflow). A fresh snapshot confirms the data
-  // is still valid, so it counts as an effective editorial check. Using the
-  // snapshot's lastUpdated date as an upper bound on the review date prevents
-  // the SLA from expiring whenever the data hasn't actually changed — without
-  // bypassing the strict-sync drift checks, which still compare against the
-  // frontmatter reviewDate.
-  let effectiveReviewDate = reviewDate;
-  if (
-    effectivePolicy.sourceMode === "runtime_snapshot_plus_editorial_review" &&
-    volatileSnapshot.lastUpdated
-  ) {
-    const snapshotDate = parseOptionalDate(volatileSnapshot.lastUpdated);
-    if (snapshotDate && (!effectiveReviewDate || snapshotDate > effectiveReviewDate)) {
-      effectiveReviewDate = snapshotDate;
-    }
-  }
-
-  // Evergreen articles carry no volatile figures, laws, or product terms, so
-  // they never accrue a review SLA — they still need a traceable reviewDate,
-  // just no dueDate/staleness computed from it.
+  // Only a normative cut-off can start the SLA. Publication metadata
+  // remains a traceability fallback for evergreen articles without an SLA.
   const isEvergreen = effectivePolicy.sourceMode === "evergreen";
-  const dueDate = isEvergreen
-    ? null
-    : effectiveReviewDate
-      ? addDays(effectiveReviewDate, effectivePolicy.cadenceDays)
-      : null;
-  const daysSinceReview = effectiveReviewDate ? diffInDays(effectiveReviewDate, TODAY) : null;
+  const reviewDate = isEvergreen ? validAsOf ?? updatedDate ?? pubDate : validAsOf;
+  const dueDate = !isEvergreen && reviewDate
+    ? addDays(reviewDate, effectivePolicy.cadenceDays)
+    : null;
+  const daysSinceReview = reviewDate ? diffInDays(reviewDate, TODAY) : null;
   const daysUntilDue = dueDate ? diffInDays(TODAY, dueDate) : null;
   const stale = isEvergreen ? false : dueDate ? TODAY.getTime() > dueDate.getTime() : true;
   const hasOfficialSources =
@@ -255,7 +237,7 @@ function buildRecord(filePath, frontmatter, policy, volatileRegistry, volatileSn
     category: String(frontmatter.category || ""),
     draft: frontmatter.draft === true,
     reviewDate: reviewDate ? formatIsoDate(reviewDate) : null,
-    effectiveReviewDate: effectiveReviewDate !== reviewDate ? formatIsoDate(effectiveReviewDate) : null,
+    effectiveReviewDate: null, // Legacy override field retained for report consumers.
     validAsOf: validAsOf ? formatIsoDate(validAsOf) : null,
     updatedDate: updatedDate ? formatIsoDate(updatedDate) : null,
     pubDate: pubDate ? formatIsoDate(pubDate) : null,
@@ -282,7 +264,6 @@ function main() {
   const volatileSnapshot = loadVolatileSnapshot();
   const files = listContentFiles(BLOG_DIR);
   const failures = [];
-  const warnings = [];
   const records = [];
 
   for (const filePath of files) {
@@ -299,13 +280,16 @@ function main() {
 
     if (!record.reviewDate) {
       failures.push(
-        `${record.relativePath}: missing review date (articleLead.validAsOf, updatedDate, or pubDate).`
+        record.sourceMode === "evergreen"
+          ? `${record.relativePath}: missing review date (articleLead.validAsOf, updatedDate, or pubDate).`
+          : `${record.relativePath}: published without articleLead.validAsOf or with an invalid date (TD-0108).`
       );
-      continue;
+    } else if (record.validAsOf && record.validAsOf > formatIsoDate(TODAY)) {
+      failures.push(`${record.relativePath}: future articleLead.validAsOf (${record.validAsOf}).`);
     }
 
     if (
-      record.sourceMode === "manual_review_with_official_sources" &&
+      ["manual_review_with_official_sources", "runtime_snapshot_plus_editorial_review"].includes(record.sourceMode) &&
       record.hasOfficialSources !== true
     ) {
       failures.push(
@@ -328,18 +312,9 @@ function main() {
       );
     }
 
-    if (record.stale) {
+    if (record.stale && record.dueDate) {
       failures.push(
         `${record.relativePath}: review SLA expired on ${record.dueDate} (${record.cadenceDays}d cadence, sourceMode=${record.sourceMode}).`
-      );
-    }
-
-    // TD-0108: a published data-bearing article without articleLead.validAsOf
-    // has no explicit validity anchor; the gate must say so instead of silently
-    // falling back to updatedDate/pubDate. Non-fatal: backfill is editorial work.
-    if (!record.validAsOf && record.sourceMode !== "evergreen") {
-      warnings.push(
-        `${record.relativePath}: published without articleLead.validAsOf (review anchored to ${record.reviewDate}); backfill with a primary source or route to audit (TD-0108).`
       );
     }
 
@@ -426,10 +401,6 @@ function main() {
 
   if (policy.semantics?.statement) {
     console.log(`[check-editorial-timeliness] note: ${policy.semantics.statement}`);
-  }
-
-  for (const warning of warnings) {
-    console.warn(`[check-editorial-timeliness] warn: ${warning}`);
   }
 
   if (failures.length > 0) {
