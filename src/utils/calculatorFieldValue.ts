@@ -6,7 +6,7 @@
  */
 import { parseCLNumber } from "@/utils/parseCLNumber";
 
-export type FieldFormat = "pesos" | "decimal";
+export type FieldFormat = "pesos" | "uf" | "decimal";
 
 // Montos: miles con punto y decimales con coma, sin agrupar, o miles al estilo
 // inglés cuando no hay ambigüedad. "500,000" y "1.500000" se rechazan.
@@ -28,12 +28,24 @@ export function parseFieldValue(
   if (PESOS_GROUPED.test(amount)) return parseCLNumber(amount);
   if (PESOS_PLAIN.test(amount)) return Number(amount.replace(",", "."));
   if (PESOS_ENGLISH.test(amount)) return Number(amount.replace(/,/g, ""));
+  // Las UF llevan hasta cuatro decimales: "15.4407" y "12,3456" son válidos.
+  // Tres dígitos tras un punto ("12.345") siguen siendo miles, como en pesos.
+  if (format === "uf" && DECIMAL.test(amount) && !amount.startsWith("-")) {
+    return Number(amount.replace(",", "."));
+  }
   return undefined;
 }
 
 function formatOf(input: HTMLInputElement): FieldFormat {
-  return input.dataset.format === "decimal" ? "decimal" : "pesos";
+  const { format } = input.dataset;
+  return format === "decimal" || format === "uf" ? format : "pesos";
 }
+
+const EXAMPLES: Record<FieldFormat, string> = {
+  pesos: "1.500.000",
+  uf: "1.500,25",
+  decimal: "2,5",
+};
 
 /**
  * Valor del campo en formato canónico ("1500000.5"), o "" si está vacío o no
@@ -71,8 +83,7 @@ export function invalidFieldMessage(
       input.getAttribute("aria-label") ??
       "el campo"
     ).trim();
-    const example = formatOf(input) === "decimal" ? "2,5" : "1.500.000";
-    return `Revisa «${label}»: escribe solo el número, por ejemplo ${example}.`;
+    return `Revisa «${label}»: escribe solo el número, por ejemplo ${EXAMPLES[formatOf(input)]}.`;
   }
   return null;
 }

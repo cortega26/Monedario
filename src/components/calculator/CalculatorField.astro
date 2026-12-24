@@ -5,8 +5,8 @@ interface Props {
   /** id for the <label> (e.g. when JS updates the label text). */
   labelId?: string;
   type?: string;
-  /** Monto ("pesos") o tasa/UF ("decimal"): campo de texto, ver calculatorFieldValue. */
-  format?: "pesos" | "decimal";
+  /** Monto ("pesos", "uf") o tasa ("decimal"): campo de texto, ver calculatorFieldValue. */
+  format?: "pesos" | "uf" | "decimal";
   placeholder?: string;
   min?: string | number;
   max?: string | number;

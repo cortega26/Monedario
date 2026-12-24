@@ -385,6 +385,7 @@ const calculatorNextStepItems = [
     // Savings summary
     const summaryEl = document.getElementById("savings-summary");
     const summaryText = document.getElementById("savings-text");
+    summaryEl?.classList.toggle("hidden", !(imponible > 0));
     if (summaryEl && summaryText && imponible > 0) {
       const maxExtraMonthly = comparison.maxExtraMonthlyCost;
       const maxExtraAnnual = comparison.maxExtraAnnualCost;

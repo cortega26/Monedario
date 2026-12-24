@@ -424,6 +424,7 @@ const interesCompuestoFaqs = [
 
   function showError(message: string) {
     renderInvalidResultState();
+    document.getElementById("tabla-evolucion-section")?.classList.add("hidden");
     const el = document.getElementById("calc-error");
     if (!el) return;
     el.textContent = message;

@@ -516,6 +516,8 @@ const calculatorNextStepItems = [
       ) as HTMLInputElement;
       const currency = getSelectedRadio("currency");
       input.placeholder = currency === "uf" ? "Ej: 5000" : "Ej: 200000000";
+      input.dataset.format = currency === "uf" ? "uf" : "pesos";
+      input.inputMode = currency === "uf" ? "decimal" : "numeric";
       updateLoanDisplay();
     })
   );
@@ -525,6 +527,7 @@ const calculatorNextStepItems = [
 
   function showError(message: string) {
     renderInvalidResultState();
+    document.getElementById("amort-section")?.classList.add("hidden");
     const el = document.getElementById("calc-error");
     if (!el) return;
     el.textContent = message;

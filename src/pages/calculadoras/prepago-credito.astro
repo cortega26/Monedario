@@ -747,13 +747,15 @@ const calculatorNextStepItems = [
   ) as HTMLInputElement | null;
 
   tasaAnualHelper?.addEventListener("input", () => {
-    const anual = parseFloat(tasaAnualHelper!.value);
+    const anual = parseFloat(fieldValue(tasaAnualHelper!));
     if (!isNaN(anual) && anual > 0) {
       const mensual = (Math.pow(1 + anual / 100, 1 / 12) - 1) * 100;
       if (tasaCreditoInput) tasaCreditoInput.value = mensual.toFixed(2);
       if (tasaConversionResultado)
         tasaConversionResultado.textContent = `≈ ${mensual.toFixed(2)}% mensual`;
     } else {
+      // Sin una tasa anual válida no queda una tasa mensual derivada antes.
+      if (tasaCreditoInput) tasaCreditoInput.value = "";
       if (tasaConversionResultado) tasaConversionResultado.textContent = "";
     }
   });
@@ -795,7 +797,11 @@ const calculatorNextStepItems = [
       const label = document.querySelector(`label[for="${fieldId}"]`);
       const input = document.getElementById(fieldId) as HTMLInputElement | null;
       if (label) label.textContent = uf ? texts.uf : texts.clp;
-      if (input) input.placeholder = uf ? texts.phUf : texts.phClp;
+      if (input) {
+        input.placeholder = uf ? texts.phUf : texts.phClp;
+        input.dataset.format = uf ? "uf" : "pesos";
+        input.inputMode = uf ? "decimal" : "numeric";
+      }
     }
   }
 

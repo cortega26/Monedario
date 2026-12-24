@@ -9,7 +9,6 @@ import {
   type ProfilePatch,
   type UserProfileField,
 } from "@/utils/userProfile";
-import { parseCLNumber } from "@/utils/parseCLNumber";
 import { parseFieldValue } from "@/utils/calculatorFieldValue";
 
 const DEBOUNCE_MS = 500;
@@ -36,11 +35,8 @@ function toStoredValue(
 ): ProfilePatch[UserProfileField] {
   if (raw === "") return undefined;
   if (NUMERIC_FIELDS.has(field)) {
-    // En tasas, el punto es decimal: "2.5" no son 25.
-    if (format === "decimal" || format === "pesos") {
-      return parseFieldValue(raw, format);
-    }
-    return parseCLNumber(raw);
+    // En tasas, el punto es decimal: "2.5" no son 25. El resto son montos.
+    return parseFieldValue(raw, format === "decimal" ? "decimal" : "pesos");
   }
   return raw;
 }

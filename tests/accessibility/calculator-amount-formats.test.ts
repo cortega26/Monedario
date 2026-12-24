@@ -291,3 +291,48 @@ test("operacion-renta: el estimador acepta miles", async ({ page }) => {
   expect(plain).not.toBe("");
   expect(await estimate("1.500.000")).toBe(plain);
 });
+
+for (const [slug, field, section] of [
+  ["dividendo-hipotecario", "#propertyValue", "#amort-section"],
+  ["interes-compuesto", "#capital-inicial", "#tabla-evolucion-section"],
+  ["sueldo-liquido", "#sueldo", "#afp-comparison"],
+  ["comisiones-afp", "#imponible", "#savings-summary"],
+] as const) {
+  test(`${slug}: un error oculta las secciones del cálculo anterior`, async ({
+    page,
+  }) => {
+    await calculate(page, CASES.find(c => c.slug === slug)!, thousands);
+    await expect(page.locator(section)).toBeVisible();
+    await page.locator(field).fill("x1");
+    await page.locator("#calcBtn").click();
+    await expect(page.locator(section)).toBeHidden();
+  });
+}
+
+test("prepago-credito: el conversor de tasa anual acepta coma", async ({
+  page,
+}) => {
+  await page.goto("/calculadoras/prepago-credito/");
+  await page.waitForLoadState("networkidle");
+  const helper = page.locator("#tasa-anual-helper");
+  await helper.pressSequentially("12,5");
+  await expect(page.locator("#tasa-credito")).toHaveValue("0.99");
+  await helper.fill("x");
+  await expect(page.locator("#tasa-credito")).toHaveValue("");
+});
+
+test("prepago-credito en UF: acepta cuatro decimales", async ({ page }) => {
+  const uf = CASES.find(c => c.name === "en UF")!;
+  const exact = { ...uf, amounts: { ...uf.amounts, "#cuota": 0 } };
+  const run = (text: string) =>
+    calculate(
+      page,
+      {
+        ...exact,
+        setup: uf.setup,
+        beforeSubmit: p => p.locator("#cuota").fill(text),
+      },
+      String
+    );
+  expect(await run("15,4407")).toBe(await run("15.4407"));
+});

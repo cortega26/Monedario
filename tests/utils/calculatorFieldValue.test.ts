@@ -37,3 +37,20 @@ describe("parseFieldValue (decimal)", () => {
     expect(parseFieldValue(raw, "decimal")).toBeUndefined();
   });
 });
+
+describe("parseFieldValue (uf)", () => {
+  it.each([
+    ["1.500", 1500],
+    ["1.500,25", 1500.25],
+    ["12,3456", 12.3456],
+    ["15.4407", 15.4407],
+    ["2850.125", 2850.125],
+    ["0.500", 0.5],
+  ])("lee %s como %d", (raw, expected) => {
+    expect(parseFieldValue(raw, "uf")).toBe(expected);
+  });
+
+  it.each(["1.50.000", "-5", "abc"])("rechaza %j", raw => {
+    expect(parseFieldValue(raw, "uf")).toBeUndefined();
+  });
+});

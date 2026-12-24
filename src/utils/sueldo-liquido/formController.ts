@@ -71,6 +71,9 @@ function getParams() {
 // ---------------------------------------------------------------------------
 
 function showError(message: string) {
+  // Sin resultado no quedan la comparación ni las acciones del cálculo anterior.
+  document.getElementById("afp-comparison")?.classList.add("hidden");
+  document.getElementById("result-actions")?.classList.add("hidden");
   const el = document.getElementById("calc-error");
   if (!el) return;
   el.textContent = message;
