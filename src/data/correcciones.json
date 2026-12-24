@@ -1,6 +1,29 @@
 {
   "corrections": [
     {
+      "id": "calculadora-honorarios-tope-y-cobertura",
+      "date": "2026-12-24",
+      "title": "Tope anual, período de cobertura y retención 2027 en la calculadora de boletas de honorarios",
+      "pages": [
+        {
+          "href": "/calculadoras/boleta-honorarios-liquido/",
+          "label": "Calculadora de boleta de honorarios"
+        }
+      ],
+      "wrong": [
+        "Mostraba la base anual de cobertura sin el máximo legal: con boletas de $8.000.000 al mes indicaba $76.800.000.",
+        "Junto a las boletas de 2026 mostraba el período de cobertura del 1 de julio de 2026 al 30 de junio de 2027, que corresponde a las boletas de 2025."
+      ],
+      "fixed": [
+        "Aplica el máximo de 12 topes imponibles mensuales. En el mismo caso muestra $45.012.780.",
+        "Las boletas de 2026 muestran cobertura del 1 de julio de 2027 al 30 de junio de 2028.",
+        "Permite elegir el año de las boletas y usa la retención de cada uno: 15,25 % en 2026, 16 % en 2027 y 17 % en 2028."
+      ],
+      "affected": "Quienes revisaron la base de cobertura con más de $56,2 millones brutos al año, o usaron el período de cobertura que mostraba la calculadora.",
+      "sources": "DL 3.500, art. 90 (https://www.bcn.cl/leychile/navegar?idNorma=7147); SII, aumento gradual de la retención (https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html); SII, Guía Práctica de Declaración de Renta 2026, págs. 59-60 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf). El tope de 2027 aún no se conoce; la calculadora usa el de 2026 como referencia y lo indica.",
+      "prevention": "Pruebas con el tope anual publicado por el SII para 2025, el período de cobertura por año y el cambio de retención a la medianoche del 1 de enero."
+    },
+    {
       "id": "calculadora-seguro-cesantia-giros-y-fondo",
       "date": "2026-12-24",
       "title": "Pagos hasta agotar el saldo, tope de 11 años y Fondo Solidario en la calculadora de cesantía",

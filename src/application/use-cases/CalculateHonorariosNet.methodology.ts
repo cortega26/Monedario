@@ -11,11 +11,11 @@ export const honorariosWorkedExample: {
   expected: { withholdingAmount: number; netFeeReceived: number };
   example: WorkedExample;
 } = {
-  input: { grossFee: 500_000, withholdingRatePercent: 15.25 },
+  input: { grossFee: 500_000, issueYear: 2026 },
   expected: { withholdingAmount: 76_250, netFeeReceived: 423_750 },
   example: {
     scenario:
-      "Emites una boleta de $500.000 con la retención vigente del 15,25%.",
+      "Emites una boleta de $500.000 en 2026, con retención del 15,25%.",
     steps: [
       {
         label: "Calcula la retención que adelanta el SII (15,25% del bruto).",

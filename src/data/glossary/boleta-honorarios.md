@@ -17,13 +17,13 @@ La **boleta de honorarios** es el documento que emite una persona natural en Chi
 
 ## La retención obligatoria
 
-Desde 2021 las boletas de honorarios son electrónicas obligatoriamente, y desde 2022 el receptor (quien paga el servicio) retiene un porcentaje del monto y lo entera al SII. En 2026 esa retención es del **15,25%** del monto bruto.
+Desde 2021 las boletas de honorarios son electrónicas obligatoriamente, y desde 2022 el receptor (quien paga el servicio) retiene un porcentaje del monto y lo entera al SII. En 2026 esa retención es del **15,25%** del monto bruto; sube a **16%** en 2027 y a **17%** en 2028.
 
 Ese porcentaje retenido no es todo para impuestos: una parte va a cotizaciones previsionales (AFP y salud) y el resto cubre el impuesto a la renta.
 
 ## Sueldo bruto vs. sueldo líquido en honorarios
 
-Si emites una boleta de $1.000.000:
+Si emites una boleta de $1.000.000 en 2026:
 
 - El cliente te paga $1.000.000 brutos.
 - Retiene $152.500 (15,25%) y lo paga al SII.
