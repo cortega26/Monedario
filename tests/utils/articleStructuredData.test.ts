@@ -43,6 +43,22 @@ describe("buildReview", () => {
     expect(review.reviewedBy).toEqual({ "@type": "Person", name: "Carlos Ortega" });
   });
 
+  it("enriquece reviewedBy con credenciales y URL verificable cuando se declaran", () => {
+    const review = buildReview({
+      reviewedAt: "2026-12-20",
+      reviewedBy: "Ana Pérez",
+      reviewerCredentials: "Contadora Auditora",
+      reviewerUrl: "https://www.linkedin.com/in/ana-perez-ejemplo/",
+    });
+    expect(review.reviewedBy).toEqual({
+      "@type": "Person",
+      name: "Ana Pérez",
+      jobTitle: "Contadora Auditora",
+      url: "https://www.linkedin.com/in/ana-perez-ejemplo/",
+      sameAs: ["https://www.linkedin.com/in/ana-perez-ejemplo/"],
+    });
+  });
+
   it("ignora fechas inválidas en vez de publicar algo falso", () => {
     expect(buildReview({ reviewedAt: "no-fecha" })).toEqual({});
   });

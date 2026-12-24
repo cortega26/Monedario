@@ -21,6 +21,13 @@ const familyJumpGuides = groupedFamilies.map(family => ({
   href: `#familia-${family.id}`,
 }));
 
+function normalizeSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 const tagStyles: Record<string, string> = {
   "Más usada": "border-accent/30 bg-accent/10 text-accent",
   Contingencia:
@@ -63,6 +70,39 @@ const tagStyles: Record<string, string> = {
         {groupedFamilies.length} grupos: ingresos, previsión, deuda y UF. Sin
         registro, sin datos personales.
       </p>
+
+      <div class="mt-5 max-w-xl">
+        <label
+          for="calc-index-filter"
+          class="mb-1.5 block text-xs font-semibold tracking-wide text-secondary uppercase"
+        >
+          Buscar calculadora
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="calc-index-filter"
+            type="search"
+            placeholder="Ej: finiquito, arriendo, boleta, CAE, UF, renta..."
+            autocomplete="off"
+            class="min-w-0 flex-1 rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+          />
+          <button
+            id="calc-index-filter-clear"
+            type="button"
+            class="hidden rounded-lg border border-border px-3 py-2 text-xs font-semibold text-secondary transition-colors hover:border-accent/60 hover:text-foreground"
+          >
+            Limpiar
+          </button>
+        </div>
+        <p
+          id="calc-index-filter-status"
+          class="mt-1.5 text-xs text-muted"
+          aria-live="polite"
+        >
+          Mostrando {CALCULATOR_PORTFOLIO.length} de{" "}
+          {CALCULATOR_PORTFOLIO.length} calculadoras
+        </p>
+      </div>
     </section>
 
     <section class="border-b border-border py-6">
@@ -91,10 +131,28 @@ const tagStyles: Record<string, string> = {
       </div>
     </section>
 
+    <div id="calc-index-empty" class="hidden py-10 text-center">
+      <p class="text-base font-semibold text-foreground">
+        No encontramos calculadoras para esa búsqueda.
+      </p>
+      <p class="mt-1 text-sm text-secondary">
+        Prueba con términos como sueldo, finiquito, arriendo, hipotecario, AFP o
+        UF.
+      </p>
+      <button
+        id="calc-index-empty-reset"
+        type="button"
+        class="mt-4 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+      >
+        Ver todas las calculadoras
+      </button>
+    </div>
+
     <div class="py-4">
       {groupedFamilies.map(family => (
         <section
           id={`familia-${family.id}`}
+          data-calc-family={family.id}
           class="scroll-mt-24 border-t border-border py-8 first:border-t-0 first:pt-0"
         >
           <div class="grid gap-5 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
@@ -110,7 +168,20 @@ const tagStyles: Record<string, string> = {
 
             <ul class="grid gap-4 sm:grid-cols-2">
               {family.calculators.map(calc => (
-                <li>
+                <li
+                  data-calc-item
+                  data-calc-search={normalizeSearchText(
+                    [
+                      calc.title,
+                      calc.slug,
+                      calc.description,
+                      calc.tag,
+                      calc.primaryJtbd,
+                      calc.whenToUse,
+                      family.title,
+                    ].join(" ")
+                  )}
+                >
                   <CalculatorCard
                     calc={calc}
                     familyId={family.id}
@@ -130,3 +201,75 @@ const tagStyles: Record<string, string> = {
   </main>
   <Footer />
 </Layout>
+
+<script>
+  function initCalculatorIndexFilter(): void {
+    const input = document.getElementById(
+      "calc-index-filter"
+    ) as HTMLInputElement | null;
+    const clearBtn = document.getElementById("calc-index-filter-clear");
+    const status = document.getElementById("calc-index-filter-status");
+    const empty = document.getElementById("calc-index-empty");
+    const emptyReset = document.getElementById("calc-index-empty-reset");
+    if (!input || input.dataset.hydrated === "true") return;
+    input.dataset.hydrated = "true";
+
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-calc-item]")
+    );
+    const families = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-calc-family]")
+    );
+    const total = items.length;
+
+    const normalize = (value: string): string =>
+      value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+
+    const applyFilter = (): void => {
+      const tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const haystack = item.dataset.calcSearch ?? "";
+        const matches = tokens.every(token => haystack.includes(token));
+        item.classList.toggle("hidden", !matches);
+        if (matches) visibleCount += 1;
+      }
+
+      for (const family of families) {
+        const hasVisible = Boolean(
+          family.querySelector("[data-calc-item]:not(.hidden)")
+        );
+        family.classList.toggle("hidden", !hasVisible);
+      }
+
+      clearBtn?.classList.toggle("hidden", tokens.length === 0);
+      empty?.classList.toggle("hidden", visibleCount > 0);
+      if (status) {
+        status.textContent =
+          tokens.length === 0
+            ? `Mostrando ${total} de ${total} calculadoras`
+            : visibleCount === 1
+              ? `1 calculadora coincide de ${total}`
+              : `${visibleCount} calculadoras coinciden de ${total}`;
+      }
+    };
+
+    const reset = (): void => {
+      input.value = "";
+      applyFilter();
+      input.focus();
+    };
+
+    input.addEventListener("input", applyFilter);
+    clearBtn?.addEventListener("click", reset);
+    emptyReset?.addEventListener("click", reset);
+  }
+
+  initCalculatorIndexFilter();
+  document.addEventListener("astro:page-load", initCalculatorIndexFilter);
+</script>

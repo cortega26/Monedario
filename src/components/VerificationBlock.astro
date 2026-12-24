@@ -13,6 +13,11 @@ interface Props {
   validAsOf?: Date | null;
   /** Última modificación sustantiva del contenido. */
   updatedDate?: Date | null;
+  /** Revisión humana externa (solo si fue efectivamente realizada y registrada). */
+  reviewedBy?: string;
+  reviewerCredentials?: string;
+  reviewerUrl?: string;
+  reviewedAt?: string;
   sources?: Source[];
   /** Ruta canónica de la página, para prellenar el reporte de error. */
   pagePath: string;
@@ -23,6 +28,10 @@ const {
   author,
   validAsOf,
   updatedDate,
+  reviewedBy,
+  reviewerCredentials,
+  reviewerUrl,
+  reviewedAt,
   sources = [],
   pagePath,
   methodologyHref = "/metodologia/",
@@ -33,7 +42,13 @@ const methodologyPath = methodologyHref.endsWith("/")
   ? methodologyHref
   : `${methodologyHref}/`;
 const methodology = getPath(methodologyPath);
+const correctionsHref = getPath("/correcciones/");
 const reportHref = `${authorHref}?url=${encodeURIComponent(pagePath)}#reportar-error`;
+
+const reviewedDate = reviewedAt ? new Date(reviewedAt) : null;
+const validReviewedDate =
+  reviewedDate && !Number.isNaN(reviewedDate.getTime()) ? reviewedDate : null;
+const hasExternalReview = Boolean(reviewedBy && validReviewedDate);
 
 const verificationDate = validAsOf ?? updatedDate ?? null;
 const verificationLabel = validAsOf
@@ -74,6 +89,30 @@ const verificationLabel = validAsOf
         </dd>
       </div>
     )}
+    {hasExternalReview && reviewedBy && validReviewedDate && (
+      <div class="flex flex-wrap gap-x-2 sm:col-span-2">
+        <dt class="font-medium text-foreground">Revisión técnica</dt>
+        <dd class="text-secondary">
+          {reviewerUrl ? (
+            <a
+              href={reviewerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline underline-offset-4 hover:opacity-80"
+            >
+              {reviewedBy}
+            </a>
+          ) : (
+            <span>{reviewedBy}</span>
+          )}
+          {reviewerCredentials && <span> ({reviewerCredentials})</span>}
+          {" · "}
+          <time datetime={validReviewedDate.toISOString().slice(0, 10)}>
+            {formatMetadataDate(validReviewedDate, "long")}
+          </time>
+        </dd>
+      </div>
+    )}
     {sources.length > 0 && (
       <div class="flex flex-wrap gap-x-2 sm:col-span-2">
         <dt class="font-medium text-foreground">Fuentes oficiales</dt>
@@ -102,6 +141,13 @@ const verificationLabel = validAsOf
       class="font-medium text-accent underline underline-offset-4 hover:opacity-80"
     >
       Metodología y proceso editorial
+    </a>
+    {" · "}
+    <a
+      href={correctionsHref}
+      class="font-medium text-accent underline underline-offset-4 hover:opacity-80"
+    >
+      Historial de correcciones
     </a>
     {" · "}
     <a

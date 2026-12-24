@@ -43,6 +43,8 @@ export interface ReviewPolicyLike {
   computedAt?: string;
   reviewedAt?: string;
   reviewedBy?: string;
+  reviewerCredentials?: string;
+  reviewerUrl?: string;
 }
 
 /**
@@ -61,11 +63,25 @@ export function buildReview(
   const reviewedAt = new Date(reviewPolicy.reviewedAt);
   if (Number.isNaN(reviewedAt.getTime())) return {};
 
+  const reviewer = reviewPolicy.reviewedBy
+    ? {
+        "@type": "Person",
+        name: reviewPolicy.reviewedBy,
+        ...(reviewPolicy.reviewerCredentials
+          ? { jobTitle: reviewPolicy.reviewerCredentials }
+          : {}),
+        ...(reviewPolicy.reviewerUrl
+          ? {
+              url: reviewPolicy.reviewerUrl,
+              sameAs: [reviewPolicy.reviewerUrl],
+            }
+          : {}),
+      }
+    : undefined;
+
   return {
     lastReviewed: reviewedAt.toISOString(),
-    ...(reviewPolicy.reviewedBy
-      ? { reviewedBy: { "@type": "Person", name: reviewPolicy.reviewedBy } }
-      : {}),
+    ...(reviewer ? { reviewedBy: reviewer } : {}),
   };
 }
 

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import MethodologyBlock from "@/components/MethodologyBlock.astro";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
+import CalculatorReminder from "@/components/calculator/CalculatorReminder.astro";
 import NextBestStep from "@/components/NextBestStep.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import CalculatorTrustBadge from "@/components/CalculatorTrustBadge.astro";
@@ -90,8 +91,8 @@ const calculatorNextStepItems = [
 ---
 
 <Layout
-  title="Comisiones AFP 2026: compara cuál es la más barata | Monedario"
-  description="Compara las comisiones vigentes de las 7 AFP en 2026 y descubre cuál es la más barata. Ingresa tu sueldo y mira cuánto te descuenta cada AFP al mes en comisión."
+  title="Comisiones AFP 2026 Chile: cuál descuenta menos | Monedario"
+  description={`Compara las comisiones vigentes de las 7 AFP en 2026: ${cheapest.name} cobra ${fmtPct(cheapest.commission)} y ${mostExpensive.name} ${fmtPct(mostExpensive.commission)}. Ingresa tu sueldo y calcula cuánto ahorras al mes.`}
 >
   <CalculatorJsonLd
     name="Calculadora de Comisión AFP Chile 2026"
@@ -111,10 +112,17 @@ const calculatorNextStepItems = [
     data-profile-prefill-host="#calculator-form-card"
   >
     <CalculatorHero
-      title="Comparador de Comisiones AFP"
+      title="Comisiones AFP 2026: compara cuál descuenta menos"
       description="Ingresa tu sueldo imponible y compara cuánto te descuenta cada AFP solo en comisión. El 10% siempre va a tu fondo personal — lo que cambia según la AFP es la comisión adicional."
-      descriptionClass="max-w-xl text-secondary"
-    />
+      descriptionClass="max-w-2xl text-secondary"
+    >
+      <p class="mt-3 max-w-2xl text-sm font-medium text-foreground">
+        En 2026, la AFP que menos descuenta es {cheapest.name} (comisión{" "}
+        {fmtPct(cheapest.commission)}; total {fmtPct(cheapest.total)}) y la más
+        alta es {mostExpensive.name} ({fmtPct(mostExpensive.commission)}; total{" "}
+        {fmtPct(mostExpensive.total)}).
+      </p>
+    </CalculatorHero>
 
     <!-- CALCULADORA -->
     <section class="py-8">
@@ -303,6 +311,17 @@ const calculatorNextStepItems = [
       context="Conoce el proceso, los plazos y cuándo conviene cambiar según tu situación."
     />
     <ShareCalculatorResult />
+    <CalculatorReminder
+      calculatorSlug="comisiones-afp"
+      heading="Agenda una revisión de comisiones AFP"
+      description="Las comisiones y licitaciones de cartera cambian periódicamente. Descarga un recordatorio local en 6 meses para confirmar que sigues pagando lo menos posible."
+      eventTitle="Revisar comisiones AFP vigentes en Chile (Monedario)"
+      eventDescription="Compara si cambió la AFP más barata y evalúa cuánto podrías ahorrar en comisión mensual."
+      filename="monedario-revision-afp.ics"
+      scheduleMode="months"
+      monthsAhead={6}
+      alertQuestion="¿Te serviría recibir un aviso cuando alguna AFP cambie su comisión?"
+    />
     <MethodologyBlock
       example={afpWorkedExample.example}
       notes="Las comisiones muestran la tasa total de descuento del trabajador: 10% va íntegro al fondo personal y el resto es la comisión de la AFP. Ambos se calculan sobre el sueldo imponible hasta el tope mensual (DL 3.500, arts. 16 y 17). Los datos se actualizan con las tasas publicadas por la Superintendencia de Pensiones, que las revisa periódicamente."

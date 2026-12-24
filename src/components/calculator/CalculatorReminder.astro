@@ -1,0 +1,189 @@
+---
+import { SITE } from "@/config";
+
+interface Props {
+  calculatorSlug: string;
+  heading: string;
+  description: string;
+  eventTitle: string;
+  eventDescription: string;
+  filename: string;
+  /** Modo "annual": fecha fija anual (month/day). Modo "months": N meses adelante. */
+  scheduleMode: "annual" | "months";
+  month?: number;
+  day?: number;
+  monthsAhead?: number;
+  fixedDay?: number;
+  alertQuestion: string;
+}
+
+const {
+  calculatorSlug,
+  heading,
+  description,
+  eventTitle,
+  eventDescription,
+  filename,
+  scheduleMode,
+  month,
+  day,
+  monthsAhead,
+  fixedDay,
+  alertQuestion,
+} = Astro.props;
+
+const canonicalUrl = `${SITE.website.replace(/\/$/, "")}/calculadoras/${calculatorSlug}/`;
+---
+
+<section
+  id="calculator-reminder-block"
+  class="mt-6 hidden rounded-xl border border-border bg-surface-muted/20 p-5"
+  aria-labelledby="calculator-reminder-heading"
+  data-print-exclude
+  data-reminder-root
+  data-calculator-slug={calculatorSlug}
+  data-event-title={eventTitle}
+  data-event-description={eventDescription}
+  data-event-url={canonicalUrl}
+  data-filename={filename}
+  data-schedule-mode={scheduleMode}
+  data-month={month !== undefined ? String(month) : undefined}
+  data-day={day !== undefined ? String(day) : undefined}
+  data-months-ahead={
+    monthsAhead !== undefined ? String(monthsAhead) : undefined
+  }
+  data-fixed-day={fixedDay !== undefined ? String(fixedDay) : undefined}
+>
+  <h2 id="calculator-reminder-heading" class="text-base font-semibold">
+    {heading}
+  </h2>
+  <p class="mt-1 max-w-2xl text-sm text-secondary">{description}</p>
+
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <button
+      type="button"
+      data-reminder-download
+      class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+      data-analytics-cta="calculator-reminder-ics"
+      data-analytics-label={calculatorSlug}
+      data-analytics-location="calculator_reminder"
+    >
+      Agregar recordatorio al calendario (.ics)
+    </button>
+    <span
+      data-reminder-feedback
+      class="hidden text-xs font-medium text-accent"
+      role="status"
+      aria-live="polite"
+    ></span>
+  </div>
+
+  <div class="mt-4 border-t border-border pt-4" data-alert-interest>
+    <p class="mb-2 text-xs font-medium text-foreground">{alertQuestion}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        data-alert-interest-submit
+        class="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+      >
+        Me serviría recibir un aviso
+      </button>
+      <p class="text-xs text-muted" aria-live="polite" data-alert-status>
+        Solo mide interés agregado; no solicita tu correo ni datos personales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { trackAnalyticsEvent } from "@/utils/analytics";
+  import {
+    buildIcsContent,
+    downloadIcsFile,
+    resolveMonthsAheadDate,
+    resolveNextAnnualDate,
+  } from "@/utils/calendarReminder";
+
+  function initCalculatorReminder(): void {
+    const root = document.querySelector<HTMLElement>("[data-reminder-root]");
+    if (!root || root.dataset.hydrated === "true") return;
+    root.dataset.hydrated = "true";
+
+    const slug = root.dataset.calculatorSlug ?? "unknown";
+    const baseAnalytics = {
+      calculator_id: slug,
+      page_type: "calculator",
+      interaction_variant: "reminder_v1",
+    } as const;
+
+    let alertShownTracked = false;
+    const reveal = (): void => {
+      root.classList.remove("hidden");
+      if (!alertShownTracked) {
+        alertShownTracked = true;
+        trackAnalyticsEvent("alert_interest_shown", baseAnalytics);
+      }
+    };
+
+    document.addEventListener("calculator:result", reveal);
+    document.addEventListener("monedario:result-ready", reveal);
+
+    const downloadBtn = root.querySelector<HTMLButtonElement>(
+      "[data-reminder-download]"
+    );
+    const feedback = root.querySelector<HTMLElement>(
+      "[data-reminder-feedback]"
+    );
+
+    downloadBtn?.addEventListener("click", () => {
+      const mode = root.dataset.scheduleMode;
+      const date =
+        mode === "annual"
+          ? resolveNextAnnualDate(
+              Number(root.dataset.month ?? "4"),
+              Number(root.dataset.day ?? "1")
+            )
+          : resolveMonthsAheadDate(
+              Number(root.dataset.monthsAhead ?? "12"),
+              root.dataset.fixedDay ? Number(root.dataset.fixedDay) : undefined
+            );
+
+      const content = buildIcsContent({
+        uid: `${slug}-${date.year}${String(date.month).padStart(2, "0")}${String(date.day).padStart(2, "0")}`,
+        title: root.dataset.eventTitle ?? "Recordatorio Monedario",
+        description: root.dataset.eventDescription ?? "",
+        url: root.dataset.eventUrl ?? window.location.href,
+        date,
+      });
+
+      const ok = downloadIcsFile(
+        root.dataset.filename ?? `monedario-${slug}.ics`,
+        content
+      );
+      if (feedback) {
+        feedback.textContent = ok
+          ? `Recordatorio descargado (${String(date.day).padStart(2, "0")}/${String(date.month).padStart(2, "0")}/${date.year}).`
+          : "No se pudo generar el archivo de calendario.";
+        feedback.classList.remove("hidden");
+      }
+    });
+
+    const alertBtn = root.querySelector<HTMLButtonElement>(
+      "[data-alert-interest-submit]"
+    );
+    const alertStatus = root.querySelector<HTMLElement>("[data-alert-status]");
+    alertBtn?.addEventListener("click", () => {
+      if (alertBtn.disabled) return;
+      alertBtn.disabled = true;
+      alertBtn.textContent = "Interés registrado";
+      if (alertStatus) {
+        alertStatus.textContent =
+          "Gracias. Esto no activa avisos ni solicita tu correo.";
+      }
+      trackAnalyticsEvent("alert_interest_submit", baseAnalytics);
+    });
+  }
+
+  initCalculatorReminder();
+  document.addEventListener("astro:page-load", initCalculatorReminder);
+</script>

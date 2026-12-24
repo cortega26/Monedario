@@ -418,6 +418,10 @@ const heroImageAlt = post.data.heroImageAlt ?? "";
       author={author}
       validAsOf={articleLead?.validAsOf}
       updatedDate={modDatetime}
+      reviewedBy={post.data.reviewPolicy?.reviewedBy}
+      reviewerCredentials={post.data.reviewPolicy?.reviewerCredentials}
+      reviewerUrl={post.data.reviewPolicy?.reviewerUrl}
+      reviewedAt={post.data.reviewPolicy?.reviewedAt}
       sources={articleLead?.officialSources ?? []}
       pagePath={getCanonicalPathFromSlug(article.slug)}
     />

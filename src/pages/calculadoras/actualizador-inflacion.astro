@@ -17,6 +17,7 @@ import { evaluateIpcSeriesFreshness } from "@/utils/economicFreshness";
 import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import ipcHistoricoRaw from "@/data/economic-history/ipc-historico.json";
 
 const ipcPath = getPath("/posts/que-es-el-ipc-chile-como-se-calcula/");
@@ -65,6 +66,24 @@ const firstYear = Number(ipcFirstKey.split("-")[0]);
 
 const years: number[] = [];
 for (let y = firstYear; y <= lastYear; y++) years.push(y);
+
+const inflationPresets = [
+  {
+    label: "$100.000 de 2015",
+    hint: "ene 2015",
+    values: { "monto-input": 100_000, "from-year": 2015, "from-month": 1 },
+  },
+  {
+    label: "$500.000 de 2020",
+    hint: "ene 2020",
+    values: { "monto-input": 500_000, "from-year": 2020, "from-month": 1 },
+  },
+  {
+    label: "$1.000.000 de 2022",
+    hint: "ene 2022",
+    values: { "monto-input": 1_000_000, "from-year": 2022, "from-month": 1 },
+  },
+];
 
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "actualizador-inflacion"
@@ -137,6 +156,8 @@ const calculatorNextStepItems = [
         id="calculator-form-card"
         class="rounded-xl border border-border p-6"
       >
+        <CalculatorPresets presets={inflationPresets} />
+
         <CalculatorField
           id="monto-input"
           format="pesos"
@@ -183,6 +204,12 @@ const calculatorNextStepItems = [
           </div>
         </div>
 
+        <div class="mb-2 flex items-center justify-between gap-3 text-xs">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
+            Actualizamos a medida que escribes
+          </span>
+        </div>
         <button
           id="calcular-btn"
           class="w-full rounded-lg bg-accent px-4 py-2.5 font-semibold text-white transition-opacity hover:opacity-90 focus:ring-2 focus:ring-accent focus:outline-none"
@@ -190,17 +217,26 @@ const calculatorNextStepItems = [
           Actualizar por inflación
         </button>
 
-        <!-- RESULTADO -->
+        <!-- RESULTADO (altura mínima reservada para evitar CLS al calcular) -->
         <div
           id="resultado"
-          class="mt-5 hidden rounded-lg bg-foreground/5 p-4"
+          class="mt-5 min-h-[116px] rounded-lg border border-border bg-foreground/5 p-4"
           aria-live="polite"
         >
-          <p id="resultado-valor" class="text-2xl font-bold"></p>
-          <p id="resultado-pct" class="mt-1 text-sm text-muted"></p>
+          <p id="resultado-valor" class="text-2xl font-bold tabular-nums">
+            —
+          </p>
+          <p id="resultado-pct" class="mt-1 text-sm text-muted">
+            Ingresa un monto y una fecha de origen para ver su equivalente
+            actualizado al {lastDateLabel}.
+          </p>
           <p id="resultado-detalle" class="mt-1 text-xs text-secondary"></p>
         </div>
-        <p id="resultado-error" class="mt-3 hidden text-sm text-danger"></p>
+        <p
+          id="resultado-error"
+          class="mt-3 hidden text-sm text-danger"
+          role="alert"
+        ></p>
 
         {ipcFreshness.status === "fresh" && (
           <p class="mt-4 text-xs text-muted">
@@ -332,6 +368,12 @@ const calculatorNextStepItems = [
   import { calculateInflationAdjustment } from "@/application/use-cases/CalculateInflationAdjustment";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
+  import {
+    bindCalculatorPresets,
+    bindLiveRecalc,
+    createCompletionGuard,
+    type CalculateOptions,
+  } from "@/utils/calculatorLive";
 
   const serieDataEl = document.getElementById("ipc-serie-data");
   const serieData = serieDataEl
@@ -359,22 +401,27 @@ const calculatorNextStepItems = [
   const resultadoError = document.getElementById("resultado-error")!;
 
   const fmt = formatCLP;
-  let hasTrackedCompletion = false;
+  const shouldTrackCompletion = createCompletionGuard();
 
-  function calcular(): void {
-    resultadoError.classList.add("hidden");
-    resultado.classList.add("hidden");
+  function calcular(
+    options: CalculateOptions = { silent: false, trigger: "manual" }
+  ): void {
+    if (!options.silent) resultadoError.classList.add("hidden");
     const invalid = invalidFieldMessage();
     if (invalid) {
-      resultadoError.textContent = invalid;
-      resultadoError.classList.remove("hidden");
+      if (!options.silent) {
+        resultadoError.textContent = invalid;
+        resultadoError.classList.remove("hidden");
+      }
       return;
     }
 
     if (!serieData) {
-      resultadoError.textContent =
-        "No se pudieron cargar los datos históricos del IPC.";
-      resultadoError.classList.remove("hidden");
+      if (!options.silent) {
+        resultadoError.textContent =
+          "No se pudieron cargar los datos históricos del IPC.";
+        resultadoError.classList.remove("hidden");
+      }
       return;
     }
 
@@ -383,8 +430,10 @@ const calculatorNextStepItems = [
     const fromMonth = parseInt(fromMonthSelect.value, 10);
 
     if (!Number.isFinite(monto) || monto <= 0) {
-      resultadoError.textContent = "Ingresa un monto válido mayor que cero.";
-      resultadoError.classList.remove("hidden");
+      if (!options.silent) {
+        resultadoError.textContent = "Ingresa un monto válido mayor que cero.";
+        resultadoError.classList.remove("hidden");
+      }
       return;
     }
 
@@ -396,18 +445,22 @@ const calculatorNextStepItems = [
     });
 
     if (!result.ok) {
-      const msgs: Record<string, string> = {
-        before_range: `El dataset comienza en ${serieData.first}. Selecciona un período más reciente.`,
-        latest_month: `El mes elegido es el último con IPC publicado (${serieData.lastLabel}). Elige uno anterior.`,
-        after_range: `Ese mes aún no tiene IPC publicado. El último disponible es ${serieData.lastLabel}: elige un mes anterior.`,
-        invalid_input: "Verifica que el monto y las fechas sean válidos.",
-        no_data: "No hay datos disponibles para ese período.",
-      };
-      resultadoError.textContent = msgs[result.reason] ?? "Error al calcular.";
-      resultadoError.classList.remove("hidden");
+      if (!options.silent) {
+        const msgs: Record<string, string> = {
+          before_range: `El dataset comienza en ${serieData.first}. Selecciona un período más reciente.`,
+          latest_month: `El mes elegido es el último con IPC publicado (${serieData.lastLabel}). Elige uno anterior.`,
+          after_range: `Ese mes aún no tiene IPC publicado. El último disponible es ${serieData.lastLabel}: elige un mes anterior.`,
+          invalid_input: "Verifica que el monto y las fechas sean válidos.",
+          no_data: "No hay datos disponibles para ese período.",
+        };
+        resultadoError.textContent =
+          msgs[result.reason] ?? "Error al calcular.";
+        resultadoError.classList.remove("hidden");
+      }
       return;
     }
 
+    resultadoError.classList.add("hidden");
     const pctSign = result.pctAcumulado >= 0 ? "+" : "";
     resultadoValor.textContent = `${fmt(result.montoActualizado)}`;
     resultadoPct.textContent = `Inflación acumulada: ${pctSign}${result.pctAcumulado.toFixed(1)}% (factor ${result.factorAcumulado.toFixed(4)})`;
@@ -422,8 +475,7 @@ const calculatorNextStepItems = [
         },
       })
     );
-    if (!hasTrackedCompletion) {
-      hasTrackedCompletion = true;
+    if (shouldTrackCompletion(options.trigger)) {
       trackAnalyticsEvent("calculator_complete", {
         calculator_slug: "actualizador-inflacion",
         calculator_name: "Actualizador por Inflación IPC",
@@ -432,8 +484,21 @@ const calculatorNextStepItems = [
     }
   }
 
-  calcularBtn.addEventListener("click", calcular);
-  montoInput.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key === "Enter") calcular();
+  calcularBtn.addEventListener("click", () => {
+    calcular({ silent: false, trigger: "manual" });
   });
+  montoInput.addEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key === "Enter") calcular({ silent: false, trigger: "manual" });
+  });
+
+  const formCard = document.getElementById("calculator-form-card");
+  if (formCard) {
+    bindLiveRecalc(formCard, calcular);
+    const presetRoot = document.getElementById("calculator-presets");
+    if (presetRoot) {
+      bindCalculatorPresets(presetRoot, formCard, () => {
+        calcular({ silent: false, trigger: "preset" });
+      });
+    }
+  }
 </script>

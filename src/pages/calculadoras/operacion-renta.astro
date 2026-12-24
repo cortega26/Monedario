@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import MethodologyBlock from "@/components/MethodologyBlock.astro";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
+import CalculatorReminder from "@/components/calculator/CalculatorReminder.astro";
 import CalculatorResultNextActions from "@/components/CalculatorResultNextActions.astro";
 import NextBestStep from "@/components/NextBestStep.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -20,6 +21,7 @@ import { formatCLP } from "@/utils/formatCLP";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
@@ -48,6 +50,47 @@ const exampleResult = simulateOperacionRenta({
   interesesHipotecarios: 1_560_000,
   taxYear: taxYearParameters,
 });
+const operacionRentaPresets = [
+  {
+    label: "Solo honorarios $12M",
+    hint: "con PPM 14,5%",
+    values: {
+      "renta-neta-sueldos": "",
+      "honorarios-brutos": 12_000_000,
+      arriendos: "",
+      "impuesto-unico": "",
+      "ppm-honorarios": 1_740_000,
+      "apv-regimen-b": "",
+      "intereses-hipotecarios": "",
+    },
+  },
+  {
+    label: "Sueldo + boletas",
+    hint: "$18M + $4M",
+    values: {
+      "renta-neta-sueldos": 18_000_000,
+      "honorarios-brutos": 4_000_000,
+      arriendos: "",
+      "impuesto-unico": 650_000,
+      "ppm-honorarios": 580_000,
+      "apv-regimen-b": "",
+      "intereses-hipotecarios": "",
+    },
+  },
+  {
+    label: "Sueldo + APV Rég. B",
+    hint: "$24M + $1,8M",
+    values: {
+      "renta-neta-sueldos": 24_000_000,
+      "honorarios-brutos": "",
+      arriendos: "",
+      "impuesto-unico": 1_200_000,
+      "ppm-honorarios": "",
+      "apv-regimen-b": 1_800_000,
+      "intereses-hipotecarios": "",
+    },
+  },
+];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "operacion-renta"
 );
@@ -128,6 +171,13 @@ const operacionRentaFaqs = [
     <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
       <!-- FORMULARIO -->
       <div id="calculator-form-card" class="space-y-6">
+        <div class="rounded-xl border border-border p-6">
+          <CalculatorPresets
+            presets={operacionRentaPresets}
+            title="Prueba con un perfil típico"
+          />
+        </div>
+
         <!-- Ingresos -->
         <div class="rounded-xl border border-border p-6">
           <h2 class="mb-5 text-lg font-semibold">Ingresos del año</h2>
@@ -144,6 +194,7 @@ const operacionRentaFaqs = [
           <details
             id="sueldos-estimacion"
             data-result-ignore
+            data-live-ignore
             class="mb-4 rounded-lg border border-border bg-surface-muted/30 p-3"
           >
             <summary class="cursor-pointer text-sm font-medium text-accent">
@@ -360,6 +411,12 @@ const operacionRentaFaqs = [
           />
         </div>
 
+        <div class="flex items-center justify-between gap-3 text-xs">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
+            Actualizamos a medida que escribes
+          </span>
+        </div>
         <button
           id="calcBtn"
           class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
@@ -555,6 +612,18 @@ const operacionRentaFaqs = [
       context="Errores comunes, plazos y cómo leer la propuesta del SII paso a paso."
     />
     <ShareCalculatorResult />
+    <CalculatorReminder
+      calculatorSlug="operacion-renta"
+      heading="Agenda tu próxima Operación Renta"
+      description="Descarga un recordatorio local para revisar tu propuesta del F22 en abril sin perder la primera ventana de devolución."
+      eventTitle="Operación Renta Chile — Revisar propuesta F22 (Monedario)"
+      eventDescription="Compara tu propuesta del SII con tu simulación y revisa deducciones vigentes (APV Régimen B, intereses hipotecarios)."
+      filename="monedario-operacion-renta.ics"
+      scheduleMode="annual"
+      month={4}
+      day={1}
+      alertQuestion="¿Te serviría recibir un aviso cuando abra Operación Renta o cambien los tramos del IGC?"
+    />
     <CalculatorResultNextActions
       calculatorSlug="operacion-renta"
       actions={[
@@ -631,6 +700,13 @@ const operacionRentaFaqs = [
     markResultState,
     renderInvalidResultState,
   } from "@/utils/calculatorResultState";
+  import {
+    bindCalculatorPresets,
+    bindLiveRecalc,
+    createCompletionGuard,
+    type CalculateOptions,
+  } from "@/utils/calculatorLive";
+  import { buildComparisonBars } from "@/utils/calculatorCharts";
 
   declare global {
     interface Window {
@@ -760,11 +836,15 @@ const operacionRentaFaqs = [
     return Number(select.selectedOptions[0]?.dataset.commission);
   }
 
-  document.getElementById("calcBtn")?.addEventListener("click", () => {
-    clearFormError();
+  const shouldTrackCompletion = createCompletionGuard();
+
+  function runOperacionRentaCalculation(
+    options: CalculateOptions = { silent: false, trigger: "manual" }
+  ): void {
+    if (!options.silent) clearFormError();
     const invalid = invalidFieldMessage(["est-sueldo-bruto"]);
     if (invalid) {
-      showFormError(invalid);
+      if (!options.silent) showFormError(invalid);
       return;
     }
 
@@ -773,9 +853,11 @@ const operacionRentaFaqs = [
     const arriendos = val("arriendos");
 
     if (sueldosRentaNeta + honorariosBrutos + arriendos <= 0) {
-      showFormError(
-        "Ingresa al menos una fuente de ingreso: sueldos, honorarios o arriendos."
-      );
+      if (!options.silent) {
+        showFormError(
+          "Ingresa al menos una fuente de ingreso: sueldos, honorarios o arriendos."
+        );
+      }
       return;
     }
 
@@ -795,13 +877,17 @@ const operacionRentaFaqs = [
         taxYear: taxYearParameters,
       });
     } catch (error) {
-      showFormError(
-        error instanceof Error
-          ? error.message
-          : "No se pudo calcular la Operación Renta."
-      );
+      if (!options.silent) {
+        showFormError(
+          error instanceof Error
+            ? error.message
+            : "No se pudo calcular la Operación Renta."
+        );
+      }
       return;
     }
+
+    clearFormError();
 
     const buildRow = (
       label: string,
@@ -892,6 +978,25 @@ const operacionRentaFaqs = [
       fmt
     );
     if (delta) banner.append(delta);
+
+    const totalRetenciones =
+      resultado.impuestoUnicoRetenido + resultado.ppmHonorarios;
+    const balanceChart = buildComparisonBars(
+      "Impuesto calculado vs. retenciones ya pagadas",
+      [
+        {
+          label: "Impuesto Global Complementario",
+          value: resultado.igcCalculado,
+          tone: "danger",
+        },
+        {
+          label: "Retenciones y PPM pagados",
+          value: totalRetenciones,
+          tone: "success",
+        },
+      ],
+      fmt
+    );
 
     // Tarjeta ingresos
     const ingresosRows: Array<{
@@ -1055,6 +1160,7 @@ const operacionRentaFaqs = [
     const contenido = document.getElementById("resultado-contenido")!;
     contenido.replaceChildren(
       banner,
+      balanceChart,
       ingresosCard,
       ...(deduccionesCard ? [deduccionesCard] : []),
       ...(cotizacionesCard ? [cotizacionesCard] : []),
@@ -1071,10 +1177,28 @@ const operacionRentaFaqs = [
       })
     );
     window.showCalculatorNextActions?.();
-    trackAnalyticsEvent("calculator_complete", {
-      calculator_slug: "operacion-renta",
-      calculator_name: "Simulador Operación Renta",
-      outcome: "success",
-    });
+    if (shouldTrackCompletion(options.trigger)) {
+      trackAnalyticsEvent("calculator_complete", {
+        calculator_slug: "operacion-renta",
+        calculator_name: "Simulador Operación Renta",
+        outcome: "success",
+      });
+    }
+  }
+
+  document.getElementById("calcBtn")?.addEventListener("click", () => {
+    runOperacionRentaCalculation({ silent: false, trigger: "manual" });
   });
+
+  const liveFormCard = document.getElementById("calculator-form-card");
+  if (liveFormCard) {
+    bindLiveRecalc(liveFormCard, runOperacionRentaCalculation);
+    const presetRoot = document.getElementById("calculator-presets");
+    if (presetRoot) {
+      bindCalculatorPresets(presetRoot, liveFormCard, () => {
+        sueldosBaseMode = "declarada";
+        runOperacionRentaCalculation({ silent: false, trigger: "preset" });
+      });
+    }
+  }
 </script>
