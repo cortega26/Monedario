@@ -13,6 +13,7 @@ test("apv: sobre 600 UF reparte dentro del límite y avisa del excedente", async
 
   const result = page.locator("#resultado-contenido");
   await expect(result).toContainText("Podría convenirte dividir el aporte");
+  await expect(result).toContainText("No destines ese excedente");
   await expect(result).toContainText("Estrategia mixta");
   await expect(result).toContainText("Lo que excede ese límite no recibe");
   const overflow = await page.evaluate(

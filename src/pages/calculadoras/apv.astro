@@ -71,7 +71,7 @@ const apvFaqs = [
   {
     question: "¿Qué pasa con mi APV si me cambio de AFP o de institución?",
     answer:
-      "Si el APV está en tu AFP, se traspasa junto con tu cuenta individual al cambiar de AFP. Si está en otra institución (banco, fondo mutuo o seguro), el cambio de AFP no lo afecta.",
+      "Si el APV está en tu AFP, al cambiar de AFP puedes optar por traspasarlo junto con tu cuenta obligatoria, marcando esa opción en la orden de traspaso. Si está en otra institución (banco, fondo mutuo o seguro), el cambio de AFP no lo afecta.",
   },
 ];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -539,7 +539,7 @@ const calculatorNextStepItems = [
     />
     <MethodologyBlock
       example={apvWorkedExample.example}
-      notes="Los beneficios tributarios del APV se calculan según la legislación vigente (Ley 20.255 y normativas SII). Régimen A: el Estado bonifica el 15% de los aportes (con tope de 6 UTM anuales). Régimen B: el aporte se deduce de la base imponible del impuesto global complementario. Los límites de aporte se expresan en UF (600 UF anuales para Régimen B) según valores al momento del cálculo."
+      notes="Los beneficios tributarios del APV se calculan según la legislación vigente (Ley 20.255 y normativas SII). Régimen A: el Estado bonifica el 15% de los aportes (con tope de 6 UTM anuales). Régimen B: el aporte se deduce de la base imponible del impuesto global complementario. Los límites de aporte se expresan en UF (600 UF anuales en conjunto para A y B) según valores al momento del cálculo."
       sources={[
         {
           name: "BCN — Ley sobre Impuesto a la Renta (art. 42 bis APV)",
@@ -547,9 +547,9 @@ const calculatorNextStepItems = [
           date: "2026-01",
         },
         {
-          name: "Superintendencia de Pensiones — Límites APV",
-          url: "https://www.spensiones.cl/portal/institucional/594/w3-article-3557.html",
-          date: "2026-01",
+          name: "SII — Instrucciones F22 AT2026, línea 23 (límites APV)",
+          url: "https://www.sii.cl/servicios_online/renta/2026/archivos/l23_instruccion.pdf",
+          date: "2026-12",
         },
       ]}
     />
@@ -617,9 +617,10 @@ const calculatorNextStepItems = [
       <p>
         El APV puede estar depositado en tu AFP, en un banco, en una
         administradora de fondos mutuos o en una compañía de seguros. Si te
-        cambias de AFP, el APV que tengas en esa AFP se traspasa junto con tu
-        saldo de cuenta individual. Si el APV está en otra institución (banco o
-        fondo mutuo), el traspaso de AFP no lo afecta.
+        cambias de AFP, puedes optar por traspasar el APV que tengas en esa AFP
+        junto con tu cuenta obligatoria, marcando esa opción en la orden de
+        traspaso. Si el APV está en otra institución (banco o fondo mutuo), el
+        traspaso de AFP no lo afecta.
       </p>
     </section>
     <NextSteps
@@ -907,7 +908,7 @@ const calculatorNextStepItems = [
           ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen A."
           : strategy === "B"
             ? " Tu beneficio estimado es mayor si concentras este aporte en Régimen B."
-            : ` Podría convenirte dividir el aporte: ${fmt(
+            : ` Podría convenirte dividir el aporte (promedios mensuales): ${fmt(
                 resultado.mixedStrategy.contributionToRegimeA
               )} en A y ${fmt(resultado.mixedStrategy.contributionToRegimeB)} en B.`;
 
@@ -918,6 +919,10 @@ const calculatorNextStepItems = [
         const excessNote = document.createElement("p");
         excessNote.className = "mt-2";
         excessNote.textContent = `Aportas ${fmt(annualContribution)} al año y el límite conjunto de A y B es 600 UF (~${fmt(annualEligible)}). Lo que excede ese límite no recibe beneficio y no se incluye en el reparto.`;
+        if (resultado.mixedStrategy.contributionToRegimeA > 0) {
+          excessNote.textContent +=
+            " No destines ese excedente al Régimen B: el límite se ocupa primero con los aportes en B y reduciría el espacio para el bono de A.";
+        }
         strategyMessage.append(excessNote);
       }
       const regimeACard = buildCard(
