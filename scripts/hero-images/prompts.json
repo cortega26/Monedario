@@ -1761,13 +1761,13 @@
       "targetImagePath": "/images/hero/operacion-renta-centro.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7563ea8f0dfb94932d1681b9ef8d6474d143700ac95d3effcd529fff06b625f1",
-      "briefHash": "90c40b2843a9b0346b189bbcf23c897aef945a21879735b22f7ae0e35ae0b741",
+      "sourceContentHash": "d4aa78d93f4ae41470b4ec9f12ad569549d9ccce1c789cd28791e7dfa9146fb0",
+      "briefHash": "d7ae424d71df790f7d45f7df6171264c4c494c647ec8375c7c85939ca11bbf09",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía con el plazo con pago corregido, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
+        "method": "Cotejo del 2026-12-24 entre la guía con los plazos con y sin pago corregidos, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
       },
       "template": "A",
       "promptTrack": "A",

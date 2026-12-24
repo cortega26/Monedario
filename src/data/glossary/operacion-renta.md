@@ -31,12 +31,10 @@ El resultado puede ser:
 
 - APV en Régimen B (reduce la base imponible)
 - Intereses de crédito hipotecario (hasta cierto límite)
-- Gastos rechazados por el SII
-- Honorarios de ciertos profesionales (con boleta)
 
 ## Plazos
 
-El SII abre la plataforma normalmente a partir del 1 de abril. La fecha límite suele ser el 30 de abril para personas naturales. Las devoluciones se procesan entre mayo y julio.
+En AT2026 la plataforma abrió el 1 de abril. El plazo con pago venció el 30 de abril de 2026 y el plazo sin pago, el 8 de mayo. Los depósitos de devoluciones comenzaron el 29 de abril.
 
 **Revisa el checklist completo para la Operación Renta:** [Guía F22 y Operación Renta](/posts/operacion-renta-f22-checklist/) →
 

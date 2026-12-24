@@ -1001,7 +1001,7 @@
         "La devolución está garantizada"
       ],
       "alt": "",
-      "sourceContentHash": "7563ea8f0dfb94932d1681b9ef8d6474d143700ac95d3effcd529fff06b625f1",
+      "sourceContentHash": "d4aa78d93f4ae41470b4ec9f12ad569549d9ccce1c789cd28791e7dfa9146fb0",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
@@ -1009,7 +1009,7 @@
         "status": "reviewed",
         "reviewedAt": "2026-12-24",
         "reviewedBy": "agent/source-review",
-        "method": "Cotejo del 2026-12-24 entre la guía con el plazo con pago corregido, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
+        "method": "Cotejo del 2026-12-24 entre la guía con los plazos con y sin pago corregidos, el brief y la imagen vista a 600 px. El archivador y los comprobantes siguen ilustrando el ordenamiento de antecedentes."
       }
     },
     {

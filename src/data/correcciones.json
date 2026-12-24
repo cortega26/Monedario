@@ -1,6 +1,36 @@
 {
   "corrections": [
     {
+      "id": "operacion-renta-plazo-con-pago",
+      "date": "2026-12-24",
+      "title": "Plazo de la declaración con pago y rebajas en el glosario",
+      "pages": [
+        {
+          "href": "/posts/operacion-renta-centro/",
+          "label": "Centro Operación Renta"
+        },
+        {
+          "href": "/guias/impuestos-personas/operacion-renta/",
+          "label": "Guía de Operación Renta"
+        },
+        {
+          "href": "/glosario/operacion-renta/",
+          "label": "Glosario: Operación Renta"
+        }
+      ],
+      "wrong": [
+        "Presentaban el 8 de mayo como plazo único, también para declaraciones con pago.",
+        "El glosario incluía gastos rechazados y honorarios como rebajas del impuesto."
+      ],
+      "fixed": [
+        "Con pago el plazo de AT2026 venció el 30 de abril; sin pago, el 8 de mayo.",
+        "Se quitaron esas dos rebajas."
+      ],
+      "sources": "https://www.sii.cl/noticias/2026/310326noti01pcr.htm",
+      "affected": "Personas que consultaron los plazos o las rebajas.",
+      "prevention": "Mostrar juntos los plazos con y sin pago."
+    },
+    {
       "id": "operacion-renta-multas-fuera-de-plazo",
       "date": "2026-12-24",
       "title": "Multas por declarar la renta fuera de plazo",

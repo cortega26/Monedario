@@ -41,7 +41,7 @@ reviewPolicy:
 
 <!-- markdownlint-disable MD013 -->
 
-> **Campaña 2026 cerrada.** El plazo para declarar por internet venció el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en [sii.cl](https://www.sii.cl/).
+> **Campaña 2026 cerrada.** En AT2026, el plazo con pago venció el **30 de abril de 2026** y el plazo sin pago, el **8 de mayo de 2026**. Esta guía queda como archivo consultable de esa campaña: los plazos y calendarios que aparecen abajo son históricos, no accionables. La próxima Operación Renta corresponde a las rentas de 2026 y su calendario se informa en 2027. Si necesitas regularizar una declaración atrasada, revisa las instrucciones vigentes en [sii.cl](https://www.sii.cl/).
 
 Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Para la información estructurada completa y acceso a la calculadora, visita el [Centro Operación Renta 2026](/guias/impuestos-personas/operacion-renta/).
 
@@ -51,7 +51,7 @@ Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Par
 >
 > **Excepciones:** Si trabajaste todo 2025 con un solo empleador y no tuviste ingresos adicionales, tu empleador ya declaró y pagó el impuesto por ti. Consulta el SII directamente para confirmar si tienes propuesta automática.
 >
-> **Vigencia:** Esta guía cubre la campaña 2026 (año tributario 2026, rentas de 2025), ya cerrada. El plazo de declaración por internet fue el **8 de mayo de 2026**. Los plazos exactos se publican en sii.cl cada año.
+> **Vigencia:** Esta guía cubre la campaña 2026 (año tributario 2026, rentas de 2025), ya cerrada. En AT2026, el plazo con pago venció el **30 de abril de 2026** y el plazo sin pago, el **8 de mayo de 2026**. Los plazos exactos se publican en sii.cl cada año.
 >
 > **Fuentes:** Servicio de Impuestos Internos (sii.cl) — Ley de Impuesto a la Renta (Artículo 65 y siguientes); Tesorería General de la República (tgr.cl).
 
@@ -59,7 +59,7 @@ Esta guía responde preguntas frecuentes sobre la campaña 2026, ya cerrada. Par
 
 ## ¿Quién DEBE declarar el Formulario 22?
 
-La obligación de declarar depende del tipo de ingresos que tuviste durante 2025. Si te encuentras en cualquiera de los siguientes casos, correspondía presentar el Formulario 22 antes del **8 de mayo de 2026** (plazo ya vencido).
+La obligación de declarar depende del tipo de ingresos que tuviste durante 2025. Si te encuentras en cualquiera de los siguientes casos, correspondía presentar el Formulario 22 (con pago hasta el **30 de abril** y sin pago hasta el **8 de mayo de 2026**; plazos ya vencidos).
 
 ### Trabajadores con dos o más empleadores
 
@@ -114,7 +114,7 @@ El SII abre el portal de Operación Renta generalmente en los últimos días de 
 | Hito                                             | Fecha                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------ |
 | Apertura del portal y propuestas de declaración  | 1 de abril de 2026                                           |
-| Plazo para declarar por internet (Formulario 22) | **8 de mayo de 2026**                                        |
+| Plazo para declarar por internet (Formulario 22) | **30 de abril de 2026** con pago; **8 de mayo** sin pago     |
 | Plazo para declarar en papel                     | Confirmar en sii.cl/normativa_legislacion/resoluciones/2026/ |
 
 > **Importante:** Los plazos exactos los publica el SII en su sitio web cada año mediante Resolución. Antes de actuar, verifica la fecha exacta del año en curso en [sii.cl](https://www.sii.cl).
