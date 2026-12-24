@@ -326,7 +326,8 @@ describe("Regression - Prepago de Crédito", () => {
     });
     expect(round2(result.interestSavings)).toBe(1525805.22);
     expect(result.monthsSaved).toBe(8);
-    expect(round2(result.investmentGain)).toBe(728943.92);
+    expect(round2(result.futureInvestmentValue)).toBe(2728943.92);
+    expect(round2(result.futurePrepaymentValue)).toBe(3595357.88);
     expect(result.mathematicallyBetterToPrepay).toBe(true);
   });
 
@@ -341,11 +342,14 @@ describe("Regression - Prepago de Crédito", () => {
       effect: "reducir-cuota",
       alternativeAnnualReturnPercent: 4,
     });
-    expect(round2(result.interestSavings)).toBe(-4675827.73);
-    expect(result.monthsSaved).toBe(-53);
-    expect(round2(result.newMonthlyPaymentIfReducePayment ?? 0)).toBe(203165.15);
-    expect(round2(result.investmentGain)).toBe(367213.89);
-    expect(result.mathematicallyBetterToPrepay).toBe(false);
+    // La cuota informada paga el crédito en 67 meses, no en 120: el prepago
+    // no debe alargarlo ni aumentar los intereses.
+    expect(round2(result.interestSavings)).toBe(552769.96);
+    expect(result.monthsSaved).toBe(0);
+    expect(round2(result.newMonthlyPaymentIfReducePayment ?? 0)).toBe(285839.11);
+    expect(round2(result.futureInvestmentValue)).toBe(1867213.89);
+    expect(round2(result.futurePrepaymentValue)).toBe(2318531.27);
+    expect(result.mathematicallyBetterToPrepay).toBe(true);
   });
 
   it("case 3", () => {
@@ -361,7 +365,8 @@ describe("Regression - Prepago de Crédito", () => {
     });
     expect(round2(result.interestSavings)).toBe(136551.75);
     expect(result.monthsSaved).toBe(3);
-    expect(round2(result.investmentGain)).toBe(113903.37);
+    expect(round2(result.futureInvestmentValue)).toBe(613903.37);
+    expect(round2(result.futurePrepaymentValue)).toBe(643515.02);
     expect(result.mathematicallyBetterToPrepay).toBe(true);
   });
 });

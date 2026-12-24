@@ -19,6 +19,11 @@ export interface SimulateCreditRepaymentInput {
   paymentFloor?: (context: RepaymentStepContext) => number;
   payoffThreshold?: number;
   trackedMonths?: number;
+  /**
+   * Plazo pactado. Si al llegar a él queda menos de media cuota, la última
+   * cuota la absorbe: es el efecto de haber redondeado la cuota o la tasa.
+   */
+  contractMonths?: number;
 }
 
 export function calculateAnnuityPayment(
@@ -47,10 +52,15 @@ export function simulateCreditRepayment(
     const context = { balance, interest, month: months + 1 };
     const plannedPayment = input.paymentStrategy(context);
     const minimumPayment = input.paymentFloor ? input.paymentFloor(context) : 0;
-    const payment = Math.min(
+    const amountDue = balance + interest;
+    const regularPayment = Math.min(
       Math.max(plannedPayment, minimumPayment),
-      balance + interest
+      amountDue
     );
+    const isRoundingResidue =
+      context.month === input.contractMonths &&
+      amountDue - regularPayment < regularPayment / 2;
+    const payment = isRoundingResidue ? amountDue : regularPayment;
 
     balance = balance + interest - payment;
     totalPaid += payment;
