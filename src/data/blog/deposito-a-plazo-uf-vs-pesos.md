@@ -4,7 +4,7 @@ description: "Comparativa práctica para elegir depósito a plazo en UF o pesos 
 slug: deposito-a-plazo-uf-vs-pesos
 author: "Equipo Monedario"
 pubDate: 2026-02-28T16:10:00Z
-updatedDate: 2026-03-30T00:00:00Z
+updatedDate: 2026-12-23T12:00:00-03:00
 tags:
   - deposito-a-plazo
   - uf
@@ -107,7 +107,7 @@ En inflación moderada, los pesos ganan por simplicidad y resultado nominal.
 
 **Escenario 2: inflación anualizada 8,0%**
 
-- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero pierde poder de compra real.
+- Opción A (pesos): sigue en torno a **$1.039.500** nominal —pero no gana poder de compra real.
 - Opción B (UF): 0,99% real + 3,95% de reajuste → aprox. 4,97% → **$1.049.700**
 
 En inflación alta, UF supera en resultado nominal y protege mejor el poder de compra.
@@ -150,7 +150,7 @@ Cambia el tipo de riesgo. Hay menos complejidad de cálculo, pero mayor exposici
 <details>
 <summary>¿Puedo rescatar un DAP antes del vencimiento?</summary>
 
-Depende del contrato y la institución. La lógica base del depósito a plazo es mantener hasta el vencimiento; salir antes puede implicar penalidades.
+Revisa las condiciones del contrato antes de depositar. _Esta respuesta y el escenario 2 del ejemplo se revisaron el 23 de diciembre de 2026; el resto conserva su fecha de corte._
 
 </details>
 

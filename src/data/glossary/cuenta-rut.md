@@ -1,34 +1,35 @@
 ---
 term: "Cuenta RUT"
-shortDefinition: "Cuenta bancaria gratuita de BancoEstado disponible para cualquier chileno o extranjero con RUT. Es la cuenta más masiva del sistema financiero chileno."
+shortDefinition: "Cuenta vista de BancoEstado sin costo de mantención. Algunas operaciones tienen tarifa."
 relatedTerms: ["dicom", "cmf", "sii"]
 relatedLaws:
   - href: /leyes/ley-21130-modernizacion-bancaria/
     label: Ley 21.130 — Modernización de la Banca
 ---
 
-La **Cuenta RUT** es una cuenta vista gratuita que ofrece BancoEstado. Está disponible para cualquier persona con RUT chileno, incluidos extranjeros en proceso de regularización, sin requisitos de renta ni historial crediticio. Con más de 14 millones de titulares, es la cuenta más masiva del sistema financiero del país.
+La **Cuenta RUT** es una cuenta vista de BancoEstado. Se requiere cédula de identidad vigente. Desde los 12 y hasta los 17 años interviene el representante legal. Consulta los [requisitos y tarifas de BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/productos-/cuentas/cuentarut.html).
 
 ## ¿Qué es una cuenta vista?
 
-Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No tiene línea de crédito ni sobregiro — solo opera con los fondos que tengas disponibles.
+Una cuenta vista es una cuenta bancaria básica: puedes depositar dinero y retirarlo, hacer transferencias, pagar cuentas y usar una tarjeta de débito. No está asociada a ningún crédito, salvo que la persona lo contrate voluntariamente.
 
 ## ¿Qué permite hacer?
 
 - Recibir el sueldo por transferencia
-- Pagar en comercios con débito (Maestro/Redcompra)
+- Pagar en comercios con débito (Redcompra)
 - Transferencias a otros bancos (TEF)
 - Pagar cuentas de servicios básicos
-- Operar en cajeros BancoEstado sin costo
+- Girar y consultar saldo sin costo en cajeros BancoEstado
 
 ## Limitaciones relevantes
 
-- **Sin acceso a crédito:** al ser cuenta vista, no da acceso a sobregiro ni a créditos de consumo directamente asociados.
-- **Límite de depósitos:** hay un límite mensual de depósitos en efectivo. Si superas ese monto sin justificación, BancoEstado puede solicitar información.
-- **Sin interés:** el saldo no genera rentabilidad.
+- **Sin crédito asociado:** una cuenta vista no trae un crédito incluido; contratarlo es una decisión aparte.
+- **Intereses:** las cuentas vista normalmente no los pagan.
 
 ## ¿Es lo mismo que una cuenta corriente?
 
-No. La cuenta corriente es más completa (incluye chequera, sobregiro pactado, línea de crédito) y generalmente tiene comisiones mensuales. La Cuenta RUT es solo cuenta vista, sin crédito asociado y sin costo.
+No. La cuenta corriente permite usar cheques, además de otros medios como la tarjeta de débito; la cuenta vista no tiene cheques. La Cuenta RUT es una cuenta vista sin costo de mantención, aunque algunas operaciones tienen tarifa.
+
+_Fuentes: [CMF Educa, cuenta vista](https://www.cmfchile.cl/educa/621/w3-article-27449.html) y [cuenta corriente](https://www.cmfchile.cl/educa/621/w3-article-27433.html)._
 
 **Conoce tus derechos financieros en Chile:** [Guía de seguridad financiera](/guias/seguridad-financiera/) →

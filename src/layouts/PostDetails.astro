@@ -38,6 +38,7 @@ import { formatMetadataDate } from "@/utils/metadataDate";
 import ArticleAdvisory from "@/components/ArticleAdvisory.astro";
 import { resolveBlogArticleAdvisory } from "@/config/blogAdvisory";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
+import InversionReadinessChecklist from "@/components/InversionReadinessChecklist.astro";
 import ArticleEntryGuide from "@/components/ArticleEntryGuide.astro";
 import VerificationBlock from "@/components/VerificationBlock.astro";
 
@@ -397,6 +398,9 @@ const heroImageAlt = post.data.heroImageAlt ?? "";
         <ArticleEntryGuide guideId={entryGuideId} />
         <GlossaryContentWrapper>
           <Content />
+          {post.body?.includes('data-island="inversion-checklist"') && (
+            <InversionReadinessChecklist slot="inversion-checklist" />
+          )}
         </GlossaryContentWrapper>
         {articleLead?.calculatorHref && articleLead.calculatorLabel && (
           <CalculatorCTA

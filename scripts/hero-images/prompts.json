@@ -61,13 +61,13 @@
       "targetImagePath": "/images/hero/bancos-y-fintech-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "7facd33d00a82476113c2c6a2386236470b5daff633df281ac923d392377bfe7",
-      "briefHash": "4346df2714d9d3e419d463a0b692e289b45bcfc134e0d2de810301c0ca5fcef8",
+      "sourceContentHash": "dce1261f95ae08be495131f36d1887656a51d05a1c801b42f737562a0f0fa524",
+      "briefHash": "6b27cd522c4956249c1a5385bed5bbac0949cce2c925f64ea10d73fff9c448ff",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con los cargos internacionales, los casos de sucursal y la implementación gradual, el brief y la miniatura de 300 px del AVIF. La tarjeta, el teléfono y el folleto siguen ilustrando la comparación de condiciones sin indicar tarifas."
       },
       "template": "A",
       "promptTrack": "A",
@@ -311,13 +311,13 @@
       "targetImagePath": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "bd288dc1b917154a2b91e9f6a9dbed6e01b1f4142bbd03e642369c28e31e847b",
-      "briefHash": "0369923be6385deb535f53f533ee67e8165d80679fc93e6da2d11b9b2793174b",
+      "sourceContentHash": "823f9ee182c4d00f311071db2d3abda1cfadaa552d09fe0551f313bec5cf24cc",
+      "briefHash": "dc34f5c76055d42e42ee40b6e5c6c6479cc09b57829cd9af2add5059d39dc306",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con la referencia de meses, el paréntesis de renta fija y el cuestionario corregidos, el brief y la imagen vista a 600 px. El cuaderno y las tres tarjetas (plazo, reserva y variación) siguen ilustrando las preguntas previas sin recomendar un producto."
       },
       "template": "A",
       "promptTrack": "A",
@@ -361,13 +361,13 @@
       "targetImagePath": "/images/hero/como-hacer-presupuesto-mensual-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "59ca4525c883578f70737611351e6e1f5d1241ad9413a3d0bfb84e5a9969b6a3",
-      "briefHash": "1f20f1315a6a2823832efd3c520620c2499fc5e3f8199350fbcf103c106375eb",
+      "sourceContentHash": "fa36f87267176fb1c66f9e775a5a21be4d84cfccdd918ed2f67682a0f8b97caf",
+      "briefHash": "328cb28d7e08cb6d3fa884b2c9f55349b5907b0b7e0992f190ac46e24a8f7d28",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-29",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Full article read by root; visual brief synthesis by prompt-pipeline. This is visual source alignment, not YMYL compliance."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre fondo de emergencia corregida, el brief y la imagen vista a 600 px. Los comprobantes, el cuaderno de tres secciones y el sobre de reserva siguen ilustrando la organización del mes."
       },
       "template": "A",
       "promptTrack": "A",
@@ -761,13 +761,13 @@
       "targetImagePath": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "189334731309ee96558e62996f2bb9886f7af4779089377bc3e55490bbae72e3",
-      "briefHash": "92d1db8d96a49cbe8593bfa3f33939443feeda60111ec96975683ca606714680",
+      "sourceContentHash": "eea088b9254aa8061de6d3fb4a5cb14becf1f42dd01c6e82e896045ee888cb3a",
+      "briefHash": "4443024fb6a6a94481f39fa3c4a41b7723b977b3fc7b49e6e370e0e01a948743",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con la respuesta sobre retiro acotada, el brief y la imagen vista a 600 px. Las dos fichas y la línea de tiempo siguen ilustrando la comparación entre modalidades y el plazo sin prometer resultados."
       },
       "template": "C",
       "promptTrack": "C",
@@ -1061,13 +1061,13 @@
       "targetImagePath": "/images/hero/finanzas-para-migrantes-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "9b0dfa1e23c770e8299dd69eb37f4410a911cf107a1dd1b329cb8cc9dabec51f",
-      "briefHash": "c0b5ca71de113d855013acd49061a8f1fd917df9241dc6c653690e2b2f0cfbc6",
+      "sourceContentHash": "74afc0f6d14dd94aef317b366c6c2889f8f6b016162ddfa138dfe2121ecae02e",
+      "briefHash": "1ee0a001d482a6c68da378fb69eb1bae2d2403f333204909ce0cf9f795818a9f",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con el resumen acotado a mayores de edad, el brief y la imagen vista a 600 px. La cédula, la tarjeta, las llaves y el bolso siguen ilustrando el orden de trámites sin prometer acceso."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1211,13 +1211,13 @@
       "targetImagePath": "/images/hero/fondo-emergencia-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "97588c95ac193945c4b94ddb4b5827df6627668845655246da58adfd6a420d62",
-      "briefHash": "61077a7523d6ce036db5141a4e4b15105cab1e3ef38ee993989ba19cfbd6d9f4",
+      "sourceContentHash": "391a2d48cb3d368409617d6f81ac4eaa2d5c6eddabb610acb1494c08293341e1",
+      "briefHash": "82f62effd1b2d56435be5c81297838a7a3250d07365b9b173f57771576438707",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-23 entre la guía con la meta de meses como orientación, el brief y la imagen vista a 600 px. El sobre, el presupuesto de reparación y la billetera siguen ilustrando una reserva separada para imprevistos."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1963,13 +1963,13 @@
       "referenceImagePath": "scripts/hero-images/references/primer-empleo-original.avif",
       "referenceImageHash": "2a239bb71a8e74d7418aeb98e898e57b74502d02547294b5b646c158ffb34abc",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "fc4cce9d311d86416dc59bdbd53805c30d891013d0c4fec594b79f5fe05fdd3f",
-      "briefHash": "b40f4bdab657c2fe65dce5d0047013a9d8abd0a784e9a0af3caa4c8dffad4bad",
+      "sourceContentHash": "52a5879b9fa14ab75a3193d7635d7f7034cf8e5ce120d780f031aa3307539e35",
+      "briefHash": "a5d59e6cb8ee55d734d2f804bddd17f9972f65a7c9edc7f123d39038960abc9b",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-28",
+        "reviewedAt": "2026-12-23",
         "reviewedBy": "agent/source-review",
-        "method": "Revalidación 2026-10-28 (fase 4 de causa 2, tras auditoría): se corrigen SIS, AFP, base del IUSC y AFC; el mensaje visual de la portada no cambia y no se regenera la imagen. Alineación visual, no auditoría YMYL."
+        "method": "Cotejo del 2026-12-23 entre la guía con la frase sobre la regla 50/30/20 acotada a cada caso, el brief y la imagen vista a 600 px. La persona que cruza la puerta con un documento sigue ilustrando el ingreso al primer empleo."
       },
       "template": "A",
       "promptTrack": "A",

@@ -536,6 +536,11 @@ export function findRawEconomicInterpolations(text) {
   return matches;
 }
 
+/** Islands whose placeholder survived the build: the component was never inserted. */
+export function findUnresolvedIslands(html) {
+  return [...html.matchAll(/<div data-island="([^"]+)"><\/div>/g)].map(match => match[1]);
+}
+
 /**
  * RFC 9727 API catalog artifacts (ADR-20261209). Pure over `distDir`: returns
  * "rule message" strings. Strict by design — a missing catalog is a violation,
@@ -1154,6 +1159,20 @@ const CHECKS = [
         const html = readFileSync(path.join(distDir, file), "utf8");
         for (const url of findMixedContent(html)) {
           errors.push(`${file}:no-mixed-content ${url}`);
+        }
+      }
+      return errors;
+    },
+  },
+  {
+    id: "no-unresolved-islands",
+    message: "Every data-island placeholder must be replaced by its component.",
+    run(distDir) {
+      const errors = [];
+      for (const file of listHtmlPages(distDir)) {
+        const html = readFileSync(path.join(distDir, file), "utf8");
+        for (const name of findUnresolvedIslands(html)) {
+          errors.push(`${file}:no-unresolved-islands ${name}`);
         }
       }
       return errors;

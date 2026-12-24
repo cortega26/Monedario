@@ -37,7 +37,8 @@
       ],
       "sourcePath": "src/data/blog/bancos-y-fintech-chile.md",
       "heroImage": "/images/hero/bancos-y-fintech-chile.avif",
-      "summary": "Información vigente al 2026 06 17. Las tarifas, productos y condiciones de bancos y fintech cambian con frecuencia. Antes de contratar, verifica directamente con la entidad y en las fuentes oficiales que citamos. Abrir una cuenta debería ser simple, pero cuando te pones a mirar a..."
+      "summary": "Información vigente al 2026 12 17. El 20 de diciembre revisamos CuentaRUT, las fechas de la Ley 21.521 y la comparación histórica. El 22 de diciembre precisamos las excepciones, el calendario de finanzas abiertas y las tarifas de reposición. El 23 de diciembre volvimos a contrast...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "boleta-honorarios-2026-retencion-cobertura",
@@ -119,7 +120,8 @@
       ],
       "sourcePath": "src/data/blog/como-elegir-inversion-segun-plazo-riesgo-objetivos.mdx",
       "heroImage": "/images/hero/como-elegir-inversion-segun-plazo-riesgo-objetivos.avif",
-      "summary": "import InversionReadinessChecklist from \"@/components/InversionReadinessChecklist.astro\"; Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La..."
+      "summary": "Información vigente al 2026 06 25. Ante cambios normativos o en las condiciones de los instrumentos financieros, verifica en las fuentes oficiales referenciadas al final de este artículo. La pregunta \"¿dónde invierto mi plata?\" tiene una respuesta difícil de dar y una respuesta f...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "como-hacer-presupuesto-mensual-chile",
@@ -136,7 +138,7 @@
       "sourcePath": "src/data/blog/como-hacer-presupuesto-mensual-chile.md",
       "heroImage": "/images/hero/como-hacer-presupuesto-mensual-chile.avif",
       "summary": "Respuesta rápida: Una guía de base ampliamente utilizada en educación financiera es la regla 50/30/20: destinar hasta un 50% del ingreso neto a gastos fijos (arriendo, deudas, servicios), hasta un 30% a gastos variables (alimentación, ocio) y al menos un 20% a ahorro o reducción...",
-      "updatedDate": "2026-09-17T00:00:00Z"
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "como-invertir-en-etfs-desde-chile",
@@ -267,7 +269,7 @@
       "sourcePath": "src/data/blog/deposito-a-plazo-uf-vs-pesos.md",
       "heroImage": "/images/hero/deposito-a-plazo-uf-vs-pesos.avif",
       "summary": "La tasa en pesos parece más alta. La tasa en UF es más baja pero viene con reajuste. ¿Cuál conviene? La respuesta no está en el número de arriba sino en lo que pasa con la inflación durante el plazo que tú necesitas. Esta guía te ayuda a decidir con números concretos. Información...",
-      "updatedDate": "2026-03-30T00:00:00Z"
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "descuentos-de-sueldo",
@@ -368,7 +370,8 @@
       ],
       "sourcePath": "src/data/blog/finanzas-para-migrantes-chile.md",
       "heroImage": "/images/hero/finanzas-para-migrantes-chile.avif",
-      "summary": "Información vigente al 2026 06 22. Los requisitos de trámites del Estado pueden cambiar. Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas..."
+      "summary": "Información vigente al 2026 06 22. Los requisitos de trámites del Estado pueden cambiar. Antes de actuar, verifica siempre en las fuentes oficiales que citamos: SII (sii.cl), Registro Civil (registrocivil.cl) y BancoEstado (bancoestado.cl). Llegaste a Chile y necesitas tres cosas...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "finiquito-e-indemnizaciones-en-chile",
@@ -419,7 +422,7 @@
       "sourcePath": "src/data/blog/fondo-emergencia-chile.md",
       "heroImage": "/images/hero/fondo-emergencia-chile.avif",
       "summary": "Información vigente al 2026 05 03. Ante cambios normativos o en los productos de ahorro disponibles, verifica directamente con tu entidad financiera o en las fuentes oficiales referenciadas en este artículo. Antes de pensar en invertir, antes de revisar fondos mutuos o APV, hay u...",
-      "updatedDate": "2026-09-29T00:00:00Z"
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "fondos-afp-a-b-c-d-e",
@@ -664,7 +667,8 @@
       ],
       "sourcePath": "src/data/blog/primer-empleo-chile-guia-completa.md",
       "heroImage": "/images/hero/primer-empleo-chile-guia-completa.avif",
-      "summary": "Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo..."
+      "summary": "Empezar a trabajar por primera vez trae más preguntas legales y financieras que lo que anticipas. Esta guía te acompaña en los cuatro frentes que hay que resolver en el primer mes: el contrato, la primera liquidación, la afiliación previsional y el presupuesto real con tu sueldo...",
+      "updatedDate": "2026-12-23T12:00:00-03:00"
     },
     {
       "slug": "que-es-el-apv",

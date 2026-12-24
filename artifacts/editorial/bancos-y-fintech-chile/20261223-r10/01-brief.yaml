@@ -1,0 +1,14 @@
+slug: bancos-y-fintech-chile
+query_anchor: "Qué cuenta elegir en Chile y cómo verificar quién presta el servicio"
+ymyl: true
+requires_calculation: false
+regulatory_sensitivity: alta
+target_audience: "Personas que comparan cuentas y aplicaciones financieras en Chile"
+cut_off_date: "2026-12-17"
+scope: "Revisión semestral del artículo existente. Corregir alcance regulatorio, calendario, acceso, liquidez y tarifas. Sin cálculos, comparador ni nuevas rutas."
+ownerTarget: bancos-y-fintech-chile
+sources_file: sources.yaml
+requires_stage_05: true
+reason: "Contraste independiente de montos, edades, topes y cómputo de plazos normativos. Sin motor ni simulación."
+
+partial_review: "2026-12-23, metas de meses presentadas como orientación (NORMA_YMYL 2.5), cuestionario de inversión, párrafo de ahorro de emergencia en primer empleo; cifras de meses de gastos en las guías de fondo de emergencia, inversión y presupuesto y en el cuestionario de inversión; respuesta tributaria del fondo de emergencia; frases sobre vencimiento y escenario 2 en depósito a plazo; párrafo sobre asesores de inversión en la guía relacionada; requisitos, casos de sucursal, tarifas y uso internacional de CuentaRUT; implementación gradual de finanzas abiertas; tipos de cuenta de ahorro en la guía de fondo de emergencia y cuentas vista y corriente en el glosario; depósito a plazo en la guía de fondo de emergencia y en las dos guías que repetían la afirmación. 2026-12-22 y 2026-12-20, revisiones anteriores. Corte general sin cambios."
