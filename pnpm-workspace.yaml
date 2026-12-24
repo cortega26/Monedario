@@ -45,12 +45,12 @@ overrides:
   # - source-map-js <1.2.2: event-loop DoS por section offsets (alerta #210).
   # - proxy-addr <2.0.8: IP spoofing vía IPv4-mapped IPv6 (alerta #209, dev).
   # - compression <1.8.2: DoS por memory leak al cerrar respuesta (alerta #208, dev).
-  # - postcss-selector-parser <7.1.6: CPU exhaustion en selectores planos
-  #   (alerta #207, build-time vía @tailwindcss/typography).
+  # - postcss-selector-parser <7.1.8: CPU exhaustion al parsear selectores
+  #   (alertas #207 y #282, build-time vía @tailwindcss/typography).
   source-map-js: '>=1.2.2'
   proxy-addr: '>=2.0.8'
   compression: '>=1.8.2'
-  postcss-selector-parser: '>=7.1.6'
+  postcss-selector-parser: '>=7.1.8'
   # Astro 7.3.8 ya pide devalue/smol-toml parcheados, pero @astrojs/react 6
   # mantiene copias viejas de internal-helpers. Se fuerzan aquí hasta D2
   # (@astrojs/react 7) y se revisan en el próximo bump.
@@ -60,6 +60,16 @@ overrides:
   # El root y miniflare ya usan sharp 0.35.5; el optional dep de astro pedía
   # 0.35.4. Forzar el parcheado elimina la alerta #212.
   sharp: '>=0.35.5'
+  # Seguridad (2026-12-24): domutils <4.1.0, DoS con documentos muy anidados
+  # (alertas #283-#288, GHSA-67qx-9g9r-35qr y GHSA-42h4-gpjh-8xhf entre otras).
+  # No hay parche 3.x y svgo 4.1.0 (último publicado) pide css-select ^6, que
+  # trae domutils 3. Se fuerza css-select 7, que ya usa domhandler 6 y
+  # domutils 4. El build no ejecuta svgo, así que un build verde no lo prueba:
+  # validar con optimize() + inlineStyles al tocar estas líneas.
+  # remove-when: svgo publique una release con css-select >=7.
+  'svgo>css-select': 7.0.0
+  # linkinator → htmlparser2 12 admite 4.0.2; este piso lo saca del lockfile.
+  'domutils@4': ^4.1.2
   # basic-ftp 6.x mantiene la API Client/access/list que usa get-uri 6.0.5.
   # Solo llega por LHCI/puppeteer (dev); el override elimina la alerta #189.
   basic-ftp: '>=6.2.3'
