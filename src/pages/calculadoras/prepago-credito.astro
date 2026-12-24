@@ -134,6 +134,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="saldo"
+          format="pesos"
           label="Saldo pendiente ($)"
           placeholder="Ej: 15.000.000"
           min="0"
@@ -141,6 +142,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="cuota"
+          format="pesos"
           label="Cuota mensual actual ($)"
           placeholder="Ej: 350.000"
           min="0"
@@ -148,6 +150,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="tasa-credito"
+          format="decimal"
           label="Tasa de interés mensual (%)"
           placeholder="Ej: 0.8"
           min="0"
@@ -164,7 +167,9 @@ const calculatorNextStepItems = [
                   dentro de una línea de texto; CalculatorField no cubre ese layout. */}
               <input
                 id="tasa-anual-helper"
-                type="number"
+                type="text"
+                inputmode="decimal"
+                data-format="decimal"
                 placeholder="Ej: 12"
                 min="0"
                 max="200"
@@ -192,6 +197,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="monto-prepago"
+          format="pesos"
           label="Monto del abono extraordinario ($)"
           placeholder="Ej: 2.000.000"
           min="0"
@@ -200,6 +206,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="costo-prepago"
+          format="pesos"
           label="Comisión o costo de prepago ($)"
           placeholder="Ej: 120.000"
           min="0"
@@ -391,6 +398,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { simulateCreditPrepayment } from "@/application/use-cases/SimulateCreditPrepayment";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -491,33 +502,23 @@ const calculatorNextStepItems = [
   }
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     clearInlineError();
     const isUF = isUFMode();
     const ufValue = getUFValue();
-    let saldo =
-      parseFloat(
-        (document.getElementById("saldo") as HTMLInputElement).value
-      ) || 0;
-    let cuota =
-      parseFloat(
-        (document.getElementById("cuota") as HTMLInputElement).value
-      ) || 0;
-    const tasa =
-      parseFloat(
-        (document.getElementById("tasa-credito") as HTMLInputElement).value
-      ) / 100;
+    let saldo = parseFloat(fieldValue("saldo")) || 0;
+    let cuota = parseFloat(fieldValue("cuota")) || 0;
+    const tasa = parseFloat(fieldValue("tasa-credito")) / 100;
     const mesesRestantes =
       parseInt(
         (document.getElementById("meses-restantes") as HTMLInputElement).value
       ) || 0;
-    let montoPrepago =
-      parseFloat(
-        (document.getElementById("monto-prepago") as HTMLInputElement).value
-      ) || 0;
-    let costoPrepago =
-      parseFloat(
-        (document.getElementById("costo-prepago") as HTMLInputElement).value
-      ) || 0;
+    let montoPrepago = parseFloat(fieldValue("monto-prepago")) || 0;
+    let costoPrepago = parseFloat(fieldValue("costo-prepago")) || 0;
     const inputMontoPrepago = montoPrepago;
     if (isUF && ufValue > 0) {
       saldo *= ufValue;

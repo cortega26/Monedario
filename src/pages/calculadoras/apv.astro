@@ -257,8 +257,8 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="isapre-adicional"
+          format="decimal"
           label="Cotización adicional Isapre (%)"
-          type="number"
           placeholder="Ej: 2.5"
           min="0"
           max="20"
@@ -634,9 +634,13 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+    parseFieldValue,
+  } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { calculateApvComparison } from "@/application/use-cases/CalculateApvComparison";
-  import { parseCalculatorPesos } from "@/utils/parseCLNumber";
   import { visibleApvStrategy } from "@/utils/apvView";
   import { parseContractType } from "@/utils/contractType";
   import { trackAnalyticsEvent } from "@/utils/analytics";
@@ -718,7 +722,7 @@ const calculatorNextStepItems = [
     const readPesos = (id: string) => {
       const raw = (document.getElementById(id) as HTMLInputElement).value;
       if (raw.trim() === "") return 0;
-      const value = parseCalculatorPesos(raw);
+      const value = parseFieldValue(raw, "pesos");
       return value !== undefined && value >= 0 ? value : Number.NaN;
     };
     const bruto = readPesos("sueldo");
@@ -733,11 +737,20 @@ const calculatorNextStepItems = [
     ].some(Number.isNaN);
     const imponible = imponibleRaw > 0 ? imponibleRaw : undefined;
 
-    if (montosInvalidos || bruto <= 0 || ahorro + aporteDirectoAnual <= 0) {
+    const tasaInvalida = invalidFieldMessage();
+
+    if (
+      tasaInvalida ||
+      montosInvalidos ||
+      bruto <= 0 ||
+      ahorro + aporteDirectoAnual <= 0
+    ) {
       showFormError(
-        montosInvalidos
-          ? "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
-          : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
+        tasaInvalida
+          ? tasaInvalida
+          : montosInvalidos
+            ? "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
+            : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
       );
       emitApvError("validation");
       return;
@@ -763,9 +776,7 @@ const calculatorNextStepItems = [
       )?.value
     );
     const isapreAdicionalPercent =
-      parseFloat(
-        (document.getElementById("isapre-adicional") as HTMLInputElement).value
-      ) || 0;
+      parseFloat(fieldValue("isapre-adicional")) || 0;
 
     let resultado;
     try {

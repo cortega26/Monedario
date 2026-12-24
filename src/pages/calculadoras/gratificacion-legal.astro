@@ -144,6 +144,7 @@ const gratiFaqs = [
         <div id="campos-a">
           <CalculatorField
             id="remuneracion-input"
+            format="pesos"
             label="Remuneración mensual imponible ($)"
             placeholder="Ej: 800.000"
             min="1"
@@ -157,6 +158,7 @@ const gratiFaqs = [
         <div id="campos-b" class="hidden">
           <CalculatorField
             id="utilidades-input"
+            format="pesos"
             label="Utilidades líquidas del empleador en el año ($)"
             placeholder="Ej: 50.000.000"
             min="1"
@@ -165,6 +167,7 @@ const gratiFaqs = [
           />
           <CalculatorField
             id="rem-trabajador-input"
+            format="pesos"
             label="Remuneraciones anuales del trabajador ($)"
             placeholder="Ej: 9.600.000"
             min="1"
@@ -173,6 +176,7 @@ const gratiFaqs = [
           />
           <CalculatorField
             id="rem-empresa-input"
+            format="pesos"
             label="Remuneraciones anuales totales de la empresa ($)"
             placeholder="Ej: 300.000.000"
             min="1"
@@ -345,6 +349,10 @@ const gratiFaqs = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { calculateGratificacion } from "@/application/use-cases/CalculateGratificacion";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
@@ -396,6 +404,12 @@ const gratiFaqs = [
   function calcular(): void {
     resultadoError.classList.add("hidden");
     resultado.classList.add("hidden");
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      resultadoError.textContent = invalid;
+      resultadoError.classList.remove("hidden");
+      return;
+    }
 
     if (!immMensual || immMensual <= 0) {
       resultadoError.textContent =
@@ -408,7 +422,7 @@ const gratiFaqs = [
 
     let result;
     if (modalidad === "A") {
-      const rem = parseFloat(remuneracionInput.value);
+      const rem = parseFloat(fieldValue(remuneracionInput));
       if (!Number.isFinite(rem) || rem <= 0) {
         resultadoError.textContent = "Ingresa una remuneración mensual válida.";
         resultadoError.classList.remove("hidden");
@@ -420,9 +434,9 @@ const gratiFaqs = [
         imm: immMensual,
       });
     } else {
-      const util = parseFloat(utilidadesInput.value);
-      const remTrab = parseFloat(remTrabajadorInput.value);
-      const remEmp = parseFloat(remEmpresaInput.value);
+      const util = parseFloat(fieldValue(utilidadesInput));
+      const remTrab = parseFloat(fieldValue(remTrabajadorInput));
+      const remEmp = parseFloat(fieldValue(remEmpresaInput));
       if (
         !Number.isFinite(util) ||
         util <= 0 ||

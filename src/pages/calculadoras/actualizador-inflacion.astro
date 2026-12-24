@@ -142,6 +142,7 @@ const calculatorNextStepItems = [
       >
         <CalculatorField
           id="monto-input"
+          format="pesos"
           label="Monto original ($)"
           placeholder="Ej: 500.000"
           min="1"
@@ -321,6 +322,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { calculateInflationAdjustment } from "@/application/use-cases/CalculateInflationAdjustment";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
@@ -358,6 +363,12 @@ const calculatorNextStepItems = [
   function calcular(): void {
     resultadoError.classList.add("hidden");
     resultado.classList.add("hidden");
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      resultadoError.textContent = invalid;
+      resultadoError.classList.remove("hidden");
+      return;
+    }
 
     if (!serieData) {
       resultadoError.textContent =
@@ -366,7 +377,7 @@ const calculatorNextStepItems = [
       return;
     }
 
-    const monto = parseFloat(montoInput.value);
+    const monto = parseFloat(fieldValue(montoInput));
     const fromYear = parseInt(fromYearSelect.value, 10);
     const fromMonth = parseInt(fromMonthSelect.value, 10);
 

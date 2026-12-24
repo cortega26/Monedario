@@ -214,6 +214,7 @@ const calculatorNextStepItems = [
         <div class="mb-4">
           <CalculatorField
             id="sueldo"
+            format="pesos"
             label="Sueldo bruto mensual ($)"
             labelId="sueldo-label"
             placeholder="Ej: 1.200.000"
@@ -239,6 +240,7 @@ const calculatorNextStepItems = [
         <!-- Imponible (solo visible en modo bruto→líquido) -->
         <CalculatorField
           id="sueldo-imponible"
+          format="pesos"
           label="Sueldo imponible mensual ($) - opcional"
           placeholder="Ej: 1.050.000"
           min="0"
@@ -331,8 +333,8 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="isapre-adicional"
+          format="decimal"
           label="Cotización adicional Isapre (%)"
-          type="number"
           placeholder="Ej: 2.5"
           min="0"
           max="20"
@@ -407,6 +409,7 @@ const calculatorNextStepItems = [
             </div>
             <CalculatorField
               id="gratificacion"
+              format="pesos"
               label="Gratificación mensual ($) - opcional"
               placeholder="Ej: 150.000"
               min="0"
@@ -415,6 +418,7 @@ const calculatorNextStepItems = [
             />
             <CalculatorField
               id="horas-extra"
+              format="pesos"
               label="Horas extra ($) - opcional"
               placeholder="Ej: 50.000"
               min="0"
@@ -423,6 +427,7 @@ const calculatorNextStepItems = [
             />
             <CalculatorField
               id="colacion"
+              format="pesos"
               label="Colación ($) - no imponible"
               placeholder="Ej: 40.000"
               min="0"
@@ -431,6 +436,7 @@ const calculatorNextStepItems = [
             />
             <CalculatorField
               id="movilizacion"
+              format="pesos"
               label="Movilización ($) - no imponible"
               placeholder="Ej: 20.000"
               min="0"
@@ -439,6 +445,7 @@ const calculatorNextStepItems = [
             />
             <CalculatorField
               id="otros-descuentos"
+              format="pesos"
               label="Otros descuentos ($) - opcional"
               placeholder="Ej: 50.000"
               min="0"
@@ -448,6 +455,7 @@ const calculatorNextStepItems = [
             <div>
               <CalculatorField
                 id="apv-regimen-b"
+                format="pesos"
                 label="APV Régimen B ($) - opcional"
                 placeholder="Ej: 100.000"
                 min="0"

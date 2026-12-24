@@ -3,12 +3,9 @@
  * `,` becomes the decimal point. Trims whitespace; empty or non-finite
  * input yields `undefined` instead of `NaN`.
  *
- * Unifies the three text-path two-replace sites (plan 107 step 2):
- * `src/scripts/calculator-prefill.ts` (`toStoredValue`) and the two URL
- * pre-fill sites in `src/utils/sueldo-liquido/formController.ts`.
- * Deliberately NOT used by: operacion-renta's conditional-strip + `|| 0`
- * parser, native `type="number"` `valueAsNumber` branches (plan 088), and
- * the digit-only UTM/IVA sites (`/\D/g` → `NaN` on empty).
+ * Used by `src/scripts/calculator-prefill.ts` for stored profile values.
+ * Calculator text fields are read with `src/utils/calculatorFieldValue.ts`,
+ * which is stricter; the digit-only UTM/IVA sites (`/\D/g`) keep their own.
  */
 export function parseCLNumber(raw: string): number | undefined {
   const trimmed = raw.trim();

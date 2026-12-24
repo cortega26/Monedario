@@ -160,6 +160,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="imponible"
+          format="pesos"
           label="Sueldo imponible mensual ($)"
           placeholder="Ej: 1.200.000"
           min="0"
@@ -377,6 +378,10 @@ const calculatorNextStepItems = [
 <Footer />
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { calculateSecondCategoryTax } from "@/domain/taxation/TaxEngine";
   import { trackAnalyticsEvent } from "@/utils/analytics";
@@ -441,11 +446,13 @@ const calculatorNextStepItems = [
   }
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     clearInlineError();
-    const imponible =
-      parseFloat(
-        (document.getElementById("imponible") as HTMLInputElement).value
-      ) || 0;
+    const imponible = parseFloat(fieldValue("imponible")) || 0;
 
     if (imponible <= 0) {
       showInlineError("Por favor ingresa un sueldo imponible válido.");

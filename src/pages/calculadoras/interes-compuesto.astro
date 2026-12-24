@@ -105,6 +105,7 @@ const interesCompuestoFaqs = [
 
         <CalculatorField
           id="capital-inicial"
+          format="pesos"
           label="Capital inicial ($)"
           placeholder="Ej: 1.000.000"
           min="1"
@@ -112,6 +113,7 @@ const interesCompuestoFaqs = [
 
         <CalculatorField
           id="tasa-anual"
+          format="decimal"
           label="Tasa anual (%)"
           placeholder="Ej: 8"
           min="0.01"
@@ -380,6 +382,10 @@ const interesCompuestoFaqs = [
 
 <script>
   import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
+  import {
     calculateCompoundInterest,
     type CompoundInterestOutput,
   } from "@/application/use-cases/CalculateCompoundInterest";
@@ -571,16 +577,17 @@ const interesCompuestoFaqs = [
   document.getElementById("calcBtn")?.addEventListener("click", () => {
     hideError();
     scenarioLastInputs = null;
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showError(invalid);
+      return;
+    }
     const scenarioForm = document.getElementById("calculator-form-card");
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const capital = parseFloat(
-      (document.getElementById("capital-inicial") as HTMLInputElement).value
-    );
-    const tasaPct = parseFloat(
-      (document.getElementById("tasa-anual") as HTMLInputElement).value
-    );
+    const capital = parseFloat(fieldValue("capital-inicial"));
+    const tasaPct = parseFloat(fieldValue("tasa-anual"));
     const anos = parseInt(
       (document.getElementById("periodo-anos") as HTMLInputElement).value
     );

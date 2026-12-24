@@ -1,6 +1,92 @@
 {
   "corrections": [
     {
+      "id": "calculadoras-montos-con-separador-de-miles",
+      "date": "2026-12-24",
+      "title": "Montos con punto de miles en 17 calculadoras",
+      "pages": [
+        {
+          "href": "/calculadoras/actualizador-inflacion/",
+          "label": "Actualizador de inflación"
+        },
+        {
+          "href": "/calculadoras/boleta-honorarios-liquido/",
+          "label": "Boleta de honorarios líquido"
+        },
+        {
+          "href": "/calculadoras/comisiones-afp/",
+          "label": "Comisiones de AFP"
+        },
+        {
+          "href": "/calculadoras/credito-consumo/",
+          "label": "Crédito de consumo"
+        },
+        {
+          "href": "/calculadoras/dividendo-hipotecario/",
+          "label": "Dividendo hipotecario"
+        },
+        {
+          "href": "/calculadoras/finiquito-indemnizacion/",
+          "label": "Finiquito e indemnización"
+        },
+        {
+          "href": "/calculadoras/gratificacion-legal/",
+          "label": "Gratificación legal"
+        },
+        {
+          "href": "/calculadoras/impuesto-segunda-categoria/",
+          "label": "Impuesto de segunda categoría"
+        },
+        {
+          "href": "/calculadoras/interes-compuesto/",
+          "label": "Interés compuesto"
+        },
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Operación Renta"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Prepago de crédito"
+        },
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Reajuste de arriendo"
+        },
+        {
+          "href": "/calculadoras/seguro-cesantia/",
+          "label": "Seguro de cesantía"
+        },
+        {
+          "href": "/calculadoras/simulador-jubilacion/",
+          "label": "Simulador de jubilación"
+        },
+        {
+          "href": "/calculadoras/simulador-renegociacion/",
+          "label": "Simulador de renegociación"
+        },
+        {
+          "href": "/calculadoras/sueldo-liquido/",
+          "label": "Sueldo líquido"
+        },
+        {
+          "href": "/calculadoras/tarjeta-credito/",
+          "label": "Tarjeta de crédito"
+        }
+      ],
+      "wrong": [
+        "Un monto escrito como 500.000 se calculaba como 500 pesos, y 1.500.000 como 1,5, sin ningún aviso.",
+        "Según el navegador, una tasa con coma decimal podía leerse mal: 2,5 como 25."
+      ],
+      "fixed": [
+        "Los montos aceptan separador de miles y las tasas aceptan coma o punto.",
+        "Un número que no se entiende muestra un error en vez de un resultado."
+      ],
+      "sources": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
+      "affected": "Personas que escribieron montos con puntos o tasas con coma en estas calculadoras. Conviene repetir esos cálculos.",
+      "prevention": "Probar cada calculadora en el navegador con los formatos de monto que ella misma sugiere."
+    },
+    {
       "id": "operacion-renta-plazo-con-pago",
       "date": "2026-12-24",
       "title": "Plazo de la declaración con pago y rebajas en el glosario",

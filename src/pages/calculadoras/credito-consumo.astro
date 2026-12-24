@@ -119,6 +119,7 @@ const creditoConsumoFaqs = [
 
         <CalculatorField
           id="monto"
+          format="pesos"
           label="Monto del crédito ($)"
           placeholder="Ej: 2.000.000"
           min="0"
@@ -166,6 +167,7 @@ const creditoConsumoFaqs = [
           </fieldset>
           <CalculatorField
             id="tasa"
+            format="decimal"
             label="Tasa de interés (%)"
             placeholder="Ej: 3.49"
             min="0"
@@ -181,6 +183,7 @@ const creditoConsumoFaqs = [
 
         <CalculatorField
           id="seguro"
+          format="pesos"
           label="Seguro mensual ($) — opcional"
           placeholder="Ej: 5.000"
           min="0"
@@ -190,6 +193,7 @@ const creditoConsumoFaqs = [
 
         <CalculatorField
           id="gastos"
+          format="pesos"
           label="Gastos notariales / operacionales ($) — opcional"
           placeholder="Ej: 50.000"
           min="0"
@@ -366,6 +370,10 @@ const creditoConsumoFaqs = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { calculateConsumerCredit } from "@/application/use-cases/CalculateConsumerCredit";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -420,33 +428,28 @@ const creditoConsumoFaqs = [
     hideError();
     setLoading(true);
     scenarioLastInputs = null;
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showError(invalid);
+      setLoading(false);
+      return;
+    }
     const scenarioForm = document.getElementById("calculator-form-card");
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const monto =
-      parseFloat(
-        (document.getElementById("monto") as HTMLInputElement).value
-      ) || 0;
+    const monto = parseFloat(fieldValue("monto")) || 0;
     const plazo =
       parseInt((document.getElementById("plazo") as HTMLInputElement).value) ||
       0;
-    const tasaRaw =
-      parseFloat((document.getElementById("tasa") as HTMLInputElement).value) ||
-      0;
+    const tasaRaw = parseFloat(fieldValue("tasa")) || 0;
     const tipoTasa = (
       document.querySelector(
         "input[name='tasa-tipo']:checked"
       ) as HTMLInputElement
     )?.value;
-    const seguro =
-      parseFloat(
-        (document.getElementById("seguro") as HTMLInputElement).value
-      ) || 0;
-    const gastos =
-      parseFloat(
-        (document.getElementById("gastos") as HTMLInputElement).value
-      ) || 0;
+    const seguro = parseFloat(fieldValue("seguro")) || 0;
+    const gastos = parseFloat(fieldValue("gastos")) || 0;
 
     if (monto <= 0 || plazo <= 0 || tasaRaw <= 0) {
       showError("Por favor ingresa monto, plazo y tasa.");

@@ -144,6 +144,7 @@ const calculatorNextStepItems = [
         <div id="campos-uf">
           <CalculatorField
             id="arriendo-uf"
+            format="decimal"
             label="Monto del arriendo en UF"
             placeholder="Ej: 15.5"
             min="0"
@@ -151,15 +152,17 @@ const calculatorNextStepItems = [
           />
           <CalculatorField
             id="uf-antes"
+            format="pesos"
             label="Valor UF al pagar el último arriendo ($)"
             placeholder="Ej: 38.500"
             min="0"
           />
           <CalculatorField
             id="uf-hoy"
+            format="pesos"
             label="Valor UF hoy ($)"
             min="0"
-            value={String(economicParameters.uf)}
+            value={economicParameters.uf.toFixed(2)}
             hint="Valor cargado desde parámetros económicos vigentes. Ajusta si es necesario."
           />
         </div>
@@ -168,6 +171,7 @@ const calculatorNextStepItems = [
         <div id="campos-ipc" class="hidden">
           <CalculatorField
             id="arriendo-pesos-ipc"
+            format="pesos"
             label="Arriendo actual en pesos ($)"
             placeholder="Ej: 450.000"
             min="0"
@@ -175,6 +179,7 @@ const calculatorNextStepItems = [
           <div class="mb-4">
             <CalculatorField
               id="ipc-variacion"
+              format="decimal"
               label="Variación IPC del período (%)"
               placeholder="Ej: 4.7"
               step="0.1"
@@ -200,6 +205,7 @@ const calculatorNextStepItems = [
         <div id="campos-pesos" class="hidden">
           <CalculatorField
             id="arriendo-pesos"
+            format="pesos"
             label="Arriendo actual en pesos ($)"
             placeholder="Ej: 450.000"
             min="0"
@@ -340,6 +346,10 @@ const calculatorNextStepItems = [
 
 <script>
   import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
+  import {
     calculateIpcRentAdjustment,
     calculateUfRentAdjustment,
   } from "@/application/use-cases/CalculateRentAdjustment";
@@ -416,16 +426,18 @@ const calculatorNextStepItems = [
   });
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     clearInlineError();
     const tipo = (
       document.querySelector("input[name='tipo']:checked") as HTMLInputElement
     )?.value;
 
     if (tipo === "pesos") {
-      const arriendo =
-        parseFloat(
-          (document.getElementById("arriendo-pesos") as HTMLInputElement).value
-        ) || 0;
+      const arriendo = parseFloat(fieldValue("arriendo-pesos")) || 0;
       if (arriendo <= 0) {
         showInlineError(
           "Ingresa el arriendo actual en pesos para mostrar el caso de contrato sin reajuste automático."
@@ -474,18 +486,9 @@ const calculatorNextStepItems = [
     }
 
     if (tipo === "uf") {
-      const arriendoUF =
-        parseFloat(
-          (document.getElementById("arriendo-uf") as HTMLInputElement).value
-        ) || 0;
-      const ufAntes =
-        parseFloat(
-          (document.getElementById("uf-antes") as HTMLInputElement).value
-        ) || 0;
-      const ufHoy =
-        parseFloat(
-          (document.getElementById("uf-hoy") as HTMLInputElement).value
-        ) || 0;
+      const arriendoUF = parseFloat(fieldValue("arriendo-uf")) || 0;
+      const ufAntes = parseFloat(fieldValue("uf-antes")) || 0;
+      const ufHoy = parseFloat(fieldValue("uf-hoy")) || 0;
 
       if (arriendoUF <= 0 || ufAntes <= 0 || ufHoy <= 0) {
         showInlineError("Completa todos los campos de UF antes de calcular.");
@@ -568,14 +571,8 @@ const calculatorNextStepItems = [
     }
 
     if (tipo === "ipc") {
-      const arriendoPesos =
-        parseFloat(
-          (document.getElementById("arriendo-pesos-ipc") as HTMLInputElement)
-            .value
-        ) || 0;
-      const ipcVariacion = parseFloat(
-        (document.getElementById("ipc-variacion") as HTMLInputElement).value
-      );
+      const arriendoPesos = parseFloat(fieldValue("arriendo-pesos-ipc")) || 0;
+      const ipcVariacion = parseFloat(fieldValue("ipc-variacion"));
 
       if (arriendoPesos <= 0 || isNaN(ipcVariacion)) {
         showInlineError(

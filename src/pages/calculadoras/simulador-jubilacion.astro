@@ -110,6 +110,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="sueldo"
+          format="pesos"
           label="Sueldo bruto mensual actual ($)"
           placeholder="Ej: 1.200.000"
           min="0"
@@ -117,6 +118,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="saldo-actual"
+          format="pesos"
           label="Saldo actual en AFP ($) — opcional"
           placeholder="Ej: 8.000.000"
           min="0"
@@ -324,6 +326,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { simulateRetirementProjection } from "@/application/use-cases/SimulateRetirementProjection";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -400,6 +406,11 @@ const calculatorNextStepItems = [
   document.getElementById("calcBtn")?.addEventListener("click", () => {
     clearInlineError();
     scenarioLastInputs = null;
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     const scenarioForm = document.getElementById("calculator-form-card");
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
@@ -411,14 +422,8 @@ const calculatorNextStepItems = [
       parseInt(
         (document.getElementById("edad-jubilacion") as HTMLInputElement).value
       ) || 65;
-    const sueldo =
-      parseFloat(
-        (document.getElementById("sueldo") as HTMLInputElement).value
-      ) || 0;
-    const saldoInicial =
-      parseFloat(
-        (document.getElementById("saldo-actual") as HTMLInputElement).value
-      ) || 0;
+    const sueldo = parseFloat(fieldValue("sueldo")) || 0;
+    const saldoInicial = parseFloat(fieldValue("saldo-actual")) || 0;
     const rentAnual =
       parseFloat(
         (document.getElementById("rentabilidad") as HTMLSelectElement).value

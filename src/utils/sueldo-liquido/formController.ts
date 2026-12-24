@@ -11,7 +11,11 @@ import {
   snapshotInputs,
 } from "@/utils/calculatorScenariosUI";
 import { createScenarioSaveAdapter } from "@/utils/calculatorScenarioSave";
-import { parseCLNumber } from "@/utils/parseCLNumber";
+import {
+  fieldValue,
+  invalidFieldMessage,
+  parseFieldValue,
+} from "@/utils/calculatorFieldValue";
 import { renderInvalidResultState } from "@/utils/calculatorResultState";
 import {
   renderAfpComparison,
@@ -144,10 +148,7 @@ function getCommonInputs() {
       ) as HTMLInputElement
     )?.value
   );
-  const isapreAdicional =
-    parseFloat(
-      (document.getElementById("isapre-adicional") as HTMLInputElement).value
-    ) || 0;
+  const isapreAdicional = parseFloat(fieldValue("isapre-adicional")) || 0;
   return {
     afpTasaPercent,
     healthSystem,
@@ -236,10 +237,19 @@ function handleCalculate(): void {
   const scenarioCandidateInputs = scenarioForm
     ? snapshotInputs(scenarioForm)
     : null;
+  // En "bruto a líquido" el modo avanzado cuenta aunque esté plegado.
+  const invalid = invalidFieldMessage(
+    [],
+    getModo() === "bruto-a-liquido" ? "advanced-fields" : undefined
+  );
+  if (invalid) {
+    showError(invalid);
+    renderInvalidResultState();
+    setLoading(false);
+    return;
+  }
   const modo = getModo();
-  const rawInput =
-    parseFloat((document.getElementById("sueldo") as HTMLInputElement).value) ||
-    0;
+  const rawInput = parseFloat(fieldValue("sueldo")) || 0;
   hideError();
   if (rawInput <= 0) {
     showError("Por favor ingresa un monto válido.");
@@ -312,9 +322,7 @@ function handleCalculate(): void {
       mode: "liquido-a-bruto",
     });
   } else {
-    const imponibleRaw = parseFloat(
-      (document.getElementById("sueldo-imponible") as HTMLInputElement).value
-    );
+    const imponibleRaw = parseFloat(fieldValue("sueldo-imponible"));
     const imponible =
       Number.isFinite(imponibleRaw) && imponibleRaw > 0
         ? imponibleRaw
@@ -323,30 +331,12 @@ function handleCalculate(): void {
     // Advanced mode extras
     const jornadaFraction = getJornadaFraction();
     const rawInputEscalado = Math.round(rawInput * jornadaFraction);
-    const gratificacion =
-      parseFloat(
-        (document.getElementById("gratificacion") as HTMLInputElement)?.value
-      ) || 0;
-    const horasExtra =
-      parseFloat(
-        (document.getElementById("horas-extra") as HTMLInputElement)?.value
-      ) || 0;
-    const colacion =
-      parseFloat(
-        (document.getElementById("colacion") as HTMLInputElement)?.value
-      ) || 0;
-    const movilizacion =
-      parseFloat(
-        (document.getElementById("movilizacion") as HTMLInputElement)?.value
-      ) || 0;
-    const otrosDescuentos =
-      parseFloat(
-        (document.getElementById("otros-descuentos") as HTMLInputElement)?.value
-      ) || 0;
-    const apvRegimenB =
-      parseFloat(
-        (document.getElementById("apv-regimen-b") as HTMLInputElement)?.value
-      ) || 0;
+    const gratificacion = parseFloat(fieldValue("gratificacion")) || 0;
+    const horasExtra = parseFloat(fieldValue("horas-extra")) || 0;
+    const colacion = parseFloat(fieldValue("colacion")) || 0;
+    const movilizacion = parseFloat(fieldValue("movilizacion")) || 0;
+    const otrosDescuentos = parseFloat(fieldValue("otros-descuentos")) || 0;
+    const apvRegimenB = parseFloat(fieldValue("apv-regimen-b")) || 0;
 
     const grossBase = rawInputEscalado + gratificacion + horasExtra;
     const noImponiblesExtra = colacion + movilizacion;
@@ -478,8 +468,7 @@ export function setupFormListeners(): void {
     ?.addEventListener("click", async () => {
       const p = new URLSearchParams();
       const modo = getModo();
-      const sueldoVal =
-        (document.getElementById("sueldo") as HTMLInputElement)?.value ?? "";
+      const sueldoVal = fieldValue("sueldo");
       p.set(modo === "liquido-a-bruto" ? "liquido" : "bruto", sueldoVal);
 
       const afpSelect = document.getElementById(
@@ -588,9 +577,7 @@ export function setupFormListeners(): void {
 
   // ── Auto-cálculo en tiempo real (debounced 600 ms) ──
   document.getElementById("sueldo")?.addEventListener("input", () => {
-    const val = parseFloat(
-      (document.getElementById("sueldo") as HTMLInputElement).value
-    );
+    const val = parseFloat(fieldValue("sueldo"));
     if (getModo() === "bruto-a-liquido")
       checkMinWage(val, getJornadaFraction());
     clearTimeout(autoCalcTimer);
@@ -605,9 +592,7 @@ export function setupFormListeners(): void {
   document.getElementById("sueldo-imponible")?.addEventListener("input", () => {
     clearTimeout(autoCalcTimer);
     autoCalcTimer = setTimeout(() => {
-      const sueldoVal = parseFloat(
-        (document.getElementById("sueldo") as HTMLInputElement).value
-      );
+      const sueldoVal = parseFloat(fieldValue("sueldo"));
       if (sueldoVal > 0) {
         (document.getElementById("calcBtn") as HTMLButtonElement)?.click();
       }
@@ -639,7 +624,7 @@ export function setupFormListeners(): void {
       // first-comma-only replace on global comma handling. Identical on
       // healthy inputs; malformed multi-comma params now reject
       // (undefined) instead of parseFloat's partial parse.
-      const amount = parseCLNumber((bruto ?? liquido)!);
+      const amount = parseFieldValue((bruto ?? liquido)!, "pesos");
       if (amount !== undefined && amount > 0) {
         const sueldoInput = document.getElementById(
           "sueldo"
@@ -651,7 +636,7 @@ export function setupFormListeners(): void {
     // Pre-fill imponible (bruto mode only)
     if (imponible && !liquido) {
       // Shared Chilean parser (plan 107): see first-comma-only note above.
-      const amount = parseCLNumber(imponible);
+      const amount = parseFieldValue(imponible, "pesos");
       if (amount !== undefined && amount > 0) {
         const imponibleInput = document.getElementById(
           "sueldo-imponible"
