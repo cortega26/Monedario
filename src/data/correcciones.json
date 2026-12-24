@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "impuesto-segunda-categoria-base",
+      "date": "2026-12-24",
+      "title": "Base del impuesto en la calculadora de segunda categoría",
+      "pages": [
+        {
+          "href": "/calculadoras/impuesto-segunda-categoria/",
+          "label": "Calculadora de impuesto de segunda categoría"
+        }
+      ],
+      "wrong": [
+        "Aplicaba la tabla del SII al sueldo imponible completo, sin descontar AFP, salud ni seguro de cesantía. Por eso mostraba más impuesto del que corresponde: con $1.200.000 indicaba $8.687 al mes y el impuesto es $0 (AFP Habitat, contrato indefinido, UTM de diciembre de 2026)."
+      ],
+      "fixed": [
+        "La calculadora pide la AFP y el tipo de contrato, descuenta las cotizaciones obligatorias con sus topes y aplica la tabla a la renta líquida imponible. El resultado muestra cada descuento."
+      ],
+      "sources": "https://www.bcn.cl/leychile/navegar?idNorma=6368 https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+      "affected": "Personas que estimaron su impuesto único mensual o anual con esta calculadora.",
+      "prevention": "Una prueba automática compara el resultado con una derivación independiente y con la calculadora de sueldo líquido."
+    },
+    {
       "id": "calculadora-apv-reparto-limite-conjunto",
       "date": "2026-12-24",
       "title": "Reparto sobre las 600 UF, traspaso y fuente en la calculadora APV",
