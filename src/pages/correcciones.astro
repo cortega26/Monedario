@@ -94,7 +94,6 @@ const areas = ["all", ...new Set(corrections.flatMap(correctionAreas))].sort();
         role="search"
         aria-label="Buscar correcciones"
         class="mt-4 flex max-w-2xl flex-col gap-3 sm:flex-row"
-        onsubmit="return false;"
       >
         <div class="flex-1">
           <label for="corrections-query" class="sr-only">
@@ -187,7 +186,7 @@ const areas = ["all", ...new Set(corrections.flatMap(correctionAreas))].sort();
                       </>
                     ))}
                   </p>
-                  <dl class="space-y-4 text-sm leading-relaxed text-secondary">
+                  <dl class="space-y-4 text-sm leading-relaxed break-words text-secondary">
                     <div>
                       <dt class="font-semibold text-foreground">
                         Qué estaba incorrecto
@@ -304,6 +303,8 @@ const areas = ["all", ...new Set(corrections.flatMap(correctionAreas))].sort();
       emptyEl?.classList.toggle("hidden", visible > 0);
     }
 
+    // Un `onsubmit` en el marcado lo bloquea la CSP: Enter recargaría la página.
+    form.addEventListener("submit", event => event.preventDefault());
     queryInput?.addEventListener("input", applyFilter);
     areaSelect?.addEventListener("change", applyFilter);
   }
