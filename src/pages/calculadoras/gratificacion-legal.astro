@@ -56,7 +56,7 @@ const calculatorNextStepItems = [
 const gratiFaqs = [
   {
     question: "¿Cuánto es el tope de gratificación legal en Chile?",
-    answer: `El tope anual es 4,75 IMM. Con el IMM vigente de ${fmt(immMensual)}, el tope anual es ${fmt(topeAnual)} y el tope mensualizado es ${fmt(topeMensual)} al mes.`,
+    answer: `Si tu empleador paga el 25% (art. 50), el tope anual es 4,75 IMM. Con el IMM vigente de ${fmt(immMensual)}, el tope anual es ${fmt(topeAnual)} y el tope mensualizado es ${fmt(topeMensual)} al mes. El reparto de utilidades del art. 47 no tiene ese tope.`,
   },
   {
     question: "¿La gratificación mensualizada es imponible?",
@@ -67,7 +67,7 @@ const gratiFaqs = [
     question:
       "¿Cuál es la diferencia entre el 25% y el porcentaje de utilidades?",
     answer:
-      "El art. 50 CT (25% mensualizado) es la forma más común: el empleador no comparte sus utilidades, sino que paga un 25% extra del sueldo mensual del trabajador, con tope. El art. 47 CT (% de utilidades) obliga a los empleadores que obtuvieron utilidades a distribuir el 30% de estas entre todos sus trabajadores, en proporción a los días y remuneraciones, también con el tope de 4,75 IMM.",
+      "El art. 50 CT (25% mensualizado) es la forma más común: el empleador no comparte sus utilidades, sino que paga un 25% extra del sueldo mensual del trabajador, con tope. El art. 47 CT (% de utilidades) obliga a los empleadores que obtuvieron utilidades a distribuir el 30% de estas entre todos sus trabajadores, en proporción a lo que ganó cada uno en el año. Ese reparto no tiene tope por persona: el de 4,75 IMM rige solo para el 25% del art. 50, y el empleador elige cuál de las dos modalidades usar.",
   },
   {
     question: "¿Qué hago si mi empleador no paga la gratificación legal?",
@@ -161,6 +161,7 @@ const gratiFaqs = [
             format="pesos"
             label="Utilidades líquidas del empleador en el año ($)"
             placeholder="Ej: 50.000.000"
+            hint="No es la utilidad del balance: es la que determina el SII para el impuesto a la renta, menos el 10% del capital propio del empleador (art. 48)."
             min="1"
             step="1"
             inputClass="text-lg"
@@ -207,14 +208,16 @@ const gratiFaqs = [
 
         <p class="mt-4 text-xs text-muted">
           IMM vigente: {fmt(immMensual)} (desde {DEFAULT_IMM_EFFECTIVE_DATE}).
-          Tope mensual: {fmt(topeMensual)}.
+          Tope mensual del art. 50: {fmt(topeMensual)}.
         </p>
       </div>
 
       <!-- COLUMNA DERECHA: referencia -->
       <div class="space-y-5">
         <div class="rounded-xl border border-border p-5">
-          <h2 class="mb-3 text-base font-semibold">Topes legales vigentes</h2>
+          <h2 class="mb-3 text-base font-semibold">
+            Topes del art. 50 vigentes
+          </h2>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between border-b border-border py-1.5">
               <span class="text-secondary">IMM mensual vigente</span>
@@ -274,7 +277,7 @@ const gratiFaqs = [
         usada) permite pagar el 25% de la remuneración mensual mes a mes, con el
         tope de 4,75 IMM al año. El <strong>art. 47</strong> obliga a repartir
         el 30% de las utilidades del ejercicio entre todos los trabajadores, en
-        proporción a sus días y remuneraciones.
+        proporción a lo que ganó cada uno en el año y sin tope por persona.
       </p>
       <p>
         Para entender todos los detalles, revisa la{" "}
@@ -323,7 +326,7 @@ const gratiFaqs = [
     />
     <ShareCalculatorResult />
     <MethodologyBlock
-      notes={`Modalidad A (art. 50 CT): gratificación mensual = min(remuneración × 0,25; tope_mensual). Tope mensual = round(4,75 × IMM ÷ 12) = ${fmt(topeMensual)}. Tope anual = round(4,75 × IMM) = ${fmt(topeAnual)}. IMM vigente: ${fmt(immMensual)} (ley 2026-06-16, vigente desde 2026-05-01). Modalidad B (art. 47 CT): base de reparto = 30% de utilidades líquidas; proporcional = base × (rem. trabajador / rem. total empresa); tope = 4,75 IMM anual. Los cálculos son estimados y no reemplazan la revisión de la liquidación real ni asesoría laboral.`}
+      notes={`Modalidad A (art. 50 CT): gratificación mensual = min(remuneración × 0,25; tope_mensual). Tope mensual = round(4,75 × IMM ÷ 12) = ${fmt(topeMensual)}. Tope anual = round(4,75 × IMM) = ${fmt(topeAnual)}. IMM vigente: ${fmt(immMensual)} (ley 2026-06-16, vigente desde 2026-05-01). Modalidad B (art. 47 CT): base de reparto = 30% de utilidades líquidas; proporcional = base × (rem. trabajador / rem. total empresa), sin tope por trabajador. La utilidad líquida es la del impuesto a la renta menos el 10% del capital propio (art. 48). Los cálculos son estimados y no reemplazan la revisión de la liquidación real ni asesoría laboral.`}
       sources={[
         {
           name: "Código del Trabajo — art. 47 a 52 (gratificación legal)",
@@ -455,7 +458,6 @@ const gratiFaqs = [
         utilidadesLiquidasEjercicio: util,
         remuneracionAnualTrabajador: remTrab,
         remuneracionAnualEmpresa: remEmp,
-        imm: immMensual,
       });
     }
 
@@ -473,10 +475,9 @@ const gratiFaqs = [
         : `Sin tope: tu 25% mensual (${fmt(result.gratificacionMensual)}) está bajo el tope de ${fmt(result.topeMensual)}`;
     } else {
       resultadoPrincipal.textContent = `${fmt(result.gratificacionAnual)} / año`;
-      resultadoSub.textContent = result.topeAplicado
-        ? `Tope de 4,75 IMM aplicado (bruto: ${fmt(result.gratificacionBruta)})`
-        : `Sin tope. Base de reparto: ${fmt(result.baseCalculo)} (30% de utilidades)`;
-      resultadoTope.textContent = `Tope anual 4,75 IMM = ${fmt(result.topeAnual)}`;
+      resultadoSub.textContent = `Tu parte de ${fmt(result.baseCalculo)} por repartir (30% de las utilidades líquidas)`;
+      resultadoTope.textContent =
+        "Sin tope por persona. Si tu empleador paga el 25% del art. 50, usa esa modalidad: su monto puede ser menor.";
     }
 
     resultado.classList.remove("hidden");

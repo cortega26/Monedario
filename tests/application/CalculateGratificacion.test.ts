@@ -53,41 +53,29 @@ describe("CalculateGratificacion — Modalidad A (25% mensualizado)", () => {
 });
 
 describe("CalculateGratificacion — Modalidad B (% utilidades)", () => {
-  it("calcula la proporción sobre las utilidades con tope 4,75 IMM", () => {
-    // Empresa con $200M de utilidades, nómina total $100M, trabajador $5M
-    const result = calculateGratificacion({
-      modalidad: "B",
-      utilidadesLiquidasEjercicio: 200_000_000,
-      remuneracionAnualTrabajador: 5_000_000,
-      remuneracionAnualEmpresa: 100_000_000,
-      imm: IMM,
-    });
-    expect(result.ok).toBe(true);
-    if (!result.ok || result.modalidad !== "B") return;
-    // base = 30% × 200M = 60M
-    expect(result.baseCalculo).toBe(60_000_000);
-    // bruta = 60M × (5M/100M) = 3M
-    expect(result.gratificacionBruta).toBe(3_000_000);
-    // tope = 4.75 × IMM ≈ 2629377 → tope aplicado
-    expect(result.topeAplicado).toBe(true);
-    expect(result.gratificacionAnual).toBe(Math.round(4.75 * IMM));
-  });
-
-  it("sin tope cuando la proporcional está por debajo de 4,75 IMM", () => {
-    // Empresa con $10M utilidades, nómina total $50M, trabajador $1M → bruta=$60.000
-    const result = calculateGratificacion({
-      modalidad: "B",
-      utilidadesLiquidasEjercicio: 10_000_000,
-      remuneracionAnualTrabajador: 1_000_000,
-      remuneracionAnualEmpresa: 50_000_000,
-      imm: IMM,
-    });
-    expect(result.ok).toBe(true);
-    if (!result.ok || result.modalidad !== "B") return;
-    expect(result.gratificacionBruta).toBe(60_000);
-    expect(result.topeAplicado).toBe(false);
-    expect(result.gratificacionAnual).toBe(60_000);
-  });
+  it.each([
+    // [utilidades, trabajador, empresa, 30% × utilidades × trabajador/empresa]
+    [200_000_000, 14_400_000, 144_000_000, 6_000_000],
+    [200_000_000, 5_000_000, 100_000_000, 3_000_000],
+    [10_000_000, 1_000_000, 50_000_000, 60_000],
+  ])(
+    "reparte sin el tope de 4,75 IMM: utilidades $%i, trabajador $%i, empresa $%i → $%i",
+    (utilidades, trabajador, empresa, expected) => {
+      expect(
+        calculateGratificacion({
+          modalidad: "B",
+          utilidadesLiquidasEjercicio: utilidades,
+          remuneracionAnualTrabajador: trabajador,
+          remuneracionAnualEmpresa: empresa,
+        })
+      ).toEqual({
+        ok: true,
+        modalidad: "B",
+        baseCalculo: utilidades * 0.3,
+        gratificacionAnual: expected,
+      });
+    }
+  );
 });
 
 describe("CalculateGratificacion — validaciones de entrada", () => {
