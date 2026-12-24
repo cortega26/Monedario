@@ -40,6 +40,16 @@ export interface IndependentContributionsOutput {
   uncovered: number;
 }
 
+/** Máximo imponible anual (DL 3.500 art. 90): 12 topes a la UF de diciembre. */
+export function annualTaxableCap(
+  year: Pick<
+    TaxYearParameters,
+    "pensionAndHealthMonthlyTaxableCapUf" | "ufDecember"
+  >
+): number {
+  return 12 * year.pensionAndHealthMonthlyTaxableCapUf * year.ufDecember;
+}
+
 export function calculateIndependentContributions(
   input: IndependentContributionsInput
 ): IndependentContributionsOutput {
@@ -55,11 +65,9 @@ export function calculateIndependentContributions(
   }
 
   const rules = taxYear.independentContributions;
-  const annualCap =
-    12 * taxYear.pensionAndHealthMonthlyTaxableCapUf * taxYear.ufDecember;
   const remainingCap = Math.max(
     0,
-    annualCap - Math.max(0, input.dependentTaxableIncome ?? 0)
+    annualTaxableCap(taxYear) - Math.max(0, input.dependentTaxableIncome ?? 0)
   );
   const obligated =
     coverage !== "exento" &&

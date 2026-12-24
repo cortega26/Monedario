@@ -7,7 +7,7 @@ describe("calculateHonorariosNet", () => {
     const result = calculateHonorariosNet({
       grossFee: 500000,
       issuedMonthsPerYear: 10,
-      currentDate: "2026-03-25",
+      issueYear: 2026,
     });
 
     expect(result.withholdingRatePercent).toBe(15.25);
@@ -16,26 +16,40 @@ describe("calculateHonorariosNet", () => {
     expect(result.annualGrossFees).toBe(5000000);
     expect(result.annualCoverageBase).toBe(4000000);
     expect(result.monthlyCoverageBaseEquivalent).toBeCloseTo(333333.3333, 3);
-    // Ventana fiscal vigente: julio 2025 – junio 2026
-    expect(result.annualCoverageWindow.startsOn).toBe("2025-07-01");
-    expect(result.annualCoverageWindow.endsOn).toBe("2026-06-30");
+    // Se declaran en abril de 2027 y cubren desde el 1 de julio siguiente.
+    expect(result.annualCoverageWindow.startsOn).toBe("2027-07-01");
+    expect(result.annualCoverageWindow.endsOn).toBe("2028-06-30");
+    expect(result.isCoverageBaseCapped).toBe(false);
   });
 
-  it("returns the next fiscal year window when called in July or later", () => {
+  it("limita la base anual a 12 topes imponibles (DL 3.500 art. 90)", () => {
     const result = calculateHonorariosNet({
-      grossFee: 500000,
-      currentDate: "2026-09-01",
+      grossFee: 8_000_000,
+      issueYear: 2026,
     });
+    expect(result.annualGrossFees).toBe(96_000_000);
+    expect(result.annualCoverageBase).toBeCloseTo(45_012_780, 6);
+    expect(result.monthlyCoverageBaseEquivalent).toBeCloseTo(3_751_065, 6);
+    expect(result.isCoverageBaseCapped).toBe(true);
+  });
 
-    expect(result.annualCoverageWindow.startsOn).toBe("2026-07-01");
-    expect(result.annualCoverageWindow.endsOn).toBe("2027-06-30");
+  it("aplica 16% a las boletas de 2027 y avisa que su tope es referencial", () => {
+    const result = calculateHonorariosNet({
+      grossFee: 1_000_000,
+      issueYear: 2027,
+    });
+    expect(result.withholdingAmount).toBe(160_000);
+    expect(result.annualTaxableCapYear).toBe(2026);
+    expect(result.assumptions.join(" ")).toContain(
+      "El tope de 2027 aún no se conoce"
+    );
   });
 
   it("allows an explicit annual gross amount when monthly issuance is irregular", () => {
     const result = calculateHonorariosNet({
       grossFee: 250000,
       annualGrossFees: 3600000,
-      withholdingRatePercent: 16,
+      issueYear: 2027,
     });
 
     expect(result.withholdingAmount).toBe(40000);
@@ -58,13 +72,16 @@ describe("calculateHonorariosNet — ejemplo de metodología (anti-drift)", () =
   });
 });
 
-describe("calculateHonorariosNet — currentDate inválido", () => {
-  it.each(["2026-08-19T15:00:00", "2026-8-5", "not-a-date"])(
-    "lanza en vez de ventana NaN para %s",
-    currentDate => {
-      expect(() =>
-        calculateHonorariosNet({ grossFee: 500000, currentDate })
-      ).toThrow("currentDate must be an ISO date in YYYY-MM-DD format.");
-    }
-  );
+describe("calculateHonorariosNet — entradas inválidas", () => {
+  it.each([
+    [{ issueYear: 2024 }, "No hay datos de retención"],
+    [{ grossFee: 0 }, "El monto bruto"],
+    [{ withholdingRatePercent: 0 }, "La retención debe ser"],
+    [{ issuedMonthsPerYear: 13 }, "Los meses con boletas"],
+    [{ annualGrossFees: -1 }, "El total bruto anual"],
+  ])("explica en español el error de %o", (override, message) => {
+    expect(() =>
+      calculateHonorariosNet({ grossFee: 500_000, issueYear: 2026, ...override })
+    ).toThrow(message);
+  });
 });

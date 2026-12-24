@@ -16,13 +16,20 @@ import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import { getPath } from "@/utils/getPath";
 import { calculateHonorariosNet } from "@/application/use-cases/CalculateHonorariosNet";
 import { honorariosWorkedExample } from "@/application/use-cases/CalculateHonorariosNet.methodology";
+import {
+  HONORARIOS_YEARS,
+  getHonorariosYear,
+  type HonorariosYear,
+} from "@/domain/taxation/honorariosYears";
 import { formatCLP } from "@/utils/formatCLP";
 
 const fmtClp = formatCLP;
 const exampleResult = calculateHonorariosNet({
   grossFee: 500_000,
-  withholdingRatePercent: 15.25,
+  issueYear: 2026,
 });
+const formatRate = (year: HonorariosYear) =>
+  getHonorariosYear(year).withholdingRatePercent.toLocaleString("es-CL");
 const guidePath = getPath("/posts/boleta-honorarios-2026-retencion-cobertura/");
 const rentaGuidePath = getPath("/posts/operacion-renta-f22-checklist/");
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
@@ -50,11 +57,11 @@ const calculatorNextStepItems = [
 ---
 
 <Layout
-  title="Calculadora Boleta de Honorarios 2026 | Líquido y retención"
+  title="Calculadora Boleta de Honorarios 2026 y 2027 | Líquido"
   description="Calcula cuánto te llega líquido por boleta, cuánto retiene el SII y cuál sería tu base anual de cobertura previsional orientativa."
 >
   <CalculatorJsonLd
-    name="Calculadora Boleta de Honorarios 2026 | Líquido y retención"
+    name="Calculadora Boleta de Honorarios 2026 y 2027 | Líquido"
     description="Calcula cuánto te llega líquido por boleta, cuánto retiene el SII y cuál sería tu base anual de cobertura previsional orientativa."
   />
   <Header />
@@ -69,7 +76,7 @@ const calculatorNextStepItems = [
     data-analytics-calculator-name="Calculadora Boleta Honorarios Liquido"
   >
     <CalculatorHero
-      title="Calculadora de Boleta de Honorarios 2026"
+      title="Calculadora de Boleta de Honorarios 2026 y 2027"
       description="Separa tres cosas que suelen mezclarse: cuánto te retienen al emitir la boleta, cuánto recibes líquido hoy y qué base anual usaría tu cobertura previsional orientativa."
       descriptionClass="max-w-2xl text-secondary"
     />
@@ -90,8 +97,25 @@ const calculatorNextStepItems = [
         />
 
         <CalculatorField
+          id="issue-year"
+          label="Año en que emites las boletas"
+          hint="Define la retención, el tope anual y el período de cobertura."
+        >
+          <select
+            id="issue-year"
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+          >
+            {HONORARIOS_YEARS.map(year => (
+              <option value={year} selected={year === 2026}>
+                {year} (retención {formatRate(year)}%)
+              </option>
+            ))}
+          </select>
+        </CalculatorField>
+
+        <CalculatorField
           id="issued-months"
-          label="Meses con boletas este año"
+          label="Meses con boletas en el año"
           min="1"
           max="12"
           value="12"
@@ -104,7 +128,7 @@ const calculatorNextStepItems = [
           label="Total bruto anual boleteado ($) - opcional"
           min="0"
           placeholder="Si ya sabes tu total anual, úsalo aquí"
-          hint="Reemplaza la proyección automática `boleta × meses`."
+          hint="Reemplaza la proyección automática (boleta × meses)."
         />
 
         <CalculatorField
@@ -115,7 +139,7 @@ const calculatorNextStepItems = [
           max="100"
           step="0.01"
           value="15.25"
-          hint="Para boletas emitidas en 2026 la tasa es 15,25%. Solo cámbiala si estás revisando otro año comercial."
+          hint="Se completa según el año elegido. Cámbiala solo si te retuvieron otro porcentaje."
         />
 
         <button
@@ -155,9 +179,9 @@ const calculatorNextStepItems = [
             </div>
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: boleta de $500.000 con retención de 15,25%. Retención
-            verificada: marzo 2026 (SII). Ingresa tus datos para ver tu
-            resultado.
+            Ejemplo: boleta de $500.000 emitida en 2026, con retención de
+            15,25%. Desde el 1 de enero de 2027 la retención es de 16% (SII).
+            Ingresa tus datos para ver tu resultado.
           </p>
         </div>
       </CalculatorResultPanel>
@@ -228,12 +252,22 @@ const calculatorNextStepItems = [
     <ShareCalculatorResult />
     <MethodologyBlock
       example={honorariosWorkedExample.example}
-      notes="La retención del 15,25% sobre el bruto es la tasa transitoria del año comercial 2026 (boletas emitidas en 2026, que se declaran en el AT2027) y sube gradualmente hasta el 17% en 2028. El líquido a recibir = bruto − retención. Para emisión oficial usa el Portal del SII con tu RUT y Clave Tributaria."
+      notes="La retención del 15,25% sobre el bruto es la tasa transitoria del año comercial 2026 (boletas emitidas en 2026, que se declaran en el AT2027). Sube a 16% para las emitidas en 2027 y a 17% desde 2028. La base anual de cobertura es el 80% del bruto, con un máximo de 12 veces el tope imponible mensual a la UF del 31 de diciembre: $45.012.780 para 2026. El líquido a recibir = bruto − retención. Para emisión oficial usa el Portal del SII con tu RUT y Clave Tributaria."
       sources={[
         {
-          name: "SII — Tasas de retención boleta de honorarios (transitoria 15,25%)",
-          url: "https://www.sii.cl",
-          date: "2026-03",
+          name: "SII — Aumento gradual de la retención de honorarios",
+          url: "https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html",
+          date: "2026-12",
+        },
+        {
+          name: "DL 3.500, art. 90 — Renta imponible anual y su límite",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=7147",
+          date: "2026-12",
+        },
+        {
+          name: "SII — Guía Práctica de Declaración de Renta 2026 (cobertura desde el 1 de julio)",
+          url: "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+          date: "2026-12",
         },
         {
           name: "SII — Art. 74 nº2 Ley de la Renta (texto vigente)",
@@ -259,6 +293,11 @@ const calculatorNextStepItems = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import { calculateHonorariosNet } from "@/application/use-cases/CalculateHonorariosNet";
+  import {
+    getHonorariosYear,
+    honorariosYearAt,
+    isHonorariosYear,
+  } from "@/domain/taxation/honorariosYears";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
   import {
@@ -318,6 +357,26 @@ const calculatorNextStepItems = [
     errorBox.classList.add("hidden");
   }
 
+  function fmtDate(iso: string): string {
+    return iso.split("-").reverse().join("/");
+  }
+
+  const yearSelect = document.getElementById("issue-year") as HTMLSelectElement;
+  const rateInput = document.getElementById(
+    "withholding-rate"
+  ) as HTMLInputElement;
+
+  function syncRateWithYear() {
+    const year = Number(yearSelect.value);
+    if (!isHonorariosYear(year)) return;
+    rateInput.value =
+      getHonorariosYear(year).withholdingRatePercent.toLocaleString("es-CL");
+  }
+
+  yearSelect.value = String(honorariosYearAt(new Date()));
+  syncRateWithYear();
+  yearSelect.addEventListener("change", syncRateWithYear);
+
   document.getElementById("calcBtn")?.addEventListener("click", () => {
     const invalid = invalidFieldMessage();
     if (invalid) {
@@ -343,6 +402,7 @@ const calculatorNextStepItems = [
     try {
       result = calculateHonorariosNet({
         grossFee,
+        issueYear: Number(yearSelect.value),
         issuedMonthsPerYear: issuedMonths,
         annualGrossFees:
           Number.isFinite(annualGrossRaw) && annualGrossRaw > 0
@@ -398,7 +458,7 @@ const calculatorNextStepItems = [
         "text-success"
       ),
       buildRow(
-        `Retención (${result.withholdingRatePercent.toFixed(2)}%)`,
+        `Retención (${result.withholdingRatePercent.toLocaleString("es-CL")}%)`,
         `− ${fmtCurrency(result.withholdingAmount)}`,
         "text-danger"
       ),
@@ -418,7 +478,9 @@ const calculatorNextStepItems = [
         "text-secondary"
       ),
       buildRow(
-        "Base anual de cobertura (80%)",
+        result.isCoverageBaseCapped
+          ? `Base anual de cobertura (tope ${result.annualTaxableCapYear})`
+          : "Base anual de cobertura (80%)",
         fmtCurrency(result.annualCoverageBase),
         "text-secondary"
       ),
@@ -428,8 +490,8 @@ const calculatorNextStepItems = [
         "text-secondary"
       ),
       buildRow(
-        "Ventana de cobertura estimada",
-        `${result.annualCoverageWindow.startsOn} → ${result.annualCoverageWindow.endsOn}`,
+        "Período de cobertura estimado",
+        `${fmtDate(result.annualCoverageWindow.startsOn)} al ${fmtDate(result.annualCoverageWindow.endsOn)}`,
         "text-secondary"
       ),
       assumptions
