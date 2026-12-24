@@ -104,13 +104,13 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="pago-minimo-pct"
           format="decimal"
-          label="Porcentaje de pago mínimo (%)"
+          label="Pago mínimo: % del saldo, además de los intereses"
           placeholder="Ej: 5"
-          min="1"
-          max="50"
+          min="5"
+          max="100"
           step="0.5"
           value="5"
-          hint="El pago mínimo varía por banco, generalmente entre 3% y 10% del saldo."
+          hint="Desde junio de 2026, el mínimo es al menos 5% del saldo más todos los intereses y cargos del mes. Tu banco puede exigir más."
         />
 
         <CalculatorField
@@ -119,7 +119,7 @@ const calculatorNextStepItems = [
           label="O bien, pago mensual fijo ($) — opcional"
           placeholder="Ej: 80.000"
           min="0"
-          hint="Si ingresas un monto fijo, se usa en lugar del porcentaje mínimo."
+          hint="Si ingresas un monto fijo, se usa en lugar del pago mínimo."
         />
 
         <button
@@ -165,8 +165,9 @@ const calculatorNextStepItems = [
             </div>
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: deuda de $500.000 al 3,49% mensual pagando el mínimo (5%).
-            Ingresa tus datos para ver tu resultado.
+            Ejemplo: deuda de $500.000 al 3,49% mensual pagando el mínimo
+            (intereses más 5% del saldo). Ingresa tus datos para ver tu
+            resultado.
           </p>
         </div>
       </CalculatorResultPanel>
@@ -176,10 +177,11 @@ const calculatorNextStepItems = [
     <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
       <h2>¿Por qué el pago mínimo es tan costoso?</h2>
       <p>
-        Cuando pagas solo el mínimo de tu tarjeta, la mayor parte de ese dinero
-        cubre los intereses del mes — no la deuda. El saldo baja muy lentamente,
-        y los intereses se calculan sobre ese saldo cada mes. El efecto es que
-        terminas pagando el doble o el triple del valor original.
+        El pago mínimo cubre los intereses del mes y solo una pequeña parte de
+        la deuda. Como se calcula sobre lo que debes, baja junto con el saldo:
+        cada mes abonas menos y la deuda se alarga por años. Una deuda de{" "}
+        {fmtClp(500_000)} al 3,49% mensual termina costando{" "}
+        {fmtClp(exampleResult.baseline.totalPaid)}.
       </p>
       <ul>
         <li>
@@ -197,7 +199,9 @@ const calculatorNextStepItems = [
         </li>
       </ul>
       <p class="text-sm text-muted">
-        Valores referenciales. La simulación asume cuotas constantes. Las TMC
+        Valores referenciales. La simulación supone que no haces compras nuevas
+        y que no hay cuotas, comisiones ni seguros. Con pago mínimo, la cuota
+        baja cada mes junto con el saldo; con pago fijo, se mantiene. Las TMC
         reales varían por banco y tipo de operación — verifica en la{" "}
         <a
           href="https://www.cmfchile.cl/portal/principal/623/w4-channel.html"
@@ -235,8 +239,13 @@ const calculatorNextStepItems = [
     />
     <MethodologyBlock
       example={creditCardCostWorkedExample.example}
-      notes="El costo total de la deuda con pago mínimo se calcula con la fórmula de amortización iterativa mes a mes. El pago mínimo usa el porcentaje informado por el emisor. La tasa de referencia máxima corresponde a la tasa máxima convencional CMF vigente para tarjetas de crédito."
+      notes="El costo se calcula mes a mes. El pago mínimo suma los intereses del mes y el porcentaje del saldo que ingresas, con el piso de 5% que fija la CMF desde el 4 de junio de 2026 (NCG 537). Al final, cuando ese porcentaje baja de $100, se abonan $100 al saldo para que la deuda termine. No se consideran compras nuevas, cuotas, comisiones ni seguros, que también se suman al mínimo. La tasa de referencia máxima corresponde a la tasa máxima convencional CMF vigente para tarjetas de crédito."
       sources={[
+        {
+          name: "CMF Chile — NCG 537, pago mínimo de tarjetas de crédito",
+          url: "https://www.cmfchile.cl/normativa/ncg_537_2025.pdf",
+          date: "2026-12",
+        },
         {
           name: "CMF Chile — Tasa máxima convencional tarjetas",
           url: "https://www.cmfchile.cl/portal/principal/623/w4-channel.html",
@@ -443,11 +452,18 @@ const calculatorNextStepItems = [
       buildRow("Intereses", fmt(resultadoDoble.totalInterest)),
       buildRow("Tiempo", tiempoDobleStr),
       buildRow(
-        "Ahorro vs mínimo",
+        simulacion.usesFixedPayment
+          ? "Ahorro frente a tu pago fijo"
+          : "Ahorro frente al mínimo",
         fmt(resultado.totalPaid - resultadoDoble.totalPaid),
         "text-success"
       )
     );
+
+    const belowMinimumNote = document.createElement("p");
+    belowMinimumNote.id = "aviso-bajo-minimo";
+    belowMinimumNote.className = "mt-4 text-sm text-danger";
+    belowMinimumNote.textContent = `Tu pago fijo es menor que el pago mínimo del primer mes (${fmt(simulacion.firstMinimumPayment)}). Si pagas menos que el mínimo, caes en mora.`;
 
     const resultContainer = document.getElementById("resultado-contenido");
     resultContainer?.replaceChildren(
@@ -460,8 +476,9 @@ const calculatorNextStepItems = [
       buildRow("Tiempo para saldar", tiempoStr, "text-danger"),
       buildRow(
         "Factor de costo",
-        `×${(resultado.totalPaid / deuda).toFixed(2)}`
+        `×${(resultado.totalPaid / deuda).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
       ),
+      ...(simulacion.isFixedPaymentBelowMinimum ? [belowMinimumNote] : []),
       ...(primerasCuotas.length > 0 ? [firstPaymentsBox] : []),
       doublePaymentBox
     );

@@ -55,7 +55,7 @@ describe("creditAmortization shared engine", () => {
     );
   });
 
-  it("matches the credit card repayment simulation when using the same floor rule", () => {
+  it("matches the credit card repayment simulation when using the CMF minimum", () => {
     const creditCard = simulateCreditCardCost({
       debt: 650000,
       monthlyRatePercent: 4.2,
@@ -66,8 +66,8 @@ describe("creditAmortization shared engine", () => {
     const sharedSimulation = simulateCreditRepayment({
       principal: 650000,
       monthlyRateDecimal: 0.042,
-      paymentStrategy: ({ balance }) => balance * 0.08,
-      paymentFloor: ({ interest }) => interest + 100,
+      paymentStrategy: ({ balance, interest }) =>
+        interest + Math.max(balance * 0.08, 100),
       maxMonths: 240,
       trackedMonths: 6,
     });

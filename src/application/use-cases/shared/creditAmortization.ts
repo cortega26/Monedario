@@ -9,6 +9,8 @@ export interface CreditRepaymentSimulation {
   totalPaid: number;
   totalInterest: number;
   firstMonthlyPayments: number[];
+  /** false si se llegó a maxMonths con saldo pendiente. */
+  isPaidOff: boolean;
 }
 
 export interface SimulateCreditRepaymentInput {
@@ -16,7 +18,6 @@ export interface SimulateCreditRepaymentInput {
   monthlyRateDecimal: number;
   maxMonths: number;
   paymentStrategy: (context: RepaymentStepContext) => number;
-  paymentFloor?: (context: RepaymentStepContext) => number;
   payoffThreshold?: number;
   trackedMonths?: number;
   /**
@@ -50,13 +51,8 @@ export function simulateCreditRepayment(
   while (balance > payoffThreshold && months < input.maxMonths) {
     const interest = balance * input.monthlyRateDecimal;
     const context = { balance, interest, month: months + 1 };
-    const plannedPayment = input.paymentStrategy(context);
-    const minimumPayment = input.paymentFloor ? input.paymentFloor(context) : 0;
     const amountDue = balance + interest;
-    const regularPayment = Math.min(
-      Math.max(plannedPayment, minimumPayment),
-      amountDue
-    );
+    const regularPayment = Math.min(input.paymentStrategy(context), amountDue);
     const isRoundingResidue =
       context.month === input.contractMonths &&
       amountDue - regularPayment < regularPayment / 2;
@@ -76,5 +72,6 @@ export function simulateCreditRepayment(
     totalPaid,
     totalInterest: totalPaid - input.principal,
     firstMonthlyPayments,
+    isPaidOff: balance <= payoffThreshold,
   };
 }
