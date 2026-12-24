@@ -113,6 +113,7 @@ const calculatorNextStepItems = [
       <div id="calculator-form-card" class="mb-6 max-w-sm">
         <CalculatorField
           id="imponible"
+          format="pesos"
           label="Sueldo imponible mensual ($) — opcional"
           placeholder="Ej: 1.200.000"
           min="0"
@@ -310,6 +311,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { compareAfpCommissions } from "@/application/use-cases/CompareAfpCommissions";
   import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
@@ -325,24 +330,20 @@ const calculatorNextStepItems = [
   const fmt = formatCLP;
 
   function calcular() {
-    const rawImponible = (
-      document.getElementById("imponible") as HTMLInputElement
-    ).value;
+    const rawImponible = fieldValue("imponible");
     const errorEl = document.getElementById("imponible-error");
     const parsed = parseFloat(rawImponible);
-
-    // Un imponible negativo haría fallar el cálculo: lo tratamos como entrada
-    // inválida y mostramos un mensaje en vez de propagar un error.
-    if (rawImponible.trim() && (isNaN(parsed) || parsed < 0)) {
-      if (errorEl) {
-        errorEl.textContent = "Ingresa un sueldo imponible válido (0 o mayor).";
-        errorEl.classList.remove("hidden");
-      }
-      return;
+    // Un monto que no se entiende o negativo muestra un mensaje y vacía la
+    // tabla, para no dejar montos de un cálculo anterior.
+    const message =
+      invalidFieldMessage() ??
+      (parsed < 0 ? "Ingresa un sueldo imponible válido (0 o mayor)." : null);
+    if (errorEl) {
+      errorEl.textContent = message ?? "";
+      errorEl.classList.toggle("hidden", !message);
     }
-    if (errorEl) errorEl.classList.add("hidden");
 
-    const imponible = parsed > 0 ? parsed : 0;
+    const imponible = !message && parsed > 0 ? parsed : 0;
 
     const rows =
       document.querySelectorAll<HTMLTableRowElement>("#afp-table-body tr");
@@ -384,6 +385,7 @@ const calculatorNextStepItems = [
     // Savings summary
     const summaryEl = document.getElementById("savings-summary");
     const summaryText = document.getElementById("savings-text");
+    summaryEl?.classList.toggle("hidden", !(imponible > 0));
     if (summaryEl && summaryText && imponible > 0) {
       const maxExtraMonthly = comparison.maxExtraMonthlyCost;
       const maxExtraAnnual = comparison.maxExtraAnnualCost;

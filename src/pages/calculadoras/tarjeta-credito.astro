@@ -83,6 +83,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="deuda"
+          format="pesos"
           label="Deuda actual ($)"
           placeholder="Ej: 500.000"
           min="0"
@@ -90,6 +91,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="tasa"
+          format="decimal"
           label="Tasa de interés mensual (%)"
           placeholder="Ej: 3.5"
           min="0"
@@ -101,6 +103,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="pago-minimo-pct"
+          format="decimal"
           label="Porcentaje de pago mínimo (%)"
           placeholder="Ej: 5"
           min="1"
@@ -112,6 +115,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="pago-fijo"
+          format="pesos"
           label="O bien, pago mensual fijo ($) — opcional"
           placeholder="Ej: 80.000"
           min="0"
@@ -257,6 +261,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { simulateCreditCardCost } from "@/application/use-cases/SimulateCreditCardCost";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -311,25 +319,20 @@ const calculatorNextStepItems = [
     hideError();
     setLoading(true);
     scenarioLastInputs = null;
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showError(invalid);
+      setLoading(false);
+      return;
+    }
     const scenarioForm = document.getElementById("calculator-form-card");
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const deuda =
-      parseFloat(
-        (document.getElementById("deuda") as HTMLInputElement).value
-      ) || 0;
-    const tasaMensual =
-      parseFloat((document.getElementById("tasa") as HTMLInputElement).value) /
-      100;
-    const pctMinimo =
-      parseFloat(
-        (document.getElementById("pago-minimo-pct") as HTMLInputElement).value
-      ) / 100;
-    const pagoFijo =
-      parseFloat(
-        (document.getElementById("pago-fijo") as HTMLInputElement).value
-      ) || 0;
+    const deuda = parseFloat(fieldValue("deuda")) || 0;
+    const tasaMensual = parseFloat(fieldValue("tasa")) / 100;
+    const pctMinimo = parseFloat(fieldValue("pago-minimo-pct")) / 100;
+    const pagoFijo = parseFloat(fieldValue("pago-fijo")) || 0;
 
     if (deuda <= 0) {
       showError("Por favor ingresa una deuda válida.");

@@ -83,6 +83,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="gross-fee"
+          format="pesos"
           label="Monto bruto de una boleta ($)"
           min="0"
           placeholder="Ej: 500.000"
@@ -99,6 +100,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="annual-gross"
+          format="pesos"
           label="Total bruto anual boleteado ($) - opcional"
           min="0"
           placeholder="Si ya sabes tu total anual, úsalo aquí"
@@ -107,6 +109,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="withholding-rate"
+          format="decimal"
           label="Retención aplicada (%)"
           min="0"
           max="100"
@@ -251,6 +254,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { calculateHonorariosNet } from "@/application/use-cases/CalculateHonorariosNet";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
@@ -312,23 +319,20 @@ const calculatorNextStepItems = [
   }
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     clearInlineError();
 
-    const grossFee =
-      parseFloat(
-        (document.getElementById("gross-fee") as HTMLInputElement).value
-      ) || 0;
+    const grossFee = parseFloat(fieldValue("gross-fee")) || 0;
     const issuedMonths =
       parseInt(
         (document.getElementById("issued-months") as HTMLInputElement).value
       ) || 0;
-    const annualGrossRaw = parseFloat(
-      (document.getElementById("annual-gross") as HTMLInputElement).value
-    );
-    const withholdingRate =
-      parseFloat(
-        (document.getElementById("withholding-rate") as HTMLInputElement).value
-      ) || 0;
+    const annualGrossRaw = parseFloat(fieldValue("annual-gross"));
+    const withholdingRate = parseFloat(fieldValue("withholding-rate")) || 0;
 
     if (grossFee <= 0) {
       showInlineError("Ingresa un monto bruto válido antes de calcular.");

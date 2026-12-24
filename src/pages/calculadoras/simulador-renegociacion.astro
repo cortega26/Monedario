@@ -104,7 +104,9 @@ const calculatorNextStepItems = [
           <div id="deudas-container" class="space-y-3">
             <div class="deuda-row flex flex-wrap items-center gap-2">
               <input
-                type="number"
+                type="text"
+                inputmode="numeric"
+                data-format="pesos"
                 aria-label="Monto de la deuda vencida 1 en pesos"
                 placeholder="Monto ($) Ej: 1.500.000"
                 min="0"
@@ -128,7 +130,9 @@ const calculatorNextStepItems = [
             </div>
             <div class="deuda-row flex flex-wrap items-center gap-2">
               <input
-                type="number"
+                type="text"
+                inputmode="numeric"
+                data-format="pesos"
                 aria-label="Monto de la deuda vencida 2 en pesos"
                 placeholder="Monto ($) Ej: 800.000"
                 min="0"
@@ -209,6 +213,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="ingreso"
+          format="pesos"
           label="Ingreso mensual neto ($)"
           placeholder="Ej: 900.000"
           min="0"
@@ -226,6 +231,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="tasa-renego"
+          format="decimal"
           label="Tasa de interés del acuerdo (% mensual)"
           placeholder="Ej: 1.5"
           min="0"
@@ -455,6 +461,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import { simulateDebtRenegotiation } from "@/application/use-cases/SimulateDebtRenegotiation";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { formatCLP } from "@/utils/formatCLP";
@@ -513,7 +523,9 @@ const calculatorNextStepItems = [
     row.className = "deuda-row flex flex-wrap items-center gap-2";
 
     const amountInput = document.createElement("input");
-    amountInput.type = "number";
+    amountInput.type = "text";
+    amountInput.inputMode = "numeric";
+    amountInput.dataset.format = "pesos";
     amountInput.placeholder = "Monto ($)";
     amountInput.setAttribute(
       "aria-label",
@@ -580,6 +592,11 @@ const calculatorNextStepItems = [
   }
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showError(invalid);
+      return;
+    }
     hideError();
     setLoading(true);
     const resultContainer = document.getElementById("resultado-contenido");
@@ -593,7 +610,7 @@ const calculatorNextStepItems = [
     filas.forEach(fila => {
       const monto =
         parseFloat(
-          (fila.querySelector(".deuda-monto") as HTMLInputElement).value
+          fieldValue(fila.querySelector(".deuda-monto") as HTMLInputElement)
         ) || 0;
       const dias =
         parseInt(
@@ -606,18 +623,12 @@ const calculatorNextStepItems = [
       if (monto > 0) deudas.push({ monto, dias, acreedor });
     });
 
-    const ingreso =
-      parseFloat(
-        (document.getElementById("ingreso") as HTMLInputElement).value
-      ) || 0;
+    const ingreso = parseFloat(fieldValue("ingreso")) || 0;
     const plazo =
       parseInt(
         (document.getElementById("plazo-renego") as HTMLInputElement).value
       ) || 36;
-    const tasaMensual =
-      parseFloat(
-        (document.getElementById("tasa-renego") as HTMLInputElement).value
-      ) / 100;
+    const tasaMensual = parseFloat(fieldValue("tasa-renego")) / 100;
     const primeraCategoria = (
       document.getElementById("primera-categoria") as HTMLSelectElement
     ).value;

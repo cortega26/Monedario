@@ -128,6 +128,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="monthly-salary"
+          format="pesos"
           label="Última remuneración mensual ($)"
           min="0"
           placeholder="Ej: 900.000"
@@ -436,6 +437,10 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { estimateFiniquito } from "@/application/use-cases/EstimateFiniquito";
   import { trackAnalyticsEvent } from "@/utils/analytics";
@@ -553,12 +558,14 @@ const calculatorNextStepItems = [
   });
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
+    const invalid = invalidFieldMessage();
+    if (invalid) {
+      showInlineError(invalid);
+      return;
+    }
     clearInlineError();
 
-    const monthlySalary =
-      parseFloat(
-        (document.getElementById("monthly-salary") as HTMLInputElement).value
-      ) || 0;
+    const monthlySalary = parseFloat(fieldValue("monthly-salary")) || 0;
     const vacationMonths =
       parseInt(
         (document.getElementById("vacation-months") as HTMLInputElement).value

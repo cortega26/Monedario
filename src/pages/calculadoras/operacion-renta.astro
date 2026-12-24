@@ -131,6 +131,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="renta-neta-sueldos"
+            format="pesos"
             label="Renta neta pagada por sueldos ($)"
             placeholder="Ej: 15000000"
             min="0"
@@ -153,6 +154,7 @@ const operacionRentaFaqs = [
               </p>
               <CalculatorField
                 id="est-sueldo-bruto"
+                format="pesos"
                 label="Sueldo bruto mensual ($)"
                 placeholder="Ej: 1500000"
                 min="0"
@@ -225,6 +227,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="honorarios-brutos"
+            format="pesos"
             label="Honorarios brutos anuales ($)"
             placeholder="Ej: 4000000"
             min="0"
@@ -233,6 +236,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="arriendos"
+            format="pesos"
             label="Ingresos por arriendos anuales ($)"
             placeholder="Ej: 2400000"
             min="0"
@@ -247,6 +251,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="impuesto-unico"
+            format="pesos"
             label="Impuesto único retenido ($)"
             placeholder="Ej: 800000"
             min="0"
@@ -255,6 +260,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="ppm-honorarios"
+            format="pesos"
             label="PPM de honorarios pagado ($)"
             placeholder="Ej: 490000"
             min="0"
@@ -281,6 +287,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="apv-regimen-b"
+            format="pesos"
             label="APV Régimen B anual ($)"
             placeholder="Ej: 1200000"
             min="0"
@@ -298,6 +305,7 @@ const operacionRentaFaqs = [
 
           <CalculatorField
             id="intereses-hipotecarios"
+            format="pesos"
             label="Intereses hipotecarios pagados ($)"
             placeholder="Ej: 600000"
             min="0"
@@ -521,6 +529,10 @@ const operacionRentaFaqs = [
 </Layout>
 
 <script>
+  import {
+    fieldValue,
+    invalidFieldMessage,
+  } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { calculateNetSalary } from "@/application/use-cases/CalculateNetSalary";
   import { parseContractType } from "@/utils/contractType";
@@ -590,7 +602,7 @@ const operacionRentaFaqs = [
     });
 
     aplicar.addEventListener("click", () => {
-      const grossSalary = parseFloat(sueldoInput.value);
+      const grossSalary = parseFloat(fieldValue(sueldoInput));
       if (!Number.isFinite(grossSalary) || grossSalary <= 0) {
         if (feedback) {
           feedback.textContent =
@@ -647,24 +659,18 @@ const operacionRentaFaqs = [
   }
 
   function val(id: string): number {
-    const raw = (document.getElementById(id) as HTMLInputElement).value;
-    // Strip CLP thousand-separator dots (e.g. "18.000.000" → "18000000").
-    // Only strip when the string contains dots but no comma (unambiguous CLP format).
-    // If both dot and comma are present, or only a single dot that looks like a
-    // decimal, leave the string alone and let parseFloat handle it naturally.
-    const hasDot = raw.includes(".");
-    const hasComma = raw.includes(",");
-    const sanitized =
-      hasDot && !hasComma && (raw.match(/\./g) ?? []).length > 1
-        ? raw.replace(/\./g, "")
-        : raw;
-    return parseFloat(sanitized) || 0;
+    return parseFloat(fieldValue(id)) || 0;
   }
 
   initSueldosEstimacion();
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
     clearFormError();
+    const invalid = invalidFieldMessage(["est-sueldo-bruto"]);
+    if (invalid) {
+      showFormError(invalid);
+      return;
+    }
 
     const sueldosRentaNeta = val("renta-neta-sueldos");
     const honorariosBrutos = val("honorarios-brutos");

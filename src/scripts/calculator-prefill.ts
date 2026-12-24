@@ -9,7 +9,7 @@ import {
   type ProfilePatch,
   type UserProfileField,
 } from "@/utils/userProfile";
-import { parseCLNumber } from "@/utils/parseCLNumber";
+import { parseFieldValue } from "@/utils/calculatorFieldValue";
 
 const DEBOUNCE_MS = 500;
 const HINT_ID = "profile-prefill-hint";
@@ -30,11 +30,13 @@ function isBindable(el: Element): el is BindableInput {
 
 function toStoredValue(
   raw: string,
-  field: UserProfileField
+  field: UserProfileField,
+  format?: string
 ): ProfilePatch[UserProfileField] {
   if (raw === "") return undefined;
   if (NUMERIC_FIELDS.has(field)) {
-    return parseCLNumber(raw);
+    // En tasas, el punto es decimal: "2.5" no son 25. El resto son montos.
+    return parseFieldValue(raw, format === "decimal" ? "decimal" : "pesos");
   }
   return raw;
 }
@@ -51,7 +53,7 @@ function readScalarField(
     const native = el.valueAsNumber;
     return Number.isFinite(native) ? native : undefined;
   }
-  return toStoredValue(el.value.trim(), field);
+  return toStoredValue(el.value.trim(), field, el.dataset.format);
 }
 
 function readRadioGroup(
