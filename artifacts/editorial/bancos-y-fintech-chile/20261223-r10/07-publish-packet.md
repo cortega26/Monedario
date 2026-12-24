@@ -18,3 +18,10 @@ ADR-20261217 (4a1ffd7e).
 
 05 diferencial independiente, 06 independiente, decisión de vigencia (la cadencia
 vence el 2026-12-28) y firma humana.
+
+## Revisión única (ADR-20261223)
+
+`05-math-audit.md` de esta carpeta: PASS sin bloqueos sobre `3e6f48ef`, emitido
+por un subagente lanzado por la sesión autora, a pedido del propietario. Vale
+como evidencia de 05 y 06 si el propietario acepta esa independencia al firmar.
+Pendiente: firma humana y autorización de publicación.
