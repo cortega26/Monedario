@@ -276,18 +276,18 @@ describe("Regression - Tarjeta de Crédito", () => {
       monthlyRatePercent: 3.5,
       minimumPaymentPercent: 5,
     });
-    expect(result.baseline.months).toBe(426);
-    expect(round2(result.baseline.totalPaid)).toBe(4992338.53);
-    expect(round2(result.baseline.totalInterest)).toBe(3492338.53);
-    expect(result.doubledPayment.months).toBe(118);
-    expect(round2(result.doubledPayment.totalPaid)).toBe(2307304.91);
+    expect(result.baseline.months).toBe(150);
+    expect(round2(result.baseline.totalPaid)).toBe(2549335);
+    expect(round2(result.baseline.totalInterest)).toBe(1049335);
+    expect(result.doubledPayment.months).toBe(55);
+    expect(round2(result.doubledPayment.totalPaid)).toBe(1888685.04);
   });
 
   it("case 2", () => {
     const result = simulateCreditCardCost({
       debt: 2800000,
       monthlyRatePercent: 2.9,
-      minimumPaymentPercent: 4,
+      minimumPaymentPercent: 5,
       fixedMonthlyPayment: 180000,
     });
     expect(result.baseline.months).toBe(21);
@@ -304,11 +304,11 @@ describe("Regression - Tarjeta de Crédito", () => {
       minimumPaymentPercent: 8,
       maxMonths: 240,
     });
-    expect(result.baseline.months).toBe(169);
-    expect(round2(result.baseline.totalPaid)).toBe(1367022.2);
-    expect(round2(result.baseline.totalInterest)).toBe(717022.2);
-    expect(result.doubledPayment.months).toBe(62);
-    expect(round2(result.doubledPayment.totalPaid)).toBe(881223.20);
+    expect(result.baseline.months).toBe(88);
+    expect(round2(result.baseline.totalPaid)).toBe(990948.64);
+    expect(round2(result.baseline.totalInterest)).toBe(340948.64);
+    expect(result.doubledPayment.months).toBe(34);
+    expect(round2(result.doubledPayment.totalPaid)).toBe(785051.69);
   });
 });
 

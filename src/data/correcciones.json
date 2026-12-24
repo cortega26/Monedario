@@ -1,6 +1,30 @@
 {
   "corrections": [
     {
+      "id": "calculadora-tarjeta-pago-minimo",
+      "date": "2026-12-24",
+      "title": "Pago mínimo y pagos fijos insuficientes en la calculadora de tarjeta de crédito",
+      "pages": [
+        {
+          "href": "/calculadoras/tarjeta-credito/",
+          "label": "Calculadora de tarjeta de crédito"
+        }
+      ],
+      "wrong": [
+        "Calculaba el pago mínimo como 5 % del saldo, sin sumar los intereses. Con una deuda de $500.000 al 3,49 % mensual mostraba un primer pago de $25.000 y un total de $1.648.092.",
+        "Si el pago fijo no cubría los intereses, lo reemplazaba sin avisar por uno mayor y mostraba 50 años para saldar la deuda.",
+        "Decía que el mínimo suele estar entre 3 % y 10 % del saldo y que la simulación asumía cuotas constantes."
+      ],
+      "fixed": [
+        "Suma los intereses del mes y al menos 5 % del saldo, como exige la CMF desde el 4 de junio de 2026. En el mismo caso muestra un primer pago de $42.450 y un total de $848.337.",
+        "Avisa cuando el pago fijo no cubre los intereses o es menor que el mínimo del primer mes.",
+        "Explica que con pago mínimo la cuota baja cada mes y qué cargos no considera la simulación."
+      ],
+      "affected": "Quienes simularon el pago mínimo desde el 4 de junio de 2026, o un pago fijo menor que los intereses del mes.",
+      "sources": "CMF, Norma de Carácter General 537, numeral 5.2 (https://www.cmfchile.cl/normativa/ncg_537_2025.pdf); CMF, comunicado sobre su entrada en vigencia (https://www.cmfchile.cl/portal/prensa/625/w4-article-110824.html).",
+      "prevention": "Pruebas con el primer pago, el total y el plazo del pago mínimo, el piso de 5 % y los pagos fijos que no cubren los intereses."
+    },
+    {
       "id": "calculadora-prepago-comparacion-y-comision",
       "date": "2026-12-24",
       "title": "Comparación con invertir y comisión legal en el simulador de prepago",

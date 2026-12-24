@@ -4,11 +4,11 @@ import { creditCardCostWorkedExample } from "@/application/use-cases/SimulateCre
 
 describe("simulateCreditCardCost", () => {
   it("minimum payment scenario: debt grows slowly and takes many months to clear", () => {
-    // Typical revolving credit card: 500,000 CLP, 3% monthly, 3% min payment
+    // Typical revolving credit card: 500,000 CLP, 3% monthly, 5% + interest
     const result = simulateCreditCardCost({
       debt: 500_000,
       monthlyRatePercent: 3,
-      minimumPaymentPercent: 3,
+      minimumPaymentPercent: 5,
     });
 
     expect(result.usesFixedPayment).toBe(false);
@@ -25,7 +25,7 @@ describe("simulateCreditCardCost", () => {
     const result = simulateCreditCardCost({
       debt: 500_000,
       monthlyRatePercent: 3,
-      minimumPaymentPercent: 3,
+      minimumPaymentPercent: 5,
     });
 
     // Doubled payment clears debt in fewer months
@@ -72,17 +72,79 @@ describe("simulateCreditCardCost", () => {
         monthlyRatePercent: 2,
         minimumPaymentPercent: 3,
       })
-    ).toThrow("debt");
+    ).toThrow("La deuda");
   });
 
-  it("throws on non-positive minimumPaymentPercent", () => {
-    expect(() =>
+  it.each([0, 3, 4.99, 101, Number.NaN])(
+    "rechaza un mínimo de %s %% del saldo (piso de 5 %% de la NCG 537)",
+    minimumPaymentPercent => {
+      expect(() =>
+        simulateCreditCardCost({
+          debt: 100_000,
+          monthlyRatePercent: 2,
+          minimumPaymentPercent,
+        })
+      ).toThrow("entre 5% y 100% del saldo");
+    }
+  );
+
+  describe("pago mínimo de la NCG 537 (TAR-01)", () => {
+    const audited = {
+      debt: 500_000,
+      monthlyRatePercent: 3.49,
+      minimumPaymentPercent: 5,
+    };
+
+    it("suma los intereses del mes y el 5 % del saldo", () => {
+      const result = simulateCreditCardCost(audited);
+      expect(result.firstMinimumPayment).toBeCloseTo(42_450, 6);
+      expect(
+        result.baseline.firstMonthlyPayments.slice(0, 3).map(Math.round)
+      ).toEqual([42_450, 40_328, 38_311]);
+      expect(result.baseline.months).toBe(128);
+      expect(Math.round(result.baseline.totalPaid)).toBe(848_337);
+    });
+
+    it("el doble del mínimo también incluye el doble de los intereses", () => {
+      const { doubledPayment } = simulateCreditCardCost(audited);
+      expect(doubledPayment.firstMonthlyPayments[0]).toBeCloseTo(84_900, 6);
+      expect(doubledPayment.months).toBe(47);
+    });
+  });
+
+  describe("pago fijo que no cubre los intereses (TAR-02)", () => {
+    const run = (fixedMonthlyPayment: number) =>
       simulateCreditCardCost({
-        debt: 100_000,
-        monthlyRatePercent: 2,
-        minimumPaymentPercent: 0,
-      })
-    ).toThrow("minimumPaymentPercent");
+        debt: 500_000,
+        monthlyRatePercent: 3.49,
+        minimumPaymentPercent: 5,
+        fixedMonthlyPayment,
+      });
+
+    it.each([10_000, 17_450])("rechaza $%s en vez de cambiarlo", payment => {
+      expect(() => run(payment)).toThrow(/tu deuda no baja.*\$17\.450/);
+    });
+
+    it("usa exactamente el pago ingresado cuando cubre los intereses", () => {
+      const { baseline } = run(20_000);
+      expect(baseline.firstMonthlyPayments).toEqual(Array(6).fill(20_000));
+    });
+
+    it("avisa si el pago fijo es menor que el mínimo del primer mes", () => {
+      expect(run(42_449).isFixedPaymentBelowMinimum).toBe(true);
+      expect(run(42_450).isFixedPaymentBelowMinimum).toBe(false);
+    });
+
+    it("no informa un plazo si a los 50 años queda deuda", () => {
+      expect(() =>
+        simulateCreditCardCost({
+          debt: 500_000,
+          monthlyRatePercent: 0,
+          minimumPaymentPercent: 5,
+          fixedMonthlyPayment: 100,
+        })
+      ).toThrow("más de 50 años");
+    });
   });
 
   describe("ejemplo de metodología — anti-drift", () => {

@@ -23,31 +23,32 @@ export const creditCardCostWorkedExample: {
     minimumPaymentPercent: 5,
   },
   expected: {
-    baselineMonths: 259,
-    baselineTotalInterest: 998_050.0000000033,
-    baselineTotalInterestRounded: 998_050,
-    doubledMonths: 99,
+    baselineMonths: 142,
+    baselineTotalInterest: 499_525,
+    baselineTotalInterestRounded: 499_525,
+    doubledMonths: 56,
   },
   example: {
     scenario:
-      "Una deuda de tarjeta de $1.000.000 con una tasa de 2,5% mensual, pagando solo el mínimo del 5% del saldo cada mes.",
+      "Una deuda de tarjeta de $1.000.000 con una tasa de 2,5% mensual, pagando solo el mínimo: los intereses del mes más el 5% del saldo.",
     steps: [
       {
-        label: "El primer pago mínimo es el 5% del saldo.",
-        expression: "$1.000.000 × 5%",
-        result: "$50.000",
+        label: "El primer pago mínimo suma los intereses y el 5% del saldo.",
+        expression: "$1.000.000 × 2,5% + $1.000.000 × 5%",
+        result: "$75.000",
       },
       {
         label:
           "Como el mínimo baja con el saldo, la deuda tarda en extinguirse.",
-        result: "259 meses (≈ 21 años)",
+        result: "142 meses (casi 12 años)",
       },
       {
-        label: "El interés acumulado en todo ese tiempo casi iguala la deuda.",
-        result: "$998.050",
+        label:
+          "El interés acumulado en ese tiempo equivale a la mitad de la deuda.",
+        result: "$499.525",
       },
     ],
     conclusion:
-      "Pagando solo el mínimo, tardas 259 meses y pagas $998.050 en intereses, casi otra vez la deuda. Duplicando el pago el plazo baja a 99 meses. Pagar más que el mínimo es lo que reduce el costo.",
+      "Pagando solo el mínimo, tardas 142 meses y pagas $499.525 en intereses. Si cada mes pagas el doble del mínimo, el plazo baja a 56 meses. Pagar más que el mínimo es lo que reduce el costo.",
   },
 };
