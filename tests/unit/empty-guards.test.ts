@@ -47,14 +47,14 @@ describe("empty guards (plan 006 step 2)", () => {
     seedAfpDom(0);
     expect(() =>
       renderAfpComparison({
-        grossSalary: 1200000,
-        taxableSalary: undefined,
-        healthSystem: "fonasa",
-        contractType: "indefinido",
-        isapreAdicional: 0,
-        currentAfpRate: 11,
+        salary: {
+          grossSalary: 1200000,
+          healthSystem: "fonasa",
+          contractType: "indefinido",
+          economicParameters: params,
+        },
+        otrosDescuentos: 0,
         formatCLP: n => `$${n}`,
-        economicParameters: params,
       })
     ).not.toThrow();
     expect(
@@ -66,13 +66,13 @@ describe("empty guards (plan 006 step 2)", () => {
     vi.useFakeTimers();
     seedAfpDom(0);
     renderAfpComparisonInverso({
-      targetNetSalary: 900000,
-      healthSystem: "fonasa",
-      contractType: "indefinido",
-      isapreAdicional: 0,
-      currentAfpRate: 11,
+      salary: {
+        targetNetSalary: 900000,
+        healthSystem: "fonasa",
+        contractType: "indefinido",
+        economicParameters: params,
+      },
       formatCLP: n => `$${n}`,
-      economicParameters: params,
     });
     await vi.runAllTimersAsync();
     expect(

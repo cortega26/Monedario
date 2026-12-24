@@ -1,5 +1,6 @@
 import type { EconomicParameters } from "@/domain/economic/EconomicParameters";
 import {
+  resolveAfcRates,
   resolvePayrollRate,
   type PayrollContractType,
 } from "@/domain/payroll/PayrollRules";
@@ -13,6 +14,8 @@ export interface MonthlyPayrollBaseInput {
   healthSystem: "fonasa" | "isapre";
   isapreAdditionalPercent?: number;
   contractType?: PayrollContractType;
+  /** Más de once años en el mismo empleo (Ley 19.728 art. 9). */
+  overElevenYears?: boolean;
   apvRegimeB?: number;
   economicParameters: Pick<
     EconomicParameters,
@@ -36,6 +39,19 @@ export interface MonthlyPayrollBaseOutput {
     unemploymentInsurance: number;
     apvRegimenB: number;
   };
+  /** Parte de cada aporte que rebaja la renta tributable. */
+  taxDeductible: {
+    health: number;
+    healthCap: number;
+    apvRegimenB: number;
+    apvRegimenBCap: number;
+  };
+  employerContributions: {
+    unemploymentInsurance: number;
+    pension: number;
+    unemploymentInsurancePercent: number;
+    pensionPercent: number;
+  };
   effectiveRates: {
     afpPercent: number;
     healthPercent: number;
@@ -50,6 +66,8 @@ export interface MonthlyPayrollBaseOutput {
 
 const DEFAULT_PENSION_AND_HEALTH_MONTHLY_TAXABLE_CAP_UF = 90;
 const DEFAULT_UNEMPLOYMENT_MONTHLY_TAXABLE_CAP_UF = 135.2;
+// LIR art. 42 bis N°1: tope mensual de la rebaja del APV por planilla.
+export const REGIME_B_MONTHLY_PAYROLL_CAP_UF = 50;
 
 function assertInput(input: MonthlyPayrollBaseInput): void {
   if (!Number.isFinite(input.grossSalary) || input.grossSalary <= 0) {
@@ -93,14 +111,6 @@ function assertInput(input: MonthlyPayrollBaseInput): void {
   }
 }
 
-function resolveWorkerUnemploymentInsuranceRatePercent(
-  contractType: PayrollContractType
-): number {
-  // Fuente única: src/domain/payroll/PayrollRules.ts (Ley 19.728 art. 5). La
-  // tasa y su condición por tipo de contrato viven en la regla, no acá.
-  return resolvePayrollRate("afc.worker", contractType) * 100;
-}
-
 export function calculateMonthlyPayrollBase(
   input: MonthlyPayrollBaseInput
 ): MonthlyPayrollBaseOutput {
@@ -111,11 +121,15 @@ export function calculateMonthlyPayrollBase(
   const afpPercent = input.afpRatePercent / 100;
   const isapreAdditionalPercent =
     input.healthSystem === "isapre" ? (input.isapreAdditionalPercent ?? 0) : 0;
-  const healthPercent =
-    resolvePayrollRate("health.legal", contractType) +
-    isapreAdditionalPercent / 100;
-  const unemploymentInsurancePercent =
-    resolveWorkerUnemploymentInsuranceRatePercent(contractType) / 100;
+  const legalHealthPercent = resolvePayrollRate("health.legal", contractType);
+  const healthPercent = legalHealthPercent + isapreAdditionalPercent / 100;
+  // Las tasas y sus condiciones viven en PayrollRules, no acá.
+  const afcRates = resolveAfcRates(contractType, input.overElevenYears);
+  const unemploymentInsurancePercent = afcRates.worker;
+  const employerPensionPercent = resolvePayrollRate(
+    "pension.employer",
+    contractType
+  );
   const pensionAndHealthMonthlyTaxableCapUf =
     input.economicParameters.previsionalTopes
       ?.pensionAndHealthMonthlyTaxableCapUf ??
@@ -124,10 +138,9 @@ export function calculateMonthlyPayrollBase(
     input.economicParameters.afcTopes?.monthlyTaxableCapUf ??
     DEFAULT_UNEMPLOYMENT_MONTHLY_TAXABLE_CAP_UF;
 
-  const pensionAndHealthBase = Math.min(
-    taxableSalary,
-    pensionAndHealthMonthlyTaxableCapUf * input.economicParameters.uf
-  );
+  const pensionAndHealthCap =
+    pensionAndHealthMonthlyTaxableCapUf * input.economicParameters.uf;
+  const pensionAndHealthBase = Math.min(taxableSalary, pensionAndHealthCap);
   const unemploymentBase = Math.min(
     taxableSalary,
     unemploymentMonthlyTaxableCapUf * input.economicParameters.uf
@@ -137,9 +150,20 @@ export function calculateMonthlyPayrollBase(
   const health = pensionAndHealthBase * healthPercent;
   const unemploymentInsurance = unemploymentBase * unemploymentInsurancePercent;
   const apvRegimenB = input.apvRegimeB ?? 0;
+  // SII, Oficio 2406 de 2016: el 7% y la cotización adicional rebajan la renta
+  // tributable solo hasta el 7% del tope imponible.
+  const healthCap = pensionAndHealthCap * legalHealthPercent;
+  const deductibleHealth = Math.min(health, healthCap);
+  const apvRegimenBCap =
+    REGIME_B_MONTHLY_PAYROLL_CAP_UF * input.economicParameters.uf;
+  const deductibleApvRegimenB = Math.min(apvRegimenB, apvRegimenBCap);
   const incomeTaxBase = Math.max(
     0,
-    taxableSalary - afp - health - unemploymentInsurance - apvRegimenB
+    taxableSalary -
+      afp -
+      deductibleHealth -
+      unemploymentInsurance -
+      deductibleApvRegimenB
   );
 
   return {
@@ -157,6 +181,18 @@ export function calculateMonthlyPayrollBase(
       health,
       unemploymentInsurance,
       apvRegimenB,
+    },
+    taxDeductible: {
+      health: deductibleHealth,
+      healthCap,
+      apvRegimenB: deductibleApvRegimenB,
+      apvRegimenBCap,
+    },
+    employerContributions: {
+      unemploymentInsurance: unemploymentBase * afcRates.employer,
+      pension: pensionAndHealthBase * employerPensionPercent,
+      unemploymentInsurancePercent: afcRates.employer * 100,
+      pensionPercent: employerPensionPercent * 100,
     },
     effectiveRates: {
       afpPercent: afpPercent * 100,

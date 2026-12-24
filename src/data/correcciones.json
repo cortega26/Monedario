@@ -1,6 +1,43 @@
 {
   "corrections": [
     {
+      "id": "calculadora-sueldo-liquido-topes-y-enlace",
+      "date": "2026-12-24",
+      "title": "Topes tributarios, costo del empleador y enlace compartido en sueldo líquido",
+      "pages": [
+        {
+          "href": "/calculadoras/sueldo-liquido/",
+          "label": "Calculadora de sueldo líquido"
+        },
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora de APV"
+        }
+      ],
+      "wrong": [
+        "Rebajaba del impuesto toda la cotización adicional de Isapre. Con $5.000.000 brutos y 5 % adicional, el impuesto salía $25.286 más bajo al mes. La calculadora de APV usaba la misma base.",
+        "Rebajaba del impuesto todo el APV Régimen B, sin el tope de 50 UF al mes.",
+        "El comparador de AFP no incluía el APV ni los otros descuentos, y podía marcar tres AFP como la actual.",
+        "El costo para el empleador omitía la cotización previsional de 3,5 %.",
+        "Descontaba el 0,6 % de cesantía aun con más de 11 años en el mismo empleo.",
+        "Atribuía a la Dirección del Trabajo una fórmula de valor hora que no es la suya: daba $6.593 en vez de $6.667 para $1.200.000.",
+        "Decía que el Régimen A del APV genera un crédito fiscal.",
+        "El enlace compartido perdía el contrato de casa particular, el APV, el adicional de Isapre y otros datos, por lo que mostraba otro resultado."
+      ],
+      "fixed": [
+        "La cotización de salud rebaja el impuesto hasta el 7 % del tope imponible y el APV Régimen B, hasta 50 UF al mes. La calculadora de sueldo avisa cuando se superan.",
+        "El comparador usa los mismos datos del resultado y marca solo la AFP elegida.",
+        "El costo para el empleador suma la cotización previsional vigente según la fecha.",
+        "Hay una opción para indicar más de 11 años en el mismo empleo.",
+        "El valor hora usa la fórmula de la Dirección del Trabajo.",
+        "Explica que el Régimen A entrega un bono que se deposita en la cuenta de APV.",
+        "El enlace incluye todos los datos del cálculo y no se mezcla con los guardados por quien lo abre."
+      ],
+      "affected": "Quienes calcularon su sueldo con un plan de Isapre sobre el 7 % y renta sobre unos $2,9 millones, con APV Régimen B, con más de 11 años en su empleo, o abrieron un enlace compartido. También quienes usaron el valor hora o el costo para el empleador.",
+      "sources": "SII, Oficio 2406 de 2016 (https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja2406.htm); Ley sobre Impuesto a la Renta, art. 42 bis; ChileAtiende, cotización del empleador (https://www.chileatiende.gob.cl/fichas/130987); Ley 19.728, art. 9; Dirección del Trabajo, valor de la hora (https://www.dt.gob.cl/portal/1628/w3-article-95182.html); DL 3.500, art. 20 O.",
+      "prevention": "Pruebas con valores calculados aparte para cada tope, y pruebas de navegador que abren el enlace compartido en otro navegador con datos guardados distintos."
+    },
+    {
       "id": "calculadora-credito-cae-y-tasa-maxima",
       "date": "2026-12-24",
       "title": "Fórmula de la CAE y tasa máxima convencional en créditos",

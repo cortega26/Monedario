@@ -73,3 +73,23 @@ describe("PayrollRules — fallo cerrado", () => {
     );
   });
 });
+
+describe("PayrollRules — cotización previsional del empleador", () => {
+  // ChileAtiende, ficha 130987 (Ley 21.735).
+  it.each([
+    ["2026-08-01", 0.035],
+    ["2027-07-31", 0.035],
+    ["2027-08-01", 0.0425],
+    ["2028-08-01", 0.05],
+    ["2029-08-01", 0.057],
+    ["2030-08-01", 0.064],
+    ["2031-08-01", 0.071],
+    ["2032-08-01", 0.078],
+    ["2033-08-01", 0.085],
+    ["2044-12-31", 0.085],
+  ])("%s: %s", (day, rate) => {
+    expect(resolvePayrollRate("pension.employer", "indefinido", day)).toBe(
+      rate
+    );
+  });
+});

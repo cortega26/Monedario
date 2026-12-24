@@ -2,24 +2,31 @@ import {
   calculateNetSalary,
   estimateGrossFromNet,
 } from "@/application/use-cases/CalculateNetSalary";
-import type { PayrollContractType } from "@/application/use-cases/CalculateMonthlyPayrollBase";
+import type {
+  GrossFromNetInput,
+  NetSalaryInput,
+} from "@/application/use-cases/CalculateNetSalary";
 
-type EconomicParams = { uf: number; utm: number; imm: number };
 type FormatCLP = (n: number) => string;
+
+/** Las AFP del selector y cuál está elegida (dos pueden cobrar lo mismo). */
+function readAfpOptions(select: HTMLSelectElement) {
+  return Array.from(select.options).map((option, index) => ({
+    name: option.text.split(" – ")[0].trim(),
+    rate: parseFloat(option.dataset.commission ?? "0"),
+    isCurrent: index === select.selectedIndex,
+  }));
+}
 
 // ---------------------------------------------------------------------------
 // Modo bruto → líquido: comparación de sueldo líquido por AFP
 // ---------------------------------------------------------------------------
 
 export interface AfpComparisonOptions {
-  grossSalary: number;
-  taxableSalary: number | undefined;
-  healthSystem: "fonasa" | "isapre";
-  contractType: PayrollContractType;
-  isapreAdicional: number;
-  currentAfpRate: number;
+  /** Los mismos datos del resultado principal; solo cambia la AFP. */
+  salary: Omit<NetSalaryInput, "afpRatePercent">;
+  otrosDescuentos: number;
   formatCLP: FormatCLP;
-  economicParameters: EconomicParams;
 }
 
 export function renderAfpComparison(options: AfpComparisonOptions): void {
@@ -34,37 +41,19 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
     subheading.textContent =
       "Con tu sueldo y configuración actuales, comparando las 7 AFPs. La AFP actual aparece resaltada.";
 
-  const {
-    grossSalary,
-    taxableSalary,
-    healthSystem,
-    contractType,
-    isapreAdicional,
-    currentAfpRate,
-    formatCLP,
-    economicParameters,
-  } = options;
+  const { salary, otrosDescuentos, formatCLP } = options;
 
   const afpSelect = document.getElementById("afp-tasa") as HTMLSelectElement;
   if (!afpSelect) return;
 
-  const afpOptions = Array.from(afpSelect.options).map(opt => ({
-    name: opt.text.split(" – ")[0].trim(),
-    rate: parseFloat(opt.dataset.commission ?? "0"),
-  }));
+  const afpOptions = readAfpOptions(afpSelect);
 
-  const comparisons = afpOptions.map(({ name, rate }) => {
-    const r = calculateNetSalary({
-      grossSalary,
-      taxableSalary,
-      afpRatePercent: rate,
-      healthSystem,
-      contractType,
-      isapreAdditionalPercent: isapreAdicional,
-      economicParameters,
-    });
-    return { name, rate, net: r.netSalary };
-  });
+  const comparisons = afpOptions.map(afp => ({
+    ...afp,
+    net:
+      calculateNetSalary({ ...salary, afpRatePercent: afp.rate }).netSalary -
+      otrosDescuentos,
+  }));
 
   comparisons.sort((a, b) => b.net - a.net);
 
@@ -75,16 +64,14 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
     return;
   }
   const currentNet =
-    comparisons.find(c => Math.abs(c.rate - currentAfpRate) < 0.01)?.net ??
-    firstComparison.net;
+    comparisons.find(c => c.isCurrent)?.net ?? firstComparison.net;
   const bestNet = firstComparison.net;
   const worstNet = lastComparison.net;
   const maxSaving = bestNet - worstNet;
 
   container.innerHTML = "";
 
-  for (const { name, rate, net } of comparisons) {
-    const isCurrent = Math.abs(rate - currentAfpRate) < 0.01;
+  for (const { name, rate, net, isCurrent } of comparisons) {
     const diff = net - currentNet;
 
     const row = document.createElement("div");
@@ -142,13 +129,9 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
 // ---------------------------------------------------------------------------
 
 export interface AfpInversoOptions {
-  targetNetSalary: number;
-  healthSystem: "fonasa" | "isapre";
-  contractType: PayrollContractType;
-  isapreAdicional: number;
-  currentAfpRate: number;
+  /** Los mismos datos del resultado principal; solo cambia la AFP. */
+  salary: Omit<GrossFromNetInput, "afpRatePercent">;
   formatCLP: FormatCLP;
-  economicParameters: EconomicParams;
 }
 
 export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
@@ -160,43 +143,26 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
 
   if (heading) heading.textContent = "¿Qué bruto necesitarías con cada AFP?";
   if (subheading)
-    subheading.textContent = `Para recibir ${options.formatCLP(options.targetNetSalary)} líquidos. Menor bruto = mejor. La AFP actual aparece resaltada.`;
+    subheading.textContent = `Para recibir ${options.formatCLP(options.salary.targetNetSalary)} líquidos. Menor bruto = mejor. La AFP actual aparece resaltada.`;
 
   container.innerHTML =
     '<p class="text-xs text-muted animate-pulse">Calculando comparación AFP…</p>';
   section.classList.remove("hidden");
 
-  const {
-    targetNetSalary,
-    healthSystem,
-    contractType,
-    isapreAdicional,
-    currentAfpRate,
-    formatCLP,
-    economicParameters,
-  } = options;
+  const { salary, formatCLP } = options;
 
   // Defer heavy computation (7 × 60-iter binary search) to not block result render
   setTimeout(() => {
     const afpSelect = document.getElementById("afp-tasa") as HTMLSelectElement;
     if (!afpSelect) return;
 
-    const afpOptions = Array.from(afpSelect.options).map(opt => ({
-      name: opt.text.split(" – ")[0].trim(),
-      rate: parseFloat(opt.dataset.commission ?? "0"),
-    }));
+    const afpOptions = readAfpOptions(afpSelect);
 
-    const comparisons = afpOptions.map(({ name, rate }) => {
-      const r = estimateGrossFromNet({
-        targetNetSalary,
-        afpRatePercent: rate,
-        healthSystem,
-        contractType,
-        isapreAdditionalPercent: isapreAdicional,
-        economicParameters,
-      });
-      return { name, rate, gross: r.grossSalary };
-    });
+    const comparisons = afpOptions.map(afp => ({
+      ...afp,
+      gross: estimateGrossFromNet({ ...salary, afpRatePercent: afp.rate })
+        .grossSalary,
+    }));
 
     // Lower gross needed = better: sort ascending
     comparisons.sort((a, b) => a.gross - b.gross);
@@ -209,16 +175,14 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
     }
     const cheapestAfpName = firstComparison.name;
     const currentGross =
-      comparisons.find(c => Math.abs(c.rate - currentAfpRate) < 0.01)?.gross ??
-      firstComparison.gross;
+      comparisons.find(c => c.isCurrent)?.gross ?? firstComparison.gross;
     const bestGross = firstComparison.gross;
     const worstGross = lastComparison.gross;
     const maxDiff = worstGross - bestGross;
 
     container.innerHTML = "";
 
-    for (const { name, rate, gross } of comparisons) {
-      const isCurrent = Math.abs(rate - currentAfpRate) < 0.01;
+    for (const { name, rate, gross, isCurrent } of comparisons) {
       const diff = gross - currentGross;
 
       const row = document.createElement("div");
