@@ -299,7 +299,7 @@ it("Texto DAP: preserva metadatos, FAQ, explicación y correcciones", () => {
         "La calculadora descontaba de los intereses una retención del 4% y el título, la descripción y otras páginas hablaban de un «impuesto del 4%» para cualquier persona.",
       ],
       fixed: [
-        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se consideran para el Impuesto Global Complementario, con las excepciones del artículo 57. Consulta la aclaración del 14 de diciembre de 2026 sobre cuándo declararlos. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos.",
+        "Para personas residentes en Chile, el banco no retiene impuesto: los intereses se consideran para el Impuesto Global Complementario, con las excepciones del artículo 57. Consulta la aclaración del 23 de diciembre de 2026 sobre cuándo declararlos. El 4% es un impuesto adicional que aplica solo a personas sin domicilio ni residencia en Chile. La calculadora muestra el interés y el monto al vencimiento sin descuentos.",
       ],
       affected:
         "Quienes compararon depósitos a plazo con la calculadora o con las guías de ahorro: el interés neto se mostraba menor que el real.",
