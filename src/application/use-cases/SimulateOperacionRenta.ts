@@ -45,6 +45,8 @@ export interface OperacionRentaOutput {
   apvCap: number;
   interesesAplicados: number;
   interesesCap: number;
+  /** Porcentaje deducible según la renta bruta anual (art. 55 bis), 0 a 1. */
+  interesesPorcentaje: number;
   totalDeducciones: number;
   baseImponibleIGC: number;
   igcCalculado: number;
@@ -103,6 +105,21 @@ function estimateDependentTaxableIncome(
   return netIncome / (1 - (afpRatePercent / 100 + 0.07 + 0.006));
 }
 
+/**
+ * Parte de los intereses hipotecarios que se puede rebajar (LIR art. 55 bis):
+ * completa bajo 90 UTA de renta bruta, decreciente hasta 150 UTA y nula sobre
+ * ese monto.
+ */
+export function mortgageInterestDeductibleShare(
+  grossAnnualIncome: number,
+  uta: number
+): number {
+  const incomeInUta = grossAnnualIncome / uta;
+  if (incomeInUta < 90) return 1;
+  if (incomeInUta > 150) return 0;
+  return Math.max(0, (250 - 1.667 * incomeInUta) / 100);
+}
+
 export function simulateOperacionRenta(
   input: OperacionRentaInput
 ): OperacionRentaOutput {
@@ -131,12 +148,16 @@ export function simulateOperacionRenta(
   const apvCap = 600 * ufDecember;
   const apvAplicado = Math.min(Math.max(0, input.apvRegimenB), apvCap);
 
-  // Intereses hipotecarios: tope 8 UTA (DL 824 art. 55 bis)
+  // Intereses hipotecarios: tope 8 UTA, reducido según la renta bruta. El SII
+  // la define como las rentas del F22 menos el APV (código 765).
   const interesesCap = 8 * uta;
-  const interesesAplicados = Math.min(
-    Math.max(0, input.interesesHipotecarios),
-    interesesCap
+  const interesesPorcentaje = mortgageInterestDeductibleShare(
+    rentaNetaGlobal - apvAplicado,
+    uta
   );
+  const interesesAplicados =
+    Math.min(Math.max(0, input.interesesHipotecarios), interesesCap) *
+    interesesPorcentaje;
 
   const totalDeducciones = apvAplicado + interesesAplicados;
   const baseImponibleIGC = Math.max(0, rentaNetaGlobal - totalDeducciones);
@@ -185,6 +206,7 @@ export function simulateOperacionRenta(
     apvCap,
     interesesAplicados,
     interesesCap,
+    interesesPorcentaje,
     totalDeducciones,
     baseImponibleIGC,
     igcCalculado,

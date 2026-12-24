@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { simulateOperacionRenta } from "@/application/use-cases/SimulateOperacionRenta";
+import {
+  mortgageInterestDeductibleShare,
+  simulateOperacionRenta,
+} from "@/application/use-cases/SimulateOperacionRenta";
 import { operacionRentaWorkedExample } from "@/application/use-cases/SimulateOperacionRenta.methodology";
 import { AT2026 } from "@/domain/taxation/TaxYearParameters";
 
@@ -196,6 +199,58 @@ describe("simulateOperacionRenta (AT2026)", () => {
     );
     expect(result.cotizacionesHonorarios.obligated).toBe(false);
     expect(result.ppmDisponible).toBe(725_000);
+  });
+
+  describe("intereses hipotecarios (LIR art. 55 bis)", () => {
+    it("reproduce el caso SII: base $13.940.000 e impuesto $106.968", () => {
+      const result = simulateOperacionRenta(
+        baseInput({
+          sueldosRentaNeta: 15_500_000,
+          impuestoUnicoRetenido: 175_213,
+          interesesHipotecarios: 1_560_000,
+        })
+      );
+      expect(result.baseImponibleIGC).toBe(13_940_000);
+      expect(Math.round(result.igcCalculado)).toBe(106_968);
+      expect(Math.round(result.montoDevolución)).toBe(68_245);
+    });
+
+    it.each([
+      [89.99, 1],
+      [90, 0.9997],
+      [100, 0.833],
+      [120, 0.4996],
+      [150, 0],
+      [150.01, 0],
+      [160, 0],
+    ])("con %d UTA rebaja la parte %d de los intereses", (utas, share) => {
+      expect(
+        mortgageInterestDeductibleShare(utas * UTA_AT2026, UTA_AT2026)
+      ).toBeCloseTo(share, 6);
+    });
+
+    it("no rebaja intereses con 160 UTA de renta", () => {
+      const result = simulateOperacionRenta(
+        baseInput({
+          sueldosRentaNeta: 160 * UTA_AT2026,
+          interesesHipotecarios: 6_000_000,
+        })
+      );
+      expect(result.interesesAplicados).toBe(0);
+      // 160 UTA × 35% − rebaja del SII para el tramo ($19.460.633,28)
+      expect(Math.round(result.igcCalculado)).toBe(27_271_591);
+    });
+
+    it("mide la renta bruta después de restar el APV", () => {
+      const result = simulateOperacionRenta(
+        baseInput({
+          sueldosRentaNeta: 95 * UTA_AT2026,
+          apvRegimenB: 6 * UTA_AT2026,
+          interesesHipotecarios: 1_000_000,
+        })
+      );
+      expect(result.interesesPorcentaje).toBe(1);
+    });
   });
 
   it("marca la base de sueldos como declarada o estimada", () => {

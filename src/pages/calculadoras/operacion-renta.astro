@@ -354,7 +354,7 @@ const operacionRentaFaqs = [
             placeholder="Ej: 600000"
             min="0"
             wrapperClass="mb-0"
-            hint="Intereses de crédito hipotecario para vivienda propia. Tope: 8 UTA. Aparecen en el certificado del banco (línea 21, código 750, del F22)."
+            hint="Intereses de créditos hipotecarios para comprar o construir vivienda. Tope: 8 UTA. La rebaja disminuye desde 90 UTA de renta anual y no aplica sobre 150 UTA. Aparecen en el certificado del banco (línea 21, código 750, del F22)."
           />
         </div>
 
@@ -451,8 +451,10 @@ const operacionRentaFaqs = [
         </li>
         <li>
           <strong>Intereses hipotecarios:</strong> deducibles hasta 8 UTA
-          anuales (art. 55 bis DL 824). Solo aplican para vivienda habitacional
-          propia.
+          anuales (art. 55 bis DL 824) si tu renta anual es menor que 90 UTA (
+          {formatPeso(90 * taxYearParameters.uta)}). Entre 90 y 150 UTA (
+          {formatPeso(150 * taxYearParameters.uta)}) se rebaja solo una parte, y
+          sobre ese monto no hay rebaja.
         </li>
         <li>
           <strong>Cotizaciones por boletas:</strong> la retención de tus boletas
@@ -927,7 +929,10 @@ const operacionRentaFaqs = [
 
     // Tarjeta deducciones (solo si hay alguna)
     let deduccionesCard: HTMLDivElement | null = null;
-    if (resultado.totalDeducciones > 0) {
+    const interesesIngresados = val("intereses-hipotecarios");
+    const interesesReducidos =
+      interesesIngresados > 0 && resultado.interesesPorcentaje < 1;
+    if (resultado.totalDeducciones > 0 || interesesReducidos) {
       const dedRows: Array<{ label: string; value: string }> = [];
       if (resultado.apvAplicado > 0) {
         dedRows.push({
@@ -946,6 +951,15 @@ const operacionRentaFaqs = [
         value: fmt(resultado.baseImponibleIGC),
       });
       deduccionesCard = buildCard("Deducciones", dedRows);
+      if (interesesReducidos) {
+        const detail = document.createElement("p");
+        detail.className = "mt-3 text-xs text-muted";
+        detail.textContent =
+          resultado.interesesPorcentaje === 0
+            ? "Con tu nivel de renta (150 UTA o más) no puedes rebajar intereses hipotecarios (LIR, art. 55 bis)."
+            : `Por tu nivel de renta (entre 90 y 150 UTA) se rebaja el ${fmtPct(resultado.interesesPorcentaje)} de los intereses (LIR, art. 55 bis).`;
+        deduccionesCard.append(detail);
+      }
     }
 
     // Tarjeta impuesto y créditos
