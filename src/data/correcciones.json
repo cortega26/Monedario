@@ -1,6 +1,34 @@
 {
   "corrections": [
     {
+      "id": "gratificacion-utilidades-sin-tope",
+      "date": "2026-12-24",
+      "title": "Gratificación por utilidades (art. 47): sin tope por trabajador",
+      "pages": [
+        {
+          "href": "/calculadoras/gratificacion-legal/",
+          "label": "Calculadora de gratificación legal"
+        },
+        {
+          "href": "/glosario/gratificacion/",
+          "label": "Glosario: gratificación"
+        }
+      ],
+      "wrong": [
+        "La calculadora limitaba a 4,75 ingresos mínimos el reparto de utilidades del artículo 47. Con una parte de $6.000.000 mostraba $2.629.377.",
+        "El glosario decía que se reparte el 25 % de las utilidades, con el mismo tope.",
+        "El campo de utilidades no explicaba qué es la utilidad líquida."
+      ],
+      "fixed": [
+        "El reparto del 30 % de las utilidades líquidas no tiene tope por trabajador. El de 4,75 ingresos mínimos rige solo para el 25 % del artículo 50.",
+        "El glosario indica el 30 % y la ausencia de tope.",
+        "El campo aclara que es la utilidad determinada para el impuesto a la renta, menos el 10 % del capital propio del empleador."
+      ],
+      "affected": "Quienes estimaron su parte de las utilidades cuando superaba 4,75 ingresos mínimos, o consultaron el glosario para conocer el porcentaje.",
+      "sources": "Código del Trabajo, arts. 47, 48 y 50 (https://www.bcn.cl/leychile/navegar?idNorma=207436).",
+      "prevention": "Prueba con un reparto que supera los 4,75 ingresos mínimos, en el motor y en el navegador."
+    },
+    {
       "id": "calculadora-apv-reparto-limite-conjunto",
       "date": "2026-12-24",
       "title": "Reparto sobre las 600 UF, traspaso y fuente en la calculadora APV",
