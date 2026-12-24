@@ -23,6 +23,8 @@ export interface TaxYearParameters {
   honorariosPpmRate: number;
   /** Tope imponible mensual de pensión y salud del año comercial, en UF. */
   pensionAndHealthMonthlyTaxableCapUf: number;
+  /** Tope imponible mensual del seguro de cesantía, en UF. */
+  unemploymentMonthlyTaxableCapUf: number;
   /** Cotizaciones obligatorias de honorarios que se pagan en la declaración. */
   independentContributions: {
     /** Parte del honorario bruto que es imponible (DL 3.500 art. 90). */
@@ -51,6 +53,8 @@ export interface TaxYearParameters {
  * - Retención de boletas de honorarios emitidas en 2025: 14,5% (Ley 21.133,
  *   gradual).
  * - Tope imponible 2025: 87,8 UF mensuales, $41.857.379 al año.
+ * - Tope del seguro de cesantía: 131,9 UF desde febrero de 2025 (Res. 253 de la
+ *   Superintendencia de Pensiones); en enero fue 131,8 UF.
  * - Cotizaciones de honorarios: umbral, cobertura parcial de 80% y tasas de
  *   la Guía Práctica de Declaración de Renta 2026 del SII, págs. 58-65
  *   (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf).
@@ -63,6 +67,7 @@ export const AT2026: TaxYearParameters = {
   ufDecember: 39_727.96,
   honorariosPpmRate: 0.145,
   pensionAndHealthMonthlyTaxableCapUf: 87.8,
+  unemploymentMonthlyTaxableCapUf: 131.9,
   independentContributions: {
     taxableShare: 0.8,
     minAnnualGrossFees: 2_645_000,

@@ -609,7 +609,7 @@ const operacionRentaFaqs = [
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
-  import { calculateNetSalary } from "@/application/use-cases/CalculateNetSalary";
+  import { estimateAnnualNetEmploymentIncome } from "@/application/use-cases/EstimateAnnualNetEmploymentIncome";
   import { parseContractType } from "@/utils/contractType";
   import { simulateOperacionRenta } from "@/application/use-cases/SimulateOperacionRenta";
   import { HONORARIOS_COVERAGES } from "@/domain/taxation/independentContributions";
@@ -707,19 +707,15 @@ const operacionRentaFaqs = [
       );
 
       try {
-        const payroll = calculateNetSalary({
+        // Renta Total Neta Pagada ≈ imponible menos cotizaciones previsionales
+        // (AFP, salud y AFC del trabajador) × 12, con los topes de 2025.
+        const annualTaxable = estimateAnnualNetEmploymentIncome({
           grossSalary,
           afpRatePercent,
           healthSystem,
           contractType,
-          economicParameters: {
-            uf: taxYearParameters.ufDecember,
-            utm: taxYearParameters.uta / 12,
-          },
+          taxYear: taxYearParameters,
         });
-        // Renta Total Neta Pagada ≈ base imponible mensual menos cotizaciones
-        // previsionales (AFP, salud y AFC del trabajador) × 12.
-        const annualTaxable = Math.round(payroll.taxableBase * 12);
         rentaInput.value = String(annualTaxable);
         sueldosBaseMode = "estimada";
         if (feedback) {
