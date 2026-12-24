@@ -1,7 +1,7 @@
 # Context Engineering Discipline
 
 Rules for efficient, structured, and deterministic context management in agent execution.
-Referenced from `AGENTS.md §6`. Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
+Referenced from `AGENTS.md` (Agent Execution Rules). Constitutional precedence applies — see `docs/AI_ENGINEERING_CONSTITUTION.md`.
 
 ## Rule 6.1 - Minimal relevant context extraction
 - Rationale: Token and attention efficiency increase correctness.

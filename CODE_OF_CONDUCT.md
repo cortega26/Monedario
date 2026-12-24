@@ -34,7 +34,7 @@ Este Código de Conducta aplica tanto en los espacios del proyecto como en espac
 
 ## Aplicación
 
-Los casos de comportamiento abusivo, acosador o inaceptable pueden ser reportados al equipo del proyecto en [seguridad@monedario.cl](mailto:seguridad@monedario.cl). Todas las quejas serán revisadas e investigadas y resultarán en una respuesta que se considere necesaria y apropiada a las circunstancias. El equipo del proyecto está obligado a mantener la confidencialidad de la persona que reporta el incidente.
+Los casos de comportamiento abusivo, acosador o inaceptable pueden ser reportados al equipo del proyecto en [security@monedario.cl](mailto:security@monedario.cl). Todas las quejas serán revisadas e investigadas y resultarán en una respuesta que se considere necesaria y apropiada a las circunstancias. El equipo del proyecto está obligado a mantener la confidencialidad de la persona que reporta el incidente.
 
 ## Atribución
 

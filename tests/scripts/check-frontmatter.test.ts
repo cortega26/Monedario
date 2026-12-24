@@ -166,6 +166,22 @@ describe("check-frontmatter rule classes (characterization)", () => {
     expect(result.stdout + result.stderr).toContain('Missing required field "lang"');
   });
 
+  // INVARIANT.EDITORIAL.CLUSTER_DECLARED: este gate (junto con el esquema Zod)
+  // es el enforcement bloqueante; check:editorial-structure solo reporta cobertura.
+  it("a missing cluster is a blocking error (CLUSTER_DECLARED)", () => {
+    const result = run(makeMinimalFixture(fm => fm.replace("\ncluster: impuestos", "")));
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain('Missing required field "cluster"');
+  });
+
+  it("an empty cluster is a blocking error (CLUSTER_DECLARED)", () => {
+    const result = run(
+      makeMinimalFixture(fm => fm.replace("cluster: impuestos", 'cluster: ""'))
+    );
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain('Field "cluster" must be a non-empty string');
+  });
+
   it("title range is a warning, not blocking (15 chars)", () => {
     const result = run(
       makeMinimalFixture(fm => fm.replace('title: "Caracterización del gate editorial"', 'title: "Título corto"'))

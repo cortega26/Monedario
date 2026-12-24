@@ -1,37 +1,40 @@
-# Security Policy
+# Política de seguridad
 
-## Scope
+## Alcance
 
-This policy applies to:
+Esta política aplica a:
 
 - `https://monedario.cl/`
-- The source code and content published from this repository
+- El código fuente y el contenido publicados desde este repositorio, incluidos
+  los Cloudflare Workers de `workers/`
 
-## Reporting a Vulnerability
+## Reportar una vulnerabilidad
 
-Send vulnerability reports to `security@monedario.cl`.
+**No abras un issue público.** Envía el reporte a `security@monedario.cl`
+(el mismo contacto publicado en `/.well-known/security.txt`).
 
-When possible, include:
+Si es posible, incluye:
 
-- A clear description of the issue and affected URL or component
-- Reproduction steps or proof of concept
-- Impact assessment
-- Any suggested remediation
+- Descripción clara del problema y la URL o componente afectado
+- Pasos de reproducción o prueba de concepto
+- Evaluación del impacto
+- Remediación sugerida, si la tienes
 
-## Response Targets
+## Plazos de respuesta
 
-- Initial acknowledgement within 3 business days
-- Status update within 14 calendar days
+- Acuse de recibo dentro de 3 días hábiles
+- Actualización de estado dentro de 14 días corridos
 
-## Safe Handling Expectations
+## Manejo responsable
 
-Please:
+Por favor:
 
-- Avoid accessing, modifying, or deleting other users' data
-- Avoid denial-of-service, spam, or automated high-volume traffic
-- Stop testing and report promptly if you uncover sensitive data
-- Give us reasonable time to investigate and remediate before public disclosure
+- No accedas, modifiques ni borres datos de terceros
+- No hagas denegación de servicio, spam ni tráfico automatizado de alto volumen
+- Detén las pruebas y reporta de inmediato si encuentras datos sensibles
+- Danos un plazo razonable para investigar y remediar antes de divulgar
 
-## Bug Bounty
+## Recompensas
 
-This project does not currently offer a bug bounty or paid disclosure program.
+Este proyecto no ofrece por ahora un programa de recompensas ni de divulgación
+pagada.
