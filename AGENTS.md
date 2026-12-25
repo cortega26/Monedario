@@ -12,7 +12,7 @@ Rules live in `docs/development/`. This file is the entry map, not the manual.
 - Never draft and audit/comply a YMYL piece in the same agent session (`INVARIANT.EDITORIAL.SEPARATION_OF_DUTIES`).
 - Never change a public slug without a route/RSS snapshot before/after + ADR.
 - Never publish a material fix to published content without registering it in `src/data/correcciones.json` (validated by `check:correcciones`). Cosmetic-only changes as defined in `docs/editorial/NORMA_YMYL.md` §5.4 are exempt and must NOT be registered.
-- No new indexable URL without approved exception (strategic focus: `FOCO ESTRICTO / VALIDACIÓN UTILITY-LED` through 2026-11-02).
+- No new indexable URL without approved exception (strategic focus: `CONSOLIDACIÓN UTILITY-LED + DISTRIBUCIÓN ESTACIONAL (2027-H1)` through 2027-05-15, `docs/governance/STRATEGIC_FOCUS_2027H1.md`).
 - `no-console: "error"` in `src/` — use proper logging or none. Scripts (`scripts/*.mjs`) and workers are exempt.
 
 ## Quickstart — Commands

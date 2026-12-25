@@ -1,9 +1,7 @@
 # ADR-20261102-monetization-promise
 
-Date: 2026-09-25
-Status: Proposed — **BORRADOR**, decisión pendiente el 2026-11-02. No
-ejecutar, no cambiar copy y no implementar opciones comerciales antes de esa
-fecha.
+Date: 2026-09-25 (decisión registrada: 2026-12-25)
+Status: Accepted — **Opción A** (mantener apoyo voluntario post-resultado y compartir sin cambio de promesa hasta la revisión del 2027-05-15; ver `docs/governance/STRATEGIC_FOCUS_2027H1.md`).
 
 ## Context
 
@@ -25,10 +23,12 @@ un switch, no un proyecto.
 
 ## Decision
 
-**Pendiente.** Este ADR enumera las opciones A–E con criterios de
-elegibilidad y consecuencias; la opción elegida se registra aquí el
-2026-11-02 y recién entonces cambia de estado (`Aceptado` o `Rechazado`).
-Fuente de la matriz y del calendario:
+**Aceptada la Opción A el 2026-12-25** (revisión formal post-`2026-11-02`, ver `docs/governance/STRATEGIC_FOCUS_2027H1.md`).
+
+- **Evidencia (`W42–W49`, 8 semanas limpias pre-incidente 403):** 95,6% de los clics orgánicos provienen de calculadoras; el volumen semanal (~644 clics/sem) y las señales de `support_shown` (56/8 sem) no justifican sacrificar la promesa de neutralidad ni asumir costo de mantenimiento comercial. El Gate de sostenibilidad es PASS (costo bajo, techo ≤ 5 h/semana, carga media sostenible).
+- **Alcance de la decisión:** se mantiene la vía voluntaria post-resultado + compartir (`#m=`) sin cambios en la promesa pública ni en los 9 puntos de copy. Las opciones **B (afiliado)**, **C (display/AdSense)**, **D (B2B embed)** y **E (freemium)** permanecen bloqueadas/diferidas hasta la próxima revisión el **2027-05-15** (post-Operación Renta AT2027).
+
+Fuente de la matriz y del calendario original:
 `docs/backlog/DECISION-monetization-2026-11-02.md`.
 
 ### Opción A — Ko-fi post-resultado + compartir (sin cambio de promesa)
