@@ -184,6 +184,25 @@ describe("calculator prefill hint", () => {
     expect(readStored().sueldoImponible).toBe(1500.25);
   });
 
+  it("prefills and parses honorariosBrutosAnual for Chilean currency text inputs", async () => {
+    document.body.innerHTML = `
+      <main data-analytics-page-type="calculator">
+        <input type="text" data-format="pesos" data-profile-bind="honorariosBrutosAnual" />
+      </main>
+    `;
+    seedProfile({ honorariosBrutosAnual: 12000000 });
+
+    await import("../../src/scripts/calculator-prefill");
+    await vi.runOnlyPendingTimersAsync();
+
+    const input = bindInput("honorariosBrutosAnual");
+    expect(input.value).toBe("12000000");
+    expect(document.getElementById("profile-prefill-hint")).not.toBeNull();
+
+    await typeAndFlush(input, "18.000.000");
+    expect(readStored().honorariosBrutosAnual).toBe(18000000);
+  });
+
   it("restores saved select/radio values and leaves non-empty defaults intact", async () => {
     document.body.innerHTML = `
       <main data-analytics-page-type="calculator">

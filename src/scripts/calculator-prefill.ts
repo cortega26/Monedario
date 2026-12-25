@@ -22,6 +22,7 @@ const NUMERIC_FIELDS: ReadonlySet<UserProfileField> = new Set([
   "gratificacion",
   "horasExtra",
   "apvRegimenBAnual",
+  "honorariosBrutosAnual",
 ]);
 
 function isBindable(el: Element): el is BindableInput {

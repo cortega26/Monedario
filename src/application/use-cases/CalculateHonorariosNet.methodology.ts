@@ -11,24 +11,23 @@ export const honorariosWorkedExample: {
   expected: { withholdingAmount: number; netFeeReceived: number };
   example: WorkedExample;
 } = {
-  input: { grossFee: 500_000, issueYear: 2026 },
-  expected: { withholdingAmount: 76_250, netFeeReceived: 423_750 },
+  input: { grossFee: 500_000, issueYear: 2027 },
+  expected: { withholdingAmount: 80_000, netFeeReceived: 420_000 },
   example: {
-    scenario:
-      "Emites una boleta de $500.000 en 2026, con retención del 15,25%.",
+    scenario: "Emites una boleta de $500.000 en 2027, con retención del 16%.",
     steps: [
       {
-        label: "Calcula la retención que adelanta el SII (15,25% del bruto).",
-        expression: "$500.000 × 15,25%",
-        result: "$76.250",
+        label: "Calcula la retención que adelanta el SII (16% del bruto).",
+        expression: "$500.000 × 16%",
+        result: "$80.000",
       },
       {
         label: "Resta la retención al monto bruto.",
-        expression: "$500.000 − $76.250",
-        result: "$423.750",
+        expression: "$500.000 − $80.000",
+        result: "$420.000",
       },
     ],
     conclusion:
-      "Recibes $423.750 líquidos hoy. Los $76.250 retenidos son un adelanto que se regulariza en tu Operación Renta.",
+      "Recibes $420.000 líquidos hoy. Los $80.000 retenidos son un adelanto que se regulariza en tu Operación Renta.",
   },
 };

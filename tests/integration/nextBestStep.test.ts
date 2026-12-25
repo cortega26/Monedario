@@ -416,6 +416,80 @@ describe("rule: opren-to-apv", () => {
   });
 });
 
+describe("rule: opren-hon-to-apv", () => {
+  const ctx: PageContext = {
+    calculatorSlug: "operacion-renta",
+    currentHref: "/calculadoras/operacion-renta/",
+  };
+
+  it("fires when honorariosBrutosAnual >= 16_000_000 without sueldoImponible or APV", () => {
+    const p = profile({ honorariosBrutosAnual: 18_000_000 });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "opren-hon-to-apv")).toBe(true);
+  });
+
+  it("does not fire when honorariosBrutosAnual < 16_000_000", () => {
+    const p = profile({ honorariosBrutosAnual: 12_000_000 });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "opren-hon-to-apv")).toBe(false);
+  });
+
+  it("does not fire when apvRegimenBAnual is present", () => {
+    const p = profile({
+      honorariosBrutosAnual: 18_000_000,
+      apvRegimenBAnual: 500_000,
+    });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "opren-hon-to-apv")).toBe(false);
+  });
+});
+
+describe("rule: hon-to-opren", () => {
+  const ctx: PageContext = {
+    calculatorSlug: "boleta-honorarios-liquido",
+    currentHref: "/calculadoras/boleta-honorarios-liquido/",
+  };
+
+  it("fires when honorariosBrutosAnual > 0", () => {
+    const p = profile({ honorariosBrutosAnual: 6_000_000 });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "hon-to-opren")).toBe(true);
+  });
+
+  it("does not fire when honorariosBrutosAnual is absent", () => {
+    const results = evaluate(profile(), ctx, RULES);
+    expect(results.some(s => s.id === "hon-to-opren")).toBe(false);
+  });
+});
+
+describe("rule: hon-to-apv", () => {
+  const ctx: PageContext = {
+    calculatorSlug: "boleta-honorarios-liquido",
+    currentHref: "/calculadoras/boleta-honorarios-liquido/",
+  };
+
+  it("fires when honorariosBrutosAnual >= 16_000_000 and APV is absent", () => {
+    const p = profile({ honorariosBrutosAnual: 18_000_000 });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "hon-to-apv")).toBe(true);
+  });
+
+  it("does not fire when honorariosBrutosAnual < 16_000_000", () => {
+    const p = profile({ honorariosBrutosAnual: 12_000_000 });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "hon-to-apv")).toBe(false);
+  });
+
+  it("does not fire when apvRegimenBAnual is already present", () => {
+    const p = profile({
+      honorariosBrutosAnual: 18_000_000,
+      apvRegimenBAnual: 600_000,
+    });
+    const results = evaluate(p, ctx, RULES);
+    expect(results.some(s => s.id === "hon-to-apv")).toBe(false);
+  });
+});
+
 // ---------- Snapshot: 6+ synthetic profiles ----------
 
 describe("suggestion snapshots for synthetic profiles", () => {
@@ -593,5 +667,62 @@ describe("suggestion snapshots for synthetic profiles", () => {
     expect(results).toHaveLength(2);
     expect(results[0].id).toBe("sl-to-apv-midhigh");
     expect(results[1].id).toBe("sl-to-finiquito");
+  });
+
+  it("profile: boleta-honorarios + high annual fees → Operación Renta first, APV second", () => {
+    const ctx: PageContext = {
+      calculatorSlug: "boleta-honorarios-liquido",
+      currentHref: "/calculadoras/boleta-honorarios-liquido/",
+    };
+    const results = evaluate(
+      profile({ honorariosBrutosAnual: 18_000_000 }),
+      ctx,
+      RULES
+    );
+    expect(results).toEqual([
+      {
+        id: "hon-to-opren",
+        priority: 80,
+        href: "/calculadoras/operacion-renta",
+        headline: "Estima cómo impactan tus boletas en Operación Renta",
+        rationale: "honorariosBrutosAnual > 0 en boleta-honorarios-liquido",
+        ctaLabel: "Simular Operación Renta →",
+        ymylTag: "tax",
+      },
+      {
+        id: "hon-to-apv",
+        priority: 60,
+        href: "/calculadoras/apv",
+        headline: "Podrías evaluar ahorro tributario con APV",
+        rationale:
+          "honorariosBrutosAnual >= 16_000_000 y apvRegimenBAnual ausente en boleta-honorarios-liquido",
+        ctaLabel: "Calcular APV →",
+        ymylTag: "tax",
+      },
+    ]);
+  });
+
+  it("profile: operacion-renta + high honorarios only → APV suggestion (opren-hon-to-apv)", () => {
+    const ctx: PageContext = {
+      calculatorSlug: "operacion-renta",
+      currentHref: "/calculadoras/operacion-renta/",
+    };
+    const results = evaluate(
+      profile({ honorariosBrutosAnual: 18_000_000 }),
+      ctx,
+      RULES
+    );
+    expect(results).toEqual([
+      {
+        id: "opren-hon-to-apv",
+        priority: 45,
+        href: "/calculadoras/apv",
+        headline: "Podrías evaluar ahorro tributario con APV",
+        rationale:
+          "apvRegimenBAnual ausente y honorariosBrutosAnual >= 16_000_000 en operacion-renta",
+        ctaLabel: "Calcular APV →",
+        ymylTag: "tax",
+      },
+    ]);
   });
 });

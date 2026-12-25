@@ -20,6 +20,7 @@ export interface UserProfileV1 {
   gratificacion?: number;
   horasExtra?: number;
   apvRegimenBAnual?: number;
+  honorariosBrutosAnual?: number;
   time_horizon?: "short-term" | "medium-term" | "long-term";
   has_emergency_fund?: "yes" | "no";
   primary_goal?: "liquidity" | "inflation" | "growth" | "tax-benefit";
@@ -37,6 +38,7 @@ const KNOWN_FIELDS: ReadonlySet<UserProfileField> = new Set([
   "gratificacion",
   "horasExtra",
   "apvRegimenBAnual",
+  "honorariosBrutosAnual",
   "time_horizon",
   "has_emergency_fund",
   "primary_goal",

@@ -67,6 +67,18 @@ function readLiveProfileOverlay(base: UserProfileV1): UserProfileV1 {
     merged.apvRegimenBAnual = apvAnual;
   }
 
+  const honorariosAnualExplicit =
+    parseFieldNum("honorarios-brutos") ?? parseFieldNum("annual-gross");
+  if (honorariosAnualExplicit !== undefined) {
+    merged.honorariosBrutosAnual = honorariosAnualExplicit;
+  } else {
+    const grossFee = parseFieldNum("gross-fee");
+    if (grossFee !== undefined) {
+      const months = parseFieldNum("issued-months") ?? 12;
+      merged.honorariosBrutosAnual = Math.round(grossFee * months);
+    }
+  }
+
   const contrato = root.querySelector<HTMLInputElement>(
     "input[type='radio'][data-profile-bind='contratoTipo']:checked"
   )?.value;
