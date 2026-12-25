@@ -7,7 +7,7 @@
  * - `dateEnd` (opcional) es una fecha válida posterior o igual a `date`;
  * - las entradas están ordenadas por fecha descendente (canon del directorio);
  * - cada `pages[].href` es interna con `/` final y apunta a una ruta que
- *   existe en el repo (página Astro estática, ficha dinámica del glosario o de leyes,
+ *   existe en el repo (portada, página Astro estática, ficha dinámica del glosario o de leyes,
  *   post del blog o índice de sección).
  *
  * Toda corrección material a contenido publicado debe registrarse aquí
@@ -39,7 +39,10 @@ function isValidIsoDate(value) {
 
 function resolveInternalHref(href) {
   const normalized = href.replace(/^\/+|\/+$/g, "");
-  if (normalized === "") return null;
+  if (normalized === "") {
+    const home = path.join(REPO_ROOT, "src", "pages", "index.astro");
+    return href === "/" && existsSync(home) ? home : null;
+  }
   const segments = normalized.split("/");
 
   if (

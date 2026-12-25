@@ -406,7 +406,7 @@ const calculatorNextStepItems = [
   } from "@/application/use-cases/CalculateRentAdjustment";
   import { trackAnalyticsEvent } from "@/utils/analytics";
   import { renderHeadlineDelta } from "@/utils/calculatorDelta";
-  import { formatCLP } from "@/utils/formatCLP";
+  import { formatCLP, formatSignedCLP } from "@/utils/formatCLP";
   import {
     markResultState,
     renderInvalidResultState,
@@ -420,6 +420,11 @@ const calculatorNextStepItems = [
 
   function fmt(n: number) {
     return formatCLP(n);
+  }
+
+  function differenceColor(difference: number): string {
+    if (difference === 0) return "";
+    return difference > 0 ? "text-danger" : "text-success";
   }
 
   function buildRow(
@@ -596,8 +601,8 @@ const calculatorNextStepItems = [
         buildRow("Arriendo mes anterior", fmt(reajusteUf.previousRentClp)),
         buildRow(
           "Diferencia",
-          `${reajusteUf.differenceClp >= 0 ? "+ " : ""}${fmt(reajusteUf.differenceClp)}`,
-          reajusteUf.differenceClp > 0 ? "text-danger" : "text-success"
+          formatSignedCLP(reajusteUf.differenceClp),
+          differenceColor(reajusteUf.differenceClp)
         ),
         buildRow(
           "Variación UF del período",
@@ -674,19 +679,26 @@ const calculatorNextStepItems = [
       note.textContent =
         "El reajuste por IPC aplica sobre el monto en pesos pactado. Se aplica en la fecha y con la periodicidad que indique el contrato.";
 
+      const changeLabel =
+        reajusteIpc.differenceClp > 0
+          ? "Aumento"
+          : reajusteIpc.differenceClp < 0
+            ? "Rebaja"
+            : "Diferencia";
+
       const ipcContainer = document.getElementById("resultado-contenido");
       ipcContainer?.replaceChildren(
         header,
         buildRow("Arriendo antes del reajuste", fmt(arriendoPesos)),
         buildRow(
-          "Aumento mensual",
-          `+ ${fmt(reajusteIpc.differenceClp)}`,
-          "text-danger"
+          `${changeLabel} mensual`,
+          formatSignedCLP(reajusteIpc.differenceClp),
+          differenceColor(reajusteIpc.differenceClp)
         ),
         buildRow(
-          "Aumento anual",
-          `+ ${fmt(reajusteIpc.differenceClp * 12)}`,
-          "text-danger"
+          `${changeLabel} anual`,
+          formatSignedCLP(reajusteIpc.differenceClp * 12),
+          differenceColor(reajusteIpc.differenceClp)
         ),
         buildRow("Factor aplicado", `×${reajusteIpc.appliedFactor.toFixed(4)}`),
         note

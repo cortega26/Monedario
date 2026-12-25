@@ -130,10 +130,13 @@ test("sueldo: el enlace conserva APV e Isapre e ignora datos ajenos", async ({
   await page.locator("#apv-regimen-b").fill("300.000");
   await page.locator("#sueldo").fill("3.000.000");
   await calculate(page);
-  await expect(page.locator(RESULT)).toContainText("$1.954.946");
+  // El líquido exacto cambia con la UF del día: se compara con el original.
+  const original = await page.locator(RESULT).innerText();
+  expect(original).toContain("APV Régimen B");
+  expect(original).toContain("$345.000");
   // Quien lo abre tenía otro imponible guardado en su navegador.
   const other = await openSharedLink(page, { "#sueldo-imponible": "700.000" });
-  await expect(other.locator(RESULT)).toContainText("$1.954.946");
+  expect(await other.locator(RESULT).innerText()).toBe(original);
   await expect(other.locator("#sueldo-imponible")).toHaveValue("");
   await expect(other.locator("#apv-regimen-b")).toBeVisible();
   await other.context().close();

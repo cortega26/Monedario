@@ -2,6 +2,7 @@ import {
   PERCENT_DENOMINATOR,
   DAYS_PER_YEAR,
 } from "./shared/financialConstants";
+import { ungroupPesos } from "@/utils/calculatorFieldValue";
 
 /**
  * Interés de un depósito a plazo a interés simple proporcional al plazo.
@@ -38,13 +39,14 @@ export function parseDepositField(
   field: keyof TermDepositInput,
   raw: string
 ): number | null {
-  const text = raw.trim();
+  const isRate = field === "annualRatePercent";
+  const text = isRate ? raw.trim() : ungroupPesos(raw);
   if (!/^\+?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/.test(text)) return null;
   const [whole, fraction = ""] = text.replace(/^\+/, "").split(/[.,]/);
-  const places = field === "annualRatePercent" ? 2 : 0;
+  const places = isRate ? 2 : 0;
   if (/[1-9]/.test(fraction.slice(places))) return null;
-  // "500.000" es un separador de miles, no quinientos pesos: se rechaza.
-  if (field === "amount" && fraction.length > 2) return null;
+  // "1,000" o "0.500" no dejan claro si son miles o decimales: se rechazan.
+  if (!isRate && fraction.length > 2) return null;
   const digits = (
     whole + fraction.slice(0, places).padEnd(places, "0")
   ).replace(/^0+/, "");

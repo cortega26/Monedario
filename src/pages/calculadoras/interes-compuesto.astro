@@ -161,6 +161,8 @@ const interesCompuestoFaqs = [
         <CalculatorField
           id="periodo-anos"
           label="Período (años)"
+          format="decimal"
+          hint="Años completos, de 1 a 50."
           placeholder="Ej: 10"
           min="1"
           max="50"
@@ -641,7 +643,8 @@ const interesCompuestoFaqs = [
   ): void {
     if (!options.silent) hideError();
     scenarioLastInputs = null;
-    const invalid = invalidFieldMessage();
+    // El período tiene su propio aviso: solo admite años completos.
+    const invalid = invalidFieldMessage(["periodo-anos"]);
     if (invalid) {
       if (!options.silent) showError(invalid);
       return;
@@ -652,9 +655,7 @@ const interesCompuestoFaqs = [
       : null;
     const capital = parseFloat(fieldValue("capital-inicial"));
     const tasaPct = parseFloat(fieldValue("tasa-anual"));
-    const anos = parseInt(
-      (document.getElementById("periodo-anos") as HTMLInputElement).value
-    );
+    const anos = Number(fieldValue("periodo-anos"));
     const n = parseInt(
       (document.getElementById("frecuencia") as HTMLSelectElement).value
     );
@@ -669,9 +670,9 @@ const interesCompuestoFaqs = [
       }
       return;
     }
-    if (!Number.isFinite(anos) || anos < 1 || anos > 50) {
+    if (!Number.isInteger(anos) || anos < 1 || anos > 50) {
       if (!options.silent) {
-        showError("El período debe estar entre 1 y 50 años.");
+        showError("Ingresa el período en años completos, entre 1 y 50.");
       }
       return;
     }

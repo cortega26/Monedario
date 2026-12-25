@@ -43,6 +43,13 @@ const CASES: Case[] = [
     error: "#calc-error",
   },
   {
+    slug: "deposito-a-plazo",
+    amounts: { "#monto-dap": 5000000 },
+    decimals: { "#tasa-tir": "4.5" },
+    setup: page => page.locator("#plazo-dias").fill("180"),
+    error: "#calc-error",
+  },
+  {
     slug: "dividendo-hipotecario",
     amounts: { "#propertyValue": 5000 },
     decimals: {

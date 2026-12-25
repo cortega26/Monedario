@@ -113,8 +113,8 @@ const dapFaqs = [
           type="text"
           inputAttrs={{ inputmode: "numeric" }}
           label="Monto del depósito ($)"
-          hint="Sin separadores de miles. Usa punto o coma solo para decimales."
-          placeholder="Ej: 5000000"
+          hint="En pesos enteros. Puedes separar los miles con puntos."
+          placeholder="Ej: 5.000.000"
         />
 
         <CalculatorField
@@ -502,11 +502,13 @@ const dapFaqs = [
       scenarioCandidateInputs?.["tasa-tir"] ?? ""
     );
     if (monto === null) {
-      showError("Ingresa un monto en pesos enteros de al menos $1.");
+      showError(
+        "Revisa el monto: escribe pesos enteros, desde $1, por ejemplo 5.000.000."
+      );
       return;
     }
     if (plazo === null) {
-      showError("El plazo debe estar entre 1 y 1.095 días.");
+      showError("Ingresa el plazo en días enteros, entre 1 y 1.095.");
       return;
     }
     if (tirPct === null) {
