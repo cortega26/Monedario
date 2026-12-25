@@ -133,6 +133,7 @@ const creditoConsumoFaqs = [
 
         <CalculatorField
           id="plazo"
+          format="integer"
           label="Plazo (meses)"
           placeholder="Ej: 24"
           min="1"
@@ -475,9 +476,7 @@ const creditoConsumoFaqs = [
       ? snapshotInputs(scenarioForm)
       : null;
     const monto = parseFloat(fieldValue("monto")) || 0;
-    const plazo =
-      parseInt((document.getElementById("plazo") as HTMLInputElement).value) ||
-      0;
+    const plazo = Number(fieldValue("plazo"));
     const tasaRaw = parseFloat(fieldValue("tasa")) || 0;
     const tipoTasa = (
       document.querySelector(

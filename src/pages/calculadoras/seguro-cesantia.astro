@@ -175,6 +175,7 @@ const seguroCesantiaFaqs = [
 
         <CalculatorField
           id="meses-cotizados"
+          format="integer"
           label="Meses cotizados en este trabajo"
           placeholder="Ej: 24"
           min="1"
@@ -619,10 +620,7 @@ const seguroCesantiaFaqs = [
     }
     clearInlineError();
     const sueldo = parseFloat(fieldValue("sueldo")) || 0;
-    const mesesCotizados =
-      parseInt(
-        (document.getElementById("meses-cotizados") as HTMLInputElement).value
-      ) || 0;
+    const mesesCotizados = Number(fieldValue("meses-cotizados"));
     const saldoIngresado = parseFloat(fieldValue("saldo-actual"));
     const contrato = (
       document.querySelector(

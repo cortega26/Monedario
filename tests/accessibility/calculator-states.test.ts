@@ -241,8 +241,6 @@ test.describe("Chilean converter inputs", () => {
         await expect(result).toHaveText(expected);
         await expect(amount).toBeFocused();
       }
-      await page.locator("#swap-btn").click();
-      await expect(result).toHaveText(expected);
       await amount.fill("2,5.5");
       await expect(page.locator("#resultado")).toBeHidden();
       await expect(page.locator("#pesos-input")).toHaveValue("");

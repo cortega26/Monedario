@@ -115,6 +115,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="issued-months"
+          format="integer"
           label="Meses con boletas en el año"
           min="1"
           max="12"
@@ -386,10 +387,7 @@ const calculatorNextStepItems = [
     clearInlineError();
 
     const grossFee = parseFloat(fieldValue("gross-fee")) || 0;
-    const issuedMonths =
-      parseInt(
-        (document.getElementById("issued-months") as HTMLInputElement).value
-      ) || 0;
+    const issuedMonths = Number(fieldValue("issued-months"));
     const annualGrossRaw = parseFloat(fieldValue("annual-gross"));
     const withholdingRate = parseFloat(fieldValue("withholding-rate")) || 0;
 
