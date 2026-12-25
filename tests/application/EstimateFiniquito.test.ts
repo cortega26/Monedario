@@ -320,6 +320,19 @@ describe("estimateFiniquito", () => {
       }
     );
 
+    it("con menos de 1 año completo no cuenta años de servicio ni con más de 6 meses", () => {
+      const result = estimateFiniquito({
+        monthlySalary: 1_500_000,
+        yearsWorked: 0,
+        additionalMonthsWorked: 8,
+        terminationCause: "necesidad",
+        noticeGiven: true,
+      });
+      expect(result.serviceYearsCounted).toBe(0);
+      expect(result.cappedServiceYears).toBe(0);
+      expect(result.yearsOfServiceIndemnity).toBe(0);
+    });
+
     it.each([
       [0, 20, 0],
       [1, 15, 75_000],

@@ -7,7 +7,7 @@ effective: 1981-06-27
 lastAmended: 2023-01-01
 bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=29438
 description: "Regula las operaciones de crédito en Chile: tasa de interés máxima convencional (TMC), interés corriente, prepago y anatocismo. Es la ley base del crédito de consumo chileno."
-lastVerified: 2026-03-03
+lastVerified: 2026-12-25
 updateTrigger: "Cambio en la fórmula de cálculo de la TMC publicado por la CMF, o modificación de los artículos sobre prepago o anatocismo."
 relatedArticles:
   - cae-costo-real-credito-chile
@@ -48,13 +48,13 @@ La ley prohíbe que el acreedor capitalice intereses impagos para cobrar interé
 
 ### Artículos de referencia clave
 
-| Artículo | Contenido                                               |
-| -------- | ------------------------------------------------------- |
-| Art. 2°  | Definición de operaciones de crédito de dinero          |
-| Art. 6°  | Interés corriente y TMC — definición y facultad CMF     |
-| Art. 8°  | Límite máximo: no más de 1,5 veces el interés corriente |
-| Art. 10° | Derecho de prepago y límites a la comisión              |
-| Art. 9°  | Prohibición de anatocismo                               |
+| Artículo          | Contenido                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| Art. 2°           | Definición de operaciones de crédito de dinero                                               |
+| Arts. 6° y 6° bis | Interés corriente y límites máximos de la TMC por tramos (Ley 20.715), fijados por la CMF    |
+| Art. 8°           | Sanción por exceder la TMC: el exceso se tiene por no escrito y el interés baja al corriente |
+| Art. 9°           | Prohibición de anatocismo                                                                    |
+| Art. 10°          | Derecho de prepago y límites a la comisión                                                   |
 
 ### ¿Cómo verificar si tu tasa supera la TMC?
 
@@ -68,4 +68,4 @@ Tasas vigentes: [CMF — Tasa Máxima Convencional e interés corriente](https:/
 
 ---
 
-_Última verificación: marzo 2026. Esta ficha es educativa, no asesoría legal._
+_Última verificación: diciembre 2026. Esta ficha es educativa, no asesoría legal._

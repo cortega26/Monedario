@@ -160,7 +160,7 @@ Si el banco intenta rechazar tu reclamo sin ir al tribunal, tiene la razón al r
 
 La ley y el SERNAC distinguen dos tipos de fraude con consecuencias distintas:
 
-**Phishing:** Los estafadores te engañan para que entregues tus datos voluntariamente — a través de un correo falso, un link, una llamada. Tú participaste en el proceso aunque no lo supiste. En este caso, si el banco puede demostrar que actuaste con culpa grave (por ejemplo, ingresaste tu clave en un sitio obvíamente falso después de múltiples advertencias), puede intentar resistir la devolución ante el tribunal.
+**Phishing:** Los estafadores te engañan para que entregues tus datos voluntariamente — a través de un correo falso, un link, una llamada. Tú participaste en el proceso aunque no lo supiste. En este caso, si el banco puede demostrar que actuaste con culpa grave (por ejemplo, ingresaste tu clave en un sitio obviamente falso después de múltiples advertencias), puede intentar resistir la devolución ante el tribunal.
 
 **Suplantación de identidad:** El fraude ocurrió completamente sin tu intervención — alguien usó tus datos para contratar créditos, hacer giros o abrir cuentas a tu nombre. Aquí la ley te protege con más fuerza porque no hubo ningún acto tuyo que facilitara el fraude.
 

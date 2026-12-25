@@ -553,76 +553,6 @@ const calculatorNextStepItems = [
         },
       ]}
     />
-
-    <section
-      class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert"
-      aria-label="Preguntas frecuentes sobre APV"
-    >
-      <h2>Preguntas frecuentes sobre APV</h2>
-
-      <h3>¿Qué es el APV y en qué se diferencia del ahorro en la AFP?</h3>
-      <p>
-        El Ahorro Previsional Voluntario (APV) es un instrumento de ahorro
-        complementario a la cotización obligatoria en la AFP (10% del sueldo
-        imponible). Mientras la cotización obligatoria va a tu cuenta individual
-        de capitalización, el APV se realiza de forma adicional y voluntaria, y
-        tiene beneficios tributarios que el ahorro común no tiene.
-      </p>
-
-      <h3>¿Cuándo conviene el Régimen A y cuándo el Régimen B?</h3>
-      <p>
-        El <strong>Régimen A</strong> conviene si tus ingresos son bajos o
-        medianos y estás exento o en tramos bajos del impuesto a la renta: el
-        Estado te bonifica directamente el 15% de tus aportes (hasta 6 UTM
-        anuales de bono). El <strong>Régimen B</strong> conviene si tienes
-        ingresos altos y pagas una tasa marginal elevada en el Impuesto Global
-        Complementario, ya que el aporte reduce tu base imponible y el ahorro
-        tributario puede superar la bonificación del Régimen A.
-      </p>
-
-      <h3>¿Puedo retirar mi APV antes de jubilar?</h3>
-      <p>
-        Sí, puedes retirar el APV antes de pensionarte, pero el retiro
-        anticipado conlleva un costo tributario. Si usaste Régimen A, se
-        devuelve a Tesorería el 15% del monto retirado, o el saldo de
-        bonificaciones si es menor. Si usaste Régimen B, el monto retirado no
-        destinado a pensión paga un <strong>impuesto único</strong> cuya tasa es
-        la tasa media del retiro (ΔIGC ÷ monto retirado){" "}
-        <strong>multiplicada por 1,1</strong> más{" "}
-        <strong>3 puntos porcentuales</strong> (art. 42 bis N°3 LIR); la AFP
-        retiene 15% como abono. Quienes ya son pensionados o cumplen los
-        requisitos de edad y pensión del DL 3.500 no pagan esos recargos. Por
-        este motivo el APV es más útil si el horizonte de ahorro supera los 10
-        años.
-      </p>
-
-      <h3>¿Cuánto es el monto máximo de APV que puedo aportar al año?</h3>
-      <p>
-        El límite conjunto A y B es <strong>600 UF anuales</strong>. En A se
-        bonifica el 15% del ahorro elegible hasta 10 veces las cotizaciones
-        obligatorias computables del año, con un bono máximo de 6 UTM. Lo que
-        exceda estos límites no recibe beneficio tributario.
-      </p>
-
-      <h3>¿El APV reduce mi impuesto en la Operación Renta?</h3>
-      <p>
-        Sí, pero solo en <strong>Régimen B</strong>. Los aportes al APV en
-        Régimen B se deducen de tu renta imponible antes de calcular el Impuesto
-        Global Complementario (F-22). Esto puede reducir lo que debes pagar o
-        aumentar tu devolución en abril. En Régimen A, la bonificación es un
-        abono directo en tu cuenta de APV, no una deducción del impuesto.
-      </p>
-
-      <h3>¿Qué pasa con mi APV si me cambio de AFP o de institución?</h3>
-      <p>
-        El APV puede estar depositado en tu AFP, en un banco, en una
-        administradora de fondos mutuos o en una compañía de seguros. Si te
-        cambias de AFP, puedes optar por traspasar el APV que tengas en esa AFP
-        junto con tu cuenta obligatoria, marcando esa opción en la orden de
-        traspaso. Si el APV está en otra institución (banco o fondo mutuo), el
-        traspaso de AFP no lo afecta.
-      </p>
-    </section>
     <NextSteps
       currentHref="/calculadoras/apv/"
       items={calculatorNextStepItems}
@@ -738,10 +668,12 @@ const calculatorNextStepItems = [
     const imponible = imponibleRaw > 0 ? imponibleRaw : undefined;
 
     const tasaInvalida = invalidFieldMessage();
+    const imponibleMayorQueBruto = imponible !== undefined && imponible > bruto;
 
     if (
       tasaInvalida ||
       montosInvalidos ||
+      imponibleMayorQueBruto ||
       bruto <= 0 ||
       ahorro + aporteDirectoAnual <= 0
     ) {
@@ -750,7 +682,9 @@ const calculatorNextStepItems = [
           ? tasaInvalida
           : montosInvalidos
             ? "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
-            : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
+            : imponibleMayorQueBruto
+              ? "El sueldo imponible no puede ser mayor que el sueldo bruto."
+              : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
       );
       emitApvError("validation");
       return;
@@ -791,11 +725,9 @@ const calculatorNextStepItems = [
         isapreAdditionalPercent: isapreAdicionalPercent,
         economicParameters,
       });
-    } catch (error) {
+    } catch {
       showFormError(
-        error instanceof Error
-          ? error.message
-          : "No se pudo calcular la comparación APV."
+        "No se pudo calcular la comparación APV. Revisa los montos ingresados."
       );
       emitApvError("calculation");
       return;

@@ -3,7 +3,7 @@ numero: "20.555"
 title: "Ley Nº 20.555 — Modifica la Ley Nº 19.496, sobre Protección de los Derechos de los Consumidores, para dotar de atribuciones en materias financieras, de seguros e intermediación previsional al Servicio Nacional del Consumidor"
 shortName: "Ley 20.555: SERNAC Financiero"
 area: proteccion-al-consumidor
-effective: 2012-03-14
+effective: 2012-03-05
 lastAmended: 2018-04-01
 bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1032865
 description: "Amplía las atribuciones del SERNAC al sector financiero. Obliga a bancos, aseguradoras, cajas de compensación y casas comerciales a entregar información estandarizada del costo real de productos financieros (Hoja Resumen, CAE y seguros asociados)."
@@ -23,7 +23,7 @@ La Ley 20.555 (conocida como SERNAC Financiero) incorporó reglas específicas d
 
 ## Puntos clave para personas
 
-### La "Hoja de Resumen" estandarizada
+### La "Hoja Resumen" estandarizada
 
 Toda institución financiera que ofrezca un crédito de consumo, hipotecario o tarjeta de crédito debe incluir al inicio del contrato de adhesión una **Hoja Resumen** estandarizada con la CAE (Carga Anual Equivalente), el costo total del crédito en pesos, la tasa de interés y el desglose de cargos, comisiones y seguros asociados. Esto permite comparar productos entre distintas instituciones de forma directa.
 
@@ -42,13 +42,14 @@ Toda institución financiera que ofrezca un crédito de consumo, hipotecario o t
 
 ### Artículos de referencia clave
 
-| Artículo        | Contenido                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------- |
-| Art. 17 B       | Contenido mínimo del contrato financiero, Hoja Resumen y desglose de cargos y comisiones |
-| Art. 17 D       | Pago anticipado y derecho a poner término anticipado al contrato financiero              |
-| Art. 17 G       | Obligación de informar la CAE en publicidad y cotizaciones de créditos                   |
-| Art. 17 H       | Prohibición de ventas atadas y reglas para productos o seguros conexos                   |
-| Arts. 55 y 56 A | Sello SERNAC, atención al cliente y mediadores o árbitros financieros                    |
+| Artículo        | Contenido                                                                              |
+| --------------- | -------------------------------------------------------------------------------------- |
+| Art. 17 B       | Contenido mínimo del contrato de adhesión financiero y desglose de cargos y comisiones |
+| Art. 17 C       | Obligación de incluir una Hoja Resumen estandarizada al inicio del contrato financiero |
+| Art. 17 D       | Pago anticipado y derecho a poner término anticipado al contrato financiero            |
+| Art. 17 G       | Obligación de informar la CAE en publicidad y cotizaciones de créditos                 |
+| Art. 17 H       | Prohibición de ventas atadas y reglas para productos o seguros conexos                 |
+| Arts. 55 y 56 A | Sello SERNAC, atención al cliente y mediadores o árbitros financieros                  |
 
 ## Texto oficial
 

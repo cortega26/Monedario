@@ -3,10 +3,10 @@ numero: "21.735"
 title: "Ley Nº 21.735 — Reforma el sistema de pensiones"
 shortName: "Ley 21.735: Reforma Previsional 2025"
 area: prevision-y-trabajo
-effective: 2025-07-01
+effective: 2025-03-26
 bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1212060
 description: "Reforma previsional promulgada en 2025: ordena una nueva cotización del empleador de 7%, de la cual 4,5% termina en la cuenta individual, y agrega componentes colectivos y transición hacia fondos generacionales."
-lastVerified: 2026-03-12
+lastVerified: 2026-12-25
 updateTrigger: "Cambio en el cronograma oficial del 7% del empleador, en la fracción que va a cuenta individual o en la implementación operativa de fondos generacionales y beneficios del Seguro Social."
 relatedArticles:
   - reforma-previsional-2025-que-cambia-y-como-te-afecta
@@ -22,19 +22,19 @@ La Ley 21.735 rediseña el ahorro previsional obligatorio, crea nuevos component
 
 ## Respuesta rápida
 
-**Regla general:** desde **agosto de 2025** el empleador empezó a pagar una **nueva cotización de 1%** sobre la remuneración imponible. De ese 1%, **0,1% va directo a la cuenta individual AFP** y **0,9% va al Seguro Social / FAPP**. El nuevo aporte sube gradualmente hasta llegar a **7% en agosto de 2033**, y en ese punto su reparto oficial queda en **4,5% a cuenta individual**, **1,5% a Cotización con Rentabilidad Protegida (CRP)** y **2,5% al Seguro Social**.
+**Regla general:** desde **agosto de 2025** el empleador empezó a pagar una **nueva cotización de 1%** sobre la remuneración imponible. De ese 1%, **0,1% va directo a la cuenta individual AFP** y **0,9% va al Seguro Social / FAPP**. El nuevo aporte sube gradualmente hasta llegar a **7% adicional en agosto de 2033** (**8,5% en total** al sumar el 1,5% del SIS preexistente); en ese punto el reparto oficial del **8,5% total** queda en **4,5% a cuenta individual**, **1,5% a Cotización con Rentabilidad Protegida (CRP)** y **2,5% al Seguro Social** (1,0% nuevo para compensación por expectativa de vida + 1,5% del SIS integrado).
 
-**Excepciones o condiciones comunes:** el **1,5% del SIS** ya existía a cargo del empleador y, desde agosto de 2026, se integra al esquema del Seguro Social. Por eso el aporte patronal previsional total puede describirse como **8,5% en 2033**, pero no porque el nuevo 7% vaya completo a la AFP.
+**Excepciones o condiciones comunes:** el **1,5% del SIS** ya existía a cargo del empleador y, desde agosto de 2026, se integra al esquema del Seguro Social. Por eso el aporte patronal previsional total llega a **8,5% en 2033** (7% nuevo + 1,5% SIS), y no porque el nuevo 7% vaya completo a la AFP.
 
-**Vigencia / fecha de corte:** contenido verificado al **2026-03-12**.
+**Vigencia / fecha de corte:** contenido verificado al **2026-12-25**.
 
-**Fuentes primarias críticas:** [BCN Ley 21.735](https://www.bcn.cl/leychile/navegar?idNorma=1212060), [BCN — Ley 21.735 texto completo](https://www.bcn.cl/leychile/navegar?idNorma=1212060), [ChileAtiende - nueva cotización de empleadores](https://www.chileatiende.gob.cl/preguntas-frecuentes/nueva-cotizacion-empleadores) y [Superintendencia de Pensiones](https://www.spensiones.cl).
+**Fuentes primarias críticas:** [BCN — Ley 21.735 texto completo](https://www.bcn.cl/leychile/navegar?idNorma=1212060), [ChileAtiende - nueva cotización de empleadores](https://www.chileatiende.gob.cl/preguntas-frecuentes/nueva-cotizacion-empleadores) y [Superintendencia de Pensiones](https://www.spensiones.cl).
 
 ## Puntos clave para personas
 
 ### Qué está aprobado, qué rige y qué se aplica hoy
 
-| Bloque obligatorio                                    | Estado a 2026-03-12                                                                                                                                                                                                                 |
+| Bloque obligatorio                                    | Estado a 2026-12-25                                                                                                                                                                                                                 |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Qué está aprobado (ley / norma)**                   | La Ley 21.735 ya creó el nuevo 7% del empleador, el Seguro Social y la migración a fondos generacionales.                                                                                                                           |
 | **Desde cuándo rige (vigencia legal)**                | La ley fue publicada en 2025 y varias disposiciones ya están vigentes.                                                                                                                                                              |
@@ -111,8 +111,8 @@ La fecha operativa y el detalle de migración deben revisarse en la información
 
 Texto completo: [BCN — Ley 21.735](https://www.bcn.cl/leychile/navegar?idNorma=1212060)
 
-Guía operativa: [BCN — Ley 21.735](https://www.bcn.cl/leychile/navegar?idNorma=1212060)
+Guía operativa: [Superintendencia de Pensiones — Cotización de cargo del empleador](https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html)
 
 ---
 
-_Última verificación: 12 de marzo de 2026. Esta ficha es educativa, no asesoría previsional ni financiera._
+_Última verificación: 25 de diciembre de 2026. Esta ficha es educativa, no asesoría previsional ni financiera._

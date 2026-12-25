@@ -79,8 +79,15 @@ describe("calculateConsumerCredit", () => {
 
     // CAE should be larger than the nominal equivalent annual rate
     expect(result.caePercent).toBeGreaterThan(result.annualRatePercent);
-    // totalInterest = totalPaid - principal (includes operating costs effect)
-    expect(result.totalInterest).toBeCloseTo(result.totalPaid - principal, 1);
+    // totalInterest solo cuenta intereses puros; totalCreditCost suma gastos y seguros.
+    expect(result.totalInterest).toBeCloseTo(
+      result.monthlyPaymentBase * 12 - principal,
+      1
+    );
+    expect(result.totalCreditCost).toBeCloseTo(result.totalPaid - principal, 1);
+    expect(
+      principal + result.totalInterest + result.totalInsurance + operatingCosts
+    ).toBeCloseTo(result.totalPaid, 1);
   });
 
   it("CAE is positive for any positive principal and rate", () => {

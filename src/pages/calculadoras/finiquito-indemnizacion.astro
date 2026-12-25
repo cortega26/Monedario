@@ -159,7 +159,7 @@ const calculatorNextStepItems = [
           label="Última remuneración mensual ($)"
           min="0"
           placeholder="Ej: 900.000"
-          hint="No incluyas horas extra ni bonos anuales (aguinaldos, gratificaciones): la ley los excluye de la base (art. 172). Si tienes remuneraciones variables, usa el promedio de los últimos 3 meses."
+          hint="No incluyas horas extra ni bonos anuales o esporádicos (aguinaldos, gratificación anual). La gratificación mensual pagada mes a mes (art. 50) sí integra la base según doctrina de la DT. Si tienes remuneraciones variables, usa el promedio de los últimos 3 meses."
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
         />
 
@@ -905,7 +905,7 @@ const calculatorNextStepItems = [
       result.afcDeductionUnknown &&
         "El pago puede ser menor: el empleador puede descontar de la indemnización lo que aportó a tu cuenta AFC. Ingresa ese saldo para incluirlo.",
       terminationCause === "judicial" &&
-        "No incluye un posible descuento del aporte del empleador a la AFC: revísalo con un profesional.",
+        "No incluye descuento del aporte del empleador a la AFC: según jurisprudencia reiterada de la Cuarta Sala de la Corte Suprema, si el despido es declarado improcedente o injustificado, el empleador no puede imputar ese aporte (Ley 19.728, art. 13).",
       annualGratification === "art-47" &&
         "No incluye la gratificación: depende de las utilidades de tu empresa.",
     ].filter(text => typeof text === "string");

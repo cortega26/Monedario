@@ -16,7 +16,11 @@ export interface ConsumerCreditOutput {
   monthlyPaymentBase: number;
   monthlyPaymentTotal: number;
   totalPaid: number;
+  /** Solo intereses puros del crédito (sin seguros ni gastos operacionales). */
   totalInterest: number;
+  totalInsurance: number;
+  /** Costo total sobre el capital (intereses + seguros + gastos operacionales). */
+  totalCreditCost: number;
   /** Tasa mensual × 12. */
   annualRatePercent: number;
   caePercent: number;
@@ -85,8 +89,10 @@ export function calculateConsumerCredit(
     input.termMonths
   );
   const monthlyPaymentTotal = monthlyPaymentBase + monthlyInsurance;
+  const totalInterest = monthlyPaymentBase * input.termMonths - input.principal;
+  const totalInsurance = monthlyInsurance * input.termMonths;
   const totalPaid = monthlyPaymentTotal * input.termMonths + operatingCosts;
-  const totalInterest = totalPaid - input.principal;
+  const totalCreditCost = totalPaid - input.principal;
   const netDisbursedPrincipal = input.principal - operatingCosts;
 
   return {
@@ -95,6 +101,8 @@ export function calculateConsumerCredit(
     monthlyPaymentTotal,
     totalPaid,
     totalInterest,
+    totalInsurance,
+    totalCreditCost,
     annualRatePercent: monthlyRateDecimal * 12 * 100,
     caePercent: calculateCaePercent(
       netDisbursedPrincipal,

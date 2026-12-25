@@ -442,16 +442,26 @@ const calculatorNextStepItems = [
       ) || 0;
     const expectativaVida = readAge("expectativa-vida");
 
-    if (edad === null) {
-      showInlineError("Ingresa tu edad actual en años enteros.");
+    if (edad === null || edad < 18 || edad > 64) {
+      showInlineError(
+        "Ingresa tu edad actual en años enteros, entre 18 y 64 años."
+      );
       return;
     }
-    if (edadJubilacion === null) {
-      showInlineError("Ingresa la edad de jubilación en años enteros.");
+    if (edadJubilacion === null || edadJubilacion < 60 || edadJubilacion > 75) {
+      showInlineError(
+        "Ingresa la edad de jubilación en años enteros, entre 60 y 75 años."
+      );
       return;
     }
-    if (expectativaVida === null) {
-      showInlineError("Ingresa la expectativa de vida en años enteros.");
+    if (
+      expectativaVida === null ||
+      expectativaVida < 65 ||
+      expectativaVida > 100
+    ) {
+      showInlineError(
+        "Ingresa la expectativa de vida en años enteros, entre 65 y 100 años."
+      );
       return;
     }
 

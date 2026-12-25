@@ -211,7 +211,7 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
     ),
     buildRow(
       resultado.effectiveRates.marginalTaxPercent > 0
-        ? `Imp. 2ª cat. (tramo ${resultado.effectiveRates.marginalTaxPercent.toFixed(0)}%)`
+        ? `Imp. 2ª cat. (tramo ${resultado.effectiveRates.marginalTaxPercent.toLocaleString("es-CL", { maximumFractionDigits: 1 })}%)`
         : "Imp. 2ª cat. (exento)",
       `− ${fmt(resultado.deductions.tax)}`,
       "tabular-nums"

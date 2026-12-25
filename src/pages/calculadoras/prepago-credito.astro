@@ -441,7 +441,8 @@ const calculatorNextStepItems = [
         </li>
         <li>
           <strong>Abonos pequeños:</strong> Si el abono es menor al 10% del
-          saldo, el acreedor debe aceptarlo.
+          saldo, necesitas el consentimiento del acreedor para prepagar (Ley
+          18.010, art. 10); desde el 10% en adelante es tu derecho legal.
         </li>
       </ul>
       <h3>Reducir plazo vs. bajar cuota: comparación rápida</h3>
@@ -1040,6 +1041,24 @@ const calculatorNextStepItems = [
     },
   };
 
+  const alternativeOptions: Record<
+    "clp" | "uf",
+    Array<{ value: string; label: string }>
+  > = {
+    clp: [
+      { value: "3", label: "3% — DAP / Fondo E AFP" },
+      { value: "5", label: "5% — Fondo mutuo conservador" },
+      { value: "7", label: "7% — Fondo mixto / APV" },
+      { value: "10", label: "10% — Renta variable (estimado histórico)" },
+    ],
+    uf: [
+      { value: "1", label: "UF + 1% — DAP UF / reserva conservadora" },
+      { value: "2", label: "UF + 2% — Renta fija UF / Fondo E" },
+      { value: "4", label: "UF + 4% — Portafolio balanceado / APV" },
+      { value: "6", label: "UF + 6% — Renta variable real (estimado)" },
+    ],
+  };
+
   function updateCurrencyLabels(): void {
     const uf = isUFMode();
     const returnLabel = document.getElementById("rentabilidad-label");
@@ -1047,6 +1066,22 @@ const calculatorNextStepItems = [
       returnLabel.textContent = uf
         ? "Rentabilidad alternativa sobre la UF (% anual)"
         : "Rentabilidad alternativa (% anual)";
+    }
+    const altSelect = document.getElementById(
+      "rentabilidad-alternativa"
+    ) as HTMLSelectElement | null;
+    if (altSelect) {
+      const prevIdx = Math.max(0, altSelect.selectedIndex);
+      const opts = uf ? alternativeOptions.uf : alternativeOptions.clp;
+      altSelect.replaceChildren(
+        ...opts.map((opt, idx) => {
+          const el = document.createElement("option");
+          el.value = opt.value;
+          el.textContent = opt.label;
+          if (idx === prevIdx) el.selected = true;
+          return el;
+        })
+      );
     }
     for (const [fieldId, texts] of Object.entries(labelFields)) {
       const label = document.querySelector(`label[for="${fieldId}"]`);

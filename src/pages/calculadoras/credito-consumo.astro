@@ -73,12 +73,12 @@ const creditoConsumoFaqs = [
   {
     question: "¿Qué datos necesito para usar la calculadora de CAE?",
     answer:
-      "Necesitas cuatro datos de la oferta de crédito: el monto que te prestan, el plazo en meses, la tasa de interés (mensual o anual) y, si aplica, el costo mensual del seguro y los gastos notariales u operacionales. La tasa y el seguro vienen en la Hoja de Resumen de la cotización.",
+      "Necesitas cuatro datos de la oferta de crédito: el monto que te prestan, el plazo en meses, la tasa de interés (mensual o anual) y, si aplica, el costo mensual del seguro y los gastos notariales u operacionales. La tasa y el seguro vienen en la Hoja Resumen de la cotización.",
   },
   {
-    question: "¿La calculadora de CAE reemplaza la Hoja de Resumen del banco?",
+    question: "¿La calculadora de CAE reemplaza la Hoja Resumen del banco?",
     answer:
-      "No. Esta calculadora te da una estimación del CAE para comparar ofertas antes de firmar, pero el CAE oficial lo calcula la institución financiera con las fechas y cobros exactos de tu crédito. Para la decisión final, revisa la Hoja de Resumen de cada oferta real y compara los CAE oficiales.",
+      "No. Esta calculadora te da una estimación del CAE para comparar ofertas antes de firmar, pero el CAE oficial lo calcula la institución financiera con las fechas y cobros exactos de tu crédito. Para la decisión final, revisa la Hoja Resumen de cada oferta real y compara los CAE oficiales.",
   },
   {
     question:
@@ -306,8 +306,8 @@ const creditoConsumoFaqs = [
         >
           ComparaOnline
         </a>{" "}
-        o solicita la Hoja de Resumen a tu banco. En el «crédito universal» de
-        las cajas de compensación, la{" "}
+        o solicita la Hoja Resumen a tu banco. En el «crédito universal» de las
+        cajas de compensación, la{" "}
         <a
           href="https://www.suseso.gob.cl/620/w3-propertyvalue-593703.html"
           target="_blank"
@@ -567,7 +567,7 @@ const creditoConsumoFaqs = [
       "Por cada $1.000.000 prestado pagas ",
       highlightedTotal,
       " en total - ",
-      `${((resultado.totalInterest / monto) * 100).toFixed(0)}% más de lo que te prestaron.`
+      `${((resultado.totalCreditCost / monto) * 100).toFixed(0)}% más de lo que te prestaron.`
     );
 
     const rows = [
@@ -584,6 +584,15 @@ const creditoConsumoFaqs = [
         "text-accent"
       ),
       buildRow("Total intereses", fmt(resultado.totalInterest), "text-danger"),
+      ...(resultado.totalInsurance > 0
+        ? [
+            buildRow(
+              "Total seguros",
+              fmt(resultado.totalInsurance),
+              "text-danger"
+            ),
+          ]
+        : []),
       ...(gastos > 0
         ? [buildRow("Gastos operacionales", fmt(gastos), "text-danger")]
         : []),

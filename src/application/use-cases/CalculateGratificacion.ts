@@ -95,6 +95,9 @@ export function calculateGratificacion(
       "remuneracionAnualTrabajador"
     );
     assertPositive(input.remuneracionAnualEmpresa, "remuneracionAnualEmpresa");
+    if (input.remuneracionAnualTrabajador > input.remuneracionAnualEmpresa) {
+      return { ok: false, reason: "invalid_input" };
+    }
 
     // El empleador debe destinar el 30% de las utilidades; de ese 30%, el trabajador
     // recibe proporcional a sus remuneraciones (art. 47 CT).

@@ -454,6 +454,12 @@ const gratiFaqs = [
         resultadoError.classList.remove("hidden");
         return;
       }
+      if (remTrab > remEmp) {
+        resultadoError.textContent =
+          "Tu remuneración anual no puede superar el total de remuneraciones pagadas por la empresa.";
+        resultadoError.classList.remove("hidden");
+        return;
+      }
       result = calculateGratificacion({
         modalidad: "B",
         utilidadesLiquidasEjercicio: util,

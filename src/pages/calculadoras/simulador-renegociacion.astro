@@ -194,7 +194,8 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="juicio-ejecutivo"
-          label="¿Te notificaron formalmente una demanda ejecutiva o una liquidación forzosa?"
+          label="¿Te notificaron formalmente una demanda ejecutiva (no laboral) o una liquidación forzosa?"
+          hint="La Ley 20.720 (art. 260) excluye los juicios ejecutivos salvo los originados en obligaciones laborales."
         >
           <select
             id="juicio-ejecutivo"
@@ -334,7 +335,8 @@ const calculatorNextStepItems = [
         </strong>{" "}
         ofrece un procedimiento gratuito donde actúa como mediadora entre tú y
         tus acreedores para acordar nuevas condiciones de pago. No necesitas
-        abogado y más del 93% de quienes lo intentan llegan a acuerdo.
+        abogado y, según reportes históricos de la Superir, más del 93% de los
+        procedimientos declarados admisibles llegan a acuerdo.
       </p>
       <ul>
         <li>
@@ -357,8 +359,8 @@ const calculatorNextStepItems = [
         </li>
         <li>
           <strong>También bloquea:</strong> haber sido notificado de un juicio
-          ejecutivo o de una liquidación forzosa, y llegar sin la documentación
-          requerida.
+          ejecutivo (salvo los originados en obligaciones laborales, art. 260) o
+          de una liquidación forzosa, y llegar sin la documentación requerida.
         </li>
       </ul>
       <p class="text-sm text-muted">
@@ -401,7 +403,7 @@ const calculatorNextStepItems = [
       <p>
         Una vez que el acuerdo está firmado y comienzas a pagar según las nuevas
         condiciones, tus acreedores deben actualizar tu estado en el buró. En la
-        práctica, el plazo varía: algunos acredores realizan la actualización
+        práctica, el plazo varía: algunos acreedores realizan la actualización
         dentro de los 30 días siguientes al primer pago regularizado, mientras
         que otros pueden demorar más. Conviene solicitarles confirmación escrita
         una vez que el acuerdo quede vigente.
@@ -663,8 +665,22 @@ const calculatorNextStepItems = [
       return;
     }
 
-    if (plazo < 1) {
-      showError("Ingresa el plazo de renegociación en meses.");
+    if (plazo < 6 || plazo > 120) {
+      showError(
+        "Ingresa el plazo de renegociación en meses enteros, entre 6 y 120."
+      );
+      setLoading(false);
+      return;
+    }
+
+    if (
+      !Number.isFinite(tasaMensual) ||
+      tasaMensual < 0 ||
+      tasaMensual > 0.05
+    ) {
+      showError(
+        "Ingresa una tasa mensual válida entre 0% y 5% (usa 0 para cuota sin interés)."
+      );
       setLoading(false);
       return;
     }
