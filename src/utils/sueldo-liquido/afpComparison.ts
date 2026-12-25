@@ -6,6 +6,7 @@ import type {
   GrossFromNetInput,
   NetSalaryInput,
 } from "@/application/use-cases/CalculateNetSalary";
+import { formatSignedCLP } from "@/utils/formatCLP";
 
 type FormatCLP = (n: number) => string;
 
@@ -101,10 +102,10 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
       diffSpan.textContent = "";
     } else if (diff > 0) {
       diffSpan.className += " text-success";
-      diffSpan.textContent = "+" + formatCLP(diff);
+      diffSpan.textContent = formatSignedCLP(diff);
     } else if (diff < 0) {
       diffSpan.className += " text-danger";
-      diffSpan.textContent = formatCLP(diff);
+      diffSpan.textContent = formatSignedCLP(diff);
     } else {
       diffSpan.className += " text-muted";
       diffSpan.textContent = "—";
@@ -213,10 +214,10 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
       } else if (diff < 0) {
         // Less bruto needed => better
         diffSpan.className += " text-success";
-        diffSpan.textContent = formatCLP(diff);
+        diffSpan.textContent = formatSignedCLP(diff);
       } else if (diff > 0) {
         diffSpan.className += " text-danger";
-        diffSpan.textContent = "+" + formatCLP(diff);
+        diffSpan.textContent = formatSignedCLP(diff);
       } else {
         diffSpan.className += " text-muted";
         diffSpan.textContent = "—";

@@ -16,6 +16,14 @@ const PESOS_ENGLISH = /^[1-9]\d{0,2}(?:(?:,\d{3}){2,}|(?:,\d{3})+\.\d+)$/;
 // Tasas y UF: un solo separador decimal ("0.025" no son 25).
 const DECIMAL = /^-?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/;
 
+/** Quita los separadores de miles de un monto; lo demás queda como estaba. */
+export function ungroupPesos(raw: string): string {
+  const amount = raw.trim().replace(/^\$\s*/, "");
+  if (PESOS_GROUPED.test(amount)) return amount.replace(/\./g, "");
+  if (PESOS_ENGLISH.test(amount)) return amount.replace(/,/g, "");
+  return amount;
+}
+
 export function parseFieldValue(
   raw: string,
   format: FieldFormat

@@ -65,10 +65,17 @@ const utmHref = getPath("/calculadoras/conversor-utm/");
       id="hqc-amount"
       type="text"
       inputmode="decimal"
+      data-format="uf"
+      aria-describedby="hqc-error"
       value={String(initialUfAmount)}
       autocomplete="off"
       class="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-base font-semibold text-foreground tabular-nums focus:border-accent focus:outline-none"
     />
+    <p
+      id="hqc-error"
+      role="alert"
+      class="mt-1.5 hidden text-xs text-danger"
+    ></p>
   </div>
 
   <div id="hqc-presets" class="mb-4 flex flex-wrap gap-1.5">
@@ -122,7 +129,10 @@ const utmHref = getPath("/calculadoras/conversor-utm/");
 
 <script>
   import { formatCLP } from "@/utils/formatCLP";
-  import { parseCLNumber } from "@/utils/parseCLNumber";
+  import {
+    createLiveFieldCheck,
+    fieldValue,
+  } from "@/utils/calculatorFieldValue";
 
   function initHomeQuickCalc(): void {
     const root = document.getElementById("home-quick-calc");
@@ -162,19 +172,24 @@ const utmHref = getPath("/calculadoras/conversor-utm/");
       utm: ["1", "5", "10"],
     };
 
+    const errorEl = document.getElementById("hqc-error");
+    const showFieldError = (message: string): void => {
+      if (!errorEl) return;
+      errorEl.textContent = message;
+      errorEl.classList.toggle("hidden", !message);
+    };
+    const checkField = createLiveFieldCheck(showFieldError);
+
     const render = (): void => {
+      showFieldError("");
+      checkField();
       const rate = unit === "uf" ? ufRate : utmRate;
-      const amount = parseCLNumber(inputEl.value.trim());
-      if (
-        amount === undefined ||
-        amount < 0 ||
-        !Number.isFinite(rate) ||
-        rate <= 0
-      ) {
+      const amount = fieldValue(inputEl);
+      if (amount === "" || !Number.isFinite(rate) || rate <= 0) {
         resultEl.textContent = "—";
         return;
       }
-      resultEl.textContent = formatCLP(amount * rate);
+      resultEl.textContent = formatCLP(Number(amount) * rate);
     };
 
     const switchUnit = (nextUnit: "uf" | "utm"): void => {

@@ -82,14 +82,29 @@ it("rechaza precisión no representable antes de redondear", () => {
 });
 
 describe("monto con separador de miles", () => {
-  it.each(["500.000", "1.000", "1,000", "5.000.000"])("rechaza %s", raw => {
+  it.each(["1,000", "0.500", "5.00.000", "5.000.00", "5.000.000,5"])("rechaza %s", raw => {
     expect(parseDepositField("amount", raw)).toBeNull();
   });
 
   it.each([
     ["500000", 500000],
     ["500000,00", 500000],
+    ["1.000", 1000],
+    ["500.000", 500000],
+    ["5.000.000", 5000000],
+    ["$5.000.000", 5000000],
+    ["5.000.000,00", 5000000],
+    ["5,000,000", 5000000],
+    ["9.007.199.254.740.991", Number.MAX_SAFE_INTEGER],
   ])("acepta %s", (raw, expected) => {
     expect(parseDepositField("amount", raw)).toBe(expected);
+  });
+
+  it("lee los días con separador de miles y no confunde la tasa", () => {
+    expect(parseDepositField("termDays", "1.095")).toBe(1095);
+    expect(parseDepositField("termDays", "1.000")).toBe(1000);
+    expect(parseDepositField("termDays", "1.096")).toBeNull();
+    expect(parseDepositField("termDays", "1,000")).toBeNull();
+    expect(parseDepositField("annualRatePercent", "1.000")).toBe(1);
   });
 });

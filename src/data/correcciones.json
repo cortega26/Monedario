@@ -1,6 +1,48 @@
 {
   "corrections": [
     {
+      "id": "portada-dap-interes-arriendo-numeros",
+      "date": "2026-12-25",
+      "title": "Decimales, miles y signos en la portada y tres calculadoras",
+      "pages": [
+        {
+          "href": "/",
+          "label": "Conversor rápido de la portada"
+        },
+        {
+          "href": "/calculadoras/deposito-a-plazo/",
+          "label": "Depósito a plazo"
+        },
+        {
+          "href": "/calculadoras/interes-compuesto/",
+          "label": "Interés compuesto"
+        },
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Reajuste de arriendo"
+        },
+        {
+          "href": "/calculadoras/sueldo-liquido/",
+          "label": "Sueldo líquido"
+        }
+      ],
+      "wrong": [
+        "En la portada, 2.5 UF o UTM se leía como 25: el resultado era diez veces mayor.",
+        "En depósito a plazo, 5.000.000 se rechazaba sin explicar por qué y un plazo de 1.000 días se leía como 1 día.",
+        "En interés compuesto, 2.5 años se calculaba como 2 años sin avisar.",
+        "En reajuste de arriendo, una rebaja por IPC negativo aparecía como aumento. El monto final era correcto."
+      ],
+      "fixed": [
+        "La portada lee el decimal con punto o con coma y avisa si no entiende el número.",
+        "Depósito a plazo acepta los miles con punto en el monto y en los días.",
+        "Interés compuesto pide años completos.",
+        "Reajuste de arriendo distingue aumento y rebaja. El signo va antes del monto, también en el comparador de AFP de sueldo líquido."
+      ],
+      "affected": "Quienes escribieron decimales con punto en la portada, 1.000 días en depósito a plazo, años con decimales en interés compuesto o un IPC negativo en reajuste de arriendo.",
+      "sources": "No aplica: son errores de lectura y presentación, no de normas ni tasas.",
+      "prevention": "La portada y el período de interés compuesto usan el lector de números común, y depósito a plazo comparte sus reglas de miles. Los signos salen de una sola función. Cada caso tiene pruebas en el navegador."
+    },
+    {
       "id": "iva-utm-uf-montos-mal-leidos",
       "date": "2026-12-25",
       "title": "Montos con decimales o miles en IVA, UTM y UF",

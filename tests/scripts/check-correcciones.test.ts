@@ -2,6 +2,7 @@ import {
   copyFileSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -99,5 +100,26 @@ describe.each(["glosario", "leyes"])("check-correcciones /%s/", section => {
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(`"/${section}/utm/" no resuelve`);
+  });
+});
+
+describe("check-correcciones portada", () => {
+  const withHref = (href: string, includeHome: boolean) => {
+    const { scriptPath } = createFixture("glosario");
+    const root = path.dirname(path.dirname(scriptPath));
+    const registryPath = path.join(root, "src", "data", "correcciones.json");
+    const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+    registry.corrections[0].pages = [{ href, label: "Portada" }];
+    writeFileSync(registryPath, JSON.stringify(registry), "utf8");
+    if (includeHome) {
+      writeFileSync(path.join(root, "src", "pages", "index.astro"), "");
+    }
+    return run(scriptPath);
+  };
+
+  it("accepts the home page only when it exists and the path is exact", () => {
+    expect(withHref("/", true).status).toBe(0);
+    expect(withHref("/", false).status).toBe(1);
+    expect(withHref("//", true).status).toBe(1);
   });
 });
