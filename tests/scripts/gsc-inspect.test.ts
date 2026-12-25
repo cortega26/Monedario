@@ -10,6 +10,8 @@ import {
   summarizeIndexation,
 } from "../../scripts/data-signals/gsc-utils.mjs";
 
+import { runWithConcurrency } from "../../scripts/data-signals/gsc-inspect.mjs";
+
 const SCRIPT = path.resolve("scripts/data-signals/gsc-inspect.mjs");
 
 function run(args: string[], extraEnv: Record<string, string> = {}) {
@@ -202,6 +204,20 @@ describe("gsc-inspect CLI", () => {
     expect(r.stderr).toContain("Invalid --max");
   });
 
+  it("exits 1 for invalid --concurrency (0 or above cap)", () => {
+    const low = run(["--concurrency=0"], {
+      GOOGLE_APPLICATION_CREDENTIALS_JSON: "{}",
+    });
+    expect(low.status).toBe(1);
+    expect(low.stderr).toContain("Invalid --concurrency");
+
+    const high = run(["--concurrency=21"], {
+      GOOGLE_APPLICATION_CREDENTIALS_JSON: "{}",
+    });
+    expect(high.status).toBe(1);
+    expect(high.stderr).toContain("Invalid --concurrency");
+  });
+
   it("exits 1 for unknown arguments", () => {
     const r = run(["--nope"], { GOOGLE_APPLICATION_CREDENTIALS_JSON: "{}" });
     expect(r.status).toBe(1);
@@ -212,6 +228,32 @@ describe("gsc-inspect CLI", () => {
     const r = run(["--help"]);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain("gsc-inspect");
+    expect(r.stdout).toContain("--concurrency=");
     expect(r.stdout).toContain("GOOGLE_APPLICATION_CREDENTIALS_JSON");
+  });
+});
+
+describe("runWithConcurrency", () => {
+  it("caps active workers to concurrency and preserves item order", async () => {
+    const items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    let active = 0;
+    let peak = 0;
+
+    const results = await runWithConcurrency(items, 3, async (n: number) => {
+      active++;
+      peak = Math.max(peak, active);
+      await new Promise((r) => setTimeout(r, (11 - n) * 2));
+      active--;
+      return n * 10;
+    });
+
+    expect(peak).toBeLessThanOrEqual(3);
+    expect(peak).toBe(3);
+    expect(results).toEqual(items.map((n) => n * 10));
+  });
+
+  it("handles empty inputs", async () => {
+    const results = await runWithConcurrency([], 5, async () => 1);
+    expect(results).toEqual([]);
   });
 });
