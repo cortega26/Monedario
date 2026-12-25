@@ -27,17 +27,23 @@ export type InflationAdjustmentResult =
   | ({ ok: true } & InflationAdjustmentOutput)
   | {
       ok: false;
-      reason: "before_range" | "after_range" | "invalid_input" | "no_data";
+      reason:
+        | "before_range"
+        /** El origen es el último mes publicado: aún no hay variación. */
+        | "latest_month"
+        /** El origen es posterior al último mes publicado. */
+        | "after_range"
+        | "invalid_input"
+        | "no_data";
     };
 
 /**
  * Actualiza un monto a pesos de hoy encadenando las variaciones mensuales del IPC.
  *
- * Convención de empalme: se incluyen las variaciones de todos los meses desde
- * fromYear/fromMonth hasta la última entrada disponible (inclusive en ambos extremos).
- * Cada variación mensual `r` representa el cambio de precios durante ese mes;
- * incluir el mes de origen equivale a traer el monto al final de ese mes y luego
- * seguir encadenando. Ver nota metodológica de la calculadora.
+ * Convención de empalme: se compara el nivel del IPC del mes de origen con el
+ * del último mes publicado, como hace el INE. La variación del mes de origen
+ * mide el cambio desde el mes anterior, así que no se incluye: la primera es la
+ * del mes siguiente.
  */
 export function calculateInflationAdjustment(
   input: InflationAdjustmentInput
@@ -57,14 +63,15 @@ export function calculateInflationAdjustment(
   const lastKey = serie[serie.length - 1].fecha.slice(0, 7);
 
   if (fromKey < firstKey) return { ok: false, reason: "before_range" };
-  if (fromKey >= lastKey) return { ok: false, reason: "after_range" };
+  if (fromKey === lastKey) return { ok: false, reason: "latest_month" };
+  if (fromKey > lastKey) return { ok: false, reason: "after_range" };
 
   let factor = 1;
   let count = 0;
 
   for (const entry of serie) {
     const key = entry.fecha.slice(0, 7);
-    if (key < fromKey) continue;
+    if (key <= fromKey) continue;
     factor *= 1 + entry.valor / 100;
     count++;
   }

@@ -66,6 +66,28 @@
       "prevention": "Pruebas con valores calculados aparte para cada tope, y pruebas de navegador que abren el enlace compartido en otro navegador con datos guardados distintos."
     },
     {
+      "id": "actualizador-inflacion-mes-de-origen",
+      "date": "2026-12-24",
+      "title": "Un mes de más en el actualizador por inflación",
+      "pages": [
+        {
+          "href": "/calculadoras/actualizador-inflacion/",
+          "label": "Actualizador por inflación"
+        }
+      ],
+      "wrong": [
+        "Sumaba la inflación del mes de origen, que mide el cambio desde el mes anterior. Con $100.000 de octubre de 2026 daba $101.103 a noviembre.",
+        "Al elegir un mes sin IPC publicado, decía que era el último disponible."
+      ],
+      "fixed": [
+        "Suma desde el mes siguiente al de origen. El mismo caso da $100.600.",
+        "Distingue el último mes publicado de un mes que aún no tiene IPC."
+      ],
+      "affected": "Todas las personas que actualizaron un monto con esta calculadora: el resultado incluía un mes de más.",
+      "sources": "INE, Calculadora IPC (https://calculadoraipc.ine.cl/); SII, IPC en las tablas UTM de 2025 (https://www.sii.cl/valores_y_fechas/utm/utm2025.htm) y 2026 (https://www.sii.cl/valores_y_fechas/utm/utm2026.htm).",
+      "prevention": "Pruebas que comparan el resultado con el cociente de los índices oficiales."
+    },
+    {
       "id": "calculadora-credito-cae-y-tasa-maxima",
       "date": "2026-12-24",
       "title": "Fórmula de la CAE y tasa máxima convencional en créditos",

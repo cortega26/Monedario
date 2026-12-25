@@ -12,8 +12,9 @@ const seriePrueba: InflationAdjustmentInput["serie"] = [
 
 /**
  * Ejemplo: $100.000 de enero 2022 actualizados a marzo 2022.
- * Factor = (1+0.013) × (1+0.010) × (1+0.019) = 1.043366...
- * Monto actualizado ≈ $104.337
+ * La variación de enero no se incluye: mide el cambio desde diciembre.
+ * Factor = (1+0.010) × (1+0.019) = 1.02919
+ * Monto actualizado = $102.919
  */
 export const inflacionWorkedExample: {
   input: InflationAdjustmentInput;
@@ -29,6 +30,6 @@ export const inflacionWorkedExample: {
     ok: true,
     fromKey: "2022-01",
     toKey: "2022-03",
-    mesesEncadenados: 3,
+    mesesEncadenados: 2,
   },
 };
