@@ -1,7 +1,7 @@
 # Foco estratégico: validación utility-led
 
-**Estado:** `FOCO ESTRICTO / VALIDACIÓN UTILITY-LED`
-**Vigencia:** 2026-08-02 a 2026-11-02
+**Estado:** `CERRADO — revisado el 2026-12-25; reemplazado por docs/governance/STRATEGIC_FOCUS_2027H1.md`
+**Vigencia original:** 2026-08-02 a 2026-11-02
 **Autoridad operativa:** este documento implementa el criterio obligatorio de `docs/development/CRITERIO_VIABILIDAD.md`; no altera la Constitución ni los invariantes.
 
 ## Decisión

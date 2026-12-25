@@ -1,10 +1,10 @@
 # Current State
 
-Date: 2026-12-23
+Date: 2026-12-25
 
 Solo hechos de cambio lento. Lo volátil (tráfico semanal, SLA editoriales, PR abiertos) se consulta en su fuente: gates (`pnpm run check:ci`), `docs/backlog/README.md` y los exports de `output/operations/data-signals/`. No copiar cifras semanales aquí.
 
-- **Estrategia:** la ventana `FOCO ESTRICTO / VALIDACIÓN UTILITY-LED` (`docs/governance/STRATEGIC_FOCUS_2026Q3.md`) terminó el 2026-11-02 sin decisión registrada sobre su continuidad ni sobre monetización (`docs/adr/ADR-20261102-monetization-promise.md` sigue `Proposed`). Mientras el owner no decida, el gate `check:indexable-url-freeze` sigue exigiendo que toda URL indexable esté en `docs/reports/indexable-url-inventory.json` o tenga una excepción aprobada y vigente en `docs/governance/url-freeze-exceptions.json`. Una excepción vencida rompe el build (incidente del 2026-11-02 al 2026-11-10, `docs/adr/ADR-20261110-deploy-health-and-ingestion-resilience.md`).
+- **Estrategia:** vigente `CONSOLIDACIÓN UTILITY-LED + DISTRIBUCIÓN ESTACIONAL (2027-H1)` hasta el 2027-05-15 (`docs/governance/STRATEGIC_FOCUS_2027H1.md`, que cerró y reemplazó `STRATEGIC_FOCUS_2026Q3.md` el 2026-12-25). Monetización resuelta como **Opción A** (sin cambio de promesa; `docs/adr/ADR-20261102-monetization-promise.md` en estado `Accepted`). El gate `check:indexable-url-freeze` sigue vigente exigiendo que toda URL indexable esté en `docs/reports/indexable-url-inventory.json` o tenga una excepción aprobada y vigente en `docs/governance/url-freeze-exceptions.json`. Una excepción vencida rompe el build en CI (incidente del 2026-11-02 al 2026-11-10, `docs/adr/ADR-20261110-deploy-health-and-ingestion-resilience.md`).
 - **CI:** todos los workflows corren en GitHub-hosted `ubuntu-24.04` desde el 2026-11-21 (`ACTIONS_RUNNER_LABEL`); los runners autoalojados están retirados.
 - **Despliegue:** Cloudflare Pages construye `main`; los Workers de `workers/` se despliegan por separado con `pnpm run worker:*:deploy` (wrangler) y `worker-deploy-drift.yml` detecta código sin desplegar.
 - **Datos económicos:** el Worker `economic-snapshot-refresh` comitea el snapshot a diario (UF, dólar y UTM desde BCCh/SiETE; IPC desde INE). SLO y modos de falla: `docs/operations/runbooks/economic-data-freshness.md`.
