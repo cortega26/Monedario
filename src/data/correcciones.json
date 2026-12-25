@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "comparador-afp-tope-imponible",
+      "date": "2026-12-24",
+      "title": "Tope imponible en el comparador de comisiones AFP",
+      "pages": [
+        {
+          "href": "/calculadoras/comisiones-afp/",
+          "label": "Comparador de comisiones AFP"
+        }
+      ],
+      "wrong": [
+        "Calculaba la comisión sobre todo el sueldo ingresado, sin el tope imponible. Con $5.000.000 prometía un ahorro de $49.500 al mes y $594.000 al año."
+      ],
+      "fixed": [
+        "Calcula la comisión hasta el tope de 90 UF y lo explica en el resultado. En el mismo caso, con la UF del 24 de diciembre de 2026, el ahorro máximo es de $37.085 al mes y $445.025 al año."
+      ],
+      "affected": "Quienes ingresaron un sueldo superior a 90 UF, unos $3,7 millones.",
+      "sources": "DL 3.500, artículos 16 y 17 (https://www.bcn.cl/leychile/navegar?idNorma=7147); Previred, indicadores previsionales (https://www.previred.com/indicadores-previsionales/).",
+      "prevention": "El cálculo exige indicar el tope, y hay pruebas con sueldos sobre y bajo ese monto."
+    },
+    {
       "id": "simulador-jubilacion-aporte-empleador",
       "date": "2026-12-24",
       "title": "Calendario del aporte del empleador en el simulador de jubilación",

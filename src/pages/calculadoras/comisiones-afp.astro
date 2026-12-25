@@ -17,6 +17,14 @@ import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import { afpWorkedExample } from "@/application/use-cases/CompareAfpCommissions.methodology";
+import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
+import { formatCLP } from "@/utils/formatCLP";
+
+const { parameters: economicParameters } = await getEconomicParameters();
+const taxableCapUf =
+  economicParameters.previsionalTopes?.pensionAndHealthMonthlyTaxableCapUf ??
+  90;
+const taxableCap = taxableCapUf * economicParameters.uf;
 
 const simuladorJubilacionPath = getPath("/calculadoras/simulador-jubilacion/");
 const pensionesHubPath = getPath("/guias/pensiones-afp/");
@@ -110,14 +118,19 @@ const calculatorNextStepItems = [
 
     <!-- CALCULADORA -->
     <section class="py-8">
-      <div id="calculator-form-card" class="mb-6 max-w-sm">
+      <div
+        id="calculator-form-card"
+        class="mb-6 max-w-sm"
+        data-taxable-cap={taxableCap}
+        data-taxable-cap-uf={taxableCapUf}
+      >
         <CalculatorField
           id="imponible"
           format="pesos"
           label="Sueldo imponible mensual ($) — opcional"
           placeholder="Ej: 1.200.000"
           min="0"
-          hint="Si lo dejas vacío, la tabla muestra solo los porcentajes sin montos."
+          hint={`Si lo dejas vacío, la tabla muestra solo los porcentajes. La comisión se calcula hasta el tope imponible: ${taxableCapUf} UF, unos ${formatCLP(taxableCap)}.`}
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
         />
         <button
@@ -154,8 +167,7 @@ const calculatorNextStepItems = [
               const isCheapest = afp.commission === cheapest.commission;
               return (
                 <tr
-                  data-total={afp.total}
-                  data-commission={afp.commission}
+                  data-afp={afp.name}
                   class:list={[
                     "border-b border-border/50 transition-colors last:border-0",
                     { "bg-accent/5": isCheapest },
@@ -290,12 +302,22 @@ const calculatorNextStepItems = [
     <ShareCalculatorResult />
     <MethodologyBlock
       example={afpWorkedExample.example}
-      notes="Las comisiones muestran la tasa total de descuento del trabajador: 10% va íntegro al fondo personal y el resto es la comisión de la AFP. Los datos se actualizan con las tasas publicadas por la Superintendencia de Pensiones, que las revisa periódicamente."
+      notes="Las comisiones muestran la tasa total de descuento del trabajador: 10% va íntegro al fondo personal y el resto es la comisión de la AFP. Ambos se calculan sobre el sueldo imponible hasta el tope mensual (DL 3.500, arts. 16 y 17). Los datos se actualizan con las tasas publicadas por la Superintendencia de Pensiones, que las revisa periódicamente."
       sources={[
         {
           name: "Superintendencia de Pensiones — Comisiones AFP vigentes",
           url: "https://www.spensiones.cl/portal/institucional/594/w3-article-13665.html",
           date: "2026-03",
+        },
+        {
+          name: "Previred — Indicadores previsionales (tope imponible)",
+          url: "https://www.previred.com/indicadores-previsionales/",
+          date: "2026-12",
+        },
+        {
+          name: "BCN — DL 3.500, arts. 16 y 17",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=7147",
+          date: "2026-12",
         },
       ]}
     />
@@ -328,6 +350,10 @@ const calculatorNextStepItems = [
   }
 
   const fmt = formatCLP;
+  const { taxableCap: taxableCapData, taxableCapUf } = document.getElementById(
+    "calculator-form-card"
+  )!.dataset;
+  const taxableCap = Number(taxableCapData);
 
   function calcular() {
     const rawImponible = fieldValue("imponible");
@@ -350,36 +376,23 @@ const calculatorNextStepItems = [
 
     const comparison = compareAfpCommissions(
       imponible,
-      AFP_COMMISSIONS_PERCENT
+      AFP_COMMISSIONS_PERCENT,
+      taxableCap
     );
-    const cheapestCommission = comparison.cheapestCommissionPercent;
-
     rows.forEach(row => {
-      const commission = parseFloat(row.dataset.commission ?? "0");
-      const isCheapest = commission === cheapestCommission;
-
+      const result = comparison.rows.find(afp => afp.name === row.dataset.afp);
       const mensualCell = row.querySelector<HTMLElement>(
         '[data-cell="mensual"]'
       );
       const extraCell = row.querySelector<HTMLElement>('[data-cell="extra"]');
 
-      if (!mensualCell || !extraCell) return;
+      if (!result || !mensualCell || !extraCell) return;
 
-      if (imponible > 0) {
-        const monthlyCost = (commission / 100) * imponible;
-        mensualCell.textContent = fmt(monthlyCost);
-
-        if (isCheapest) {
-          extraCell.textContent = "referencia";
-        } else {
-          const extraMonthly =
-            ((commission - cheapestCommission) / 100) * imponible;
-          extraCell.textContent = `+${fmt(extraMonthly)}/mes`;
-        }
-      } else {
-        mensualCell.textContent = "—";
-        if (!isCheapest) extraCell.textContent = "—";
-      }
+      mensualCell.textContent =
+        imponible > 0 ? fmt(result.monthlyCommissionCost) : "—";
+      if (result.isCheapest) return;
+      extraCell.textContent =
+        imponible > 0 ? `+${fmt(result.extraMonthlyCostVsCheapest)}/mes` : "—";
     });
 
     // Savings summary
@@ -390,7 +403,11 @@ const calculatorNextStepItems = [
       const maxExtraMonthly = comparison.maxExtraMonthlyCost;
       const maxExtraAnnual = comparison.maxExtraAnnualCost;
 
-      summaryText.textContent = `Con un imponible de ${fmt(imponible)}, elegir la AFP más barata frente a la más cara te ahorraría ${fmt(maxExtraMonthly)}/mes — ${fmt(maxExtraAnnual)} al año solo en comisiones.`;
+      const capNote =
+        imponible > comparison.commissionBase
+          ? ` La comisión se calcula solo hasta el tope imponible: ${taxableCapUf} UF, unos ${fmt(comparison.commissionBase)}.`
+          : "";
+      summaryText.textContent = `Con un imponible de ${fmt(imponible)}, elegir la AFP más barata frente a la más cara te ahorraría ${fmt(maxExtraMonthly)}/mes — ${fmt(maxExtraAnnual)} al año solo en comisiones.${capNote}`;
       summaryEl.classList.remove("hidden");
 
       document.dispatchEvent(
