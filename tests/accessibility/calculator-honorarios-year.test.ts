@@ -54,3 +54,37 @@ test("honorarios: cambiar el año actualiza la retención y permite ajustarla", 
     "La retención debe ser un porcentaje mayor que 0 y menor que 100."
   );
 });
+
+test("honorarios: NextBestStep enlaza Operación Renta y APV y pre-rellena honorarios brutos", async ({
+  page,
+}) => {
+  await openAt(page, "2027-01-02T12:00:00-03:00");
+  await page.locator("#gross-fee").fill("1.500.000");
+  await page.locator("#calcBtn").click();
+
+  const nextBest = page.locator("[data-next-best-step]");
+  await expect(nextBest).toContainText("Simular Operación Renta →");
+  await expect(nextBest).toContainText("Calcular APV →");
+  await expect(nextBest).toContainText("Servicio de Impuestos Internos");
+
+  await nextBest
+    .getByRole("link", { name: "Simular Operación Renta →" })
+    .click();
+  await page.waitForURL("**/calculadoras/operacion-renta/");
+  await expect(page.locator("#honorarios-brutos")).toHaveValue("18000000");
+  await expect(page.locator("#ppm-honorarios")).toHaveValue("");
+  await expect(page.locator("#profile-prefill-hint")).toBeVisible();
+});
+
+test("honorarios: enlace compartido #m= precarga escenario 2027 al 16%", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-12-25T12:00:00-03:00"));
+  await page.goto(
+    `${URL}#m=gross-fee=1000000&issue-year=2027&issued-months=12&withholding-rate=16`
+  );
+  await page.waitForLoadState("networkidle");
+  const result = page.locator("#resultado-contenido");
+  await expect(result).toContainText("Retención (16%)");
+  await expect(result).toContainText("$840.000");
+});

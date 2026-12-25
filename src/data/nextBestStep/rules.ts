@@ -5,6 +5,8 @@
 // FACTOR_TAX_YEAR: 2026 — revisit thresholds annually when UTM/UF tramos update.
 // 1_500_000: sueldoImponible above which APV régimen A/B is competitive (2026).
 // 1_000_000: first relevant taxed bracket entry threshold (2026).
+// 16_000_000: annual gross honorarios where 70% taxable base after 30% gastos
+// presuntos (~$11.2M) reaches the 13.5 UTA IGC exempt threshold (~$11.27M).
 
 import type { Rule } from "@/utils/nextBestStep";
 
@@ -160,6 +162,59 @@ export const RULES: Rule[] = [
       headline: "Podrías pagar menos el próximo año con APV",
       rationale:
         "apvRegimenBAnual ausente y sueldoImponible >= 1_000_000 en operacion-renta",
+      ctaLabel: "Calcular APV →",
+      ymylTag: "tax",
+    }),
+  },
+  {
+    id: "opren-hon-to-apv",
+    priority: 45,
+    mutexGroup: "next-tax",
+    when: (profile, ctx) =>
+      ctx.calculatorSlug === "operacion-renta" &&
+      !profile.apvRegimenBAnual &&
+      !profile.sueldoImponible &&
+      !!profile.honorariosBrutosAnual &&
+      profile.honorariosBrutosAnual >= 16_000_000,
+    suggest: () => ({
+      href: "/calculadoras/apv",
+      headline: "Podrías evaluar ahorro tributario con APV",
+      rationale:
+        "apvRegimenBAnual ausente y honorariosBrutosAnual >= 16_000_000 en operacion-renta",
+      ctaLabel: "Calcular APV →",
+      ymylTag: "tax",
+    }),
+  },
+  {
+    id: "hon-to-opren",
+    priority: 80,
+    mutexGroup: "next-tax",
+    when: (profile, ctx) =>
+      ctx.calculatorSlug === "boleta-honorarios-liquido" &&
+      !!profile.honorariosBrutosAnual &&
+      profile.honorariosBrutosAnual > 0,
+    suggest: () => ({
+      href: "/calculadoras/operacion-renta",
+      headline: "Estima cómo impactan tus boletas en Operación Renta",
+      rationale: "honorariosBrutosAnual > 0 en boleta-honorarios-liquido",
+      ctaLabel: "Simular Operación Renta →",
+      ymylTag: "tax",
+    }),
+  },
+  {
+    id: "hon-to-apv",
+    priority: 60,
+    mutexGroup: "next-saving",
+    when: (profile, ctx) =>
+      ctx.calculatorSlug === "boleta-honorarios-liquido" &&
+      !profile.apvRegimenBAnual &&
+      !!profile.honorariosBrutosAnual &&
+      profile.honorariosBrutosAnual >= 16_000_000,
+    suggest: () => ({
+      href: "/calculadoras/apv",
+      headline: "Podrías evaluar ahorro tributario con APV",
+      rationale:
+        "honorariosBrutosAnual >= 16_000_000 y apvRegimenBAnual ausente en boleta-honorarios-liquido",
       ctaLabel: "Calcular APV →",
       ymylTag: "tax",
     }),

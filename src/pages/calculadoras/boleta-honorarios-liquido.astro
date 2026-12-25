@@ -9,6 +9,7 @@ import Footer from "@/components/Footer.astro";
 import MethodologyBlock from "@/components/MethodologyBlock.astro";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
+import NextBestStep from "@/components/NextBestStep.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import CalculatorTrustBadge from "@/components/CalculatorTrustBadge.astro";
 import NextSteps from "@/components/NextSteps.astro";
@@ -24,9 +25,10 @@ import {
 import { formatCLP } from "@/utils/formatCLP";
 
 const fmtClp = formatCLP;
+const defaultIssueYear: HonorariosYear = 2027;
 const exampleResult = calculateHonorariosNet({
   grossFee: 500_000,
-  issueYear: 2026,
+  issueYear: defaultIssueYear,
 });
 const formatRate = (year: HonorariosYear) =>
   getHonorariosYear(year).withholdingRatePercent.toLocaleString("es-CL");
@@ -106,7 +108,7 @@ const calculatorNextStepItems = [
             class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
           >
             {HONORARIOS_YEARS.map(year => (
-              <option value={year} selected={year === 2026}>
+              <option value={year} selected={year === defaultIssueYear}>
                 {year} (retención {formatRate(year)}%)
               </option>
             ))}
@@ -139,7 +141,7 @@ const calculatorNextStepItems = [
           min="0"
           max="100"
           step="0.01"
-          value="15.25"
+          value={formatRate(defaultIssueYear)}
           hint="Se completa según el año elegido. Cámbiala solo si te retuvieron otro porcentaje."
         />
 
@@ -173,16 +175,18 @@ const calculatorNextStepItems = [
               <span class="font-medium text-foreground/80">$500.000</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-secondary">Retención (15,25%)</span>
+              <span class="text-secondary">
+                Retención ({formatRate(defaultIssueYear)}%)
+              </span>
               <span class="font-medium text-foreground/80">
                 − {fmtClp(exampleResult.withholdingAmount)}
               </span>
             </div>
           </div>
           <p class="mt-4 text-xs text-muted">
-            Ejemplo: boleta de $500.000 emitida en 2026, con retención de
-            15,25%. Desde el 1 de enero de 2027 la retención es de 16% (SII).
-            Ingresa tus datos para ver tu resultado.
+            Ejemplo: boleta de $500.000 emitida en 2027, con retención de 16%
+            (SII; en 2026 rigió 15,25%). Ingresa tus datos para ver tu
+            resultado.
           </p>
         </div>
       </CalculatorResultPanel>
@@ -251,9 +255,10 @@ const calculatorNextStepItems = [
       context="Entiende la retención, la cobertura previsional y la declaración anual."
     />
     <ShareCalculatorResult />
+    <NextBestStep slug="boleta-honorarios-liquido" />
     <MethodologyBlock
       example={honorariosWorkedExample.example}
-      notes="La retención del 15,25% sobre el bruto es la tasa transitoria del año comercial 2026 (boletas emitidas en 2026, que se declaran en el AT2027). Sube a 16% para las emitidas en 2027 y a 17% desde 2028. La base anual de cobertura es el 80% del bruto, con un máximo de 12 veces el tope imponible mensual a la UF del 31 de diciembre: $45.012.780 para 2026. El líquido a recibir = bruto − retención. Para emisión oficial usa el Portal del SII con tu RUT y Clave Tributaria."
+      notes="La retención del 16% sobre el bruto rige para el año comercial 2027 (boletas emitidas en 2027, que se declaran en el AT2028). La tasa de 15,25% correspondió al año comercial 2026 (AT2027) y sube a 17% desde 2028. La base anual de cobertura es el 80% del bruto, con un máximo de 12 veces el tope imponible mensual a la UF del 31 de diciembre: $45.012.780 para 2026 (referencial hasta publicar el tope 2027). El líquido a recibir = bruto − retención. Para emisión oficial usa el Portal del SII con tu RUT y Clave Tributaria."
       sources={[
         {
           name: "SII — Aumento gradual de la retención de honorarios",
@@ -305,6 +310,7 @@ const calculatorNextStepItems = [
     markResultState,
     renderInvalidResultState,
   } from "@/utils/calculatorResultState";
+  import { updateProfile } from "@/utils/userProfile";
 
   declare global {
     interface Window {
@@ -495,6 +501,15 @@ const calculatorNextStepItems = [
       assumptions
     );
     markResultState(honorariosContainer, "result");
+
+    const mainRoot = document.querySelector<HTMLElement>(
+      "[data-analytics-page-type='calculator']"
+    );
+    if (mainRoot?.dataset.profilePrefill !== "off") {
+      updateProfile({
+        honorariosBrutosAnual: Math.round(result.annualGrossFees),
+      });
+    }
 
     document.dispatchEvent(
       new CustomEvent("calculator:result", {
