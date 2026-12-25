@@ -36,6 +36,26 @@ export function parseFieldValue(
   return undefined;
 }
 
+/** Pausa antes de avisar: "1.500.0" es un paso normal al escribir "1.500.000". */
+const LIVE_ERROR_DELAY_MS = 600;
+
+/**
+ * Para las calculadoras en vivo: la función devuelta se llama en cada cambio y,
+ * si tras la pausa un campo no se entiende, entrega el mensaje.
+ */
+export function createLiveFieldCheck(
+  onInvalid: (message: string) => void
+): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const message = invalidFieldMessage();
+      if (message) onInvalid(message);
+    }, LIVE_ERROR_DELAY_MS);
+  };
+}
+
 function formatOf(input: HTMLInputElement): FieldFormat {
   const { format } = input.dataset;
   return format === "decimal" || format === "uf" ? format : "pesos";

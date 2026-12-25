@@ -1,6 +1,37 @@
 {
   "corrections": [
     {
+      "id": "iva-utm-uf-montos-mal-leidos",
+      "date": "2026-12-25",
+      "title": "Montos con decimales o miles en IVA, UTM y UF",
+      "pages": [
+        {
+          "href": "/calculadoras/iva/",
+          "label": "Calculadora de IVA"
+        },
+        {
+          "href": "/calculadoras/conversor-utm/",
+          "label": "Conversor de UTM"
+        },
+        {
+          "href": "/calculadoras/conversor-uf/",
+          "label": "Conversor de UF"
+        }
+      ],
+      "wrong": [
+        "En los campos de pesos de IVA y UTM, los decimales aumentaban el monto: 1.190,00 se leía como $119.000. Un monto negativo se leía como positivo.",
+        "En los campos de UF y UTM, 1.000 se leía como 1.",
+        "La página de IVA atribuía la tasa del 19 % a la Ley 18.768."
+      ],
+      "fixed": [
+        "Los tres leen los miles con punto y los decimales con coma, y muestran un error si no entienden el número.",
+        "La tasa se atribuye al artículo 14 del DL 825."
+      ],
+      "affected": "Quienes escribieron decimales en pesos, un monto negativo o miles con punto en UF o UTM.",
+      "sources": "SII, tasa del IVA (https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0572.htm).",
+      "prevention": "Las tres páginas usan el mismo lector de montos que las demás calculadoras, con pruebas en el navegador."
+    },
+    {
       "id": "calculadoras-resultado-desactualizado",
       "date": "2026-12-25",
       "title": "Resultados anteriores a la vista al cambiar los datos",
