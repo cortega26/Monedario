@@ -12,6 +12,8 @@ export interface AfpCommissionComparisonRow extends AfpCommission {
 
 export interface AfpCommissionComparisonOutput {
   taxableSalary: number;
+  /** Base de la comisión: el imponible hasta el tope legal. */
+  commissionBase: number;
   cheapestCommissionPercent: number;
   mostExpensiveCommissionPercent: number;
   maxExtraMonthlyCost: number;
@@ -39,16 +41,27 @@ function assertCommissions(commissions: AfpCommission[]): void {
   });
 }
 
+/**
+ * DL 3.500, arts. 16 y 17: la comisión se cobra sobre la misma base que el 10%,
+ * con el tope imponible mensual (`monthlyTaxableCap`, en pesos).
+ */
 export function compareAfpCommissions(
   taxableSalary: number,
-  commissions: AfpCommission[]
+  commissions: AfpCommission[],
+  monthlyTaxableCap: number
 ): AfpCommissionComparisonOutput {
   if (!Number.isFinite(taxableSalary) || taxableSalary < 0) {
     throw new Error(
       "taxableSalary must be a finite number greater than or equal to 0."
     );
   }
+  if (!Number.isFinite(monthlyTaxableCap) || monthlyTaxableCap <= 0) {
+    throw new Error(
+      "monthlyTaxableCap must be a finite number greater than 0."
+    );
+  }
   assertCommissions(commissions);
+  const commissionBase = Math.min(taxableSalary, monthlyTaxableCap);
 
   const sortedCommissions = [...commissions].sort(
     (a, b) => a.commission - b.commission
@@ -59,10 +72,10 @@ export function compareAfpCommissions(
 
   const rows = sortedCommissions.map(afp => {
     const monthlyCommissionCost =
-      (afp.commission / PERCENT_DENOMINATOR) * taxableSalary;
+      (afp.commission / PERCENT_DENOMINATOR) * commissionBase;
     const extraMonthlyCostVsCheapest =
       ((afp.commission - cheapestCommissionPercent) / PERCENT_DENOMINATOR) *
-      taxableSalary;
+      commissionBase;
 
     return {
       ...afp,
@@ -75,10 +88,11 @@ export function compareAfpCommissions(
   const maxExtraMonthlyCost =
     ((mostExpensiveCommissionPercent - cheapestCommissionPercent) /
       PERCENT_DENOMINATOR) *
-    taxableSalary;
+    commissionBase;
 
   return {
     taxableSalary,
+    commissionBase,
     cheapestCommissionPercent,
     mostExpensiveCommissionPercent,
     maxExtraMonthlyCost,
