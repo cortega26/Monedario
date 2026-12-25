@@ -34,12 +34,12 @@ La Ley 21.735 rediseña el ahorro previsional obligatorio, crea nuevos component
 
 ### Qué está aprobado, qué rige y qué se aplica hoy
 
-| Bloque obligatorio                                    | Estado a 2026-03-12                                                                                                                                                                                     |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Qué está aprobado (ley / norma)**                   | La Ley 21.735 ya creó el nuevo 7% del empleador, el Seguro Social y la migración a fondos generacionales.                                                                                               |
-| **Desde cuándo rige (vigencia legal)**                | La ley fue publicada en 2025 y varias disposiciones ya están vigentes.                                                                                                                                  |
-| **Desde cuándo se aplica (implementación operativa)** | La nueva cotización del empleador empezó a recaudarse en **agosto de 2025**. El traspaso a fondos generacionales tiene implementación posterior y depende del calendario operativo informado por la SP. |
-| **Qué cambia hoy vs después**                         | **Hoy** el nuevo aporte es 1% y solo **0,1%** entra a tu cuenta individual. **Después**, el nuevo aporte llegará a 7% y solo **4,5%** terminará directo en tu cuenta individual.                        |
+| Bloque obligatorio                                    | Estado a 2026-03-12                                                                                                                                                                                                                 |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Qué está aprobado (ley / norma)**                   | La Ley 21.735 ya creó el nuevo 7% del empleador, el Seguro Social y la migración a fondos generacionales.                                                                                                                           |
+| **Desde cuándo rige (vigencia legal)**                | La ley fue publicada en 2025 y varias disposiciones ya están vigentes.                                                                                                                                                              |
+| **Desde cuándo se aplica (implementación operativa)** | La nueva cotización del empleador empezó a recaudarse en **agosto de 2025**. El traspaso a fondos generacionales tiene implementación posterior y depende del calendario operativo informado por la SP.                             |
+| **Qué cambia hoy vs después**                         | **Desde agosto de 2026** el empleador cotiza 3,5% en total, con el SIS incluido, y solo **0,1%** entra a tu cuenta individual. **Después**, el nuevo aporte llegará a 7% y solo **4,5%** terminará directo en tu cuenta individual. |
 
 ### El 7% del empleador no equivale a 7% en tu AFP
 
@@ -52,14 +52,19 @@ La calculadora de jubilación del sitio usa un cronograma oficial versionado par
 | Período                 | % del empleador que va directo a la cuenta individual |
 | ----------------------- | ----------------------------------------------------- |
 | 2025-08-01 a 2026-07-31 | 0,1%                                                  |
-| 2026-08-01 a 2027-07-31 | 0,25%                                                 |
-| 2027-08-01 a 2028-07-31 | 0,5%                                                  |
-| 2028-08-01 a 2029-07-31 | 0,75%                                                 |
-| 2029-08-01 a 2030-07-31 | 1,0%                                                  |
-| 2030-08-01 a 2031-07-31 | 1,5%                                                  |
-| 2031-08-01 a 2032-07-31 | 2,0%                                                  |
-| 2032-08-01 a 2033-07-31 | 3,0%                                                  |
-| Desde 2033-08-01        | 4,5%                                                  |
+| 2026-08-01 a 2027-07-31 | 0,1%                                                  |
+| 2027-08-01 a 2028-07-31 | 0,25%                                                 |
+| 2028-08-01 a 2029-07-31 | 1,0%                                                  |
+| 2029-08-01 a 2030-07-31 | 1,7%                                                  |
+| 2030-08-01 a 2031-07-31 | 2,4%                                                  |
+| 2031-08-01 a 2032-07-31 | 3,1%                                                  |
+| 2032-08-01 a 2033-07-31 | 3,8%                                                  |
+| 2033-08-01 a 2045-07-31 | 4,5%                                                  |
+| Desde 2045-08-01        | Sube 0,15 puntos al año, hasta 6,0% en agosto de 2054 |
+
+Fuente: Ley 21.735, artículo 1 y artículo cuarto transitorio, y [Superintendencia de Pensiones, cotización de cargo del empleador](https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html).
+
+La ley prevé alzas más lentas desde agosto de 2029 si la recaudación es menor que la esperada y un decreto del Ministerio de Hacienda así lo declara. En ese caso, el 4,5% se alcanzaría en 2035.
 
 ### Cómo se reparte el aporte en régimen permanente
 

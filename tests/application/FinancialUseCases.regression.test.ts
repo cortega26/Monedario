@@ -493,12 +493,12 @@ describe("Regression - Simulador de Jubilación", () => {
         previsionalTopes: { pensionAndHealthMonthlyTaxableCapUf: 90 },
       },
     });
-    expect(round2(result.selectedScenario.projectedBalance)).toBe(264518648.4);
+    expect(round2(result.selectedScenario.projectedBalance)).toBe(270402790.29);
     expect(round2(result.selectedScenario.estimatedMonthlyPension)).toBe(
-      881728.83
+      901342.63
     );
     expect(round2(result.selectedScenario.salaryReplacementPercent)).toBe(
-      58.78
+      60.09
     );
     expect(round2(result.selectedScenario.apvExtraProjectionAt100kMonthly)).toBe(
       99784933.32
@@ -522,13 +522,13 @@ describe("Regression - Simulador de Jubilación", () => {
       },
     });
     expect(round2(result.selectedScenario.projectedBalance)).toBe(
-      252434292.72
+      254822062.24
     );
     expect(round2(result.selectedScenario.estimatedMonthlyPension)).toBe(
-      779118.19
+      786487.85
     );
     expect(round2(result.selectedScenario.salaryReplacementPercent)).toBe(
-      35.41
+      35.75
     );
     expect(round2(result.selectedScenario.apvExtraProjectionAt100kMonthly)).toBe(
       45804863.38
@@ -552,13 +552,13 @@ describe("Regression - Simulador de Jubilación", () => {
       },
     });
     expect(round2(result.selectedScenario.projectedBalance)).toBe(
-      156693125.94
+      160154307.83
     );
     expect(round2(result.selectedScenario.estimatedMonthlyPension)).toBe(
-      483620.76
+      494303.42
     );
     expect(round2(result.selectedScenario.salaryReplacementPercent)).toBe(
-      50.91
+      52.03
     );
     expect(round2(result.selectedScenario.apvExtraProjectionAt100kMonthly)).toBe(
       111352620.3

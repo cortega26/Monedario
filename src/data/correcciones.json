@@ -1,6 +1,34 @@
 {
   "corrections": [
     {
+      "id": "simulador-jubilacion-aporte-empleador",
+      "date": "2026-12-24",
+      "title": "Calendario del aporte del empleador en el simulador de jubilación",
+      "pages": [
+        {
+          "href": "/calculadoras/simulador-jubilacion/",
+          "label": "Simulador de jubilación"
+        },
+        {
+          "href": "/leyes/proyecto-reforma-previsional-2025/",
+          "label": "Ficha de la Ley 21.735"
+        }
+      ],
+      "wrong": [
+        "Usaba un calendario equivocado para la parte del aporte del empleador que entra a la cuenta individual: 0,25 % en 2026 y 1,0 % en 2029, en vez de 0,1 % y 1,7 %. La ficha de la ley mostraba la misma tabla.",
+        "Omitía el alza de 0,15 puntos al año desde agosto de 2045.",
+        "Si se dejaba vacía una edad, calculaba con 35, 65 u 85 años sin avisar."
+      ],
+      "fixed": [
+        "El simulador y la ficha usan el calendario de la Ley 21.735: 0,1 % en 2026, 4,5 % en 2033 y 6 % en 2054. Con 40 años, sueldo de $1.000.000 y saldo de $20.000.000, la pensión estimada pasa de $604.915 a $611.387.",
+        "Ambas páginas avisan que la ley prevé alzas más lentas desde 2029 en ciertas condiciones.",
+        "El simulador pide la edad que falta."
+      ],
+      "affected": "Quienes proyectaron su pensión con el simulador o consultaron la tabla en la ficha de la ley.",
+      "sources": "Ley 21.735, artículo 1 y artículo cuarto transitorio (https://www.bcn.cl/leychile/navegar?idNorma=1212060); Superintendencia de Pensiones, cotización de cargo del empleador (https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html); ChileAtiende (https://www.chileatiende.gob.cl/fichas/130987).",
+      "prevention": "Un solo calendario para el simulador y la calculadora de sueldo líquido, con una prueba por tramo y otra que compara la tabla de la ficha con ese calendario."
+    },
+    {
       "id": "calculadora-sueldo-liquido-topes-y-enlace",
       "date": "2026-12-24",
       "title": "Topes tributarios, costo del empleador y enlace compartido en sueldo líquido",

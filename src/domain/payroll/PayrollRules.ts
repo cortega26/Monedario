@@ -11,6 +11,12 @@
  * de verificación; no se inventa historia legal anterior.
  */
 
+import {
+  contributionStepStart,
+  EMPLOYER_CONTRIBUTION_SCHEDULE,
+  EMPLOYER_CONTRIBUTION_SOURCE,
+} from "@/domain/pensions/employerContributionSchedule";
+
 /** Tipos de contrato que el motor reconoce. La lista es la fuente de verdad. */
 export const PAYROLL_CONTRACT_TYPES = [
   "indefinido",
@@ -51,43 +57,31 @@ const AFC_TABLE_SOURCE =
 const SALUD_SOURCE =
   "https://www.superdesalud.gob.cl/tax-materias-isapres/cotizaciones-de-salud-3465/";
 
-const EMPLOYER_PENSION_SOURCE = "https://www.chileatiende.gob.cl/fichas/130987";
+/** Desde 2026 el total del empleador incluye el SIS. */
+const EMPLOYER_PENSION_STEPS = EMPLOYER_CONTRIBUTION_SCHEDULE.filter(
+  step => step.year >= 2026
+);
 
-/**
- * Cotización previsional total de cargo del empleador (Ley 21.735): cuenta
- * individual, rentabilidad protegida y seguro social, que incluye el SIS.
- * Cada tramo rige desde agosto. No cubre años posteriores a 2044, cuando
- * cambia el destino de los aportes.
- */
-const EMPLOYER_PENSION_RULES: readonly PayrollRule[] = (
-  [
-    [2026, 0.035],
-    [2027, 0.0425],
-    [2028, 0.05],
-    [2029, 0.057],
-    [2030, 0.064],
-    [2031, 0.071],
-    [2032, 0.078],
-    [2033, 0.085],
-  ] as const
-).map(([year, rate]) => {
-  const entry: PayrollRate = {
-    rate,
-    legalBasis: `Ley 21.735: cotización del empleador desde agosto de ${year}`,
-  };
-  return {
-    id: "pension.employer",
-    label: "Cotización previsional de cargo del empleador",
-    byContract: {
-      indefinido: entry,
-      "plazo-fijo": entry,
-      "casa-particular": entry,
-    },
-    effectiveFrom: `${year}-08-01`,
-    effectiveTo: `${year === 2033 ? 2045 : year + 1}-08-01`,
-    source: EMPLOYER_PENSION_SOURCE,
-  };
-});
+const EMPLOYER_PENSION_RULES: readonly PayrollRule[] =
+  EMPLOYER_PENSION_STEPS.map(({ year, totalPercent }, index) => {
+    const entry: PayrollRate = {
+      rate: Math.round(totalPercent * 100) / 10_000,
+      legalBasis: `Ley 21.735: cotización del empleador desde agosto de ${year}`,
+    };
+    const next = EMPLOYER_PENSION_STEPS[index + 1];
+    return {
+      id: "pension.employer",
+      label: "Cotización previsional de cargo del empleador",
+      byContract: {
+        indefinido: entry,
+        "plazo-fijo": entry,
+        "casa-particular": entry,
+      },
+      effectiveFrom: contributionStepStart(year),
+      ...(next && { effectiveTo: contributionStepStart(next.year) }),
+      source: EMPLOYER_CONTRIBUTION_SOURCE.url,
+    };
+  });
 
 /**
  * Registro. Ordenado de la versión más nueva a la más antigua por `id`.

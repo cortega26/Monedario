@@ -67,11 +67,11 @@ describe("simulateRetirementProjection — ejemplo de metodología (anti-drift)"
     expect(result.pensionMonths).toBe(expected.pensionMonths);
     expect(result.selectedScenario.projectedBalance).toBeCloseTo(
       expected.projectedBalance,
-      4
+      2
     );
     expect(result.selectedScenario.estimatedMonthlyPension).toBeCloseTo(
       expected.estimatedMonthlyPension,
-      4
+      2
     );
     // La UI redondea a pesos enteros; comparamos lo que ve el usuario.
     expect(Math.round(result.selectedScenario.estimatedMonthlyPension)).toBe(

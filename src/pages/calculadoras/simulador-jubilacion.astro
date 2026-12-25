@@ -20,6 +20,7 @@ import { simulateRetirementProjection } from "@/application/use-cases/SimulateRe
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
 import { formatCLP } from "@/utils/formatCLP";
+import { EMPLOYER_CONTRIBUTION_SOURCE } from "@/domain/pensions/employerContributionSchedule";
 
 const { parameters: economicParameters } = await getEconomicParameters();
 const fmtClp = formatCLP;
@@ -252,9 +253,10 @@ const calculatorNextStepItems = [
           previsional.
         </li>
         <li>
-          <strong>Aporte del empleador a tu cuenta individual:</strong> la
-          simulación usa un cronograma versionado de la Superintendencia de
-          Pensiones para la parte que entra directo a la cuenta AFP.
+          <strong>Aporte del empleador a tu cuenta individual:</strong> sube de
+          0,1% en 2026 a 4,5% en 2033 y a 6% en 2054, según la Ley 21.735. La
+          ley prevé alzas más lentas desde 2029 si se recauda menos de lo
+          esperado; la simulación no las considera.
         </li>
         <li>
           <strong>Lagunas previsionales:</strong> reducen los meses con
@@ -303,12 +305,17 @@ const calculatorNextStepItems = [
       notes="La proyección de pensiones se realiza con interés compuesto, cotización obligatoria del 10% del sueldo imponible y tope imponible vigente. Las tasas de rentabilidad son escenarios ilustrativos. Para una proyección oficial, usa el simulador de la Superintendencia de Pensiones en spensiones.cl."
       sources={[
         {
+          name: "Superintendencia de Pensiones — Cotización de cargo del empleador (Ley 21.735)",
+          url: EMPLOYER_CONTRIBUTION_SOURCE.url,
+          date: "2026-12",
+        },
+        {
           name: "Superintendencia de Pensiones — Topes y tasas",
           url: "https://www.spensiones.cl",
           date: "2026-03",
         },
         {
-          name: "Superpensiónes — Ley 20.255 sistema de pensiones",
+          name: "BCN — Ley 20.255, reforma previsional",
           url: "https://www.bcn.cl/leychile/navegar?idNorma=269892",
           date: "2026-01",
         },
@@ -401,6 +408,12 @@ const calculatorNextStepItems = [
     return { uf, pensionMonthlyTaxableCapUf };
   }
 
+  /** Años enteros mayores que 0, o `null` si falta o no se entiende. */
+  function readAge(id: string): number | null {
+    const age = Number((document.getElementById(id) as HTMLInputElement).value);
+    return Number.isInteger(age) && age > 0 ? age : null;
+  }
+
   const economicParameters = readEconomicParameters();
 
   document.getElementById("calcBtn")?.addEventListener("click", () => {
@@ -415,13 +428,8 @@ const calculatorNextStepItems = [
     const scenarioCandidateInputs = scenarioForm
       ? snapshotInputs(scenarioForm)
       : null;
-    const edad =
-      parseInt((document.getElementById("edad") as HTMLInputElement).value) ||
-      35;
-    const edadJubilacion =
-      parseInt(
-        (document.getElementById("edad-jubilacion") as HTMLInputElement).value
-      ) || 65;
+    const edad = readAge("edad");
+    const edadJubilacion = readAge("edad-jubilacion");
     const sueldo = parseFloat(fieldValue("sueldo")) || 0;
     const saldoInicial = parseFloat(fieldValue("saldo-actual")) || 0;
     const rentAnual =
@@ -432,10 +440,20 @@ const calculatorNextStepItems = [
       parseFloat(
         (document.getElementById("lagunas") as HTMLSelectElement).value
       ) || 0;
-    const expectativaVida =
-      parseInt(
-        (document.getElementById("expectativa-vida") as HTMLInputElement).value
-      ) || 85;
+    const expectativaVida = readAge("expectativa-vida");
+
+    if (edad === null) {
+      showInlineError("Ingresa tu edad actual en años enteros.");
+      return;
+    }
+    if (edadJubilacion === null) {
+      showInlineError("Ingresa la edad de jubilación en años enteros.");
+      return;
+    }
+    if (expectativaVida === null) {
+      showInlineError("Ingresa la expectativa de vida en años enteros.");
+      return;
+    }
 
     if (sueldo <= 0) {
       showInlineError("Ingresa tu sueldo bruto mensual antes de simular.");
@@ -446,6 +464,12 @@ const calculatorNextStepItems = [
     if (añosRestantes <= 0) {
       showInlineError(
         "La edad de jubilación debe ser mayor que tu edad actual."
+      );
+      return;
+    }
+    if (expectativaVida <= edadJubilacion) {
+      showInlineError(
+        "La expectativa de vida debe ser mayor que la edad de jubilación."
       );
       return;
     }
@@ -594,7 +618,7 @@ const calculatorNextStepItems = [
     [
       `Meses con cotización proyectados: ${proyeccion.monthsWithContributions} de ${proyeccion.totalMonths}.`,
       `Sueldo usado para cotizar: ${fmt(proyeccion.taxableSalaryUsedClp)} (tope vigente ${fmt(proyeccion.salaryCapClp)}).`,
-      `Cronograma empleador versionado: ${proyeccion.employerContributionScheduleVersion}.`,
+      "Aporte del empleador según el calendario de la Ley 21.735, sin las alzas más lentas que podrían regir desde 2029.",
       ...proyeccion.excludedBenefits,
     ].forEach(item => {
       const li = document.createElement("li");
@@ -609,9 +633,9 @@ const calculatorNextStepItems = [
     sourceLink.className = "underline";
     sourceLink.textContent = "fuente oficial";
     sourceLine.append(
-      "Cronograma del empleador: ",
+      "Calendario del empleador: ",
       sourceLink,
-      ` (${proyeccion.employerContributionScheduleSource.lastVerified}).`
+      ` (revisada el ${proyeccion.employerContributionScheduleSource.lastVerified}).`
     );
     scopeBox.append(scopeTitle, scopeList, sourceLine);
 
