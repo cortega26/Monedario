@@ -1,6 +1,28 @@
 {
   "corrections": [
     {
+      "id": "calculadoras-resultado-desactualizado",
+      "date": "2026-12-25",
+      "title": "Resultados anteriores a la vista al cambiar los datos",
+      "pages": [
+        {
+          "href": "/calculadoras/",
+          "label": "Calculadoras"
+        }
+      ],
+      "wrong": [
+        "En 19 calculadoras, si cambiabas un dato después de calcular, el resultado anterior seguía a la vista sin ninguna señal.",
+        "La calculadora de sueldo líquido decía que se actualizaba sola, pero no lo hacía al cambiar la AFP o el tipo de contrato."
+      ],
+      "fixed": [
+        "Un aviso indica que el resultado es de los datos anteriores, y los botones para compartirlo se ocultan hasta volver a calcular.",
+        "La calculadora de sueldo líquido se actualiza con cualquier dato que cambies."
+      ],
+      "affected": "Quienes cambiaron un dato y leyeron el resultado sin volver a calcular. Los montos calculados no cambian.",
+      "sources": "Auditoría interna de las 22 calculadoras, 24 de diciembre de 2026.",
+      "prevention": "Una prueba por calculadora cambia un dato después de calcular y exige el aviso o el resultado nuevo."
+    },
+    {
       "id": "comparador-afp-tope-imponible",
       "date": "2026-12-24",
       "title": "Tope imponible en el comparador de comisiones AFP",
