@@ -609,12 +609,21 @@ export function setupFormListeners(): void {
   // Un enlace con monto trae todos sus datos: no se mezcla con los que el sitio
   // recuerda de quien lo abre. Prefiere el fragmento `#` (no se envía al
   // servidor) y mantiene compatibilidad con enlaces antiguos por `?`.
-  const hashRaw = window.location.hash.startsWith("#m=")
-    ? ""
-    : window.location.hash.replace(/^#/, "");
-  const hashParams = new URLSearchParams(hashRaw);
-  const queryParams = new URLSearchParams(window.location.search);
-  const params = isSharedLink(hashParams) ? hashParams : queryParams;
+  const readSharedParams = () => {
+    const hashRaw = window.location.hash.startsWith("#m=")
+      ? ""
+      : window.location.hash.replace(/^#/, "");
+    const hashParams = new URLSearchParams(hashRaw);
+    const queryParams = new URLSearchParams(window.location.search);
+    return isSharedLink(hashParams) ? hashParams : queryParams;
+  };
+
+  const applySharedParams = (p: URLSearchParams) => {
+    fillFromSharedLink(p, updateModoUI);
+    setTimeout(() => document.getElementById("calcBtn")?.click(), 100);
+  };
+
+  const params = readSharedParams();
   const shared = isSharedLink(params);
   const root = document.getElementById("main-content");
   if (shared && root) root.dataset.profilePrefill = "off";
@@ -626,10 +635,7 @@ export function setupFormListeners(): void {
     }
   }
   const applySharedLink = () => {
-    fillFromSharedLink(params, updateModoUI);
-    if (shared) {
-      setTimeout(() => document.getElementById("calcBtn")?.click(), 100);
-    }
+    if (shared) applySharedParams(params);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", applySharedLink, {
@@ -638,6 +644,16 @@ export function setupFormListeners(): void {
   } else {
     applySharedLink();
   }
+  window.addEventListener("hashchange", () => {
+    const nextParams = readSharedParams();
+    if (!isSharedLink(nextParams)) return;
+    try {
+      window.history.replaceState(null, "", window.location.pathname);
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+    applySharedParams(nextParams);
+  });
 
   // ── Scenario panel ──
   const scenarioFormCard = document.getElementById("calculator-form-card");

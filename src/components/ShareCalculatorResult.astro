@@ -216,13 +216,11 @@
     }
   }
 
-  function restoreFromSharedHash(): void {
-    if (!pendingSharedSnapshot) return;
-
+  function applyAndCalculateSnapshot(snapshot: Record<string, string>): void {
     const formCard = document.getElementById("calculator-form-card");
     if (!formCard) return;
 
-    const applied = applyShareableFormSnapshot(formCard, pendingSharedSnapshot);
+    const applied = applyShareableFormSnapshot(formCard, snapshot);
     if (applied > 0) {
       window.setTimeout(() => {
         (
@@ -233,6 +231,11 @@
     }
   }
 
+  function restoreFromSharedHash(): void {
+    if (!pendingSharedSnapshot) return;
+    applyAndCalculateSnapshot(pendingSharedSnapshot);
+  }
+
   if (pendingSharedSnapshot) {
     if (document.readyState === "complete") {
       window.setTimeout(restoreFromSharedHash, 0);
@@ -240,4 +243,19 @@
       window.addEventListener("load", restoreFromSharedHash, { once: true });
     }
   }
+
+  window.addEventListener("hashchange", () => {
+    const nextSnapshot = decodeHashToFormSnapshot(window.location.hash);
+    if (!nextSnapshot) return;
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`
+      );
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+    applyAndCalculateSnapshot(nextSnapshot);
+  });
 </script>

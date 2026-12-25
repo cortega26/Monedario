@@ -44,6 +44,9 @@ async function openSharedLink(page: Page, profile = {}) {
     await other.locator(selector).fill(String(value));
   }
   await other.waitForTimeout(700);
+  // Abrir el enlace en una navegación nueva (como abrirlo desde otro chat):
+  // conservaría localStorage de la persona, pero no recarga si solo cambia `#`.
+  await other.goto("about:blank");
   await other.goto(
     new URL(url.pathname + url.search + url.hash, page.url()).href
   );
