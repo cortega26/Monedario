@@ -1,0 +1,253 @@
+{
+  "fetchedAt": "2026-12-25T23:03:39Z",
+  "schemaVersion": 1,
+  "source": "cloudflare-rum",
+  "week": "2026-W51",
+  "window": {
+    "from": "2026-12-14",
+    "to": "2026-12-20"
+  },
+  "data": [
+    {
+      "clsP75": 0,
+      "count": 30,
+      "inpP75Ms": null,
+      "lcpP75Ms": 3240,
+      "path": "/calculadoras/conversor-utm/"
+    },
+    {
+      "clsP75": 0,
+      "count": 30,
+      "inpP75Ms": null,
+      "lcpP75Ms": 4688,
+      "path": "/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 56,
+      "lcpP75Ms": 768,
+      "path": "/calculadoras/conversor-uf/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 64,
+      "lcpP75Ms": 748,
+      "path": "/calculadoras/prepago-credito/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 80,
+      "lcpP75Ms": 608,
+      "path": "/calculadoras/operacion-renta/"
+    },
+    {
+      "clsP75": 0.069,
+      "count": 20,
+      "inpP75Ms": 64,
+      "lcpP75Ms": 292,
+      "path": "/calculadoras/seguro-cesantia/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": 112,
+      "lcpP75Ms": 760,
+      "path": "/calculadoras/reajuste-arriendo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": null,
+      "lcpP75Ms": 3224,
+      "path": "/calculadoras/iva/"
+    },
+    {
+      "clsP75": 0,
+      "count": 20,
+      "inpP75Ms": null,
+      "lcpP75Ms": 200,
+      "path": "/calculadoras/impuesto-segunda-categoria/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 304,
+      "path": "/metodologia/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 1729,
+      "path": "/posts/impuesto-global-complementario-chile/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 416,
+      "lcpP75Ms": 1948,
+      "path": "/calculadoras/actualizador-inflacion/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 346,
+      "path": "/posts/seguro-de-cesantia/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 516,
+      "path": "/posts/como-leer-cartola-afp-chile/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": null,
+      "path": "/calculadoras/deposito-a-plazo/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 2580,
+      "path": "/guias/impuestos-personas/operacion-renta/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 36308,
+      "path": "/posts/cae-costo-real-credito-chile/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": 0,
+      "lcpP75Ms": 556,
+      "path": "/posts/seguro-cesantia-cuenta-individual-vs-fondo-solidario/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 868,
+      "path": "/posts/que-es-el-ipc-chile-como-se-calcula/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 184,
+      "path": "/posts/reforma-previsional-2025-que-cambia-y-como-te-afecta/"
+    },
+    {
+      "clsP75": 0.069,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 320,
+      "path": "/calculadoras/dividendo-hipotecario/"
+    },
+    {
+      "clsP75": 0.069,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 6984,
+      "path": "/calculadoras/interes-compuesto/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 5024,
+      "path": "/guias/seguridad-financiera/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 252,
+      "path": "/calculadoras/credito-consumo/"
+    },
+    {
+      "clsP75": null,
+      "count": 10,
+      "inpP75Ms": 24,
+      "lcpP75Ms": 290,
+      "path": "/posts/deposito-a-plazo-uf-vs-pesos/"
+    },
+    {
+      "clsP75": 0,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 404,
+      "path": "/posts/primer-empleo-chile-guia-completa/"
+    },
+    {
+      "clsP75": 0.069,
+      "count": 10,
+      "inpP75Ms": null,
+      "lcpP75Ms": 204,
+      "path": "/calculadoras/iva"
+    }
+  ],
+  "_meta": {
+    "totalRawRoutes": 36,
+    "keptRoutes": 27,
+    "discardedRoutes": 9,
+    "discarded": [
+      {
+        "path": "/calculadoras",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/impuesto-unico",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/utm/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/como-usamos-los-datos/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/cae",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/terminos/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/leyes/ley-18469-fonasa/",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/afc",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      },
+      {
+        "path": "/glosario/corredor-bolsa",
+        "count": 10,
+        "reason": "route_not_in_site_inventory"
+      }
+    ]
+  }
+}
