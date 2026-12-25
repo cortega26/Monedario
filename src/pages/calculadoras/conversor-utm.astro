@@ -199,11 +199,10 @@ const conversorUtmFaqs = [
         <!-- UTM → Pesos -->
         <CalculatorField
           id="utm-input"
+          format="uf"
           label="Unidades Tributarias Mensuales (UTM)"
           placeholder="Ej: 2,5"
-          type="text"
-          hint="Usa coma o punto decimal, sin separador de miles."
-          inputAttrs={{ inputmode: "decimal" }}
+          hint="Puedes escribir 1500,5 o 1.500,5. Para decimales, usa coma."
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
@@ -221,18 +220,24 @@ const conversorUtmFaqs = [
 
         <CalculatorField
           id="pesos-input"
+          format="pesos"
           label="Pesos chilenos ($)"
-          type="text"
           placeholder="Ej: 700000"
           inputClass="text-lg"
           wrapperClass="mb-6"
-          hint="Escribe solo números; aplicamos el formato chileno automáticamente."
+          hint="Puedes escribir 100000 o 100.000. Para decimales, usa coma."
           inputAttrs={{
-            inputmode: "numeric",
+            inputmode: "decimal",
             autocomplete: "off",
             spellcheck: "false",
           }}
         />
+
+        <p
+          id="conversor-error"
+          role="alert"
+          class="hidden text-sm text-danger"
+        ></p>
 
         <!-- RESULTADO VISUAL -->
         <div
@@ -461,8 +466,11 @@ const conversorUtmFaqs = [
 <script>
   import { convertUtm } from "@/application/use-cases/ConvertUtm";
   import { trackAnalyticsEvent } from "@/utils/analytics";
+  import {
+    createLiveFieldCheck,
+    fieldValue,
+  } from "@/utils/calculatorFieldValue";
   import { formatCLP } from "@/utils/formatCLP";
-  import { parseCalculatorDecimal } from "@/utils/parseCLNumber";
 
   declare global {
     interface Window {
@@ -489,10 +497,6 @@ const conversorUtmFaqs = [
       maximumFractionDigits: 4,
     }) + " UTM";
   const formatClpInput = (n: number) => Math.round(n).toLocaleString("es-CL");
-  const parseClpInput = (raw: string) => {
-    const digitsOnly = raw.replace(/\D/g, "");
-    return digitsOnly ? Number(digitsOnly) : NaN;
-  };
 
   const utmInput = document.getElementById("utm-input") as HTMLInputElement;
   const pesosInput = document.getElementById("pesos-input") as HTMLInputElement;
@@ -500,6 +504,18 @@ const conversorUtmFaqs = [
   const resultadoTexto = document.getElementById("resultado-texto")!;
   const resultadoSub = document.getElementById("resultado-sub")!;
   let hasTrackedCompletion = false;
+
+  const errorEl = document.getElementById("conversor-error")!;
+  const showFieldError = (message: string) => {
+    errorEl.textContent = message;
+    errorEl.classList.toggle("hidden", !message);
+  };
+  const checkFields = createLiveFieldCheck(showFieldError);
+  const readAmount = (input: HTMLInputElement) => {
+    showFieldError("");
+    checkFields();
+    return Number(fieldValue(input));
+  };
 
   function mostrarResultado(principal: string, sub: string) {
     resultado.classList.remove("hidden");
@@ -525,8 +541,8 @@ const conversorUtmFaqs = [
   }
 
   utmInput.addEventListener("input", () => {
-    const utm = parseCalculatorDecimal(utmInput.value);
-    if (utm !== undefined && utm > 0) {
+    const utm = readAmount(utmInput);
+    if (utm > 0) {
       const conversion = convertUtm({
         amount: utm,
         utmValue: economicContext.utm,
@@ -544,9 +560,8 @@ const conversorUtmFaqs = [
   });
 
   pesosInput.addEventListener("input", () => {
-    const pesos = parseClpInput(pesosInput.value);
-    if (!isNaN(pesos) && pesos > 0) {
-      pesosInput.value = formatClpInput(pesos);
+    const pesos = readAmount(pesosInput);
+    if (pesos > 0) {
       const conversion = convertUtm({
         amount: pesos,
         utmValue: economicContext.utm,
@@ -564,10 +579,10 @@ const conversorUtmFaqs = [
   });
 
   document.getElementById("swap-btn")?.addEventListener("click", () => {
-    const utmValue = parseCalculatorDecimal(utmInput.value);
-    const pesosValue = parseClpInput(pesosInput.value);
+    const utmValue = Number(fieldValue(utmInput));
+    const pesosValue = Number(fieldValue(pesosInput));
 
-    if (!isNaN(pesosValue) && pesosValue > 0) {
+    if (pesosValue > 0) {
       utmInput.value = (pesosValue / economicContext.utm)
         .toFixed(4)
         .replace(".", ",");
@@ -575,7 +590,7 @@ const conversorUtmFaqs = [
       return;
     }
 
-    if (utmValue !== undefined && utmValue > 0) {
+    if (utmValue > 0) {
       pesosInput.value = formatClpInput(utmValue * economicContext.utm);
       pesosInput.dispatchEvent(new Event("input"));
       return;

@@ -162,11 +162,10 @@ const ufFaqs = [
         <!-- UF → Pesos -->
         <CalculatorField
           id="uf-input"
+          format="uf"
           label="Unidades de Fomento (UF)"
           placeholder="Ej: 2,5"
-          type="text"
-          hint="Usa coma o punto decimal, sin separador de miles."
-          inputAttrs={{ inputmode: "decimal" }}
+          hint="Puedes escribir 1500,5 o 1.500,5. Para decimales, usa coma."
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
@@ -184,14 +183,20 @@ const ufFaqs = [
 
         <CalculatorField
           id="pesos-input"
+          format="pesos"
           label="Pesos chilenos ($)"
           placeholder="Ej: 39.773.620"
-          type="text"
           hint="Puedes escribir 100000 o 100.000. Para decimales, usa coma."
           inputAttrs={{ inputmode: "decimal" }}
           inputClass="text-lg"
           wrapperClass="mb-6"
         />
+
+        <p
+          id="conversor-error"
+          role="alert"
+          class="hidden text-sm text-danger"
+        ></p>
 
         <!-- RESULTADO VISUAL -->
         <div
@@ -446,11 +451,11 @@ const ufFaqs = [
   import { convertUf } from "@/application/use-cases/ConvertUf";
   import { fetchHistoricalUf } from "@/application/use-cases/FetchHistoricalUf";
   import { trackAnalyticsEvent } from "@/utils/analytics";
-  import { formatCLP } from "@/utils/formatCLP";
   import {
-    parseCalculatorDecimal,
-    parseCalculatorPesos,
-  } from "@/utils/parseCLNumber";
+    createLiveFieldCheck,
+    fieldValue,
+  } from "@/utils/calculatorFieldValue";
+  import { formatCLP } from "@/utils/formatCLP";
 
   declare global {
     interface Window {
@@ -484,6 +489,18 @@ const ufFaqs = [
   const resultadoSub = document.getElementById("resultado-sub")!;
   let hasTrackedCompletion = false;
 
+  const errorEl = document.getElementById("conversor-error")!;
+  const showFieldError = (message: string) => {
+    errorEl.textContent = message;
+    errorEl.classList.toggle("hidden", !message);
+  };
+  const checkFields = createLiveFieldCheck(showFieldError);
+  const readAmount = (input: HTMLInputElement) => {
+    showFieldError("");
+    checkFields();
+    return Number(fieldValue(input));
+  };
+
   function mostrarResultado(principal: string, sub: string) {
     resultado.classList.remove("hidden");
     resultadoTexto.textContent = principal;
@@ -504,8 +521,8 @@ const ufFaqs = [
   }
 
   ufInput.addEventListener("input", () => {
-    const uf = parseCalculatorDecimal(ufInput.value);
-    if (uf !== undefined && uf > 0) {
+    const uf = readAmount(ufInput);
+    if (uf > 0) {
       const conversion = convertUf({
         amount: uf,
         ufValue: economicContext.uf,
@@ -523,8 +540,8 @@ const ufFaqs = [
   });
 
   pesosInput.addEventListener("input", () => {
-    const pesos = parseCalculatorPesos(pesosInput.value);
-    if (pesos !== undefined && pesos > 0) {
+    const pesos = readAmount(pesosInput);
+    if (pesos > 0) {
       const conversion = convertUf({
         amount: pesos,
         ufValue: economicContext.uf,
@@ -542,14 +559,14 @@ const ufFaqs = [
   });
 
   document.getElementById("swap-btn")?.addEventListener("click", () => {
-    const uf = parseCalculatorDecimal(ufInput.value);
-    const pesos = parseCalculatorPesos(pesosInput.value);
+    const uf = fieldValue(ufInput);
+    const pesos = fieldValue(pesosInput);
     ufInput.value =
-      pesos === undefined
+      pesos === ""
         ? ""
-        : String(pesos / economicContext.uf).replace(".", ",");
+        : String(Number(pesos) / economicContext.uf).replace(".", ",");
     pesosInput.value =
-      uf === undefined ? "" : String(Math.round(uf * economicContext.uf));
+      uf === "" ? "" : String(Math.round(Number(uf) * economicContext.uf));
     ufInput.dispatchEvent(new Event("input"));
   });
 
