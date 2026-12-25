@@ -1,6 +1,57 @@
 {
   "corrections": [
     {
+      "id": "renegociacion-uf-plazos",
+      "date": "2026-12-25",
+      "title": "Exclusiones de la renegociación, umbral de fraudes y plazos con decimales",
+      "pages": [
+        {
+          "href": "/calculadoras/simulador-renegociacion/",
+          "label": "Simulador de renegociación"
+        },
+        {
+          "href": "/calculadoras/conversor-uf/",
+          "label": "Conversor de UF"
+        },
+        {
+          "href": "/calculadoras/conversor-utm/",
+          "label": "Conversor de UTM"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Prepago de crédito"
+        },
+        {
+          "href": "/calculadoras/credito-consumo/",
+          "label": "Crédito de consumo"
+        },
+        {
+          "href": "/calculadoras/boleta-honorarios-liquido/",
+          "label": "Boleta de honorarios"
+        },
+        {
+          "href": "/calculadoras/seguro-cesantia/",
+          "label": "Seguro de cesantía"
+        }
+      ],
+      "wrong": [
+        "El simulador de renegociación no avisaba que la ley excluye algunas deudas, como las pensiones de alimentos y las multas. Podía indicar que cumplías el filtro básico contando una de ellas.",
+        "Su nota metodológica decía que la cuota usaba la tasa máxima convencional, pero usa la tasa que ingresas. Un plazo vacío se calculaba como 36 meses.",
+        "El conversor de UF atribuía a la Ley de Fraudes un tope de 50 UF.",
+        "En renegociación, prepago, crédito de consumo, honorarios y seguro de cesantía, un plazo de 24.5 se calculaba como 24.",
+        "El botón «invertir» de los conversores de UF y UTM no cambiaba nada."
+      ],
+      "fixed": [
+        "El simulador enumera las deudas excluidas junto al formulario y lo recuerda en el resultado. La nota describe la tasa que se usa.",
+        "El conversor de UF muestra 35 UF, el umbral de restitución vigente.",
+        "Los plazos con decimales o vacíos muestran un aviso en vez de calcularse con otro número.",
+        "Se quitó el botón «invertir»: ambos campos ya convierten en los dos sentidos."
+      ],
+      "affected": "Quienes incluyeron deudas excluidas en el simulador, usaron la referencia de 50 UF o escribieron plazos con decimales.",
+      "sources": "BCN, Ley 20.720, artículo 260 (https://www.bcn.cl/leychile/navegar?idNorma=1058072); BCN, Ley 20.009, artículo 5 (https://www.bcn.cl/leychile/navegar?idNorma=236736); BCN, Decreto 473 exento de Hacienda, publicado el 30 de enero de 2026 (https://www.bcn.cl/leychile/navegar?idNorma=1220909).",
+      "prevention": "El lector común de campos distingue los números enteros, y cada caso tiene pruebas en el navegador. El umbral de fraudes se revisa al menos una vez al año y se actualiza a mano."
+    },
+    {
       "id": "portada-dap-interes-arriendo-numeros",
       "date": "2026-12-25",
       "title": "Decimales, miles y signos en la portada y tres calculadoras",

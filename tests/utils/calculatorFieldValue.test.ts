@@ -54,3 +54,20 @@ describe("parseFieldValue (uf)", () => {
     expect(parseFieldValue(raw, "uf")).toBeUndefined();
   });
 });
+
+describe("parseFieldValue con números enteros", () => {
+  it.each([
+    ["24", 24],
+    [" 0 ", 0],
+    ["1.000", 1000],
+  ])("lee %s como %d", (raw, expected) => {
+    expect(parseFieldValue(raw, "integer")).toBe(expected);
+  });
+
+  it.each(["24.5", "24,5", "24,0", "-5", "1e2", "1,000", "abc", ""])(
+    "rechaza %j",
+    raw => {
+      expect(parseFieldValue(raw, "integer")).toBeUndefined();
+    }
+  );
+});

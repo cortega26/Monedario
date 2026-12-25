@@ -5,8 +5,8 @@ interface Props {
   /** id for the <label> (e.g. when JS updates the label text). */
   labelId?: string;
   type?: string;
-  /** Monto ("pesos", "uf") o tasa ("decimal"): campo de texto, ver calculatorFieldValue. */
-  format?: "pesos" | "uf" | "decimal";
+  /** Monto ("pesos", "uf"), tasa ("decimal") o plazo ("integer"): campo de texto, ver calculatorFieldValue. */
+  format?: "pesos" | "uf" | "decimal" | "integer";
   placeholder?: string;
   min?: string | number;
   max?: string | number;
@@ -77,7 +77,10 @@ const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
           | "time"
       }
       id={id}
-      inputmode={format && (format === "pesos" ? "numeric" : "decimal")}
+      inputmode={
+        format &&
+        (format === "pesos" || format === "integer" ? "numeric" : "decimal")
+      }
       data-format={format}
       placeholder={placeholder}
       min={min}

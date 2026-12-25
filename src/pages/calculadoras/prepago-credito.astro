@@ -262,6 +262,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="meses-restantes"
+          format="integer"
           label="Meses restantes"
           placeholder="Ej: 180"
           min="1"
@@ -654,10 +655,7 @@ const calculatorNextStepItems = [
     let saldo = parseFloat(fieldValue("saldo")) || 0;
     let cuota = parseFloat(fieldValue("cuota")) || 0;
     const tasa = parseFloat(fieldValue("tasa-credito")) / 100;
-    const mesesRestantes =
-      parseInt(
-        (document.getElementById("meses-restantes") as HTMLInputElement).value
-      ) || 0;
+    const mesesRestantes = Number(fieldValue("meses-restantes"));
     let montoPrepago = parseFloat(fieldValue("monto-prepago")) || 0;
     let costoPrepago = parseFloat(fieldValue("costo-prepago")) || 0;
     const inputMontoPrepago = montoPrepago;

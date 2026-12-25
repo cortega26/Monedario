@@ -113,7 +113,9 @@ const calculatorNextStepItems = [
                 class="deuda-monto min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
-                type="number"
+                type="text"
+                inputmode="numeric"
+                data-format="integer"
                 aria-label="Días de mora de la deuda vencida 1"
                 placeholder="Días mora"
                 min="1"
@@ -139,7 +141,9 @@ const calculatorNextStepItems = [
                 class="deuda-monto min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
-                type="number"
+                type="text"
+                inputmode="numeric"
+                data-format="integer"
                 aria-label="Días de mora de la deuda vencida 2"
                 placeholder="Días mora"
                 min="1"
@@ -164,6 +168,12 @@ const calculatorNextStepItems = [
           <p class="mt-1 text-xs text-muted">
             La regla legal no es "3 meses aproximados": cada deuda debe superar
             90 días corridos al momento de presentar la solicitud.
+          </p>
+          <p id="deudas-excluidas" class="mt-2 text-xs text-secondary">
+            <strong>No incluyas</strong> pensiones de alimentos, compensación
+            económica por divorcio, multas ni obligaciones por delitos o daños a
+            terceros (cuasidelitos): la ley las deja fuera de este
+            procedimiento.
           </p>
         </div>
 
@@ -222,6 +232,7 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="plazo-renego"
+          format="integer"
           label="Plazo de renegociación deseado (meses)"
           placeholder="Ej: 36"
           min="6"
@@ -339,6 +350,12 @@ const calculatorNextStepItems = [
           (empresas con actividad comercial) en los últimos 24 meses.
         </li>
         <li>
+          <strong>Deudas excluidas:</strong> pensiones de alimentos,
+          compensación económica por divorcio, obligaciones derivadas de delitos
+          o cuasidelitos civiles y multas (artículo 260 de la Ley 20.720). La
+          Superir puede sumar otras por norma.
+        </li>
+        <li>
           <strong>También bloquea:</strong> haber sido notificado de un juicio
           ejecutivo o de una liquidación forzosa, y llegar sin la documentación
           requerida.
@@ -425,7 +442,7 @@ const calculatorNextStepItems = [
     <ShareCalculatorResult />
     <MethodologyBlock
       example={debtRenegotiationWorkedExample.example}
-      notes="El filtro de elegibilidad verifica los requisitos del artículo 260 de la Ley 20.720 (dos o más obligaciones vencidas por más de 90 días, provenientes de obligaciones diversas, que sumen más de 80 UF) y la documentación del artículo 261. La cuota orientativa usa la tasa máxima convencional como referencia y no considera descuentos ni acuerdos particulares con acreedores."
+      notes="El filtro de elegibilidad verifica los requisitos del artículo 260 de la Ley 20.720 (dos o más obligaciones vencidas por más de 90 días, provenientes de obligaciones diversas, que sumen más de 80 UF) y la documentación del artículo 261. El simulador no detecta las deudas excluidas por el mismo artículo 260. La cuota orientativa usa la tasa mensual que ingresas (1,5% si no la cambias) y no considera descuentos ni acuerdos particulares con acreedores."
       sources={[
         {
           name: "BCN — Ley 20.720, artículo 260 (requisitos de la renegociación)",
@@ -441,11 +458,6 @@ const calculatorNextStepItems = [
           name: "BCN — Ley 19.628, artículos 17 y 18 (comunicación de deudas)",
           url: "https://www.bcn.cl/leychile/navegar?idNorma=141599",
           date: "2026-09",
-        },
-        {
-          name: "CMF Chile — Tasa máxima convencional vigente",
-          url: "https://www.cmfchile.cl/portal/principal/623/w4-channel.html",
-          date: "2026-03",
         },
       ]}
     />
@@ -536,7 +548,9 @@ const calculatorNextStepItems = [
       "deuda-monto min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none";
 
     const overdueInput = document.createElement("input");
-    overdueInput.type = "number";
+    overdueInput.type = "text";
+    overdueInput.inputMode = "numeric";
+    overdueInput.dataset.format = "integer";
     overdueInput.placeholder = "Días mora";
     overdueInput.setAttribute("aria-label", "Días de mora de la deuda vencida");
     overdueInput.min = "1";
@@ -612,10 +626,9 @@ const calculatorNextStepItems = [
         parseFloat(
           fieldValue(fila.querySelector(".deuda-monto") as HTMLInputElement)
         ) || 0;
-      const dias =
-        parseInt(
-          (fila.querySelector(".deuda-dias") as HTMLInputElement).value
-        ) || 0;
+      const dias = Number(
+        fieldValue(fila.querySelector(".deuda-dias") as HTMLInputElement)
+      );
       const acreedor =
         (
           fila.querySelector(".deuda-acreedor") as HTMLInputElement
@@ -624,10 +637,7 @@ const calculatorNextStepItems = [
     });
 
     const ingreso = parseFloat(fieldValue("ingreso")) || 0;
-    const plazo =
-      parseInt(
-        (document.getElementById("plazo-renego") as HTMLInputElement).value
-      ) || 36;
+    const plazo = Number(fieldValue("plazo-renego"));
     const tasaMensual = parseFloat(fieldValue("tasa-renego")) / 100;
     const primeraCategoria = (
       document.getElementById("primera-categoria") as HTMLSelectElement
@@ -649,6 +659,12 @@ const calculatorNextStepItems = [
       showError(
         "Completa al menos una deuda, tu ingreso y las preguntas legales antes de simular."
       );
+      setLoading(false);
+      return;
+    }
+
+    if (plazo < 1) {
+      showError("Ingresa el plazo de renegociación en meses.");
       setLoading(false);
       return;
     }
@@ -744,9 +760,9 @@ const calculatorNextStepItems = [
     const statusNote = document.createElement("p");
     statusNote.className = "mt-3 text-xs text-secondary";
     statusNote.textContent = simulacion.canSubmitApplication
-      ? "Esto no garantiza admisión automática: la revisión formal final depende de la Superir y de tus respaldos."
+      ? "Esto supone que ninguna deuda ingresada está excluida por ley, como alimentos o multas. No garantiza admisión automática: la revisión formal final depende de la Superir y de tus respaldos."
       : simulacion.meetsBasicEligibility
-        ? "Tu caso podría ser renegociable, pero todavía no equivale a 'calificas formalmente'. Te faltan antecedentes para presentar la solicitud."
+        ? "Esto supone que ninguna deuda ingresada está excluida por ley, como alimentos o multas. Tu caso podría ser renegociable, pero todavía no equivale a 'calificas formalmente'. Te faltan antecedentes para presentar la solicitud."
         : "La cuota de abajo sigue siendo solo una simulación financiera orientativa. No corrige exclusiones legales ni reemplaza asesoría.";
     statusBox.append(statusTitle, checklist, statusNote);
 

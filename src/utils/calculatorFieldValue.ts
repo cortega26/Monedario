@@ -6,7 +6,7 @@
  */
 import { parseCLNumber } from "@/utils/parseCLNumber";
 
-export type FieldFormat = "pesos" | "uf" | "decimal";
+export type FieldFormat = "pesos" | "uf" | "decimal" | "integer";
 
 // Montos: miles con punto y decimales con coma, sin agrupar, o miles al estilo
 // inglés cuando no hay ambigüedad. "500,000" y "1.500000" se rechazan.
@@ -14,6 +14,7 @@ const PESOS_GROUPED = /^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/;
 const PESOS_PLAIN = /^\d+(?:[.,]\d{1,2})?$/;
 const PESOS_ENGLISH = /^[1-9]\d{0,2}(?:(?:,\d{3}){2,}|(?:,\d{3})+\.\d+)$/;
 // Tasas y UF: un solo separador decimal ("0.025" no son 25).
+const INTEGER = /^(?:\d+|[1-9]\d{0,2}(?:\.\d{3})+)$/;
 const DECIMAL = /^-?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/;
 
 /** Quita los separadores de miles de un monto; lo demás queda como estaba. */
@@ -31,6 +32,10 @@ export function parseFieldValue(
   const value = raw.trim();
   if (format === "decimal") {
     return DECIMAL.test(value) ? Number(value.replace(",", ".")) : undefined;
+  }
+  // Plazos y cantidades: "24.5" meses no son 24 ni 245.
+  if (format === "integer") {
+    return INTEGER.test(value) ? Number(value.replace(/\./g, "")) : undefined;
   }
   const amount = value.replace(/^\$\s*/, "");
   if (PESOS_GROUPED.test(amount)) return parseCLNumber(amount);
@@ -66,13 +71,16 @@ export function createLiveFieldCheck(
 
 function formatOf(input: HTMLInputElement): FieldFormat {
   const { format } = input.dataset;
-  return format === "decimal" || format === "uf" ? format : "pesos";
+  return format && Object.hasOwn(EXAMPLES, format)
+    ? (format as FieldFormat)
+    : "pesos";
 }
 
 const EXAMPLES: Record<FieldFormat, string> = {
   pesos: "1.500.000",
   uf: "1.500,25",
   decimal: "2,5",
+  integer: "24",
 };
 
 /**
@@ -111,7 +119,9 @@ export function invalidFieldMessage(
       input.getAttribute("aria-label") ??
       "el campo"
     ).trim();
-    return `Revisa «${label}»: escribe solo el número, por ejemplo ${EXAMPLES[formatOf(input)]}.`;
+    const format = formatOf(input);
+    const kind = format === "integer" ? "un número entero" : "solo el número";
+    return `Revisa «${label}»: escribe ${kind}, por ejemplo ${EXAMPLES[format]}.`;
   }
   return null;
 }

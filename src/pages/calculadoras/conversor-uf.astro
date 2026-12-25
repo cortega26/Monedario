@@ -81,7 +81,8 @@ const ufDescription = `Valor UF hoy: $${ufDisplay} (${ufDateDisplay}). Convierte
 const ufRefs = [
   { label: "1 UF", uf: 1 },
   { label: "10 UF", uf: 10 },
-  { label: "50 UF (tope Ley fraude)", uf: 50 },
+  { label: "35 UF (umbral Ley de Fraudes)", uf: 35 },
+  { label: "50 UF", uf: 50 },
   { label: "80 UF (mínimo Superir)", uf: 80 },
   { label: "100 UF", uf: 100 },
   { label: "500 UF", uf: 500 },
@@ -172,12 +173,9 @@ const ufFaqs = [
 
         <div class="mb-6 flex items-center gap-3">
           <div class="h-px flex-1 bg-border"></div>
-          <button
-            id="swap-btn"
-            class="rounded-full border border-border px-3 py-1 text-sm text-secondary transition-all hover:border-accent hover:text-accent"
-          >
-            ⇅ invertir
-          </button>
+          <span class="text-sm text-muted" aria-hidden="true">
+            ⇅
+          </span>
           <div class="h-px flex-1 bg-border"></div>
         </div>
 
@@ -434,6 +432,11 @@ const ufFaqs = [
           url: "https://mindicador.cl/api/uf",
           date: "2026-04",
         },
+        {
+          name: "BCN — Decreto 473 exento de Hacienda (umbral de 35 UF, Ley 20.009)",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=1220909",
+          date: "2026-01",
+        },
       ]}
     />
     <NextSteps
@@ -556,18 +559,6 @@ const ufFaqs = [
       ufInput.value = "";
       resultado.classList.add("hidden");
     }
-  });
-
-  document.getElementById("swap-btn")?.addEventListener("click", () => {
-    const uf = fieldValue(ufInput);
-    const pesos = fieldValue(pesosInput);
-    ufInput.value =
-      pesos === ""
-        ? ""
-        : String(Number(pesos) / economicContext.uf).replace(".", ",");
-    pesosInput.value =
-      uf === "" ? "" : String(Math.round(Number(uf) * economicContext.uf));
-    ufInput.dispatchEvent(new Event("input"));
   });
 
   // El historial se consulta al elegir una fecha.
