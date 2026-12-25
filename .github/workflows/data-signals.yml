@@ -48,7 +48,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 1
+          # Depth 50 ensures git pull --rebase origin main finds a common ancestor
+          # after the ~20min URL Inspection step even during active merge bursts.
+          fetch-depth: 50
           # El token queda persistido en la config de git para el `git push` del
           # paso "Commit data signals" (el resto del job no ejecuta código de terceros).
           token: ${{ secrets.DATA_SIGNALS_PUSH_TOKEN }}
@@ -232,6 +234,7 @@ jobs:
         env:
           WEEK: ${{ steps.week.outputs.value }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add output/operations/data-signals/
@@ -239,7 +242,16 @@ jobs:
             echo "No new signal files to commit."
           else
             git commit -m "data-signals: $WEEK"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "[commit-data-signals] Push rejected (attempt ${attempt}/3), retrying after rebase..." >&2
+              sleep 3
+            done
+            echo "[commit-data-signals] Failed to push after 3 attempts." >&2
+            exit 1
           fi
 
       - name: LCP gate — alert if owner route p75 > 4000 ms
