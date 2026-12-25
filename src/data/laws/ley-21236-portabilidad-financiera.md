@@ -3,7 +3,7 @@ numero: "21.236"
 title: "Ley Nº 21.236 — Portabilidad Financiera"
 shortName: "Ley 21.236: Portabilidad Financiera"
 area: bancaria-y-financiera
-effective: 2020-09-07
+effective: 2020-09-08
 lastAmended: 2023-01-04
 bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1146340
 description: "Permite trasladar productos financieros (créditos, cuentas, seguros asociados) de una institución a otra con mayor facilidad. Define plazos máximos. No elimina la comisión de prepago del crédito que cierras."
@@ -34,7 +34,7 @@ El objetivo es aumentar la competencia: si cambiarse es más fácil, las institu
 | Gastos del nuevo producto              | La oferta debe detallar los que pagas tú (art. 7)                                                                                                                    |
 | Notaría y conservador de bienes raíces | En la portabilidad con subrogación, no pueden cobrar recargo sobre el monto del nuevo crédito, salvo por la parte en que su capital supere al del anterior (art. 20) |
 
-La comisión de prepago tiene un máximo legal: un mes de intereses en créditos no reajustables y un mes y medio en los reajustables, en operaciones de hasta 5.000 UF. Está en la [Ley 18.010](/leyes/ley-18010-credito-dinero/). Súmala al comparar: una tasa menor puede no compensar si te queda poco plazo.
+La comisión de prepago tiene un máximo legal: un mes de intereses en créditos no reajustables y un mes y medio en los reajustables. Está en la [Ley 18.010](/leyes/ley-18010-credito-dinero/), y para consumidores rige sin importar el monto del crédito. Súmala al comparar: una tasa menor puede no compensar si te queda poco plazo.
 
 ### ¿Cuánto demora?
 

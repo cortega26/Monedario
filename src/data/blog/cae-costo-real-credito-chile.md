@@ -138,7 +138,7 @@ La CAE se obtiene buscando la tasa mensual que iguala el valor presente de todos
 
 Lo que sí puedes hacer sin fórmulas:
 
-1. Pide la **Hoja de Resumen** antes de firmar. La CMF exige que los prestamistas la entreguen e incluya la CAE expresamente.
+1. Pide la **Hoja de Resumen** antes de firmar. El [Decreto 43 de 2012](https://www.bcn.cl/leychile/navegar?idNorma=1041744) obliga a incluirla en las cotizaciones de créditos de consumo para que puedas comparar.
 2. Compara la CAE entre dos ofertas del mismo monto, plazo y tipo de crédito. No compares CAE de créditos de montos o plazos muy distintos: el indicador puede distorsionarse.
 3. Calcula el **costo total en pesos**: multiplica la cuota mensual por el número de cuotas y suma gastos iniciales. Ese número es el costo absoluto más claro.
 
@@ -170,7 +170,7 @@ Al inicio del crédito, la mayor parte de la cuota son intereses. Con el tiempo,
 
 ## Prepago anticipado: tu derecho y cuándo conviene
 
-En Chile, tienes derecho a prepagar un crédito de consumo en la gran mayoría de los casos (Ley N° 18.010), pero se necesita el consentimiento del acreedor si prepagas menos del 10% del capital adeudado o si el crédito supera las 5.000 UF. El banco puede cobrar una comisión de prepago con tope legal de un mes de intereses en operaciones no reajustables (en pesos) o de un mes y medio en operaciones reajustables (en UF), calculada sobre el capital prepagado.
+En Chile, tienes derecho a prepagar un crédito de consumo (Ley N° 18.010, art. 10), sin importar su monto ([Ley N° 19.496, art. 3](https://www.bcn.cl/leychile/navegar?idNorma=1160403)). Solo se necesita el consentimiento del acreedor si prepagas menos del 10% del saldo. El banco puede cobrar una comisión de prepago con tope legal de un mes de intereses en operaciones no reajustables (en pesos) o de un mes y medio en operaciones reajustables (en UF), calculada sobre el capital prepagado.
 
 Si planeas prepagar, el momento óptimo es durante el primer tercio del plazo, cuando el saldo de capital aún es alto y los intereses futuros evitados son mayores. Pregunta el costo de prepago antes de contratar.
 
@@ -212,7 +212,7 @@ En hipotecarios la CAE incluye seguros de incendio y desgravamen. Para entender 
 2. **Comparar CAE entre créditos de montos muy distintos.** Un crédito pequeño con gastos fijos altos puede tener CAE alto aunque la tasa sea razonable.
 3. **Ignorar el plazo.** Un CAE más bajo con el doble de plazo puede implicar pagar más en total.
 4. **Aceptar verbal que "no hay seguros" sin revisar el contrato.** Los seguros obligatorios deben aparecer en el contrato y en la CAE.
-5. **No pedir la Hoja de Resumen.** La CMF obliga a los prestamistas regulados a entregarla antes de firmar.
+5. **No pedir la Hoja de Resumen.** El Decreto 43 de 2012 obliga a incluirla en la cotización.
 6. **Confundir TMC con CAE.** La TMC es un techo legal de interés; la CAE es un indicador comparativo de costo total. Un crédito puede ser legal respecto de la TMC y aun así ser caro frente a otra oferta.
 7. **Refinanciar sin hacer cuentas.** Extender el plazo puede bajar la cuota mensual, pero suele elevar el costo total significativamente.
 

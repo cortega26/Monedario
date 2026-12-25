@@ -69,7 +69,7 @@ La calculadora compara tu plan de pagos original con el plan modificado tras el 
 
 ## Tu derecho a prepagar y cuánto te pueden cobrar
 
-La [Ley 18.010 (art. 10)](https://www.bcn.cl/leychile/navegar?idNorma=29438) te permite prepagar créditos de hasta **5.000 UF** de capital aunque el acreedor no quiera. Prepagar **no es gratis**: además del capital y los intereses hasta ese día, te pueden cobrar una comisión con un máximo legal.
+La [Ley 18.010 (art. 10)](https://www.bcn.cl/leychile/navegar?idNorma=29438) te permite prepagar aunque el acreedor no quiera. Si eres consumidor, este derecho y los máximos de la tabla rigen **sin importar el monto** del crédito ([Ley 19.496, art. 3](https://www.bcn.cl/leychile/navegar?idNorma=1160403)). Prepagar **no es gratis**: además del capital y los intereses hasta ese día, te pueden cobrar una comisión con un máximo legal.
 
 | Tipo de crédito                            | Comisión máxima                                           |
 | ------------------------------------------ | --------------------------------------------------------- |
@@ -81,7 +81,7 @@ La [Ley 18.010 (art. 10)](https://www.bcn.cl/leychile/navegar?idNorma=29438) te 
 Dos condiciones más:
 
 - **Abonos menores al 10% del saldo:** el acreedor debe aceptarlos.
-- **Créditos sobre 5.000 UF:** el prepago se acuerda libremente con el acreedor.
+- **Créditos que no son de consumidor, por ejemplo para un negocio:** la Ley 18.010 garantiza el prepago hasta 5.000 UF de capital. Sobre ese monto, se acuerda con el acreedor.
 
 El artículo no distingue entre créditos de consumo e hipotecarios. Revisa también la cláusula de prepago de tu contrato, que puede fijar una comisión menor. Si te cobran más que el máximo, reclama por escrito a la institución. La ley obliga a restituir lo cobrado en exceso, y puedes acudir al **SERNAC** o a la **CMF**.
 

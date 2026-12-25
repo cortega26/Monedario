@@ -3,7 +3,7 @@ title: "Cargo no reconocido: qué hacer en 24 horas (Ley 20.009)"
 seoTitle: "Fraude con Tarjeta: Qué Hacer en Chile | Monedario"
 author: "Equipo Monedario"
 pubDate: 2026-02-24T13:00:00Z
-updatedDate: 2026-10-19T00:00:00Z
+updatedDate: 2026-12-25T12:00:00Z
 slug: fraude-tarjeta-que-hacer
 featured: true
 lang: es-CL
@@ -117,7 +117,7 @@ Para que el banco pueda restituir los fondos, necesitas presentar una denuncia f
 
 **Importante:** Una simple constancia no es suficiente. Debe ser una **denuncia formal**. No es un juicio en tu contra — eres la víctima. Es simplemente el registro oficial que activa la investigación.
 
-Una vez que tengas el comprobante de la denuncia, entrégaselo a tu banco dentro de los **30 días corridos** desde que diste el aviso o presentaste la declaración jurada. Si no lo entregas en ese plazo, se entiende que desististe del reclamo.
+Una vez que tengas el comprobante de la denuncia, entrégaselo a tu banco cuanto antes. Si vence el plazo del banco para devolver y aún no lo tiene, retiene el dinero hasta recibirlo. Si pasan **30 días corridos desde tu reclamo** sin que lo entregues, se entiende que desististe (art. 4).
 
 ---
 
@@ -125,12 +125,12 @@ Una vez que tengas el comprobante de la denuncia, entrégaselo a tu banco dentro
 
 Una vez que cumpliste los tres pasos, la ley establece plazos concretos para la devolución:
 
-| Situación                                                            | Plazo para devolver                                                              |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Montos hasta 35 [UF](/guias/uf-costo-de-vida/) (equivalente vigente) | 10 días hábiles desde el reclamo                                                 |
-| Giros en cajero automático o avances en efectivo                     | 15 días hábiles                                                                  |
-| Montos sobre 35 UF                                                   | 10 días hábiles por las primeras 35 UF + 7 días hábiles adicionales por el resto |
-| Entregaste el comprobante de denuncia después del plazo              | 24 horas desde que lo entregues                                                  |
+| Situación                                                            | Plazo para devolver                                                       |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Montos hasta 35 [UF](/guias/uf-costo-de-vida/) (equivalente vigente) | 10 días hábiles desde el reclamo                                          |
+| Giros en cajero automático o avances en efectivo                     | 15 días hábiles                                                           |
+| Montos sobre 35 UF                                                   | Las primeras 35 UF en el plazo anterior + 7 días adicionales por el resto |
+| Entregaste el comprobante de denuncia después del plazo              | 24 horas desde que lo entregues                                           |
 
 Fuente: [SERNAC — Especial Ley de Fraude](https://www.sernac.cl/portal/604/w3-propertyname-791.html)
 
@@ -205,14 +205,14 @@ DENTRO DE 30 DÍAS HÁBILES desde el aviso
   └─ Presenta el reclamo formal al banco
   └─ Firma declaración jurada si te la piden
 
-LO ANTES POSIBLE (y dentro de 30 días corridos)
+LO ANTES POSIBLE (máximo 30 días corridos desde el reclamo)
   └─ Ve a la PDI, Carabineros o Fiscalía
   └─ Haz la denuncia formal (no constancia)
   └─ Entrega el comprobante al banco
 
 EL BANCO DEBE RESPONDERTE
   └─ Hasta 35 UF: 10 días hábiles
-  └─ Sobre 35 UF: 10 + 7 días hábiles adicionales
+  └─ Sobre 35 UF: 10 días hábiles + 7 días adicionales por el resto
   └─ Si rechaza sin ir al tribunal: escala a SERNAC o CMF
 ```
 

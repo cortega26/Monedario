@@ -109,7 +109,7 @@
     },
     {
       "slug": "cae-costo-real-credito-chile",
-      "sourceContentHash": "aacd8c87d5cc40f23eda2f8733b37d70de1492db207578747e153cfebf8c00c1",
+      "sourceContentHash": "876f677ae0bc2ab253b14c1b6548f046ea88d9f8e180db36230bd6718ed83eb1",
       "title": "CAE de un crédito: qué es, cómo se calcula y por qué la tasa sola engaña",
       "tags": [
         "credito",
@@ -139,7 +139,7 @@
         "Cómo funciona la cuota: lo que pagas y a qué va"
       ],
       "bodyExcerpt": "Cuando comparas créditos, el número que más te empujan es la cuota o la tasa mensual. El problema es que ninguna de esas dos cifras, por sí sola, te dice cuánto terminarás pagando en total. La **CAE** existe precisamente para cerrar esa trampa. Usa esta guía si todavía estás evaluando una oferta, una repactación o un prepago. Si tu problema ya no es comparar sino ordenar deudas vencidas o revisar qué aparece a tu nombre, cambia de ruta: primero diagnóstico; después, si corresponde, salida formal. Para llevar la comparación a números, abre la . Si el crédito ya existe y estás decidiendo un abono, prueba también la . ## Dos CAE que no tienen nada que ver entre sí Antes de entrar al tema, hay que despejar una confusión frecuente de vocabulario chileno: - **CAE (Carga Anual Equivalente):** Indicador del costo total anual de un crédito. Incluye tasas, comisiones y seguros. Es el número que te permite comparar dos créditos de forma justa. - **CAE (Crédito con Aval del Estado):** Préstamo estudiantil gestionado por la Comisión Ingresa. No tiene relación directa con el indicador financiero anterior. En esta guía, \"CAE\" siempre se refiere al primer significado: el indicador de costo del cré",
-      "wordCount": 2429,
+      "wordCount": 2422,
       "sourceFile": "cae-costo-real-credito-chile.md"
     },
     {
@@ -939,7 +939,7 @@
     },
     {
       "slug": "fraude-tarjeta-que-hacer",
-      "sourceContentHash": "dbfee4c9360eb2f2d849b396737666c109c0f19a51a0a14a0fe66515ce13592b",
+      "sourceContentHash": "fc8999141806d9c04a59d0225e2de106eb43cd80e1dc3651d4024a920ad8b1a4",
       "title": "Cargo no reconocido: qué hacer en 24 horas (Ley 20.009)",
       "tags": [
         "fraude",
@@ -969,7 +969,7 @@
         "Los plazos para que te devuelvan el dinero"
       ],
       "bodyExcerpt": "Revisas tu cuenta y ves un cargo que no hiciste. O peor: te llega un aviso de una transferencia que nunca autorizaste. Lo primero que sientes es pánico. Lo segundo debería ser este artículo. En Chile existe una ley que protege a las víctimas de fraude financiero. Se llama ** ** y obliga a los bancos e instituciones financieras a devolverte el dinero — siempre que sigas los pasos correctos y dentro de los plazos. > **Revisión editorial 2026-10-19:** se revalidaron los plazos de aviso, reclamo, denuncia y restitución contra la Ley 20.009, SERNAC y CMF. Se precisó que la suspensión judicial debe solicitarse dentro de los 3 días hábiles siguientes al vencimiento del plazo de restitución, no desde una comunicación de rechazo del banco. ## Tabla de contenidos ## Lo que tienes que hacer ahora mismo Si acabas de darte cuenta del fraude, no leas el artículo completo todavía. Haz esto primero: **1. Llama a tu banco o entra a la app y bloquea todo.** Pide el bloqueo inmediato de tu tarjeta y cualquier producto asociado. Hazlo ahora. Cada minuto que pasa sin bloquear es un minuto en que pueden seguir usando tus medios de pago. **2. Anota el número de atención y la hora exacta de tu llamado.** ",
-      "wordCount": 1649,
+      "wordCount": 1657,
       "sourceFile": "fraude-tarjeta-que-hacer.md"
     },
     {
@@ -1310,7 +1310,7 @@
     },
     {
       "slug": "prepago-credito-cuando-conviene-chile",
-      "sourceContentHash": "4ae3c13735302aa6c95698d9734c1f9ca3d03b7f9d746085e841d038fc1f9928",
+      "sourceContentHash": "2caf36444cac170b1efb55125841b69731ec2501768248b7b31a1ba3f1848e5d",
       "title": "¿Cuándo conviene hacer un prepago de crédito en Chile?",
       "tags": [
         "prepago",
@@ -1337,7 +1337,7 @@
         "Lo que muestra el resultado y cómo interpretarlo"
       ],
       "bodyExcerpt": "Tienes un crédito vigente y un dinero extra. La pregunta inmediata es: ¿lo pago anticipadamente o hago algo más con ese dinero? La respuesta depende de cuánto te ahorras en intereses versus qué alternativas tienes. Esta guía y la calculadora te dan el primer número: el ahorro concreto en pesos que lograrías al abonar hoy. Si tu situación es un crédito hipotecario y estás evaluando el abono en ese contexto específico, la cubre cómo funciona la amortización en UF y por qué el prepago hipotecario tiene sus propias variables. ## Qué pasa cuando haces un prepago Un crédito de amortización francesa tiene cuota constante: cada mes pagas lo mismo, pero la proporción entre intereses y capital cambia. Al inicio del crédito, la mayor parte de la cuota va a intereses; con el tiempo, más cuota va al capital. Cuando haces un pago extraordinario, ese dinero se aplica directamente al **capital pendiente**. Al reducir el saldo, los intereses futuros se calculan sobre una base menor — y ahí está el ahorro. El resultado concreto depende de cuándo haces el abono: - **Al inicio del crédito:** el saldo es alto, así que reducirlo impacta muchos meses de intereses futuros. El ahorro es mayor. - **Hacia el",
-      "wordCount": 797,
+      "wordCount": 828,
       "sourceFile": "prepago-credito-cuando-conviene-chile.md"
     },
     {

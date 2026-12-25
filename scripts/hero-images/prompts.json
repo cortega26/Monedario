@@ -161,8 +161,8 @@
       "targetImagePath": "/images/hero/cae-costo-real-credito-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "aacd8c87d5cc40f23eda2f8733b37d70de1492db207578747e153cfebf8c00c1",
-      "briefHash": "ad462651a9ca8c68e6f98773f9329d751dd906c264468c3bf18add74b57f20a9",
+      "sourceContentHash": "876f677ae0bc2ab253b14c1b6548f046ea88d9f8e180db36230bd6718ed83eb1",
+      "briefHash": "4c03e7c8c719c7c307e51ab5f73ae166d9b481a20ae7068e5b2f03887459ffb5",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-25",
@@ -1361,13 +1361,13 @@
       "targetImagePath": "/images/hero/fraude-tarjeta-que-hacer.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dbfee4c9360eb2f2d849b396737666c109c0f19a51a0a14a0fe66515ce13592b",
-      "briefHash": "47d228c37e53267d32375990bcc7c9863ff87221a571a84e61a89990fd2536fb",
+      "sourceContentHash": "fc8999141806d9c04a59d0225e2de106eb43cd80e1dc3651d4024a920ad8b1a4",
+      "briefHash": "8443387bb2b0beecf5bb65c7cb3965510eb1ae9c57b0f1e729fe4dc02ccc4058",
       "briefReview": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit. Revalidación editorial 2026-10-19: contenido actualizado; el brief visual sigue vigente; no se regeneró la imagen."
+        "method": "Cotejo del 2026-12-25 entre la guía con los plazos de la denuncia corregidos, el brief y la imagen vista a 600 px. La llamada, las notas y la tarjeta boca abajo siguen ilustrando los primeros pasos. No es una auditoría YMYL ni una firma humana."
       },
       "template": "A",
       "promptTrack": "A",
@@ -1911,8 +1911,8 @@
       "targetImagePath": "/images/hero/prepago-credito-cuando-conviene-chile.avif",
       "generationMethod": "imagegen",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "4ae3c13735302aa6c95698d9734c1f9ca3d03b7f9d746085e841d038fc1f9928",
-      "briefHash": "8b712db15ed5c5a58fdde3ed1be369995ca15f194f48f350cb9b69c52ef00488",
+      "sourceContentHash": "2caf36444cac170b1efb55125841b69731ec2501768248b7b31a1ba3f1848e5d",
+      "briefHash": "0e39b5877b5ef6db8e1377c9633a1ca6da8c9e86a4760057b8dafb02636f6490",
       "briefReview": {
         "status": "reviewed",
         "reviewedAt": "2026-12-25",

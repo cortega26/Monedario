@@ -1,8 +1,9 @@
 /**
  * Límites legales del prepago (Ley 18.010 art. 10, versión 2021-12-24).
  *
- * Rigen para operaciones de hasta 5.000 UF de capital. Sobre ese monto, el
- * prepago se conviene libremente con el acreedor.
+ * Para consumidores rigen con independencia del monto (Ley 19.496 art. 3). En
+ * los demás casos, hasta 5.000 UF de capital; sobre ese monto, el prepago se
+ * conviene libremente con el acreedor.
  */
 export const PREPAYMENT_RULES = {
   maxCommissionMonthsNonIndexed: 1,
