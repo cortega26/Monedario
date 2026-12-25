@@ -62,12 +62,9 @@ const expectedIpcLabel = ipcFreshness.expectedPeriod
 
 // Años disponibles para el selector de origen (primer año hasta penúltimo mes disponible)
 const firstYear = Number(ipcFirstKey.split("-")[0]);
-// El usuario puede seleccionar hasta el mes anterior al último disponible
-const maxFromYear = lastYear;
-const maxFromMonth = lastMonthNum - 1 > 0 ? lastMonthNum - 1 : 12;
 
 const years: number[] = [];
-for (let y = firstYear; y <= maxFromYear; y++) years.push(y);
+for (let y = firstYear; y <= lastYear; y++) years.push(y);
 
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "actualizador-inflacion"
@@ -104,7 +101,7 @@ const calculatorNextStepItems = [
     faqs={[
       {
         question: "¿Cómo se calcula la actualización por inflación?",
-        answer: `Se encadenan las variaciones porcentuales mensuales del IPC publicadas por el INE. Si el IPC sube 0,5% un mes, el factor de ese mes es 1,005. El factor acumulado es el producto de todos los factores desde el mes de origen hasta ${lastDateLabel}. El resultado no es un pronóstico: usa cifras históricas oficiales.`,
+        answer: `Se encadenan las variaciones porcentuales mensuales del IPC publicadas por el INE. Si el IPC sube 0,5% un mes, el factor de ese mes es 1,005. El factor acumulado es el producto de todos los factores desde el mes siguiente al de origen hasta ${lastDateLabel}. El resultado no es un pronóstico: usa cifras históricas oficiales.`,
       },
       {
         question: "¿Por qué la cifra solo llega hasta " + lastDateLabel + "?",
@@ -254,11 +251,12 @@ const calculatorNextStepItems = [
           <p class="font-medium text-accent">Nota metodológica</p>
           <p class="mt-1 text-secondary">
             El IPC publicado por el INE es una variación mensual (%). Esta
-            calculadora encadena las variaciones mes a mes desde el origen hasta{" "}
-            {lastDateLabel}
-            (inclusive en ambos extremos). El resultado es un estimado basado en
-            promedios canasta — no considera bienes específicos ni cambios en
-            hábitos de consumo.
+            calculadora encadena las variaciones desde el mes siguiente al de
+            origen hasta {lastDateLabel}, porque la variación de cada mes mide
+            el cambio desde el mes anterior. Como usa variaciones redondeadas a
+            un decimal, puede diferir levemente de la calculadora del INE. El
+            resultado es un estimado basado en promedios canasta — no considera
+            bienes específicos ni cambios en hábitos de consumo.
           </p>
           <p class="mt-2 text-secondary">
             Más sobre el IPC y cómo se calcula:{" "}
@@ -285,8 +283,7 @@ const calculatorNextStepItems = [
         serie: ipcSerie,
         first: ipcFirstKey,
         last: ipcLastKey,
-        maxFromYear,
-        maxFromMonth,
+        lastLabel: lastDateLabel,
       })}
     ></script>
     <PrimaryCTA
@@ -296,12 +293,17 @@ const calculatorNextStepItems = [
     />
     <ShareCalculatorResult />
     <MethodologyBlock
-      notes={`El IPC usado es la variación mensual oficial publicada por el INE; la serie histórica se ingiere desde mindicador.cl y los meses que ese agregador no entrega se completan con la serie oficial del Banco Central de Chile (G073.IPC.VAR.2023.M, IPC del INE). Las variaciones se encadenan multiplicativamente: factor = Π(1 + rᵢ/100) para cada mes i desde el origen hasta ${lastDateLabel} (inclusive). Esta es la convención estándar para conversiones de poder adquisitivo. El dataset cubre desde enero 2000 hasta ${lastDateLabel} (${ipcSerie.length} entradas). Series históricas anteriores a 2000 no están disponibles en esta fuente.`}
+      notes={`El IPC usado es la variación mensual oficial publicada por el INE; la serie histórica se ingiere desde mindicador.cl y los meses que ese agregador no entrega se completan con la serie oficial del Banco Central de Chile (G073.IPC.VAR.2023.M, IPC del INE). Las variaciones se encadenan multiplicativamente: factor = Π(1 + rᵢ/100) para cada mes i desde el siguiente al de origen hasta ${lastDateLabel}. Equivale a dividir el IPC del último mes por el del mes de origen, salvo por el redondeo de las variaciones a un decimal. El dataset cubre desde enero 2000 hasta ${lastDateLabel} (${ipcSerie.length} entradas). Series históricas anteriores a 2000 no están disponibles en esta fuente.`}
       sources={[
         {
           name: "INE — Índice de Precios al Consumidor (IPC)",
           url: "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
           date: "2026-06",
+        },
+        {
+          name: "INE — Calculadora IPC",
+          url: "https://calculadoraipc.ine.cl/",
+          date: "2026-12",
         },
         {
           name: "mindicador.cl — API IPC mensual (fuente)",
@@ -335,9 +337,7 @@ const calculatorNextStepItems = [
     ? (JSON.parse(serieDataEl.textContent ?? "{}") as {
         serie: Array<{ fecha: string; valor: number }>;
         first: string;
-        last: string;
-        maxFromYear: number;
-        maxFromMonth: number;
+        lastLabel: string;
       })
     : null;
 
@@ -397,7 +397,8 @@ const calculatorNextStepItems = [
     if (!result.ok) {
       const msgs: Record<string, string> = {
         before_range: `El dataset comienza en ${serieData.first}. Selecciona un período más reciente.`,
-        after_range: `El mes seleccionado es el último disponible. Selecciona un período anterior a ${serieData.last}.`,
+        latest_month: `El mes elegido es el último con IPC publicado (${serieData.lastLabel}). Elige uno anterior.`,
+        after_range: `Ese mes aún no tiene IPC publicado. El último disponible es ${serieData.lastLabel}: elige un mes anterior.`,
         invalid_input: "Verifica que el monto y las fechas sean válidos.",
         no_data: "No hay datos disponibles para ese período.",
       };
@@ -409,7 +410,7 @@ const calculatorNextStepItems = [
     const pctSign = result.pctAcumulado >= 0 ? "+" : "";
     resultadoValor.textContent = `${fmt(result.montoActualizado)}`;
     resultadoPct.textContent = `Inflación acumulada: ${pctSign}${result.pctAcumulado.toFixed(1)}% (factor ${result.factorAcumulado.toFixed(4)})`;
-    resultadoDetalle.textContent = `${fmt(monto)} de ${result.fromKey.replace("-", "/")} → ${fmt(result.montoActualizado)} al ${result.toKey.replace("-", "/")} · ${result.mesesEncadenados} meses encadenados`;
+    resultadoDetalle.textContent = `${fmt(monto)} de ${result.fromKey.replace("-", "/")} → ${fmt(result.montoActualizado)} al ${result.toKey.replace("-", "/")} · ${result.mesesEncadenados} ${result.mesesEncadenados === 1 ? "mes" : "meses"} de variación`;
     resultado.classList.remove("hidden");
 
     document.dispatchEvent(
