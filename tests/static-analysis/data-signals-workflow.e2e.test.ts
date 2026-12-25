@@ -147,4 +147,11 @@ describe("data-signals workflow — configuration preflight", () => {
     expect(accepted('{"schemaVersion": null, "source": "first-party-events"}')).toBe(false);
     expect(accepted('{"schemaVersion": 2.5, "source": "first-party-events"}')).toBe(false);
   });
+
+  it("rebases onto origin/main before pushing so long runs do not lose data to non-fast-forward", () => {
+    const content = fs.readFileSync(workflowPath, "utf8");
+
+    expect(content).toContain("git pull --rebase origin main");
+    expect(content).toContain("git push origin HEAD:main");
+  });
 });
