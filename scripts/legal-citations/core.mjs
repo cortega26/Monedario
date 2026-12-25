@@ -171,11 +171,12 @@ export async function runLegalCitationAudit({
         });
       }
 
-      if (parsed.idNorma !== entry.canonicalIdNorma) {
+      const expectedIdNorma = entry.historyIdNorma ?? entry.canonicalIdNorma;
+      if (parsed.idNorma !== expectedIdNorma) {
         issues.push({
           type: "history_idnorma_mismatch",
           file: historyUrl,
-          message: `Registry idNorma mismatch for ${entry.slug}. history=${parsed.idNorma ?? "missing"} registry=${entry.canonicalIdNorma}`,
+          message: `Registry idNorma mismatch for ${entry.slug}. history=${parsed.idNorma ?? "missing"} registry=${expectedIdNorma}`,
         });
       }
     }

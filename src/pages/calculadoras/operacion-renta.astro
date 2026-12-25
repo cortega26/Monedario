@@ -131,12 +131,12 @@ const operacionRentaFaqs = [
   {
     question: "¿Cuándo es la Operación Renta 2026?",
     answer:
-      "La Operación Renta se realiza en abril de 2026 y declara las rentas obtenidas durante 2025. El SII pone a disposición el Formulario 22 (F22) prellenado, que revisas, completas y envías.",
+      "La Operación Renta 2026, por las rentas de 2025, ya cerró. Comenzó el 1 de abril y el plazo terminó el 30 de abril para declaraciones con pago y el 8 de mayo de 2026 para las demás. La próxima corresponde a las rentas de 2026 y se declara en abril de 2027; el SII publica las fechas exactas cada año. Si no declaraste, aún puedes regularizar en sii.cl.",
   },
   {
     question: "¿El simulador reemplaza el F22 del SII?",
     answer:
-      "No. Es una herramienta de estimación para anticipar tu resultado y planificar. La declaración oficial es el F22 del SII, que llega prellenado con tus retenciones y boletas; siempre verifica ahí la cifra definitiva.",
+      "No. Es una herramienta de estimación para anticipar tu resultado y planificar. La declaración oficial es el F22. El SII ofrece una propuesta a la mayoría de los contribuyentes con la información que tiene; revísala y complétala si falta algo.",
   },
 ];
 ---
@@ -164,7 +164,7 @@ const operacionRentaFaqs = [
   >
     <CalculatorHero
       title="Simulador Operación Renta 2026"
-      description="Estima si el SII te devolverá dinero o deberás pagar más impuesto este abril. Ingresa tus ingresos del año, las retenciones ya pagadas y las deducciones disponibles."
+      description="Estima si te corresponde una devolución o un pago por tus rentas de 2025. Ingresa tus ingresos del año, las retenciones ya pagadas y las deducciones disponibles."
       descriptionClass="max-w-xl text-secondary"
     />
 
@@ -965,7 +965,7 @@ const operacionRentaFaqs = [
     const bannerSub = document.createElement("p");
     bannerSub.className = "mt-1 text-xs text-muted";
     bannerSub.textContent = isRefund
-      ? "El SII debería devolverte esta diferencia entre mayo y julio."
+      ? "En 2026, las devoluciones se depositaron entre el 29 de abril y el 27 de mayo, según la fecha de declaración."
       : resultado.saldoFinal === 0
         ? "Las retenciones cubren exactamente el impuesto calculado."
         : "Deberás pagar esta diferencia al enviar tu F22.";

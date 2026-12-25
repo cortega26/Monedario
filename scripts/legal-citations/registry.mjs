@@ -12,8 +12,10 @@ export const LEGAL_CITATION_REGISTRY = [
     slug: "ley-19496-proteccion-consumidor",
     numero: "19.496",
     historyPageId: "6746",
-    canonicalIdNorma: "61438",
-    aliases: [],
+    // Texto refundido (DFL 3 de 2021). La historia de la ley aún apunta al original.
+    canonicalIdNorma: "1160403",
+    historyIdNorma: "61438",
+    aliases: ["61438"],
   },
   {
     slug: "ley-19628-proteccion-datos",
@@ -167,7 +169,6 @@ export const KNOWN_IDS_WITHOUT_LAW_PAGES = [
   { idNorma: "172986", label: "DFL 1/2000 — Texto refundido del Código Civil" },
   { idNorma: "1007469", label: "DFL 1/2007 — Texto refundido de la Ley de Tránsito N°18.290" },
   { idNorma: "1042092", label: "Ley 20.609 — Medidas contra la discriminación" },
-  { idNorma: "1160403", label: "DFL 3/2021 (Economía) — Texto refundido de la Ley 19.496" },
   { idNorma: "1171923", label: "Ley 21.419 — Crea la Pensión Garantizada Universal" },
   { idNorma: "1220909", label: "Decreto 473 exento/2025 (Hacienda) — Umbral de restitución de 35 UF, Ley 20.009" },
   {
