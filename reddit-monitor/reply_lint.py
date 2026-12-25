@@ -23,10 +23,12 @@ MAX_PALABRAS_ERROR = 180
 
 # Emojis, pictogramas, dingbats (checks, estrellas), flechas y modificadores.
 _EMOJI = re.compile(
-    "[\U0001F000-\U0001FAFF\U0001F1E6-\U0001F1FF"   # emojis, banderas
-    "☀-➿"                                  # simbolos varios y dingbats
-    "⬀-⯿←-⇿⌀-⏿"        # flechas y simbolos tecnicos
-    "‍️⃣]"                            # unidores y selectores
+    "[\U0001F000-\U0001FAFF"  # emojis, pictogramas y banderas (incluye U+1F1E6-U+1F1FF)
+    "\u2600-\u27BF"           # simbolos varios y dingbats
+    "\u2B00-\u2BFF"           # simbolos y flechas suplementarios
+    "\u2190-\u21FF"           # flechas
+    "\u2300-\u23FF"           # simbolos tecnicos
+    "\u200D\uFE0F\u20E3]"     # unidores y selectores
 )
 _URL = re.compile(r"https?://\S+|\bwww\.\S+|\b[\w-]+\.(?:cl|com|org|net)/\S*", re.IGNORECASE)
 _DIVULGACION = re.compile(r"\b(soy|somos|trabajo|del equipo|parte del equipo)\b[^.\n]{0,40}\bmonedario\b", re.IGNORECASE)

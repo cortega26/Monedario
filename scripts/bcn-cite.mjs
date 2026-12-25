@@ -218,12 +218,18 @@ export function extractLeaves(data) {
   return leaves.map(l => ({ ...l, name: names.get(l.idParte) ?? "(sin nombre)" }));
 }
 
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function findParts(data, { art, idParte, transitorio } = {}) {
   const leaves = extractLeaves(data);
   if (idParte) return leaves.filter(p => p.idParte === String(idParte));
   if (art)
     return leaves.filter(p =>
-      new RegExp(`^art[íi]culo\\s+${art}(\\s|$|\\b)`, "i").test(p.name)
+      new RegExp(`^art[íi]culo\\s+${escapeRegex(art)}(\\s|$|\\b)`, "i").test(
+        p.name
+      )
     );
   if (transitorio) {
     return leaves.filter(
@@ -253,7 +259,7 @@ export function selectBlock(article, locator = {}) {
   if (locator.inciso != null) return article.blocks[locator.inciso - 1] ?? null;
   if (locator.final) return article.blocks[article.blocks.length - 1] ?? null;
   if (locator.numeral != null) {
-    const n = String(locator.numeral);
+    const n = escapeRegex(locator.numeral);
     return (
       article.blocks.find(
         b => b.marker && new RegExp(`^(N°\\s*)?${n}\\s*[).°º]`).test(b.marker)
