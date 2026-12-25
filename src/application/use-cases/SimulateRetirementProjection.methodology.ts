@@ -35,9 +35,9 @@ export const retirementWorkedExample: {
   },
   expected: {
     pensionMonths: 240,
-    projectedBalance: 204_941_740.00804102,
-    estimatedMonthlyPension: 853_923.916700171,
-    estimatedMonthlyPensionRounded: 853_924,
+    projectedBalance: 209_001_594.38,
+    estimatedMonthlyPension: 870_839.98,
+    estimatedMonthlyPensionRounded: 870_840,
   },
   example: {
     scenario:
@@ -46,16 +46,16 @@ export const retirementWorkedExample: {
       {
         label:
           "Cada mes cotiza el 10% del imponible más el aporte del empleador, y el saldo crece con la rentabilidad durante 30 años (360 meses).",
-        result: "Saldo proyectado: $204.941.740",
+        result: "Saldo proyectado: $209.001.594",
       },
       {
         label:
           "Reparte el saldo entre los meses de pensión (de 65 a 85 años = 240 meses).",
-        expression: "$204.941.740 ÷ 240",
-        result: "$853.924/mes",
+        expression: "$209.001.594 ÷ 240",
+        result: "$870.840/mes",
       },
     ],
     conclusion:
-      "La pensión estimada es $853.924 al mes (≈ 57% del sueldo). Es una proyección con supuestos de rentabilidad y densidad de cotización; no incluye PGU ni comisiones, y el resultado real puede variar.",
+      "La pensión estimada es $870.840 al mes (≈ 58% del sueldo). Es una proyección con supuestos de rentabilidad y densidad de cotización; no incluye PGU ni comisiones, y el resultado real puede variar.",
   },
 };

@@ -1,9 +1,8 @@
 import type { EconomicParameters } from "@/domain/economic/EconomicParameters";
 import {
-  getEmployerContributionToIndividualAccountPercentForDate,
-  RETIREMENT_EMPLOYER_CONTRIBUTION_SCHEDULE_SOURCE,
-  RETIREMENT_EMPLOYER_CONTRIBUTION_SCHEDULE_VERSION,
-} from "@/application/use-cases/shared/retirementEmployerContributionSchedule";
+  EMPLOYER_CONTRIBUTION_SOURCE,
+  individualAccountPercentOn,
+} from "@/domain/pensions/employerContributionSchedule";
 import {
   addMonthsToFirstDay,
   startOfMonthFromIso,
@@ -44,12 +43,7 @@ export interface RetirementProjectionOutput {
   salaryCapClp: number;
   pensionMonths: number;
   contributionDensityPercent: number;
-  employerContributionScheduleVersion: string;
-  employerContributionScheduleSource: {
-    label: string;
-    url: string;
-    lastVerified: string;
-  };
+  employerContributionScheduleSource: typeof EMPLOYER_CONTRIBUTION_SOURCE;
   excludedBenefits: string[];
   selectedScenario: RetirementProjectionScenarioOutput;
   scenarios: RetirementProjectionScenarioOutput[];
@@ -167,7 +161,7 @@ function buildScenario(
     const workerContribution =
       options.taxableSalaryUsedClp * WORKER_CONTRIBUTION_PERCENT;
     const employerContributionRatePercent =
-      getEmployerContributionToIndividualAccountPercentForDate(monthIsoDate);
+      individualAccountPercentOn(monthIsoDate);
     const employerContribution =
       options.taxableSalaryUsedClp * (employerContributionRatePercent / 100);
 
@@ -275,11 +269,7 @@ export function simulateRetirementProjection(
     salaryCapClp,
     pensionMonths,
     contributionDensityPercent,
-    employerContributionScheduleVersion:
-      RETIREMENT_EMPLOYER_CONTRIBUTION_SCHEDULE_VERSION,
-    employerContributionScheduleSource: {
-      ...RETIREMENT_EMPLOYER_CONTRIBUTION_SCHEDULE_SOURCE,
-    },
+    employerContributionScheduleSource: EMPLOYER_CONTRIBUTION_SOURCE,
     excludedBenefits: [
       "No se incluye PGU.",
       "No se incluye el componente de seguridad social ni la cotización con rentabilidad protegida que no va directo al saldo AFP individual.",
