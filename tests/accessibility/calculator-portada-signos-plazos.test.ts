@@ -99,6 +99,22 @@ for (const years of ["2.5", "2,5", "0", "51", "abc"]) {
   });
 }
 
+test("interes-compuesto: 2.5 años sin pulsar el botón marca el resultado como anterior", async ({
+  page,
+}) => {
+  await open(page, "/calculadoras/interes-compuesto/");
+  await page.locator("#capital-inicial").fill("1000000");
+  await page.locator("#tasa-anual").fill("5");
+  await page.locator("#calcBtn").click();
+  const notice = page.locator("[data-result-stale]");
+  await expect(page.locator('[data-result-state="result"]')).toBeVisible();
+  await expect(notice).toBeHidden();
+  await page.locator("#periodo-anos").fill("2.5");
+  await expect(notice).toBeVisible();
+  await page.locator("#periodo-anos").fill("3");
+  await expect(notice).toBeHidden();
+});
+
 test("deposito-a-plazo: 1.000 días no es un día", async ({ page }) => {
   await open(page, "/calculadoras/deposito-a-plazo/");
   await page.locator("#monto-dap").fill("5.000.000");

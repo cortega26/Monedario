@@ -40,7 +40,7 @@
       ],
       "affected": "Quienes escribieron decimales con punto en la portada, 1.000 días en depósito a plazo, años con decimales en interés compuesto o un IPC negativo en reajuste de arriendo.",
       "sources": "No aplica: son errores de lectura y presentación, no de normas ni tasas.",
-      "prevention": "Las cuatro páginas usan el lector de montos común, con pruebas en el navegador para cada caso."
+      "prevention": "La portada y el período de interés compuesto usan el lector de números común, y depósito a plazo comparte sus reglas de miles. Los signos salen de una sola función. Cada caso tiene pruebas en el navegador."
     },
     {
       "id": "iva-utm-uf-montos-mal-leidos",
