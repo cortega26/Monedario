@@ -352,6 +352,7 @@ const gratiFaqs = [
 </Layout>
 
 <script>
+  import { rememberResultInputs } from "@/utils/calculatorResultFreshness";
   import {
     fieldValue,
     invalidFieldMessage,
@@ -481,6 +482,7 @@ const gratiFaqs = [
     }
 
     resultado.classList.remove("hidden");
+    rememberResultInputs(resultado);
 
     document.dispatchEvent(
       new CustomEvent("calculator:result", {

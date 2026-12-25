@@ -238,7 +238,7 @@ function checkMinWage(rawInput: number, jornadaFraction = 1) {
 // Main calculate handler
 // ---------------------------------------------------------------------------
 
-function handleCalculate(): void {
+function handleCalculate(moveFocus = true): void {
   hideError();
   setLoading(true);
   lastScenarioInputs = null;
@@ -298,7 +298,7 @@ function handleCalculate(): void {
     lastModoLabel = "Sueldo Bruto Estimado";
     lastBaseBruto = undefined;
     renderAfpComparisonInverso({ salary, formatCLP: fmt });
-    focusResultado();
+    if (moveFocus) focusResultado();
     saveCalculatorResult(
       window.location.pathname,
       "Calculadora de Sueldo Líquido y Bruto"
@@ -378,7 +378,7 @@ function handleCalculate(): void {
     lastBaseBruto = rawInputEscalado;
     renderAfpComparison({ salary, otrosDescuentos, formatCLP: fmt });
     checkMinWage(rawInput, jornadaFraction);
-    focusResultado();
+    if (moveFocus) focusResultado();
     saveCalculatorResult(
       window.location.pathname,
       "Calculadora de Sueldo Líquido y Bruto"
@@ -454,7 +454,7 @@ export function setupFormListeners(): void {
   // ── Calcular ──
   document
     .getElementById("calcBtn")
-    ?.addEventListener("click", handleCalculate);
+    ?.addEventListener("click", () => handleCalculate());
 
   // ── Copy link ──
   document
@@ -572,6 +572,20 @@ export function setupFormListeners(): void {
       }
     }, 600);
   });
+
+  // ── El resto de los datos: actualiza un resultado ya calculado ──
+  // Sin mover el foco, para no sacar a la persona del campo que está usando.
+  const recalculate = (event: Event) => {
+    const { id } = event.target as HTMLElement;
+    if (!lastResultado || id === "sueldo" || id === "sueldo-imponible") return;
+    clearTimeout(autoCalcTimer);
+    autoCalcTimer = setTimeout(() => {
+      if (parseFloat(fieldValue("sueldo")) > 0) handleCalculate(false);
+    }, 600);
+  };
+  const form = document.getElementById("calculator-form-card");
+  form?.addEventListener("input", recalculate);
+  form?.addEventListener("change", recalculate);
 
   // ── URL parameter pre-fill ──
   // Un enlace con monto trae todos sus datos: no se mezcla con los que el sitio

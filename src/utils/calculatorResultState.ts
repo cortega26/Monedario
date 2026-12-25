@@ -1,3 +1,8 @@
+import {
+  forgetResultInputs,
+  rememberResultInputs,
+} from "@/utils/calculatorResultFreshness";
+
 export type CalculatorResultState = "example" | "invalid" | "result";
 
 export interface InvalidStateModel {
@@ -72,6 +77,9 @@ export function markResultState(
   } else {
     container.removeAttribute("data-is-example");
   }
+  if (typeof document === "undefined") return;
+  if (state === "result") rememberResultInputs(container);
+  else forgetResultInputs();
 }
 
 export function renderInvalidResultState(

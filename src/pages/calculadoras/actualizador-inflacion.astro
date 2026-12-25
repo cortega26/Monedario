@@ -324,6 +324,7 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
+  import { rememberResultInputs } from "@/utils/calculatorResultFreshness";
   import {
     fieldValue,
     invalidFieldMessage,
@@ -412,6 +413,7 @@ const calculatorNextStepItems = [
     resultadoPct.textContent = `Inflación acumulada: ${pctSign}${result.pctAcumulado.toFixed(1)}% (factor ${result.factorAcumulado.toFixed(4)})`;
     resultadoDetalle.textContent = `${fmt(monto)} de ${result.fromKey.replace("-", "/")} → ${fmt(result.montoActualizado)} al ${result.toKey.replace("-", "/")} · ${result.mesesEncadenados} ${result.mesesEncadenados === 1 ? "mes" : "meses"} de variación`;
     resultado.classList.remove("hidden");
+    rememberResultInputs(resultado);
 
     document.dispatchEvent(
       new CustomEvent("calculator:result", {

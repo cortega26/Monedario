@@ -146,6 +146,9 @@ const calculatorNextStepItems = [
         ></p>
       </div>
 
+      <!-- Aviso de resultado anterior -->
+      <div id="resultado-aviso"></div>
+
       <!-- TABLA AFP -->
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
@@ -334,6 +337,10 @@ const calculatorNextStepItems = [
 
 <script>
   import {
+    forgetResultInputs,
+    rememberResultInputs,
+  } from "@/utils/calculatorResultFreshness";
+  import {
     fieldValue,
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
@@ -409,6 +416,7 @@ const calculatorNextStepItems = [
           : "";
       summaryText.textContent = `Con un imponible de ${fmt(imponible)}, elegir la AFP más barata frente a la más cara te ahorraría ${fmt(maxExtraMonthly)}/mes — ${fmt(maxExtraAnnual)} al año solo en comisiones.${capNote}`;
       summaryEl.classList.remove("hidden");
+      rememberResultInputs(document.getElementById("resultado-aviso")!);
 
       document.dispatchEvent(
         new CustomEvent("calculator:result", {
@@ -422,8 +430,8 @@ const calculatorNextStepItems = [
         calculator_name: "Comparador Comisiones AFP",
         outcome: "success",
       });
-    } else if (summaryEl) {
-      summaryEl.classList.add("hidden");
+    } else {
+      forgetResultInputs();
     }
   }
 
