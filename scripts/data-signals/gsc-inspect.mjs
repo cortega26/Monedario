@@ -149,6 +149,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /**
  * Runs `worker` over `items` with at most `concurrency` in-flight promises.
  * Returns results in the same order as `items`.
+ *
+ * @template T, R
+ * @param {readonly T[]} items
+ * @param {number} concurrency
+ * @param {(item: T, index: number) => Promise<R>} worker
+ * @returns {Promise<R[]>}
  */
 export async function runWithConcurrency(items, concurrency, worker) {
   if (items.length === 0) return [];

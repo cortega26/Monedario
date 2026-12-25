@@ -239,7 +239,7 @@ describe("runWithConcurrency", () => {
     let active = 0;
     let peak = 0;
 
-    const results = await runWithConcurrency(items, 3, async (n) => {
+    const results = await runWithConcurrency(items, 3, async (n: number) => {
       active++;
       peak = Math.max(peak, active);
       await new Promise((r) => setTimeout(r, (11 - n) * 2));
