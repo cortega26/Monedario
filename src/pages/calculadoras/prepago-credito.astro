@@ -37,13 +37,12 @@ const exampleResult = simulateCreditPrepayment({
 const prepagoFaqs = [
   {
     question: "¿Conviene prepagar un crédito de consumo en Chile?",
-    answer:
-      "En general sí: los créditos de consumo suelen tener tasas cercanas a 1,5%–3,5% mensual (sobre 20%–50% anual), mucho más altas que la rentabilidad de un depósito a plazo o fondo conservador. Al prepagar ahorras intereses equivalentes a esa tasa, netos de impuestos.",
+    answer: `Conviene cuando la tasa del crédito es mayor que lo que ganarías al invertir ese dinero, ya descontada la comisión de prepago. Es lo habitual en los créditos de consumo caros: desde el ${TMC_TEXT.effectiveFrom}, la tasa máxima legal en pesos es ${TMC_TEXT.small} hasta 50 UF y ${TMC_TEXT.medium} sobre 50 y hasta 200 UF. Antes de abonar, conserva un fondo para emergencias.`,
   },
   {
     question: "¿Es mejor reducir plazo o bajar la cuota al prepagar?",
     answer:
-      "Reducir el plazo siempre ahorra más intereses totales porque pagas la deuda en menos meses. Bajar la cuota ahorra menos intereses, pero libera liquidez mensual inmediata si necesitas holgura en tu presupuesto.",
+      "Con el mismo abono, reducir el plazo ahorra más intereses totales porque pagas la deuda en menos meses. Bajar la cuota ahorra menos intereses, pero libera liquidez mensual inmediata si necesitas holgura en tu presupuesto.",
   },
   {
     question: "¿Cuándo conviene más invertir que prepagar un crédito?",
@@ -53,7 +52,7 @@ const prepagoFaqs = [
   {
     question: "¿Qué pasa con la comisión de prepago en Chile?",
     answer:
-      "La Ley 18.010 (art. 10) regula el derecho al prepago y los límites de comisión según tipo y monto de operación. Antes de abonar, revisa en tu contrato si aplica comisión de prepago e ingrésala en el campo correspondiente para calcular tu ahorro neto real.",
+      "Pueden cobrarte hasta un mes de intereses sobre el capital que prepagas, o un mes y medio si el crédito es reajustable, por ejemplo en UF (Ley 18.010, art. 10). Si eres consumidor, ese máximo rige sin importar el monto del crédito. Revisa tu contrato e ingresa la comisión en el campo correspondiente para calcular tu ahorro neto.",
   },
 ];
 const prepagoPresets = [

@@ -1,6 +1,54 @@
 {
   "corrections": [
     {
+      "id": "ley-consumidor-y-faq-calculadoras",
+      "date": "2026-12-25",
+      "title": "Garantía legal y preguntas frecuentes de cuatro calculadoras",
+      "pages": [
+        {
+          "href": "/leyes/ley-19496-proteccion-consumidor/",
+          "label": "Ley del Consumidor"
+        },
+        {
+          "href": "/glosario/lpc/",
+          "label": "Glosario: LPC"
+        },
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Operación Renta"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Prepago de crédito"
+        },
+        {
+          "href": "/calculadoras/reajuste-arriendo/",
+          "label": "Reajuste de arriendo"
+        },
+        {
+          "href": "/calculadoras/comisiones-afp/",
+          "label": "Comisiones AFP"
+        }
+      ],
+      "wrong": [
+        "La ficha de la Ley del Consumidor decía que la garantía legal dura 3 meses, indicaba un plazo de 15 días hábiles para la respuesta de la empresa y enlazaba a un texto anterior al vigente.",
+        "El glosario decía que los bienes usados tienen 3 meses de garantía y que reclamar primero ante la empresa es obligatorio.",
+        "La calculadora de Operación Renta decía que las devoluciones llegan entre mayo y julio, y hablaba de la campaña de 2026 como si siguiera abierta.",
+        "La de prepago mencionaba tasas habituales de 1,5 % a 3,5 % mensual sin fuente.",
+        "La de arriendo decía que la UF cambia todos los meses y siempre sube. La de AFP, que lo único distinto entre administradoras es la comisión."
+      ],
+      "fixed": [
+        "La garantía legal es de 6 meses desde la recepción del producto, y eliges tú entre reparación, cambio o devolución. Se quitó el plazo de 15 días hábiles, que no pudimos respaldar.",
+        "La garantía legal no rige si te informaron antes de comprar que el producto era usado. Reclamar primero ante la empresa es una recomendación.",
+        "En 2026, las devoluciones se depositaron entre el 29 de abril y el 27 de mayo. La página indica que la campaña cerró.",
+        "Muestra la tasa máxima legal vigente y la comisión máxima de prepago.",
+        "La UF cambia cada día y puede bajar. Entre AFP también varían la rentabilidad y el servicio."
+      ],
+      "affected": "Quienes no reclamaron por un producto con más de 3 meses, o esperaban su devolución de impuestos entre mayo y julio.",
+      "sources": "BCN, Ley 19.496, texto refundido, artículos 3 bis, 14, 16, 18, 20, 21, 26, 50 A, 50 C y 51 (https://www.bcn.cl/leychile/navegar?idNorma=1160403); SII, inicio de la Operación Renta 2026 (https://www.sii.cl/noticias/2026/310326noti01pcr.htm); BCN, Ley 18.010, artículo 10 (https://www.bcn.cl/leychile/navegar?idNorma=29438); CMF, Certificado 12/2026, Diario Oficial del 15-12-2026 (https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/15/44624/01/2918444.pdf).",
+      "prevention": "El control de citas legales rechaza los enlaces al texto antiguo de la Ley 19.496, y la tasa máxima se toma del mismo dato que usan las calculadoras."
+    },
+    {
       "id": "guias-credito-tarjeta-portabilidad",
       "date": "2026-12-25",
       "title": "Prepago, CAE, pago mínimo y portabilidad en guías de crédito",

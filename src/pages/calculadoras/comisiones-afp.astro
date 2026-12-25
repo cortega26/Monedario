@@ -47,7 +47,7 @@ const fmtPct = (n: number) => `${n.toFixed(2).replace(".", ",")}%`;
 const comisionFaqs = [
   {
     question: "¿Cuál es la AFP con la comisión más baja en 2026?",
-    answer: `En 2026, ${cheapest.name} tiene la comisión más baja: ${fmtPct(cheapest.commission)} del sueldo imponible. La más alta es ${mostExpensive.name} con ${fmtPct(mostExpensive.commission)}. El 10% de cotización obligatoria es igual en todas las AFP; lo único que cambia entre administradoras es la comisión.`,
+    answer: `En 2026, ${cheapest.name} tiene la comisión más baja: ${fmtPct(cheapest.commission)} del sueldo imponible. La más alta es ${mostExpensive.name} con ${fmtPct(mostExpensive.commission)}. El 10% de cotización obligatoria es igual en todas las AFP, así que la diferencia en tu descuento es la comisión. La rentabilidad de los fondos y el servicio también varían entre administradoras.`,
   },
   {
     question: "¿Cuánto descuenta la AFP de mi sueldo en total?",
@@ -63,7 +63,7 @@ const comisionFaqs = [
   },
   {
     question: "¿Conviene cambiarse a la AFP más barata?",
-    answer: `Cambiarte a una AFP con menor comisión reduce el descuento mensual sin afectar el 10% que acumulas en tu fondo (es el mismo en todas). En sueldos altos o plazos largos, la diferencia de comisión acumula un costo real significativo. Revisa el proceso y los plazos en la guía de cómo cambiarse de AFP.`,
+    answer: `Cambiarte a una AFP con menor comisión reduce el descuento mensual sin afectar el 10% que acumulas en tu fondo (es el mismo en todas). En sueldos altos o plazos largos, la diferencia de comisión acumula un costo relevante. Compara también la rentabilidad, que influye en tu pensión. Revisa el proceso y los plazos en la guía de cómo cambiarse de AFP.`,
   },
 ];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(

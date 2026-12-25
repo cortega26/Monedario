@@ -8,7 +8,7 @@ relatedTerms: ["sernac", "cmf", "dicom"]
 
 ## ¿Qué cubre la LPC?
 
-- **Garantía legal:** 6 meses para bienes nuevos, 3 meses para bienes usados. El vendedor debe reparar, cambiar el producto o devolver el dinero.
+- **Garantía legal:** 6 meses desde que recibes el producto. Tú eliges entre la reparación, el cambio o la devolución del dinero. No rige si te informaron antes de comprar que era usado o tenía una falla.
 - **Información y publicidad:** Lo que se anuncia obliga. Si el precio publicado es uno y en caja te cobran otro, aplica el precio anunciado.
 - **Cobros no autorizados:** Ninguna empresa puede cobrarte un servicio que no contrataste explícitamente.
 - **Créditos y contratos:** En conjunto con el SERNAC Financiero, la ley exige que los contratos financieros informen la Carga Anual Equivalente (CAE) y prohíbe cláusulas abusivas.
@@ -24,8 +24,8 @@ relatedTerms: ["sernac", "cmf", "dicom"]
 
 ## ¿Dónde se presenta el reclamo?
 
-1. Directamente con la empresa (primer paso obligatorio).
-2. [SERNAC](https://www.sernac.cl) — mediación gratuita.
-3. Juzgado de Policía Local — instancia judicial para montos pequeños.
+1. Directamente con la empresa (recomendado como primer paso).
+2. [SERNAC](https://www.sernac.cl) — gestiona el reclamo gratis.
+3. Juzgado de Policía Local — instancia judicial; no necesitas abogado.
 
 **Conoce la ley completa:** [Ley del Consumidor (19.496): cómo te protege](/leyes/ley-19496-proteccion-consumidor/) →
