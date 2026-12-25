@@ -27,6 +27,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { fetchAccessToken } from "./gsc-auth.mjs";
 import {
   buildSchemaHeader,
@@ -44,8 +45,10 @@ const OUTPUT_BASE = "output/operations/data-signals/gsc";
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 const INSPECT_URL =
   "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect";
-const DEFAULT_MAX = 250; // safety cap; the sitemap is ~184 URLs today
-const PACE_MS = 400; // delay between inspection calls (QPS is low)
+const DEFAULT_MAX = 250; // safety cap; the sitemap is ~186 URLs today
+const DEFAULT_CONCURRENCY = 5; // ~45 req/min at ~6.5s API latency (<8% of 600/min quota)
+const MAX_CONCURRENCY = 20;
+const PACE_MS = 200; // per-worker delay between calls
 const MAX_RETRIES = 4; // per-URL retries on 429/5xx with exponential backoff
 
 // ---------------------------------------------------------------------------
@@ -61,8 +64,9 @@ Options:
   --week=YYYY-Www   ISO week label for the snapshot (default: previous complete week)
   --site=<url>      GSC property (default: ${DEFAULT_SITE})
   --origin=<url>    Site origin for the sitemap (default: ${DEFAULT_ORIGIN})
-  --max=<n>         Max URLs to inspect (default: ${DEFAULT_MAX})
-  --dry-run         Print JSON to stdout instead of writing files
+  --max=<n>           Max URLs to inspect (default: ${DEFAULT_MAX})
+  --concurrency=<n>   Parallel workers, 1-${MAX_CONCURRENCY} (default: ${DEFAULT_CONCURRENCY})
+  --dry-run           Print JSON to stdout instead of writing files
   --help, -h        Show this message
 
 Required env:
@@ -81,6 +85,7 @@ function parseArgs(argv) {
     site: null,
     origin: null,
     max: DEFAULT_MAX,
+    concurrency: DEFAULT_CONCURRENCY,
     help: false,
   };
 
@@ -121,6 +126,17 @@ function parseArgs(argv) {
       opts.max = val;
       continue;
     }
+    if (arg.startsWith("--concurrency=")) {
+      const val = Number(arg.slice("--concurrency=".length));
+      if (!Number.isInteger(val) || val <= 0 || val > MAX_CONCURRENCY) {
+        console.error(
+          `[gsc-inspect] Invalid --concurrency: "${arg.slice("--concurrency=".length)}". Expected an integer between 1 and ${MAX_CONCURRENCY}.`
+        );
+        process.exit(1);
+      }
+      opts.concurrency = val;
+      continue;
+    }
     console.error(`[gsc-inspect] Unknown argument: ${arg}`);
     process.exit(1);
   }
@@ -129,6 +145,27 @@ function parseArgs(argv) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Runs `worker` over `items` with at most `concurrency` in-flight promises.
+ * Returns results in the same order as `items`.
+ */
+export async function runWithConcurrency(items, concurrency, worker) {
+  if (items.length === 0) return [];
+  const limit = Math.max(1, Math.min(concurrency, items.length));
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function runWorker() {
+    while (nextIndex < items.length) {
+      const current = nextIndex++;
+      results[current] = await worker(items[current], current);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => runWorker()));
+  return results;
+}
 
 // ---------------------------------------------------------------------------
 // Sitemap → URL list
@@ -229,20 +266,25 @@ async function main() {
   console.error(`[gsc-inspect] week=${week}  site=${site}  origin=${origin}`);
 
   const urls = await collectSitemapUrls(origin, args.max);
-  console.error(`[gsc-inspect] inspecting ${urls.length} URLs (paced ${PACE_MS}ms)`);
+  console.error(
+    `[gsc-inspect] inspecting ${urls.length} URLs (concurrency=${args.concurrency}, paced ${PACE_MS}ms)`
+  );
 
   const token = await fetchAccessToken(creds, SCOPE);
 
-  const rows = [];
   let errors = 0;
   let done = 0;
-  for (const url of urls) {
+  const rows = await runWithConcurrency(urls, args.concurrency, async (url) => {
     const result = await inspectUrl(url, site, token);
     if (result.__error) errors++;
-    rows.push(normalizeUrlInspectionRow(url, result.__error ? {} : result));
-    if (++done % 25 === 0) console.error(`[gsc-inspect]   ...${done}/${urls.length}`);
+    const row = normalizeUrlInspectionRow(url, result.__error ? {} : result);
+    const finished = ++done;
+    if (finished % 25 === 0 || finished === urls.length) {
+      console.error(`[gsc-inspect]   ...${finished}/${urls.length}`);
+    }
     await sleep(PACE_MS);
-  }
+    return row;
+  });
 
   rows.sort((a, b) => a.url.localeCompare(b.url));
   const summary = summarizeIndexation(rows);
@@ -275,7 +317,9 @@ async function main() {
   console.error("[gsc-inspect] done");
 }
 
-main().catch((err) => {
-  console.error(`[gsc-inspect] fatal: ${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`[gsc-inspect] fatal: ${err.message}`);
+    process.exit(1);
+  });
+}
