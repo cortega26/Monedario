@@ -1,6 +1,34 @@
 {
   "corrections": [
     {
+      "id": "sernac-facultades-y-ley-20555",
+      "date": "2026-12-25",
+      "title": "Facultades del SERNAC, plataforma No Molestar y artículos de la Ley 20.555",
+      "pages": [
+        {
+          "href": "/glosario/sernac/",
+          "label": "Glosario: SERNAC"
+        },
+        {
+          "href": "/leyes/ley-20555-sernac-financiero/",
+          "label": "Ley 20.555: SERNAC Financiero"
+        }
+      ],
+      "wrong": [
+        "El glosario decía que el SERNAC recibe querellas, supervigila entidades financieras y castiga daños en contratos financieros.",
+        "Llamaba «No Me Llame» a la plataforma «No Molestar» y afirmaba que bloquea cobranzas indebidas de terceros.",
+        "La ficha de la Ley 20.555 afirmaba que el SERNAC puede multar por incumplimiento y atribuía al art. 17 G los seguros asociados y al art. 50 E un procedimiento especial para reclamos financieros."
+      ],
+      "fixed": [
+        "El SERNAC recibe reclamos, fiscaliza el cumplimiento de la Ley 19.496 y denuncia o demanda ante los tribunales; las multas e indemnizaciones las resuelven los Juzgados de Policía Local o los Tribunales Civiles, y la supervigilancia prudencial corresponde a la CMF y la SUSESO.",
+        "Se corrigió el nombre a «No Molestar» (art. 28 B) y se aclaró que solo bloquea comunicaciones promocionales o publicitarias, no cobranzas de deudas.",
+        "En la ficha de la Ley 20.555 se corrigió la facultad sancionatoria y la tabla de artículos (17 B, 17 D, 17 G sobre CAE, 17 H sobre ventas atadas y 55/56 A sobre Sello SERNAC y mediadores financieros)."
+      ],
+      "affected": "Personas que creyeron poder multar a una empresa vía SERNAC o bloquear cobranzas de deudas con «No Molestar».",
+      "sources": "BCN, Ley 19.496 texto refundido (DFL 3/2021), artículos 17 B, 17 D, 17 G, 17 H, 28 B, 37, 50 A, 50 C, 50 E, 51, 54 H, 55, 56 A y 58 (https://www.bcn.cl/leychile/navegar?idNorma=1160403); BCN, Ley 20.555 (https://www.bcn.cl/leychile/navegar?idNorma=1032865).",
+      "prevention": "Contrastar las atribuciones administrativas y citas de artículos de cada ficha y glosario directamente contra el texto refundido vigente en BCN."
+    },
+    {
       "id": "ley-consumidor-y-faq-calculadoras",
       "date": "2026-12-25",
       "title": "Garantía legal y preguntas frecuentes de cuatro calculadoras",

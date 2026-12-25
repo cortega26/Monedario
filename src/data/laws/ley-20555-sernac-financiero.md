@@ -6,8 +6,8 @@ area: proteccion-al-consumidor
 effective: 2012-03-14
 lastAmended: 2018-04-01
 bcnUrl: https://www.bcn.cl/leychile/navegar?idNorma=1032865
-description: "Amplía las atribuciones de SERNAC al sector financiero. Obliga a bancos, AFP, aseguradoras y casas comerciales a entregar información estandarizada del costo real de productos financieros (CCAF, CAE, seguros)."
-lastVerified: 2026-03-03
+description: "Amplía las atribuciones del SERNAC al sector financiero. Obliga a bancos, aseguradoras, cajas de compensación y casas comerciales a entregar información estandarizada del costo real de productos financieros (Hoja Resumen, CAE y seguros asociados)."
+lastVerified: 2026-12-25
 updateTrigger: "Modificación de los formatos de información estándar exigidos por CMF o SERNAC a las instituciones financieras."
 relatedArticles:
   - cae-costo-real-credito-chile
@@ -15,23 +15,23 @@ relatedArticles:
 draft: false
 ---
 
-La **Ley 20.555 (SERNAC Financiero)** le dio al SERNAC la facultad de fiscalizar productos financieros: créditos, seguros y servicios de AFP. Si un banco te cobró algo que no corresponde o el seguro que contrataste no fue explicado claramente, el SERNAC puede actuar.
+La **Ley 20.555 (SERNAC Financiero)** amplió las atribuciones del SERNAC para fiscalizar el cumplimiento de la Ley del Consumidor en productos financieros: créditos, tarjetas, seguros asociados y otros servicios financieros. Si un banco o casa comercial te cobra algo no informado o incumple las reglas de transparencia, puedes reclamar ante el SERNAC o denunciar ante el Juzgado de Policía Local.
 
 ## ¿Qué regula?
 
-La Ley 20.555 (conocida como SERNAC Financiero) dio a SERNAC competencias específicas en el mercado financiero. Antes, los abusos de bancos, AFP o aseguradoras quedaban en zona gris. Esta ley los incorporó explícitamente al ámbito de protección al consumidor y obligó a las instituciones a presentar sus productos con información estandarizada y comparable.
+La Ley 20.555 (conocida como SERNAC Financiero) incorporó reglas específicas de protección al consumidor en el mercado financiero dentro de la Ley 19.496 y obligó a las instituciones a presentar sus productos con información estandarizada y comparable.
 
 ## Puntos clave para personas
 
 ### La "Hoja de Resumen" estandarizada
 
-Toda institución financiera que ofrezca un crédito de consumo, hipotecario o tarjeta de crédito debe entregar una **Hoja de Resumen** con la CAE (Carga Anual Equivalente), el costo total del crédito en pesos, la tasa de interés mensual y el desglose de todos los seguros asociados. Esto permite comparar productos entre distintas instituciones de forma directa.
+Toda institución financiera que ofrezca un crédito de consumo, hipotecario o tarjeta de crédito debe incluir al inicio del contrato de adhesión una **Hoja Resumen** estandarizada con la CAE (Carga Anual Equivalente), el costo total del crédito en pesos, la tasa de interés y el desglose de cargos, comisiones y seguros asociados. Esto permite comparar productos entre distintas instituciones de forma directa.
 
 ### ¿Para qué sirve en la práctica?
 
-- Puedes exigirle al banco que te entregue la Hoja de Resumen antes de firmar.
-- Si la información real difiere de lo ofertado, tienes derecho a reclamar por publicidad engañosa.
-- SERNAC puede fiscalizar a bancos, AFP y aseguradoras y multar por incumplimiento.
+- Puedes exigirle al banco o casa comercial la Hoja Resumen antes de firmar.
+- Si la información real difiere de lo ofertado, tienes derecho a reclamar por publicidad engañosa o incumplimiento contractual.
+- El SERNAC puede fiscalizar el cumplimiento de estas reglas, requerir antecedentes y denunciar o demandar ante los tribunales, que son los encargados de aplicar multas e indemnizaciones.
 
 ### ¿Qué casos puede tomar SERNAC Financiero?
 
@@ -42,12 +42,13 @@ Toda institución financiera que ofrezca un crédito de consumo, hipotecario o t
 
 ### Artículos de referencia clave
 
-| Artículo       | Contenido                                                |
-| -------------- | -------------------------------------------------------- |
-| Art. 1° modif. | Incorporación del mercado financiero al ámbito de la LPC |
-| Art. 17°B      | Hoja de Resumen obligatoria para créditos                |
-| Art. 17°G      | Régimen de seguros asociados y su desglose               |
-| Art. 50°E      | Procedimiento especial para reclamos financieros         |
+| Artículo        | Contenido                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Art. 17 B       | Contenido mínimo del contrato financiero, Hoja Resumen y desglose de cargos y comisiones |
+| Art. 17 D       | Pago anticipado y derecho a poner término anticipado al contrato financiero              |
+| Art. 17 G       | Obligación de informar la CAE en publicidad y cotizaciones de créditos                   |
+| Art. 17 H       | Prohibición de ventas atadas y reglas para productos o seguros conexos                   |
+| Arts. 55 y 56 A | Sello SERNAC, atención al cliente y mediadores o árbitros financieros                    |
 
 ## Texto oficial
 
@@ -57,4 +58,4 @@ Reclamos financieros: [SERNAC — Consumidor financiero](https://www.sernac.cl/p
 
 ---
 
-_Última verificación: marzo 2026. Esta ficha es educativa, no asesoría legal._
+_Última verificación: diciembre 2026. Esta ficha es educativa, no asesoría legal._
