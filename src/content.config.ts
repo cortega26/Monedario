@@ -165,6 +165,8 @@ const blog = defineCollection({
             // en que se calculó la política, no una revisión.
             reviewedAt: z.string().optional(),
             reviewedBy: z.string().optional(),
+            reviewerCredentials: z.string().trim().min(1).optional(),
+            reviewerUrl: z.string().url().optional(),
             _manual: z.boolean().optional(),
           })
           .optional(),

@@ -1,7 +1,8 @@
 // Client-side hydrator for Next Best Step contextual CTAs.
 // Authoritative spec: docs/adr/ADR-20260416-next-best-step-framework.md
 
-import { getProfile } from "@/utils/userProfile";
+import { getProfile, type UserProfileV1 } from "@/utils/userProfile";
+import { fieldValue } from "@/utils/calculatorFieldValue";
 import {
   evaluate,
   type PageContext,
@@ -26,6 +27,63 @@ const YMYL_SOURCES: Readonly<Record<string, { label: string; url: string }>> = {
   },
 };
 
+function ensureTrailingSlash(href: string): string {
+  if (!href || href.startsWith("http") || href.includes("?")) return href;
+  return href.endsWith("/") ? href : `${href}/`;
+}
+
+/**
+ * Combina el perfil persistido con los valores actuales del formulario solo en
+ * memoria (sin escribir en localStorage) para reaccionar al cálculo en vivo
+ * sin violar los invariantes de privacidad (Plan 121).
+ */
+function readLiveProfileOverlay(base: UserProfileV1): UserProfileV1 {
+  const merged: UserProfileV1 = { ...base };
+  const root = document.querySelector<HTMLElement>(
+    "[data-analytics-page-type='calculator']"
+  );
+  if (!root) return merged;
+
+  const parseFieldNum = (id: string): number | undefined => {
+    const el = root.querySelector<HTMLInputElement>(`#${CSS.escape(id)}`);
+    if (!el || !el.value.trim()) return undefined;
+    const raw = fieldValue(el);
+    if (!raw) return undefined;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : undefined;
+  };
+
+  const imponibleFromDom =
+    parseFieldNum("sueldo-imponible") ??
+    parseFieldNum("imponible") ??
+    parseFieldNum("sueldo") ??
+    parseFieldNum("monthly-salary");
+  if (imponibleFromDom !== undefined) {
+    merged.sueldoImponible = imponibleFromDom;
+  }
+
+  const apvAnual = parseFieldNum("apv-regimen-b");
+  if (apvAnual !== undefined) {
+    merged.apvRegimenBAnual = apvAnual;
+  }
+
+  const contrato = root.querySelector<HTMLInputElement>(
+    "input[type='radio'][data-profile-bind='contratoTipo']:checked"
+  )?.value;
+  if (contrato) {
+    merged.contratoTipo = contrato as UserProfileV1["contratoTipo"];
+  }
+
+  const afp = root.querySelector<HTMLSelectElement>(
+    "select[data-profile-bind='afpId']"
+  )?.value;
+  if (afp) {
+    merged.afpId = afp;
+  }
+
+  return merged;
+}
+
 function buildCard(
   suggestion: Suggestion,
   position: number,
@@ -49,7 +107,7 @@ function buildCard(
   headline.textContent = suggestion.headline;
 
   const link = document.createElement("a");
-  link.href = suggestion.href;
+  link.href = ensureTrailingSlash(suggestion.href);
   link.className =
     "mt-3 inline-flex items-center rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-background transition-opacity hover:opacity-90";
   link.textContent = suggestion.ctaLabel;
@@ -68,7 +126,7 @@ function buildCard(
   if (suggestion.ymylTag) {
     const source = YMYL_SOURCES[suggestion.ymylTag];
     const disclaimer = document.createElement("p");
-    disclaimer.className = "mt-1 text-xs text-gray-500";
+    disclaimer.className = "mt-1 text-xs text-secondary";
 
     const disclaimerText = document.createTextNode(
       "Sugerencia orientativa — valida con fuente oficial: "
@@ -93,33 +151,54 @@ function buildCard(
   return aside;
 }
 
+const shownSuggestionIds = new Set<string>();
+
+function renderSection(section: HTMLElement, useLiveOverlay: boolean): void {
+  const slug = section.dataset.calculatorSlug ?? "";
+  const ctx: PageContext = {
+    calculatorSlug: slug,
+    currentHref: window.location.pathname,
+  };
+
+  const baseProfile = getProfile();
+  const profile = useLiveOverlay
+    ? readLiveProfileOverlay(baseProfile)
+    : baseProfile;
+  const suggestions = evaluate(profile, ctx, RULES);
+
+  section.replaceChildren();
+  if (suggestions.length === 0) return;
+
+  suggestions.forEach((suggestion, index) => {
+    const position = index + 1;
+    section.appendChild(buildCard(suggestion, position, slug));
+    const trackingKey = `${slug}:${suggestion.id}`;
+    if (!shownSuggestionIds.has(trackingKey)) {
+      shownSuggestionIds.add(trackingKey);
+      trackAnalyticsEvent("next_step_shown", {
+        next_step_id: suggestion.id,
+        calculator_id: slug,
+        position,
+      });
+    }
+  });
+}
+
 function init(): void {
   document
     .querySelectorAll<HTMLElement>("[data-next-best-step]")
     .forEach(section => {
       if (section.dataset.nbsHydrated === "true") return;
       section.dataset.nbsHydrated = "true";
+      renderSection(section, false);
+    });
+}
 
-      const slug = section.dataset.calculatorSlug ?? "";
-      const ctx: PageContext = {
-        calculatorSlug: slug,
-        currentHref: window.location.pathname,
-      };
-
-      const profile = getProfile();
-      const suggestions = evaluate(profile, ctx, RULES);
-
-      if (suggestions.length === 0) return;
-
-      suggestions.forEach((suggestion, index) => {
-        const position = index + 1;
-        section.appendChild(buildCard(suggestion, position, slug));
-        trackAnalyticsEvent("next_step_shown", {
-          next_step_id: suggestion.id,
-          calculator_id: slug,
-          position,
-        });
-      });
+function refreshAfterCalculation(): void {
+  document
+    .querySelectorAll<HTMLElement>("[data-next-best-step]")
+    .forEach(section => {
+      renderSection(section, true);
     });
 }
 
@@ -132,7 +211,10 @@ function schedule(): void {
 }
 
 schedule();
+document.addEventListener("calculator:result", refreshAfterCalculation);
+document.addEventListener("monedario:result-ready", refreshAfterCalculation);
 document.addEventListener("astro:page-load", () => {
+  shownSuggestionIds.clear();
   document
     .querySelectorAll<HTMLElement>("[data-next-best-step]")
     .forEach(section => {

@@ -98,13 +98,17 @@ const indicadoresEndpoint = getPath("/api/indicadores-hoy.json");
       <span class="indicador-label" data-field="label">
         UTM · {fmtMesCorto(utmFecha)}
       </span>
-      <span
-        class="indicador-value"
+      <a
+        href={getPath("/calculadoras/conversor-utm/")}
+        class="indicador-value indicador-value--link"
         title={`Fuente: ${utmSourceLabel(indicadores.utmProvider)} — UTM al ${fmtFecha(utmFecha)}`}
         data-field="value"
+        data-analytics-cta="home-indicador"
+        data-analytics-label="UTM"
+        data-analytics-location="home_indicadores_hoy"
       >
         ${utmValue}
-      </span>
+      </a>
       {utmDelta ? (
         <span
           class={`indicador-delta ${utmDelta.up ? "indicador-delta--up" : "indicador-delta--down"}`}
@@ -124,13 +128,17 @@ const indicadoresEndpoint = getPath("/api/indicadores-hoy.json");
         <span class="indicador-label" data-field="label">
           DÓLAR OBS. · {fmtDiaMesCorto(dolarFecha)}
         </span>
-        <span
-          class="indicador-value"
+        <a
+          href={getPath("/guias/uf-costo-de-vida/indicadores-economicos/")}
+          class="indicador-value indicador-value--link"
           title={`Fuente: Banco Central de Chile — Dólar al ${fmtFecha(dolarFecha)}`}
           data-field="value"
+          data-analytics-cta="home-indicador"
+          data-analytics-label="Dolar"
+          data-analytics-location="home_indicadores_hoy"
         >
           ${dolarValue}
-        </span>
+        </a>
         {dolarDelta ? (
           <span
             class={`indicador-delta ${dolarDelta.up ? "indicador-delta--up" : "indicador-delta--down"}`}

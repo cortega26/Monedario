@@ -2,38 +2,77 @@
 // No Astro props — entirely client-side driven
 ---
 
-<div id="share-calculator-result" class="mt-6 hidden">
-  <p class="mb-3 text-sm font-medium text-secondary">Compartir resultado:</p>
-  <a
-    id="share-whatsapp"
-    href="#"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="mr-2 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10"
-    data-analytics-cta="share-result"
-    data-analytics-label="whatsapp"
-  >
-    📲 WhatsApp
-  </a>
-  <button
-    id="share-copy"
-    class="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10"
-    data-analytics-cta="share-result"
-    data-analytics-label="copy-link"
-  >
-    🔗 Copiar enlace
-  </button>
-  <span
+<div
+  id="share-calculator-result"
+  class="mt-6 hidden rounded-xl border border-border bg-surface-muted/25 p-4"
+  data-print-exclude
+>
+  <p class="mb-3 text-sm font-medium text-secondary">
+    Guardar o compartir este cálculo:
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <a
+      id="share-whatsapp"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent/60 hover:bg-accent/10"
+      data-analytics-cta="share-result"
+      data-analytics-label="whatsapp"
+    >
+      WhatsApp
+    </a>
+    <button
+      id="share-copy"
+      type="button"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent/60 hover:bg-accent/10"
+      data-analytics-cta="share-result"
+      data-analytics-label="copy-link"
+    >
+      Copiar enlace con mis datos
+    </button>
+    <button
+      id="share-copy-summary"
+      type="button"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent/60 hover:bg-accent/10"
+      data-analytics-cta="share-result"
+      data-analytics-label="copy-summary"
+    >
+      Copiar resumen
+    </button>
+    <button
+      id="share-print"
+      type="button"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent/60 hover:bg-accent/10"
+      data-analytics-cta="share-result"
+      data-analytics-label="print"
+    >
+      Imprimir / PDF
+    </button>
+  </div>
+  <p
     id="share-copy-feedback"
-    class="ml-2 hidden text-xs text-accent"
+    class="mt-2 hidden text-xs font-medium text-accent"
+    role="status"
     aria-live="polite"
   >
     ¡Copiado!
-  </span>
+  </p>
+  <p class="mt-2 text-[11px] text-muted">
+    El enlace guarda tus datos solo en el fragmento <code>#</code> del
+    navegador; nunca se envían al servidor.
+  </p>
 </div>
 
 <script>
   import { trackAnalyticsEvent } from "@/utils/analytics";
+  import {
+    applyShareableFormSnapshot,
+    buildFormattedShareSummary,
+    buildShareableUrl,
+    decodeHashToFormSnapshot,
+    readShareableFormSnapshot,
+  } from "@/utils/calculatorUrlState";
 
   declare global {
     interface Window {
@@ -41,44 +80,100 @@
     }
   }
 
-  const copyBtn = document.getElementById("share-copy");
+  let currentSummaryText = "";
+  let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
+
   const calculatorId =
     document.querySelector<HTMLElement>("[data-analytics-calculator]")?.dataset
       .analyticsCalculator ?? "unknown";
-  if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
+
+  function getShareableUrl(): string {
+    const formCard = document.getElementById("calculator-form-card");
+    const snapshot = readShareableFormSnapshot(formCard);
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    return buildShareableUrl(baseUrl, snapshot);
+  }
+
+  function showFeedback(message: string): void {
+    const feedback = document.getElementById("share-copy-feedback");
+    if (!feedback) return;
+    feedback.textContent = message;
+    feedback.classList.remove("hidden");
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      feedback.classList.add("hidden");
+    }, 2500);
+  }
+
+  function refreshWhatsAppLink(): void {
+    const waLink = document.getElementById(
+      "share-whatsapp"
+    ) as HTMLAnchorElement | null;
+    if (!waLink) return;
+    const shareUrl = getShareableUrl();
+    const message = buildFormattedShareSummary(currentSummaryText, shareUrl);
+    waLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  }
+
+  document.getElementById("share-copy")?.addEventListener("click", () => {
+    trackAnalyticsEvent("share_attempt", {
+      calculator_id: calculatorId,
+      page_type: "calculator",
+      share_method: "copy",
+    });
+    const shareUrl = getShareableUrl();
+    navigator.clipboard
+      .writeText(shareUrl)
+      .then(() => {
+        trackAnalyticsEvent("share_success", {
+          calculator_id: calculatorId,
+          page_type: "calculator",
+          share_method: "copy",
+        });
+        showFeedback("¡Enlace con tus datos copiado!");
+      })
+      .catch(() => {
+        showFeedback("No se pudo copiar el enlace");
+      });
+  });
+
+  document
+    .getElementById("share-copy-summary")
+    ?.addEventListener("click", () => {
       trackAnalyticsEvent("share_attempt", {
         calculator_id: calculatorId,
         page_type: "calculator",
-        share_method: "copy",
+        share_method: "summary",
       });
+      const summary = buildFormattedShareSummary(
+        currentSummaryText,
+        getShareableUrl()
+      );
       navigator.clipboard
-        .writeText(window.location.href)
+        .writeText(summary)
         .then(() => {
           trackAnalyticsEvent("share_success", {
             calculator_id: calculatorId,
             page_type: "calculator",
-            share_method: "copy",
+            share_method: "summary",
           });
-          const feedback = document.getElementById("share-copy-feedback");
-          if (feedback) {
-            feedback.classList.remove("hidden");
-            setTimeout(() => {
-              feedback.classList.add("hidden");
-            }, 2000);
-          }
+          showFeedback("¡Resumen copiado al portapapeles!");
         })
         .catch(() => {
-          const feedback = document.getElementById("share-copy-feedback");
-          if (feedback) {
-            feedback.textContent = "No se pudo copiar";
-            feedback.classList.remove("hidden");
-          }
+          showFeedback("No se pudo copiar el resumen");
         });
     });
-  }
+
+  document.getElementById("share-print")?.addEventListener("click", () => {
+    trackAnalyticsEvent("calculator_print_click", {
+      calculator_id: calculatorId,
+      page_type: "calculator",
+    });
+    window.print();
+  });
 
   document.getElementById("share-whatsapp")?.addEventListener("click", () => {
+    refreshWhatsAppLink();
     trackAnalyticsEvent("share_attempt", {
       calculator_id: calculatorId,
       page_type: "calculator",
@@ -86,24 +181,57 @@
     });
   });
 
+  function showShareResultFn(summaryText: string): void {
+    currentSummaryText = summaryText;
+    const container = document.getElementById("share-calculator-result");
+    if (container) {
+      container.classList.remove("hidden");
+    }
+    refreshWhatsAppLink();
+    document.dispatchEvent(new CustomEvent("monedario:result-ready"));
+  }
+
   document.addEventListener("calculator:result", (event: Event) => {
     const { summaryText } = (event as CustomEvent).detail;
     showShareResultFn(summaryText);
   });
 
-  function showShareResultFn(summaryText: string): void {
-    const container = document.getElementById("share-calculator-result");
-    if (container) {
-      container.classList.remove("hidden");
+  window.showShareResult = showShareResultFn;
+
+  function restoreFromSharedHash(): void {
+    const snapshot = decodeHashToFormSnapshot(window.location.hash);
+    if (!snapshot) return;
+
+    const formCard = document.getElementById("calculator-form-card");
+    if (!formCard) return;
+
+    // Strip the hash immediately so financial figures don't linger in history.
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`
+      );
+    } catch {
+      // Ignore history restrictions in sandboxed frames
     }
 
-    const waLink = document.getElementById(
-      "share-whatsapp"
-    ) as HTMLAnchorElement | null;
-    if (waLink) {
-      waLink.href = `https://wa.me/?text=${encodeURIComponent(summaryText + "\n" + window.location.href)}`;
+    const applied = applyShareableFormSnapshot(formCard, snapshot);
+    if (applied > 0) {
+      window.setTimeout(() => {
+        (
+          document.getElementById("calcBtn") ??
+          document.getElementById("calcular-btn")
+        )?.click();
+      }, 0);
     }
   }
 
-  window.showShareResult = showShareResultFn;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restoreFromSharedHash, {
+      once: true,
+    });
+  } else {
+    window.setTimeout(restoreFromSharedHash, 0);
+  }
 </script>

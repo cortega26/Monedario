@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import MethodologyBlock from "@/components/MethodologyBlock.astro";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
+import CalculatorReminder from "@/components/calculator/CalculatorReminder.astro";
 import NextBestStep from "@/components/NextBestStep.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import CalculatorTrustBadge from "@/components/CalculatorTrustBadge.astro";
@@ -42,6 +43,28 @@ const exampleResult = calculateNetSalary({
   economicParameters,
 });
 const exampleContributions = EXAMPLE_TAXABLE_SALARY - exampleResult.taxableBase;
+const exemptThresholdLabel = fmt(13.5 * utm);
+const secondCategoryFaqs = [
+  {
+    question: "¿Desde qué renta se paga impuesto de segunda categoría en 2026?",
+    answer: `El primer tramo de la tabla del SII está exento hasta 13,5 UTM mensuales, equivalentes a ${exemptThresholdLabel} de renta líquida imponible con la UTM vigente (${fmt(utm)}). Si tu sueldo imponible descontando AFP, salud y cesantía no supera ese monto, tu impuesto único es $0.`,
+  },
+  {
+    question: "¿Cómo se calcula el impuesto único de segunda categoría?",
+    answer:
+      "Primero se descuentan del sueldo imponible las cotizaciones obligatorias de AFP, salud (7%) y seguro de cesantía para obtener la renta líquida imponible. Luego se ubica esa base en la tabla del SII: impuesto = renta líquida imponible × tasa − cuantía a rebajar.",
+  },
+  {
+    question: "¿La tasa del tramo se aplica a todo mi sueldo?",
+    answer:
+      "No. El impuesto único es progresivo: solo paga la tasa de cada tramo la parte de tu renta líquida imponible que supera el umbral anterior. La cuantía a rebajar de la tabla del SII ya incorpora los tramos inferiores.",
+  },
+  {
+    question: "¿Quién retiene y paga el impuesto de segunda categoría?",
+    answer:
+      "Si trabajas con contrato dependiente, tu empleador calcula, retiene y declara el impuesto único cada mes directamente al SII desde tu liquidación de sueldo.",
+  },
+];
 
 const bracketRows = [
   {
@@ -128,12 +151,13 @@ const calculatorNextStepItems = [
 ---
 
 <Layout
-  title="Calcula tu Impuesto Único 2026 — Segunda Categoría | Monedario"
-  description="Calcula al instante tu impuesto único 2026 según tu sueldo imponible y tu AFP: descubre tu tramo SII y cuánto pagas, con tabla actualizada a la UTM vigente."
+  title="Impuesto Segunda Categoría 2026: calculadora y tabla SII | Monedario"
+  description="Calcula tu impuesto único de segunda categoría 2026 según tu sueldo imponible y tu AFP: descubre tu tramo SII, renta líquida imponible y cuánto pagas."
 >
   <CalculatorJsonLd
-    name="Calculadora Impuesto Segunda Categoría Chile 2026"
-    description="Calcula al instante tu impuesto único 2026 según tu sueldo imponible y tu AFP: descubre tu tramo SII y cuánto pagas, con tabla actualizada a la UTM vigente."
+    name="Calculadora y Tabla de Impuesto Segunda Categoría Chile 2026"
+    description="Calcula tu impuesto único de segunda categoría 2026 según tu sueldo imponible y tu AFP: descubre tu tramo SII, renta líquida imponible y cuánto pagas."
+    faqs={secondCategoryFaqs}
   />
   <Header />
   <Breadcrumb />
@@ -149,13 +173,23 @@ const calculatorNextStepItems = [
   >
     <section class="border-b border-border pt-8 pb-6">
       <h1 class="my-4 text-3xl font-bold sm:text-4xl">
-        Calculadora Impuesto Segunda Categoría
+        Calculadora y Tabla de Impuesto Segunda Categoría 2026
       </h1>
-      <p class="max-w-xl text-secondary">
+      <p class="max-w-2xl text-secondary">
         Ingresa tu sueldo imponible mensual y tu AFP. La calculadora descuenta
-        tus cotizaciones y muestra cuánto pagas de impuesto único, en qué tramo
-        tributas y cuál es tu tasa marginal.
+        tus cotizaciones obligatorias y muestra cuánto pagas de impuesto único,
+        en qué tramo SII tributas y cuál es tu tasa marginal.
       </p>
+      <p class="mt-3 max-w-2xl text-sm font-medium text-foreground">
+        Con UTM vigente de {fmt(utm)}, el tramo exento llega hasta 13,5 UTM (
+        {exemptThresholdLabel} mensuales).
+      </p>
+      <a
+        href="#tabla-tramos"
+        class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
+      >
+        Ver tabla de tramos SII 2026 ↓
+      </a>
     </section>
 
     <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
@@ -227,242 +261,270 @@ const calculatorNextStepItems = [
           </a>
           .
         </p>
+
+        <button
+          id="calcBtn"
+          class="mt-4 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Calcular impuesto →
+        </button>
+        <div
+          id="segunda-categoria-error"
+          class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          role="alert"
+        ></div>
       </div>
 
-      <button
-        id="calcBtn"
-        class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Calcular impuesto →
-      </button>
+      <!-- RESULTADO -->
       <div
-        id="segunda-categoria-error"
-        class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
-        role="alert"
-      ></div>
+        id="resultado"
+        class="rounded-xl border border-border bg-background p-6"
+      >
+        <h2 class="mb-5 text-lg font-semibold">Resultado</h2>
+        <div id="resultado-contenido" data-is-example="true" aria-live="polite">
+          <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
+            <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
+              Impuesto mensual (Ejemplo ilustrativo)
+            </p>
+            <p class="text-4xl font-bold text-foreground/80">
+              {fmt(exampleResult.deductions.tax)}
+            </p>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-secondary">Sueldo imponible</span>
+              <span class="font-medium text-foreground/80">
+                {fmt(EXAMPLE_TAXABLE_SALARY)}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">AFP, salud y cesantía</span>
+              <span class="font-medium text-foreground/80">
+                −{fmt(exampleContributions)}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">Renta líquida imponible</span>
+              <span class="font-medium text-foreground/80">
+                {fmt(exampleResult.taxableBase)}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">Tasa marginal</span>
+              <span class="font-medium text-foreground/80">
+                {exampleResult.effectiveRates.marginalTaxPercent.toFixed(1)}%
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">Impuesto anual estimado</span>
+              <span class="font-medium text-foreground/80">
+                {fmt(exampleResult.deductions.tax * 12)}
+              </span>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-muted">
+            Ejemplo: sueldo imponible de {fmt(EXAMPLE_TAXABLE_SALARY)}, AFP{" "}
+            {DEFAULT_AFP.name}, contrato indefinido y UTM vigente. Ingresa tus
+            datos para ver tu resultado.
+          </p>
+        </div>
+        <div
+          id="economic-parameters"
+          data-utm={String(utm)}
+          data-uf={String(economicParameters.uf)}
+          data-afc-tope-uf={economicParameters.afcTopes?.monthlyTaxableCapUf}
+          data-prevision-tope-uf={
+            economicParameters.previsionalTopes
+              ?.pensionAndHealthMonthlyTaxableCapUf
+          }
+          class="hidden"
+          aria-hidden="true"
+        ></div>
+        <CalculatorDataFreshness
+          source={economicParameters.source}
+          updatedDate={formatEconomicDate(utmLastUpdated)}
+          variant="result"
+        >
+          {" · "}Valor usado: {fmt(utm)}.
+        </CalculatorDataFreshness>
+      </div>
     </section>
 
-    <!-- RESULTADO -->
-    <div
-      id="resultado"
-      class="rounded-xl border border-border bg-background p-6"
-    >
-      <h2 class="mb-5 text-lg font-semibold">Resultado</h2>
-      <div id="resultado-contenido" data-is-example="true" aria-live="polite">
-        <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
-          <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
-            Impuesto mensual (Ejemplo ilustrativo)
-          </p>
-          <p class="text-4xl font-bold text-foreground/80">
-            {fmt(exampleResult.deductions.tax)}
-          </p>
-        </div>
-        <div class="space-y-2 text-sm">
-          <div class="flex justify-between">
-            <span class="text-secondary">Sueldo imponible</span>
-            <span class="font-medium text-foreground/80">
-              {fmt(EXAMPLE_TAXABLE_SALARY)}
-            </span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-secondary">AFP, salud y cesantía</span>
-            <span class="font-medium text-foreground/80">
-              −{fmt(exampleContributions)}
-            </span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-secondary">Renta líquida imponible</span>
-            <span class="font-medium text-foreground/80">
-              {fmt(exampleResult.taxableBase)}
-            </span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-secondary">Tasa marginal</span>
-            <span class="font-medium text-foreground/80">
-              {exampleResult.effectiveRates.marginalTaxPercent.toFixed(1)}%
-            </span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-secondary">Impuesto anual estimado</span>
-            <span class="font-medium text-foreground/80">
-              {fmt(exampleResult.deductions.tax * 12)}
-            </span>
-          </div>
-        </div>
-        <p class="mt-4 text-xs text-muted">
-          Ejemplo: sueldo imponible de {fmt(EXAMPLE_TAXABLE_SALARY)}, AFP{" "}
-          {DEFAULT_AFP.name}, contrato indefinido y UTM vigente. Ingresa tus
-          datos para ver tu resultado.
-        </p>
-      </div>
-      <div
-        id="economic-parameters"
-        data-utm={String(utm)}
-        data-uf={String(economicParameters.uf)}
-        data-afc-tope-uf={economicParameters.afcTopes?.monthlyTaxableCapUf}
-        data-prevision-tope-uf={
-          economicParameters.previsionalTopes
-            ?.pensionAndHealthMonthlyTaxableCapUf
-        }
-        class="hidden"
-        aria-hidden="true"
-      ></div>
-      <CalculatorDataFreshness
-        source={economicParameters.source}
-        updatedDate={formatEconomicDate(utmLastUpdated)}
-        variant="result"
-      >
-        {" · "}Valor usado: {fmt(utm)}.
-      </CalculatorDataFreshness>
-    </div>
-  </main>
+    <NextBestStep slug="impuesto-segunda-categoria" />
 
-  <NextBestStep slug="impuesto-segunda-categoria" />
-
-  <!-- TABLA DE TRAMOS -->
-  <section class="border-t border-border py-8">
-    <h2 class="mb-2 text-xl font-bold">Tabla de tramos vigente 2026</h2>
-    <p class="mb-4 max-w-3xl text-sm text-secondary">
-      Calculada con UTM {fmt(utm)}. Fórmula:{" "}
-      <strong>
-        impuesto = renta líquida imponible × tasa − cuantía a rebajar
-      </strong>
-      . Los tramos se comparan con tu imponible después de descontar AFP, salud
-      y cesantía. El impuesto es progresivo: solo tributa la parte que supera
-      cada umbral.
-    </p>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-border text-left text-xs font-semibold text-muted uppercase">
-            <th class="pr-4 pb-2">Tramo (UTM)</th>
-            <th class="pr-4 pb-2">Hasta ($)</th>
-            <th class="pr-4 pb-2">Tasa</th>
-            <th class="pb-2">Cuantía a rebajar</th>
-          </tr>
-        </thead>
-        <tbody>
-          {bracketRows.map((row, i) => (
-            <tr
-              id={`tramo-${i}`}
-              class="border-b border-border/50 transition-colors last:border-0"
-            >
-              <td class="py-2 pr-4 font-mono text-secondary">
-                {row.desde}–{row.hasta} UTM
-              </td>
-              <td class="py-2 pr-4 font-mono">{row.hastaPesos}</td>
-              <td class="py-2 pr-4 font-semibold">{row.tasa}</td>
-              <td class="py-2 font-mono text-muted">{row.rebaja}</td>
+    <!-- TABLA DE TRAMOS -->
+    <section id="tabla-tramos" class="scroll-mt-24 border-t border-border py-8">
+      <h2 class="mb-2 text-xl font-bold">Tabla de tramos vigente 2026</h2>
+      <p class="mb-4 max-w-3xl text-sm text-secondary">
+        Calculada con UTM {fmt(utm)}. Fórmula:{" "}
+        <strong>
+          impuesto = renta líquida imponible × tasa − cuantía a rebajar
+        </strong>
+        . Los tramos se comparan con tu imponible después de descontar AFP,
+        salud y cesantía. El impuesto es progresivo: solo tributa la parte que
+        supera cada umbral.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border text-left text-xs font-semibold text-muted uppercase">
+              <th class="pr-4 pb-2">Tramo (UTM)</th>
+              <th class="pr-4 pb-2">Hasta ($)</th>
+              <th class="pr-4 pb-2">Tasa</th>
+              <th class="pb-2">Cuantía a rebajar</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+          </thead>
+          <tbody>
+            {bracketRows.map((row, i) => (
+              <tr
+                id={`tramo-${i}`}
+                class="border-b border-border/50 transition-colors last:border-0"
+              >
+                <td class="py-2 pr-4 font-mono text-secondary">
+                  {row.desde}–{row.hasta} UTM
+                </td>
+                <td class="py-2 pr-4 font-mono">{row.hastaPesos}</td>
+                <td class="py-2 pr-4 font-semibold">{row.tasa}</td>
+                <td class="py-2 font-mono text-muted">{row.rebaja}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- EXPLICACIÓN -->
-  <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
-    <h2>¿Cómo funciona el impuesto de segunda categoría?</h2>
-    <p>
-      El impuesto único al trabajo (segunda categoría) aplica a sueldos de
-      trabajadores dependientes. Se calcula sobre la{" "}
-      <strong>renta líquida imponible</strong>, que es tu sueldo imponible menos
-      las cotizaciones de AFP, salud y seguro de cesantía, y usa una tabla
-      progresiva del SII que se actualiza con la UTM.
-    </p>
-    <ul>
-      <li>
-        <strong>Tramo exento:</strong> Si tu renta líquida imponible no supera
-        las 13,5 UTM mensuales (~{fmt(13.5 * utm)}), no pagas impuesto.
-      </li>
-      <li>
-        <strong>Progresividad:</strong> Solo paga impuesto la parte de tu renta
-        que supera el umbral de cada tramo, no el total.
-      </li>
-      <li>
-        <strong>Cuantía a rebajar:</strong> Equivale a la suma de los tramos
-        inferiores ya pagados. La fórmula SII es: impuesto = renta líquida
-        imponible × tasa − rebaja.
-      </li>
-      <li>
-        <strong>Retención mensual:</strong> El empleador retiene y entera este
-        impuesto cada mes directamente al SII.
-      </li>
-    </ul>
-    <p class="text-sm text-muted">
-      Valores de referencia calculados con UTM vigente. El SII publica la tabla
-      oficial cada mes. Para información oficial consulta{" "}
-      <a href="https://www.sii.cl" target="_blank" rel="noopener noreferrer">
-        sii.cl
-      </a>
-      .
-    </p>
-    <p class="text-sm text-secondary">
-      Lee también:{" "}
-      <a
-        href="/glosario/impuesto-unico/"
-        class="text-accent underline underline-offset-4 hover:opacity-80"
-      >
-        Qué es el impuesto único (glosario)
-      </a>{" "}
-      ·{" "}
-      <a
-        href="/posts/como-calcular-sueldo-liquido/"
-        class="text-accent underline underline-offset-4 hover:opacity-80"
-      >
-        Cómo calcular el sueldo líquido
-      </a>
-    </p>
-    <p>
-      Si necesitas el detalle completo de tu liquidación, usa la{" "}
-      <a
-        href={sueldoLiquidoPath}
-        data-analytics-cta="calculator-related"
-        data-analytics-label="Calculadora sueldo liquido"
-        data-analytics-location="calculator_explainer"
-      >
-        calculadora de sueldo líquido
-      </a>
-      .
-    </p>
-  </section>
+    <!-- EXPLICACIÓN -->
+    <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
+      <h2>¿Cómo funciona el impuesto de segunda categoría?</h2>
+      <p>
+        El impuesto único al trabajo (segunda categoría) aplica a sueldos de
+        trabajadores dependientes. Se calcula sobre la{" "}
+        <strong>renta líquida imponible</strong>, que es tu sueldo imponible
+        menos las cotizaciones de AFP, salud y seguro de cesantía, y usa una
+        tabla progresiva del SII que se actualiza con la UTM.
+      </p>
+      <ul>
+        <li>
+          <strong>Tramo exento:</strong> Si tu renta líquida imponible no supera
+          las 13,5 UTM mensuales (~{fmt(13.5 * utm)}), no pagas impuesto.
+        </li>
+        <li>
+          <strong>Progresividad:</strong> Solo paga impuesto la parte de tu
+          renta que supera el umbral de cada tramo, no el total.
+        </li>
+        <li>
+          <strong>Cuantía a rebajar:</strong> Equivale a la suma de los tramos
+          inferiores ya pagados. La fórmula SII es: impuesto = renta líquida
+          imponible × tasa − rebaja.
+        </li>
+        <li>
+          <strong>Retención mensual:</strong> El empleador retiene y entera este
+          impuesto cada mes directamente al SII.
+        </li>
+      </ul>
+      <p class="text-sm text-muted">
+        Valores de referencia calculados con UTM vigente. El SII publica la
+        tabla oficial cada mes. Para información oficial consulta{" "}
+        <a href="https://www.sii.cl" target="_blank" rel="noopener noreferrer">
+          sii.cl
+        </a>
+        .
+      </p>
+      <p class="text-sm text-secondary">
+        Lee también:{" "}
+        <a
+          href="/glosario/impuesto-unico/"
+          class="text-accent underline underline-offset-4 hover:opacity-80"
+        >
+          Qué es el impuesto único (glosario)
+        </a>{" "}
+        ·{" "}
+        <a
+          href="/posts/como-calcular-sueldo-liquido/"
+          class="text-accent underline underline-offset-4 hover:opacity-80"
+        >
+          Cómo calcular el sueldo líquido
+        </a>
+      </p>
+      <p>
+        Si necesitas el detalle completo de tu liquidación, usa la{" "}
+        <a
+          href={sueldoLiquidoPath}
+          data-analytics-cta="calculator-related"
+          data-analytics-label="Calculadora sueldo liquido"
+          data-analytics-location="calculator_explainer"
+        >
+          calculadora de sueldo líquido
+        </a>
+        .
+      </p>
+    </section>
 
-  <PrimaryCTA
-    text="Simula tu Operación Renta completa →"
-    href="/calculadoras/operacion-renta/"
-    context="Si tienes más de un empleador, boletas o arriendos, el impuesto de segunda categoría es solo una parte del cálculo."
-  />
-  <ShareCalculatorResult />
-  <MethodologyBlock
-    example={secondCategoryTaxWorkedExample.example}
-    notes="El impuesto de segunda categoría se calcula aplicando la tabla de tramos progresivos publicada por el SII, usando la UTM vigente para convertir los tramos a pesos. La base es la renta líquida imponible: el sueldo imponible menos las cotizaciones obligatorias de AFP, salud (7%) y seguro de cesantía, con sus topes en UF (LIR, art. 42 N°1). La fórmula es: impuesto = renta líquida imponible × tasa del tramo − cantidad a rebajar. Usa el mismo motor que la calculadora de sueldo líquido."
-    sources={[
-      {
-        name: "SII — Tabla impuesto único de segunda categoría",
-        url: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
-        date: "2026-12",
-      },
-      {
-        name: "Ley sobre Impuesto a la Renta, art. 42 N°1 y art. 43 N°1",
-        url: "https://www.bcn.cl/leychile/navegar?idNorma=6368",
-        date: "2026-12",
-      },
-      {
-        name: "SII — Valores UTM vigentes",
-        url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
-        date: "2026-12",
-      },
-    ]}
-  />
-  <NextSteps
-    currentHref="/calculadoras/impuesto-segunda-categoria/"
-    items={calculatorNextStepItems}
-    title="Qué hacer con este resultado"
-    description="Sigue con una herramienta relacionada o vuelve al índice si necesitas resolver otra pregunta."
-    location="calculator_next_steps"
-  />
+    <PrimaryCTA
+      text="Simula tu Operación Renta completa →"
+      href="/calculadoras/operacion-renta/"
+      context="Si tienes más de un empleador, boletas o arriendos, el impuesto de segunda categoría es solo una parte del cálculo."
+    />
+    <ShareCalculatorResult />
+    <CalculatorReminder
+      calculatorSlug="impuesto-segunda-categoria"
+      heading="Agenda la revisión de la próxima tabla mensual"
+      description="Los tramos en pesos del impuesto único cambian cada mes con la UTM. Descarga un recordatorio local para el día 1 del próximo mes."
+      eventTitle="Revisar tabla Impuesto 2ª Categoría con nueva UTM (Monedario)"
+      eventDescription="Comprueba el nuevo tramo exento y tu retención mensual de impuesto único con la UTM vigente."
+      filename="monedario-tabla-impuesto-utm.ics"
+      scheduleMode="months"
+      monthsAhead={1}
+      fixedDay={1}
+      alertQuestion="¿Te serviría recibir un aviso mensual cuando cambie la UTM y la tabla de tramos del SII?"
+    />
+    <MethodologyBlock
+      example={secondCategoryTaxWorkedExample.example}
+      notes="El impuesto de segunda categoría se calcula aplicando la tabla de tramos progresivos publicada por el SII, usando la UTM vigente para convertir los tramos a pesos. La base es la renta líquida imponible: el sueldo imponible menos las cotizaciones obligatorias de AFP, salud (7%) y seguro de cesantía, con sus topes en UF (LIR, art. 42 N°1). La fórmula es: impuesto = renta líquida imponible × tasa del tramo − cantidad a rebajar. Usa el mismo motor que la calculadora de sueldo líquido."
+      sources={[
+        {
+          name: "SII — Tabla impuesto único de segunda categoría",
+          url: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+          date: "2026-12",
+        },
+        {
+          name: "Ley sobre Impuesto a la Renta, art. 42 N°1 y art. 43 N°1",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+          date: "2026-12",
+        },
+        {
+          name: "SII — Valores UTM vigentes",
+          url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+          date: "2026-12",
+        },
+      ]}
+    />
+    <section class="border-t border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {secondCategoryFaqs.map(faq => (
+          <details class="rounded-xl border border-border p-4">
+            <summary class="cursor-pointer font-semibold text-foreground">
+              {faq.question}
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <NextSteps
+      currentHref="/calculadoras/impuesto-segunda-categoria/"
+      items={calculatorNextStepItems}
+      title="Qué hacer con este resultado"
+      description="Sigue con una herramienta relacionada o vuelve al índice si necesitas resolver otra pregunta."
+      location="calculator_next_steps"
+    />
+  </main>
+  <Footer />
 </Layout>
-<Footer />
 
 <script>
   import {

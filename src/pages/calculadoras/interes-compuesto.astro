@@ -17,9 +17,43 @@ import SupportCallout from "@/components/SupportCallout.astro";
 import { SITE } from "@/config";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
 import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
+
+const interesPresets = [
+  {
+    label: "Ahorro $1M",
+    hint: "5% · 5 años",
+    values: {
+      "capital-inicial": 1_000_000,
+      "tasa-anual": 5,
+      "periodo-anos": 5,
+      frecuencia: 12,
+    },
+  },
+  {
+    label: "Mediano $5M",
+    hint: "7% · 10 años",
+    values: {
+      "capital-inicial": 5_000_000,
+      "tasa-anual": 7,
+      "periodo-anos": 10,
+      frecuencia: 12,
+    },
+  },
+  {
+    label: "Largo plazo $10M",
+    hint: "8% · 20 años",
+    values: {
+      "capital-inicial": 10_000_000,
+      "tasa-anual": 8,
+      "periodo-anos": 20,
+      frecuencia: 12,
+    },
+  },
+];
 
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "interes-compuesto"
@@ -103,6 +137,8 @@ const interesCompuestoFaqs = [
       >
         <h2 class="mb-5 text-lg font-semibold">Parámetros de la inversión</h2>
 
+        <CalculatorPresets presets={interesPresets} />
+
         <CalculatorField
           id="capital-inicial"
           format="pesos"
@@ -150,6 +186,12 @@ const interesCompuestoFaqs = [
           role="alert"
           aria-live="assertive"
         ></div>
+        <div class="mb-2 flex items-center justify-between gap-3 text-xs">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
+            Actualizamos a medida que escribes
+          </span>
+        </div>
         <button
           id="calcBtn"
           class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
@@ -402,6 +444,13 @@ const interesCompuestoFaqs = [
     markResultState,
     renderInvalidResultState,
   } from "@/utils/calculatorResultState";
+  import {
+    bindCalculatorPresets,
+    bindLiveRecalc,
+    createCompletionGuard,
+    type CalculateOptions,
+  } from "@/utils/calculatorLive";
+  import { buildGrowthColumns } from "@/utils/calculatorCharts";
 
   declare global {
     interface Window {
@@ -558,6 +607,16 @@ const interesCompuestoFaqs = [
       )
     );
 
+    const growthChart = buildGrowthColumns(
+      "Evolución: capital inicial vs. interés acumulado",
+      result.yearlyEvolution.map(row => ({
+        label: `Año ${row.year}`,
+        base: result.principal,
+        gain: row.accumulatedInterest,
+      })),
+      `En ${result.years} años tu capital de ${fmt(result.principal)} llega a ${fmt(result.finalAmount)}, con ${fmt(result.generatedInterest)} en intereses acumulados.`
+    );
+
     const extras = document.createElement("div");
     extras.className = "mt-2 space-y-1";
     extras.append(
@@ -571,16 +630,20 @@ const interesCompuestoFaqs = [
       )
     );
 
-    contenido.replaceChildren(headline, rows, extras);
+    contenido.replaceChildren(headline, growthChart, rows, extras);
     markResultState(contenido, "result");
   }
 
-  document.getElementById("calcBtn")?.addEventListener("click", () => {
-    hideError();
+  const shouldTrackCompletion = createCompletionGuard();
+
+  function runCompoundCalculation(
+    options: CalculateOptions = { silent: false, trigger: "manual" }
+  ): void {
+    if (!options.silent) hideError();
     scenarioLastInputs = null;
     const invalid = invalidFieldMessage();
     if (invalid) {
-      showError(invalid);
+      if (!options.silent) showError(invalid);
       return;
     }
     const scenarioForm = document.getElementById("calculator-form-card");
@@ -597,18 +660,23 @@ const interesCompuestoFaqs = [
     );
 
     if (!Number.isFinite(capital) || capital <= 0) {
-      showError("Ingresa un capital inicial válido.");
+      if (!options.silent) showError("Ingresa un capital inicial válido.");
       return;
     }
     if (!Number.isFinite(tasaPct) || tasaPct <= 0 || tasaPct > 100) {
-      showError("Ingresa una tasa anual entre 0.01% y 100%.");
+      if (!options.silent) {
+        showError("Ingresa una tasa anual entre 0.01% y 100%.");
+      }
       return;
     }
     if (!Number.isFinite(anos) || anos < 1 || anos > 50) {
-      showError("El período debe estar entre 1 y 50 años.");
+      if (!options.silent) {
+        showError("El período debe estar entre 1 y 50 años.");
+      }
       return;
     }
 
+    hideError();
     const result = calculateCompoundInterest({
       principal: capital,
       annualRatePercent: tasaPct,
@@ -619,7 +687,9 @@ const interesCompuestoFaqs = [
     renderResultado(result);
     renderTabla(result.yearlyEvolution);
     scenarioLastInputs = scenarioCandidateInputs;
-    focusResultado();
+    if (options.trigger !== "live") {
+      focusResultado();
+    }
     saveCalculatorResult(
       window.location.pathname,
       "Calculadora de Interés Compuesto"
@@ -633,12 +703,29 @@ const interesCompuestoFaqs = [
       })
     );
     window.showCalculatorNextActions?.();
-    trackAnalyticsEvent("calculator_complete", {
-      calculator_slug: "interes-compuesto",
-      calculator_name: "Calculadora de Interes Compuesto",
-      outcome: "success",
-    });
+    if (shouldTrackCompletion(options.trigger)) {
+      trackAnalyticsEvent("calculator_complete", {
+        calculator_slug: "interes-compuesto",
+        calculator_name: "Calculadora de Interes Compuesto",
+        outcome: "success",
+      });
+    }
+  }
+
+  document.getElementById("calcBtn")?.addEventListener("click", () => {
+    runCompoundCalculation({ silent: false, trigger: "manual" });
   });
+
+  const liveFormCard = document.getElementById("calculator-form-card");
+  if (liveFormCard) {
+    bindLiveRecalc(liveFormCard, runCompoundCalculation);
+    const presetRoot = document.getElementById("calculator-presets");
+    if (presetRoot) {
+      bindCalculatorPresets(presetRoot, liveFormCard, () => {
+        runCompoundCalculation({ silent: false, trigger: "preset" });
+      });
+    }
+  }
 
   document
     .getElementById("capital-inicial")

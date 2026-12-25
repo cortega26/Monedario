@@ -7,6 +7,7 @@ import MethodologyBlock from "@/components/MethodologyBlock.astro";
 import { rentAdjustmentWorkedExample } from "@/application/use-cases/CalculateRentAdjustment.methodology";
 import PrimaryCTA from "@/components/PrimaryCTA.astro";
 import ShareCalculatorResult from "@/components/ShareCalculatorResult.astro";
+import CalculatorReminder from "@/components/calculator/CalculatorReminder.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import CalculatorTrustBadge from "@/components/CalculatorTrustBadge.astro";
 import NextSteps from "@/components/NextSteps.astro";
@@ -28,6 +29,28 @@ const exampleRentNew = Math.round(
 );
 const rentGuidePath = getPath("/posts/reajuste-arriendo-uf-ipc-chile/");
 const ufHubPath = getPath("/guias/uf-costo-de-vida/");
+const reajusteArriendoFaqs = [
+  {
+    question: "¿Cómo se calcula el reajuste de arriendo por IPC en Chile?",
+    answer:
+      "Multiplica tu arriendo actual en pesos por (1 + porcentaje de variación del IPC del período pactado en tu contrato). Por ejemplo, si tu arriendo es $400.000 y el IPC acumulado fue 3,5%, el nuevo canon es $414.000 ($14.000 de alza mensual).",
+  },
+  {
+    question: "¿Cada cuánto tiempo se puede reajustar el arriendo?",
+    answer:
+      "Depende exclusivamente de lo pactado en tu contrato (habitualmente cada 6 o 12 meses para contratos en pesos con cláusula IPC). Si el contrato está pactado en UF, el equivalente en pesos cambia todos los meses junto al valor oficial de la UF.",
+  },
+  {
+    question: "¿Qué pasa si mi contrato no tiene cláusula de reajuste?",
+    answer:
+      "Si el contrato está en pesos fijos y no contempla cláusula de reajuste, el propietario no puede subir el canon unilateralmente durante su vigencia; cualquier cambio requiere acuerdo de ambas partes.",
+  },
+  {
+    question: "¿Conviene más pactar el arriendo en UF o en pesos con IPC?",
+    answer:
+      "Ambos mecanismos reflejan la inflación, pero en distinto ritmo: el arriendo en UF sube gradualmente todos los meses, mientras que el contrato en pesos con IPC mantiene la cuota fija durante el período y aplica el alza de una sola vez al cumplirse el plazo pactado.",
+  },
+];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "reajuste-arriendo"
 );
@@ -53,12 +76,13 @@ const calculatorNextStepItems = [
 ---
 
 <Layout
-  title="Calculadora de Reajuste de Arriendo | UF, IPC y Pesos"
-  description="Calcula el reajuste de arriendo según variación de UF o IPC y estima tu nuevo canon mensual."
+  title="Calculadora de Reajuste de Arriendo por IPC y UF 2026 | Monedario"
+  description="Calcula el reajuste de tu arriendo por IPC o UF en Chile: ingresa el monto actual, aplica la variación acumulada y obtén el nuevo valor mensual al instante."
 >
   <CalculatorJsonLd
-    name="Calculadora de Reajuste de Arriendo | UF, IPC y Pesos"
-    description="Calcula el reajuste de arriendo según variación de UF o IPC y estima tu nuevo canon mensual."
+    name="Calculadora de Reajuste de Arriendo por IPC y UF Chile 2026"
+    description="Calcula el reajuste de tu arriendo por IPC o UF en Chile: ingresa el monto actual, aplica la variación acumulada y obtén el nuevo valor mensual al instante."
+    faqs={reajusteArriendoFaqs}
   />
   <Header />
   <Breadcrumb />
@@ -72,9 +96,9 @@ const calculatorNextStepItems = [
     data-analytics-calculator-name="Calculadora de Reajuste de Arriendo"
   >
     <CalculatorHero
-      title="Calculadora de Reajuste de Arriendo"
-      description="Calcula cuánto sube tu arriendo según la variación de la UF o el IPC. Útil tanto para arrendatarios como para propietarios."
-      descriptionClass="max-w-xl text-secondary"
+      title="Calculadora de Reajuste de Arriendo (IPC y UF)"
+      description="Calcula cuánto sube tu arriendo según la variación del IPC o de la UF en Chile. Útil tanto para arrendatarios como para propietarios."
+      descriptionClass="max-w-2xl text-secondary"
     >
       <p class="mt-3 max-w-2xl text-sm text-secondary">
         Si antes de calcular necesitas interpretar la cláusula, revisa la guía
@@ -311,12 +335,39 @@ const calculatorNextStepItems = [
       </p>
     </section>
 
+    <section class="border-t border-border py-8">
+      <h2 class="mb-4 text-xl font-bold">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {reajusteArriendoFaqs.map(faq => (
+          <details class="rounded-xl border border-border p-4">
+            <summary class="cursor-pointer font-semibold text-foreground">
+              {faq.question}
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
     <PrimaryCTA
       text="Todo sobre el reajuste de arriendo en Chile →"
       href="/posts/reajuste-arriendo-uf-ipc-chile/"
       context="Interpreta la cláusula de tu contrato y entiende cuándo aplica UF o IPC."
     />
     <ShareCalculatorResult />
+    <CalculatorReminder
+      calculatorSlug="reajuste-arriendo"
+      heading="Agenda tu próximo reajuste de arriendo"
+      description="Descarga un recordatorio local en 12 meses para verificar el IPC acumulado o la UF vigente antes de aceptar el próximo reajuste."
+      eventTitle="Revisar reajuste anual de arriendo (IPC / UF) — Monedario"
+      eventDescription="Verifica el IPC acumulado oficial del INE o el valor de la UF antes de aplicar el reajuste de tu contrato."
+      filename="monedario-reajuste-arriendo.ics"
+      scheduleMode="months"
+      monthsAhead={12}
+      alertQuestion="¿Te serviría recibir un aviso cuando el INE publique el IPC mensual?"
+    />
     <MethodologyBlock
       example={rentAdjustmentWorkedExample.example}
       notes="El reajuste en UF usa el valor oficial de la UF publicado por el Banco Central de Chile (BCCh). El reajuste en IPC usa la variación anual del Índice de Precios al Consumidor publicado por el INE. La aplicación exacta del reajuste depende de la cláusula contractual pactada."

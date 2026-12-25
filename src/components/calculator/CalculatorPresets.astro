@@ -1,0 +1,54 @@
+---
+// Presets de 1 clic para calculadoras (UX v2). El comportamiento se conecta
+// por página con bindCalculatorPresets() de src/utils/calculatorLive.ts.
+interface Preset {
+  label: string;
+  hint?: string;
+  values: Record<string, string | number>;
+}
+
+interface Props {
+  presets: Preset[];
+  title?: string;
+  id?: string;
+}
+
+const {
+  presets,
+  title = "Empieza con un caso típico",
+  id = "calculator-presets",
+} = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<div id={id} class="mb-5" role="group" aria-labelledby={headingId}>
+  <p id={headingId} class="mb-2 text-xs font-semibold text-secondary">
+    {title}
+  </p>
+  <div class="flex flex-wrap gap-2">
+    {presets.map(preset => (
+      <button
+        type="button"
+        class="rounded-full border border-border px-3 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:bg-accent/5 aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+        aria-pressed="false"
+        data-calculator-preset={JSON.stringify(
+          Object.fromEntries(
+            Object.entries(preset.values).map(([k, v]) => [k, String(v)])
+          )
+        )}
+        data-analytics-cta="calculator-preset"
+        data-analytics-label={preset.label}
+        data-analytics-location="calculator_presets"
+      >
+        {preset.label}
+        {preset.hint && (
+          <span class="ml-1 font-normal text-muted">{preset.hint}</span>
+        )}
+      </button>
+    ))}
+  </div>
+  <p class="mt-2 text-[11px] text-muted">
+    Valores de ejemplo. Reemplázalos por los de tu caso: el resultado se
+    actualiza mientras escribes.
+  </p>
+</div>

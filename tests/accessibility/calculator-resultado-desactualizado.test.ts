@@ -17,11 +17,6 @@ const CASES: Case[] = [
     change: ["#imponible", "3000000"],
   },
   {
-    slug: "operacion-renta",
-    fill: { "#renta-neta-sueldos": "15000000" },
-    change: ["#honorarios-brutos", "4000000"],
-  },
-  {
     slug: "boleta-honorarios-liquido",
     fill: { "#gross-fee": "1000000" },
     change: ["#issued-months", "6"],
@@ -64,29 +59,9 @@ const CASES: Case[] = [
     change: ["#plazo", "36"],
   },
   {
-    slug: "dividendo-hipotecario",
-    fill: { "#propertyValue": "3000", "#annualRate": "4,5" },
-    change: ["#annualRate", "5"],
-  },
-  {
-    slug: "prepago-credito",
-    fill: {
-      "#saldo": "50000000",
-      "#cuota": "550000",
-      "#monto-prepago": "5000000",
-    },
-    change: ["#monto-prepago", "8000000"],
-  },
-  {
     slug: "tarjeta-credito",
     fill: { "#deuda": "1000000", "#pago-fijo": "100000" },
     change: ["#pago-fijo", "150000"],
-  },
-  {
-    slug: "actualizador-inflacion",
-    fill: { "#monto-input": "100000" },
-    change: ["#monto-input", "200000"],
-    result: "#resultado",
   },
   {
     slug: "reajuste-arriendo",
@@ -101,11 +76,6 @@ const CASES: Case[] = [
     slug: "deposito-a-plazo",
     fill: { "#monto-dap": "1000000", "#plazo-dias": "30", "#tasa-tir": "0,4" },
     change: ["#plazo-dias", "60"],
-  },
-  {
-    slug: "interes-compuesto",
-    fill: { "#capital-inicial": "1000000", "#tasa-anual": "5" },
-    change: ["#periodo-anos", "20"],
   },
   {
     // Las filas de deudas no tienen id.
@@ -123,6 +93,49 @@ const CASES: Case[] = [
       "#documentos-completos": "si",
     },
     change: [".deuda-row:nth-child(1) .deuda-dias", "10"],
+  },
+];
+
+interface LiveCase extends Case {
+  /** Campos cuya limpieza impide recalcular y debe mostrar el aviso. */
+  clearSelectors: string[];
+}
+
+const LIVE_CASES: LiveCase[] = [
+  {
+    slug: "operacion-renta",
+    fill: { "#renta-neta-sueldos": "15000000" },
+    change: ["#honorarios-brutos", "4000000"],
+    clearSelectors: ["#renta-neta-sueldos", "#honorarios-brutos"],
+  },
+  {
+    slug: "dividendo-hipotecario",
+    fill: { "#propertyValue": "3000", "#annualRate": "4,5" },
+    change: ["#annualRate", "5"],
+    clearSelectors: ["#propertyValue"],
+  },
+  {
+    slug: "prepago-credito",
+    fill: {
+      "#saldo": "50000000",
+      "#cuota": "550000",
+      "#monto-prepago": "5000000",
+    },
+    change: ["#monto-prepago", "8000000"],
+    clearSelectors: ["#saldo"],
+  },
+  {
+    slug: "actualizador-inflacion",
+    fill: { "#monto-input": "100000" },
+    change: ["#monto-input", "200000"],
+    clearSelectors: ["#monto-input"],
+    result: "#resultado",
+  },
+  {
+    slug: "interes-compuesto",
+    fill: { "#capital-inicial": "1000000", "#tasa-anual": "5" },
+    change: ["#periodo-anos", "20"],
+    clearSelectors: ["#capital-inicial"],
   },
 ];
 
@@ -170,6 +183,36 @@ for (const { slug, fill, select, change, result } of CASES) {
     await calculate.click();
     await expect(notice(page)).toHaveCount(0);
     await expect(share(page)).toBeVisible();
+  });
+}
+
+for (const { slug, fill, change, clearSelectors, result } of LIVE_CASES) {
+  test(`${slug}: recalcula en vivo y avisa si queda sin datos válidos`, async ({
+    page,
+  }) => {
+    await open(page, slug);
+    for (const [selector, value] of Object.entries(fill)) {
+      await page.locator(selector).fill(value);
+    }
+    const calculate = page.locator("#calcBtn, #calcular-btn");
+    await calculate.click();
+    const container = page.locator(result ?? "#resultado-contenido");
+    await expect(container).toBeVisible();
+    await expect(share(page)).toBeVisible();
+    await expect(notice(page)).toHaveCount(0);
+
+    const before = await container.innerText();
+    await page.locator(change[0]).fill(change[1]);
+    await expect.poll(() => container.innerText()).not.toBe(before);
+    await expect(notice(page)).toHaveCount(0);
+    await expect(share(page)).toBeVisible();
+
+    // Al vaciar los campos principales no puede recalcular en vivo: aparece el aviso.
+    for (const selector of clearSelectors) {
+      await page.locator(selector).fill("");
+    }
+    await expect(notice(page)).toBeVisible();
+    await expect(share(page)).toBeHidden();
   });
 }
 
