@@ -1,10 +1,11 @@
 ---
 title: "¿Cuándo conviene hacer un prepago de crédito en Chile?"
 seoTitle: "Prepago de Crédito: Cuándo Conviene en Chile | Monedario"
-description: "Aprende cuándo vale la pena hacer un abono extraordinario a tu crédito en Chile, cómo calcular el ahorro real y qué dice la ley sobre prepago sin multa."
+description: "Aprende cuándo vale la pena hacer un abono extraordinario a tu crédito en Chile, cómo calcular el ahorro real y qué comisión de prepago permite cobrar la ley."
 slug: prepago-credito-cuando-conviene-chile
 author: "Equipo Monedario"
 pubDate: 2026-04-10T12:00:00Z
+updatedDate: 2026-12-25T12:00:00Z
 tags:
   - prepago
   - credito
@@ -27,14 +28,14 @@ articleLead:
   nextStepLabel: "Guía completa del crédito hipotecario"
   validAsOf: 2026-04-10
   officialSources:
-    - label: "BCN — Ley 18.010 art. 10 (derecho a prepago)"
+    - label: "BCN — Ley 18.010 art. 10 (derecho a prepago y comisión máxima)"
       href: "https://www.bcn.cl/leychile/navegar?idNorma=29438"
     - label: "CMF Chile — Educación financiera: prepago de créditos"
       href: "https://www.cmfchile.cl/educa/"
   covers:
     - "Qué es el prepago y cómo reduce los intereses que pagarás."
     - "Cuándo pagar anticipado tiene más impacto: al inicio o al final del crédito."
-    - "Tus derechos legales: prepago sin multa en créditos de consumo."
+    - "Tu derecho legal a prepagar y la comisión máxima que te pueden cobrar."
     - "Cómo usar la calculadora para ver el ahorro real en pesos."
   limits:
     - "El ahorro calculado asume tasa y condiciones fijas; un refinanciamiento tiene variables adicionales."
@@ -66,16 +67,23 @@ El resultado concreto depende de cuándo haces el abono:
 
 La calculadora compara tu plan de pagos original con el plan modificado tras el abono y muestra la diferencia total en pesos.
 
-## Tu derecho legal a prepagar sin multa
+## Tu derecho a prepagar y cuánto te pueden cobrar
 
-La **Ley 18.010 (art. 10)** establece que en créditos de consumo tienes derecho a prepagar total o parcialmente sin que el prestamista pueda cobrarte una multa por eso.
+La [Ley 18.010 (art. 10)](https://www.bcn.cl/leychile/navegar?idNorma=29438) te permite prepagar créditos de hasta **5.000 UF** de capital aunque el acreedor no quiera. Prepagar **no es gratis**: además del capital y los intereses hasta ese día, te pueden cobrar una comisión con un máximo legal.
 
-Las condiciones prácticas:
+| Tipo de crédito                            | Comisión máxima                                           |
+| ------------------------------------------ | --------------------------------------------------------- |
+| No reajustable (en pesos)                  | Un mes de intereses sobre el capital que prepagas         |
+| Reajustable (en UF, como los hipotecarios) | Un mes y medio de intereses sobre el capital que prepagas |
 
-- **Créditos de consumo y personales:** prepago libre sin penalización.
-- **Créditos hipotecarios:** el contrato puede establecer condiciones de prepago distintas — revisa la cláusula correspondiente en tu escritura antes de asumir que no hay costo.
+**Ejemplo:** si abonas $1.000.000 a un crédito en pesos al 1,5% mensual, la comisión no puede superar $15.000.
 
-Si tu crédito es de consumo y el banco o financiera intenta cobrarte una comisión por prepago, puedes reclamar ante la **CMF**.
+Dos condiciones más:
+
+- **Abonos menores al 10% del saldo:** el acreedor debe aceptarlos.
+- **Créditos sobre 5.000 UF:** el prepago se acuerda libremente con el acreedor.
+
+El artículo no distingue entre créditos de consumo e hipotecarios. Revisa también la cláusula de prepago de tu contrato, que puede fijar una comisión menor. Si te cobran más que el máximo, reclama por escrito a la institución. La ley obliga a restituir lo cobrado en exceso, y puedes acudir al **SERNAC** o a la **CMF**.
 
 ## Cuándo conviene prepagar y cuándo no
 
@@ -110,4 +118,4 @@ Compara ese número con lo que ese dinero podría rendir en otra parte (depósit
 
 ---
 
-> **Nota:** Esta calculadora entrega resultados referenciales. Para créditos hipotecarios, verifica las condiciones de prepago en tu contrato antes de proceder. El cálculo asume tasa y esquema de amortización fijos; cualquier renegociación de condiciones altera los resultados.
+> **Nota:** Esta calculadora entrega resultados referenciales. Antes de prepagar, pide el monto exacto de la comisión e inclúyelo en el cálculo. El cálculo asume tasa y esquema de amortización fijos; cualquier renegociación de condiciones altera los resultados.

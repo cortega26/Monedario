@@ -50,7 +50,7 @@ reviewPolicy:
   derivationFactors:
     - registry:slugOverrides.boleta-honorarios-2026-retencion-cobertura
   computedAt: "2026-10-04"
-updatedDate: 2026-11-20T00:00:00Z
+updatedDate: 2026-12-25T12:00:00Z
 ---
 
 <!-- markdownlint-disable MD013 MD033 -->
@@ -102,7 +102,7 @@ Si además quieres revisar tu declaración anual completa, parte por el [simulad
 
 La cotización que se regulariza en la Operación Renta 2026 —sobre las rentas por boletas de 2025— otorga cobertura **desde el 1 de julio de 2026 hasta el 30 de junio de 2027**.
 
-El umbral de cotización es un bruto anual de 2025 **igual o superior a 5 IMM**, equivalente a **$2.767.765** (5 × $553.553, IMM 2026), según ChileAtiende. Un bruto anual **menor** a ese monto queda eximido de la cotización obligatoria, sin perjuicio de la retención mensual.
+El umbral de cotización es un bruto anual de 2025 **igual o superior a 5 IMM**, equivalente a **$2.645.000**, según la [guía de Renta 2026 del SII](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf). Son 5 ingresos mínimos de $529.000, el valor vigente a fines de 2025; no se usa el de 2026 ($553.553). Un bruto anual **menor** a ese monto queda eximido de la cotización obligatoria, sin perjuicio de la retención mensual.
 
 ### Quién queda eximido de cotizar
 
@@ -118,7 +118,7 @@ Estas exenciones afectan la cotización anual, no la retención de 15,25 % que s
 
 - Si **solo quieres calcular líquido de una boleta**: aplica 15,25% de retención y resta.
 - Si **quieres saber cobertura anual**: mira tu total anual de boletas y resultado de Operación Renta; la cobertura de la OR 2026 va del 01-07-2026 al 30-06-2027.
-- Si **emitiste poco y dudas si cotizas**: contrasta tu bruto anual de 2025 con el umbral de 5 IMM ($2.767.765); si es menor, quedas eximido por monto.
+- Si **emitiste poco y dudas si cotizas**: contrasta tu bruto anual de 2025 con el umbral de 5 IMM ($2.645.000); si es menor, quedas eximido por monto.
 - Si **eres pensionado, tienes 55 años o más (hombres) o 50 años o más (mujeres) al 01-01-2018, o estás en un régimen distinto a AFP**: valida si estás eximido antes de proyectar cobertura.
 - Si **tu duda es cuándo depositan tu devolución**: revisa la guía de [fechas y compensaciones de devolución de impuestos](/posts/devolucion-impuestos-fechas-compensaciones/).
 - Si **también tienes sueldo de empleador**: revisa la guía de [rentas mixtas (sueldo + honorarios)](/posts/rentas-mixtas-sueldo-honorarios/) para entender cómo se declaran juntos.
@@ -159,7 +159,7 @@ No. La retención se aplica al emitir cada boleta; la cotización se regulariza 
 <details>
 <summary>¿Qué pasa si boleteé menos de 5 ingresos mínimos mensuales?</summary>
 
-Para OR 2026 (rentas 2025), si tu bruto anual fue **menor** a 5 IMM —**$2.767.765**— puedes quedar eximido de la cotización obligatoria de pensión/salud, pero la retención al emitir boletas se mantiene. La cobertura de la OR 2026 va del **01-07-2026 al 30-06-2027**.
+Para OR 2026 (rentas 2025), si tu bruto anual fue **menor** a 5 IMM —**$2.645.000**— puedes quedar eximido de la cotización obligatoria de pensión/salud, pero la retención al emitir boletas se mantiene. La cobertura de la OR 2026 va del **01-07-2026 al 30-06-2027**.
 
 </details>
 
@@ -173,7 +173,8 @@ No. ChileAtiende informa que para este cálculo se usa 80% del total bruto anual
 ## Fuentes y referencias primarias
 
 - SII, retención 2026 de boletas (15,25%) y progresión a 2028: https://www.sii.cl/noticias/2025/261225noti01smn.htm
-- ChileAtiende, cotización de trabajadores que emiten boletas (OR 2026, umbral 5 IMM, ventana de cobertura y exenciones): <https://www.chileatiende.gob.cl/fichas/12016-cotizacion-de-trabajadores-que-emiten-boletas-de-honorarios>
+- ChileAtiende, cotización de trabajadores que emiten boletas (umbral 5 IMM, ventana de cobertura y exenciones): <https://www.chileatiende.gob.cl/fichas/12016-cotizacion-de-trabajadores-que-emiten-boletas-de-honorarios>
+- SII, guía práctica de Renta 2026 (umbral de $2.645.000): <https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf>
 - Ley N° 21.133 (BCN): <https://www.bcn.cl/leychile/navegar?idNorma=1128420>
 - SII, Operación Renta Personas (flujo anual de declaración): https://www.sii.cl/destacados/renta/2025/index_personas2025.html
 
