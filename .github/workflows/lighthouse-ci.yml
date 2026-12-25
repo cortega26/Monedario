@@ -1,5 +1,8 @@
 name: Lighthouse CI
 
+permissions:
+  contents: read
+
 on:
   schedule:
     # Thursday 10:00 UTC (moved from Monday to spread weekly load)
