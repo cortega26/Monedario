@@ -5,7 +5,7 @@ description: "Entiende cuánto te cuesta realmente tu tarjeta de crédito en Chi
 slug: tarjeta-credito-costo-real-chile
 author: "Equipo Monedario"
 pubDate: 2026-04-10T12:00:00Z
-updatedDate: 2026-09-20T12:00:00Z
+updatedDate: 2026-12-25T12:00:00Z
 tags:
   - tarjeta-credito
   - deuda
@@ -63,18 +63,24 @@ A diferencia de un crédito de consumo con cuota fija, la tarjeta no tiene fecha
 
 ## Por qué el pago mínimo prolonga la deuda
 
-> **Respuesta rápida (regla general):** desde el 2026-06-04 el pago mínimo tiene un piso común: 100% del Monto No Financiable (cuotas sin interés, intereses, comisiones y otros cargos) más 5% del Monto Financiable (el resto del facturado).
+> **Respuesta rápida (regla general):** desde el 2026-06-04 el pago mínimo tiene un piso común: 100% del Monto No Financiable o MNF (intereses, comisiones, otros cargos y, de forma gradual, las cuotas sin interés) más 5% del Monto Financiable (el resto del facturado).
 > **Excepción común:** cada emisor puede exigir un mínimo mayor según su política; en casos excepcionales documentados puede eximir el pago (máximo dos meses seguidos) si la deuda eximida se amortiza por completo en máximo 24 meses.
-> **Vigencia:** primera etapa desde el 2026-06-04; las cuotas sin interés se incorporan al MNF a una tasa del 25% cada 6 meses, hasta llegar al 100% el 2028-06-04 (vigente a 2026-09-20).
-> **Fuentes:** [CMF — vigencia del pago mínimo](https://www.cmfchile.cl/portal/prensa/625/w4-article-110824.html), [NCG N° 537](https://www.cmfchile.cl/normativa/ncg_537_2025.pdf).
+> **Vigencia:** primera etapa desde el 2026-06-04. Las cuotas sin interés todavía se cuentan en el Monto Financiable (5%). Pasan al MNF de a 25%: a los 18, 24, 30 y 36 meses de esa fecha, es decir, entre el 2027-12-04 y el 2029-06-04. La NCG N° 583, del 2026-11-27, aplazó 12 meses ese calendario.
+> **Fuentes:** [CMF — vigencia del pago mínimo](https://www.cmfchile.cl/portal/prensa/625/w4-article-110824.html), [NCG N° 537](https://www.cmfchile.cl/normativa/ncg_537_2025.pdf), [NCG N° 583](https://www.cmfchile.cl/portal/prensa/625/w4-article-115230.html).
 
 El pago mínimo está calculado para que el banco siempre reciba algo — no para que tú salgas de la deuda rápido. Desde la [NCG 537 de la CMF](https://www.cmfchile.cl/normativa/ncg_537_2025.pdf) (publicada el 2025-06-04 con la facultad que le dio la Ley N° 21.673, D.O. 30.05.2024, art. 3°), ese mínimo ya no es un porcentaje libre del saldo: ningún emisor puede pedir menos que el piso del recuadro, aunque sí puede pedir más.
 
-La consecuencia práctica: con una parte importante de cada pago cubriendo intereses (cerca de la mitad o más al inicio, según la tasa; valor orientativo) y solo una fracción reduciendo capital, una deuda mediana puede tardar años en liquidarse si nunca subes el monto que abonas. La calculadora convierte eso en meses concretos y en pesos totales pagados.
+La consecuencia práctica: con el pago mínimo solo baja un 5% de la deuda cada mes y el resto del pago son intereses. Como el mínimo se achica junto con el saldo, una deuda mediana puede tardar años en liquidarse si nunca fijas un monto mayor. La calculadora convierte eso en meses concretos y en pesos totales pagados.
 
-**Ejemplo orientativo** (los valores son ilustrativos; las condiciones reales varían por emisor):
+**Ejemplo** (deuda de $500.000 al 3% mensual, sin compras nuevas, comisiones ni seguros; las condiciones reales varían por emisor):
 
-Una deuda de $500.000 con una tasa mensual representativa y pagando solo el mínimo podría tardar entre 24 y 48 meses en saldarse, con un costo total en intereses que puede superar el 40–80% del monto original. Aumentar el pago mensual en un 20% o 30% reduce ese plazo y ese costo de forma significativa.
+| Cómo pagas                      | Primer pago | Tiempo                        | Intereses |
+| ------------------------------- | ----------- | ----------------------------- | --------- |
+| Solo el mínimo (intereses + 5%) | $40.000     | 128 meses (10 años y 8 meses) | $299.430  |
+| Siempre $40.000                 | $40.000     | 16 meses                      | $136.078  |
+| Siempre $50.000                 | $50.000     | 13 meses                      | $103.377  |
+
+El primer pago es el mismo en las dos primeras filas. La diferencia está en no bajar el monto cuando baja el mínimo. En el primer caso suponemos que cada pago reduce la deuda en al menos $100; sin ese supuesto, un porcentaje del saldo nunca llega a cero.
 
 La calculadora muestra el escenario completo para tus números reales.
 

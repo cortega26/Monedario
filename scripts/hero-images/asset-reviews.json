@@ -845,7 +845,7 @@
     "boleta-honorarios-2026-retencion-cobertura": {
       "slug": "boleta-honorarios-2026-retencion-cobertura",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "9b160aef994a88747ece05ccb6439658726e955287c31f280edb5259b9ff8409",
+      "sourceContentHash": "1b501709efa0c5c6482df12c40ecf07fb6ebe42d7718b12b1c4edabf5fe12fc9",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Distinguir lo recibido por una boleta de su retención y de la cobertura anual.\nEditorial promise: Explicar bruto, líquido y retención sin confundir el pago mensual con la regularización previsional anual.\nVisual message: Emitir una boleta tiene un resultado inmediato y una revisión anual distinta.\nScene: Close view of a freelancer's hands placing a freshly prepared invoice beside a modest payment envelope. A smaller detached paper slip remains with the invoice, while an unnumbered annual calendar is secondary in the background. A work pencil and open notebook give context without a glowing screen.\nEssential elements: Boleta sin cifras; Pago separado de comprobante retenido; Referencia anual secundaria.\nAvoid these interpretations: Retención y cotización anual son lo mismo; Una boleta garantiza cobertura; Porcentaje fijo válido para cualquier año.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "9d29b04963dee88cb123dab3d17ff05cdfe755fb3fe998d13e5db8a3fa209094",
       "source": {
@@ -869,16 +869,16 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-11-20",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Alineación de fuente tras las correcciones editoriales 2026-11; sin regeneración ni nueva revisión visual. La revisión visual anterior sigue vigente. No es cumplimiento YMYL ni firma humana de publicación.",
+        "method": "Cotejo del 2026-12-25 entre la guía con el umbral de cotización corregido, el brief y la imagen vista a 600 px. La boleta, el pago separado y el calendario secundario siguen ilustrando el tema. No es una auditoría YMYL ni una firma humana.",
         "note": "La escena visual no cambia; se actualiza el fingerprint del artículo."
       }
     },
     "cae-costo-real-credito-chile": {
       "slug": "cae-costo-real-credito-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "d5d09b822f486f1d68c7734ed43b300a77f0466daebc8705dbe5e724a7f986f8",
+      "sourceContentHash": "876f677ae0bc2ab253b14c1b6548f046ea88d9f8e180db36230bd6718ed83eb1",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comparar el costo completo de créditos con condiciones equivalentes.\nEditorial promise: Separar tasa, cuota, CAE y costo total al evaluar ofertas.\nVisual message: Mirar debajo de la cuota revela costos que también importan.\nScene: Two comparable generic loan offer sheets lie side by side. A natural hand lifts a folded lower flap on one sheet, revealing additional unlettered cost bands beneath the main band. A simple calculator is secondary and has no readable display. Both documents are equally sized. Keep the setting about comparing loan costs: show no house, building, real-estate, education or bank-institution imagery, and no readable labels.\nEssential elements: Dos ofertas equivalentes; Costos adicionales visibles; Mano que revisa el detalle.\nAvoid these interpretations: CAE significa crédito estudiantil; Cuota menor implica costo menor; La CAE por sí sola determina legalidad; El artículo trata exclusivamente de créditos hipotecarios; Los íconos representan instituciones o tipos de crédito específicos.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "b00bc5df7eb9b58127464dfaa822e4d1fc9cf4cdade4204170596ea6cf691baf",
       "source": {
@@ -902,9 +902,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con los ejemplos de CAE corregidos, el brief y la imagen vista a 600 px. Las dos ofertas y los costos bajo la solapa siguen ilustrando la comparación. No es una auditoría YMYL ni una firma humana.",
         "note": "Aceptada candidata v3: compara dos desgloses de costos sin iconografía de vivienda; las versiones v1 y v2 con iconos de vivienda fueron rechazadas y se conservaron en rejected/."
       }
     },
@@ -1257,7 +1257,7 @@
     "finiquito-e-indemnizaciones-en-chile": {
       "slug": "finiquito-e-indemnizaciones-en-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "09ddee2f4fb73209dd4d2d9ef1010c9a634dd7d8e37aacedf3e6b0cd19eb4984",
+      "sourceContentHash": "07cc9ccdc026539b7461a16d5324ca4e06712c6aa55bb2130e399215a7adc551",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Revisar partidas y causal del término de contrato antes de firmar.\nEditorial promise: Separar pagos pendientes y posibles indemnizaciones para pedir aclaraciones con respaldo.\nVisual message: La revisión debe ocurrir antes de la firma.\nScene: A worker sits at a quiet table reading a termination settlement document while comparing it with an older employment contract. A pen rests untouched beside the paper rather than crossing a signature line. The person's posture is upright and deliberate, without pressure from an employer figure.\nEssential elements: Finiquito en revisión; Contrato como respaldo; Bolígrafo sin firmar.\nAvoid these interpretations: Firmar rápido es la acción recomendada; Toda terminación genera indemnización; El total está validado.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "7eb520b4768d681bd0176bd22458d720c81c2550a7c460141f240dbe25bd27f6",
       "source": {
@@ -1281,9 +1281,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con el cálculo de vacaciones y las reglas de indemnización corregidos, el brief y la imagen vista a 600 px. La revisión del documento con el bolígrafo sin usar sigue ilustrando el mensaje. No es una auditoría YMYL ni una firma humana.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
@@ -1389,7 +1389,7 @@
     "fraude-tarjeta-que-hacer": {
       "slug": "fraude-tarjeta-que-hacer",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "dbfee4c9360eb2f2d849b396737666c109c0f19a51a0a14a0fe66515ce13592b",
+      "sourceContentHash": "fc8999141806d9c04a59d0225e2de106eb43cd80e1dc3651d4024a920ad8b1a4",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Contener un cargo no reconocido y conservar evidencia.\nEditorial promise: Separar aviso y bloqueo, reclamo formal y denuncia en el proceso de fraude.\nVisual message: La primera acción es recuperar control y documentar lo ocurrido.\nScene: Use Image 1 as the exact visual reference and recreate the same calm phone-call scene, person, notebook, laptop, table, card position, lighting and v5 palette. Change only the payment card: place it face down so its plain back is visible; no chip, number, logo or network mark may show. Preserve the focused, composed gesture.\nEssential elements: Llamada de contención; Tarjeta apartada; Registro de evidencia.\nAvoid these interpretations: Bloquear completa todo el reclamo; Devolución automática garantizada; Culpa o vergüenza de la víctima; The payment card is face down; no visible chip, card number, logo or network mark..\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "d9b62c7ddb886b21f408f9f8f450434489ef77eea193f5f5c4abacf82bd2ba1e",
       "source": {
@@ -1413,9 +1413,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-13",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in image edit against the pre-edit reference; inspected against the reviewed edit brief. Revalidated on 2026-10-19 against the current article content; image bytes unchanged. Not a YMYL compliance or human publication signoff. Revalidación editorial 2026-10-19: contenido actualizado; la imagen es byte-idéntica a la aceptada y no se regeneró. No se realizó una nueva inspección visual.",
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con los plazos de la denuncia corregidos, el brief y la imagen vista a 600 px. La llamada, las notas y la tarjeta boca abajo siguen ilustrando los primeros pasos. No es una auditoría YMYL ni una firma humana.",
         "note": "Edición visual aceptada el 2026-10-13. La revalidación de contenido del 2026-10-19 no cambió el mensaje visual ni requiere regeneración; la imagen existente sigue aceptada. Sin cambios visuales por la revalidación de contenido."
       },
       "generation": {
@@ -1603,7 +1603,7 @@
     "prepago-credito-cuando-conviene-chile": {
       "slug": "prepago-credito-cuando-conviene-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "cea2b484dcfd10c0c28714b72652bbd0774c4f43972cded40aa6d4b1f1118b89",
+      "sourceContentHash": "2caf36444cac170b1efb55125841b69731ec2501768248b7b31a1ba3f1848e5d",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Evaluar un abono extraordinario sin desproteger necesidades de liquidez.\nEditorial promise: Comparar deuda restante, ahorro potencial y costo de oportunidad con condiciones del contrato.\nVisual message: Acortar una deuda exige decidir cuánto margen conservar.\nScene: A loan payment schedule is represented by a folded unnumbered strip on a table. A hand places a modest extra-payment envelope beside the strip, while a separate emergency envelope remains untouched. The strip is partly folded shorter rather than cut triumphantly; no claim of zero fees or fixed savings.\nEssential elements: Plan de pagos; Abono adicional; Reserva preservada.\nAvoid these interpretations: Todo prepago carece de costos; Prepagar siempre es mejor; Hay ahorro exacto universal.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "0d3d6166e0d82fda3f931823f502ae9a60714eecac8866b37eb3460884046fc1",
       "source": {
@@ -1627,9 +1627,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con la comisión máxima de prepago incorporada, el brief y la imagen vista a 600 px. El abono, el plan plegado y la reserva aparte siguen ilustrando el tema, sin sugerir que prepagar es gratis. No es una auditoría YMYL ni una firma humana.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },
@@ -1792,7 +1792,7 @@
     "tarjeta-credito-costo-real-chile": {
       "slug": "tarjeta-credito-costo-real-chile",
       "styleVersion": "monedario-editorial-v5",
-      "sourceContentHash": "c1aee41e68b9688284c09c14d77659eb853f40f5d23a2cedb0215f2e07bf34c8",
+      "sourceContentHash": "85c9bd767d6358bf69a64dfe3e320c18d5ccaaf42d1d8753296103f11836b0d8",
       "prompt": "Create an original editorial illustration for Monedario, a Chilean personal-finance publication. The cover should help a reader recognize their situation, with clarity, warmth and professional restraint.\nStyle: simple confident shapes, natural human proportions where people appear, expressive but understated gestures, moderate depth through overlap and soft shadows. Simplified facial features and a subtle paper texture are welcome. Avoid glossy stock-finance or generic app-marketing aesthetics.\nPalette: deep navy #16324f and teal #0d9488, warm paper #f5f1e8, with a restrained terracotta #c77b55 accent and natural skin tones. Keep the light background calm; do not paint every surface the category color.\nReader situation: Comprender cómo el pago mensual modifica costo y duración de la deuda de tarjeta.\nEditorial promise: Mostrar por qué el mínimo puede prolongar la deuda y comparar escenarios propios.\nVisual message: Un pago pequeño no necesariamente termina pronto el compromiso.\nScene: A plain credit card rests beside an accordion billing statement that stretches across a warm-paper table. A small payment envelope sits near the first fold, while the remaining folds continue into the background. A hand considers a second, modest envelope without celebratory cutting, numbers or limitless spending imagery.\nEssential elements: Tarjeta reconocible; Estado de cuenta que se prolonga; Decisión de pago.\nAvoid these interpretations: La tarjeta es ingreso extra; El mínimo siempre reduce rápido la deuda; Un resultado idéntico para toda tasa.\nComposition: one clear focal action, purposeful asymmetry, distinguishable silhouettes and generous breathing room. Keep the essential subject inside the central 85% for responsive crops. The situation must remain recognizable at a 300-pixel card width. People belong only when they contribute to the scene; do not add a decorative avatar.\nDo not render text, letters, numbers, logos, watermarks, official seals, fabricated financial data or pseudo-legible interfaces. Documents can use simple unlettered marks. Do not use decorative golden coins, guaranteed-gain arrows, trophies or distress caricatures. No black framing bars.\nCanvas: 1200x630 pixels, landscape, edge-to-edge illustration. This is an editorial cover, not a data chart; numerical explanations will be rendered separately from verified data.",
       "promptHash": "f80c12ec324082e589be31fd1b9eb804017f17048012899f8a78b0214de22ee6",
       "source": {
@@ -1816,9 +1816,9 @@
       },
       "review": {
         "status": "accepted",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Built-in imagegen; inspection of image against the reviewed article brief and at 300 px. Not a YMYL compliance or human publication signoff.",
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con el ejemplo de pago mínimo corregido, el brief y la imagen vista a 600 px. El estado de cuenta que se prolonga sigue ilustrando una deuda larga. No es una auditoría YMYL ni una firma humana.",
         "note": "Situación y gesto concuerdan con el brief; imagen legible en miniatura y sin texto/datos fabricados ni promesas financieras engañosas."
       }
     },

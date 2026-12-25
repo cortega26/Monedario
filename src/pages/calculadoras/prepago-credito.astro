@@ -434,10 +434,11 @@ const calculatorNextStepItems = [
           importa.
         </li>
         <li>
-          <strong>Comisión de prepago:</strong> En créditos de hasta 5.000 UF,
-          la ley permite cobrar hasta un mes de intereses sobre el capital que
-          prepagas, o un mes y medio si el crédito es reajustable, por ejemplo
-          en UF. Sobre ese monto, rige lo que acuerdes con el acreedor.
+          <strong>Comisión de prepago:</strong> La ley permite cobrar hasta un
+          mes de intereses sobre el capital que prepagas, o un mes y medio si el
+          crédito es reajustable, por ejemplo en UF. Si eres consumidor, el
+          máximo rige sin importar el monto del crédito. En los demás casos rige
+          hasta 5.000 UF; sobre ese monto, vale lo que acuerdes con el acreedor.
         </li>
         <li>
           <strong>Abonos pequeños:</strong> Si el abono es menor al 10% del
@@ -514,11 +515,16 @@ const calculatorNextStepItems = [
     <ShareCalculatorResult />
     <MethodologyBlock
       example={creditPrepaymentWorkedExample.example}
-      notes="El ahorro por prepago es la diferencia de intereses totales entre el plan original y el plan tras el abono. Para comparar con una inversión, ambas alternativas parten con el mismo dinero: en una prepagas e inviertes cada mes lo que dejas de pagar; en la otra inviertes el abono y la comisión. Se comparan al terminar el crédito original, sin considerar impuestos. La Ley 18.010 (art. 10) permite prepagar créditos de hasta 5.000 UF con una comisión máxima de un mes de intereses sobre el capital prepagado, o un mes y medio si es reajustable. Los abonos menores al 10% del saldo requieren que el acreedor los acepte."
+      notes="El ahorro por prepago es la diferencia de intereses totales entre el plan original y el plan tras el abono. Para comparar con una inversión, ambas alternativas parten con el mismo dinero: en una prepagas e inviertes cada mes lo que dejas de pagar; en la otra inviertes el abono y la comisión. Se comparan al terminar el crédito original, sin considerar impuestos. La Ley 18.010 (art. 10) permite prepagar con una comisión máxima de un mes de intereses sobre el capital prepagado, o un mes y medio si es reajustable. Para consumidores rige sin importar el monto (Ley 19.496, art. 3); en los demás casos, hasta 5.000 UF. Los abonos menores al 10% del saldo requieren que el acreedor los acepte."
       sources={[
         {
           name: "BCN — Ley 18.010, art. 10 (prepago y comisión máxima)",
           url: "https://www.bcn.cl/leychile/navegar?idNorma=29438",
+          date: "2026-12",
+        },
+        {
+          name: "BCN — Ley 19.496, art. 3 (prepago del consumidor sin límite de monto)",
+          url: "https://www.bcn.cl/leychile/navegar?idNorma=1160403",
           date: "2026-12",
         },
       ]}
@@ -878,7 +884,7 @@ const calculatorNextStepItems = [
         isIndexed: isUF,
       });
       addNote(
-        `Calculamos sin comisión. En créditos de hasta 5.000 UF, la ley permite cobrar hasta ${isUF ? "un mes y medio" : "un mes"} de intereses sobre el abono: ${fmtR(maxCommission)}.`
+        `Calculamos sin comisión. La ley permite cobrar hasta ${isUF ? "un mes y medio" : "un mes"} de intereses sobre el abono: ${fmtR(maxCommission)}.`
       );
     }
     if (requiresCreditorConsent(montoPrepago, saldo)) {

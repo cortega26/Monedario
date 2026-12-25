@@ -74,15 +74,15 @@
         "Porcentaje fijo válido para cualquier año"
       ],
       "alt": "",
-      "sourceContentHash": "9b160aef994a88747ece05ccb6439658726e955287c31f280edb5259b9ff8409",
+      "sourceContentHash": "1b501709efa0c5c6482df12c40ecf07fb6ebe42d7718b12b1c4edabf5fe12fc9",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-11-20",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Relectura completa tras las correcciones editoriales 2026-11 (se retira una FAQ duplicada para el límite de 5); el mensaje visual no cambia. Alineación de fuente visual, no cumplimiento YMYL."
+        "method": "Cotejo del 2026-12-25 entre la guía con el umbral de cotización corregido, el brief y la imagen vista a 600 px. La boleta, el pago separado y el calendario secundario siguen ilustrando el tema. No es una auditoría YMYL ni una firma humana."
       }
     },
     {
@@ -104,15 +104,15 @@
         "Los íconos representan instituciones o tipos de crédito específicos"
       ],
       "alt": "",
-      "sourceContentHash": "d5d09b822f486f1d68c7734ed43b300a77f0466daebc8705dbe5e724a7f986f8",
+      "sourceContentHash": "876f677ae0bc2ab253b14c1b6548f046ea88d9f8e180db36230bd6718ed83eb1",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "B",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-12",
-        "reviewedBy": "agent/visual-curation",
-        "method": "Brief visualmente acotado tras revisar dos candidatas ambiguas; mantiene el alcance del artículo y excluye iconografía de vivienda, edificios, educación e instituciones."
+        "reviewedAt": "2026-12-25",
+        "reviewedBy": "agent/source-review",
+        "method": "Cotejo del 2026-12-25 entre la guía con los ejemplos de CAE corregidos, el brief y la imagen vista a 600 px. Las dos ofertas y los costos bajo la solapa siguen ilustrando la comparación. No es una auditoría YMYL ni una firma humana."
       }
     },
     {
@@ -633,15 +633,15 @@
         "El total está validado"
       ],
       "alt": "",
-      "sourceContentHash": "09ddee2f4fb73209dd4d2d9ef1010c9a634dd7d8e37aacedf3e6b0cd19eb4984",
+      "sourceContentHash": "07cc9ccdc026539b7461a16d5324ca4e06712c6aa55bb2130e399215a7adc551",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-25 entre la guía con el cálculo de vacaciones y las reglas de indemnización corregidos, el brief y la imagen vista a 600 px. La revisión del documento con el bolígrafo sin usar sigue ilustrando el mensaje. No es una auditoría YMYL ni una firma humana."
       }
     },
     {
@@ -774,15 +774,15 @@
         "The payment card is face down; no visible chip, card number, logo or network mark."
       ],
       "alt": "",
-      "sourceContentHash": "dbfee4c9360eb2f2d849b396737666c109c0f19a51a0a14a0fe66515ce13592b",
+      "sourceContentHash": "fc8999141806d9c04a59d0225e2de106eb43cd80e1dc3651d4024a920ad8b1a4",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "A",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Image-edit brief reviewed on 2026-10-13 and revalidated on 2026-10-19 against the current article content. The edit instruction remains valid; no new image generation is required. This is visual source alignment, not a YMYL audit. Revalidación editorial 2026-10-19: contenido actualizado; el brief visual sigue vigente; no se regeneró la imagen."
+        "method": "Cotejo del 2026-12-25 entre la guía con los plazos de la denuncia corregidos, el brief y la imagen vista a 600 px. La llamada, las notas y la tarjeta boca abajo siguen ilustrando los primeros pasos. No es una auditoría YMYL ni una firma humana."
       }
     },
     {
@@ -1084,15 +1084,15 @@
         "Hay ahorro exacto universal"
       ],
       "alt": "",
-      "sourceContentHash": "cea2b484dcfd10c0c28714b72652bbd0774c4f43972cded40aa6d4b1f1118b89",
+      "sourceContentHash": "2caf36444cac170b1efb55125841b69731ec2501768248b7b31a1ba3f1848e5d",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-25 entre la guía con la comisión máxima de prepago incorporada, el brief y la imagen vista a 600 px. El abono, el plan plegado y la reserva aparte siguen ilustrando el tema, sin sugerir que prepagar es gratis. No es una auditoría YMYL ni una firma humana."
       }
     },
     {
@@ -1481,15 +1481,15 @@
         "Un resultado idéntico para toda tasa"
       ],
       "alt": "",
-      "sourceContentHash": "c1aee41e68b9688284c09c14d77659eb853f40f5d23a2cedb0215f2e07bf34c8",
+      "sourceContentHash": "85c9bd767d6358bf69a64dfe3e320c18d5ccaaf42d1d8753296103f11836b0d8",
       "styleVersion": "monedario-editorial-v5",
       "promptTrack": "C",
       "generationMethod": "imagegen",
       "review": {
         "status": "reviewed",
-        "reviewedAt": "2026-09-30",
+        "reviewedAt": "2026-12-25",
         "reviewedBy": "agent/source-review",
-        "method": "Visual brief synthesized from structured extraction spanning the complete body: every heading, paragraph opening, table row and caution, cross-checked with description/articleLead. This is visual source alignment, not a financial or YMYL compliance audit."
+        "method": "Cotejo del 2026-12-25 entre la guía con el ejemplo de pago mínimo corregido, el brief y la imagen vista a 600 px. El estado de cuenta que se prolonga sigue ilustrando una deuda larga. No es una auditoría YMYL ni una firma humana."
       }
     },
     {

@@ -95,12 +95,17 @@ La fecha operativa y el detalle de migración deben revisarse en la información
 
 ### Artículos de referencia clave
 
-| Artículo      | Contenido                                                       |
-| ------------- | --------------------------------------------------------------- |
-| Art. 1°       | Objeto de la ley y principios rectores                          |
-| Arts. 17°–22° | Nueva cotización del empleador: monto, cronograma y exceptuados |
-| Arts. 23°–30° | Seguro Social / componentes colectivos y administración         |
-| Arts. 45°–60° | Fondos generacionales: diseño, transición y elección            |
+| Artículo                            | Contenido                                                             |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| Art. 1                              | Cotización del empleador: 8,5% en total y su reparto                  |
+| Art. 6                              | Crea el Seguro Social Previsional                                     |
+| Art. 7                              | Beneficio por años cotizados                                          |
+| Art. 8                              | Cotización con Rentabilidad Protegida y bono de seguridad previsional |
+| Arts. 9 a 13                        | Compensación a mujeres por diferencia de expectativa de vida          |
+| Arts. 15 a 23                       | Trabajadores independientes y cotizaciones voluntarias                |
+| Arts. 24 y siguientes               | Fondo Autónomo de Protección Previsional y su administrador           |
+| Art. 67 y art. vigésimo transitorio | Fondos generacionales: cambios al DL 3.500 y entrada en vigencia      |
+| Art. cuarto transitorio             | Calendario de alza de la cotización del empleador                     |
 
 ## Texto oficial
 

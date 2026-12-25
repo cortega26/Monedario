@@ -23,7 +23,7 @@ Al principio del crédito, la mayor parte del dividendo son intereses. Con los a
 
 ## ¿Cuándo conviene prepagar?
 
-Prepagar reduce el capital pendiente, lo que baja el total de intereses que pagarás. En créditos en UF de hasta 5.000 UF, el banco puede cobrar una comisión de hasta un mes y medio de intereses sobre el monto que prepagas ([Ley 18.010, art. 10](/leyes/ley-18010-credito-dinero/)). Si abonas menos del 10% del saldo, el banco debe aceptarlo.
+Prepagar reduce el capital pendiente, lo que baja el total de intereses que pagarás. En créditos en UF, el banco puede cobrar una comisión de hasta un mes y medio de intereses sobre el monto que prepagas ([Ley 18.010, art. 10](/leyes/ley-18010-credito-dinero/)). Si abonas menos del 10% del saldo, el banco debe aceptarlo.
 
 **Estima cuánto ahorras prepagando:** [Calculadora de prepago de crédito](/calculadoras/prepago-credito/) →
 

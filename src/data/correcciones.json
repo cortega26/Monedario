@@ -1,6 +1,100 @@
 {
   "corrections": [
     {
+      "id": "guias-credito-tarjeta-portabilidad",
+      "date": "2026-12-25",
+      "title": "Prepago, CAE, pago mínimo y portabilidad en guías de crédito",
+      "pages": [
+        {
+          "href": "/posts/prepago-credito-cuando-conviene-chile/",
+          "label": "Prepago de crédito"
+        },
+        {
+          "href": "/posts/cae-costo-real-credito-chile/",
+          "label": "CAE y costo real de un crédito"
+        },
+        {
+          "href": "/posts/tarjeta-credito-costo-real-chile/",
+          "label": "Costo real de la tarjeta de crédito"
+        },
+        {
+          "href": "/leyes/ley-21236-portabilidad-financiera/",
+          "label": "Ley 21.236 de Portabilidad Financiera"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Calculadora de prepago"
+        },
+        { "href": "/leyes/ley-18010-credito-dinero/", "label": "Ley 18.010" },
+        {
+          "href": "/glosario/dividendo-hipotecario/",
+          "label": "Glosario: dividendo hipotecario"
+        }
+      ],
+      "wrong": [
+        "La guía de prepago decía que los créditos de consumo se prepagan sin comisión y sugería reclamar si la cobraban.",
+        "La calculadora de prepago, la ficha de la Ley 18.010, el glosario y la guía de la CAE limitaban estas reglas a créditos de hasta 5.000 UF, también para consumidores.",
+        "La guía de la CAE capitalizaba la tasa mensual: mostraba 19,6 %, 23,9 %, 29,1 % y 29,2 % en sus ejemplos.",
+        "La guía de tarjetas decía que pagar solo el mínimo una deuda de $500.000 tomaba entre 24 y 48 meses, y que las cuotas sin interés entrarían por completo al pago mínimo en junio de 2028.",
+        "La ficha de la Ley 21.236 decía que cambiar un crédito de banco no paga comisión de prepago. También citaba mal varios artículos, plazos y la fecha de entrada en vigencia."
+      ],
+      "fixed": [
+        "Se puede cobrar hasta un mes de intereses sobre el capital prepagado en créditos no reajustables y un mes y medio en los reajustables. Para consumidores rige sin importar el monto.",
+        "La CAE es la tasa mensual multiplicada por 12. Los mismos ejemplos dan 18,0 %, 21,6 %, 25,8 % y 25,9 %.",
+        "Con una tasa de 3 % mensual, pagar solo el mínimo toma 128 meses y cuesta $299.430 en intereses. El calendario de las cuotas sin interés termina en junio de 2029.",
+        "La comisión de prepago se paga si corresponde y se incluye en el costo total de prepago. La ficha indica los artículos y plazos de la ley."
+      ],
+      "affected": "Quienes prepagaron o cambiaron un crédito contando con que no había comisión, compararon una CAE con la de los ejemplos o estimaron el plazo de su deuda de tarjeta.",
+      "sources": "BCN, Ley 18.010, artículo 10 (https://www.bcn.cl/leychile/navegar?idNorma=29438); BCN, Ley 19.496, artículo 3 (https://www.bcn.cl/leychile/navegar?idNorma=1160403); BCN, Decreto 43 de 2012 del Ministerio de Economía (https://www.bcn.cl/leychile/navegar?idNorma=1041744); CMF, NCG 537 (https://www.cmfchile.cl/normativa/ncg_537_2025.pdf) y NCG 583 (https://www.cmfchile.cl/portal/prensa/625/w4-article-115230.html); BCN, Ley 21.236 (https://www.bcn.cl/leychile/navegar?idNorma=1146340).",
+      "prevention": "Los ejemplos de la CAE y de la tarjeta tienen pruebas que los comparan con las calculadoras."
+    },
+    {
+      "id": "guias-finiquito-honorarios-fraude-reforma",
+      "date": "2026-12-25",
+      "title": "Finiquito, umbral de honorarios, fraudes y reforma previsional",
+      "pages": [
+        {
+          "href": "/posts/finiquito-e-indemnizaciones-en-chile/",
+          "label": "Finiquito e indemnizaciones"
+        },
+        {
+          "href": "/posts/boleta-honorarios-2026-retencion-cobertura/",
+          "label": "Boleta de honorarios 2026"
+        },
+        {
+          "href": "/leyes/ley-20009-tarjetas-fraude/",
+          "label": "Ley 20.009 sobre fraude con tarjetas"
+        },
+        {
+          "href": "/posts/fraude-tarjeta-que-hacer/",
+          "label": "Cargo no reconocido: qué hacer"
+        },
+        {
+          "href": "/leyes/proyecto-reforma-previsional-2025/",
+          "label": "Reforma previsional"
+        }
+      ],
+      "wrong": [
+        "La guía de finiquito pagaba las vacaciones pendientes solo por los días hábiles: $300.000 en su ejemplo.",
+        "También decía que los meses sueltos se pagan en proporción en la indemnización por años de servicio, y no mencionaba la indemnización por término de obra o faena.",
+        "La guía de honorarios fijaba el umbral para cotizar en la Operación Renta 2026 en $2.767.765, con el ingreso mínimo de 2026.",
+        "La ficha de la Ley 20.009 presentaba las 35 UF como el máximo que responde el titular y no explicaba el reclamo por operaciones anteriores al aviso.",
+        "La guía de cargos no reconocidos contaba los 30 días para entregar la denuncia desde el aviso o la declaración jurada.",
+        "La ficha de la reforma previsional atribuía contenidos a artículos equivocados."
+      ],
+      "fixed": [
+        "Se suman los sábados, domingos y festivos del período. El mismo ejemplo da $450.000.",
+        "Una fracción superior a seis meses cuenta como un año más y una menor no suma. El término de obra o faena da 2,5 días de remuneración por mes trabajado.",
+        "El umbral es $2.645.000.",
+        "Las 35 UF determinan el plazo de devolución. La ficha explica los plazos para reclamar, la denuncia obligatoria y cuándo el banco puede pedir a un juez la suspensión.",
+        "Los 30 días corridos se cuentan desde el reclamo.",
+        "La tabla indica los artículos de la ley publicada."
+      ],
+      "affected": "Quienes calcularon su finiquito con la guía, tenían honorarios anuales entre $2.645.000 y $2.767.765, o usaron la ficha para decidir si reclamar un fraude.",
+      "sources": "Dirección del Trabajo, compensación del feriado (https://www.dt.gob.cl/portal/1628/w3-article-60200.html); BCN, Código del Trabajo, artículos 67, 73, 163 y 172 (https://www.bcn.cl/leychile/navegar?idNorma=207436); SII, guía práctica de Renta 2026 (https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf); BCN, Ley 20.009 (https://www.bcn.cl/leychile/navegar?idNorma=236736); BCN, Ley 21.735 (https://www.bcn.cl/leychile/navegar?idNorma=1212060).",
+      "prevention": "El ejemplo de vacaciones y el umbral de honorarios tienen pruebas que los comparan con las calculadoras."
+    },
+    {
       "id": "renegociacion-uf-plazos",
       "date": "2026-12-25",
       "title": "Exclusiones de la renegociación, umbral de fraudes y plazos con decimales",

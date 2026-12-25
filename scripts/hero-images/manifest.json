@@ -75,7 +75,7 @@
     },
     {
       "slug": "boleta-honorarios-2026-retencion-cobertura",
-      "sourceContentHash": "9b160aef994a88747ece05ccb6439658726e955287c31f280edb5259b9ff8409",
+      "sourceContentHash": "1b501709efa0c5c6482df12c40ecf07fb6ebe42d7718b12b1c4edabf5fe12fc9",
       "title": "Boleta de honorarios 2026: retención 15,25%, líquido recibido y cobertura anual",
       "tags": [
         "boletas",
@@ -104,12 +104,12 @@
         "Fuentes y referencias primarias"
       ],
       "bodyExcerpt": "Emites boletas y cada mes te preguntas lo mismo: ¿cuánto me llega realmente? En 2026 la respuesta cambia porque subió la retención. Esta guía separa tres cosas que suelen confundirse: la retención mensual que se aplica al emitir cada boleta, el cálculo de cotizaciones que ocurre en Operación Renta y la cobertura anual que resulta de ese proceso. ## Qué hacer ahora (5 minutos) Desde el 1 de enero de 2026, la retención de boletas sube a **15,25%**. Este aumento forma parte del escalamiento gradual establecido por la ** **, cuyo cronograma hasta 2028 es: | Año | Retención sobre bruto boleteado | | -------- | ------------------------------- | | 2025 | 14,5% | | **2026** | **15,25%** ← vigente | | 2027 | 16,0% | | 2028 | 17,0% | El porcentaje de 2028 es el nivel de régimen permanente. Fuente: . Ejemplo simple oficial (SII) con la tasa 2026: - Boleta por $100.000. - Retención 15,25% = $15.250. - Líquido recibido = **$84.750**. 1. Calcula tu líquido por boleta con retención 2026: 15,25%. 2. Separa esa retención mensual de la cotización anual de Operación Renta. 3. Revisa tu total anual boleteado para estimar si cotizas o quedas eximido por umbral. 4. Confirma tu afiliación previsional/sal",
-      "wordCount": 1050,
+      "wordCount": 1074,
       "sourceFile": "boleta-honorarios-2026-retencion-cobertura.md"
     },
     {
       "slug": "cae-costo-real-credito-chile",
-      "sourceContentHash": "d5d09b822f486f1d68c7734ed43b300a77f0466daebc8705dbe5e724a7f986f8",
+      "sourceContentHash": "876f677ae0bc2ab253b14c1b6548f046ea88d9f8e180db36230bd6718ed83eb1",
       "title": "CAE de un crédito: qué es, cómo se calcula y por qué la tasa sola engaña",
       "tags": [
         "credito",
@@ -139,7 +139,7 @@
         "Cómo funciona la cuota: lo que pagas y a qué va"
       ],
       "bodyExcerpt": "Cuando comparas créditos, el número que más te empujan es la cuota o la tasa mensual. El problema es que ninguna de esas dos cifras, por sí sola, te dice cuánto terminarás pagando en total. La **CAE** existe precisamente para cerrar esa trampa. Usa esta guía si todavía estás evaluando una oferta, una repactación o un prepago. Si tu problema ya no es comparar sino ordenar deudas vencidas o revisar qué aparece a tu nombre, cambia de ruta: primero diagnóstico; después, si corresponde, salida formal. Para llevar la comparación a números, abre la . Si el crédito ya existe y estás decidiendo un abono, prueba también la . ## Dos CAE que no tienen nada que ver entre sí Antes de entrar al tema, hay que despejar una confusión frecuente de vocabulario chileno: - **CAE (Carga Anual Equivalente):** Indicador del costo total anual de un crédito. Incluye tasas, comisiones y seguros. Es el número que te permite comparar dos créditos de forma justa. - **CAE (Crédito con Aval del Estado):** Préstamo estudiantil gestionado por la Comisión Ingresa. No tiene relación directa con el indicador financiero anterior. En esta guía, \"CAE\" siempre se refiere al primer significado: el indicador de costo del cré",
-      "wordCount": 2417,
+      "wordCount": 2422,
       "sourceFile": "cae-costo-real-credito-chile.md"
     },
     {
@@ -768,7 +768,7 @@
     },
     {
       "slug": "finiquito-e-indemnizaciones-en-chile",
-      "sourceContentHash": "09ddee2f4fb73209dd4d2d9ef1010c9a634dd7d8e37aacedf3e6b0cd19eb4984",
+      "sourceContentHash": "07cc9ccdc026539b7461a16d5324ca4e06712c6aa55bb2130e399215a7adc551",
       "title": "Finiquito e indemnizaciones en Chile: qué te corresponde y cómo revisarlo",
       "tags": [
         "empleo-ingresos",
@@ -798,7 +798,7 @@
         "Qué hacer si detectas un pago incompleto"
       ],
       "bodyExcerpt": "Te llega el finiquito, el empleador te apura para firmarlo ese mismo día, y tú no sabes si lo que dice es correcto. Es una situación más común de lo que parece — y firmar sin revisar puede costarte el equivalente a varios meses de sueldo. Esta guía te ayuda a entender qué debe incluir un finiquito, cómo revisar cada monto y qué hacer si los números no cuadran. ## Qué incluye normalmente un finiquito Un finiquito es el documento que liquida todos los pagos pendientes al término de una relación laboral. Bien hecho, consolida: - **Remuneraciones pendientes:** lo que se te debe del mes en curso hasta la fecha de término. - **Feriado legal proporcional:** días de vacaciones acumuladas que no alcanzaste a tomar. - **Indemnizaciones que correspondan** según causal de despido y años de servicio. - **Descuentos legales o pactados** cuando procedan (por ejemplo, anticipos de sueldo). Hay algo que muchos trabajadores no saben: no todo despido genera los mismos pagos. La causal que aparece en la carta de despido no es un detalle — es la variable que determina si te corresponde por años de servicio, si hay aviso previo o indemnización sustitutiva, y cuánto vale cada uno. Si solo quieres aislar ",
-      "wordCount": 1335,
+      "wordCount": 1576,
       "sourceFile": "finiquito-e-indemnizaciones-en-chile.md"
     },
     {
@@ -939,7 +939,7 @@
     },
     {
       "slug": "fraude-tarjeta-que-hacer",
-      "sourceContentHash": "dbfee4c9360eb2f2d849b396737666c109c0f19a51a0a14a0fe66515ce13592b",
+      "sourceContentHash": "fc8999141806d9c04a59d0225e2de106eb43cd80e1dc3651d4024a920ad8b1a4",
       "title": "Cargo no reconocido: qué hacer en 24 horas (Ley 20.009)",
       "tags": [
         "fraude",
@@ -969,7 +969,7 @@
         "Los plazos para que te devuelvan el dinero"
       ],
       "bodyExcerpt": "Revisas tu cuenta y ves un cargo que no hiciste. O peor: te llega un aviso de una transferencia que nunca autorizaste. Lo primero que sientes es pánico. Lo segundo debería ser este artículo. En Chile existe una ley que protege a las víctimas de fraude financiero. Se llama ** ** y obliga a los bancos e instituciones financieras a devolverte el dinero — siempre que sigas los pasos correctos y dentro de los plazos. > **Revisión editorial 2026-10-19:** se revalidaron los plazos de aviso, reclamo, denuncia y restitución contra la Ley 20.009, SERNAC y CMF. Se precisó que la suspensión judicial debe solicitarse dentro de los 3 días hábiles siguientes al vencimiento del plazo de restitución, no desde una comunicación de rechazo del banco. ## Tabla de contenidos ## Lo que tienes que hacer ahora mismo Si acabas de darte cuenta del fraude, no leas el artículo completo todavía. Haz esto primero: **1. Llama a tu banco o entra a la app y bloquea todo.** Pide el bloqueo inmediato de tu tarjeta y cualquier producto asociado. Hazlo ahora. Cada minuto que pasa sin bloquear es un minuto en que pueden seguir usando tus medios de pago. **2. Anota el número de atención y la hora exacta de tu llamado.** ",
-      "wordCount": 1649,
+      "wordCount": 1657,
       "sourceFile": "fraude-tarjeta-que-hacer.md"
     },
     {
@@ -1310,7 +1310,7 @@
     },
     {
       "slug": "prepago-credito-cuando-conviene-chile",
-      "sourceContentHash": "cea2b484dcfd10c0c28714b72652bbd0774c4f43972cded40aa6d4b1f1118b89",
+      "sourceContentHash": "2caf36444cac170b1efb55125841b69731ec2501768248b7b31a1ba3f1848e5d",
       "title": "¿Cuándo conviene hacer un prepago de crédito en Chile?",
       "tags": [
         "prepago",
@@ -1331,13 +1331,13 @@
       ],
       "headings": [
         "Qué pasa cuando haces un prepago",
-        "Tu derecho legal a prepagar sin multa",
+        "Tu derecho a prepagar y cuánto te pueden cobrar",
         "Cuándo conviene prepagar y cuándo no",
         "Cómo usar esta calculadora",
         "Lo que muestra el resultado y cómo interpretarlo"
       ],
       "bodyExcerpt": "Tienes un crédito vigente y un dinero extra. La pregunta inmediata es: ¿lo pago anticipadamente o hago algo más con ese dinero? La respuesta depende de cuánto te ahorras en intereses versus qué alternativas tienes. Esta guía y la calculadora te dan el primer número: el ahorro concreto en pesos que lograrías al abonar hoy. Si tu situación es un crédito hipotecario y estás evaluando el abono en ese contexto específico, la cubre cómo funciona la amortización en UF y por qué el prepago hipotecario tiene sus propias variables. ## Qué pasa cuando haces un prepago Un crédito de amortización francesa tiene cuota constante: cada mes pagas lo mismo, pero la proporción entre intereses y capital cambia. Al inicio del crédito, la mayor parte de la cuota va a intereses; con el tiempo, más cuota va al capital. Cuando haces un pago extraordinario, ese dinero se aplica directamente al **capital pendiente**. Al reducir el saldo, los intereses futuros se calculan sobre una base menor — y ahí está el ahorro. El resultado concreto depende de cuándo haces el abono: - **Al inicio del crédito:** el saldo es alto, así que reducirlo impacta muchos meses de intereses futuros. El ahorro es mayor. - **Hacia el",
-      "wordCount": 695,
+      "wordCount": 828,
       "sourceFile": "prepago-credito-cuando-conviene-chile.md"
     },
     {
@@ -1792,7 +1792,7 @@
     },
     {
       "slug": "tarjeta-credito-costo-real-chile",
-      "sourceContentHash": "c1aee41e68b9688284c09c14d77659eb853f40f5d23a2cedb0215f2e07bf34c8",
+      "sourceContentHash": "85c9bd767d6358bf69a64dfe3e320c18d5ccaaf42d1d8753296103f11836b0d8",
       "title": "Cómo calcular el costo real de una tarjeta de crédito en Chile",
       "tags": [
         "tarjeta-credito",
@@ -1819,7 +1819,7 @@
         "Señales de que la deuda rotativa ya es un problema"
       ],
       "bodyExcerpt": "Una tarjeta de crédito te da liquidez inmediata, pero tiene un precio. Ese precio no siempre es obvio porque los estados de cuenta muestran el pago mínimo — una cifra baja que parece manejable — sin mostrar cuánto terminarás pagando si te quedas en ese nivel. Antes de usar la calculadora, conviene entender por qué ese número importa. Si estás evaluando pedir un crédito nuevo o comparar ofertas, complementa esto con la , que explica cómo comparar el costo total de un crédito antes de firmar. ## Cómo funciona el interés en una tarjeta Las tarjetas de crédito cobran interés sobre el **saldo vigente** cada período de facturación. La tasa puede expresarse mensual o anual, y varía según el emisor y el segmento de la tarjeta. La CMF publica la ** ** para tarjetas, que es el techo legal que ningún emisor puede superar. El mecanismo central es este: si no pagas el saldo completo al vencimiento del estado de cuenta, sobre el saldo restante se . Esos intereses se suman al siguiente saldo, y el ciclo continúa. A diferencia de un crédito de consumo con cuota fija, la tarjeta no tiene fecha de término definida si solo pagas el mínimo. El plazo de pago depende completamente de cuánto abonas cada ",
-      "wordCount": 977,
+      "wordCount": 1070,
       "sourceFile": "tarjeta-credito-costo-real-chile.md"
     },
     {

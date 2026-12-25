@@ -5,7 +5,7 @@ description: "Guía práctica para entender la CAE en Chile, qué incluye frente
 slug: cae-costo-real-credito-chile
 author: "Equipo Monedario"
 pubDate: 2026-03-02T19:00:00Z
-updatedDate: 2026-09-18T00:00:00Z
+updatedDate: 2026-12-25T12:00:00Z
 tags:
   - credito
   - cae
@@ -20,7 +20,7 @@ lang: es-CL
 featured: false
 draft: false
 heroImage: /images/hero/cae-costo-real-credito-chile.avif
-articleAdvisory: "Guía educativa; no reemplaza revisar tu oferta específica ni la hoja precontractual antes de firmar."
+articleAdvisory: "Guía educativa; no reemplaza revisar tu oferta específica ni la Hoja de Resumen antes de firmar."
 articleLead:
   answer: "Si estás comparando un crédito nuevo, la pregunta correcta no es '¿qué cuota me ofrecen?' sino '¿cuánto me costará en total?'. Para eso mira CAE y costo total en pesos, no solo la tasa ni la primera cuota. Si la deuda ya existe y no la puedes sostener, esta guía ya no es suficiente."
   calculatorHref: "/calculadoras/credito-consumo/"
@@ -38,7 +38,7 @@ articleLead:
     - "Cómo separar CAE, tasa nominal, cuota y costo total en pesos."
     - "Cuándo dejar de comparar y pasar a ordenar una deuda ya existente."
   limits:
-    - "No reemplaza la hoja de información precontractual del oferente."
+    - "No reemplaza la Hoja de Resumen del oferente."
     - "No audita automáticamente la legalidad del contrato."
     - "No sirve para casos de insolvencia o renegociación formal."
 reviewPolicy:
@@ -75,7 +75,7 @@ La **CAE (Carga Anual Equivalente)** es un indicador expresado como porcentaje a
 
 Un ejemplo directo:
 
-- Crédito A: tasa 1,8% mensual, sin seguro ni gastos → CAE ≈ 23,9%
+- Crédito A: tasa 1,8% mensual, sin seguro ni gastos → CAE = 21,6%
 - Crédito B: tasa 1,5% mensual, seguro de $8.000/mes + gastos de $60.000 → CAE puede superar al A según monto y plazo
 
 La tasa de interés mensual de B parece más barata. La CAE revela que puede ser más cara.
@@ -110,7 +110,7 @@ Este es el punto central. La tasa de interés mensual y la CAE son cosas distint
 | Plazo                   | 24 meses       | 24 meses                              |
 | Comisión de originación | $0             | $80.000                               |
 | Seguro de desgravamen   | $0             | $3.500/mes                            |
-| **CAE anual**           | **~19,6%**     | **~29,2%**                            |
+| **CAE anual**           | **18,0%**      | **25,9%**                             |
 | Cuota mensual aprox.    | $99.848        | $103.348                              |
 | **Total pagado**        | **$2.396.352** | **$2.480.352 + $80.000 = $2.560.352** |
 
@@ -134,11 +134,11 @@ Puedes recibir un crédito completamente legal respecto de la TMC y, aun así, c
 
 No necesitas calcularlo a mano, pero entender la lógica evita que te vendan un número distorsionado.
 
-La CAE se obtiene encontrando la tasa anual que iguala el valor presente de todos los flujos del crédito (cuotas + seguros + costos) con el monto efectivamente recibido. Es el equivalente anual de la tasa interna de retorno del prestamista.
+La CAE se obtiene buscando la tasa mensual que iguala el valor presente de todos los pagos del crédito (cuotas, seguros y costos) con el monto que recibes, y **multiplicándola por 12**. No se capitaliza: un crédito al 1,5% mensual sin otros costos tiene una CAE de 18%, no de 19,6%. Así la define el [Decreto 43 de 2012](https://www.bcn.cl/leychile/navegar?idNorma=1041744) para los créditos de consumo.
 
 Lo que sí puedes hacer sin fórmulas:
 
-1. Pide la **Hoja de Información Precontractual** antes de firmar. La CMF exige que los prestamistas la entreguen e incluya la CAE expresamente.
+1. Pide la **Hoja de Resumen** antes de firmar. El [Decreto 43 de 2012](https://www.bcn.cl/leychile/navegar?idNorma=1041744) obliga a incluirla en las cotizaciones de créditos de consumo para que puedas comparar.
 2. Compara la CAE entre dos ofertas del mismo monto, plazo y tipo de crédito. No compares CAE de créditos de montos o plazos muy distintos: el indicador puede distorsionarse.
 3. Calcula el **costo total en pesos**: multiplica la cuota mensual por el número de cuotas y suma gastos iniciales. Ese número es el costo absoluto más claro.
 
@@ -151,11 +151,11 @@ Ejemplo numérico con dos escenarios comparables (crédito de consumo, $3.000.00
 | Gastos iniciales       | $0         | $65.000                           |
 | Cuota mensual estimada | $113.951   | $117.957                          |
 | Total pagado           | $4.102.236 | $4.246.452 + $65.000 = $4.311.452 |
-| CAE aproximado         | 23,9%      | 29,1%                             |
+| CAE                    | 21,6%      | 25,8%                             |
 
 La opción B tiene tasa más baja pero cuota más alta y costo total mayor. Sin la CAE, la comparación engaña.
 
-> Los valores anteriores son ejemplos ilustrativos calculados para fines educativos. Las condiciones reales varían según institución, perfil de riesgo y momento de contratación. Verifica siempre con la Hoja de Información Precontractual de cada oferta.
+> Los valores anteriores son ejemplos ilustrativos calculados para fines educativos. Las condiciones reales varían según institución, perfil de riesgo y momento de contratación. Verifica siempre con la Hoja de Resumen de cada oferta.
 
 ## Cómo funciona la cuota: lo que pagas y a qué va
 
@@ -170,7 +170,7 @@ Al inicio del crédito, la mayor parte de la cuota son intereses. Con el tiempo,
 
 ## Prepago anticipado: tu derecho y cuándo conviene
 
-En Chile, tienes derecho a prepagar un crédito de consumo en la gran mayoría de los casos (Ley N° 18.010), pero se necesita el consentimiento del acreedor si prepagas menos del 10% del capital adeudado o si el crédito supera las 5.000 UF. El banco puede cobrar una comisión de prepago con tope legal de un mes de intereses en operaciones no reajustables (en pesos) o de un mes y medio en operaciones reajustables (en UF), calculada sobre el capital prepagado.
+En Chile, tienes derecho a prepagar un crédito de consumo (Ley N° 18.010, art. 10), sin importar su monto ([Ley N° 19.496, art. 3](https://www.bcn.cl/leychile/navegar?idNorma=1160403)). Solo se necesita el consentimiento del acreedor si prepagas menos del 10% del saldo. El banco puede cobrar una comisión de prepago con tope legal de un mes de intereses en operaciones no reajustables (en pesos) o de un mes y medio en operaciones reajustables (en UF), calculada sobre el capital prepagado.
 
 Si planeas prepagar, el momento óptimo es durante el primer tercio del plazo, cuando el saldo de capital aún es alto y los intereses futuros evitados son mayores. Pregunta el costo de prepago antes de contratar.
 
@@ -204,7 +204,7 @@ En hipotecarios la CAE incluye seguros de incendio y desgravamen. Para entender 
 4. **Pide el cuadro de amortización completo** (todas las cuotas, con capital e interés desglosados).
 5. **Calcula el total pagado:** cuota × número de cuotas. Ese número real, no la tasa, es lo que te cuesta el crédito.
 6. **Averigua el costo de prepago** si crees que podrías pagar anticipado.
-7. **Exige la Hoja de Información Precontractual** antes de firmar. Es un derecho; si se niegan, es señal de alerta regulatoria.
+7. **Exige la Hoja de Resumen** antes de firmar. Es un derecho; si se niegan, es señal de alerta regulatoria.
 
 ## Errores comunes al comparar créditos
 
@@ -212,13 +212,13 @@ En hipotecarios la CAE incluye seguros de incendio y desgravamen. Para entender 
 2. **Comparar CAE entre créditos de montos muy distintos.** Un crédito pequeño con gastos fijos altos puede tener CAE alto aunque la tasa sea razonable.
 3. **Ignorar el plazo.** Un CAE más bajo con el doble de plazo puede implicar pagar más en total.
 4. **Aceptar verbal que "no hay seguros" sin revisar el contrato.** Los seguros obligatorios deben aparecer en el contrato y en la CAE.
-5. **No pedir la Hoja de Información Precontractual.** La CMF obliga a los prestamistas regulados a entregarla antes de firmar.
+5. **No pedir la Hoja de Resumen.** El Decreto 43 de 2012 obliga a incluirla en la cotización.
 6. **Confundir TMC con CAE.** La TMC es un techo legal de interés; la CAE es un indicador comparativo de costo total. Un crédito puede ser legal respecto de la TMC y aun así ser caro frente a otra oferta.
 7. **Refinanciar sin hacer cuentas.** Extender el plazo puede bajar la cuota mensual, pero suele elevar el costo total significativamente.
 
 ## Si te pasa X, haz Y
 
-- **El prestamista no te muestra la CAE antes de firmar:** exige la Hoja de Información Precontractual. Si se niegan, puedes reportarlo a SERNAC.
+- **El prestamista no te muestra la CAE antes de firmar:** exige la Hoja de Resumen. Si se niegan, puedes reportarlo a SERNAC.
 - **La CAE ofrecida supera la de otro banco por el mismo monto y plazo:** negocia o cambia de institución. La portabilidad financiera permite llevarte deudas entre bancos.
 - **No entiendes por qué la CAE es distinta en dos sucursales del mismo banco:** pide que te detallen qué seguros u otros costos están incluidos en cada versión.
 - **Quieres saber si tu deuda actual podría exceder el límite legal:** consulta la TMC vigente en la CMF para el segmento de tu crédito y pide el detalle de tasa, intereses y cargos del contrato. No uses la CAE como reemplazo de esa revisión.
@@ -254,4 +254,4 @@ La información de esta guía se basa en la normativa vigente a marzo de 2026. L
 - **CMF — Tasa Máxima Convencional:** [cmfchile.cl](https://www.cmfchile.cl/portal/estadisticas/617/w3-propertyvalue-43345.html?indice=15.1)
 - **SERNAC — Derechos del consumidor financiero, simulador de créditos y denuncias:** [sernac.cl](https://www.sernac.cl)
 - **Ley N° 18.010 — Operaciones de crédito de dinero (prepago, tasa, TMC):** [bcn.cl](https://www.bcn.cl/leychile/navegar?idNorma=29438)
-- **CMF Educa — Crédito de consumo y Hoja de Información Precontractual:** [cmfchile.cl/educa](https://www.cmfchile.cl/educa/621/w3-propertyvalue-43579.html)
+- **CMF Educa — Crédito de consumo y Hoja de Resumen:** [cmfchile.cl/educa](https://www.cmfchile.cl/educa/621/w3-propertyvalue-43579.html)
