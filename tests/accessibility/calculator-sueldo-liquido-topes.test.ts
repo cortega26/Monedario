@@ -36,18 +36,27 @@ async function openSharedLink(page: Page, profile = {}) {
   const context = await page.context().browser()!.newContext();
   const other = await context.newPage();
   const url = new URL(link!);
+  expect(url.search).toBe("");
+  expect(url.hash).toContain("bruto=");
   await other.goto(new URL(PATH, page.url()).href);
   await other.waitForLoadState("networkidle");
   for (const [selector, value] of Object.entries(profile)) {
     await other.locator(selector).fill(String(value));
   }
   await other.waitForTimeout(700);
-  await other.goto(new URL(url.pathname + url.search, page.url()).href);
+  // Abrir el enlace en una navegación nueva (como abrirlo desde otro chat):
+  // conservaría localStorage de la persona, pero no recarga si solo cambia `#`.
+  await other.goto("about:blank");
+  await other.goto(
+    new URL(url.pathname + url.search + url.hash, page.url()).href
+  );
   await other.waitForLoadState("networkidle");
   await expect(other.locator(RESULT)).toHaveAttribute(
     "data-result-state",
     "result"
   );
+  expect(new URL(other.url()).search).toBe("");
+  expect(new URL(other.url()).hash).toBe("");
   return other;
 }
 

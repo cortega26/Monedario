@@ -334,14 +334,34 @@ function handleCalculate(moveFocus = true): void {
 
     const grossBase = rawInputEscalado + gratificacion + horasExtra;
     const noImponiblesExtra = colacion + movilizacion;
-    const taxableAdjusted =
+    const imponibleEscalado =
       imponible !== undefined
-        ? imponible + gratificacion + horasExtra
+        ? Math.round(imponible * jornadaFraction)
+        : undefined;
+    const taxableAdjusted =
+      imponibleEscalado !== undefined
+        ? imponibleEscalado + gratificacion + horasExtra
         : noImponiblesExtra > 0
           ? Math.max(0, rawInputEscalado - noImponiblesExtra) +
             gratificacion +
             horasExtra
           : undefined;
+
+    if (taxableAdjusted !== undefined && taxableAdjusted <= 0) {
+      showError(
+        "Colación y movilización no pueden ser iguales o mayores que tu sueldo bruto."
+      );
+      renderInvalidResultState();
+      setLoading(false);
+      return;
+    }
+
+    if (taxableAdjusted !== undefined && taxableAdjusted > grossBase) {
+      showError("El sueldo imponible no puede ser mayor que el sueldo bruto.");
+      renderInvalidResultState();
+      setLoading(false);
+      return;
+    }
 
     const salary = {
       ...common,
@@ -352,11 +372,9 @@ function handleCalculate(moveFocus = true): void {
     let resultado;
     try {
       resultado = calculateNetSalary({ ...salary, afpRatePercent });
-    } catch (error) {
+    } catch {
       showError(
-        error instanceof Error
-          ? error.message
-          : "No se pudo calcular el sueldo líquido."
+        "Revisa los montos ingresados: no se pudo calcular el sueldo líquido."
       );
       renderInvalidResultState();
       setLoading(false);
@@ -466,7 +484,7 @@ export function setupFormListeners(): void {
       const btnDefault = btn?.innerHTML ?? "";
       try {
         await navigator.clipboard.writeText(
-          `${location.origin}${location.pathname}?${p}`
+          `${location.origin}${location.pathname}#${p}`
         );
         btn.textContent = "¡Enlace copiado!";
         trackAnalyticsEvent("calculator_copy_link", {
@@ -589,16 +607,52 @@ export function setupFormListeners(): void {
 
   // ── URL parameter pre-fill ──
   // Un enlace con monto trae todos sus datos: no se mezcla con los que el sitio
-  // recuerda de quien lo abre.
-  const params = new URLSearchParams(window.location.search);
+  // recuerda de quien lo abre. Prefiere el fragmento `#` (no se envía al
+  // servidor) y mantiene compatibilidad con enlaces antiguos por `?`.
+  const readSharedParams = () => {
+    const hashRaw = window.location.hash.startsWith("#m=")
+      ? ""
+      : window.location.hash.replace(/^#/, "");
+    const hashParams = new URLSearchParams(hashRaw);
+    const queryParams = new URLSearchParams(window.location.search);
+    return isSharedLink(hashParams) ? hashParams : queryParams;
+  };
+
+  const applySharedParams = (p: URLSearchParams) => {
+    fillFromSharedLink(p, updateModoUI);
+    setTimeout(() => document.getElementById("calcBtn")?.click(), 100);
+  };
+
+  const params = readSharedParams();
   const shared = isSharedLink(params);
   const root = document.getElementById("main-content");
   if (shared && root) root.dataset.profilePrefill = "off";
-  document.addEventListener("DOMContentLoaded", () => {
-    fillFromSharedLink(params, updateModoUI);
-    if (shared) {
-      setTimeout(() => document.getElementById("calcBtn")?.click(), 100);
+  if (shared) {
+    try {
+      window.history.replaceState(null, "", window.location.pathname);
+    } catch {
+      // Ignore history restrictions in sandboxed frames
     }
+  }
+  const applySharedLink = () => {
+    if (shared) applySharedParams(params);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applySharedLink, {
+      once: true,
+    });
+  } else {
+    applySharedLink();
+  }
+  window.addEventListener("hashchange", () => {
+    const nextParams = readSharedParams();
+    if (!isSharedLink(nextParams)) return;
+    try {
+      window.history.replaceState(null, "", window.location.pathname);
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+    applySharedParams(nextParams);
   });
 
   // ── Scenario panel ──

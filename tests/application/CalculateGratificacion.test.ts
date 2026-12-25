@@ -90,6 +90,17 @@ describe("CalculateGratificacion — validaciones de entrada", () => {
       calculateGratificacion({ modalidad: "A", remuneracionMensual: 600_000, imm: 0 })
     ).toMatchObject({ ok: false, reason: "invalid_input" });
   });
+
+  it("en modalidad B rechaza remuneración del trabajador mayor que el total de la empresa", () => {
+    expect(
+      calculateGratificacion({
+        modalidad: "B",
+        utilidadesLiquidasEjercicio: 200_000_000,
+        remuneracionAnualTrabajador: 200_000_000,
+        remuneracionAnualEmpresa: 100_000_000,
+      })
+    ).toMatchObject({ ok: false, reason: "invalid_input" });
+  });
 });
 
 describe("CalculateGratificacion — anti-drift (ejemplos de metodología)", () => {

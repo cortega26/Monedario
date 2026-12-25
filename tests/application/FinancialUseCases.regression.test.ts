@@ -236,7 +236,9 @@ describe("Regression - Crédito de Consumo", () => {
     });
     expect(round2(result.monthlyPaymentTotal)).toBe(251566.68);
     expect(round2(result.totalPaid)).toBe(9176400.56);
-    expect(round2(result.totalInterest)).toBe(4176400.56);
+    expect(round2(result.totalInterest)).toBe(3858400.56);
+    expect(round2(result.totalInsurance)).toBe(198000);
+    expect(round2(result.totalCreditCost)).toBe(4176400.56);
     expect(round2(result.caePercent)).toBe(45.8);
   });
 
@@ -251,7 +253,9 @@ describe("Regression - Crédito de Consumo", () => {
     });
     expect(round2(result.monthlyPaymentTotal)).toBe(567999.89);
     expect(round2(result.totalPaid)).toBe(34299993.51);
-    expect(round2(result.totalInterest)).toBe(22299993.51);
+    expect(round2(result.totalInterest)).toBe(21599993.51);
+    expect(round2(result.totalInsurance)).toBe(480000);
+    expect(round2(result.totalCreditCost)).toBe(22299993.51);
     expect(round2(result.caePercent)).toBe(53.67);
   });
 

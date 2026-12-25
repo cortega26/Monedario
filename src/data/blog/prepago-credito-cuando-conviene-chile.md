@@ -80,7 +80,7 @@ La [Ley 18.010 (art. 10)](https://www.bcn.cl/leychile/navegar?idNorma=29438) te 
 
 Dos condiciones más:
 
-- **Abonos menores al 10% del saldo:** el acreedor debe aceptarlos.
+- **Abonos menores al 10% del saldo:** requieren el consentimiento del acreedor (desde el 10% en adelante es tu derecho legal).
 - **Créditos que no son de consumidor, por ejemplo para un negocio:** la Ley 18.010 garantiza el prepago hasta 5.000 UF de capital. Sobre ese monto, se acuerda con el acreedor.
 
 El artículo no distingue entre créditos de consumo e hipotecarios. Revisa también la cláusula de prepago de tu contrato, que puede fijar una comisión menor. Si te cobran más que el máximo, reclama por escrito a la institución. La ley obliga a restituir lo cobrado en exceso, y puedes acudir al **SERNAC** o a la **CMF**.

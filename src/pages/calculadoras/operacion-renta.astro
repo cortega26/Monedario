@@ -78,8 +78,8 @@ const operacionRentaPresets = [
     },
   },
   {
-    label: "Sueldo + APV Rég. B",
-    hint: "$24M + $1,8M",
+    label: "Sueldo + APV Rég. B directo",
+    hint: "$24M + $1,8M directo",
     values: {
       "renta-neta-sueldos": 24_000_000,
       "honorarios-brutos": "",
@@ -310,7 +310,7 @@ const operacionRentaFaqs = [
             label="Impuesto único retenido ($)"
             placeholder="Ej: 800000"
             min="0"
-            hint="Lo retiene tu empleador mensualmente. Está en el certificado de remuneraciones (F1887)."
+            hint="Lo retiene tu empleador mensualmente. Está en el Certificado N°6 de remuneraciones (que resume la DJ F1887 de tu empleador)."
           />
 
           <CalculatorField
@@ -394,7 +394,12 @@ const operacionRentaFaqs = [
             }}
           />
           <p id="apv-regimen-b-hint" class="mt-1 text-xs text-muted">
-            Solo Régimen B rebaja la base imponible del IGC. Tope: 600 UF.{" "}
+            Solo Régimen B rebaja la base imponible del IGC (tope: 600 UF).
+            Ingresa aquí únicamente aportes por{" "}
+            <strong>depósito directo</strong>: si te descontaron APV Régimen B
+            por planilla, tu empleador ya lo rebajó en la Renta Total Neta
+            Pagada del Certificado N°6 (ingresarlo de nuevo duplicaría la
+            rebaja).{" "}
             <a href={apvPath} class="underline">
               ¿Cuál régimen te conviene?
             </a>
@@ -979,10 +984,8 @@ const operacionRentaFaqs = [
     );
     if (delta) banner.append(delta);
 
-    const totalRetenciones =
-      resultado.impuestoUnicoRetenido + resultado.ppmHonorarios;
     const balanceChart = buildComparisonBars(
-      "Impuesto calculado vs. retenciones ya pagadas",
+      "Impuesto calculado vs. créditos y retenciones disponibles",
       [
         {
           label: "Impuesto Global Complementario",
@@ -990,8 +993,8 @@ const operacionRentaFaqs = [
           tone: "danger",
         },
         {
-          label: "Retenciones y PPM pagados",
-          value: totalRetenciones,
+          label: "Retenciones disponibles para impuesto",
+          value: resultado.totalCreditosRetenciones,
           tone: "success",
         },
       ],

@@ -445,7 +445,12 @@ const calculatorNextStepItems = [
     });
 
     if (!result.ok) {
-      if (!options.silent) {
+      const showPeriodMessage =
+        !options.silent ||
+        result.reason === "after_range" ||
+        result.reason === "latest_month" ||
+        result.reason === "before_range";
+      if (showPeriodMessage) {
         const msgs: Record<string, string> = {
           before_range: `El dataset comienza en ${serieData.first}. Selecciona un período más reciente.`,
           latest_month: `El mes elegido es el último con IPC publicado (${serieData.lastLabel}). Elige uno anterior.`,
@@ -456,6 +461,12 @@ const calculatorNextStepItems = [
         resultadoError.textContent =
           msgs[result.reason] ?? "Error al calcular.";
         resultadoError.classList.remove("hidden");
+        resultadoValor.textContent = "—";
+        resultadoPct.textContent = "";
+        resultadoDetalle.textContent = "";
+        document
+          .getElementById("share-calculator-result")
+          ?.classList.add("hidden");
       }
       return;
     }

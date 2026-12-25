@@ -338,6 +338,7 @@ const fmtClp = formatCLP;
     resBruto.textContent = "—";
     resultadoExampleBadge?.classList.add("hidden");
     resultadoNota.textContent = INVALID_RESULT_MESSAGE;
+    document.getElementById("share-calculator-result")?.classList.add("hidden");
     markResultState(resultado, "invalid");
   }
 
@@ -364,6 +365,11 @@ const fmtClp = formatCLP;
     checkField();
     if (!montoInput.value.trim()) {
       restoreExample();
+      return;
+    }
+
+    if (montoInput.value.trim().startsWith("-")) {
+      showError("Ingresa un monto válido mayor que cero.");
       return;
     }
 

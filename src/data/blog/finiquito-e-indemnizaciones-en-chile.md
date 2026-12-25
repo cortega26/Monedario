@@ -191,9 +191,14 @@ Sí. La Dirección del Trabajo ofrece mediación gratuita y puede citar al emple
 
 ### ¿Hay plazo para reclamar?
 
-La acción laboral para reclamar derechos derivados de un finiquito prescribe en 2 años desde la fecha de término del contrato. No lo dejes para después.
+Depende de lo que reclames:
+
+- **Despido injustificado, indebido o improcedente (art. 168 del Código del Trabajo):** tienes **60 días hábiles** desde la separación para demandar. Si ingresas un reclamo ante la Inspección del Trabajo, ese plazo se suspende mientras dura el trámite, con un tope máximo total de **90 días hábiles** desde la separación.
+- **Otras acciones derivadas del contrato de trabajo (art. 510 inc. 2°):** prescriben en **6 meses** contados desde la terminación de los servicios. El plazo de 2 años del inciso 1° rige para derechos exigibles mientras el contrato estuvo vigente, no desde el término.
+
+No lo dejes para después: el plazo de 60 días hábiles corre rápido.
 
 ## Fuentes oficiales recomendadas
 
-- Código del Trabajo (artículos 159, 160, 161, 163 y 168): https://www.bcn.cl/leychile/navegar?idNorma=207436
+- Código del Trabajo (artículos 159, 160, 161, 163, 168 y 510): https://www.bcn.cl/leychile/navegar?idNorma=207436
 - Dirección del Trabajo — portal de temas laborales y causales de término: https://www.dt.gob.cl/portal/1626/w3-channel.html

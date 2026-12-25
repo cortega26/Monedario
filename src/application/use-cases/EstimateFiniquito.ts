@@ -235,6 +235,12 @@ function resolveServiceYears(
   additionalMonthsWorked: number,
   additionalDaysWorked: number
 ) {
+  if (yearsWorked < 1) {
+    return {
+      serviceYearsCounted: 0,
+      cappedServiceYears: 0,
+    };
+  }
   const fractionInMonths =
     additionalMonthsWorked + additionalDaysWorked / DAYS_PER_MONTH_FOR_SALARY;
   const serviceYearsCounted =

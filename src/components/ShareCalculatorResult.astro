@@ -198,14 +198,13 @@
 
   window.showShareResult = showShareResultFn;
 
-  function restoreFromSharedHash(): void {
-    const snapshot = decodeHashToFormSnapshot(window.location.hash);
-    if (!snapshot) return;
-
-    const formCard = document.getElementById("calculator-form-card");
-    if (!formCard) return;
-
-    // Strip the hash immediately so financial figures don't linger in history.
+  // Capture and strip #m= immediately so financial figures never linger in
+  // browser history, then apply once window "load" has fired and every page
+  // module script has registered its form/button listeners.
+  const pendingSharedSnapshot = decodeHashToFormSnapshot(window.location.hash);
+  if (pendingSharedSnapshot) {
+    const mainRoot = document.getElementById("main-content");
+    if (mainRoot) mainRoot.dataset.profilePrefill = "off";
     try {
       window.history.replaceState(
         null,
@@ -215,6 +214,11 @@
     } catch {
       // Ignore history restrictions in sandboxed frames
     }
+  }
+
+  function applyAndCalculateSnapshot(snapshot: Record<string, string>): void {
+    const formCard = document.getElementById("calculator-form-card");
+    if (!formCard) return;
 
     const applied = applyShareableFormSnapshot(formCard, snapshot);
     if (applied > 0) {
@@ -227,11 +231,31 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", restoreFromSharedHash, {
-      once: true,
-    });
-  } else {
-    window.setTimeout(restoreFromSharedHash, 0);
+  function restoreFromSharedHash(): void {
+    if (!pendingSharedSnapshot) return;
+    applyAndCalculateSnapshot(pendingSharedSnapshot);
   }
+
+  if (pendingSharedSnapshot) {
+    if (document.readyState === "complete") {
+      window.setTimeout(restoreFromSharedHash, 0);
+    } else {
+      window.addEventListener("load", restoreFromSharedHash, { once: true });
+    }
+  }
+
+  window.addEventListener("hashchange", () => {
+    const nextSnapshot = decodeHashToFormSnapshot(window.location.hash);
+    if (!nextSnapshot) return;
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`
+      );
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+    applyAndCalculateSnapshot(nextSnapshot);
+  });
 </script>

@@ -20,7 +20,7 @@ lang: es-CL
 featured: false
 draft: false
 heroImage: /images/hero/cae-costo-real-credito-chile.avif
-articleAdvisory: "Guía educativa; no reemplaza revisar tu oferta específica ni la Hoja de Resumen antes de firmar."
+articleAdvisory: "Guía educativa; no reemplaza revisar tu oferta específica ni la Hoja Resumen antes de firmar."
 articleLead:
   answer: "Si estás comparando un crédito nuevo, la pregunta correcta no es '¿qué cuota me ofrecen?' sino '¿cuánto me costará en total?'. Para eso mira CAE y costo total en pesos, no solo la tasa ni la primera cuota. Si la deuda ya existe y no la puedes sostener, esta guía ya no es suficiente."
   calculatorHref: "/calculadoras/credito-consumo/"
@@ -38,7 +38,7 @@ articleLead:
     - "Cómo separar CAE, tasa nominal, cuota y costo total en pesos."
     - "Cuándo dejar de comparar y pasar a ordenar una deuda ya existente."
   limits:
-    - "No reemplaza la Hoja de Resumen del oferente."
+    - "No reemplaza la Hoja Resumen del oferente."
     - "No audita automáticamente la legalidad del contrato."
     - "No sirve para casos de insolvencia o renegociación formal."
 reviewPolicy:
@@ -138,7 +138,7 @@ La CAE se obtiene buscando la tasa mensual que iguala el valor presente de todos
 
 Lo que sí puedes hacer sin fórmulas:
 
-1. Pide la **Hoja de Resumen** antes de firmar. El [Decreto 43 de 2012](https://www.bcn.cl/leychile/navegar?idNorma=1041744) obliga a incluirla en las cotizaciones de créditos de consumo para que puedas comparar.
+1. Pide la **Hoja Resumen** antes de firmar. El [Decreto 43 de 2012](https://www.bcn.cl/leychile/navegar?idNorma=1041744) obliga a incluirla en las cotizaciones de créditos de consumo para que puedas comparar.
 2. Compara la CAE entre dos ofertas del mismo monto, plazo y tipo de crédito. No compares CAE de créditos de montos o plazos muy distintos: el indicador puede distorsionarse.
 3. Calcula el **costo total en pesos**: multiplica la cuota mensual por el número de cuotas y suma gastos iniciales. Ese número es el costo absoluto más claro.
 
@@ -155,7 +155,7 @@ Ejemplo numérico con dos escenarios comparables (crédito de consumo, $3.000.00
 
 La opción B tiene tasa más baja pero cuota más alta y costo total mayor. Sin la CAE, la comparación engaña.
 
-> Los valores anteriores son ejemplos ilustrativos calculados para fines educativos. Las condiciones reales varían según institución, perfil de riesgo y momento de contratación. Verifica siempre con la Hoja de Resumen de cada oferta.
+> Los valores anteriores son ejemplos ilustrativos calculados para fines educativos. Las condiciones reales varían según institución, perfil de riesgo y momento de contratación. Verifica siempre con la Hoja Resumen de cada oferta.
 
 ## Cómo funciona la cuota: lo que pagas y a qué va
 
@@ -204,7 +204,7 @@ En hipotecarios la CAE incluye seguros de incendio y desgravamen. Para entender 
 4. **Pide el cuadro de amortización completo** (todas las cuotas, con capital e interés desglosados).
 5. **Calcula el total pagado:** cuota × número de cuotas. Ese número real, no la tasa, es lo que te cuesta el crédito.
 6. **Averigua el costo de prepago** si crees que podrías pagar anticipado.
-7. **Exige la Hoja de Resumen** antes de firmar. Es un derecho; si se niegan, es señal de alerta regulatoria.
+7. **Exige la Hoja Resumen** antes de firmar. Es un derecho; si se niegan, es señal de alerta regulatoria.
 
 ## Errores comunes al comparar créditos
 
@@ -212,13 +212,13 @@ En hipotecarios la CAE incluye seguros de incendio y desgravamen. Para entender 
 2. **Comparar CAE entre créditos de montos muy distintos.** Un crédito pequeño con gastos fijos altos puede tener CAE alto aunque la tasa sea razonable.
 3. **Ignorar el plazo.** Un CAE más bajo con el doble de plazo puede implicar pagar más en total.
 4. **Aceptar verbal que "no hay seguros" sin revisar el contrato.** Los seguros obligatorios deben aparecer en el contrato y en la CAE.
-5. **No pedir la Hoja de Resumen.** El Decreto 43 de 2012 obliga a incluirla en la cotización.
+5. **No pedir la Hoja Resumen.** El Decreto 43 de 2012 obliga a incluirla en la cotización.
 6. **Confundir TMC con CAE.** La TMC es un techo legal de interés; la CAE es un indicador comparativo de costo total. Un crédito puede ser legal respecto de la TMC y aun así ser caro frente a otra oferta.
 7. **Refinanciar sin hacer cuentas.** Extender el plazo puede bajar la cuota mensual, pero suele elevar el costo total significativamente.
 
 ## Si te pasa X, haz Y
 
-- **El prestamista no te muestra la CAE antes de firmar:** exige la Hoja de Resumen. Si se niegan, puedes reportarlo a SERNAC.
+- **El prestamista no te muestra la CAE antes de firmar:** exige la Hoja Resumen. Si se niegan, puedes reportarlo a SERNAC.
 - **La CAE ofrecida supera la de otro banco por el mismo monto y plazo:** negocia o cambia de institución. La portabilidad financiera permite llevarte deudas entre bancos.
 - **No entiendes por qué la CAE es distinta en dos sucursales del mismo banco:** pide que te detallen qué seguros u otros costos están incluidos en cada versión.
 - **Quieres saber si tu deuda actual podría exceder el límite legal:** consulta la TMC vigente en la CMF para el segmento de tu crédito y pide el detalle de tasa, intereses y cargos del contrato. No uses la CAE como reemplazo de esa revisión.
@@ -249,9 +249,9 @@ Usa una calculadora de crédito de consumo para estimar CAE, cuota y costo total
 
 ## Fuentes y vigencia normativa
 
-La información de esta guía se basa en la normativa vigente a marzo de 2026. Los valores de TMC cambian mensualmente y deben verificarse directamente en las fuentes:
+La información de esta guía se basa en la normativa vigente a diciembre de 2026. Los valores de TMC cambian mensualmente y deben verificarse directamente en las fuentes:
 
 - **CMF — Tasa Máxima Convencional:** [cmfchile.cl](https://www.cmfchile.cl/portal/estadisticas/617/w3-propertyvalue-43345.html?indice=15.1)
 - **SERNAC — Derechos del consumidor financiero, simulador de créditos y denuncias:** [sernac.cl](https://www.sernac.cl)
 - **Ley N° 18.010 — Operaciones de crédito de dinero (prepago, tasa, TMC):** [bcn.cl](https://www.bcn.cl/leychile/navegar?idNorma=29438)
-- **CMF Educa — Crédito de consumo y Hoja de Resumen:** [cmfchile.cl/educa](https://www.cmfchile.cl/educa/621/w3-propertyvalue-43579.html)
+- **CMF Educa — Crédito de consumo y Hoja Resumen:** [cmfchile.cl/educa](https://www.cmfchile.cl/educa/621/w3-propertyvalue-43579.html)

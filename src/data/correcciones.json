@@ -1,6 +1,116 @@
 {
   "corrections": [
     {
+      "id": "auditoria-independiente-credito-y-leyes-financieras",
+      "date": "2026-12-25",
+      "title": "Desglose de intereses en crédito de consumo, prepago en UF y citas legales de crédito",
+      "pages": [
+        {
+          "href": "/calculadoras/credito-consumo/",
+          "label": "Calculadora de crédito de consumo"
+        },
+        {
+          "href": "/calculadoras/prepago-credito/",
+          "label": "Simulador de prepago"
+        },
+        {
+          "href": "/calculadoras/dividendo-hipotecario/",
+          "label": "Calculadora de dividendo hipotecario"
+        },
+        {
+          "href": "/posts/cae-costo-real-credito-chile/",
+          "label": "CAE y costo real de un crédito"
+        },
+        {
+          "href": "/posts/prepago-credito-cuando-conviene-chile/",
+          "label": "Prepago de crédito"
+        },
+        {
+          "href": "/glosario/dividendo-hipotecario/",
+          "label": "Glosario: dividendo hipotecario"
+        },
+        {
+          "href": "/leyes/ley-18010-credito-dinero/",
+          "label": "Ley 18.010"
+        },
+        {
+          "href": "/leyes/ley-20555-sernac-financiero/",
+          "label": "Ley 20.555: SERNAC Financiero"
+        }
+      ],
+      "wrong": [
+        "En crédito de consumo, «Total intereses» incluía los seguros mensuales y los gastos operacionales. Con $2.000.000 a 24 meses al 2 % mensual, seguro de $5.000 y gastos de $50.000 mostraba $707.813 de intereses en vez de $537.813, junto a $50.000 de gastos.",
+        "En prepago de crédito (calculadora, guía y glosario), la redacción «si el abono es menor al 10 % del saldo, el acreedor debe aceptarlo» sugería obligación del banco en vez de consentimiento, y en modo UF el selector de rentabilidad alternativa mantenía ejemplos nominales en pesos.",
+        "Crédito de consumo, su guía y la ficha de la Ley 20.555 llamaban «Hoja de Resumen» (o «Hoja de Condiciones» en hipotecario) a la «Hoja Resumen», y la ficha de la Ley 20.555 indicaba vigencia 2012-03-14 y atribuía la Hoja Resumen al art. 17 B.",
+        "La ficha de la Ley 18.010 atribuía el techo de 1,5 veces el interés corriente al art. 8°."
+      ],
+      "fixed": [
+        "Crédito de consumo separa ahora «Total intereses» puros ($537.813 en el caso indicado), «Total seguros» ($120.000) y «Gastos operacionales» ($50.000), de modo que la suma cuadra con el total a pagar ($2.707.813).",
+        "Se precisó que los abonos menores al 10 % del saldo requieren consentimiento del acreedor (Ley 18.010, art. 10), y en modo UF el selector alternativo muestra referencias reales sobre la UF.",
+        "Se corrigió el nombre legal a «Hoja Resumen» (Decreto 43/2012 arts. 37–39 y Ley 19.496 art. 17 C) y la entrada en vigencia de la Ley 20.555 a 2012-03-05.",
+        "En la ficha de la Ley 18.010 se corrigió que los límites TMC por tramos están en los arts. 6° y 6° bis (Ley 20.715), mientras el art. 8° regula la sanción de reducción al interés corriente."
+      ],
+      "affected": "Personas que revisaron el desglose de intereses con seguros y gastos en crédito de consumo, evaluaron prepagos en UF o consultaron artículos y fechas de las leyes 18.010 y 20.555.",
+      "sources": "BCN, Ley 18.010 arts. 6°, 6° bis, 8° y 10° (https://www.bcn.cl/leychile/navegar?idNorma=29438); BCN, Decreto 43/2012 arts. 37–39 (https://www.bcn.cl/leychile/navegar?idNorma=1041744); BCN, Ley 20.555 (https://www.bcn.cl/leychile/navegar?idNorma=1032865) y Ley 19.496 art. 17 C (https://www.bcn.cl/leychile/navegar?idNorma=1160403).",
+      "prevention": "Pruebas unitarias que verifican la suma capital + intereses + seguros + gastos = total a pagar y barrido de superficies para términos y citas legales."
+    },
+    {
+      "id": "auditoria-independiente-laboral-tributario-y-prevision",
+      "date": "2026-12-25",
+      "title": "Plazos de finiquito, tramo SII en sueldo líquido, APV B en renta, vigencia cesantía y reforma previsional",
+      "pages": [
+        {
+          "href": "/posts/finiquito-e-indemnizaciones-en-chile/",
+          "label": "Finiquito e indemnizaciones en Chile"
+        },
+        {
+          "href": "/calculadoras/finiquito-indemnizacion/",
+          "label": "Calculadora de finiquito"
+        },
+        {
+          "href": "/calculadoras/sueldo-liquido/",
+          "label": "Calculadora de sueldo líquido"
+        },
+        {
+          "href": "/calculadoras/operacion-renta/",
+          "label": "Simulador Operación Renta"
+        },
+        {
+          "href": "/calculadoras/seguro-cesantia/",
+          "label": "Seguro de cesantía"
+        },
+        {
+          "href": "/leyes/proyecto-reforma-previsional-2025/",
+          "label": "Ley 21.735: Reforma Previsional 2025"
+        },
+        {
+          "href": "/calculadoras/simulador-renegociacion/",
+          "label": "Simulador de renegociación"
+        },
+        {
+          "href": "/calculadoras/gratificacion-legal/",
+          "label": "Calculadora de gratificación legal"
+        }
+      ],
+      "wrong": [
+        "La guía de finiquito afirmaba que la acción laboral para reclamar prescribe en 2 años desde el término del contrato, y la calculadora mostraba «Años contados: 1» con menos de 1 año de antigüedad aunque la indemnización fuera $0.",
+        "Sueldo líquido redondeaba sin decimales la etiqueta del tramo SII (mostraba «tramo 14 %» para el tramo de 13,5 % y «tramo 30 %» para 30,4 %), no escalaba el sueldo imponible en jornada parcial y copiaba el enlace compartido por query string en vez de fragmento #.",
+        "Operación Renta no advertía que el APV Régimen B descontado por planilla ya viene rebajado en el Certificado N°6 (al que llamaba F1887), y su gráfico de balance mostraba el PPM bruto antes de descontar cotizaciones.",
+        "Seguro de cesantía fechaba el 1 de agosto de 2025 la exigencia de 10 y 5 cotizaciones para CIC, y la ficha de la Ley 21.735 sumaba 4,5 % + 1,5 % + 2,5 % (= 8,5 %) presentándolo como reparto del nuevo 7 %.",
+        "Renegociación omitía la excepción legal para juicios ejecutivos laborales (art. 260) y Gratificación modalidad B aceptaba remuneraciones individuales mayores al total de la empresa."
+      ],
+      "fixed": [
+        "La guía de finiquito indica ahora 60 días hábiles (hasta 90 con reclamo ante la IT, art. 168 CT) para despido injustificado y 6 meses desde el término para demás acciones (art. 510 inc. 2° CT); con menos de 1 año completo la calculadora cuenta 0 años.",
+        "Sueldo líquido muestra los decimales exactos del tramo SII (13,5 %, 30,4 %), escala el imponible con la jornada parcial y guarda los enlaces compartidos solo en el fragmento # (limpiándolo al abrir).",
+        "Operación Renta advierte ingresar solo APV Régimen B por depósito directo, cita el Certificado N°6 (resumen de DJ F1887) y compara el IGC contra las retenciones disponibles tras cotizaciones.",
+        "Seguro de cesantía corrige la vigencia de la Ley 21.628 al 1 de diciembre de 2023 y la ficha de la Ley 21.735 aclara que el reparto 4,5 % + 1,5 % + 2,5 % corresponde al 8,5 % total (7 % nuevo + 1,5 % SIS).",
+        "Renegociación incorpora la excepción de juicios ejecutivos laborales y Gratificación modalidad B rechaza remuneraciones individuales superiores al total de la empresa."
+      ],
+      "affected": "Trabajadores que consultaron plazos de reclamo de finiquito, ingresaron APV B por planilla en Operación Renta, revisaron su tramo SII en sueldo líquido o consultaron las fechas y porcentajes de la Ley 21.628 y la Ley 21.735.",
+      "sources": "BCN, Código del Trabajo arts. 47, 163, 168, 172 y 510 (https://www.bcn.cl/leychile/navegar?idNorma=207436); SII, tabla IUSC 2026 e instrucciones Certificado N°6 / DJ F1887 (https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm); BCN, Ley 21.628 (https://www.bcn.cl/leychile/navegar?idNorma=1197490); BCN, Ley 21.735 (https://www.bcn.cl/leychile/navegar?idNorma=1212060); BCN, Ley 20.720 art. 260 (https://www.bcn.cl/leychile/navegar?idNorma=1058072).",
+      "prevention": "Pruebas unitarias para años de servicio con menos de 1 año, validación de modalidad B en gratificación y enlaces compartidos solo por fragmento #."
+    },
+    {
       "id": "sernac-facultades-y-ley-20555",
       "date": "2026-12-25",
       "title": "Facultades del SERNAC, plataforma No Molestar y artículos de la Ley 20.555",
