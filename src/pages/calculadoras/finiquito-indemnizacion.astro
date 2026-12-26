@@ -20,6 +20,8 @@ import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
@@ -126,11 +128,8 @@ const calculatorNextStepItems = [
       description="Estima un caso base de salida laboral: sueldo pendiente, feriado proporcional, aviso previo e indemnización por años de servicio. No reemplaza la revisión del documento real ni un caso judicial."
     />
 
-    <section class="grid items-start gap-6 py-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
-      >
+    <section class="calc-split-grid">
+      <CalculatorFormCard>
         <CalculatorRadioGroup
           legend="Modo de cálculo"
           name="finiquito-modo"
@@ -156,10 +155,12 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="monthly-salary"
           format="pesos"
-          label="Última remuneración mensual ($)"
+          prefix="$"
+          label="Última remuneración mensual"
           min="0"
           placeholder="Ej: 900.000"
-          hint="No incluyas horas extra ni bonos anuales o esporádicos (aguinaldos, gratificación anual). La gratificación mensual pagada mes a mes (art. 50) sí integra la base según doctrina de la DT. Si tienes remuneraciones variables, usa el promedio de los últimos 3 meses."
+          hint="Usa tu remuneración mensual base (o promedio de los últimos 3 meses si es variable)."
+          tooltip="No incluyas horas extra ni bonos anuales o esporádicos (aguinaldos, gratificación anual). La gratificación mensual pagada mes a mes (art. 50) sí integra la base según doctrina de la DT."
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
         />
 
@@ -347,9 +348,13 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
-      <CalculatorResultPanel title="Estimación orientativa" disclaimer>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Estimación orientativa"
+        disclaimer
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -519,6 +524,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Finiquito estimado" />
   <Footer />
 </Layout>
 

@@ -14,6 +14,11 @@ import { getEconomicParameters } from "@/application/use-cases/GetEconomicParame
 import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import { formatCLP } from "@/utils/formatCLP";
 import {
@@ -104,48 +109,37 @@ const gratiFaqs = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Ingresa tus datos"
+        subtitle="Elige la modalidad del Código del Trabajo y calcula tu gratificación mensual o anual."
       >
-        <!-- Selector de modalidad -->
-        <div class="mb-5">
-          <p class="mb-2 text-sm font-medium text-secondary">
-            Modalidad de gratificación
-          </p>
-          <div class="flex gap-3">
-            <label class="flex cursor-pointer items-center gap-2">
-              <input
-                type="radio"
-                name="modalidad"
-                id="mod-a"
-                value="A"
-                checked
-                class="accent-accent"
-              />
-              <span class="text-sm">25% mensualizado (art. 50)</span>
-            </label>
-            <label class="flex cursor-pointer items-center gap-2">
-              <input
-                type="radio"
-                name="modalidad"
-                id="mod-b"
-                value="B"
-                class="accent-accent"
-              />
-              <span class="text-sm">% de utilidades (art. 47)</span>
-            </label>
-          </div>
-        </div>
+        <CalculatorRadioGroup
+          legend="Modalidad de gratificación"
+          name="modalidad"
+          options={[
+            {
+              id: "mod-a",
+              value: "A",
+              label: "25% mensualizado (art. 50)",
+              checked: true,
+            },
+            {
+              id: "mod-b",
+              value: "B",
+              label: "% de utilidades (art. 47)",
+            },
+          ]}
+        />
 
         <!-- Campos Modalidad A -->
         <div id="campos-a">
           <CalculatorField
             id="remuneracion-input"
             format="pesos"
-            label="Remuneración mensual imponible ($)"
+            prefix="$"
+            label="Remuneración mensual imponible"
             placeholder="Ej: 800.000"
             min="1"
             step="1"
@@ -159,92 +153,116 @@ const gratiFaqs = [
           <CalculatorField
             id="utilidades-input"
             format="pesos"
-            label="Utilidades líquidas del empleador en el año ($)"
+            prefix="$"
+            label="Utilidades líquidas del empleador en el año"
             placeholder="Ej: 50.000.000"
-            hint="No es la utilidad del balance: es la que determina el SII para el impuesto a la renta, menos el 10% del capital propio del empleador (art. 48)."
+            hint="Determinada por el SII para renta menos el 10% del capital propio (art. 48)."
             min="1"
             step="1"
-            inputClass="text-lg"
           />
           <CalculatorField
             id="rem-trabajador-input"
             format="pesos"
-            label="Remuneraciones anuales del trabajador ($)"
+            prefix="$"
+            label="Remuneraciones anuales del trabajador"
             placeholder="Ej: 9.600.000"
             min="1"
             step="1"
-            inputClass="text-lg"
           />
           <CalculatorField
             id="rem-empresa-input"
             format="pesos"
-            label="Remuneraciones anuales totales de la empresa ($)"
+            prefix="$"
+            label="Remuneraciones anuales totales de la empresa"
             placeholder="Ej: 300.000.000"
             min="1"
             step="1"
-            inputClass="text-lg"
             wrapperClass="mb-5"
           />
         </div>
 
         <button
           id="calcular-btn"
-          class="w-full rounded-lg bg-accent px-4 py-2.5 font-semibold text-white transition-opacity hover:opacity-90 focus:ring-2 focus:ring-accent focus:outline-none"
+          class="w-full rounded-lg bg-accent px-4 py-3 font-bold text-background transition-opacity hover:opacity-90 focus:ring-2 focus:ring-accent focus:outline-none"
         >
-          Calcular gratificación
+          Calcular gratificación →
         </button>
 
-        <!-- RESULTADO -->
-        <div
-          id="resultado"
-          class="mt-5 hidden rounded-lg bg-foreground/5 p-4"
-          aria-live="polite"
-        >
-          <p id="resultado-principal" class="text-2xl font-bold"></p>
-          <p id="resultado-sub" class="mt-1 text-sm text-muted"></p>
-          <p id="resultado-tope" class="mt-2 text-xs text-secondary"></p>
-        </div>
-        <p id="resultado-error" class="mt-3 hidden text-sm text-danger"></p>
+        <p
+          id="resultado-error"
+          role="alert"
+          class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+        ></p>
 
         <p class="mt-4 text-xs text-muted">
           IMM vigente: {fmt(immMensual)} (desde {DEFAULT_IMM_EFFECTIVE_DATE}).
           Tope mensual del art. 50: {fmt(topeMensual)}.
         </p>
-      </div>
+      </CalculatorFormCard>
 
-      <!-- COLUMNA DERECHA: referencia -->
-      <div class="space-y-5">
-        <div class="rounded-xl border border-border p-5">
-          <h2 class="mb-3 text-base font-semibold">
+      <!-- COLUMNA DERECHA: resultado y referencia -->
+      <CalculatorResultPanel
+        id="resultado-panel"
+        headingId="resultado-heading"
+        title="Resultado y topes vigentes"
+      >
+        <div
+          id="resultado"
+          class="mb-5 hidden rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-5 text-center"
+          aria-live="polite"
+        >
+          <p class="mb-1 text-xs font-bold tracking-widest text-accent uppercase">
+            Gratificación estimada
+          </p>
+          <p
+            id="resultado-principal"
+            data-calc-headline
+            class="text-3xl font-bold text-foreground tabular-nums sm:text-4xl"
+          ></p>
+          <p
+            id="resultado-sub"
+            class="mt-2 text-sm font-medium text-secondary tabular-nums"
+          ></p>
+          <p id="resultado-tope" class="mt-2 text-xs text-muted"></p>
+        </div>
+
+        <div class="rounded-xl border border-[var(--calc-border,var(--border))]/80 bg-[var(--calc-card-subtle,var(--background))] p-4">
+          <h3 class="mb-3 text-sm font-semibold text-foreground">
             Topes del art. 50 vigentes
-          </h2>
+          </h3>
           <div class="space-y-2 text-sm">
-            <div class="flex justify-between border-b border-border py-1.5">
+            <div class="flex justify-between border-b border-border/70 py-1.5">
               <span class="text-secondary">IMM mensual vigente</span>
-              <span class="font-mono font-semibold">{fmt(immMensual)}</span>
+              <span class="font-mono font-semibold tabular-nums">
+                {fmt(immMensual)}
+              </span>
             </div>
-            <div class="flex justify-between border-b border-border py-1.5">
+            <div class="flex justify-between border-b border-border/70 py-1.5">
               <span class="text-secondary">Tope mensual (4,75 IMM ÷ 12)</span>
-              <span class="font-mono font-semibold">{fmt(topeMensual)}</span>
+              <span class="font-mono font-semibold tabular-nums">
+                {fmt(topeMensual)}
+              </span>
             </div>
             <div class="flex justify-between py-1.5">
               <span class="text-secondary">Tope anual (4,75 IMM)</span>
-              <span class="font-mono font-semibold">{fmt(topeAnual)}</span>
+              <span class="font-mono font-semibold tabular-nums">
+                {fmt(topeAnual)}
+              </span>
             </div>
           </div>
         </div>
-        <div class="rounded-xl border border-accent/20 bg-accent/5 p-5 text-sm">
-          <p class="font-medium text-accent">Disclaimer</p>
+        <div class="mt-4 rounded-xl border border-accent/20 bg-accent/5 p-4 text-xs leading-relaxed">
+          <p class="font-semibold text-accent">Estimación referencial</p>
           <p class="mt-1 text-secondary">
-            Esta calculadora es un estimado basado en el Código del Trabajo art.
-            47–50. Para situaciones específicas (múltiples empleadores,
-            contratos parciales, disputas de liquidación), consulta a un abogado
-            laboral o la Inspección del Trabajo.
+            Basado en el Código del Trabajo arts. 47–50. Para situaciones
+            específicas (múltiples empleadores, contratos parciales, disputas de
+            liquidación), consulta a un abogado laboral o la Inspección del
+            Trabajo.
           </p>
           <p class="mt-2">
             <a
               href={gratificacionOwnerPath}
-              class="text-accent underline"
+              class="font-semibold text-accent underline underline-offset-4"
               data-analytics-cta="calculator-guide"
               data-analytics-label="Guia gratificacion legal"
               data-analytics-location="calculator_explainer"
@@ -253,7 +271,7 @@ const gratiFaqs = [
             </a>
           </p>
         </div>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
     <!-- Parámetros para el script cliente -->
@@ -264,7 +282,7 @@ const gratiFaqs = [
       aria-hidden="true"
     ></div>
 
-    <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
+    <CalculatorExplainerSection>
       <h2>¿Qué es la gratificación legal?</h2>
       <p>
         La <strong>gratificación legal</strong> es un pago adicional al sueldo
@@ -301,7 +319,7 @@ const gratiFaqs = [
         </a>
         .
       </p>
-    </section>
+    </CalculatorExplainerSection>
 
     <section class="border-t border-border py-8">
       <h2 class="mb-6 text-xl font-semibold">
@@ -348,6 +366,7 @@ const gratiFaqs = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado-panel" label="Gratificación" />
   <Footer />
 </Layout>
 
@@ -399,6 +418,9 @@ const gratiFaqs = [
     camposA.classList.toggle("hidden", !isA);
     camposB.classList.toggle("hidden", isA);
     resultado.classList.add("hidden");
+    document
+      .getElementById("resultado-panel")
+      ?.removeAttribute("data-result-state");
     resultadoError.classList.add("hidden");
   }
 
@@ -408,6 +430,9 @@ const gratiFaqs = [
   function calcular(): void {
     resultadoError.classList.add("hidden");
     resultado.classList.add("hidden");
+    document
+      .getElementById("resultado-panel")
+      ?.removeAttribute("data-result-state");
     const invalid = invalidFieldMessage();
     if (invalid) {
       resultadoError.textContent = invalid;
@@ -488,6 +513,9 @@ const gratiFaqs = [
     }
 
     resultado.classList.remove("hidden");
+    document
+      .getElementById("resultado-panel")
+      ?.setAttribute("data-result-state", "result");
     rememberResultInputs(resultado);
 
     document.dispatchEvent(

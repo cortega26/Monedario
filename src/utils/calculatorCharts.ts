@@ -21,11 +21,22 @@ export interface GrowthPoint {
   gain: number;
 }
 
+export interface StackedSegment {
+  label: string;
+  value: number;
+  tone: ChartTone | "teal";
+}
+
 const TONE_CLASS: Record<ChartTone, string> = {
   danger: "bg-red-500/70",
   success: "bg-green-600/70",
   accent: "bg-accent",
   muted: "bg-border",
+};
+
+const STACKED_TONE_CLASS: Record<ChartTone | "teal", string> = {
+  ...TONE_CLASS,
+  teal: "bg-[var(--color-accent-2)]",
 };
 
 function safeRatio(value: number, max: number): number {
@@ -162,5 +173,63 @@ export function buildGrowthColumns(
   }
 
   figure.append(caption, description, chart, axis, legendRow);
+  return figure;
+}
+
+/**
+ * Barra apilada horizontal (composición 100%) con leyenda textual visible.
+ * Pensada para mostrar cómo se distribuye un monto total (ej. bruto →
+ * líquido + descuentos, boleta → líquido + retención, crédito → capital +
+ * intereses). Las barras son decorativas (aria-hidden): toda la información
+ * vive en la leyenda textual.
+ */
+export function buildStackedCompositionBar(
+  title: string,
+  segments: StackedSegment[],
+  format: (value: number) => string
+): HTMLElement {
+  const figure = document.createElement("figure");
+  figure.className = "my-4";
+  figure.dataset.chart = "stacked";
+
+  const caption = document.createElement("figcaption");
+  caption.className =
+    "mb-2 text-xs font-bold tracking-wide text-muted uppercase";
+  caption.textContent = title;
+
+  const positive = segments.filter(
+    seg => Number.isFinite(seg.value) && seg.value > 0
+  );
+  const total = positive.reduce((acc, seg) => acc + seg.value, 0);
+
+  const track = document.createElement("div");
+  track.className =
+    "flex h-3 w-full gap-px overflow-hidden rounded-full bg-surface-muted";
+  track.setAttribute("aria-hidden", "true");
+
+  const legend = document.createElement("ul");
+  legend.className = "mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs";
+
+  for (const seg of positive) {
+    const ratio = safeRatio(seg.value, total);
+    const slice = document.createElement("div");
+    slice.className = `h-full transition-[width] duration-300 ${STACKED_TONE_CLASS[seg.tone]}`;
+    slice.style.width = toPercent(ratio);
+    slice.title = `${seg.label}: ${format(seg.value)} (${(ratio * 100).toFixed(1)}%)`;
+    track.append(slice);
+
+    const item = document.createElement("li");
+    item.className = "inline-flex items-center gap-1.5 text-secondary";
+    const swatch = document.createElement("span");
+    swatch.className = `inline-block h-2 w-2 shrink-0 rounded-full ${STACKED_TONE_CLASS[seg.tone]}`;
+    swatch.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.className = "tabular-nums";
+    text.textContent = `${seg.label} ${(ratio * 100).toFixed(1)}%`;
+    item.append(swatch, text);
+    legend.append(item);
+  }
+
+  figure.append(caption, track, legend);
   return figure;
 }

@@ -21,9 +21,12 @@ import { formatCLP } from "@/utils/formatCLP";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorStepHeading from "@/components/calculator/CalculatorStepHeading.astro";
 import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 
@@ -168,276 +171,281 @@ const operacionRentaFaqs = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div id="calculator-form-card" class="space-y-6">
-        <div class="rounded-xl border border-border p-6">
-          <CalculatorPresets
-            presets={operacionRentaPresets}
-            title="Prueba con un perfil típico"
-          />
-        </div>
+      <CalculatorFormCard
+        title="Tus datos del año tributario"
+        subtitle="Completa tus ingresos, retenciones y deducciones para estimar devolución o pago."
+      >
+        <CalculatorPresets
+          presets={operacionRentaPresets}
+          title="Prueba con un perfil típico"
+        />
 
         <!-- Ingresos -->
-        <div class="rounded-xl border border-border p-6">
-          <h2 class="mb-5 text-lg font-semibold">Ingresos del año</h2>
+        <CalculatorStepHeading step={1} title="Ingresos del año" />
 
-          <CalculatorField
-            id="renta-neta-sueldos"
-            format="pesos"
-            label="Renta neta pagada por sueldos ($)"
-            placeholder="Ej: 15000000"
-            min="0"
-            hint="Renta Total Neta Pagada del año comercial 2025: remuneraciones imponibles menos cotizaciones previsionales. Está en el certificado de rentas de tu empleador o en el F22 precargado del SII. No uses el sueldo bruto."
-          />
+        <CalculatorField
+          id="renta-neta-sueldos"
+          format="pesos"
+          prefix="$"
+          label="Renta neta pagada por sueldos"
+          placeholder="Ej: 15000000"
+          min="0"
+          hint="Renta Total Neta Pagada del certificado de rentas o F22 precargado (no el bruto)."
+        />
 
-          <details
-            id="sueldos-estimacion"
-            data-result-ignore
-            data-live-ignore
-            class="mb-4 rounded-lg border border-border bg-surface-muted/30 p-3"
-          >
-            <summary class="cursor-pointer text-sm font-medium text-accent">
-              ¿No tienes el dato? Estimar desde tu sueldo bruto
-            </summary>
-            <div class="mt-3 space-y-1">
-              <p class="mb-2 text-xs leading-relaxed text-muted">
-                Estimación referencial con el motor de planilla del sitio (AFP,
-                salud y contrato). Reemplaza el valor de arriba y marca la base
-                como estimada. Para la declaración, usa el dato del certificado
-                o del F22.
-              </p>
-              <CalculatorField
-                id="est-sueldo-bruto"
-                format="pesos"
-                label="Sueldo bruto mensual ($)"
-                placeholder="Ej: 1500000"
-                min="0"
-              />
-              <CalculatorField id="est-afp" label="AFP">
-                <select
-                  id="est-afp"
-                  class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
-                >
-                  {AFP_COMMISSIONS_PERCENT.map(afp => (
-                    <option
-                      value={afp.name}
-                      data-commission={String(afp.total)}
-                      selected={afp.name === "Habitat"}
-                    >
-                      {afp.name} – {afp.total.toFixed(2)}%
-                    </option>
-                  ))}
-                </select>
-              </CalculatorField>
-              <CalculatorRadioGroup
-                legend="Sistema de salud"
-                name="est-salud"
-                options={[
-                  {
-                    id: "est-fonasa",
-                    value: "fonasa",
-                    label: "Fonasa",
-                    checked: true,
-                  },
-                  { id: "est-isapre", value: "isapre", label: "Isapre" },
-                ]}
-              />
-              <CalculatorRadioGroup
-                legend="Tipo de contrato"
-                name="est-contrato"
-                options={[
-                  {
-                    id: "est-indefinido",
-                    value: "indefinido",
-                    label: "Indefinido",
-                    checked: true,
-                  },
-                  {
-                    id: "est-plazo-fijo",
-                    value: "plazo-fijo",
-                    label: "Plazo fijo",
-                  },
-                  {
-                    id: "est-casa-particular",
-                    value: "casa-particular",
-                    label: "Casa particular",
-                  },
-                ]}
-              />
-              <button
-                type="button"
-                id="est-aplicar"
-                class="mt-2 w-full rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/20"
+        <details
+          id="sueldos-estimacion"
+          data-result-ignore
+          data-live-ignore
+          class="mb-4 rounded-xl border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] p-3"
+        >
+          <summary class="cursor-pointer text-xs font-semibold text-accent">
+            ¿No tienes el dato? Estimar desde tu sueldo bruto
+          </summary>
+          <div class="mt-3 space-y-1">
+            <p class="mb-2 text-xs leading-relaxed text-muted">
+              Estimación referencial con el motor de planilla del sitio (AFP,
+              salud y contrato). Reemplaza el valor de arriba y marca la base
+              como estimada. Para la declaración, usa el dato del certificado o
+              del F22.
+            </p>
+            <CalculatorField
+              id="est-sueldo-bruto"
+              format="pesos"
+              prefix="$"
+              label="Sueldo bruto mensual"
+              placeholder="Ej: 1500000"
+              min="0"
+            />
+            <CalculatorField id="est-afp" label="AFP">
+              <select
+                id="est-afp"
+                class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
               >
-                Usar esta estimación
-              </button>
-              <p
-                id="est-feedback"
-                class="mt-2 text-xs text-muted"
-                aria-live="polite"
-              ></p>
-            </div>
-          </details>
+                {AFP_COMMISSIONS_PERCENT.map(afp => (
+                  <option
+                    value={afp.name}
+                    data-commission={String(afp.total)}
+                    selected={afp.name === "Habitat"}
+                  >
+                    {afp.name} – {afp.total.toFixed(2)}%
+                  </option>
+                ))}
+              </select>
+            </CalculatorField>
+            <CalculatorRadioGroup
+              legend="Sistema de salud"
+              name="est-salud"
+              options={[
+                {
+                  id: "est-fonasa",
+                  value: "fonasa",
+                  label: "Fonasa",
+                  checked: true,
+                },
+                { id: "est-isapre", value: "isapre", label: "Isapre" },
+              ]}
+            />
+            <CalculatorRadioGroup
+              legend="Tipo de contrato"
+              name="est-contrato"
+              options={[
+                {
+                  id: "est-indefinido",
+                  value: "indefinido",
+                  label: "Indefinido",
+                  checked: true,
+                },
+                {
+                  id: "est-plazo-fijo",
+                  value: "plazo-fijo",
+                  label: "Plazo fijo",
+                },
+                {
+                  id: "est-casa-particular",
+                  value: "casa-particular",
+                  label: "Casa particular",
+                },
+              ]}
+            />
+            <button
+              type="button"
+              id="est-aplicar"
+              class="mt-2 w-full rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/20"
+            >
+              Usar esta estimación
+            </button>
+            <p
+              id="est-feedback"
+              class="mt-2 text-xs text-muted"
+              aria-live="polite"
+            ></p>
+          </div>
+        </details>
 
-          <CalculatorField
-            id="honorarios-brutos"
-            format="pesos"
-            label="Honorarios brutos anuales ($)"
-            placeholder="Ej: 4000000"
-            min="0"
-            inputAttrs={{ "data-profile-bind": "honorariosBrutosAnual" }}
-            hint="Total de boletas emitidas en 2025. El simulador aplica automáticamente los gastos presuntos legales (30%, tope 15 UTA)."
-          />
+        <CalculatorField
+          id="honorarios-brutos"
+          format="pesos"
+          prefix="$"
+          label="Honorarios brutos anuales"
+          placeholder="Ej: 4000000"
+          min="0"
+          inputAttrs={{ "data-profile-bind": "honorariosBrutosAnual" }}
+          hint="Total de boletas emitidas en 2025 (aplica 30% de gastos presuntos, tope 15 UTA)."
+        />
 
-          <CalculatorField
-            id="arriendos"
-            format="pesos"
-            label="Ingresos por arriendos anuales ($)"
-            placeholder="Ej: 2400000"
-            min="0"
-            wrapperClass="mb-0"
-            hint="Rentas de arriendo percibidas durante el año. Ingrésalas tal como las declararás en el F22."
-          />
-        </div>
+        <CalculatorField
+          id="arriendos"
+          format="pesos"
+          prefix="$"
+          label="Ingresos por arriendos anuales"
+          placeholder="Ej: 2400000"
+          min="0"
+          wrapperClass="mb-5"
+          hint="Rentas de arriendo percibidas durante el año tal como van en el F22."
+        />
 
         <!-- Retenciones -->
-        <div class="rounded-xl border border-border p-6">
-          <h2 class="mb-5 text-lg font-semibold">Retenciones ya pagadas</h2>
+        <CalculatorStepHeading step={2} title="Retenciones ya pagadas" />
 
-          <CalculatorField
-            id="impuesto-unico"
-            format="pesos"
-            label="Impuesto único retenido ($)"
-            placeholder="Ej: 800000"
-            min="0"
-            hint="Lo retiene tu empleador mensualmente. Está en el Certificado N°6 de remuneraciones (que resume la DJ F1887 de tu empleador)."
-          />
+        <CalculatorField
+          id="impuesto-unico"
+          format="pesos"
+          prefix="$"
+          label="Impuesto único retenido"
+          placeholder="Ej: 800000"
+          min="0"
+          hint="Certificado N°6 de remuneraciones (DJ F1887 de tu empleador)."
+        />
 
-          <CalculatorField
-            id="ppm-honorarios"
-            format="pesos"
-            label="PPM de honorarios pagado ($)"
-            placeholder="Ej: 490000"
-            min="0"
-            wrapperClass="mb-0"
-            inputAttrs={{ "aria-describedby": "ppm-honorarios-hint" }}
-          />
-          <p id="ppm-honorarios-hint" class="mt-1 text-xs text-muted">
-            Retención del{" "}
-            {(taxYearParameters.honorariosPpmRate * 100).toLocaleString(
-              "es-CL"
-            )}
-            % que hizo cada pagador de tus boletas emitidas en 2025 (AT2026).
-            Suma el total del año. Esta retención paga primero tus cotizaciones;
-            solo el resto se usa para el impuesto o se devuelve.
-          </p>
+        <CalculatorField
+          id="ppm-honorarios"
+          format="pesos"
+          prefix="$"
+          label="PPM de honorarios pagado"
+          placeholder="Ej: 490000"
+          min="0"
+          wrapperClass="mb-0"
+          inputAttrs={{ "aria-describedby": "ppm-honorarios-hint" }}
+        />
+        <p
+          id="ppm-honorarios-hint"
+          class="mt-1.5 text-xs leading-relaxed text-muted"
+        >
+          Retención del{" "}
+          {(taxYearParameters.honorariosPpmRate * 100).toLocaleString("es-CL")}%
+          de tus boletas 2025 (AT2026). Paga primero cotizaciones y el saldo va
+          al impuesto o devolución.
+        </p>
 
-          <CalculatorField
+        <CalculatorField
+          id="cobertura-honorarios"
+          label="Cotizaciones por tus boletas"
+          wrapperClass="mt-4 mb-4"
+          hint="La cobertura parcial (80%) rebaja protección en salud y pensión."
+        >
+          <select
             id="cobertura-honorarios"
-            label="Cotizaciones por tus boletas"
-            wrapperClass="mt-4 mb-4"
-            hint="La cobertura parcial se elige en el F22 y rebaja tu protección en salud y pensión. No estás obligado, por ejemplo, si estás pensionado por vejez o si tenías 55 años (hombres) o 50 (mujeres) al 1 de enero de 2018."
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
           >
-            <select
-              id="cobertura-honorarios"
-              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
-            >
-              <option value="total" selected>
-                Cobertura total
-              </option>
-              <option value="parcial">Cobertura parcial (80%)</option>
-              <option value="exento">No estoy obligado a cotizar</option>
-            </select>
-          </CalculatorField>
+            <option value="total" selected>
+              Cobertura total
+            </option>
+            <option value="parcial">Cobertura parcial (80%)</option>
+            <option value="exento">No estoy obligado a cotizar</option>
+          </select>
+        </CalculatorField>
 
-          <CalculatorField
+        <CalculatorField
+          id="afp-honorarios"
+          label="Tu AFP"
+          wrapperClass="mb-5"
+          hint="Comisión vigente usada para estimar la cotización de tus boletas."
+        >
+          <select
             id="afp-honorarios"
-            label="Tu AFP"
-            wrapperClass="mb-0"
-            hint="Se usa la comisión vigente de cada AFP para estimar la cotización de tus boletas."
+            data-profile-bind="afpId"
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
           >
-            <select
-              id="afp-honorarios"
-              data-profile-bind="afpId"
-              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
-            >
-              {AFP_COMMISSIONS_PERCENT.map(afp => (
-                <option
-                  value={afp.name}
-                  data-commission={String(afp.total)}
-                  selected={afp.name === "Habitat"}
-                >
-                  {afp.name} – {afp.total.toFixed(2)}%
-                </option>
-              ))}
-            </select>
-          </CalculatorField>
-        </div>
+            {AFP_COMMISSIONS_PERCENT.map(afp => (
+              <option
+                value={afp.name}
+                data-commission={String(afp.total)}
+                selected={afp.name === "Habitat"}
+              >
+                {afp.name} – {afp.total.toFixed(2)}%
+              </option>
+            ))}
+          </select>
+        </CalculatorField>
 
         <!-- Deducciones -->
-        <div class="rounded-xl border border-border p-6">
-          <h2 class="mb-1 text-lg font-semibold">Deducciones (opcional)</h2>
-          <p class="mb-5 text-xs text-muted">
-            Cada peso aquí reduce tu base imponible antes de calcular el
-            impuesto.
-          </p>
+        <CalculatorStepHeading
+          step={3}
+          title="Deducciones (opcional)"
+          subtitle="Cada peso aquí reduce tu base imponible antes de calcular el impuesto."
+        />
 
-          <CalculatorField
-            id="apv-regimen-b"
-            format="pesos"
-            label="APV Régimen B anual ($)"
-            placeholder="Ej: 1200000"
-            min="0"
-            inputAttrs={{
-              "data-profile-bind": "apvRegimenBAnual",
-              "aria-describedby": "apv-regimen-b-hint",
-            }}
-          />
-          <p id="apv-regimen-b-hint" class="mt-1 text-xs text-muted">
-            Solo Régimen B rebaja la base imponible del IGC (tope: 600 UF).
-            Ingresa aquí únicamente aportes por{" "}
-            <strong>depósito directo</strong>: si te descontaron APV Régimen B
-            por planilla, tu empleador ya lo rebajó en la Renta Total Neta
-            Pagada del Certificado N°6 (ingresarlo de nuevo duplicaría la
-            rebaja).{" "}
-            <a href={apvPath} class="underline">
-              ¿Cuál régimen te conviene?
-            </a>
-          </p>
+        <CalculatorField
+          id="apv-regimen-b"
+          format="pesos"
+          prefix="$"
+          label="APV Régimen B anual (depósito directo)"
+          placeholder="Ej: 1200000"
+          min="0"
+          inputAttrs={{
+            "data-profile-bind": "apvRegimenBAnual",
+            "aria-describedby": "apv-regimen-b-hint",
+          }}
+        />
+        <p
+          id="apv-regimen-b-hint"
+          class="-mt-2 mb-4 text-xs leading-relaxed text-muted"
+        >
+          Solo depósitos directos fuera de planilla (tope 600 UF; si fue por
+          planilla ya viene rebajado en el Certificado N°6).{" "}
+          <a href={apvPath} class="text-accent underline underline-offset-4">
+            ¿Cuál régimen te conviene?
+          </a>
+        </p>
 
-          <CalculatorField
-            id="intereses-hipotecarios"
-            format="pesos"
-            label="Intereses hipotecarios pagados ($)"
-            placeholder="Ej: 600000"
-            min="0"
-            wrapperClass="mb-0"
-            hint="Intereses de créditos hipotecarios para comprar o construir vivienda. Tope: 8 UTA. La rebaja disminuye desde 90 UTA de renta anual y no aplica sobre 150 UTA. Aparecen en el certificado del banco (línea 21, código 750, del F22)."
-          />
-        </div>
+        <CalculatorField
+          id="intereses-hipotecarios"
+          format="pesos"
+          prefix="$"
+          label="Intereses hipotecarios pagados"
+          placeholder="Ej: 600000"
+          min="0"
+          wrapperClass="mb-4"
+          hint="Certificado del banco (línea 21, código 750 del F22; tope 8 UTA)."
+        />
 
-        <div class="flex items-center justify-between gap-3 text-xs">
+        <div
+          id="form-error"
+          class="mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          role="alert"
+        ></div>
+        <div class="flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
           <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
             Actualizamos a medida que escribes
           </span>
+          <button
+            id="calcBtn"
+            class="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Calcular Renta →
+          </button>
         </div>
-        <button
-          id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Calcular Operación Renta →
-        </button>
-        <div
-          id="form-error"
-          class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
-          role="alert"
-        ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Estimación de resultado">
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Estimación de resultado"
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -685,6 +693,7 @@ const operacionRentaFaqs = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Operación Renta" />
   <Footer />
 </Layout>
 

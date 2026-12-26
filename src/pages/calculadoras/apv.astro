@@ -19,7 +19,11 @@ import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorStepHeading from "@/components/calculator/CalculatorStepHeading.astro";
 import { calculateApvComparison } from "@/application/use-cases/CalculateApvComparison";
 import { apvWorkedExample } from "@/application/use-cases/CalculateApvComparison.methodology";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
@@ -125,140 +129,108 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Ingresa tus datos"
+        subtitle="Compara el bono del 15% (Régimen A) vs. la rebaja tributaria (Régimen B)."
       >
-        <h2 class="mb-5 text-lg font-semibold">Ingresa tus datos</h2>
+        <CalculatorStepHeading step={1} title="Tu sueldo y ahorro APV" />
 
         <CalculatorField
           id="sueldo"
           type="text"
+          prefix="$"
           inputAttrs={{ inputmode: "numeric" }}
-          label="Sueldo bruto mensual ($)"
+          label="Sueldo bruto mensual"
           placeholder="Ej: 1.500.000"
-          hint="Ingresa el bruto total. Si tu liquidación separa colación, movilización u otros no imponibles, puedes ajustar el imponible abajo."
+          hint="Bruto total. Si tienes colación o movilización, ajusta el imponible abajo."
         />
 
         <CalculatorField
           id="sueldo-imponible"
           type="text"
+          prefix="$"
           inputAttrs={{
             inputmode: "numeric",
             "data-profile-bind": "sueldoImponible",
           }}
-          label="Sueldo imponible mensual ($) - opcional"
+          label="Sueldo imponible mensual — opcional"
           placeholder="Ej: 1.350.000"
-          hint="Si lo dejas vacío, el simulador usa el bruto como aproximación de imponible."
+          hint="Si lo dejas vacío, se usa el bruto como aproximación."
         />
 
         <CalculatorField
           id="ahorro"
           type="text"
+          prefix="$"
           inputAttrs={{ inputmode: "numeric" }}
-          label="Ahorro APV mensual ($)"
+          label="Ahorro APV mensual"
           placeholder="Ej: 100.000"
-          hint={`Para recibir el bono máximo del Régimen A necesitas ahorrar al menos ~${formatCurrency(monthlyRegimeATarget)}/mes (≈ 40 UTM / 12).`}
+          hint={`Bono máximo Régimen A: desde ~${formatCurrency(monthlyRegimeATarget)}/mes (≈ 40 UTM / 12).`}
         />
 
         <CalculatorField
           id="aporte-directo-anual"
           type="text"
+          prefix="$"
           inputAttrs={{ inputmode: "numeric" }}
-          label="Aporte directo adicional anual ($) - opcional"
+          label="Aporte directo adicional anual — opcional"
           placeholder="Ej: 1.000.000"
           value="0"
-          hint={`Úsalo solo si además haces depósitos directos fuera de planilla. En Régimen B ese beneficio suele reflejarse en Operación Renta y comparte el tope anual conjunto de ~${formatCurrency(annualRegimeBContributionCap)} (600 UF) con los descuentos por planilla.`}
+          hint="Solo si haces depósitos directos fuera de planilla."
+          tooltip={`En Régimen B ese beneficio suele reflejarse en Operación Renta y comparte el tope anual conjunto de ~${formatCurrency(annualRegimeBContributionCap)} (600 UF) con los descuentos por planilla.`}
         />
 
-        <div class="mb-4">
-          <label class="mb-2 block text-sm font-medium text-secondary">
-            Tipo de contrato
-          </label>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="indefinido"
-                checked
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Indefinido
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="plazo-fijo"
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Plazo fijo / obra
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="casa-particular"
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Casa particular
-              </span>
-            </label>
-          </div>
-          <p class="mt-1 text-xs text-muted">
-            Cambia la cotización del trabajador al seguro de cesantía y, por lo
-            tanto, la base para impuesto y APV.
-          </p>
-        </div>
+        <CalculatorStepHeading step={2} title="Contrato y previsión" />
 
-        <div class="mb-4">
-          <label class="mb-2 block text-sm font-medium text-secondary">
-            Sistema de salud
-          </label>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="salud"
-                value="fonasa"
-                checked
-                data-profile-bind="saludRegimen"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Fonasa (7%)
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="salud"
-                value="isapre"
-                data-profile-bind="saludRegimen"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Isapre (7%+)
-              </span>
-            </label>
-          </div>
-        </div>
+        <CalculatorRadioGroup
+          legend="Tipo de contrato"
+          name="tipo-contrato"
+          options={[
+            {
+              value: "indefinido",
+              label: "Indefinido",
+              checked: true,
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+            {
+              value: "plazo-fijo",
+              label: "Plazo fijo / obra",
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+            {
+              value: "casa-particular",
+              label: "Casa particular",
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+          ]}
+          hint="Define tu aporte al seguro de cesantía y tu base tributaria."
+        />
+
+        <CalculatorRadioGroup
+          legend="Sistema de salud"
+          name="salud"
+          options={[
+            {
+              value: "fonasa",
+              label: "Fonasa (7%)",
+              checked: true,
+              inputAttrs: { "data-profile-bind": "saludRegimen" },
+            },
+            {
+              value: "isapre",
+              label: "Isapre (7%+)",
+              inputAttrs: { "data-profile-bind": "saludRegimen" },
+            },
+          ]}
+        />
 
         <CalculatorField
           id="isapre-adicional"
           format="decimal"
-          label="Cotización adicional Isapre (%)"
+          suffix="%"
+          label="Cotización adicional Isapre"
           placeholder="Ej: 2.5"
           min="0"
           max="20"
@@ -287,14 +259,12 @@ const calculatorNextStepItems = [
           </select>
         </CalculatorField>
 
-        <div class="mb-4 rounded-lg border border-border/60 bg-surface-muted/40 px-4 py-3 text-xs leading-relaxed text-secondary">
+        <div class="mb-4 rounded-xl border border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-4 py-3 text-xs leading-relaxed text-secondary">
           <strong class="font-semibold text-foreground">
             ¿Cuándo conviene el Régimen B?
           </strong>{" "}
-          Solo cuando tu tasa marginal supera el 15% que ofrece el Régimen A. Si
-          tu imponible mensual está por debajo de ~70 UTM, el Régimen A suele
-          ganar. El simulador calculará tu tasa marginal con el imponible que
-          ingresaste y la mostrará en los resultados.
+          Solo cuando tu tasa marginal supera el 15% del Régimen A (imponibles
+          sobre ~70 UTM). El simulador calcula tu tasa marginal exacta.
         </div>
 
         <button
@@ -308,9 +278,12 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
-      <CalculatorResultPanel title="Comparación de regímenes">
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Comparación de regímenes"
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -561,6 +534,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Beneficio APV" />
   <Footer />
 </Layout>
 

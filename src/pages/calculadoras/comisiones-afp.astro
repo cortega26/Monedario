@@ -16,6 +16,11 @@ import { getPath } from "@/utils/getPath";
 import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import { afpWorkedExample } from "@/application/use-cases/CompareAfpCommissions.methodology";
 import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
@@ -66,6 +71,16 @@ const comisionFaqs = [
     answer: `Cambiarte a una AFP con menor comisión reduce el descuento mensual sin afectar el 10% que acumulas en tu fondo (es el mismo en todas). En sueldos altos o plazos largos, la diferencia de comisión acumula un costo relevante. Compara también la rentabilidad, que influye en tu pensión. Revisa el proceso y los plazos en la guía de cómo cambiarse de AFP.`,
   },
 ];
+const afpPresets = [
+  { label: "$700k", values: { imponible: 700_000 } },
+  { label: "$1,2M", values: { imponible: 1_200_000 } },
+  { label: "$2M", values: { imponible: 2_000_000 } },
+  {
+    label: `Tope ${taxableCapUf} UF`,
+    values: { imponible: Math.round(taxableCap) },
+  },
+];
+
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "comisiones-afp"
 );
@@ -125,122 +140,163 @@ const calculatorNextStepItems = [
     </CalculatorHero>
 
     <!-- CALCULADORA -->
-    <section class="py-8">
-      <div
-        id="calculator-form-card"
-        class="mb-6 max-w-sm"
+    <section class="calc-split-grid">
+      <CalculatorFormCard
+        title="Calcula tu costo en pesos"
+        subtitle="Elige un sueldo típico o ingresa tu imponible para ver el ahorro mensual y anual."
         data-taxable-cap={taxableCap}
         data-taxable-cap-uf={taxableCapUf}
       >
+        <CalculatorPresets
+          presets={afpPresets}
+          title="Prueba con un sueldo imponible"
+        />
+
         <CalculatorField
           id="imponible"
           format="pesos"
-          label="Sueldo imponible mensual ($) — opcional"
+          prefix="$"
+          label="Sueldo imponible mensual"
           placeholder="Ej: 1.200.000"
           min="0"
-          hint={`Si lo dejas vacío, la tabla muestra solo los porcentajes. La comisión se calcula hasta el tope imponible: ${taxableCapUf} UF, unos ${formatCLP(taxableCap)}.`}
+          hint={`Tope imponible vigente: ${taxableCapUf} UF (aprox. ${formatCLP(taxableCap)}). Si lo dejas vacío, la tabla muestra solo porcentajes.`}
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
         />
-        <button
-          id="calcBtn"
-          class="rounded-lg bg-accent px-4 py-2 text-sm font-bold text-background transition-opacity hover:opacity-90"
-        >
-          Calcular
-        </button>
+
         <p
           id="imponible-error"
           role="alert"
-          class="mt-1 hidden text-xs text-danger"
+          class="mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-danger"
         ></p>
-      </div>
 
-      <!-- Aviso de resultado anterior -->
-      <div id="resultado-aviso"></div>
+        <button
+          id="calcBtn"
+          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90"
+        >
+          Calcular ahorro →
+        </button>
 
-      <!-- TABLA AFP -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-border text-left text-xs font-semibold text-muted uppercase">
-              <th class="pr-4 pb-2">AFP</th>
-              <th class="pr-4 pb-2 text-right">Comisión</th>
-              <th class="pr-4 pb-2 text-right">Tasa total</th>
-              <th class="pr-4 pb-2 text-right" id="col-mensual">
-                Comisión/mes
-              </th>
-              <th class="pb-2 text-right" id="col-extra">
-                Extra vs {cheapest.name}
-              </th>
-            </tr>
-          </thead>
-          <tbody id="afp-table-body" aria-live="polite">
-            {AFP_LIST.map(afp => {
-              const isCheapest = afp.commission === cheapest.commission;
-              return (
-                <tr
-                  data-afp={afp.name}
-                  class:list={[
-                    "border-b border-border/50 transition-colors last:border-0",
-                    { "bg-accent/5": isCheapest },
-                  ]}
-                >
-                  <td class="py-3 pr-4">
-                    <span class="font-semibold">{afp.name}</span>
-                    {isCheapest && (
-                      <span class="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">
-                        más barata
-                      </span>
-                    )}
-                  </td>
-                  <td class="py-3 pr-4 text-right font-mono">
-                    {afp.commission.toFixed(2)}%
-                  </td>
-                  <td class="py-3 pr-4 text-right font-mono text-secondary">
-                    {afp.total.toFixed(2)}%
-                  </td>
-                  <td
-                    class="py-3 pr-4 text-right font-mono"
-                    data-cell="mensual"
-                  >
-                    —
-                  </td>
-                  <td
-                    class:list={[
-                      "py-3 text-right font-mono",
-                      { "text-danger": !isCheapest },
-                      { "text-success": isCheapest },
-                    ]}
-                    data-cell="extra"
-                  >
-                    {isCheapest ? "referencia" : "—"}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+        <div class="mt-4 rounded-xl border border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] p-3.5 text-xs leading-relaxed text-secondary">
+          <p class="font-semibold text-foreground">
+            Diferencia máxima en 2026:{" "}
+            {fmtPct(mostExpensive.commission - cheapest.commission)}
+          </p>
+          <p class="mt-1">
+            El 10% obligatorio va siempre a tu cuenta individual. Solo la
+            comisión cambia entre AFP y se descuenta de tu sueldo líquido.
+          </p>
+        </div>
+      </CalculatorFormCard>
 
-      <p class="mt-3 text-xs text-muted">
-        Datos verificados: abril 2026 (Previred). El 10% de cotización va
-        siempre a tu cuenta personal independientemente de la AFP. Solo la
-        comisión es el costo real del servicio.
-      </p>
-
-      <!-- RESUMEN DE AHORRO -->
-      <div
-        id="savings-summary"
-        class="mt-6 hidden rounded-xl border border-accent/20 bg-accent/5 p-5"
+      <CalculatorResultPanel
+        id="resultado"
+        headingId="resultado-heading"
+        title="Comparativa de las 7 AFP (2026)"
       >
-        <h2 class="mb-2 text-base font-semibold">Ahorro anual estimado</h2>
-        <p id="savings-text" class="text-sm text-secondary"></p>
-      </div>
+        <!-- Aviso de resultado anterior -->
+        <div id="resultado-aviso"></div>
+
+        <!-- RESUMEN DE AHORRO -->
+        <div
+          id="savings-summary"
+          class="mb-5 hidden rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4"
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <p class="text-xs font-bold tracking-wider text-accent uppercase">
+              Ahorro máximo estimado
+            </p>
+            <p
+              id="savings-kpi"
+              data-calc-headline
+              class="text-2xl font-bold text-foreground tabular-nums"
+            ></p>
+          </div>
+          <p
+            id="savings-text"
+            class="mt-1.5 text-sm leading-relaxed text-secondary"
+          ></p>
+        </div>
+
+        <!-- TABLA AFP -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-border text-left text-xs font-semibold text-muted uppercase">
+                <th class="pr-4 pb-2.5">AFP</th>
+                <th class="pr-4 pb-2.5 text-right">Comisión</th>
+                <th class="pr-4 pb-2.5 text-right">Tasa total</th>
+                <th class="pr-4 pb-2.5 text-right" id="col-mensual">
+                  Comisión/mes
+                </th>
+                <th class="pb-2.5 text-right" id="col-extra">
+                  Extra vs {cheapest.name}
+                </th>
+              </tr>
+            </thead>
+            <tbody id="afp-table-body" aria-live="polite">
+              {AFP_LIST.map(afp => {
+                const isCheapest = afp.commission === cheapest.commission;
+                return (
+                  <tr
+                    data-afp={afp.name}
+                    class:list={[
+                      "border-b border-border/50 transition-colors last:border-0 hover:bg-accent/5",
+                      { "bg-accent/5": isCheapest },
+                    ]}
+                  >
+                    <td class="py-3 pr-4">
+                      <span class="font-semibold text-foreground">
+                        {afp.name}
+                      </span>
+                      {isCheapest && (
+                        <span class="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
+                          más barata
+                        </span>
+                      )}
+                    </td>
+                    <td class="py-3 pr-4 text-right font-mono tabular-nums">
+                      {afp.commission.toFixed(2)}%
+                    </td>
+                    <td class="py-3 pr-4 text-right font-mono text-secondary tabular-nums">
+                      {afp.total.toFixed(2)}%
+                    </td>
+                    <td
+                      class="py-3 pr-4 text-right font-mono font-medium tabular-nums"
+                      data-cell="mensual"
+                    >
+                      —
+                    </td>
+                    <td
+                      class:list={[
+                        "py-3 text-right font-mono tabular-nums",
+                        { "text-danger": !isCheapest },
+                        { "text-success font-medium": isCheapest },
+                      ]}
+                      data-cell="extra"
+                    >
+                      {isCheapest ? "referencia" : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div id="afp-chart-host" class="mt-4"></div>
+
+        <p class="mt-4 rounded-lg border border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+          Datos verificados: abril 2026 (Previred). El 10% de cotización va
+          siempre a tu cuenta personal independientemente de la AFP. Solo la
+          comisión es el costo real del servicio.
+        </p>
+      </CalculatorResultPanel>
     </section>
 
     <NextBestStep slug="comisiones-afp" />
 
     <!-- EXPLICACIÓN -->
-    <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
+    <CalculatorExplainerSection>
       <h2>¿Qué es la comisión AFP y por qué importa?</h2>
       <p>
         Cada AFP descuenta de tu sueldo imponible dos cosas distintas: el{" "}
@@ -287,7 +343,7 @@ const calculatorNextStepItems = [
         </a>{" "}
         antes de tomar una decisión.
       </p>
-    </section>
+    </CalculatorExplainerSection>
 
     <section class="border-t border-border py-8">
       <h2 class="mb-6 text-xl font-semibold">
@@ -351,6 +407,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Ahorro anual AFP" />
   <Footer />
 </Layout>
 
@@ -363,6 +420,12 @@ const calculatorNextStepItems = [
     fieldValue,
     invalidFieldMessage,
   } from "@/utils/calculatorFieldValue";
+  import {
+    bindCalculatorPresets,
+    createCompletionGuard,
+    type CalculateOptions,
+  } from "@/utils/calculatorLive";
+  import { buildComparisonBars } from "@/utils/calculatorCharts";
   import "@/scripts/calculator-prefill";
   import { compareAfpCommissions } from "@/application/use-cases/CompareAfpCommissions";
   import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
@@ -376,23 +439,24 @@ const calculatorNextStepItems = [
   }
 
   const fmt = formatCLP;
-  const { taxableCap: taxableCapData, taxableCapUf } = document.getElementById(
-    "calculator-form-card"
-  )!.dataset;
+  const formCard = document.getElementById("calculator-form-card")!;
+  const { taxableCap: taxableCapData, taxableCapUf } = formCard.dataset;
   const taxableCap = Number(taxableCapData);
+  const shouldTrackComplete = createCompletionGuard();
 
-  function calcular() {
+  function calcular(
+    options: CalculateOptions = { silent: false, trigger: "manual" }
+  ) {
     const rawImponible = fieldValue("imponible");
     const errorEl = document.getElementById("imponible-error");
     const parsed = parseFloat(rawImponible);
-    // Un monto que no se entiende o negativo muestra un mensaje y vacía la
-    // tabla, para no dejar montos de un cálculo anterior.
     const message =
       invalidFieldMessage() ??
       (parsed < 0 ? "Ingresa un sueldo imponible válido (0 o mayor)." : null);
     if (errorEl) {
-      errorEl.textContent = message ?? "";
-      errorEl.classList.toggle("hidden", !message);
+      const showError = Boolean(message && !options.silent);
+      errorEl.textContent = showError ? (message ?? "") : "";
+      errorEl.classList.toggle("hidden", !showError);
     }
 
     const imponible = !message && parsed > 0 ? parsed : 0;
@@ -421,20 +485,49 @@ const calculatorNextStepItems = [
         imponible > 0 ? `+${fmt(result.extraMonthlyCostVsCheapest)}/mes` : "—";
     });
 
-    // Savings summary
     const summaryEl = document.getElementById("savings-summary");
+    const summaryKpi = document.getElementById("savings-kpi");
     const summaryText = document.getElementById("savings-text");
+    const chartHost = document.getElementById("afp-chart-host");
+    const resultPanel = document.getElementById("resultado");
+
     summaryEl?.classList.toggle("hidden", !(imponible > 0));
     if (summaryEl && summaryText && imponible > 0) {
       const maxExtraMonthly = comparison.maxExtraMonthlyCost;
       const maxExtraAnnual = comparison.maxExtraAnnualCost;
 
+      if (summaryKpi) {
+        summaryKpi.textContent = `${fmt(maxExtraAnnual)}/año`;
+      }
       const capNote =
         imponible > comparison.commissionBase
           ? ` La comisión se calcula solo hasta el tope imponible: ${taxableCapUf} UF, unos ${fmt(comparison.commissionBase)}.`
           : "";
       summaryText.textContent = `Con un imponible de ${fmt(imponible)}, elegir la AFP más barata frente a la más cara te ahorraría ${fmt(maxExtraMonthly)}/mes — ${fmt(maxExtraAnnual)} al año solo en comisiones.${capNote}`;
       summaryEl.classList.remove("hidden");
+      resultPanel?.setAttribute("data-result-state", "result");
+
+      if (chartHost) {
+        const sortedRows = [...comparison.rows].sort(
+          (a, b) => a.monthlyCommissionCost - b.monthlyCommissionCost
+        );
+        chartHost.replaceChildren(
+          buildComparisonBars(
+            "Comisión mensual por AFP",
+            sortedRows.map((row, idx) => ({
+              label: row.name,
+              value: row.monthlyCommissionCost,
+              tone: row.isCheapest
+                ? "success"
+                : idx === sortedRows.length - 1
+                  ? "danger"
+                  : "accent",
+            })),
+            fmt
+          )
+        );
+      }
+
       rememberResultInputs(document.getElementById("resultado-aviso")!);
 
       document.dispatchEvent(
@@ -444,20 +537,35 @@ const calculatorNextStepItems = [
           },
         })
       );
-      trackAnalyticsEvent("calculator_complete", {
-        calculator_slug: "comisiones-afp",
-        calculator_name: "Comparador Comisiones AFP",
-        outcome: "success",
-      });
+      if (shouldTrackComplete(options.trigger)) {
+        trackAnalyticsEvent("calculator_complete", {
+          calculator_slug: "comisiones-afp",
+          calculator_name: "Comparador Comisiones AFP",
+          outcome: "success",
+        });
+      }
     } else {
+      resultPanel?.removeAttribute("data-result-state");
+      chartHost?.replaceChildren();
       forgetResultInputs();
     }
   }
 
-  document.getElementById("calcBtn")?.addEventListener("click", calcular);
+  document
+    .getElementById("calcBtn")
+    ?.addEventListener("click", () =>
+      calcular({ silent: false, trigger: "manual" })
+    );
   document
     .getElementById("imponible")
     ?.addEventListener("keydown", (e: KeyboardEvent) => {
-      if (e.key === "Enter") calcular();
+      if (e.key === "Enter") calcular({ silent: false, trigger: "manual" });
     });
+
+  const presetRoot = document.getElementById("calculator-presets");
+  if (presetRoot) {
+    bindCalculatorPresets(presetRoot, formCard, () => {
+      calcular({ silent: false, trigger: "preset" });
+    });
+  }
 </script>

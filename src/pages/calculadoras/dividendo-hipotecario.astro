@@ -13,7 +13,10 @@ import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
+import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
@@ -142,50 +145,31 @@ const calculatorNextStepItems = [
       />
     </CalculatorHero>
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Datos del crédito"
+        subtitle="Simula dividendo en UF y pesos, intereses totales y seguros."
       >
-        <h2 class="mb-5 text-lg font-semibold">Datos del crédito</h2>
-
         <CalculatorPresets presets={mortgagePresets} />
 
         <!-- Valor de la propiedad -->
         <div class="mb-4">
+          <CalculatorRadioGroup
+            legend="Moneda de ingreso"
+            name="currency"
+            class="mb-2.5"
+            options={[
+              { value: "uf", label: "UF", checked: true },
+              { value: "pesos", label: "Pesos ($)" },
+            ]}
+          />
           <label
             for="propertyValue"
-            class="mb-1 block text-sm font-medium text-secondary"
+            class="mb-1.5 block text-[13px] font-semibold text-foreground/90"
           >
             Valor de la propiedad
           </label>
-          <!-- Moneda toggle -->
-          <div class="mb-2 flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="currency"
-                value="uf"
-                checked
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                UF
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="currency"
-                value="pesos"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Pesos
-              </span>
-            </label>
-          </div>
           {/* Excepción TD-0111: input compuesto (label + selector de moneda UF/Pesos
               + valor + equivalencia). CalculatorField no cubre ese layout. */}
           <input
@@ -196,43 +180,31 @@ const calculatorNextStepItems = [
             placeholder="Ej: 5000"
             min="0"
             step="0.01"
-            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            class="min-h-11 w-full rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-base text-foreground tabular-nums focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none sm:text-[15px]"
           />
-          <p id="property-equiv" class="mt-1 text-xs text-muted"></p>
+          <p id="property-equiv" class="mt-1.5 text-xs text-muted"></p>
         </div>
 
         <!-- Pie % -->
-        <div class="mb-4">
-          <label class="mb-1 block text-sm font-medium text-secondary">
-            Pie (% del valor)
-          </label>
-          <div class="flex flex-wrap gap-2">
-            {["10", "15", "20", "25"].map(v => (
-              <label class="cursor-pointer">
-                <input
-                  type="radio"
-                  name="downPayment"
-                  value={v}
-                  checked={v === "20"}
-                  class="peer sr-only"
-                />
-                <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                  {v}%
-                </span>
-              </label>
-            ))}
-          </div>
-          <p id="downpayment-amount" class="mt-1 text-xs text-muted"></p>
-        </div>
+        <CalculatorRadioGroup
+          legend="Pie (% del valor)"
+          name="downPayment"
+          options={["10", "15", "20", "25"].map(v => ({
+            value: v,
+            label: `${v}%`,
+            checked: v === "20",
+          }))}
+        />
+        <p id="downpayment-amount" class="-mt-2.5 mb-4 text-xs text-muted"></p>
 
         <!-- Monto a financiar (readonly display) -->
         <div class="mb-4">
-          <label class="mb-1 block text-sm font-medium text-secondary">
+          <p class="mb-1.5 block text-[13px] font-semibold text-foreground/90">
             Monto a solicitar
-          </label>
+          </p>
           <div
             id="loan-amount-display"
-            class="rounded-lg border border-border bg-foreground/5 px-3 py-2 text-sm text-muted"
+            class="rounded-lg border border-[var(--calc-border,var(--border))]/80 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2.5 text-sm font-semibold text-foreground tabular-nums"
           >
             —
           </div>
@@ -242,7 +214,8 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="annualRate"
           format="decimal"
-          label="Tasa de interés anual (%)"
+          suffix="%"
+          label="Tasa de interés anual"
           placeholder="Ej: 4.80"
           min="0"
           max="30"
@@ -251,76 +224,69 @@ const calculatorNextStepItems = [
         />
 
         <!-- Plazo -->
-        <div class="mb-4">
-          <label class="mb-1 block text-sm font-medium text-secondary">
-            Plazo
-          </label>
-          <div class="flex flex-wrap gap-2">
-            {[
-              { label: "15 años", value: "15" },
-              { label: "20 años", value: "20" },
-              { label: "25 años", value: "25" },
-              { label: "30 años", value: "30" },
-            ].map(({ label, value }) => (
-              <label class="cursor-pointer">
-                <input
-                  type="radio"
-                  name="termYears"
-                  value={value}
-                  checked={value === "20"}
-                  class="peer sr-only"
-                />
-                <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                  {label}
-                </span>
-              </label>
-            ))}
-          </div>
+        <CalculatorRadioGroup
+          legend="Plazo"
+          name="termYears"
+          options={[
+            { label: "15 años", value: "15" },
+            { label: "20 años", value: "20", checked: true },
+            { label: "25 años", value: "25" },
+            { label: "30 años", value: "30" },
+          ]}
+        />
+
+        <!-- Seguros opcionales -->
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="desgravamen"
+            format="decimal"
+            suffix="%"
+            label="Desgravamen (% mes)"
+            placeholder="Ej: 0.025"
+            min="0"
+            step="0.001"
+            wrapperClass="mb-0"
+            hint="~0,020%–0,030% típico."
+          />
+
+          <CalculatorField
+            id="fireInsurance"
+            format="decimal"
+            suffix="UF"
+            label="Incendio/sismo (mes)"
+            placeholder="Ej: 0.50"
+            min="0"
+            step="0.01"
+            wrapperClass="mb-0"
+            hint="~0,01–0,02 UF / 100 UF."
+          />
         </div>
 
-        <!-- Seguro desgravamen -->
-        <CalculatorField
-          id="desgravamen"
-          format="decimal"
-          label="Seguro desgravamen (% mensual sobre saldo) — opcional"
-          placeholder="Ej: 0.025"
-          min="0"
-          step="0.001"
-          hint="Varía por banco y edad. Consulta tu cotización. (~0.020%–0.030% típico)"
-        />
+        <div
+          id="calc-error"
+          class="mt-4 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          role="alert"
+        ></div>
 
-        <!-- Seguro incendio/sismo -->
-        <CalculatorField
-          id="fireInsurance"
-          format="decimal"
-          label="Seguro incendio/sismo (UF/mes) — opcional"
-          placeholder="Ej: 0.50"
-          min="0"
-          step="0.01"
-          hint="Aprox. 0.010–0.020 UF por cada 100 UF de propiedad/mes."
-        />
-
-        <div class="mt-3 flex items-center justify-between gap-3 text-xs">
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
           <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
             Actualizamos a medida que escribes
           </span>
+          <button
+            id="calcBtn"
+            class="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Calcular dividendo →
+          </button>
         </div>
-        <button
-          id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Calcular dividendo →
-        </button>
-        <div
-          id="calc-error"
-          class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
-          role="alert"
-        ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Resumen del crédito">
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Resumen del crédito"
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -468,6 +434,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Dividendo mensual" />
   <Footer />
 </Layout>
 

@@ -17,6 +17,8 @@ import SupportCallout from "@/components/SupportCallout.astro";
 import { SITE } from "@/config";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
 import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
@@ -100,54 +102,59 @@ const dapFaqs = [
       descriptionClass="max-w-lg text-sm leading-relaxed text-foreground"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Datos del depósito"
+        subtitle="Estima el interés ganado al vencimiento con tasa simple base 365."
       >
-        <h2 class="mb-5 text-lg font-semibold">Datos del depósito</h2>
-
         <CalculatorField
           id="monto-dap"
           type="text"
+          prefix="$"
           inputAttrs={{ inputmode: "numeric" }}
-          label="Monto del depósito ($)"
+          label="Monto del depósito"
           hint="En pesos enteros. Puedes separar los miles con puntos."
           placeholder="Ej: 5.000.000"
         />
 
-        <CalculatorField
-          id="plazo-dias"
-          type="text"
-          inputAttrs={{ inputmode: "numeric" }}
-          label="Plazo (días)"
-          placeholder="Ej: 180"
-          hint="El cálculo permite simular desde un día. Un DAP bancario sin reajuste requiere al menos 7 días corridos."
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="plazo-dias"
+            type="text"
+            suffix="días"
+            inputAttrs={{ inputmode: "numeric" }}
+            label="Plazo"
+            placeholder="Ej: 180"
+            wrapperClass="mb-0"
+            hint="Mínimo 7 días en DAP bancario sin reajuste."
+          />
 
-        <CalculatorField
-          id="tasa-tir"
-          type="text"
-          inputAttrs={{ inputmode: "decimal" }}
-          label="Tasa anual simple (%)"
-          placeholder="Ejemplo: 4,5"
-          hint="Usa la tasa simple con base 365 para el plazo contratado."
-        />
+          <CalculatorField
+            id="tasa-tir"
+            type="text"
+            suffix="%"
+            inputAttrs={{ inputmode: "decimal" }}
+            label="Tasa anual simple"
+            placeholder="Ej: 4,5"
+            wrapperClass="mb-0"
+            hint="Base 365 para el plazo."
+          />
+        </div>
 
         <div
           id="calc-error"
-          class="mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          class="mt-4 mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
           aria-live="assertive"
         ></div>
         <button
           id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          class="mt-5 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span id="calcBtn-label">Calcular DAP →</span>
         </button>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
       <CalculatorResultPanel
@@ -308,6 +315,7 @@ const dapFaqs = [
       pageTitle="la calculadora de depósito a plazo"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Monto final DAP" />
   <Footer />
 </Layout>
 

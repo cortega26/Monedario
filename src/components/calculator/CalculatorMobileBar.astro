@@ -1,0 +1,118 @@
+---
+interface Props {
+  /** ID del panel de resultados a observar y al que hacer scroll en móvil. */
+  targetId?: string;
+  /** Etiqueta corta sobre la cifra (ej. "Resultado estimado"). */
+  label?: string;
+}
+
+const { targetId = "resultado", label = "Tu resultado" } = Astro.props;
+---
+
+<div
+  id="calc-mobile-bar"
+  data-target-id={targetId}
+  data-print-exclude
+  hidden
+  class="fixed inset-x-3 bottom-3 z-40 lg:hidden"
+>
+  <div class="mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-accent/35 bg-[var(--calc-card,var(--background))]/95 px-4 py-2.5 shadow-lg backdrop-blur-sm">
+    <div class="min-w-0">
+      <p class="truncate text-[11px] font-semibold tracking-wide text-muted uppercase">
+        {label}
+      </p>
+      <p
+        id="calc-mobile-bar-value"
+        class="truncate text-base font-bold text-foreground tabular-nums"
+      >
+        —
+      </p>
+    </div>
+    <button
+      id="calc-mobile-bar-jump"
+      type="button"
+      class="shrink-0 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+    >
+      Ver desglose ↓
+    </button>
+  </div>
+</div>
+
+<script>
+  function initCalculatorMobileBar(): void {
+    const bar = document.getElementById("calc-mobile-bar");
+    if (!bar || bar.dataset.bound === "true") return;
+    bar.dataset.bound = "true";
+
+    const targetId = bar.dataset.targetId ?? "resultado";
+    const target = document.getElementById(targetId);
+    const valueEl = document.getElementById("calc-mobile-bar-value");
+    const jumpBtn = document.getElementById("calc-mobile-bar-jump");
+    if (!target || !valueEl || !jumpBtn) return;
+
+    let isTargetVisible = true;
+    let hasCalculated = false;
+
+    const readHeadline = (): string | null => {
+      const explicit = target.querySelector<HTMLElement>(
+        "[data-calc-headline]"
+      );
+      if (explicit?.textContent?.trim()) return explicit.textContent.trim();
+      const kpi = target.querySelector<HTMLElement>(
+        "[data-result-state='result'] .text-5xl, [data-result-state='result'] .text-4xl, [data-result-state='result'] .text-3xl, [data-result-state='result'] .text-2xl"
+      );
+      return kpi?.textContent?.trim() || null;
+    };
+
+    const syncVisibility = (): void => {
+      if (!hasCalculated || isTargetVisible) {
+        bar.hidden = true;
+        return;
+      }
+      const headline = readHeadline();
+      if (!headline) {
+        bar.hidden = true;
+        return;
+      }
+      valueEl.textContent = headline;
+      bar.hidden = false;
+    };
+
+    const observer = new IntersectionObserver(
+      entries => {
+        isTargetVisible = entries.some(entry => entry.isIntersecting);
+        syncVisibility();
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(target);
+
+    const mutationObserver = new MutationObserver(() => {
+      if (
+        target.querySelector("[data-result-state='result']") ||
+        target.dataset.resultState === "result"
+      ) {
+        hasCalculated = true;
+      }
+      syncVisibility();
+    });
+    mutationObserver.observe(target, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-result-state"],
+    });
+
+    document.addEventListener("monedario:result-ready", () => {
+      hasCalculated = true;
+      syncVisibility();
+    });
+
+    jumpBtn.addEventListener("click", () => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  initCalculatorMobileBar();
+  document.addEventListener("astro:page-load", initCalculatorMobileBar);
+</script>

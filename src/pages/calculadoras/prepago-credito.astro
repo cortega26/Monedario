@@ -13,7 +13,13 @@ import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import { getEconomicParameters } from "@/application/use-cases/GetEconomicParameters";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
+import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorStepHeading from "@/components/calculator/CalculatorStepHeading.astro";
+import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import { simulateCreditPrepayment } from "@/application/use-cases/SimulateCreditPrepayment";
 import { creditPrepaymentWorkedExample } from "@/application/use-cases/SimulateCreditPrepayment.methodology";
 import { resolveEconomicIndicatorDate } from "@/domain/economic/EconomicParameters";
@@ -152,89 +158,85 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Simula tu abono"
+        subtitle="Completa estos 3 bloques cortos para ver si conviene prepagar o invertir."
       >
-        <h2 class="mb-4 text-lg font-semibold">Tu crédito actual</h2>
-
         <CalculatorPresets presets={prepagoPresets} />
 
-        <div class="mb-5">
-          <p class="mb-2 text-xs font-medium text-secondary">
-            Moneda de ingreso
-          </p>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="moneda"
-                value="CLP"
-                checked
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-xs font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                $ CLP
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="moneda"
-                value="UF"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-xs font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                UF
-              </span>
-            </label>
-          </div>
-          <p class="mt-1 text-xs text-muted">
-            UF del día: $
-            {economicParameters.uf.toLocaleString("es-CL", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}
-          </p>
-          <CalculatorDataFreshness
-            source={economicParameters.source}
-            updatedDate={formatEconomicDate(ufLastUpdated)}
-            class="mt-1"
+        <CalculatorStepHeading step={1} title="Tu crédito actual" />
+
+        <CalculatorRadioGroup
+          legend="Moneda del crédito"
+          name="moneda"
+          options={[
+            { value: "CLP", label: "$ CLP", checked: true },
+            { value: "UF", label: "UF" },
+          ]}
+          hint={`UF del día: $${economicParameters.uf.toLocaleString("es-CL", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`}
+        />
+        <CalculatorDataFreshness
+          source={economicParameters.source}
+          updatedDate={formatEconomicDate(ufLastUpdated)}
+          class="-mt-2 mb-4"
+        />
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="saldo"
+            format="pesos"
+            label="Saldo pendiente ($)"
+            placeholder="Ej: 15.000.000"
+            min="0"
+            wrapperClass="mb-0"
+          />
+
+          <CalculatorField
+            id="cuota"
+            format="pesos"
+            label="Cuota mensual actual ($)"
+            placeholder="Ej: 350.000"
+            min="0"
+            wrapperClass="mb-0"
           />
         </div>
 
-        <CalculatorField
-          id="saldo"
-          format="pesos"
-          label="Saldo pendiente ($)"
-          placeholder="Ej: 15.000.000"
-          min="0"
-        />
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="tasa-credito"
+            format="decimal"
+            suffix="%"
+            label="Tasa mensual"
+            placeholder="Ej: 0.8"
+            min="0"
+            max="5"
+            step="0.01"
+            value="0.8"
+            wrapperClass="mb-0"
+            hint="Hipotecario ~0,4–0,8% · Consumo ~1,5–3,4%"
+          />
 
-        <CalculatorField
-          id="cuota"
-          format="pesos"
-          label="Cuota mensual actual ($)"
-          placeholder="Ej: 350.000"
-          min="0"
-        />
+          <CalculatorField
+            id="meses-restantes"
+            format="integer"
+            suffix="meses"
+            label="Plazo restante"
+            placeholder="Ej: 180"
+            min="1"
+            max="480"
+            value="180"
+            wrapperClass="mb-0"
+          />
+        </div>
 
-        <CalculatorField
-          id="tasa-credito"
-          format="decimal"
-          label="Tasa de interés mensual (%)"
-          placeholder="Ej: 0.8"
-          min="0"
-          max="5"
-          step="0.01"
-          value="0.8"
-          hint="Hipotecarios: ~0.4–0.8% mensual. Consumo: ~1.5–3.4% mensual."
-        />
-        <div class="mb-4">
-          <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-            <span>¿Solo conoces tu tasa anual o CAE?</span>
+        <div class="mt-3 mb-5 rounded-lg border border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2 text-xs text-muted">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <span>¿Solo tienes tu tasa anual o CAE?</span>
             <div class="flex items-center gap-1">
               {/* Excepción TD-0111: helper inline (input + "% anual" + resultado)
                   dentro de una línea de texto; CalculatorField no cubre ese layout. */}
@@ -248,83 +250,67 @@ const calculatorNextStepItems = [
                 max="200"
                 step="0.1"
                 aria-label="Tasa anual para convertir a mensual"
-                class="w-20 rounded border border-border bg-background px-2 py-1 text-xs text-foreground focus:border-accent focus:outline-none"
+                class="w-18 rounded border border-border bg-[var(--calc-card,var(--background))] px-2 py-1 text-xs text-foreground focus:border-accent focus:outline-none"
               />
               <span>% anual</span>
             </div>
             <span
               id="tasa-conversion-resultado"
-              class="font-medium text-accent"
+              class="font-semibold text-accent"
             ></span>
           </div>
         </div>
 
-        <CalculatorField
-          id="meses-restantes"
-          format="integer"
-          label="Meses restantes"
-          placeholder="Ej: 180"
-          min="1"
-          max="480"
-          value="180"
-        />
+        <CalculatorStepHeading step={2} title="Tu abono extraordinario" />
 
-        <CalculatorField
-          id="monto-prepago"
-          format="pesos"
-          label="Monto del abono extraordinario ($)"
-          placeholder="Ej: 2.000.000"
-          min="0"
-          hint="Ingresa el abono al capital. La comisión se ingresa en el campo siguiente."
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="monto-prepago"
+            format="pesos"
+            label="Monto del abono ($)"
+            placeholder="Ej: 2.000.000"
+            min="0"
+            wrapperClass="mb-0"
+            hint="Abono directo al capital."
+          />
 
-        <CalculatorField
-          id="costo-prepago"
-          format="pesos"
-          label="Comisión o costo de prepago ($)"
-          placeholder="Ej: 120.000"
-          min="0"
-          value="0"
-          hint="Pregúntala a tu banco o revisa tu contrato. Con 0, el resultado te muestra el máximo legal."
-        />
-
-        <div class="mb-4">
-          <label class="mb-2 block text-sm font-medium text-secondary">
-            Efecto del prepago
-          </label>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="efecto"
-                value="reducir-plazo"
-                checked
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-xs font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Acortar plazo
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="efecto"
-                value="reducir-cuota"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-2 text-center text-xs font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Bajar cuota
-              </span>
-            </label>
-          </div>
+          <CalculatorField
+            id="costo-prepago"
+            format="pesos"
+            label="Comisión prepago ($)"
+            placeholder="Ej: 0"
+            min="0"
+            value="0"
+            wrapperClass="mb-0"
+            hint="Con 0 muestra el tope legal."
+          />
         </div>
+
+        <div class="mt-4">
+          <CalculatorRadioGroup
+            legend="Efecto del prepago"
+            name="efecto"
+            options={[
+              {
+                value: "reducir-plazo",
+                label: "Acortar plazo",
+                checked: true,
+              },
+              { value: "reducir-cuota", label: "Bajar cuota" },
+            ]}
+          />
+        </div>
+
+        <CalculatorStepHeading
+          step={3}
+          title="Alternativa de inversión"
+          subtitle="Compara el ahorro del prepago contra invertir ese mismo monto."
+        />
 
         <CalculatorField
           id="rentabilidad-alternativa"
           label="Rentabilidad alternativa (% anual)"
           labelId="rentabilidad-label"
-          hint="Para comparar: ¿qué pasaría si en vez de prepagar, invirtieras ese dinero?"
-          class="border-t border-border pt-4"
         >
           <select
             id="rentabilidad-alternativa"
@@ -341,52 +327,55 @@ const calculatorNextStepItems = [
           </select>
         </CalculatorField>
 
-        <div class="mt-3 flex items-center justify-between gap-3 text-xs">
+        <div
+          id="prepago-error"
+          class="mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          role="alert"
+        ></div>
+
+        <div class="mt-3 flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
           <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
             Actualizamos a medida que escribes
           </span>
+          <button
+            id="calcBtn"
+            class="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Calcular ahorro →
+          </button>
         </div>
-        <button
-          id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Calcular ahorro →
-        </button>
-        <div
-          id="prepago-error"
-          class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
-          role="alert"
-        ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <div class="rounded-xl border border-border bg-background p-6">
-        <h2 class="mb-5 text-lg font-semibold">¿Conviene prepagar?</h2>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="¿Conviene prepagar?"
+      >
         <div
           id="resultado-contenido"
           data-uf={String(economicParameters.uf)}
           data-is-example="true"
           aria-live="polite"
         >
-          <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
+          <div class="mb-5 rounded-xl border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
               Ahorro en intereses (Ejemplo ilustrativo)
             </p>
-            <p class="text-4xl font-bold text-foreground/80">
+            <p class="text-4xl font-bold text-foreground/80 tabular-nums">
               {fmtClp(exampleResult.interestSavings)}
             </p>
           </div>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between">
               <span class="text-secondary">Meses ahorrados</span>
-              <span class="font-medium text-foreground/80">
+              <span class="font-medium text-foreground/80 tabular-nums">
                 {exampleResult.monthsSaved} meses
               </span>
             </div>
             <div class="flex justify-between">
               <span class="text-secondary">Ahorro neto</span>
-              <span class="font-medium text-foreground/80">
+              <span class="font-medium text-foreground/80 tabular-nums">
                 {fmtClp(exampleResult.netSavingsAfterPrepaymentCost)}
               </span>
             </div>
@@ -403,10 +392,10 @@ const calculatorNextStepItems = [
         >
           {` · UF de referencia: ${fmtClp(economicParameters.uf)}.`}
         </CalculatorDataFreshness>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
-    <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
+    <CalculatorExplainerSection>
       <h2>¿Cuándo conviene prepagar y cuándo no?</h2>
       <p>
         La regla básica:{" "}
@@ -489,7 +478,7 @@ const calculatorNextStepItems = [
         de tu crédito pueden variar. Consulta tu contrato antes de hacer un
         prepago.
       </p>
-    </section>
+    </CalculatorExplainerSection>
 
     <section class="border-t border-border py-8">
       <h2 class="mb-4 text-xl font-bold">Preguntas frecuentes</h2>
@@ -537,6 +526,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Ahorro estimado" />
   <Footer />
 </Layout>
 

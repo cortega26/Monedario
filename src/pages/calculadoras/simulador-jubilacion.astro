@@ -2,6 +2,8 @@
 import Layout from "@/layouts/Layout.astro";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import Header from "@/components/Header.astro";
 import CalculatorJsonLd from "@/components/CalculatorJsonLd.astro";
@@ -82,54 +84,62 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Tus datos"
+        subtitle="Proyecta tu pensión estimada considerando tope imponible y lagunas."
       >
-        <h2 class="mb-5 text-lg font-semibold">Tus datos</h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="edad"
+            suffix="años"
+            label="Edad actual"
+            placeholder="Ej: 35"
+            min="18"
+            max="64"
+            value="35"
+            wrapperClass="mb-0"
+          />
 
-        <CalculatorField
-          id="edad"
-          label="Edad actual (años)"
-          placeholder="Ej: 35"
-          min="18"
-          max="64"
-          value="35"
-        />
+          <CalculatorField
+            id="edad-jubilacion"
+            suffix="años"
+            label="Edad jubilación"
+            placeholder="Ej: 65"
+            min="60"
+            max="75"
+            value="65"
+            wrapperClass="mb-0"
+            hint="Legal: 65 H / 60 M."
+          />
+        </div>
 
-        <CalculatorField
-          id="edad-jubilacion"
-          label="Edad de jubilación (años)"
-          placeholder="Ej: 65"
-          min="60"
-          max="75"
-          value="65"
-          hint="Edad legal: 65 hombres, 60 mujeres (puede anticiparse)."
-        />
+        <div class="mt-4">
+          <CalculatorField
+            id="sueldo"
+            format="pesos"
+            prefix="$"
+            label="Sueldo bruto mensual actual"
+            placeholder="Ej: 1.200.000"
+            min="0"
+          />
 
-        <CalculatorField
-          id="sueldo"
-          format="pesos"
-          label="Sueldo bruto mensual actual ($)"
-          placeholder="Ej: 1.200.000"
-          min="0"
-        />
-
-        <CalculatorField
-          id="saldo-actual"
-          format="pesos"
-          label="Saldo actual en AFP ($) — opcional"
-          placeholder="Ej: 8.000.000"
-          min="0"
-          hint="Consulta tu saldo en el sitio web de tu AFP."
-        />
+          <CalculatorField
+            id="saldo-actual"
+            format="pesos"
+            prefix="$"
+            label="Saldo actual en AFP — opcional"
+            placeholder="Ej: 8.000.000"
+            min="0"
+            hint="Consulta tu saldo en el sitio web de tu AFP."
+          />
+        </div>
 
         <CalculatorField
           id="rentabilidad"
           label="Rentabilidad anual esperada (%)"
-          hint="Este será tu escenario destacado. Más abajo verás también los otros escenarios comparativos."
+          hint="Escenario destacado; más abajo verás los demás escenarios comparativos."
         >
           <select
             id="rentabilidad"
@@ -164,7 +174,8 @@ const calculatorNextStepItems = [
 
         <CalculatorField
           id="expectativa-vida"
-          label="Expectativa de vida estimada (años)"
+          suffix="años"
+          label="Expectativa de vida estimada"
           placeholder="Ej: 85"
           min="65"
           max="100"
@@ -183,10 +194,10 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Proyección">
+      <CalculatorResultPanel headingId="resultado-heading" title="Proyección">
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -329,6 +340,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Pensión estimada" />
   <Footer />
 </Layout>
 

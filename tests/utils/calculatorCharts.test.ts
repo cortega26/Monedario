@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildComparisonBars,
   buildGrowthColumns,
+  buildStackedCompositionBar,
 } from "../../src/utils/calculatorCharts";
 
 const fmt = (n: number) => `$${Math.round(n)}`;
@@ -89,5 +90,29 @@ describe("buildGrowthColumns", () => {
       gain: "Ganancia",
     });
     expect(figure.textContent).toContain("Ganancia");
+  });
+});
+
+describe("buildStackedCompositionBar", () => {
+  it("renders proportional segments and percentage legend for positive values", () => {
+    const figure = buildStackedCompositionBar(
+      "Composición",
+      [
+        { label: "Líquido", value: 840, tone: "teal" },
+        { label: "Retención", value: 160, tone: "accent" },
+        { label: "Cero", value: 0, tone: "muted" },
+      ],
+      fmt
+    );
+
+    expect(figure.dataset.chart).toBe("stacked");
+    expect(figure.textContent).toContain("Líquido 84.0%");
+    expect(figure.textContent).toContain("Retención 16.0%");
+    expect(figure.textContent).not.toContain("Cero");
+
+    const slices = Array.from(
+      figure.querySelectorAll<HTMLElement>("[aria-hidden='true'] > div")
+    );
+    expect(slices.map(s => s.style.width)).toEqual(["84.00%", "16.00%"]);
   });
 });
