@@ -10,13 +10,15 @@ interface Props {
 const {
   title,
   description,
-  descriptionClass = "max-w-2xl text-secondary",
+  descriptionClass = "max-w-2xl text-sm leading-relaxed text-secondary sm:text-[15px]",
 } = Astro.props;
 ---
 
-<section class="border-b border-border pt-8 pb-6">
-  <ContentTypeBadge type="Calculadora" class="mt-4" />
-  <h1 class="mb-4 text-3xl font-bold sm:text-4xl">{title}</h1>
+<section class="border-b border-[var(--calc-border,var(--border))] pt-5 pb-5 sm:pt-6 sm:pb-6">
+  <ContentTypeBadge type="Calculadora" class="mb-2" />
+  <h1 class="mb-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-[2.125rem] lg:leading-tight">
+    {title}
+  </h1>
   {description && <p class={descriptionClass}>{description}</p>}
   <slot />
 </section>

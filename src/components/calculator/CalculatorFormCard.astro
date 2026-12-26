@@ -1,0 +1,34 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  headingId?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  id = "calculator-form-card",
+  title,
+  subtitle,
+  headingId,
+  class: extraClass,
+  ...rest
+} = Astro.props;
+---
+
+<div id={id} class:list={["calc-card p-6 sm:p-7", extraClass]} {...rest}>
+  {title && (
+    <div class="mb-5 border-b border-[var(--calc-border,var(--border))]/70 pb-3.5">
+      <h2
+        id={headingId}
+        class="text-base font-semibold tracking-tight text-foreground sm:text-lg"
+      >
+        {title}
+      </h2>
+      {subtitle && <p class="mt-1 text-xs text-muted">{subtitle}</p>}
+    </div>
+  )}
+  <slot />
+</div>

@@ -2,7 +2,11 @@
 import Layout from "@/layouts/Layout.astro";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import Header from "@/components/Header.astro";
 import CalculatorJsonLd from "@/components/CalculatorJsonLd.astro";
 import Footer from "@/components/Footer.astro";
@@ -34,6 +38,11 @@ const formatRate = (year: HonorariosYear) =>
   getHonorariosYear(year).withholdingRatePercent.toLocaleString("es-CL");
 const guidePath = getPath("/posts/boleta-honorarios-2026-retencion-cobertura/");
 const rentaGuidePath = getPath("/posts/operacion-renta-f22-checklist/");
+const honorariosPresets = [
+  { label: "$500k", hint: "mensual", values: { "gross-fee": 500_000 } },
+  { label: "$1,2M", hint: "mensual", values: { "gross-fee": 1_200_000 } },
+  { label: "$2,5M", hint: "mensual", values: { "gross-fee": 2_500_000 } },
+];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "boleta-honorarios-liquido"
 );
@@ -83,52 +92,63 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-2xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+    <section class="calc-split-grid">
+      <CalculatorFormCard
+        title="Tus supuestos"
+        subtitle="Ingresa una boleta típica o tu total anual para ver líquido, retención y cobertura."
       >
-        <h2 class="mb-5 text-lg font-semibold">Tus supuestos</h2>
+        <CalculatorPresets
+          presets={honorariosPresets}
+          title="Prueba con una boleta típica"
+        />
 
         <CalculatorField
           id="gross-fee"
           format="pesos"
-          label="Monto bruto de una boleta ($)"
+          prefix="$"
+          label="Monto bruto de una boleta"
           min="0"
           placeholder="Ej: 500.000"
         />
 
-        <CalculatorField
-          id="issue-year"
-          label="Año en que emites las boletas"
-          hint="Define la retención, el tope anual y el período de cobertura."
-        >
-          <select
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
             id="issue-year"
-            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            label="Año de emisión"
+            wrapperClass="mb-0"
           >
-            {HONORARIOS_YEARS.map(year => (
-              <option value={year} selected={year === defaultIssueYear}>
-                {year} (retención {formatRate(year)}%)
-              </option>
-            ))}
-          </select>
-        </CalculatorField>
+            <select
+              id="issue-year"
+              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            >
+              {HONORARIOS_YEARS.map(year => (
+                <option value={year} selected={year === defaultIssueYear}>
+                  {year} ({formatRate(year)}%)
+                </option>
+              ))}
+            </select>
+          </CalculatorField>
 
-        <CalculatorField
-          id="issued-months"
-          format="integer"
-          label="Meses con boletas en el año"
-          min="1"
-          max="12"
-          value="12"
-          hint="Si no boleteas todos los meses, ajusta este número para una proyección anual más útil."
-        />
+          <CalculatorField
+            id="issued-months"
+            format="integer"
+            suffix="meses"
+            label="Meses con boletas"
+            min="1"
+            max="12"
+            value="12"
+            wrapperClass="mb-0"
+          />
+        </div>
+        <p class="mt-1.5 mb-4 text-xs text-muted">
+          El año define la retención, el tope anual y el período de cobertura.
+        </p>
 
         <CalculatorField
           id="annual-gross"
           format="pesos"
-          label="Total bruto anual boleteado ($) - opcional"
+          prefix="$"
+          label="Total bruto anual boleteado — opcional"
           min="0"
           placeholder="Si ya sabes tu total anual, úsalo aquí"
           hint="Reemplaza la proyección automática (boleta × meses)."
@@ -137,7 +157,8 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="withholding-rate"
           format="decimal"
-          label="Retención aplicada (%)"
+          suffix="%"
+          label="Retención aplicada"
           min="0"
           max="100"
           step="0.01"
@@ -157,9 +178,13 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
-      <CalculatorResultPanel title="Resultado orientativo" disclaimer>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Resultado orientativo"
+        disclaimer
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -192,7 +217,7 @@ const calculatorNextStepItems = [
       </CalculatorResultPanel>
     </section>
 
-    <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">
+    <CalculatorExplainerSection>
       <h2>Qué sí responde esta calculadora</h2>
       <ul>
         <li>Cuánto te retienen al emitir una boleta.</li>
@@ -247,7 +272,7 @@ const calculatorNextStepItems = [
         </a>
         .
       </p>
-    </section>
+    </CalculatorExplainerSection>
 
     <PrimaryCTA
       text="Guía completa de boleta de honorarios 2026 →"
@@ -290,10 +315,13 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Líquido boleta" />
   <Footer />
 </Layout>
 
 <script>
+  import { bindCalculatorPresets } from "@/utils/calculatorLive";
+  import { buildStackedCompositionBar } from "@/utils/calculatorCharts";
   import {
     fieldValue,
     invalidFieldMessage,
@@ -454,8 +482,21 @@ const calculatorNextStepItems = [
     });
 
     const honorariosContainer = document.getElementById("resultado-contenido");
+    const compositionBar = buildStackedCompositionBar(
+      "Distribución de la boleta",
+      [
+        { label: "Líquido", value: result.netFeeReceived, tone: "teal" },
+        {
+          label: `Retención (${result.withholdingRatePercent.toLocaleString("es-CL")}%)`,
+          value: result.withholdingAmount,
+          tone: "accent",
+        },
+      ],
+      fmtCurrency
+    );
     honorariosContainer?.replaceChildren(
       headline,
+      compositionBar,
       buildRow(
         "Bruto de la boleta",
         fmtCurrency(result.grossFee),
@@ -524,4 +565,12 @@ const calculatorNextStepItems = [
       outcome: "success",
     });
   });
+
+  const presetRoot = document.getElementById("calculator-presets");
+  const formRoot = document.getElementById("calculator-form-card");
+  if (presetRoot && formRoot) {
+    bindCalculatorPresets(presetRoot, formRoot, () => {
+      document.getElementById("calcBtn")?.click();
+    });
+  }
 </script>

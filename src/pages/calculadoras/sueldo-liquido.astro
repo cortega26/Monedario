@@ -22,8 +22,12 @@ import { sueldoCalculatorSections } from "@/config/sueldoClusterLinks";
 import { AFP_COMMISSIONS_PERCENT } from "@/config/afpCommissions";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorStepHeading from "@/components/calculator/CalculatorStepHeading.astro";
 import CalculatorExplainerSection from "@/components/calculator/CalculatorExplainerSection.astro";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import { calculateNetSalary } from "@/application/use-cases/CalculateNetSalary";
@@ -133,6 +137,23 @@ const sueldoLiquidoFaqs = [
       "AFP Uno tiene la comisión más baja (0,46%), con un descuento total del 10,46% del sueldo imponible. AFP ProVida cobra la más alta (1,45%), con un descuento del 11,45%. Para un sueldo imponible de $1.000.000, la diferencia mensual entre ambas es $9.900 ($118.800 al año). Esta calculadora incluye una comparación automática con todas las AFP al calcular en modo Bruto → Líquido.",
   },
 ];
+const sueldoPresets = [
+  {
+    label: "Mínimo",
+    hint: `$${Math.round(IMM_MENSUAL_SERVER / 1000)}k`,
+    values: { sueldo: IMM_MENSUAL_SERVER },
+  },
+  {
+    label: "Promedio",
+    hint: "$1,2M",
+    values: { sueldo: 1_200_000 },
+  },
+  {
+    label: "Profesional",
+    hint: "$2,2M",
+    values: { sueldo: 2_200_000 },
+  },
+];
 const currentCalculator = CALCULATOR_PORTFOLIO.find(
   calc => calc.slug === "sueldo-liquido"
 );
@@ -185,13 +206,15 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-lg text-sm leading-relaxed text-foreground"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Ingresa tus datos"
+        subtitle="El resultado se actualiza automáticamente a medida que escribes."
       >
-        <h2 class="mb-5 text-lg font-semibold">Ingresa tus datos</h2>
+        <CalculatorPresets presets={sueldoPresets} />
+
+        <CalculatorStepHeading step={1} title="Tu remuneración" />
 
         <CalculatorRadioGroup
           legend="Modo de cálculo"
@@ -215,16 +238,17 @@ const calculatorNextStepItems = [
           <CalculatorField
             id="sueldo"
             format="pesos"
-            label="Sueldo bruto mensual ($)"
+            prefix="$"
+            label="Sueldo bruto mensual"
             labelId="sueldo-label"
             placeholder="Ej: 1.200.000"
             min="0"
             wrapperClass="mb-0"
             inputAttrs={{ "aria-describedby": "sueldo-hint" }}
           />
-          <p id="sueldo-hint" class="mt-1 text-xs text-muted">
-            El total antes de descuentos, incluyendo bonos o asignaciones no
-            imponibles si vienen en tu liquidación.
+          <p id="sueldo-hint" class="mt-1.5 text-xs leading-relaxed text-muted">
+            Total antes de descuentos (incluye bonos o asignaciones no
+            imponibles si vienen en tu liquidación).
           </p>
           <div
             id="min-wage-warning"
@@ -241,114 +265,79 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="sueldo-imponible"
           format="pesos"
-          label="Sueldo imponible mensual ($) - opcional"
+          prefix="$"
+          label="Sueldo imponible mensual — opcional"
           placeholder="Ej: 1.050.000"
           min="0"
           wrapperId="imponible-field"
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
-          hint="Si lo dejas vacío, la calculadora asume que tu imponible es igual a tu bruto total."
+          hint="Si lo dejas vacío, se asume igual a tu bruto total."
         />
 
-        <div class="mb-4">
-          <label class="mb-2 block text-sm font-medium text-secondary">
-            Tipo de contrato
-          </label>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="indefinido"
-                checked
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-3.5 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Indefinido
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="plazo-fijo"
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-3.5 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Plazo fijo / obra
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="tipo-contrato"
-                value="casa-particular"
-                data-profile-bind="contratoTipo"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-3.5 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Casa particular
-              </span>
-            </label>
-          </div>
-          <p class="mt-1 text-xs text-muted">
-            El descuento del trabajador por AFC cambia según este dato. En casa
-            particular no se descuenta el 0,6%: lo paga completo el empleador.
-          </p>
-          <label
-            id="afc-once-anos-field"
-            class="mt-3 flex cursor-pointer items-start gap-2 text-sm text-secondary"
-          >
-            <input
-              id="afc-once-anos"
-              type="checkbox"
-              class="mt-0.5 h-4 w-4 shrink-0 accent-accent"
-            />
-            <span>
-              Llevo más de 11 años en este empleo (ya no se descuenta el 0,6% de
-              cesantía)
-            </span>
-          </label>
-        </div>
+        <CalculatorStepHeading step={2} title="Contrato y previsión" />
 
-        <div class="mb-4">
-          <label class="mb-2 block text-sm font-medium text-secondary">
-            Sistema de salud
-          </label>
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="salud"
-                value="fonasa"
-                checked
-                data-profile-bind="saludRegimen"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-3.5 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Fonasa (7%)
-              </span>
-            </label>
-            <label class="flex-1 cursor-pointer">
-              <input
-                type="radio"
-                name="salud"
-                value="isapre"
-                data-profile-bind="saludRegimen"
-                class="peer sr-only"
-              />
-              <span class="block rounded-lg border border-border px-3 py-3.5 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                Isapre (7%+)
-              </span>
-            </label>
-          </div>
-        </div>
+        <CalculatorRadioGroup
+          legend="Tipo de contrato"
+          name="tipo-contrato"
+          options={[
+            {
+              value: "indefinido",
+              label: "Indefinido",
+              checked: true,
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+            {
+              value: "plazo-fijo",
+              label: "Plazo fijo / obra",
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+            {
+              value: "casa-particular",
+              label: "Casa particular",
+              inputAttrs: { "data-profile-bind": "contratoTipo" },
+            },
+          ]}
+          hint="En plazo fijo, obra y casa particular el trabajador no paga el 0,6% de cesantía."
+        />
+
+        <label
+          id="afc-once-anos-field"
+          class="-mt-1 mb-4 flex cursor-pointer items-start gap-2 rounded-lg border border-[var(--calc-border,var(--border))]/60 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2 text-xs text-secondary"
+        >
+          <input
+            id="afc-once-anos"
+            type="checkbox"
+            class="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+          />
+          <span>
+            Llevo más de 11 años en este empleo (ya no se descuenta el 0,6% de
+            cesantía)
+          </span>
+        </label>
+
+        <CalculatorRadioGroup
+          legend="Sistema de salud"
+          name="salud"
+          options={[
+            {
+              value: "fonasa",
+              label: "Fonasa (7%)",
+              checked: true,
+              inputAttrs: { "data-profile-bind": "saludRegimen" },
+            },
+            {
+              value: "isapre",
+              label: "Isapre (7%+)",
+              inputAttrs: { "data-profile-bind": "saludRegimen" },
+            },
+          ]}
+        />
 
         <CalculatorField
           id="isapre-adicional"
           format="decimal"
-          label="Cotización adicional Isapre (%)"
+          suffix="%"
+          label="Cotización adicional Isapre"
           placeholder="Ej: 2.5"
           min="0"
           max="20"
@@ -379,16 +368,19 @@ const calculatorNextStepItems = [
         </CalculatorField>
 
         <!-- MODO AVANZADO -->
-        <div class="mb-4 border-t border-border pt-4">
+        <div class="mb-4 border-t border-[var(--calc-border,var(--border))]/70 pt-4">
           <button
             id="advanced-toggle"
             type="button"
             aria-expanded="false"
             aria-controls="advanced-fields"
-            class="flex w-full items-center justify-between text-sm font-medium text-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
+            class="flex w-full items-center justify-between rounded-lg bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
           >
-            <span>Modo avanzado</span>
-            <span id="advanced-arrow" class="transition-transform">
+            <span>Modo avanzado (bonos, colación, APV B)</span>
+            <span
+              id="advanced-arrow"
+              class="text-xs text-muted transition-transform"
+            >
               ▼
             </span>
           </button>
@@ -400,7 +392,7 @@ const calculatorNextStepItems = [
             <div>
               <label
                 for="jornada-fraccion"
-                class="mb-1 block text-sm font-medium text-secondary"
+                class="mb-1.5 block text-[13px] font-semibold text-foreground/90"
               >
                 Fracción de jornada
               </label>
@@ -424,7 +416,8 @@ const calculatorNextStepItems = [
             <CalculatorField
               id="gratificacion"
               format="pesos"
-              label="Gratificación mensual ($) - opcional"
+              prefix="$"
+              label="Gratificación mensual — opcional"
               placeholder="Ej: 150.000"
               min="0"
               wrapperClass="mb-0"
@@ -433,44 +426,49 @@ const calculatorNextStepItems = [
             <CalculatorField
               id="horas-extra"
               format="pesos"
-              label="Horas extra ($) - opcional"
+              prefix="$"
+              label="Horas extra — opcional"
               placeholder="Ej: 50.000"
               min="0"
               wrapperClass="mb-0"
-              hint="Monto total en pesos del mes (p. ej. 5 horas × valor hora × 1,5). Son imponibles y tributan. Desde abril de 2026 (Ley 40h), la jornada máxima es 42 h/semana: toda hora sobre ese límite es extra."
+              hint="Monto total en pesos del mes. Son imponibles y tributan (Ley 40h: desde la hora 43 en 2026)."
             />
-            <CalculatorField
-              id="colacion"
-              format="pesos"
-              label="Colación ($) - no imponible"
-              placeholder="Ej: 40.000"
-              min="0"
-              wrapperClass="mb-0"
-              hint="Si tu liquidación incluye asignación de colación, ingrésala aquí. Reduce el sueldo imponible (no se descuenta de AFP ni salud)."
-            />
-            <CalculatorField
-              id="movilizacion"
-              format="pesos"
-              label="Movilización ($) - no imponible"
-              placeholder="Ej: 20.000"
-              min="0"
-              wrapperClass="mb-0"
-              hint="Asignación de movilización visible en tu liquidación. Reduce el imponible igual que la colación."
-            />
+            <div class="grid gap-3 sm:grid-cols-2">
+              <CalculatorField
+                id="colacion"
+                format="pesos"
+                prefix="$"
+                label="Colación (no imp.)"
+                placeholder="Ej: 40.000"
+                min="0"
+                wrapperClass="mb-0"
+              />
+              <CalculatorField
+                id="movilizacion"
+                format="pesos"
+                prefix="$"
+                label="Movilización (no imp.)"
+                placeholder="Ej: 20.000"
+                min="0"
+                wrapperClass="mb-0"
+              />
+            </div>
             <CalculatorField
               id="otros-descuentos"
               format="pesos"
-              label="Otros descuentos ($) - opcional"
+              prefix="$"
+              label="Otros descuentos — opcional"
               placeholder="Ej: 50.000"
               min="0"
               wrapperClass="mb-0"
-              hint="Descuentos adicionales no previsionales (préstamo empresa, caja, etc.). Se restan del líquido final."
+              hint="Descuentos no previsionales (préstamo empresa, caja). Se restan del líquido final."
             />
             <div>
               <CalculatorField
                 id="apv-regimen-b"
                 format="pesos"
-                label="APV Régimen B ($) - opcional"
+                prefix="$"
+                label="APV Régimen B — opcional"
                 placeholder="Ej: 100.000"
                 min="0"
                 wrapperClass="mb-0"
@@ -478,15 +476,14 @@ const calculatorNextStepItems = [
               />
               <p id="apv-regimen-b-hint" class="mt-1 text-xs text-muted">
                 Aporte mensual a APV bajo <strong>Régimen B</strong>: reduce tu
-                renta tributable y por lo tanto el impuesto de 2ª categoría,
-                hasta 50 UF al mes (art. 42 bis LIR).
+                renta tributable y el impuesto de 2ª categoría, hasta 50 UF al
+                mes (art. 42 bis LIR).
               </p>
               <div class="mt-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-xs text-blue-700 dark:text-blue-400">
                 <strong>Régimen A vs. Régimen B:</strong> El Régimen B reduce
-                directamente tu impuesto mensual. El Régimen A no reduce el
-                impuesto: el Estado deposita en tu cuenta de APV un bono del 15%
-                de lo ahorrado, con tope de 6 UTM al año. Ingresa aquí solo
-                aportes en Régimen B.
+                directamente tu impuesto mensual. El Régimen A otorga bono
+                estatal del 15% (tope 6 UTM/año). Ingresa aquí solo aportes en
+                Régimen B.
               </div>
             </div>
           </div>
@@ -498,7 +495,7 @@ const calculatorNextStepItems = [
           role="alert"
           aria-live="assertive"
         ></div>
-        <div class="mt-2 flex items-center justify-between gap-3 text-xs">
+        <div class="mt-2 flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
           <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
             Actualizamos a medida que escribes
@@ -506,12 +503,12 @@ const calculatorNextStepItems = [
           <button
             id="calcBtn"
             type="button"
-            class="text-secondary underline decoration-border decoration-dashed underline-offset-4 transition-colors hover:text-foreground hover:decoration-accent disabled:cursor-not-allowed disabled:opacity-50"
+            class="rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] px-3 py-1.5 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span id="calcBtn-label">Calcular ahora</span>
           </button>
         </div>
-      </div>
+      </CalculatorFormCard>
 
       <CalculatorResultPanel headingId="resultado-heading">
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
@@ -1120,11 +1117,13 @@ const calculatorNextStepItems = [
       pageTitle="la calculadora de sueldo líquido"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Sueldo estimado" />
   <Footer />
 </Layout>
 
 <script>
   import "@/scripts/calculator-prefill";
+  import { bindCalculatorPresets } from "@/utils/calculatorLive";
   import { setupFormListeners } from "@/utils/sueldo-liquido/formController";
 
   declare global {
@@ -1135,4 +1134,12 @@ const calculatorNextStepItems = [
   }
 
   setupFormListeners();
+
+  const presetRoot = document.getElementById("calculator-presets");
+  const formRoot = document.getElementById("calculator-form-card");
+  if (presetRoot && formRoot) {
+    bindCalculatorPresets(presetRoot, formRoot, () => {
+      document.getElementById("calcBtn")?.click();
+    });
+  }
 </script>

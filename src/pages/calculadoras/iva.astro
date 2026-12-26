@@ -11,6 +11,8 @@ import CalculatorTrustBadge from "@/components/CalculatorTrustBadge.astro";
 import NextSteps from "@/components/NextSteps.astro";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
@@ -70,11 +72,11 @@ const fmtClp = formatCLP;
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Ingresa el monto"
+        subtitle="Calcula al instante el neto, el IVA (19%) y el bruto."
       >
         <CalculatorRadioGroup
           legend="¿Qué monto tienes?"
@@ -98,9 +100,9 @@ const fmtClp = formatCLP;
           id="monto-input"
           label="Monto neto (sin IVA) en pesos chilenos"
         >
-          <div class="relative">
+          <div class="flex min-h-11 w-full items-center overflow-hidden rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
             <span
-              class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-muted"
+              class="flex h-full shrink-0 items-center border-r border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2.5 text-sm font-semibold text-secondary select-none"
               aria-hidden="true"
             >
               $
@@ -108,16 +110,16 @@ const fmtClp = formatCLP;
             <input
               type="text"
               id="monto-input"
-              placeholder="Ej: 1000000"
+              placeholder="Ej: 1.000.000"
               inputmode="decimal"
               data-format="pesos"
               autocomplete="off"
               spellcheck="false"
               aria-describedby="monto-input-hint monto-error"
-              class="w-full rounded-lg border border-border bg-background py-2 pr-3 pl-8 text-lg text-foreground focus:border-accent focus:outline-none"
+              class="min-h-11 w-full min-w-0 bg-transparent px-3 py-2 text-lg font-semibold text-foreground tabular-nums focus:outline-none"
             />
           </div>
-          <p id="monto-input-hint" class="mt-1 text-xs text-muted">
+          <p id="monto-input-hint" class="mt-1.5 text-xs text-muted">
             Puedes escribir 100000 o 100.000. Para decimales, usa coma.
           </p>
           <p
@@ -126,10 +128,14 @@ const fmtClp = formatCLP;
             class="mt-1 hidden text-xs text-danger"
           ></p>
         </CalculatorField>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Resultado" disclaimer>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Resultado"
+        disclaimer
+      >
         <div
           id="resultado-contenido"
           data-is-example="true"
@@ -276,6 +282,7 @@ const fmtClp = formatCLP;
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="IVA 19%" />
   <Footer />
 </Layout>
 

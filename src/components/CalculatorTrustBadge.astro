@@ -13,24 +13,47 @@ const {
 ---
 
 <aside
-  class="app-layout mt-5 rounded-lg border border-border bg-surface-muted/40 px-4 py-3"
+  class="app-layout mt-3"
   aria-label="Privacidad y confianza de la calculadora"
 >
-  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-sm leading-relaxed text-secondary">
-      Las fórmulas de esta calculadora están cubiertas por pruebas automáticas.
-      El cálculo corre en tu navegador. No guardamos los datos que ingresas ni
-      los enviamos a un servidor. Solo contamos interacciones en categorías
-      agregadas, sin montos ni resultados.
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))]/80 px-3.5 py-2 text-xs text-secondary">
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 leading-snug">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-foreground">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          class="h-3.5 w-3.5 shrink-0 text-[var(--color-accent-2-text)]"
+        >
+          <path
+            d="M8 1.5L3 3.5v4c0 3.1 2.1 5.8 5 6.9 2.9-1.1 5-3.8 5-6.9v-4L8 1.5z"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M5.75 8.1l1.5 1.5 3.1-3.2"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        Cálculo local:
+      </span>
+      <span>
+        corre en tu navegador, con fórmulas cubiertas por pruebas automáticas.
+        No guardamos los datos que ingresas ni los enviamos a un servidor.
+      </span>
     </p>
     <a
       href={getPath(aboutHref)}
-      class="shrink-0 text-sm font-semibold text-accent underline underline-offset-4 hover:opacity-80"
+      class="shrink-0 font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
       data-analytics-cta="calculator-trust-link"
       data-analytics-label="Proceso editorial y privacidad"
       data-analytics-location={location}
     >
-      Ver proceso editorial
+      Ver proceso editorial →
     </a>
   </div>
 </aside>

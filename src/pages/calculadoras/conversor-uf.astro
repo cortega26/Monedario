@@ -16,6 +16,8 @@ import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
 import { ufWorkedExample } from "@/application/use-cases/ConvertUf.methodology";
@@ -154,26 +156,30 @@ const ufFaqs = [
       </p>
     </CalculatorHero>
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- CONVERSOR -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Convierte al instante"
+        subtitle="Escribe en UF o en pesos chilenos: el otro campo se calcula automáticamente."
       >
         <!-- UF → Pesos -->
         <CalculatorField
           id="uf-input"
           format="uf"
-          label="Unidades de Fomento (UF)"
+          prefix="UF"
+          label="Unidades de Fomento"
           placeholder="Ej: 2,5"
           hint="Puedes escribir 1500,5 o 1.500,5. Para decimales, usa coma."
-          inputClass="text-lg"
-          wrapperClass="mb-6"
+          inputClass="text-lg font-semibold"
+          wrapperClass="mb-5"
         />
 
-        <div class="mb-6 flex items-center gap-3">
+        <div class="mb-5 flex items-center gap-3">
           <div class="h-px flex-1 bg-border"></div>
-          <span class="text-sm text-muted" aria-hidden="true">
+          <span
+            class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] text-xs text-secondary"
+            aria-hidden="true"
+          >
             ⇅
           </span>
           <div class="h-px flex-1 bg-border"></div>
@@ -182,28 +188,35 @@ const ufFaqs = [
         <CalculatorField
           id="pesos-input"
           format="pesos"
-          label="Pesos chilenos ($)"
+          prefix="$"
+          label="Pesos chilenos (CLP)"
           placeholder="Ej: 39.773.620"
           hint="Puedes escribir 100000 o 100.000. Para decimales, usa coma."
           inputAttrs={{ inputmode: "decimal" }}
-          inputClass="text-lg"
-          wrapperClass="mb-6"
+          inputClass="text-lg font-semibold"
+          wrapperClass="mb-5"
         />
 
         <p
           id="conversor-error"
           role="alert"
-          class="hidden text-sm text-danger"
+          class="hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
         ></p>
 
         <!-- RESULTADO VISUAL -->
         <div
           id="resultado"
-          class="hidden rounded-lg bg-foreground/5 p-4 text-center"
+          class="hidden rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4 text-center"
           aria-live="polite"
         >
-          <p id="resultado-texto" class="text-2xl font-bold"></p>
-          <p id="resultado-sub" class="mt-1 text-sm text-muted"></p>
+          <p
+            id="resultado-texto"
+            class="text-2xl font-bold text-foreground tabular-nums"
+          ></p>
+          <p
+            id="resultado-sub"
+            class="mt-1 text-sm text-secondary tabular-nums"
+          ></p>
         </div>
         <div
           id="economic-parameters"
@@ -212,34 +225,40 @@ const ufFaqs = [
           class="hidden"
           aria-hidden="true"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- COLUMNA DERECHA: valor del día + referencia -->
-      <div class="space-y-6">
+      <CalculatorResultPanel
+        id="uf-referencia-panel"
+        headingId="resultado-heading"
+        title="Valor UF hoy y tabla rápida"
+      >
         <!-- VALOR DEL DÍA -->
         <div
           id="valor-uf-banner"
-          class="flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent/5 p-4"
+          class="mb-5 flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4"
         >
           <div>
             <p class="mb-0.5 text-xs font-bold tracking-widest text-accent uppercase">
               Valor UF hoy
             </p>
-            <p id="uf-display" class="text-3xl font-bold">
+            <p
+              id="uf-display"
+              class="text-3xl font-bold text-foreground tabular-nums"
+            >
               {"$" + ufDisplay}
             </p>
             <p id="uf-fecha" class="mt-0.5 text-xs text-muted">
               {ufDateDisplay} · Fuente: Banco Central de Chile
             </p>
           </div>
-          <span class="text-4xl">🇨🇱</span>
+          <span class="text-3xl" aria-hidden="true">
+            🇨🇱
+          </span>
         </div>
 
         <!-- TABLA DE REFERENCIA RÁPIDA -->
-        <div class="rounded-xl border border-border p-6">
-          <h2 class="mb-2 text-base font-semibold">
-            Valor UF hoy y conversión a pesos
-          </h2>
+        <div>
           <p class="mb-3 text-sm text-secondary">
             Al {ufDateDisplay}, 1 UF = ${ufDisplay}; 10 UF = {ufToClp(10)}; 600
             UF = {ufToClp(600)}.
@@ -249,25 +268,25 @@ const ufFaqs = [
               Conversión de UF a pesos chilenos al{ufDateDisplay}
             </caption>
             <thead>
-              <tr class="border-b border-border">
-                <th scope="col" class="py-1.5 text-left font-medium">
+              <tr class="border-b border-border text-xs font-semibold text-muted uppercase">
+                <th scope="col" class="py-2 text-left">
                   Monto en UF
                 </th>
-                <th scope="col" class="py-1.5 text-right font-medium">
+                <th scope="col" class="py-2 text-right">
                   Equivalente en CLP
                 </th>
               </tr>
             </thead>
             <tbody>
               {ufRefs.map(reference => (
-                <tr class="border-b border-border last:border-0">
+                <tr class="border-b border-border/60 transition-colors last:border-0 hover:bg-accent/5">
                   <th
                     scope="row"
-                    class="py-1.5 text-left font-normal text-secondary"
+                    class="py-2 text-left font-normal text-secondary"
                   >
                     {reference.label}
                   </th>
-                  <td class="py-1.5 text-right font-mono font-semibold">
+                  <td class="py-2 text-right font-mono font-semibold tabular-nums">
                     {ufToClp(reference.uf)}
                   </td>
                 </tr>
@@ -279,7 +298,7 @@ const ufFaqs = [
             updatedDate={ufDateDisplay}
           />
         </div>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
     <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">

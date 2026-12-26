@@ -15,6 +15,10 @@ import { getEconomicParameters } from "@/application/use-cases/GetEconomicParame
 import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
+import CalculatorStepHeading from "@/components/calculator/CalculatorStepHeading.astro";
 import { simulateDebtRenegotiation } from "@/application/use-cases/SimulateDebtRenegotiation";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
@@ -86,18 +90,15 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Tus deudas e ingresos"
+        subtitle="Evaluamos requisitos Superir y estimamos una cuota referencial de renegociación."
       >
-        <h2 class="mb-5 text-lg font-semibold">Tus deudas e ingresos</h2>
+        <CalculatorStepHeading step={1} title="Deudas vencidas (> 90 días)" />
 
         <div class="mb-5">
-          <p class="mb-3 text-sm font-medium text-secondary">
-            Deudas vencidas (cada una con más de 90 días corridos)
-          </p>
           {/* Excepción TD-0111: filas compuestas monto+días+acreedor que el JS
               clona al agregar deudas (agregar-deuda); CalculatorField no aplica
               a filas dinámicas con aria-label. */}
@@ -110,7 +111,7 @@ const calculatorNextStepItems = [
                 aria-label="Monto de la deuda vencida 1 en pesos"
                 placeholder="Monto ($) Ej: 1.500.000"
                 min="0"
-                class="deuda-monto min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-monto min-h-10 min-w-[8rem] flex-1 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
                 type="text"
@@ -121,13 +122,13 @@ const calculatorNextStepItems = [
                 min="1"
                 max="5000"
                 value="91"
-                class="deuda-dias w-24 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-dias min-h-10 w-24 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
                 type="text"
                 aria-label="Acreedor de la deuda vencida 1"
                 placeholder="Acreedor (ej: Banco X)"
-                class="deuda-acreedor min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-acreedor min-h-10 min-w-[8rem] flex-1 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
             </div>
             <div class="deuda-row flex flex-wrap items-center gap-2">
@@ -138,7 +139,7 @@ const calculatorNextStepItems = [
                 aria-label="Monto de la deuda vencida 2 en pesos"
                 placeholder="Monto ($) Ej: 800.000"
                 min="0"
-                class="deuda-monto min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-monto min-h-10 min-w-[8rem] flex-1 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
                 type="text"
@@ -149,27 +150,26 @@ const calculatorNextStepItems = [
                 min="1"
                 max="5000"
                 value="91"
-                class="deuda-dias w-24 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-dias min-h-10 w-24 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
               <input
                 type="text"
                 aria-label="Acreedor de la deuda vencida 2"
                 placeholder="Acreedor (ej: Retail Y)"
-                class="deuda-acreedor min-w-[8rem] flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                class="deuda-acreedor min-h-10 min-w-[8rem] flex-1 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
               />
             </div>
           </div>
           <button
             id="agregar-deuda"
-            class="mt-2 text-xs text-accent hover:underline"
+            class="mt-2.5 text-xs font-semibold text-accent hover:underline"
           >
             + Agregar otra deuda
           </button>
-          <p class="mt-1 text-xs text-muted">
-            La regla legal no es "3 meses aproximados": cada deuda debe superar
-            90 días corridos al momento de presentar la solicitud.
+          <p class="mt-1.5 text-xs text-muted">
+            Cada deuda debe superar 90 días corridos al presentar la solicitud.
           </p>
-          <p id="deudas-excluidas" class="mt-2 text-xs text-secondary">
+          <p id="deudas-excluidas" class="mt-1.5 text-xs text-secondary">
             <strong>No incluyas</strong> pensiones de alimentos, compensación
             económica por divorcio, multas ni obligaciones por delitos o daños a
             terceros (cuasidelitos): la ley las deja fuera de este
@@ -177,10 +177,15 @@ const calculatorNextStepItems = [
           </p>
         </div>
 
+        <CalculatorStepHeading
+          step={2}
+          title="Filtro de admisibilidad Superir"
+        />
+
         <CalculatorField
           id="primera-categoria"
           label="¿Tuviste inicio de actividades o rentas de primera categoría en los últimos 24 meses?"
-          hint="Si emitiste boletas de honorarios, eso no equivale por sí solo a primera categoría."
+          hint="Emitir boletas de honorarios no equivale por sí solo a primera categoría."
         >
           <select
             id="primera-categoria"
@@ -195,7 +200,7 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="juicio-ejecutivo"
           label="¿Te notificaron formalmente una demanda ejecutiva (no laboral) o una liquidación forzosa?"
-          hint="La Ley 20.720 (art. 260) excluye los juicios ejecutivos salvo los originados en obligaciones laborales."
+          hint="La Ley 20.720 (art. 260) excluye juicios ejecutivos no laborales."
         >
           <select
             id="juicio-ejecutivo"
@@ -210,7 +215,7 @@ const calculatorNextStepItems = [
         <CalculatorField
           id="documentos-completos"
           label="¿Ya tienes reunidos los documentos y declaraciones que pide la Superir?"
-          hint="Esto no reemplaza la revisión de admisibilidad, pero sí cambia si tu caso está listo para solicitud formal o solo para evaluación."
+          hint="Define si tu caso está listo para solicitud formal o solo evaluación."
         >
           <select
             id="documentos-completos"
@@ -222,40 +227,49 @@ const calculatorNextStepItems = [
           </select>
         </CalculatorField>
 
+        <CalculatorStepHeading step={3} title="Capacidad de pago y acuerdo" />
+
         <CalculatorField
           id="ingreso"
           format="pesos"
-          label="Ingreso mensual neto ($)"
+          prefix="$"
+          label="Ingreso mensual neto"
           placeholder="Ej: 900.000"
           min="0"
           hint="Lo que recibes en tu cuenta (líquido)."
         />
 
-        <CalculatorField
-          id="plazo-renego"
-          format="integer"
-          label="Plazo de renegociación deseado (meses)"
-          placeholder="Ej: 36"
-          min="6"
-          max="120"
-          value="36"
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="plazo-renego"
+            format="integer"
+            suffix="meses"
+            label="Plazo deseado"
+            placeholder="Ej: 36"
+            min="6"
+            max="120"
+            value="36"
+            wrapperClass="mb-0"
+          />
 
-        <CalculatorField
-          id="tasa-renego"
-          format="decimal"
-          label="Tasa de interés del acuerdo (% mensual)"
-          placeholder="Ej: 1.5"
-          min="0"
-          max="5"
-          step="0.1"
-          value="1.5"
-          hint="La tasa varía según el acuerdo. Los acuerdos Superir suelen bajar la tasa respecto al contrato original. Usa 0% para simular cuota sin interés."
-        />
+          <CalculatorField
+            id="tasa-renego"
+            format="decimal"
+            suffix="%"
+            label="Tasa mensual"
+            placeholder="Ej: 1.5"
+            min="0"
+            max="5"
+            step="0.1"
+            value="1.5"
+            wrapperClass="mb-0"
+            hint="0% para cuota sin interés."
+          />
+        </div>
 
         <button
           id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          class="mt-5 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Simular renegociación →
         </button>
@@ -264,11 +278,13 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <div class="rounded-xl border border-border bg-background p-6">
-        <h2 class="mb-5 text-lg font-semibold">Diagnóstico y simulación</h2>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Diagnóstico y simulación"
+      >
         <div
           id="resultado-contenido"
           data-guide-url={renegociacionGuidePath}
@@ -316,7 +332,7 @@ const calculatorNextStepItems = [
         >
           {` · UF usada: ${fmtClp(economicParameters.uf)}.`}
         </CalculatorDataFreshness>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
     <div
@@ -471,6 +487,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Cuota renegociada" />
   <Footer />
 </Layout>
 

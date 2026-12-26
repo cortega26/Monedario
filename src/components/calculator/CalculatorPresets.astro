@@ -1,5 +1,5 @@
 ---
-// Presets de 1 clic para calculadoras (UX v2). El comportamiento se conecta
+// Presets de 1 clic para calculadoras (UX v3). El comportamiento se conecta
 // por página con bindCalculatorPresets() de src/utils/calculatorLive.ts.
 interface Preset {
   label: string;
@@ -15,21 +15,30 @@ interface Props {
 
 const {
   presets,
-  title = "Empieza con un caso típico",
+  title = "Prueba con un caso típico",
   id = "calculator-presets",
 } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
-<div id={id} class="mb-5" role="group" aria-labelledby={headingId}>
-  <p id={headingId} class="mb-2 text-xs font-semibold text-secondary">
+<div
+  id={id}
+  class="mb-5 rounded-xl border border-[var(--calc-border,var(--border))]/80 bg-[var(--calc-card-subtle,var(--background))] p-3"
+  role="group"
+  aria-labelledby={headingId}
+>
+  <p
+    id={headingId}
+    class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-secondary uppercase"
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
     {title}
   </p>
-  <div class="flex flex-wrap gap-2">
+  <div class="flex flex-wrap gap-1.5">
     {presets.map(preset => (
       <button
         type="button"
-        class="rounded-full border border-border px-3 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:bg-accent/5 aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+        class="rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-all hover:border-accent/60 hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background"
         aria-pressed="false"
         data-calculator-preset={JSON.stringify(
           Object.fromEntries(
@@ -40,15 +49,14 @@ const headingId = `${id}-heading`;
         data-analytics-label={preset.label}
         data-analytics-location="calculator_presets"
       >
-        {preset.label}
+        <span>{preset.label}</span>
         {preset.hint && (
-          <span class="ml-1 font-normal text-muted">{preset.hint}</span>
+          <span class="ml-1 font-normal opacity-75">{preset.hint}</span>
         )}
       </button>
     ))}
   </div>
-  <p class="mt-2 text-[11px] text-muted">
-    Valores de ejemplo. Reemplázalos por los de tu caso: el resultado se
-    actualiza mientras escribes.
+  <p class="mt-2 text-[11px] leading-snug text-muted">
+    Carga valores de referencia en 1 clic y ajústalos a tu caso.
   </p>
 </div>

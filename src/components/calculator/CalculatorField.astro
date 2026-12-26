@@ -13,6 +13,12 @@ interface Props {
   step?: string | number;
   value?: string | number;
   hint?: string;
+  /** Contextual help disclosed on demand via a compact "?" toggle. */
+  tooltip?: string;
+  /** Visual prefix inside the input frame (e.g. "$", "UF"). */
+  prefix?: string;
+  /** Visual suffix inside the input frame (e.g. "%", "años", "meses"). */
+  suffix?: string;
   required?: boolean;
   class?: string;
   /** Replaces the wrapper's default `mb-4` (e.g. mb-5/mb-6 in legacy pages). */
@@ -38,6 +44,9 @@ const {
   step,
   value,
   hint,
+  tooltip,
+  prefix,
+  suffix,
   required,
   class: extraClass,
   wrapperClass,
@@ -50,18 +59,85 @@ const type = format ? "text" : typeProp;
 
 const hasSlot = Astro.slots.has("default");
 const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
+const hasAffix = Boolean(prefix || suffix);
 ---
 
 <div id={wrapperId} class:list={[wrapperClass ?? "mb-4", extraClass]} {...rest}>
-  <label
-    id={labelId}
-    for={id}
-    class="mb-1 block text-sm font-medium text-secondary"
-  >
-    {label}
-  </label>
+  <div class="mb-1.5 flex items-center justify-between gap-2">
+    <label
+      id={labelId}
+      for={id}
+      class="block text-[13px] font-semibold text-foreground/90"
+    >
+      {label}
+    </label>
+    {tooltip && (
+      <details class="group relative inline-block">
+        <summary
+          class="inline-flex h-5 w-5 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-[var(--calc-card-subtle,var(--background))] text-[11px] font-bold text-secondary transition-colors hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden"
+          aria-label={`Ayuda sobre ${label}`}
+        >
+          ?
+        </summary>
+        <div class="mt-1.5 rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] p-2.5 text-xs leading-relaxed text-secondary">
+          {tooltip}
+        </div>
+      </details>
+    )}
+  </div>
   {hasSlot ? (
     <slot />
+  ) : hasAffix ? (
+    <div class="flex min-h-11 w-full items-center overflow-hidden rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
+      {prefix && (
+        <span
+          aria-hidden="true"
+          class="flex h-full shrink-0 items-center border-r border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2.5 text-sm font-semibold text-secondary select-none"
+        >
+          {prefix}
+        </span>
+      )}
+      <input
+        type={
+          type as
+            | "text"
+            | "number"
+            | "email"
+            | "tel"
+            | "url"
+            | "password"
+            | "search"
+            | "date"
+            | "time"
+        }
+        id={id}
+        inputmode={
+          format &&
+          (format === "pesos" || format === "integer" ? "numeric" : "decimal")
+        }
+        data-format={format}
+        placeholder={placeholder}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        required={required}
+        aria-describedby={hintId}
+        class:list={[
+          "min-h-11 w-full min-w-0 bg-transparent px-3 py-2 text-base text-foreground tabular-nums placeholder:text-muted/75 focus:outline-none sm:text-[15px]",
+          inputClass,
+        ]}
+        {...(inputAttrs ?? {})}
+      />
+      {suffix && (
+        <span
+          aria-hidden="true"
+          class="flex h-full shrink-0 items-center border-l border-[var(--calc-border,var(--border))]/70 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2.5 text-xs font-semibold text-secondary select-none"
+        >
+          {suffix}
+        </span>
+      )}
+    </div>
   ) : (
     <input
       type={
@@ -90,14 +166,14 @@ const hintId = hint && !hasSlot ? `${id}-hint` : undefined;
       required={required}
       aria-describedby={hintId}
       class:list={[
-        "w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none",
+        "min-h-11 w-full rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card,var(--background))] px-3 py-2 text-base text-foreground tabular-nums transition-[border-color,box-shadow] placeholder:text-muted/75 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none sm:text-[15px]",
         inputClass,
       ]}
       {...(inputAttrs ?? {})}
     />
   )}
   {hint && (
-    <p id={hintId} class="mt-1 text-xs text-muted">
+    <p id={hintId} class="mt-1.5 text-xs leading-relaxed text-muted">
       {hint}
     </p>
   )}

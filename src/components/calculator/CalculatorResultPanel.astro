@@ -6,6 +6,8 @@ interface Props {
   class?: string;
   /** Añade el bloque de estimación referencial bajo el resultado (F-08). */
   disclaimer?: boolean;
+  /** Mantiene el panel visible al hacer scroll en desktop (lg+). */
+  sticky?: boolean;
 }
 
 const {
@@ -14,19 +16,34 @@ const {
   title = "Resultado",
   class: extraClass,
   disclaimer,
+  sticky = true,
 } = Astro.props;
 ---
 
 <div
   id={id ?? "resultado"}
-  class:list={["rounded-xl border border-border bg-background p-6", extraClass]}
+  class:list={[
+    "calc-card calc-result-card p-6 sm:p-7",
+    sticky && "calc-result-sticky",
+    extraClass,
+  ]}
 >
-  <h2 id={headingId} class="mb-5 text-lg font-semibold" tabindex="-1">
-    {title}
-  </h2>
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--calc-border,var(--border))]/70 pb-3.5">
+    <h2
+      id={headingId}
+      class="text-base font-semibold tracking-tight text-foreground sm:text-lg"
+      tabindex="-1"
+    >
+      {title}
+    </h2>
+    <span class="calc-state-pill" aria-hidden="true">
+      <span class="calc-state-pill-example">Vista previa</span>
+      <span class="calc-state-pill-live">Tu cálculo</span>
+    </span>
+  </div>
   <slot />
   {disclaimer && (
-    <p class="mt-4 rounded-lg border border-border bg-surface-muted/30 px-3 py-2 text-xs text-muted">
+    <p class="mt-5 rounded-lg border border-[var(--calc-border,var(--border))]/80 bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5 text-xs leading-relaxed text-muted">
       <span class="font-semibold text-foreground">Estimación referencial.</span>{" "}
       No es una cotización ni una liquidación oficial.
     </p>

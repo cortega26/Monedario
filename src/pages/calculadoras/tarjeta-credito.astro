@@ -14,6 +14,8 @@ import NextSteps from "@/components/NextSteps.astro";
 import { CALCULATOR_PORTFOLIO } from "@/config/calculatorPortfolio";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
 import { simulateCreditCardCost } from "@/application/use-cases/SimulateCreditCardCost";
@@ -77,52 +79,59 @@ const calculatorNextStepItems = [
       descriptionClass="max-w-xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Datos de tu deuda"
+        subtitle="Compara pagar solo el mínimo vs. un abono mensual fijo."
       >
-        <h2 class="mb-5 text-lg font-semibold">Datos de tu deuda</h2>
-
         <CalculatorField
           id="deuda"
           format="pesos"
-          label="Deuda actual ($)"
+          prefix="$"
+          label="Deuda actual"
           placeholder="Ej: 500.000"
           min="0"
         />
 
-        <CalculatorField
-          id="tasa"
-          format="decimal"
-          label="Tasa de interés mensual (%)"
-          placeholder="Ej: 3"
-          min="0"
-          max="10"
-          step="0.01"
-          value="3"
-          hint={`Revisa la tasa en tu estado de cuenta. Desde el ${TMC_TEXT.effectiveFrom}, el máximo legal (TMC) hasta 50 UF es ${TMC_TEXT.small}.`}
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="tasa"
+            format="decimal"
+            suffix="%"
+            label="Tasa mensual"
+            placeholder="Ej: 3"
+            min="0"
+            max="10"
+            step="0.01"
+            value="3"
+            wrapperClass="mb-0"
+            hint={`TMC ≤50 UF: ${TMC_TEXT.small}.`}
+          />
 
-        <CalculatorField
-          id="pago-minimo-pct"
-          format="decimal"
-          label="Pago mínimo: % del saldo, además de los intereses"
-          placeholder="Ej: 5"
-          min="5"
-          max="100"
-          step="0.5"
-          value="5"
-          hint="Desde junio de 2026, el mínimo es al menos 5% del saldo más todos los intereses y cargos del mes. Tu banco puede exigir más."
-        />
+          <CalculatorField
+            id="pago-minimo-pct"
+            format="decimal"
+            suffix="%"
+            label="Pago mínimo (% saldo)"
+            placeholder="Ej: 5"
+            min="5"
+            max="100"
+            step="0.5"
+            value="5"
+            wrapperClass="mb-0"
+            hint="Mín. legal 5% + intereses."
+          />
+        </div>
 
         <CalculatorField
           id="pago-fijo"
           format="pesos"
-          label="O bien, pago mensual fijo ($) — opcional"
+          prefix="$"
+          label="O bien, pago mensual fijo — opcional"
           placeholder="Ej: 80.000"
           min="0"
+          wrapperClass="mt-4 mb-4"
           hint="Si ingresas un monto fijo, se usa en lugar del pago mínimo."
         />
 
@@ -137,10 +146,14 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Resultado" disclaimer>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Resultado"
+        disclaimer
+      >
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -272,6 +285,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Costo total tarjeta" />
   <Footer />
 </Layout>
 

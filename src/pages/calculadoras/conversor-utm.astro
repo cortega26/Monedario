@@ -20,6 +20,8 @@ import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { buildUtmWorkedExample } from "@/application/use-cases/ConvertUtm.methodology";
 import { evaluateCriticalMonthlyFreshness } from "@/utils/economicFreshness";
 import UtmPostResultActions from "@/components/UtmPostResultActions.astro";
@@ -190,26 +192,30 @@ const conversorUtmFaqs = [
       </p>
     </CalculatorHero>
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- CONVERSOR -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Convierte al instante"
+        subtitle="Escribe en UTM o en pesos chilenos: el otro campo se calcula automáticamente."
       >
         <!-- UTM → Pesos -->
         <CalculatorField
           id="utm-input"
           format="uf"
-          label="Unidades Tributarias Mensuales (UTM)"
+          prefix="UTM"
+          label="Unidades Tributarias Mensuales"
           placeholder="Ej: 2,5"
           hint="Puedes escribir 1500,5 o 1.500,5. Para decimales, usa coma."
-          inputClass="text-lg"
-          wrapperClass="mb-6"
+          inputClass="text-lg font-semibold"
+          wrapperClass="mb-5"
         />
 
-        <div class="mb-6 flex items-center gap-3">
+        <div class="mb-5 flex items-center gap-3">
           <div class="h-px flex-1 bg-border"></div>
-          <span class="text-sm text-muted" aria-hidden="true">
+          <span
+            class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] text-xs text-secondary"
+            aria-hidden="true"
+          >
             ⇅
           </span>
           <div class="h-px flex-1 bg-border"></div>
@@ -218,10 +224,11 @@ const conversorUtmFaqs = [
         <CalculatorField
           id="pesos-input"
           format="pesos"
-          label="Pesos chilenos ($)"
+          prefix="$"
+          label="Pesos chilenos (CLP)"
           placeholder="Ej: 700000"
-          inputClass="text-lg"
-          wrapperClass="mb-6"
+          inputClass="text-lg font-semibold"
+          wrapperClass="mb-5"
           hint="Puedes escribir 100000 o 100.000. Para decimales, usa coma."
           inputAttrs={{
             inputmode: "decimal",
@@ -233,24 +240,30 @@ const conversorUtmFaqs = [
         <p
           id="conversor-error"
           role="alert"
-          class="hidden text-sm text-danger"
+          class="hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
         ></p>
 
         <!-- RESULTADO VISUAL -->
         <div
           id="resultado"
-          class="hidden rounded-lg bg-foreground/5 p-4 text-center"
+          class="hidden rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4 text-center"
           aria-live="polite"
         >
           <h2
             id="resultado-heading"
             tabindex="-1"
-            class="text-sm font-semibold tracking-wide text-secondary uppercase"
+            class="text-xs font-bold tracking-widest text-accent uppercase"
           >
             Resultado
           </h2>
-          <p id="resultado-texto" class="mt-1 text-4xl font-bold"></p>
-          <p id="resultado-sub" class="mt-1 text-sm text-muted"></p>
+          <p
+            id="resultado-texto"
+            class="mt-1 text-3xl font-bold text-foreground tabular-nums sm:text-4xl"
+          ></p>
+          <p
+            id="resultado-sub"
+            class="mt-1 text-sm text-secondary tabular-nums"
+          ></p>
           <p id="resultado-fuente" class="mt-2 text-xs text-muted">
             Fuente: {utmEffectiveProvider} · Vigente al {utmDateDisplay} (
             {economicSourceLabel})
@@ -263,20 +276,26 @@ const conversorUtmFaqs = [
           class="hidden"
           aria-hidden="true"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- COLUMNA DERECHA: valor del mes + referencia -->
-      <div class="space-y-6">
+      <CalculatorResultPanel
+        id="utm-referencia-panel"
+        title="Valor UTM hoy y tabla rápida"
+      >
         <!-- VALOR DEL MES -->
         <div
           id="valor-utm-banner"
-          class="flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent/5 p-4"
+          class="mb-5 flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4"
         >
           <div>
             <p class="mb-0.5 text-xs font-bold tracking-widest text-accent uppercase">
               Valor UTM vigente
             </p>
-            <p id="utm-display" class="text-3xl font-bold">
+            <p
+              id="utm-display"
+              class="text-3xl font-bold text-foreground tabular-nums"
+            >
               {"$" + utmDisplay}
             </p>
             <p id="utm-fecha" class="mt-0.5 text-xs text-muted">
@@ -284,14 +303,13 @@ const conversorUtmFaqs = [
               {economicSourceLabel}
             </p>
           </div>
-          <span class="text-4xl">🇨🇱</span>
+          <span class="text-3xl" aria-hidden="true">
+            🇨🇱
+          </span>
         </div>
 
         <!-- TABLA DE REFERENCIA RÁPIDA -->
-        <div class="rounded-xl border border-border p-6">
-          <h2 class="mb-2 text-base font-semibold">
-            Valor UTM hoy y conversión a pesos
-          </h2>
+        <div>
           <p class="mb-3 text-sm text-secondary">
             Al {utmDateDisplay}, 1 UTM = ${utmDisplay}; 10 UTM = {utmToClp(10)};
             100 UTM = {utmToClp(100)}.
@@ -301,25 +319,25 @@ const conversorUtmFaqs = [
               Conversión de UTM a pesos chilenos al{utmDateDisplay}
             </caption>
             <thead>
-              <tr class="border-b border-border">
-                <th scope="col" class="py-1.5 text-left font-medium">
+              <tr class="border-b border-border text-xs font-semibold text-muted uppercase">
+                <th scope="col" class="py-2 text-left">
                   Monto en UTM
                 </th>
-                <th scope="col" class="py-1.5 text-right font-medium">
+                <th scope="col" class="py-2 text-right">
                   Equivalente en CLP
                 </th>
               </tr>
             </thead>
             <tbody>
               {utmRefs.map(reference => (
-                <tr class="border-b border-border last:border-0">
+                <tr class="border-b border-border/60 transition-colors last:border-0 hover:bg-accent/5">
                   <th
                     scope="row"
-                    class="py-1.5 text-left font-normal text-secondary"
+                    class="py-2 text-left font-normal text-secondary"
                   >
                     {reference.label}
                   </th>
-                  <td class="py-1.5 text-right font-mono font-semibold">
+                  <td class="py-2 text-right font-mono font-semibold tabular-nums">
                     {utmToClp(reference.utm)}
                   </td>
                 </tr>
@@ -337,7 +355,7 @@ const conversorUtmFaqs = [
             </p>
           ) : null}
         </div>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
     <section class="prose prose-sm max-w-none border-t border-border pt-8 pb-12 dark:prose-invert">

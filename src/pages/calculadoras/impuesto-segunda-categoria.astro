@@ -21,6 +21,10 @@ import { buildSecondCategoryTaxBrackets } from "@/domain/taxation/TaxEngine";
 import { getPath } from "@/utils/getPath";
 import CalculatorDataFreshness from "@/components/calculator/CalculatorDataFreshness.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
 import { formatCLP } from "@/utils/formatCLP";
 
@@ -171,48 +175,40 @@ const calculatorNextStepItems = [
     data-analytics-calculator-name="Calculadora Impuesto Segunda Categoría"
     data-profile-prefill-host="#calculator-form-card"
   >
-    <section class="border-b border-border pt-8 pb-6">
-      <h1 class="my-4 text-3xl font-bold sm:text-4xl">
-        Calculadora y Tabla de Impuesto Segunda Categoría 2026
-      </h1>
-      <p class="max-w-2xl text-secondary">
-        Ingresa tu sueldo imponible mensual y tu AFP. La calculadora descuenta
-        tus cotizaciones obligatorias y muestra cuánto pagas de impuesto único,
-        en qué tramo SII tributas y cuál es tu tasa marginal.
-      </p>
-      <p class="mt-3 max-w-2xl text-sm font-medium text-foreground">
-        Con UTM vigente de {fmt(utm)}, el tramo exento llega hasta 13,5 UTM (
-        {exemptThresholdLabel} mensuales).
-      </p>
-      <a
-        href="#tabla-tramos"
-        class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
-      >
-        Ver tabla de tramos SII 2026 ↓
-      </a>
-    </section>
+    <CalculatorHero
+      title="Calculadora y Tabla de Impuesto Segunda Categoría 2026"
+      description="Ingresa tu sueldo imponible mensual y tu AFP. La calculadora descuenta tus cotizaciones obligatorias y muestra cuánto pagas de impuesto único, en qué tramo SII tributas y cuál es tu tasa marginal."
+    >
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+        <p class="font-medium text-foreground">
+          Con UTM vigente de {fmt(utm)}, el tramo exento llega hasta 13,5 UTM (
+          {exemptThresholdLabel} mensuales).
+        </p>
+        <a
+          href="#tabla-tramos"
+          class="inline-flex items-center gap-1 font-semibold text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
+        >
+          Ver tabla de tramos SII 2026 ↓
+        </a>
+      </div>
+    </CalculatorHero>
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Ingresa tu imponible"
+        subtitle="Descontamos AFP, salud (7%) y cesantía para calcular tu renta tributable."
       >
-        <h2 class="mb-5 text-lg font-semibold">Ingresa tu imponible</h2>
-
         <CalculatorField
           id="imponible"
           format="pesos"
-          label="Sueldo imponible mensual ($)"
+          prefix="$"
+          label="Sueldo imponible mensual"
           placeholder="Ej: 1.200.000"
           min="0"
           inputAttrs={{ "data-profile-bind": "sueldoImponible" }}
+          hint="Bruto menos asignaciones no imponibles (colación, movilización), antes de descontar AFP y salud."
         />
-        <p class="mt-1 mb-4 text-xs text-muted">
-          El imponible es el bruto menos asignaciones no imponibles (colación,
-          movilización). Ingrésalo antes de descontar AFP, salud y cesantía: la
-          calculadora los resta por ti.
-        </p>
 
         <CalculatorField id="afp-tasa" label="AFP">
           <select
@@ -273,14 +269,14 @@ const calculatorNextStepItems = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <div
+      <CalculatorResultPanel
         id="resultado"
-        class="rounded-xl border border-border bg-background p-6"
+        headingId="resultado-heading"
+        title="Resultado"
       >
-        <h2 class="mb-5 text-lg font-semibold">Resultado</h2>
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
           <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
             <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
@@ -347,7 +343,7 @@ const calculatorNextStepItems = [
         >
           {" · "}Valor usado: {fmt(utm)}.
         </CalculatorDataFreshness>
-      </div>
+      </CalculatorResultPanel>
     </section>
 
     <NextBestStep slug="impuesto-segunda-categoria" />
@@ -523,6 +519,7 @@ const calculatorNextStepItems = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Impuesto 2ª cat." />
   <Footer />
 </Layout>
 

@@ -17,6 +17,8 @@ import SupportCallout from "@/components/SupportCallout.astro";
 import { SITE } from "@/config";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
 import CalculatorPresets from "@/components/calculator/CalculatorPresets.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import CalculatorScenarios from "@/components/calculator/CalculatorScenarios.astro";
@@ -129,48 +131,57 @@ const interesCompuestoFaqs = [
       descriptionClass="max-w-lg text-sm leading-relaxed text-foreground"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Parámetros de la inversión"
+        subtitle="Simula crecimiento compuesto y compara la evolución año a año."
       >
-        <h2 class="mb-5 text-lg font-semibold">Parámetros de la inversión</h2>
-
         <CalculatorPresets presets={interesPresets} />
 
         <CalculatorField
           id="capital-inicial"
           format="pesos"
-          label="Capital inicial ($)"
+          prefix="$"
+          label="Capital inicial"
           placeholder="Ej: 1.000.000"
           min="1"
         />
 
-        <CalculatorField
-          id="tasa-anual"
-          format="decimal"
-          label="Tasa anual (%)"
-          placeholder="Ej: 8"
-          min="0.01"
-          max="100"
-          step="0.01"
-          hint="Tasa nominal anual, antes de inflación e impuestos."
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="tasa-anual"
+            format="decimal"
+            suffix="%"
+            label="Tasa anual"
+            placeholder="Ej: 8"
+            min="0.01"
+            max="100"
+            step="0.01"
+            wrapperClass="mb-0"
+            hint="Nominal anual, antes de inflación."
+          />
+
+          <CalculatorField
+            id="periodo-anos"
+            label="Período"
+            format="decimal"
+            suffix="años"
+            hint="De 1 a 50 años."
+            placeholder="Ej: 10"
+            min="1"
+            max="50"
+            step="1"
+            value="10"
+            wrapperClass="mb-0"
+          />
+        </div>
 
         <CalculatorField
-          id="periodo-anos"
-          label="Período (años)"
-          format="decimal"
-          hint="Años completos, de 1 a 50."
-          placeholder="Ej: 10"
-          min="1"
-          max="50"
-          step="1"
-          value="10"
-        />
-
-        <CalculatorField id="frecuencia" label="Frecuencia de capitalización">
+          id="frecuencia"
+          label="Frecuencia de capitalización"
+          wrapperClass="mt-4 mb-4"
+        >
           <select
             id="frecuencia"
             class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
@@ -188,19 +199,19 @@ const interesCompuestoFaqs = [
           role="alert"
           aria-live="assertive"
         ></div>
-        <div class="mb-2 flex items-center justify-between gap-3 text-xs">
+        <div class="mt-2 flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
           <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
             Actualizamos a medida que escribes
           </span>
+          <button
+            id="calcBtn"
+            class="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span id="calcBtn-label">Calcular →</span>
+          </button>
         </div>
-        <button
-          id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <span id="calcBtn-label">Calcular →</span>
-        </button>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
       <CalculatorResultPanel
@@ -421,6 +432,7 @@ const interesCompuestoFaqs = [
       pageTitle="la calculadora de interés compuesto"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Monto final" />
   <Footer />
 </Layout>
 

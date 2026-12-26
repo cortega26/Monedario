@@ -16,6 +16,9 @@ import { getPath } from "@/utils/getPath";
 import CalculatorHero from "@/components/calculator/CalculatorHero.astro";
 import GlossaryContentWrapper from "@/components/GlossaryContentWrapper.astro";
 import CalculatorField from "@/components/calculator/CalculatorField.astro";
+import CalculatorFormCard from "@/components/calculator/CalculatorFormCard.astro";
+import CalculatorMobileBar from "@/components/calculator/CalculatorMobileBar.astro";
+import CalculatorRadioGroup from "@/components/calculator/CalculatorRadioGroup.astro";
 import CalculatorResultPanel from "@/components/calculator/CalculatorResultPanel.astro";
 import { calculateConsumerCredit } from "@/application/use-cases/CalculateConsumerCredit";
 import { consumerCreditWorkedExample } from "@/application/use-cases/CalculateConsumerCredit.methodology";
@@ -115,103 +118,87 @@ const creditoConsumoFaqs = [
       descriptionClass="max-w-2xl text-secondary"
     />
 
-    <section class="grid items-start gap-6 py-8 sm:grid-cols-2">
+    <section class="calc-split-grid">
       <!-- FORMULARIO -->
-      <div
-        id="calculator-form-card"
-        class="rounded-xl border border-border p-6"
+      <CalculatorFormCard
+        title="Datos del crédito"
+        subtitle="Calcula la cuota mensual, intereses totales y el CAE estimado."
       >
-        <h2 class="mb-5 text-lg font-semibold">Datos del crédito</h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="monto"
+            format="pesos"
+            prefix="$"
+            label="Monto del crédito"
+            placeholder="Ej: 2.000.000"
+            min="0"
+            wrapperClass="mb-0"
+          />
 
-        <CalculatorField
-          id="monto"
-          format="pesos"
-          label="Monto del crédito ($)"
-          placeholder="Ej: 2.000.000"
-          min="0"
-        />
+          <CalculatorField
+            id="plazo"
+            format="integer"
+            suffix="meses"
+            label="Plazo"
+            placeholder="Ej: 24"
+            min="1"
+            max="120"
+            value="24"
+            wrapperClass="mb-0"
+          />
+        </div>
 
-        <CalculatorField
-          id="plazo"
-          format="integer"
-          label="Plazo (meses)"
-          placeholder="Ej: 24"
-          min="1"
-          max="120"
-          value="24"
-        />
-
-        <div class="mb-4">
-          <fieldset class="border-0 p-0">
-            <legend class="mb-1 block text-sm font-medium text-secondary">
-              Tipo de tasa
-            </legend>
-            <div class="mb-2 flex gap-2">
-              <label class="flex-1 cursor-pointer">
-                <input
-                  type="radio"
-                  name="tasa-tipo"
-                  value="mensual"
-                  checked
-                  class="peer sr-only"
-                />
-                <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                  Mensual
-                </span>
-              </label>
-              <label class="flex-1 cursor-pointer">
-                <input
-                  type="radio"
-                  name="tasa-tipo"
-                  value="anual"
-                  class="peer sr-only"
-                />
-                <span class="block rounded-lg border border-border px-3 py-2 text-center text-sm font-medium transition-all peer-checked:border-accent peer-checked:text-accent">
-                  Anual
-                </span>
-              </label>
-            </div>
-          </fieldset>
+        <div class="mt-4">
+          <CalculatorRadioGroup
+            legend="Tipo de tasa"
+            name="tasa-tipo"
+            options={[
+              { value: "mensual", label: "Mensual", checked: true },
+              { value: "anual", label: "Anual" },
+            ]}
+          />
           <CalculatorField
             id="tasa"
             format="decimal"
-            label="Tasa de interés (%)"
+            suffix="%"
+            label="Tasa de interés"
             placeholder="Ej: 2"
             min="0"
             step="0.01"
             value="2"
-            class="mt-2"
+            hint={`Si es anual se divide por 12. Máximo legal (TMC desde ${TMC_TEXT.effectiveFrom}, ≥90 días): ${TMC_TEXT.small} ≤50 UF; ${TMC_TEXT.medium} ≤200 UF; ${TMC_TEXT.large} ≤5.000 UF.`}
           />
-          <p class="mt-1 text-xs text-muted">
-            Si es anual, la dividimos por 12, como expresa la CMF las tasas en
-            pesos. Máximo legal (TMC) desde el {TMC_TEXT.effectiveFrom}, a 90
-            días o más: {TMC_TEXT.small} hasta 50 UF; {TMC_TEXT.medium} hasta
-            200 UF; {TMC_TEXT.large} hasta 5.000 UF. Cambia cada mes.
-          </p>
         </div>
 
-        <CalculatorField
-          id="seguro"
-          format="pesos"
-          label="Seguro mensual ($) — opcional"
-          placeholder="Ej: 5.000"
-          min="0"
-          value="0"
-          hint="Algunos créditos incluyen seguro de desgravamen. Si te lo ofrecen, ingresa el monto mensual."
-        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <CalculatorField
+            id="seguro"
+            format="pesos"
+            prefix="$"
+            label="Seguro mensual — opc."
+            placeholder="Ej: 5.000"
+            min="0"
+            value="0"
+            wrapperClass="mb-0"
+            hint="Ej. desgravamen mensual."
+          />
 
-        <CalculatorField
-          id="gastos"
-          format="pesos"
-          label="Gastos notariales / operacionales ($) — opcional"
-          placeholder="Ej: 50.000"
-          min="0"
-          value="0"
-        />
+          <CalculatorField
+            id="gastos"
+            format="pesos"
+            prefix="$"
+            label="Gastos operac. — opc."
+            placeholder="Ej: 50.000"
+            min="0"
+            value="0"
+            wrapperClass="mb-0"
+            hint="Notariales o administrativos."
+          />
+        </div>
 
         <button
           id="calcBtn"
-          class="mt-2 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          class="mt-5 w-full rounded-lg bg-accent px-4 py-3 text-base font-bold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Calcular crédito →
         </button>
@@ -220,10 +207,14 @@ const creditoConsumoFaqs = [
           class="mt-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
         ></div>
-      </div>
+      </CalculatorFormCard>
 
       <!-- RESULTADO -->
-      <CalculatorResultPanel title="Desglose del crédito" disclaimer>
+      <CalculatorResultPanel
+        headingId="resultado-heading"
+        title="Desglose del crédito"
+        disclaimer
+      >
         <div
           id="resultado-contenido"
           data-uf={String(economicParameters.uf)}
@@ -393,6 +384,7 @@ const creditoConsumoFaqs = [
       location="calculator_next_steps"
     />
   </main>
+  <CalculatorMobileBar targetId="resultado" label="Cuota estimada" />
   <Footer />
 </Layout>
 
