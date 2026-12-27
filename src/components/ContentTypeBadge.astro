@@ -8,10 +8,7 @@ const { type, class: className } = Astro.props;
 ---
 
 <p
-  class:list={[
-    className,
-    "mb-2 text-xs font-semibold tracking-widest text-accent uppercase",
-  ]}
+  class:list={[className, "mb-2 text-xs font-semibold text-accent"]}
   data-content-type={type}
 >
   {type}

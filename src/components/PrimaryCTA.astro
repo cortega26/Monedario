@@ -10,11 +10,13 @@ interface Props {
 const { text, href, context } = Astro.props;
 ---
 
-<section class="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-6">
-  {context && <p class="mb-3 text-sm text-secondary">{context}</p>}
+<section class="mt-6 rounded-r-lg border-y border-r border-l-2 border-border border-l-accent bg-[var(--calc-card,var(--background))] p-5">
+  {context && (
+    <p class="mb-3 text-sm leading-relaxed text-secondary">{context}</p>
+  )}
   <a
     href={getPath(href)}
-    class="inline-flex w-full items-center justify-center rounded-xl bg-accent px-6 py-4 text-base font-bold text-background transition-opacity hover:opacity-90 sm:w-auto"
+    class="inline-flex w-full items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent/90 sm:w-auto"
     data-analytics-cta="primary-cta"
     data-analytics-label={text}
   >

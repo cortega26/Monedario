@@ -24,7 +24,7 @@ function buildRow(label: string, value: string, colorClass = ""): HTMLElement {
   labelElement.className = "text-secondary";
   labelElement.textContent = label;
   const valueElement = document.createElement("span");
-  valueElement.className = `font-mono font-semibold ${colorClass}`.trim();
+  valueElement.className = `font-semibold tabular-nums ${colorClass}`.trim();
   valueElement.textContent = value;
   line.append(labelElement, valueElement);
   return line;
@@ -68,22 +68,18 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
 
   // ── HEADLINE ──
   const headline = document.createElement("div");
-  headline.className =
-    "mb-5 rounded-lg border border-accent/20 bg-accent/10 p-4 text-center";
+  headline.className = "mb-5 px-4 py-3.5 text-left";
   const headlineLabel = document.createElement("p");
-  headlineLabel.className =
-    "mb-1 text-xs font-bold tracking-widest text-accent uppercase";
+  headlineLabel.className = "mb-1 text-xs font-semibold text-accent";
   headlineLabel.textContent = modoLabel;
   const headlineValue = document.createElement("p");
   headlineValue.className =
-    "font-display text-5xl sm:text-6xl font-semibold tabular-nums";
-  headlineValue.style.letterSpacing = "-0.02em";
-  headlineValue.style.lineHeight = "1";
+    "font-display text-5xl sm:text-6xl leading-none font-semibold tracking-tight text-foreground tabular-nums";
+  headlineValue.dataset.calcHeadline = "";
   headlineValue.textContent = fmt(displayAmount);
   if (isInverso) {
     const headlineSub = document.createElement("p");
-    headlineSub.className =
-      "mt-2 inline-block rounded-full border border-border bg-surface-muted/60 px-3 py-1 text-xs text-muted";
+    headlineSub.className = "mt-2 text-xs text-secondary tabular-nums";
     headlineSub.textContent = `Bruto estimado para recibir ${fmt(netFinal)} al mes`;
     headline.append(headlineLabel, headlineValue, headlineSub);
   } else {
@@ -151,7 +147,7 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
 
   const stackBar = document.createElement("div");
   stackBar.className =
-    "flex h-3 w-full gap-px overflow-hidden rounded-full bg-border";
+    "flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-border";
   for (const { label, value, twColor, cssColor } of stackSegments) {
     const pct = (value / gross) * 100;
     const seg = document.createElement("div");
@@ -163,7 +159,7 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
   }
 
   const legend = document.createElement("div");
-  legend.className = "mt-2 flex flex-wrap gap-x-3 gap-y-1";
+  legend.className = "mt-2 flex flex-wrap gap-x-3 gap-y-1 tabular-nums";
   for (const { label, value, twColor, cssColor } of stackSegments) {
     const pct = (value / gross) * 100;
     const item = document.createElement("span");
@@ -251,20 +247,19 @@ export function updateResultDisplay(options: UpdateResultOptions): void {
     tooltip?: string
   ): HTMLElement => {
     const row = document.createElement("div");
-    row.className =
-      "flex items-center justify-between rounded border border-border/50 bg-surface-muted/30 px-3 py-2 text-xs";
+    row.className = "flex items-center justify-between py-1.5 text-xs";
     const lbl = document.createElement("span");
-    lbl.className = "text-muted";
+    lbl.className = "text-secondary";
     if (tooltip) lbl.title = tooltip;
     lbl.textContent = label;
     const val = document.createElement("span");
-    val.className = "font-semibold tabular-nums";
+    val.className = "font-semibold text-foreground tabular-nums";
     val.textContent = value;
     row.append(lbl, val);
     return row;
   };
   const extraRows = document.createElement("div");
-  extraRows.className = "mt-2 space-y-1";
+  extraRows.className = "mt-3 border-t border-border pt-2.5";
   if (jornadaFraction !== undefined && jornadaFraction < 1) {
     extraRows.append(
       mkInfoRow(

@@ -12,6 +12,8 @@ const ROOT_ALLOWED_MARKDOWN = new Set([
   "CLAUDE.md",
   "AGENTS.md",
   "START_HERE.md",
+  "PRODUCT.md",
+  "DESIGN.md",
   "LICENSE",
   "LICENSE.md",
   "LICENSE-CONTENT.md",

@@ -59,21 +59,21 @@ const verificationLabel = validAsOf
 <section
   data-verification-block
   aria-labelledby="verificacion-heading"
-  class="not-prose mt-10 rounded-2xl border border-border bg-surface-muted p-5"
+  class="not-prose mt-10 rounded-lg border border-border bg-[var(--calc-card-subtle,var(--background))] p-5"
 >
   <h2
     id="verificacion-heading"
-    class="mb-3 text-xs font-semibold tracking-widest text-secondary uppercase"
+    class="mb-3 font-app text-sm font-semibold text-foreground"
   >
     Verificación
   </h2>
-  <dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+  <dl class="grid gap-x-6 gap-y-2 text-sm tabular-nums sm:grid-cols-2">
     <div class="flex flex-wrap gap-x-2">
       <dt class="font-medium text-foreground">Autor</dt>
       <dd class="text-secondary">
         <a
           href={authorHref}
-          class="text-accent underline underline-offset-4 hover:opacity-80"
+          class="text-accent underline underline-offset-4 transition-colors hover:text-foreground"
         >
           {author}
         </a>
@@ -98,7 +98,7 @@ const verificationLabel = validAsOf
               href={reviewerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-accent underline underline-offset-4 hover:opacity-80"
+              class="text-accent underline underline-offset-4 transition-colors hover:text-foreground"
             >
               {reviewedBy}
             </a>
@@ -124,7 +124,7 @@ const verificationLabel = validAsOf
                   href={source.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent underline underline-offset-4 hover:opacity-80"
+                  class="text-accent underline underline-offset-4 transition-colors hover:text-foreground"
                 >
                   {source.label}
                 </a>
@@ -138,14 +138,14 @@ const verificationLabel = validAsOf
   <p class="mt-3 border-t border-border pt-3 text-xs leading-relaxed text-secondary">
     <a
       href={methodology}
-      class="font-medium text-accent underline underline-offset-4 hover:opacity-80"
+      class="font-medium text-accent underline underline-offset-4 transition-colors hover:text-foreground"
     >
       Metodología y proceso editorial
     </a>
     {" · "}
     <a
       href={correctionsHref}
-      class="font-medium text-accent underline underline-offset-4 hover:opacity-80"
+      class="font-medium text-accent underline underline-offset-4 transition-colors hover:text-foreground"
     >
       Historial de correcciones
     </a>
@@ -153,7 +153,7 @@ const verificationLabel = validAsOf
     <a
       href={reportHref}
       data-report-error
-      class="font-medium text-accent underline underline-offset-4 hover:opacity-80"
+      class="font-medium text-accent underline underline-offset-4 transition-colors hover:text-foreground"
     >
       Reportar un error
     </a>

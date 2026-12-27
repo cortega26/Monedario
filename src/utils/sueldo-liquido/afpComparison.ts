@@ -77,10 +77,10 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
 
     const row = document.createElement("div");
     row.className = [
-      "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm",
+      "flex items-center gap-2 px-3.5 py-2.5 text-sm",
       isCurrent
-        ? "border-accent/30 bg-accent/5"
-        : "border-border/50 bg-background",
+        ? "border-l-2 border-l-accent bg-[var(--calc-result-tint)]"
+        : "bg-[var(--calc-card,var(--background))]",
     ].join(" ");
 
     const nameSpan = document.createElement("span");
@@ -92,8 +92,7 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
     rateSpan.textContent = rate.toFixed(2) + "%";
 
     const netSpan = document.createElement("span");
-    netSpan.className =
-      "shrink-0 font-mono font-semibold tabular-nums text-foreground";
+    netSpan.className = "shrink-0 font-semibold tabular-nums text-foreground";
     netSpan.textContent = formatCLP(net);
 
     const diffSpan = document.createElement("span");
@@ -117,7 +116,7 @@ export function renderAfpComparison(options: AfpComparisonOptions): void {
 
   if (maxSaving > 500) {
     const note = document.createElement("p");
-    note.className = "mt-3 text-xs text-muted";
+    note.className = "px-3.5 py-2.5 text-xs text-muted tabular-nums";
     note.textContent = `La diferencia máxima entre AFPs para tu sueldo es ${formatCLP(maxSaving)}/mes (${formatCLP(maxSaving * 12)}/año). Los montos son orientativos y no incluyen beneficios adicionales de cada AFP.`;
     container.appendChild(note);
   }
@@ -147,7 +146,7 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
     subheading.textContent = `Para recibir ${options.formatCLP(options.salary.targetNetSalary)} líquidos. Menor bruto = mejor. La AFP actual aparece resaltada.`;
 
   container.innerHTML =
-    '<p class="text-xs text-muted animate-pulse">Calculando comparación AFP…</p>';
+    '<p class="px-3.5 py-2.5 text-xs text-muted">Calculando comparación AFP…</p>';
   section.classList.remove("hidden");
 
   const { salary, formatCLP } = options;
@@ -188,10 +187,10 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
 
       const row = document.createElement("div");
       row.className = [
-        "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm",
+        "flex items-center gap-2 px-3.5 py-2.5 text-sm",
         isCurrent
-          ? "border-accent/30 bg-accent/5"
-          : "border-border/50 bg-background",
+          ? "border-l-2 border-l-accent bg-[var(--calc-result-tint)]"
+          : "bg-[var(--calc-card,var(--background))]",
       ].join(" ");
 
       const nameSpan = document.createElement("span");
@@ -204,7 +203,7 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
 
       const grossSpan = document.createElement("span");
       grossSpan.className =
-        "shrink-0 font-mono font-semibold tabular-nums text-foreground";
+        "shrink-0 font-semibold tabular-nums text-foreground";
       grossSpan.textContent = formatCLP(gross);
 
       const diffSpan = document.createElement("span");
@@ -229,7 +228,7 @@ export function renderAfpComparisonInverso(options: AfpInversoOptions): void {
 
     if (maxDiff > 500) {
       const note = document.createElement("p");
-      note.className = "mt-3 text-xs text-muted";
+      note.className = "px-3.5 py-2.5 text-xs text-muted tabular-nums";
       note.textContent = `Con ${cheapestAfpName} necesitarías ${formatCLP(maxDiff)} menos de bruto que con la AFP más cara para recibir el mismo líquido.`;
       container.appendChild(note);
     }

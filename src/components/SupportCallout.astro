@@ -39,9 +39,9 @@ const apoyarHref = `/apoyar/?src=${safeContext}`;
 
 <aside
   aria-label="Apoya Monedario"
-  class="mt-10 mb-10 rounded-xl border border-border bg-surface-muted/30 p-5 sm:p-6"
+  class="mt-10 mb-10 rounded-lg border border-border bg-[var(--calc-card,var(--background))] p-5 sm:p-6"
 >
-  <h2 class="mb-1 text-lg font-bold text-foreground">
+  <h2 class="mb-1 font-app text-lg font-bold text-foreground">
     ¿Te sirvió esta página?
   </h2>
   <p class="mb-2 text-sm font-semibold text-foreground">
@@ -60,7 +60,7 @@ const apoyarHref = `/apoyar/?src=${safeContext}`;
   <div class="flex flex-wrap gap-3">
     <button
       type="button"
-      class="support-callout-share inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface-muted/40 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+      class="support-callout-share inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-[var(--calc-card-subtle,var(--background))] px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
       data-analytics-cta="share"
       data-analytics-label={`callout-${safeContext}`}
       data-analytics-location="support_callout"
@@ -69,7 +69,7 @@ const apoyarHref = `/apoyar/?src=${safeContext}`;
     </button>
     <a
       href={apoyarHref}
-      class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+      class="inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
       data-analytics-cta="support-page"
       data-analytics-label={`callout-${safeContext}`}
       data-analytics-location="support_callout"

@@ -33,13 +33,10 @@ const relatedPosts = relatedSlugs
 
 {relatedPosts.length > 0 && (
   <section
-    class="mt-10 border-t border-border px-4 pt-8 sm:px-6"
-    style="content-visibility: auto; contain-intrinsic-size: 600px; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-surface) 70%, transparent) 0%, transparent 24%);"
+    class="mt-10 border-t border-border pt-8"
+    style="content-visibility: auto; contain-intrinsic-size: 600px;"
   >
-    <h2
-      class="mb-5 text-2xl font-bold sm:text-3xl"
-      style="font-family: var(--font-body);"
-    >
+    <h2 class="mb-5 font-app text-xl font-bold tracking-tight text-foreground sm:text-2xl">
       También puede interesarte
     </h2>
 
@@ -48,7 +45,7 @@ const relatedPosts = relatedSlugs
         const image = resolveEditorialImage(article.slug, post.data.ogImage);
 
         return (
-          <li class="rounded-xl border border-border p-3">
+          <li class="rounded-lg border border-border bg-[var(--calc-card,var(--background))] p-3">
             <a
               href={getCanonicalPathFromSlug(article.slug)}
               class="group block"
@@ -59,7 +56,7 @@ const relatedPosts = relatedSlugs
               data-image-article={image ? article.slug : undefined}
               data-image-surface={image ? "related_posts" : undefined}
             >
-              <div class="mb-3 overflow-hidden rounded-lg">
+              <div class="mb-3 overflow-hidden rounded-md">
                 {image ? (
                   <img
                     src={image.src}
@@ -77,10 +74,7 @@ const relatedPosts = relatedSlugs
                 )}
               </div>
 
-              <h3
-                class="mb-2 text-base leading-snug font-semibold transition-colors group-hover:text-accent"
-                style="font-family: var(--font-body);"
-              >
+              <h3 class="mb-2 font-app text-base leading-snug font-semibold text-foreground transition-colors group-hover:text-accent">
                 {article.title}
               </h3>
 
