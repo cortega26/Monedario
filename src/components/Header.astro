@@ -55,7 +55,7 @@ const isActive = (path: string) => {
 <a
   id="skip-to-content"
   href="#main-content"
-  class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
+  class="absolute start-16 -top-full z-50 rounded-md border border-accent bg-background px-3 py-2 text-sm font-semibold text-accent focus:top-4"
 >
   Saltar al contenido
 </a>
@@ -167,7 +167,7 @@ const isActive = (path: string) => {
           <a
             href={getPath("/buscar/")}
             class:list={[
-              "focus-outline flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
+              "focus-outline flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors",
               {
                 "border-accent text-accent":
                   isActive("/buscar") || isActive("/search"),
@@ -186,18 +186,12 @@ const isActive = (path: string) => {
           <li class="col-span-1 flex items-center justify-end border-t border-border/60 pt-3 lg:justify-center lg:border-t-0 lg:pt-0">
             <button
               id="theme-btn"
-              class="focus-outline relative size-12 p-4 lg:size-11 hover:[&>svg]:stroke-accent"
+              class="focus-outline relative inline-flex size-11 items-center justify-center rounded-md text-secondary transition-colors hover:text-accent"
               title="Cambiar modo claro/oscuro"
               aria-label="Cambiar tema"
             >
-              <IconMoon
-                aria-hidden="true"
-                class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
-              />
-              <IconSunHigh
-                aria-hidden="true"
-                class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
-              />
+              <IconMoon aria-hidden="true" class="block dark:hidden" />
+              <IconSunHigh aria-hidden="true" class="hidden dark:block" />
             </button>
           </li>
         )}

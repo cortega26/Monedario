@@ -31,7 +31,12 @@ const date = formatMetadataDate(displayDatetime);
 const datetime = toMetadataDateTime(displayDatetime);
 ---
 
-<div class:list={["flex items-center gap-x-2 opacity-80", className]}>
+<div
+  class:list={[
+    "flex items-center gap-x-2 text-secondary tabular-nums",
+    className,
+  ]}
+>
   <IconCalendar
     class:list={[
       "inline-block size-6 min-w-5.5",

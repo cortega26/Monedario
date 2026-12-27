@@ -203,7 +203,6 @@ const calculatorNextStepItems = [
     <CalculatorHero
       title="Calculadora de Sueldo Líquido y Bruto"
       description="Calcula cuánto recibirás desde tu bruto, o estima el bruto necesario para recibir el líquido que quieres. Desglose de AFP, salud, cesantía e impuesto de segunda categoría."
-      descriptionClass="max-w-lg text-sm leading-relaxed text-foreground"
     />
 
     <section class="calc-split-grid">
@@ -302,7 +301,7 @@ const calculatorNextStepItems = [
 
         <label
           id="afc-once-anos-field"
-          class="-mt-1 mb-4 flex cursor-pointer items-start gap-2 rounded-lg border border-[var(--calc-border,var(--border))]/60 bg-[var(--calc-card-subtle,var(--background))] px-3 py-2 text-xs text-secondary"
+          class="-mt-1 mb-4 flex cursor-pointer items-start gap-2.5 py-1 text-xs leading-relaxed text-secondary"
         >
           <input
             id="afc-once-anos"
@@ -353,7 +352,7 @@ const calculatorNextStepItems = [
           <select
             id="afp-tasa"
             data-profile-bind="afpId"
-            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+            class="w-full rounded-md border border-border bg-background px-3 py-2 text-foreground tabular-nums focus:border-accent focus:outline-none"
           >
             {AFP_COMMISSIONS_PERCENT.map(afp => (
               <option
@@ -374,7 +373,7 @@ const calculatorNextStepItems = [
             type="button"
             aria-expanded="false"
             aria-controls="advanced-fields"
-            class="flex w-full items-center justify-between rounded-lg bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
+            class="flex w-full items-center justify-between rounded-md bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <span>Modo avanzado (bonos, colación, APV B)</span>
             <span
@@ -392,13 +391,13 @@ const calculatorNextStepItems = [
             <div>
               <label
                 for="jornada-fraccion"
-                class="mb-1.5 block text-[13px] font-semibold text-foreground/90"
+                class="mb-1.5 block text-[13px] font-semibold text-foreground"
               >
                 Fracción de jornada
               </label>
               <select
                 id="jornada-fraccion"
-                class="w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:outline-none"
+                class="w-full rounded-md border border-border bg-background px-3 py-2 text-foreground tabular-nums focus:border-accent focus:outline-none"
               >
                 <option value="100" selected>
                   Jornada completa (100%)
@@ -479,11 +478,13 @@ const calculatorNextStepItems = [
                 renta tributable y el impuesto de 2ª categoría, hasta 50 UF al
                 mes (art. 42 bis LIR).
               </p>
-              <div class="mt-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-xs text-blue-700 dark:text-blue-400">
-                <strong>Régimen A vs. Régimen B:</strong> El Régimen B reduce
-                directamente tu impuesto mensual. El Régimen A otorga bono
-                estatal del 15% (tope 6 UTM/año). Ingresa aquí solo aportes en
-                Régimen B.
+              <div class="mt-2 border-l-2 border-accent bg-[var(--calc-card-subtle,var(--background))] px-3 py-2 text-xs leading-relaxed text-secondary">
+                <strong class="text-foreground">
+                  Régimen A vs. Régimen B:
+                </strong>{" "}
+                El Régimen B reduce directamente tu impuesto mensual. El Régimen
+                A otorga bono estatal del 15% (tope 6 UTM/año). Ingresa aquí
+                solo aportes en Régimen B.
               </div>
             </div>
           </div>
@@ -491,19 +492,16 @@ const calculatorNextStepItems = [
 
         <div
           id="calc-error"
-          class="mb-3 hidden rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
+          class="mb-3 hidden rounded-md border border-red-500/30 bg-red-500/10 p-3 text-sm text-danger"
           role="alert"
           aria-live="assertive"
         ></div>
         <div class="mt-2 flex items-center justify-between gap-3 border-t border-[var(--calc-border,var(--border))]/70 pt-3.5 text-xs">
-          <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
-            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
-            Actualizamos a medida que escribes
-          </span>
+          <span class="text-muted">Cálculo automático al escribir</span>
           <button
             id="calcBtn"
             type="button"
-            class="rounded-lg border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] px-3 py-1.5 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
+            class="rounded-md border border-[var(--calc-border,var(--border))] bg-[var(--calc-card-subtle,var(--background))] px-3 py-1.5 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span id="calcBtn-label">Calcular ahora</span>
           </button>
@@ -512,20 +510,17 @@ const calculatorNextStepItems = [
 
       <CalculatorResultPanel headingId="resultado-heading">
         <div id="resultado-contenido" data-is-example="true" aria-live="polite">
-          <div class="mb-5 rounded-lg border border-border bg-surface-muted/40 p-4 text-center">
-            <p class="mb-1 text-xs font-bold tracking-widest text-muted uppercase">
+          <div class="mb-5 px-4 py-3.5 text-left">
+            <p class="mb-1 text-xs font-medium text-secondary">
               Ejemplo ilustrativo — no es tu resultado
             </p>
-            <p
-              class="font-display text-5xl font-semibold text-secondary tabular-nums"
-              style="letter-spacing:-0.02em;line-height:1"
-            >
+            <p class="font-display text-5xl leading-none font-semibold tracking-tight text-secondary tabular-nums">
               {exampleFmt(exampleNet.netSalary)}
             </p>
           </div>
           <!-- barra apilada generada desde el motor (auditoría F08) -->
-          <div class="mb-3">
-            <div class="flex h-3 w-full gap-px overflow-hidden rounded-full bg-border">
+          <div class="mb-4">
+            <div class="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-border">
               {exampleSegments.map(segment => (
                 <div
                   class={`h-full ${segment.tw}`}
@@ -539,7 +534,7 @@ const calculatorNextStepItems = [
                 title={`Líquido: ${exampleFmt(exampleNet.netSalary)}`}
               ></div>
             </div>
-            <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
               {exampleSegments.map(segment => (
                 <span class="flex items-center gap-1 text-xs text-muted">
                   <span
@@ -563,30 +558,30 @@ const calculatorNextStepItems = [
               </span>
             </div>
           </div>
-          <div class="space-y-2 text-sm">
-            <div class="flex justify-between">
+          <div class="divide-y divide-border text-sm tabular-nums">
+            <div class="flex justify-between py-2">
               <span class="text-secondary">Sueldo bruto</span>
-              <span class="font-medium tabular-nums">
+              <span class="font-semibold text-foreground">
                 {exampleFmt(exampleNet.grossSalary)}
               </span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between py-2">
               <span class="text-secondary">
                 AFP ({examplePct(exampleNet.effectiveRates.afpPercent)})
               </span>
-              <span class="tabular-nums">
+              <span class="font-medium text-foreground">
                 − {exampleFmt(exampleNet.deductions.afp)}
               </span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between py-2">
               <span class="text-secondary">
                 Salud ({examplePct(exampleNet.effectiveRates.healthPercent)})
               </span>
-              <span class="tabular-nums">
+              <span class="font-medium text-foreground">
                 − {exampleFmt(exampleNet.deductions.health)}
               </span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between py-2">
               <span class="text-secondary">
                 Seg. cesantía (
                 {examplePct(
@@ -594,18 +589,18 @@ const calculatorNextStepItems = [
                 )}
                 )
               </span>
-              <span class="tabular-nums">
+              <span class="font-medium text-foreground">
                 − {exampleFmt(exampleNet.deductions.unemploymentInsurance)}
               </span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between py-2">
               <span class="text-secondary">Imp. 2ª categoría</span>
-              <span class="tabular-nums">
+              <span class="font-medium text-foreground">
                 − {exampleFmt(exampleNet.deductions.tax)}
               </span>
             </div>
           </div>
-          <p class="mt-4 text-xs text-muted">
+          <p class="mt-4 text-xs leading-relaxed text-muted tabular-nums">
             Ejemplo para sueldo bruto {exampleFmt(EXAMPLE_GROSS)} con Fonasa y
             Habitat, generado con el mismo motor de cálculo. Ingresa tus datos
             para calcular tu caso real.
@@ -626,7 +621,7 @@ const calculatorNextStepItems = [
         >
           {` · UTM usada: $${economicParameters.utm.toLocaleString("es-CL")} · IMM: $${IMM_MENSUAL_SERVER.toLocaleString("es-CL")}.`}
         </CalculatorDataFreshness>
-        <p class="mt-1 text-xs text-muted">
+        <p class="mt-1 text-xs text-muted tabular-nums">
           Sueldo mínimo (IMM): ${IMM_MENSUAL_SERVER.toLocaleString("es-CL")}
           {immEffectiveDateLabel
             ? ` vigente desde ${immEffectiveDateLabel}`
@@ -640,7 +635,7 @@ const calculatorNextStepItems = [
           <button
             id="copy-link-btn"
             type="button"
-            class="flex items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+            class="flex items-center justify-center gap-1.5 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -662,7 +657,7 @@ const calculatorNextStepItems = [
           <button
             id="copy-btn"
             type="button"
-            class="flex items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-secondary transition-colors hover:border-accent/60 hover:text-foreground"
+            class="flex items-center justify-center gap-1.5 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-foreground"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -700,7 +695,10 @@ const calculatorNextStepItems = [
         Con tu sueldo y configuración actuales, comparando las 7 AFPs. La AFP
         actual aparece resaltada.
       </p>
-      <div id="afp-comparison-body" class="space-y-1.5"></div>
+      <div
+        id="afp-comparison-body"
+        class="divide-y divide-border overflow-hidden rounded-lg border border-border bg-[var(--calc-card,var(--background))]"
+      ></div>
     </section>
 
     <NextBestStep slug="sueldo-liquido" />

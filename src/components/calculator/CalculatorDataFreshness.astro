@@ -29,9 +29,9 @@ const hasDetail = Astro.slots.has("default");
 <div
   class:list={[
     className,
-    "text-xs leading-relaxed text-muted",
+    "text-xs leading-relaxed text-muted tabular-nums",
     isResult &&
-      "rounded-lg border border-[var(--calc-border,var(--border))]/80 bg-[var(--calc-card-subtle,var(--background))] px-3.5 py-2.5",
+      "mt-5 border-t border-[var(--calc-border,var(--border))] pt-3.5",
   ]}
 >
   {isResult && (
