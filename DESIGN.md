@@ -89,15 +89,19 @@ Prefer **crisp `1px` borders, clean whitespace, and typographic contrast** over 
 
 ## Surface Mode Specifications
 
+### Global Container (`app-layout`)
+
+- **Max width:** `max-w-[85rem]` (`1360px`) with responsive horizontal padding (`px-4 sm:px-6 lg:px-8`), giving `1296px` usable width on Full HD, QHD, and 4K displays without over-stretching scanning distance.
+
 ### `Read` Mode (Guides, Articles, Explainers, Methodology)
 
-- **Reading measure:** Constrain long-form prose (`#article`, explainer sections) to `max-w-[68ch]` (65–72 characters per line) with generous vertical rhythm.
+- **Reading measure:** Constrain long-form prose (`#article`, explainer sections) to `max-w-[68ch]` (65–72 characters per line) with generous vertical rhythm. Keep the sticky TOC (`w-56 xl:w-64`) anchored alongside the article via fixed gaps (`lg:gap-12 xl:gap-16`, never `justify-between`) so wide viewports do not create a floating void between prose and index. Cap article hero images at `max-w-6xl` (`1152px`) to avoid upscaling `1200px` assets.
 - **Editorial brief (`ArticleDecisionIntro`):** Single flat bordered surface with border-separated columns (`Fecha de corte` and `Fuentes oficiales` divided by hairlines, not nested cards) and an unboxed collapsible scope disclosure below a `1px` rule.
 - **Navigation & trust chrome (`TOCSidebar`, `VerificationBlock`, author bio, `ContextLinkSection`, `NextSteps`, `RelatedPosts`):** Flat, border-separated bands that stay subordinate to the article text. Zero decorative gradients, zero nested card-in-card containers.
 
 ### `Operate` Mode (Calculators, Forms, Result Breakdowns)
 
-- **Layout:** Canonical asymmetric split (`calc-split-grid`: `minmax(0, 440px) minmax(0, 1fr)` on `lg+`) with a sticky result panel (`calc-result-sticky`).
+- **Layout:** Canonical asymmetric split (`calc-split-grid`: `minmax(0, 440px) minmax(0, 1fr)` on `lg+`, expanding to `minmax(0, 460px) minmax(0, 1fr)` with `2.5rem` gap on `xl+`) with a sticky result panel (`calc-result-sticky`).
 - **Form panel (`CalculatorFormCard`):**
   - Presets (`CalculatorPresets`) render as an unboxed top strip separated by a `1px` bottom rule (no nested box, no decorative dot).
   - Step headings (`CalculatorStepHeading`) use crisp tabular numbers + sentence-case labels separated by `1px` top rules.

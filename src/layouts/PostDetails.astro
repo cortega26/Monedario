@@ -365,7 +365,7 @@ const heroImageAlt = post.data.heroImageAlt ?? "";
 
     {editorialImage && (
       <figure
-        class="my-6 overflow-hidden rounded-lg border border-border"
+        class="my-6 max-w-6xl overflow-hidden rounded-lg border border-border"
         data-image-version={editorialImage.version}
         data-image-article={article.slug}
         data-image-surface="article_hero"
@@ -376,7 +376,7 @@ const heroImageAlt = post.data.heroImageAlt ?? "";
           width="1200"
           height="630"
           srcset={editorialImage.srcset}
-          sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)"
+          sizes="(min-width: 1216px) 1152px, (min-width: 1024px) calc(100vw - 4rem), calc(100vw - 2rem)"
           class="aspect-[40/21] w-full object-cover"
           loading="eager"
           decoding="sync"
@@ -385,7 +385,7 @@ const heroImageAlt = post.data.heroImageAlt ?? "";
       </figure>
     )}
 
-    <div class="lg:flex lg:items-start lg:justify-between lg:gap-12">
+    <div class="lg:flex lg:items-start lg:gap-12 xl:gap-16">
       <article
         id="article"
         class="app-prose mt-8 w-full max-w-[68ch] min-w-0 grow prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
