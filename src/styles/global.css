@@ -146,11 +146,11 @@ html[data-theme="dark"] {
 }
 
 @utility max-w-app {
-  @apply max-w-6xl;
+  @apply max-w-[85rem];
 }
 
 @utility app-layout {
-  @apply mx-auto w-full max-w-app px-4;
+  @apply mx-auto w-full max-w-app px-4 sm:px-6 lg:px-8;
 }
 
 .active-nav {
@@ -191,6 +191,13 @@ main[data-layout="calculator"] [data-calc-tabular] {
   .calc-split-grid {
     gap: 2rem;
     grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .calc-split-grid {
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
   }
 }
 
