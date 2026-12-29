@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-20",
-  "capturedAt": "2026-12-20T12:30:50.253Z",
+  "lastUpdated": "2026-12-27",
+  "capturedAt": "2026-12-27T13:30:15.555Z",
   "datasets": {
     "economic.uf.value": {
       "label": "Valor UF",
-      "value": 41590.13,
+      "value": 41646.35,
       "unit": "clp",
-      "lastObservedAt": "2026-12-20",
-      "reviewTriggerDate": "2026-12-20",
+      "lastObservedAt": "2026-12-27",
+      "reviewTriggerDate": "2026-12-27",
       "sourceUrl": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
       "sourceLabel": "Banco Central de Chile"
     },
