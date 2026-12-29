@@ -672,6 +672,32 @@ function validateGscDocument(filePath, week, kind) {
   return doc;
 }
 
+function propertyCoverage(doc, filePath) {
+  if (doc.propertyDaily === undefined) return null;
+  if (!Array.isArray(doc.propertyDaily)) invalidArtifact(filePath, "invalid propertyDaily");
+  const dates = new Set();
+  for (const row of doc.propertyDaily) {
+    const date = row?.date;
+    if (
+      typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      date < doc.window.from || date > doc.window.to ||
+      !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0, 10) !== date ||
+      dates.has(date) ||
+      ![row.clicks, row.impressions].every(n => Number.isSafeInteger(n) && n >= 0)
+    ) {
+      invalidArtifact(filePath, "invalid or duplicate propertyDaily row");
+    }
+    dates.add(date);
+  }
+  return {
+    days: dates.size,
+    lastDate: [...dates].sort().at(-1) ?? null,
+    clicks: dates.size ? sumMetric(doc.propertyDaily, "clicks") : null,
+    impressions: dates.size ? sumMetric(doc.propertyDaily, "impressions") : null,
+  };
+}
+
 function loadGscWeek(gscJsonDir, week, required) {
   const pagesPath = path.join(gscJsonDir, `${week}-pages.json`);
   const queriesPath = path.join(gscJsonDir, `${week}-queries.json`);
@@ -691,10 +717,16 @@ function loadGscWeek(gscJsonDir, week, required) {
     );
   }
 
+  const pages = validateGscDocument(pagesPath, week, "pages");
+  const queries = validateGscDocument(queriesPath, week, "queries");
+  if (pages.propertyDaily !== undefined && pages.fetchedAt !== queries.fetchedAt) {
+    invalidArtifact(queriesPath, "pages and queries must belong to the same capture");
+  }
   return {
     status: "available",
-    pages: validateGscDocument(pagesPath, week, "pages"),
-    queries: validateGscDocument(queriesPath, week, "queries"),
+    pages,
+    property: propertyCoverage(pages, pagesPath),
+    queries,
   };
 }
 
@@ -755,7 +787,11 @@ function readGscJson(gscJsonDir, week) {
 
   const previousWeek = previousIsoWeekLabel(week);
   const previous = loadGscWeek(gscJsonDir, previousWeek, false);
-  const comparisonAvailable = previous.status === "available";
+  const property = current.property || previous.property
+    ? { current: current.property, previous: previous.property ?? null }
+    : null;
+  const comparisonAvailable = previous.status === "available" &&
+    (!property || (property.current?.days === 7 && property.previous?.days === 7));
 
   return {
     pageRows: buildComparedRows(
@@ -772,6 +808,7 @@ function readGscJson(gscJsonDir, week) {
       status: comparisonAvailable ? "available" : "unavailable",
       currentWeek: week,
       previousWeek,
+      ...(property ? { property } : {}),
     },
   };
 }
@@ -1958,6 +1995,20 @@ function buildSummary({ watchlist, indexation, pageRows, queryRows, analytics, a
   };
 }
 
+function propertyHeadline(comparison) {
+  if (!comparison.property) {
+    return ["- Cobertura GSC sin verificar. Posible rezago en los datos históricos o CSV."];
+  }
+  return ["current", "previous"].map(period => {
+    const data = comparison.property[period];
+    const week = comparison[period + "Week"];
+    if (!data) return `- Propiedad GSC ${week}: cobertura desconocida.`;
+    if (!data.days) return `- Propiedad GSC ${week}: provisional, sin días finales.`;
+    const status = data.days === 7 ? "consolidada" : "provisional";
+    return `- Propiedad GSC ${week} (${status}, ${data.days}/7 días, último dato ${data.lastDate ?? "n/d"}): ${data.clicks} clics y ${data.impressions} impresiones.`;
+  });
+}
+
 function buildHeadline(summary) {
   const dateLine = summary.dateRange
     ? `${summary.dateRange.currentStart} -> ${summary.dateRange.currentEnd} vs ${summary.dateRange.previousStart} -> ${summary.dateRange.previousEnd}`
@@ -1967,14 +2018,16 @@ function buildHeadline(summary) {
     `- Week label: \`${summary.weekLabel}\``,
     `- Date comparison: \`${dateLine}\``,
     summary.comparison.status === "unavailable"
-      ? `- GSC comparison: \`unavailable\` — previous artifact ${summary.comparison.previousWeek} is missing; deltas and movers are not inferred.`
+      ? summary.comparison.property
+        ? "- Comparación GSC suspendida por cobertura incompleta o desconocida."
+        : `- GSC comparison: \`unavailable\` — previous artifact ${summary.comparison.previousWeek} is missing; deltas and movers are not inferred.`
       : `- GSC comparison: \`${summary.comparison.currentWeek} vs ${summary.comparison.previousWeek}\``,
-    "- GSC por página puede tener rezago. Verificar la última fecha consolidada antes de comparar semanas.",
-    `- GSC clicks total: \`${formatMetricPair(
+    ...propertyHeadline(summary.comparison),
+    `- GSC clicks summed across pages: \`${formatMetricPair(
       summary.totals.clicks,
       summary.totals.clicksDelta
     )}\``,
-    `- GSC impressions total: \`${formatMetricPair(
+    `- GSC impressions summed across pages: \`${formatMetricPair(
       summary.totals.impressions,
       summary.totals.impressionsDelta
     )}\``,

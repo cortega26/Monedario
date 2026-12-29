@@ -38,6 +38,9 @@ jobs:
     # como secret del Environment `data-signals`, restringido a la rama `main`.
     # Sin expiración (decisión del owner): rotar cada 6 meses o ante sospecha de
     # filtración. Ver docs/operations/runbooks/data-signals-maintenance.md.
+    outputs:
+      week: ${{ steps.week.outputs.value }}
+      revision: ${{ steps.revision.outputs.sha }}
     environment: data-signals
     env:
       GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
@@ -254,9 +257,60 @@ jobs:
             exit 1
           fi
 
+      # HEAD incluye el rebase del paso de publicación.
+      - name: Identify persisted signals
+        id: revision
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: LCP gate — alert if owner route p75 > 4000 ms
         if: ${{ github.event.inputs.dry_run != 'true' }}
         env:
           WEEK: ${{ steps.week.outputs.value }}
         run: |
           node scripts/data-signals/lcp-gate.mjs --week="$WEEK"
+
+  reconcile:
+    name: Reconcile weekly search report
+    needs: fetch
+    # Un aviso de LCP posterior al push no invalida los datos ya guardados.
+    if: ${{ !cancelled() && needs.fetch.outputs.revision != '' }}
+    permissions:
+      contents: read
+    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    steps:
+      - name: Checkout persisted signals
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.fetch.outputs.revision }}
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Rebuild weekly report
+        id: report
+        env:
+          WEEK: ${{ needs.fetch.outputs.week }}
+          REVISION: ${{ needs.fetch.outputs.revision }}
+          REPORT_DIR: ${{ runner.temp }}/search-${{ github.run_id }}-${{ github.run_attempt }}/${{ needs.fetch.outputs.week }}
+        run: |
+          set -euo pipefail
+          [[ "$WEEK" =~ ^[0-9]{4}-W[0-9]{2}$ ]]
+          node scripts/build-weekly-search-report.mjs --input "$REPORT_DIR" --init
+          node scripts/build-weekly-search-report.mjs --input "$REPORT_DIR"
+          {
+            echo "## Search $WEEK"
+            echo "Commit: $REVISION"
+            grep '^- Propiedad GSC ' "$REPORT_DIR/weekly-search-scorecard.md"
+          } | tee "$REPORT_DIR/revision.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Archive search revision
+        uses: ./.github/actions/upload-workflow-artifact
+        with:
+          artifact-name: search-${{ needs.fetch.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          path: ${{ runner.temp }}/search-${{ github.run_id }}-${{ github.run_attempt }}/${{ needs.fetch.outputs.week }}/
