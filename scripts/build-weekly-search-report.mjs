@@ -235,21 +235,19 @@ Notes:
         dateRange,
         google: {
           property: "sc-domain:monedario.cl",
-          sitemapStatus: "processing",
+          sitemapStatus: null,
           indexedPages: null,
           excludedPages: null,
-          coverageNotes:
-            "Replace this text with what Google Search Console actually shows this week.",
+          coverageNotes: null,
           alerts: [],
-          manualActions: "none",
+          manualActions: null,
           enhancementIssues: [],
         },
         bing: {
           site: "https://monedario.cl/",
-          sitemapStatus: "processing",
+          sitemapStatus: null,
           urlsDiscovered: null,
-          coverageNotes:
-            "Replace this text with what Bing Webmaster actually shows this week.",
+          coverageNotes: null,
           alerts: [],
         },
         notes: [],
@@ -1541,6 +1539,12 @@ function getDeltaPercent(current, delta) {
   return (delta / previous) * 100;
 }
 
+function describePositionDelta(delta) {
+  const magnitude = Math.abs(delta).toFixed(1);
+  if (magnitude === "0.0") return "sin cambio";
+  return `${delta < 0 ? "mejora" : "empeora"} ${magnitude}`;
+}
+
 function formatSignedNumber(value, digits = 0) {
   if (value === null || value === undefined) return "n/d";
   const sign = value > 0 ? "+" : "";
@@ -1782,9 +1786,12 @@ function topMovers(rows, key, direction, limit = 5) {
   return sorted.filter(row => (direction === "desc" ? row[key] > 0 : row[key] < 0)).slice(0, limit);
 }
 
-function buildIndexationStatus(indexation) {
+function buildIndexationStatus(indexation, urlInspection) {
   const sections = [];
 
+  const forbidden = urlInspection?.data.filter(row =>
+    row.coverageState?.includes("(403)")
+  );
   const googleAlerts = [
     ...(indexation.google?.alerts ?? []),
     ...((indexation.google?.enhancementIssues ?? []).map(
@@ -1796,6 +1803,12 @@ function buildIndexationStatus(indexation) {
     indexation.google.manualActions !== "none"
   ) {
     googleAlerts.push(`Manual action: ${indexation.google.manualActions}`);
+  }
+
+  if (forbidden?.length) {
+    googleAlerts.push(
+      `403 en el último rastreo de ${forbidden.length} URL. Revisar fechas y contrastar con los eventos recientes de Cloudflare antes de atribuir un bloqueo activo.`
+    );
   }
 
   sections.push({
@@ -1922,7 +1935,7 @@ function buildSummary({ watchlist, indexation, pageRows, queryRows, analytics, a
     queryQuickWins,
     refreshCandidates,
     linkingCandidates,
-    indexationStatus: buildIndexationStatus(indexation),
+    indexationStatus: buildIndexationStatus(indexation, urlInspection),
     indexationCoverage: urlInspection ?? null,
     notes: indexation.notes ?? [],
     analyticsAvailable: analytics.available,
@@ -1956,6 +1969,7 @@ function buildHeadline(summary) {
     summary.comparison.status === "unavailable"
       ? `- GSC comparison: \`unavailable\` — previous artifact ${summary.comparison.previousWeek} is missing; deltas and movers are not inferred.`
       : `- GSC comparison: \`${summary.comparison.currentWeek} vs ${summary.comparison.previousWeek}\``,
+    "- GSC por página puede tener rezago. Verificar la última fecha consolidada antes de comparar semanas.",
     `- GSC clicks total: \`${formatMetricPair(
       summary.totals.clicks,
       summary.totals.clicksDelta
@@ -1995,10 +2009,7 @@ function renderMoverTable(rows, kind) {
           ? "n/d (removed identity; current position n/d)"
           : row.positionDelta === null
             ? `${row.position.toFixed(1)} (comparison n/d)`
-        : `${row.position.toFixed(1)} (${formatSignedNumber(
-            -row.positionDelta,
-            1
-          )} better)`,
+            : `${row.position.toFixed(1)} (${describePositionDelta(row.positionDelta)})`,
     ])
   );
 }
