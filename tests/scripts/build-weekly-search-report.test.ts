@@ -168,6 +168,8 @@ describe("build-weekly-search-report script", () => {
     const indexation = JSON.parse(
       readFileSync(path.join(inputDir, "indexation-summary.json"), "utf8")
     );
+    expect(indexation.google.sitemapStatus).toBeNull();
+    expect(indexation.bing.coverageNotes).toBeNull();
     expect(indexation.weekLabel).toBe("2026-W11");
     expect(indexation.dateRange.currentStart).toBe("2026-03-09");
     expect(indexation.dateRange.currentEnd).toBe("2026-03-15");
@@ -335,6 +337,8 @@ describe("build-weekly-search-report script", () => {
 
     const markdown = readFileSync(markdownOut, "utf8");
     expect(markdown).toContain("Strategic Watchlist");
+    expect(markdown).toContain("3.2 (mejora 0.8)");
+    expect(markdown).toContain("8.2 (empeora 1.4)");
     expect(markdown).toContain("winner");
     expect(markdown).toContain("loser");
     expect(markdown).toContain("La demanda del query set sube, pero la landing cae");
@@ -376,6 +380,24 @@ describe("build-weekly-search-report script", () => {
     );
 
     const gscDir = makeGscJsonDir(root, week);
+    writeFileSync(
+      path.join(gscDir, `${week}-url-inspection.json`),
+      JSON.stringify({
+        schemaVersion: 1,
+        source: "gsc-url-inspection",
+        week,
+        window: { from: "2026-04-13", to: "2026-04-19" },
+        summary: { total: 1, indexed: 0, notIndexed: 0, other: 1, indexedPct: 0 },
+        errors: 0,
+        data: [
+          {
+            url: "https://monedario.cl/",
+            coverageState: "Blocked due to access forbidden (403)",
+            lastCrawl: "2026-04-14",
+          },
+        ],
+      })
+    );
     const markdownOut = path.join(inputDir, "scorecard.md");
     const jsonOut = path.join(inputDir, "scorecard.json");
 
@@ -393,6 +415,8 @@ describe("build-weekly-search-report script", () => {
     expect(result.stdout).toContain("gsc-source=json");
 
     const json = JSON.parse(readFileSync(jsonOut, "utf8"));
+    expect(json.indexationStatus[0].alerts.join(" ")).toContain("403");
+    expect(readFileSync(markdownOut, "utf8")).toContain("rezago");
     expect(json.source).toBe("json");
     expect(json.totals.clicks).toBeGreaterThan(0);
     expect(json.totals.clicksDelta).toBeNull();
