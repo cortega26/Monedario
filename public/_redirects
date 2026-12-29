@@ -11,3 +11,7 @@
 # /contacto → /autor (fusionada 2026-05-20, incluye sección #contacto)
 /contacto/  /autor/  301
 /contacto   /autor/  301
+
+# Bingbot encontró ambas rutas sin destino el 28 de diciembre de 2026.
+/sitemap.xml  /sitemap-index.xml  301
+/tuplatainforma/leyes/ley-19728-seguro-cesantia/  /leyes/ley-19728-seguro-cesantia/  301

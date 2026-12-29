@@ -1,0 +1,11 @@
+[Unit]
+Description=Monedario - detección de HTTP 403 para buscadores verificados
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/monedario/crawler-health.env
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+ExecStart=/usr/bin/python3 -I %h/.local/share/monedario/crawler_health.py
+TimeoutStartSec=45
+NoNewPrivileges=yes
+UMask=0077
