@@ -6,7 +6,7 @@ Fecha: 2026-04-25
 
 ## 1. Si el workflow de GHA falla
 
-El workflow `.github/workflows/data-signals.yml` corre diariamente y puede fallar por:
+El workflow `.github/workflows/data-signals.yml` corre los lunes y jueves a las 06:00 UTC y puede fallar por:
 - Token expirado o revocado.
 - Secret o variable de GitHub Actions faltante (`GOOGLE_APPLICATION_CREDENTIALS_JSON`, `CLOUDFLARE_ANALYTICS_TOKEN`, `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_ACCOUNT_ID`).
 - Cambio de formato en la API de GSC o Cloudflare.
@@ -130,3 +130,20 @@ pnpm run data-signals:cloudflare -- --week=2026-W16 --dry-run
 Los archivos con más de 90 días se mueven a `output/archive/data-signals/`. Ver `output/operations/data-signals/README.md` para el comando completo.
 
 Ejecutar una vez por trimestre (enero, abril, julio, octubre).
+
+
+## Revisiones del informe de búsqueda
+
+En Actions → Data Signals, abrir la ejecución de la semana y buscar el artefacto
+`search-AAAA-Wnn-<run_id>-<intento>`. Cada captura persistida genera su propio
+informe. El resumen del job y `revision.md` identifican el commit posterior al
+rebase y la cobertura. Conservar como referencia la última revisión de la semana
+con siete días finales en cada ventana comparada. El jueves puede seguir siendo
+provisional. No interpretar ausencia de datos como cero.
+
+La retención del artefacto es de 14 días. Para reconstruirlo más tarde, usar un
+checkout aislado del SHA indicado y ejecutar los dos comandos del paso
+`Rebuild weekly report` con un directorio vacío cuyo nombre sea la semana ISO.
+Los datos de entrada se conservan en Git. La fecha de generación cambiará.
+Si falla la subida, reintentar solo el job de reconciliación para reutilizar el
+mismo SHA. No es necesario repetir las consultas ni reabrir el issue del lunes.

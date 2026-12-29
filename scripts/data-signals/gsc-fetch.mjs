@@ -155,6 +155,7 @@ async function fetchSearchAnalytics(siteUrl, from, to, dimensions, token) {
       },
       body: JSON.stringify({
         dimensions: dims,
+        dataState: "final",
         endDate: to,
         rowLimit: ROW_LIMIT,
         startDate: from,
@@ -274,6 +275,7 @@ async function main() {
     countryRows,
     deviceRows,
     sitemapEntries,
+    dateRows,
   ] = await Promise.all([
     fetchSearchAnalytics(site, from, to, ["query"], token),
     fetchSearchAnalytics(site, from, to, ["page"], token),
@@ -281,6 +283,7 @@ async function main() {
     fetchSearchAnalytics(site, from, to, ["country"], token),
     fetchSearchAnalytics(site, from, to, ["device"], token),
     fetchSitemaps(site, token),
+    fetchSearchAnalytics(site, from, to, ["date"], token),
   ]);
 
   const header = buildSchemaHeader("gsc", week, from, to);
@@ -291,6 +294,10 @@ async function main() {
   };
   const pagesDoc = {
     ...header,
+    // Sin dimensión de página, GSC agrega por propiedad.
+    propertyDaily: dateRows.map(({ keys, clicks, impressions }) => ({
+      date: keys[0], clicks, impressions,
+    })),
     // Consolidación de trailing-slash: GSC reporta la misma página con y sin
     // slash como filas separadas; el validador del scorecard rechaza esa
     // duplicación (hallazgo 2026-08-03, W30).

@@ -171,6 +171,7 @@ jobs:
               "- Bundle path: \`output/operations/weekly-search-performance/$WEEK_LABEL/\`" \
               "- Scorecard generated: \`$scorecard_generated\`" \
               "- Workflow artifact: \`weekly-search-ops-$WEEK_LABEL\`" \
+              "- [Revisiones por captura](${{ github.server_url }}/${{ github.repository }}/actions/workflows/data-signals.yml) — buscar search-$WEEK_LABEL en los artefactos de Data Signals." \
               "- Upload status: $upload_line" \
               "- Analytics status: \`$ANALYTICS_STATUS\`" \
               "" \

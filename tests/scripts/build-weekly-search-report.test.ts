@@ -1076,3 +1076,64 @@ describe("build-weekly-search-report script", () => {
     expect(json.cloudflarePerf.traffic.summary.pageViews).toBe(5088);
   });
 });
+
+describe("cobertura diaria de la propiedad GSC", () => {
+  function fixture(days: number[], previousDays = 7, mixed = false) {
+    const root = createTempRoot();
+    const input = path.join(root, "2026-W16");
+    expect(runScript(["--input", input, "--init"]).status).toBe(0);
+    const dir = makeGscJsonDir(root, "2026-W16");
+    for (const kind of ["pages", "queries"]) {
+      const file = path.join(dir, `2026-W16-${kind}.json`);
+      const doc = JSON.parse(readFileSync(file, "utf8"));
+      const daily = (day: number) => ({
+        date: `2026-04-${String(day).padStart(2, "0")}`,
+        clicks: 2,
+        impressions: 100,
+      });
+      if (kind === "pages") doc.propertyDaily = days.map(daily);
+      if (mixed && kind === "queries") doc.fetchedAt = "2026-04-26T00:00:00Z";
+      writeFileSync(file, JSON.stringify(doc));
+      doc.week = "2026-W15";
+      doc.window = { from: "2026-04-06", to: "2026-04-12" };
+      if (kind === "pages") {
+        doc.propertyDaily = Array.from({ length: previousDays }, (_, i) => daily(i + 6));
+      }
+      writeFileSync(path.join(dir, `2026-W15-${kind}.json`), JSON.stringify(doc));
+    }
+    const result = runScript(["--input", input, "--gsc-json-dir", dir]);
+    return {
+      result,
+      read: () => JSON.parse(readFileSync(path.join(input, "weekly-search-scorecard.json"), "utf8")),
+    };
+  }
+
+  it("separa el total de propiedad de las filas de página", () => {
+    const json = fixture([13, 14, 15, 16, 17, 18, 19]).read();
+    expect(json.comparison.status).toBe("available");
+    expect(json.comparison.property.current).toMatchObject({
+      days: 7, clicks: 14, impressions: 700, lastDate: "2026-04-19",
+    });
+    expect(json.totals.clicks).toBe(115);
+  });
+
+  it.each([
+    [[13, 14, 16, 17, 18, 19], 7],
+    [[13, 14, 15, 16, 17, 18, 19], 6],
+    [[], 7],
+  ] as [number[], number][])("suprime deltas con cobertura parcial %j", (days, previous) => {
+    const json = fixture(days, previous).read();
+    if (!days.length) expect(json.comparison.property.current.clicks).toBeNull();
+    expect(json.comparison.status).toBe("unavailable");
+    expect(json.totals.clicksDelta).toBeNull();
+    expect(json.topPageWinners).toEqual([]);
+  });
+
+  it("rechaza capturas de momentos distintos", () => {
+    expect(fixture([13], 7, true).result.stderr).toContain("same capture");
+  });
+
+  it.each([12, 13, 31])("rechaza una fecha inválida o duplicada %i", day => {
+    expect(fixture([13, day]).result.status).not.toBe(0);
+  });
+});
