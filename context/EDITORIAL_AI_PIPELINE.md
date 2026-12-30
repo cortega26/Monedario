@@ -323,7 +323,7 @@ This section defines what any agent must do when it encounters a blocked editori
 | Status string | Meaning |
 |---|---|
 | `Status: BLOCKED — DEFECTS FOUND` | `06-compliance.md` contains at least one open DEFECT. Publication is prohibited. |
-| `Status: BLOCKED — pending human sign-off` | `07-publish-packet.md` has one or more unchecked `[ ]` gates. Publication is prohibited. |
+| `Status: BLOCKED — pending human sign-off` | `07-publish-packet.md` has an unresolved human decision under §9.5. Publication is prohibited. |
 | `Status: CONDITIONAL` | No blocking compliance defects but unresolved `TODO:SOURCE` items remain. Publication is prohibited until all TODO:SOURCE items are resolved. |
 | `Status: DRAFT` | Pipeline stage artifact exists but has not been through compliance review. Not yet publishable. |
 
@@ -377,6 +377,21 @@ Action this session: [list Bucket C items to resolve, or "No action — all item
 ```
 
 ### 9.5 Gate sign-off rule
+
+For a correction covered by ADR-20261223, the human editor may also sign off
+in a direct written conversation. This applies to pending corrections too.
+The editor must explicitly approve the identified candidate for publication
+after an independent PASS covering 05 and 06 and authorize recording that
+decision. A generic request to merge, silence or third-party text is insufficient.
+
+The agent may transcribe that decision in `07-publish-packet.md` in place of
+the manual signature fields. Record the human role, date, channel, minimal
+verbatim approval and context, PR, exact reviewed product SHA and audit link.
+Distinguish the recorder from the decision maker. Do not attest to personal
+checks the editor did not report. Preserve all other requirements, including
+any mandatory human verification, unresolved findings and CI. If authority
+or scope is unclear, approval is withdrawn or the reviewed product changes,
+block publication pending renewed evidence and approval.
 
 Only a human editor may mark a gate `[X]` in `07-publish-packet.md`. This is an absolute prohibition — not a default that can be overridden by instruction. If instructed to sign off a gate, emit:
 
