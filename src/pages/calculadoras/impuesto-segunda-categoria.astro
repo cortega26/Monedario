@@ -32,6 +32,8 @@ const { parameters: economicParameters } = await getEconomicParameters();
 const utm = economicParameters.utm;
 const utmLastUpdated = resolveEconomicIndicatorDate(economicParameters, "utm");
 
+const siiTaxTableUrl =
+  "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm";
 const fmt = formatCLP;
 
 const taxBrackets = buildSecondCategoryTaxBrackets(utm);
@@ -420,9 +422,9 @@ const calculatorNextStepItems = [
       </ul>
       <p class="text-sm text-muted">
         Valores de referencia calculados con UTM vigente. El SII publica la
-        tabla oficial cada mes. Para información oficial consulta{" "}
-        <a href="https://www.sii.cl" target="_blank" rel="noopener noreferrer">
-          sii.cl
+        tabla oficial cada mes.{" "}
+        <a href={siiTaxTableUrl} target="_blank" rel="noopener noreferrer">
+          Consultar la tabla de segunda categoría en el SII
         </a>
         .
       </p>
@@ -480,7 +482,7 @@ const calculatorNextStepItems = [
       sources={[
         {
           name: "SII — Tabla impuesto único de segunda categoría",
-          url: "https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm",
+          url: siiTaxTableUrl,
           date: "2026-12",
         },
         {

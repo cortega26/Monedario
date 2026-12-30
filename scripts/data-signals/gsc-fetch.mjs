@@ -40,6 +40,7 @@ import {
   normalizeCountryRow,
   normalizeDeviceRow,
   normalizePageRow,
+  normalizePageIdentity,
   normalizeQueryPageRow,
   normalizeQueryRow,
   normalizeSitemapEntry,
@@ -140,7 +141,7 @@ function parseArgs(argv) {
 // GSC API calls
 // ---------------------------------------------------------------------------
 
-async function fetchSearchAnalytics(siteUrl, from, to, dimensions, token) {
+async function fetchSearchAnalytics(siteUrl, from, to, dimensions, token, scope) {
   const dims = Array.isArray(dimensions) ? dimensions : [dimensions];
   const url = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
   const rows = [];
@@ -155,6 +156,13 @@ async function fetchSearchAnalytics(siteUrl, from, to, dimensions, token) {
       },
       body: JSON.stringify({
         dimensions: dims,
+        ...(scope && {
+          type: "WEB",
+          scope,
+          dimensionFilterGroups: [{
+            filters: [{ dimension: "country", operator: "equals", expression: "chl" }],
+          }],
+        }),
         dataState: "final",
         endDate: to,
         rowLimit: ROW_LIMIT,
@@ -175,6 +183,36 @@ async function fetchSearchAnalytics(siteUrl, from, to, dimensions, token) {
   }
 
   return rows;
+}
+
+function dailyMetrics(rows) {
+  return rows.map(({ keys, clicks, impressions }) => ({
+    date: keys[0], clicks, impressions,
+  }));
+}
+
+async function fetchGenerativeChile(site, from, to, token) {
+  const read = (dimension, scope) =>
+    fetchSearchAnalytics(site, from, to, [dimension], token, scope);
+  const [daily, webDaily, rows] = await Promise.all([
+    read("date", "GENERATIVE_AI"),
+    read("date", "OVERALL"),
+    read("page", "GENERATIVE_AI"),
+  ]);
+  // GSC no entrega posición ni consulta en este ámbito.
+  const pages = new Map();
+  for (const { keys, clicks, impressions } of rows) {
+    const page = normalizePageIdentity(keys[0]);
+    const item = pages.get(page) ?? { page, clicks: 0, impressions: 0 };
+    item.clicks += clicks;
+    item.impressions += impressions;
+    pages.set(page, item);
+  }
+  return {
+    daily: dailyMetrics(daily),
+    webDaily: dailyMetrics(webDaily),
+    pages: [...pages.values()],
+  };
 }
 
 async function fetchSitemaps(siteUrl, token) {
@@ -276,6 +314,7 @@ async function main() {
     deviceRows,
     sitemapEntries,
     dateRows,
+    generativeChile,
   ] = await Promise.all([
     fetchSearchAnalytics(site, from, to, ["query"], token),
     fetchSearchAnalytics(site, from, to, ["page"], token),
@@ -284,6 +323,10 @@ async function main() {
     fetchSearchAnalytics(site, from, to, ["device"], token),
     fetchSitemaps(site, token),
     fetchSearchAnalytics(site, from, to, ["date"], token),
+    fetchGenerativeChile(site, from, to, token).catch(() => {
+      console.error("[gsc-fetch] WARNING: generative Chile unavailable");
+      return undefined;
+    }),
   ]);
 
   const header = buildSchemaHeader("gsc", week, from, to);
@@ -295,9 +338,8 @@ async function main() {
   const pagesDoc = {
     ...header,
     // Sin dimensión de página, GSC agrega por propiedad.
-    propertyDaily: dateRows.map(({ keys, clicks, impressions }) => ({
-      date: keys[0], clicks, impressions,
-    })),
+    propertyDaily: dailyMetrics(dateRows),
+    generativeChile,
     // Consolidación de trailing-slash: GSC reporta la misma página con y sin
     // slash como filas separadas; el validador del scorecard rechaza esa
     // duplicación (hallazgo 2026-08-03, W30).

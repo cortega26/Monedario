@@ -133,3 +133,48 @@ Autorización de seguimiento técnico según AGENTS.md y docs/AI_ENGINEERING_CON
 | node scripts/check-docs-structure.mjs | Registro válido |
 
 Verificación local del 30 de diciembre. Pasaron Ruff, 109 pruebas Python con una omitida, tres pruebas de portabilidad y el control documental. Consulta real de ocho horas con 369 solicitudes verificadas sin 403, 429 ni 5xx. Sondas públicas sin incidencias. Pendiente comprobar caché entre dos ejecuciones remotas tras integrar. Riesgos y reversión en ADR-20261230-continuidad-rastreo.
+
+## 3F. Acceso de buscadores y asistentes, 30 de diciembre
+
+Decisión según Constitución §4.3 y ADR-20261228-recuperacion-rastreo. Recuperar solo la ruta antigua de archivo constatada con Bingbot. Conservar contenido, canónicas, RSS y política de entrenamiento. La categoría verificada de Cloudflare se combina con el nombre del agente. Las solicitudes sin categoría se cuentan aparte.
+
+| Verificación | Resultado esperado |
+| --- | --- |
+| pnpm exec vitest run tests/static-analysis/legacy-crawler-redirects.test.ts | Reglas exactas, sin cadenas |
+| pnpm run check:no-postid-urls y pnpm run check:routes | Sin cambios de inventario |
+| pnpm run build y pnpm run check:rss | Archivo generado y RSS estable |
+
+Entre el 23 y el 30 de diciembre, con corte 19:17:09 UTC, los agregados adaptativos de Cloudflare no mostraron 403, 429 ni 5xx en las categorías verificadas de los diez agentes consultados. OAI-SearchBot tuvo 486 respuestas 200 y 21 respuestas 301. Claude-SearchBot tuvo 74 y 2 respectivamente. PerplexityBot tuvo 261 solicitudes sin categoría verificada. GPTBot y Perplexity-User no devolvieron filas. El robots.txt público coincide con el código y excluye deliberadamente a GPTBot y ClaudeBot. La consulta separada por rutas solo mostró robots.txt para ClaudeBot. Las consultas adaptativas con distintas dimensiones y cortes no se reconcilian como un registro exacto. La API de configuración de bots devolvió 403. No inferir permisos internos ni citas.
+
+Los cinco destinos con más 308 de Claude-User alcanzaron 200 en un salto. Nueve páginas actuales no referenciaron directamente los nueve recursos estáticos que devolvieron 404 en la consulta por ruta. Se reprodujo el 404 de /tuplatainforma/archives/ y se comprobó 200 en /archives/. Evidencia agregada local en output/validation/geo-20261230/. Pendiente validar el salto en Preview y producción.
+
+## 3I. Acceso a tablas y comparación generativa semanal
+
+Por solicitud de mejoras verificables, facilitar la consulta de equivalencias y fuentes en UTM e impuesto de segunda categoría. Sin cambios de cálculo, contenido editorial, URL pública o seguimiento individual. Aplican Constitución §4.3, NORMA_YMYL §5.4 y ADR-20261230-medicion-generativa.
+
+Registrar en pages.json la serie diaria de Chile para WEB general y generativa y el desglose generativo por página. Preservar históricos. Mostrar las pérdidas por página solo con dos semanas completas y rutas presentes en ambas. Evitar convertir ausencias en ceros.
+
+| Comando | Evidencia esperada |
+| --- | --- |
+| pnpm exec vitest run tests/scripts/build-weekly-search-report.test.ts tests/scripts/gsc-fetch.test.ts | Semanas completas, parciales, históricas y datos inválidos |
+| pnpm run build y pnpm run check:ci | Navegación directa a tablas, sin enlaces rotos y controles locales aprobados |
+| node scripts/data-signals/gsc-fetch.mjs --week=2026-W52 | En directorio aislado, comparar con W51 y verificar totales diarios independientes |
+
+Medir a los 14 y 28 días del despliegue con semanas completas. Comparar clics, impresiones y CTR generativos en Chile y finalizaciones por inicio de calculadora sin asociarlas a un canal. Controlar fechas de rastreo, estacionalidad y cambios de mes. La línea base del 30 de noviembre al 27 de diciembre incluye la interrupción de diciembre. No atribuir causalidad a un rebote después de los 403.
+
+### Verificación local de 3I, 30 de diciembre
+
+Reproducción en output/validation/geo-20261230/3i/. Los 14 días generativos de Chile coinciden con la extracción independiente de 3H. El informe destaca hasta cinco páginas con impresiones sin clics, además de pérdidas entre filas comparables. Las cifras preceden a los cambios.
+
+| Métrica | W51 | W52 |
+| --- | ---: | ---: |
+| Impresiones generativas de la propiedad en Chile | 1164 | 4191 |
+| Clics generativos de la propiedad en Chile | 15 | 54 |
+| UTM, impresiones / clics generativos | 78 / 0 | 697 / 0 |
+| Segunda categoría, impresiones / clics generativos | 57 / 1 | 532 / 5 |
+| UTM, eventos de finalización / inicio, todos los canales | 17 / 17 | 54 / 55 |
+| Segunda categoría, eventos de finalización / inicio, todos los canales | 3 / 3 | 19 / 22 |
+
+En W49–W52 se registraron 309 finalizaciones sobre 316 inicios de UTM y 104 sobre 119 de segunda categoría. Son eventos agregados, sin atribución a Google IA. Comprobar tras el despliegue si aumenta el CTR con impresiones comparables y si se mantiene la relación entre finalizaciones e inicios. No atribuir causalidad con muestras pequeñas.
+
+Pasaron 86 pruebas específicas y check:ci local (2747 aprobadas, una omitida, dos advertencias anteriores), build con 9955 enlaces internos sin roturas y controles de rutas y RSS. Ambas fuentes SII devolvieron 200. Playwright pasó sobre dist a 375 y 1280 px con Chromium local 1260 y servidor estático aislado. Para revertir la interfaz retirar los accesos nuevos y devolver los enlaces anteriores. El informe es independiente. Falta verificación de producción y de la primera captura semanal integrada.

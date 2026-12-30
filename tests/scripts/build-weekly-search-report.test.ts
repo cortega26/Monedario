@@ -1174,3 +1174,70 @@ it("compares exact inspection URLs and separates recrawls from coverage changes"
   expect(report).toContain(`| \`/2/\` | ${pending} | ${pending} | 2026-04-06 → 2026-04-13 |`);
   expect(report).not.toContain(`| \`/5/\` | ${indexed} |`);
 });
+
+describe("Google generativo en Chile", () => {
+  function render(mode: "full" | "partial" | "duplicate" | "legacy" | "empty") {
+    const root = createTempRoot();
+    const input = path.join(root, "2026-W16");
+    const dir = makeGscJsonDir(root, "2026-W16");
+    expect(runScript(["--input", input, "--init"]).status).toBe(0);
+    for (const kind of ["pages", "queries"]) {
+      const file = path.join(dir, `2026-W16-${kind}.json`);
+      const doc = JSON.parse(readFileSync(file, "utf8"));
+      for (const previous of [false, true]) {
+        if (previous) {
+          doc.week = "2026-W15";
+          doc.window = { from: "2026-04-06", to: "2026-04-12" };
+        }
+        if (kind === "pages") {
+          const days = Array.from({ length: 7 }, (_, index) => ({
+            date: `2026-04-${String(index + (previous ? 6 : 13)).padStart(2, "0")}`,
+            clicks: mode === "empty" ? 0 : 2,
+            impressions: mode === "empty" ? 0 : 100,
+          }));
+          const row = { page: "/utm/", clicks: previous ? 7 : 4, impressions: 80 };
+          const pages = [row, { page: "/sin-clics/", clicks: 0, impressions: 555 }];
+          if (previous) pages.push({ ...row, page: "/absent/" });
+          if (mode === "duplicate") pages.push(row);
+          doc.generativeChile = {
+            daily: days,
+            webDaily: days.slice(0, mode === "partial" && previous ? 6 : 7)
+              .map(day => ({ ...day, clicks: day.clicks * 4 })),
+            pages: mode === "empty" ? [] : pages,
+          };
+          if (mode === "legacy" && previous) delete doc.generativeChile;
+        }
+        writeFileSync(path.join(dir, `${doc.week}-${kind}.json`), JSON.stringify(doc));
+      }
+    }
+    const result = runScript(["--input", input, "--gsc-json-dir", dir]);
+    if (mode === "duplicate") {
+      expect(result.status).not.toBe(0);
+      return result.stderr;
+    }
+    expect(result.status, result.stderr).toBe(0);
+    return readFileSync(path.join(input, "weekly-search-scorecard.md"), "utf8");
+  }
+
+  it("usa el denominador chileno y solo compara páginas observadas", () => {
+    const report = render("full");
+    expect(report).toContain("| 2026-W16 | 700 | 14 | 2.0% | 56 | 25.0% |");
+    expect(report).toContain("| `/utm/` | 7 | 4 | -3 | 0 |");
+    expect(report).not.toContain("/absent/");
+    expect(report).toContain("| `/sin-clics/` | 555 |");
+  });
+
+  it.each(["partial", "legacy"] as const)("sin pérdidas con base %s", mode => {
+    const report = render(mode);
+    expect(report).toContain("Sin semana anterior completa");
+    expect(report).not.toContain("Δ clics IA");
+  });
+
+  it("no divide por cero", () => {
+    expect(render("empty")).toContain("| 2026-W16 | 0 | 0 | n/d | 0 | n/d |");
+  });
+
+  it("rechaza páginas duplicadas", () => {
+    expect(render("duplicate")).toContain("duplicate generativeChile page");
+  });
+});

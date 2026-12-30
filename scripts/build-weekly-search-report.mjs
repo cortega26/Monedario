@@ -698,6 +698,71 @@ function propertyCoverage(doc, filePath) {
   };
 }
 
+function readGenerativeChile(doc, file) {
+  const ai = doc.generativeChile;
+  if (ai === undefined) return null;
+  if (![ai?.daily, ai?.webDaily, ai?.pages].every(Array.isArray)) {
+    invalidArtifact(file, "invalid generativeChile");
+  }
+  const coverage = propertyDaily => propertyCoverage({ window: doc.window, propertyDaily }, file);
+  const pages = new Map();
+  for (const row of ai.pages) {
+    if (typeof row?.page !== "string" || !row.page.startsWith("/") ||
+        pages.has(row.page) || ![row.clicks, row.impressions].every(n => Number.isSafeInteger(n) && n >= 0)) {
+      invalidArtifact(file, "invalid or duplicate generativeChile page");
+    }
+    pages.set(row.page, row);
+  }
+  const daily = coverage(ai.daily);
+  const web = coverage(ai.webDaily);
+  return { daily, web, pages, complete: daily.days === 7 && web.days === 7 };
+}
+
+function generativeSection(current, previous, week, previousWeek) {
+  const title = "## Google · Resultados generativos en Chile";
+  if (!current) return previous ? `${title}\n\nCaptura actual no disponible.` : "";
+  if (!current.complete) {
+    return `${title}\n\nDatos provisionales. IA ${current.daily.days}/7 días, web ${current.web.days}/7. Sin comparación.`;
+  }
+  const ratio = (value, total) => formatPercent(total ? 100 * value / total : null);
+  const metrics = (label, { daily, web }) => [
+    label, daily.impressions, daily.clicks, ratio(daily.clicks, daily.impressions),
+    web.clicks, ratio(daily.clicks, web.clicks),
+  ];
+  const rows = [metrics(week, current)];
+  if (previous?.complete) rows.push(metrics(previousWeek, previous));
+  const parts = [title, table(
+    ["Semana", "Impresiones IA", "Clics IA", "CTR IA", "Clics web", "Cuota de clics IA"], rows
+  )];
+  const noClicks = [...current.pages.values()]
+    .filter(row => row.impressions > 0 && row.clicks === 0)
+    .sort((a, b) => b.impressions - a.impressions)
+    .slice(0, 5);
+  if (noClicks.length) {
+    parts.push(table(
+      ["Páginas sin clics IA", "Impresiones IA"],
+      noClicks.map(row => [formatPathForMarkdown(row.page), row.impressions])
+    ));
+  }
+  if (!previous?.complete) {
+    parts.push("Sin semana anterior completa para comparar.");
+  } else {
+    const losses = [];
+    for (const row of current.pages.values()) {
+      const prior = previous.pages.get(row.page);
+      if (!prior || row.clicks >= prior.clicks) continue;
+      losses.push([formatPathForMarkdown(row.page), prior.clicks, row.clicks,
+        row.clicks - prior.clicks, row.impressions - prior.impressions]);
+    }
+    parts.push("Pérdidas por página (hasta 10). Solo rutas presentes en ambas semanas. Los totales se calculan por propiedad.");
+    parts.push(losses.length ? table(
+      ["Ruta", "Clics previos", "Clics actuales", "Δ clics IA", "Δ impresiones IA"],
+      losses.sort((a, b) => a[3] - b[3]).slice(0, 10)
+    ) : "Sin pérdidas observadas en filas comparables.");
+  }
+  return parts.join("\n\n");
+}
+
 function loadGscWeek(gscJsonDir, week, required) {
   const pagesPath = path.join(gscJsonDir, `${week}-pages.json`);
   const queriesPath = path.join(gscJsonDir, `${week}-queries.json`);
@@ -726,6 +791,7 @@ function loadGscWeek(gscJsonDir, week, required) {
     status: "available",
     pages,
     property: propertyCoverage(pages, pagesPath),
+    ai: readGenerativeChile(pages, pagesPath),
     queries,
   };
 }
@@ -794,6 +860,7 @@ function readGscJson(gscJsonDir, week) {
     (!property || (property.current?.days === 7 && property.previous?.days === 7));
 
   return {
+    generative: generativeSection(current.ai, previous.ai, week, previousWeek),
     pageRows: buildComparedRows(
       current.pages.data,
       comparisonAvailable ? previous.pages.data : null,
@@ -2149,7 +2216,7 @@ function renderActionList(items) {
   return items.map(item => `- ${item.label} (${item.path}): ${item.text}`).join("\n");
 }
 
-function buildMarkdown(summary, previousInspection) {
+function buildMarkdown(summary, previousInspection, generative) {
   return `# Weekly Search Performance Scorecard
 
 Generated: \`${summary.generatedAt}\`
@@ -2158,7 +2225,7 @@ Generated: \`${summary.generatedAt}\`
 
 ${buildHeadline(summary).join("\n")}
 
-## Indexation Health
+${generative ? generative + "\n\n" : ""}## Indexation Health
 
 ${summary.indexationStatus
   .map(section => {
@@ -2347,7 +2414,7 @@ function main() {
   const previousInspection = urlInspection
     ? readUrlInspection(options.gscJsonDir, previousIsoWeekLabel(week)).value
     : null;
-  const markdown = buildMarkdown(summary, previousInspection);
+  const markdown = buildMarkdown(summary, previousInspection, gscSource === "json" ? gscJson.generative : "");
 
   ensureDirectory(path.dirname(options.outputFile));
   ensureDirectory(path.dirname(options.jsonFile));
