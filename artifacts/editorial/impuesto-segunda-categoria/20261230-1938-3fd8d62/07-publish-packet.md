@@ -1,6 +1,6 @@
 # Corrección de la tabla mensual de IUSC · PR #1004
 
-Status: BLOCKED — pending human sign-off
+Status: APPROVED — written human sign-off
 
 Candidato `3fd8d62fc2dfe88b5d6fdc72367185b804a88ca8`. La corrección conserva
 los centavos de los límites y rebajas y enlaza al año del período de la UTM.
@@ -17,7 +17,12 @@ el cambio de producto y su registro juntos.
 
 ## Decisión del editor humano
 
-- [ ] Revisé el candidato, la evidencia y la lista de NORMA_YMYL §6.
-- [ ] Apruebo la corrección y autorizo su publicación.
+El 30 de diciembre de 2026, por conversación directa con Codex, el editor
+humano respondió «Aprobado» a la solicitud de firma y autorización para
+publicar la corrección del PR #1004 identificada arriba, tras el PASS
+independiente. Confirmó el registro con «La firma manual es modificar un
+archivo, autorizo el cambio» y solicitó expresamente el cambio de regla.
 
-Nombre y fecha pendientes.
+Codex transcribe la decisión conforme a EDITORIAL_AI_PIPELINE §9.5 (#1005).
+La aprobación se limita al producto auditado. No consta una declaración
+separada de revisión personal de cada punto de la lista de NORMA_YMYL §6.
