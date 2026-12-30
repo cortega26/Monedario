@@ -155,7 +155,35 @@ test.describe("UTM utility-led post-result journey", () => {
     await page.goto("/calculadoras/conversor-utm/");
 
     await expect(page.locator("#utm-post-result-actions")).toBeHidden();
+    await expect(page.locator("#utm-quick-amounts")).toBeHidden();
     await expect(page.locator("#share-calculator-result")).toBeHidden();
     await context.close();
   });
 });
+
+for (const width of [375, 1280]) {
+  test(`montos rápidos equivalentes a la entrada manual a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/calculadoras/conversor-utm/");
+    const group = page.getByRole("group", { name: "Montos frecuentes en UTM" });
+    const utm = page.locator("#utm-input");
+    const pesos = page.locator("#pesos-input");
+    for (const amount of ["0,5", "1,5", "6,2"]) {
+      const button = group.getByRole("button", { name: `${amount} UTM` });
+      if (width === 1280) await button.press("Enter");
+      else await button.click();
+      await expect(utm).toHaveValue(amount);
+      await expect(page.locator("#resultado")).toBeVisible();
+      const converted = await pesos.inputValue();
+      expect(converted).toMatch(/\d/);
+      await utm.clear();
+      await expect(pesos).toHaveValue("");
+      await utm.fill(amount);
+      await expect(pesos).toHaveValue(converted);
+    }
+    await pesos.fill("100000");
+    await expect(utm).not.toHaveValue("6,2");
+    await expect(utm).toHaveValue(/\d/);
+    await expect(page.locator("#conversor-error")).toBeHidden();
+  });
+}

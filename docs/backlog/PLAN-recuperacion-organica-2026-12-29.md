@@ -178,3 +178,21 @@ Reproducción en output/validation/geo-20261230/3i/. Los 14 días generativos de
 En W49–W52 se registraron 309 finalizaciones sobre 316 inicios de UTM y 104 sobre 119 de segunda categoría. Son eventos agregados, sin atribución a Google IA. Comprobar tras el despliegue si aumenta el CTR con impresiones comparables y si se mantiene la relación entre finalizaciones e inicios. No atribuir causalidad con muestras pequeñas.
 
 Pasaron 86 pruebas específicas y check:ci local (2747 aprobadas, una omitida, dos advertencias anteriores), build con 9955 enlaces internos sin roturas y controles de rutas y RSS. Ambas fuentes SII devolvieron 200. Playwright pasó sobre dist a 375 y 1280 px con Chromium local 1260 y servidor estático aislado. Para revertir la interfaz retirar los accesos nuevos y devolver los enlaces anteriores. El informe es independiente. Falta verificación de producción y de la primera captura semanal integrada.
+
+## 3J. Montos decimales del conversor UTM
+
+Alcance local según AGENTS.md y NORMA_YMYL §5.4. Presentar tres montos frecuentes en el conversor existente. Reutilizar la entrada manual y el cálculo actual sin cambios de fórmula, recomendaciones, enlaces, metadatos ni telemetría.
+
+El 29 de diciembre, las 11 capturas de escritorio de Google Chile sobre UTM mostraron el valor del mes en el resumen. Ninguna citó a Monedario. Contable apareció en 10, sii.cl en 9 y valor-utm.cl en 6. Este último ofrece montos seleccionables. La respuesta inmediata puede reducir la necesidad de visitar una página. Los datos no atribuyen causalidad ni vinculan consultas con clics generativos.
+
+En filas visibles de consulta y página de Search Console web W49–W52, todos los países, para la ruta del conversor, las búsquedas que empiezan con 0,5, 1,5 o 6,2 seguidas de UTM (punto o coma, espacios opcionales) sumaron 845, 1473 y 1201 impresiones respectivamente. Excluir fechas y separadores ambiguos. No se cuentan personas únicas. La selección facilita el ingreso de fracciones sin agregar precios estáticos.
+
+| Comando | Aceptación |
+| --- | --- |
+| pnpm run build | Compila el conversor y sus enlaces |
+| pnpm exec playwright test utm-utility-led.test.ts | Mismo resultado manual y rápido, edición posterior, teclado y móvil |
+| pnpm run check:ci | Controles locales aprobados |
+
+No mezclar con la ventana de evaluación de 3I. Si se publica después, comparar facilidad de uso y eventos de inicio y finalización por vista, sin atribuir a estos controles un cambio de CTR. Revertir retirando el grupo de botones y su controlador.
+
+Comprobación local del 30 de diciembre. La primera prueba reutilizó un servidor que devolvía 404. Con el build aislado y un puerto exclusivo pasaron nueve pruebas Playwright de navegación y conversión, con Chromium local 1260. El build verificó 9955 enlaces sin roturas. check:ci completó 2747 pruebas con una omitida y dos avisos previos. Datos y procedimiento local en output/validation/geo-20261230/3j/.
