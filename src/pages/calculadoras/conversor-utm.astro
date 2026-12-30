@@ -33,6 +33,7 @@ const impuestoSegundaCategoriaPath = getPath(
   "/calculadoras/impuesto-segunda-categoria/"
 );
 const utmLastUpdated = resolveEconomicIndicatorDate(economicParameters, "utm");
+const siiUtmUrl = `https://www.sii.cl/valores_y_fechas/utm/utm${utmLastUpdated.slice(0, 4)}.htm`;
 const utmFreshness = evaluateCriticalMonthlyFreshness(utmLastUpdated);
 if (utmFreshness.status === "stale") {
   throw new Error(
@@ -188,8 +189,18 @@ const conversorUtmFaqs = [
         <strong>
           La UTM de {utmPeriodLabel} es ${utmDisplay}
         </strong>
-        , valor oficial del SII. Fuente: {utmEffectiveProvider}.
+        , valor oficial del{" "}
+        <a href={siiUtmUrl} class="underline">
+          SII
+        </a>
+        . Fuente: {utmEffectiveProvider}.
       </p>
+      <a
+        href="#tabla-utm"
+        class="inline-flex min-h-6 items-center font-semibold text-accent underline underline-offset-4"
+      >
+        Ver tabla de UTM a pesos ↓
+      </a>
     </CalculatorHero>
 
     <section class="calc-split-grid">
@@ -309,7 +320,7 @@ const conversorUtmFaqs = [
         </div>
 
         <!-- TABLA DE REFERENCIA RÁPIDA -->
-        <div>
+        <div id="tabla-utm" class="scroll-mt-24">
           <p class="mb-3 text-sm text-secondary">
             Al {utmDateDisplay}, 1 UTM = ${utmDisplay}; 10 UTM = {utmToClp(10)};
             100 UTM = {utmToClp(100)}.
@@ -381,11 +392,7 @@ const conversorUtmFaqs = [
       <p class="text-sm text-muted">
         ⚠️ El valor de la UTM cambia cada mes. Este conversor usa la última
         actualización disponible. Para el dato oficial vigente consulta el{" "}
-        <a
-          href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href={siiUtmUrl} target="_blank" rel="noopener noreferrer">
           SII
         </a>
         .
@@ -437,7 +444,7 @@ const conversorUtmFaqs = [
       sources={[
         {
           name: "SII — Valores UTM vigentes",
-          url: "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+          url: siiUtmUrl,
           date: utmLastUpdated,
         },
         {
