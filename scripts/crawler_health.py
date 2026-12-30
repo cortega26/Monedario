@@ -5,7 +5,6 @@ import os
 import re
 import subprocess
 import sys
-import time
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,13 +16,17 @@ from xml.etree import ElementTree
 WINDOWS = {"googlebot": 12, "bingbot": 6}
 
 QUERY = """
-query Crawl($zone: string!, $start: DateTime!, $end: DateTime!, $googlebot: DateTime!, $bingbot: DateTime!) {
+query Crawl($zone: string!, $start: DateTime!, $recent: DateTime!, $end: DateTime!, $googlebot: DateTime!, $bingbot: DateTime!) {
   viewer {
     zones(filter: {zoneTag: $zone}) {
       httpRequestsAdaptiveGroups(limit: 100, filter: {
         datetime_geq: $start, datetime_lt: $end,
         verifiedBotCategory: "Search Engine Crawler"
       }) { count dimensions { edgeResponseStatus } }
+      recent: httpRequestsAdaptiveGroups(limit: 1, filter: {
+        datetime_geq: $recent, datetime_lt: $end,
+        verifiedBotCategory: "Search Engine Crawler"
+      }) { count }
       googlebot: httpRequestsAdaptiveGroups(limit: 1, filter: {
         datetime_geq: $googlebot, datetime_lt: $end,
         verifiedBotCategory: "Search Engine Crawler", userAgent_like: "%Googlebot%"
@@ -38,11 +41,11 @@ query Crawl($zone: string!, $start: DateTime!, $end: DateTime!, $googlebot: Date
 """
 
 
-def fetch_groups():
-    end = datetime.now(UTC).replace(microsecond=0)
+def fetch_groups(start, end):
     variables = {
         "zone": os.environ["CLOUDFLARE_ZONE_ID"],
-        "start": (end - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "recent": (end - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     for bot, hours in WINDOWS.items():
@@ -62,12 +65,10 @@ def fetch_groups():
     return body["data"]["viewer"]["zones"][0]
 
 
-def record_sample(path, now):
-    previous = int(path.read_text()) if path.exists() else now
+def record_sample(path, end):
     temp = path.with_suffix(".tmp")
-    temp.write_text(str(now))
+    temp.write_text(str(int(end.timestamp())))
     temp.replace(path)
-    return now - previous > 7200
 
 
 def request_count(row):
@@ -77,17 +78,24 @@ def request_count(row):
     return count
 
 
-def check():
+def check(start=None, end=None):
+    end = end or datetime.now(UTC).replace(microsecond=0)
+    start = start or end - timedelta(hours=2)
     try:
         total = 0
         incidents = []
-        sample = fetch_groups()
+        sample = fetch_groups(start, end)
         alerts = []
         for bot, hours in WINDOWS.items():
             if not isinstance(sample[bot], list):
                 raise ValueError("invalid bot sample")
             if not sum(request_count(row) for row in sample[bot]):
                 alerts.append(f"Sin actividad verificada de {bot} en {hours} h.")
+        if not isinstance(sample["recent"], list) or not isinstance(
+            sample["httpRequestsAdaptiveGroups"], list
+        ):
+            raise ValueError("invalid traffic sample")
+        recent = sum(request_count(row) for row in sample["recent"])
         for row in sample["httpRequestsAdaptiveGroups"]:
             count = request_count(row)
             status = row["dimensions"]["edgeResponseStatus"]
@@ -98,12 +106,12 @@ def check():
                 incidents.append((status, count))
     except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as error:
         return 2, f"No se pudo consultar Cloudflare ({type(error).__name__})."
-    if not total:
+    if not recent:
         alerts.append("Sin solicitudes de rastreadores verificados en la muestra de 2 h.")
     alerts.extend(f"{count}/{total} HTTP {status}" for status, count in incidents)
     if alerts:
         return 1, " ".join(alerts)
-    return 0, f"Buscadores verificados (2 h): {total} solicitudes sin 403, 429 ni 5xx."
+    return 0, f"Buscadores verificados: {total} solicitudes sin 403, 429 ni 5xx."
 
 
 SITE = "https://monedario.cl"
@@ -180,18 +188,42 @@ def public_issues():
     return issues
 
 
-def monitor():
-    now = int(time.time())
-    code, message = check()
-    messages = [message]
-    if code != 2 and "STATE_DIRECTORY" in os.environ:
+def check_interval(end, path):
+    start = end - timedelta(hours=2)
+    truncated = False
+    note = ""
+    if path and path.exists():
+        previous = int(path.read_text())
+        if previous <= 0 or previous >= int(end.timestamp()):
+            raise ValueError("invalid checkpoint")
+        start = datetime.fromtimestamp(previous, UTC)
+        if end - start > timedelta(hours=24):
+            truncated = True
+            start = end - timedelta(hours=24)
+            note = " Intervalo incompleto: solo se consultan las últimas 24 h."
+    elif path:
+        note = " Sin registro previo: cobertura inicial de 2 h."
+    code, message = check(start, end)
+    if code != 2 and path:
         try:
-            if record_sample(Path(os.environ["STATE_DIRECTORY"]) / "last", now):
-                code = 1
-                messages.append("Intervalo superior a 2 h sin cobertura completa.")
-        except (OSError, ValueError) as error:
-            code = 2
-            messages.append(f"Error de registro de cobertura ({type(error).__name__}).")
+            record_sample(path, end)
+        except OSError:
+            return 2, message + " No se pudo guardar la cobertura."
+    if code == 0 and truncated:
+        code = 1
+    return code, f"HTTP [{start.isoformat()}, {end.isoformat()}){note} {message}"
+
+
+def monitor():
+    directory = os.getenv("STATE_DIRECTORY")
+    try:
+        code, message = check_interval(
+            datetime.now(UTC).replace(microsecond=0),
+            Path(directory) / "last" if directory else None,
+        )
+    except (OSError, ValueError, OverflowError) as error:
+        code, message = 2, f"Error de registro de cobertura ({type(error).__name__})."
+    messages = [message]
     issues = public_issues()
     if issues:
         code = max(code, 1)

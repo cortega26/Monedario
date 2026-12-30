@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
 import crawler_health
@@ -6,6 +7,7 @@ import crawler_health
 def sample_with(groups):
     return {
         "httpRequestsAdaptiveGroups": groups,
+        "recent": [{"count": 4}] if groups else [],
         "googlebot": [{"count": 4}],
         "bingbot": [{"count": 9}],
     }
@@ -62,10 +64,35 @@ def test_malformed_sample_is_not_healthy():
 
 def test_gap_after_resume(tmp_path):
     state = tmp_path / "last"
-    assert not crawler_health.record_sample(state, 100)
-    assert not crawler_health.record_sample(state, 3700)
-    assert crawler_health.record_sample(state, 12000)
-    assert not crawler_health.record_sample(state, 15600)
+    end = datetime(2026, 12, 30, 10, tzinfo=UTC)
+    previous = end - timedelta(hours=8)
+    crawler_health.record_sample(state, previous)
+    incident = sample_with([{"count": 1, "dimensions": {"edgeResponseStatus": 403}}])
+    healthy = sample_with([])
+    healthy["recent"] = [{"count": 2}]
+    with patch.object(
+        crawler_health, "fetch_groups", side_effect=[TimeoutError(), incident, healthy]
+    ) as fetch:
+        assert crawler_health.check_interval(end, state)[0] == 2
+        assert int(state.read_text()) == previous.timestamp()
+        assert crawler_health.check_interval(end, state)[0] == 1
+        fetch.assert_called_with(previous, end)
+        later = end + timedelta(minutes=15)
+        assert crawler_health.check_interval(later, state)[0] == 0
+        fetch.assert_called_with(end, later)
+
+
+def test_bootstrap_and_truncated_gap(tmp_path):
+    state = tmp_path / "last"
+    end = datetime(2026, 12, 30, 10, tzinfo=UTC)
+    healthy = sample_with([{"count": 2, "dimensions": {"edgeResponseStatus": 200}}])
+    with patch.object(crawler_health, "fetch_groups", return_value=healthy) as fetch:
+        assert crawler_health.check_interval(end, state)[0] == 0
+        fetch.assert_called_with(end - timedelta(hours=2), end)
+        later = end + timedelta(hours=30)
+        code, message = crawler_health.check_interval(later, state)
+        assert code == 1 and "incompleto" in message
+        fetch.assert_called_with(later - timedelta(hours=24), later)
 
 
 def test_public_signals():
@@ -124,6 +151,7 @@ def test_public_error_preserves_http_alert(monkeypatch):
 def test_independent_silence():
     for silent, active in [("googlebot", "bingbot"), ("bingbot", "googlebot")]:
         sample = {
+            "recent": [{"count": 1}],
             "httpRequestsAdaptiveGroups": [
                 {"count": 25, "dimensions": {"edgeResponseStatus": 200}}
             ],
@@ -170,3 +198,11 @@ def test_invalid_bot_data():
         sample["googlebot"] = value
         with patch.object(crawler_health, "fetch_groups", return_value=sample):
             assert crawler_health.check()[0] == 2
+
+
+def test_old_traffic_does_not_mask_recent_silence():
+    sample = sample_with([{"count": 10, "dimensions": {"edgeResponseStatus": 200}}])
+    sample["recent"] = []
+    with patch.object(crawler_health, "fetch_groups", return_value=sample):
+        code, message = crawler_health.check()
+    assert code == 1 and "Sin solicitudes" in message

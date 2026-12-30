@@ -416,6 +416,7 @@ describe("build-weekly-search-report script", () => {
 
     const json = JSON.parse(readFileSync(jsonOut, "utf8"));
     expect(json.indexationStatus[0].alerts.join(" ")).toContain("403");
+    expect(readFileSync(markdownOut, "utf8")).toContain("Sin inspección de la semana anterior");
     expect(readFileSync(markdownOut, "utf8")).toContain("rezago");
     expect(json.source).toBe("json");
     expect(json.totals.clicks).toBeGreaterThan(0);
@@ -1136,4 +1137,40 @@ describe("cobertura diaria de la propiedad GSC", () => {
   it.each([12, 13, 31])("rechaza una fecha inválida o duplicada %i", day => {
     expect(fixture([13, day]).result.status).not.toBe(0);
   });
+});
+
+it("compares exact inspection URLs and separates recrawls from coverage changes", () => {
+  const root = createTempRoot();
+  const input = path.join(root, "2026-W16");
+  expect(runScript(["--input", input, "--init"]).status).toBe(0);
+  const dir = makeGscJsonDir(root, "2026-W16");
+  const indexed = "Submitted and indexed";
+  const blocked = "Blocked due to access forbidden (403)";
+  const pending = "Crawled - currently not indexed";
+  for (const previous of [true, false]) {
+    const week = previous ? "2026-W15" : "2026-W16";
+    const from = previous ? "2026-04-06" : "2026-04-13";
+    const states = previous
+      ? [blocked, indexed, pending, indexed, null, indexed]
+      : [indexed, blocked, pending, null, indexed, indexed];
+    const data = states.map((coverageState, i) => ({
+      url: `https://monedario.cl/${i}/`,
+      coverageState,
+      lastCrawl: from,
+    }));
+    writeFileSync(path.join(dir, `${week}-url-inspection.json`), JSON.stringify({
+      schemaVersion: 1, source: "gsc-url-inspection", week,
+      window: { from, to: previous ? "2026-04-12" : "2026-04-19" },
+      summary: { total: 6, indexed: 3, notIndexed: 1, other: 2, indexedPct: 50 },
+      errors: 1, data: previous ? data.reverse() : data,
+    }));
+  }
+  const result = runScript(["--input", input, "--gsc-json-dir", dir]);
+  expect(result.status, result.stderr).toBe(0);
+  const report = readFileSync(path.join(input, "weekly-search-scorecard.md"), "utf8");
+  expect(report).toContain("4 de 6 URL comparables");
+  expect(report).toContain(`| \`/0/\` | ${blocked} | ${indexed} |`);
+  expect(report).toContain(`| \`/1/\` | ${indexed} | ${blocked} |`);
+  expect(report).toContain(`| \`/2/\` | ${pending} | ${pending} | 2026-04-06 → 2026-04-13 |`);
+  expect(report).not.toContain(`| \`/5/\` | ${indexed} |`);
 });

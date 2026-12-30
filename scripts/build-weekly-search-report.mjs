@@ -1443,7 +1443,34 @@ function buildPerformanceSection(cloudflarePerf, weekLabel) {
 const INDEXED_COVERAGE_STATE = "Submitted and indexed";
 const NOT_INDEXED_LIMIT = 20;
 
-function buildIndexationCoverageSection(inspection, weekLabel) {
+function inspectionChanges(inspection, previous) {
+  if (!previous) return "Sin inspección de la semana anterior para comparar.";
+  const byUrl = new Map(previous.data.map(row => [row.url, row]));
+  const rows = [];
+  let comparable = 0;
+  for (const current of inspection.data) {
+    const prior = byUrl.get(current.url);
+    if (!prior?.coverageState || !current.coverageState) continue;
+    comparable++;
+    const changed = prior.coverageState !== current.coverageState;
+    const advanced = current.lastCrawl && current.lastCrawl > (prior.lastCrawl ?? "");
+    if (!changed && (!advanced || current.coverageState === INDEXED_COVERAGE_STATE)) continue;
+    rows.push([
+      `\`${new URL(current.url).pathname}\``,
+      prior.coverageState,
+      current.coverageState,
+      `${prior.lastCrawl ?? "n/d"} → ${current.lastCrawl ?? "n/d"}`,
+    ]);
+  }
+  const title = `### Cambios de cobertura y rastreos de pendientes frente a ${previous.week}`;
+  const count = `${comparable} de ${inspection.data.length} URL comparables entre capturas.`;
+  return [
+    title, count,
+    rows.length ? table(["URL", "Estado anterior", "Estado actual", "Último rastreo"], rows) : "Sin cambios que mostrar en las URL comparables.",
+  ].join("\n\n");
+}
+
+function buildIndexationCoverageSection(inspection, weekLabel, previous) {
   if (!inspection) return "";
   const s = inspection.summary;
   const parts = [`\n## Indexación real (URL Inspection — ${weekLabel})\n`];
@@ -1478,6 +1505,7 @@ function buildIndexationCoverageSection(inspection, weekLabel) {
     parts.push("");
   }
 
+  parts.push(inspectionChanges(inspection, previous), "");
   if (inspection.errors) {
     parts.push(`_Nota: ${inspection.errors} URL(s) fallaron la inspección (throttle/quota) y no se contabilizan como indexadas._`);
   }
@@ -2121,7 +2149,7 @@ function renderActionList(items) {
   return items.map(item => `- ${item.label} (${item.path}): ${item.text}`).join("\n");
 }
 
-function buildMarkdown(summary) {
+function buildMarkdown(summary, previousInspection) {
   return `# Weekly Search Performance Scorecard
 
 Generated: \`${summary.generatedAt}\`
@@ -2146,7 +2174,7 @@ ${summary.indexationStatus
 ${alerts}`;
   })
   .join("\n\n")}
-${buildIndexationCoverageSection(summary.indexationCoverage, summary.weekLabel)}
+${buildIndexationCoverageSection(summary.indexationCoverage, summary.weekLabel, previousInspection)}
 
 ## Top Winners
 
@@ -2316,7 +2344,10 @@ function main() {
     inputStatus,
     utilityOps,
   });
-  const markdown = buildMarkdown(summary);
+  const previousInspection = urlInspection
+    ? readUrlInspection(options.gscJsonDir, previousIsoWeekLabel(week)).value
+    : null;
+  const markdown = buildMarkdown(summary, previousInspection);
 
   ensureDirectory(path.dirname(options.outputFile));
   ensureDirectory(path.dirname(options.jsonFile));
