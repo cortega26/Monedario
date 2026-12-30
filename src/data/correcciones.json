@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "precision-tabla-impuesto-segunda-categoria",
+      "date": "2026-12-30",
+      "title": "Precisión de la tabla mensual del impuesto único de segunda categoría",
+      "pages": [
+        {
+          "href": "/calculadoras/impuesto-segunda-categoria/",
+          "label": "Calculadora de impuesto único de segunda categoría"
+        }
+      ],
+      "wrong": [
+        "La tabla redondeaba las rebajas y el límite exento a pesos enteros. El año de los títulos y enlaces al SII estaba fijo en 2026."
+      ],
+      "fixed": [
+        "El límite exento y las rebajas se muestran con dos decimales. El período y los enlaces anuales siguen la fecha de la UTM utilizada."
+      ],
+      "affected": "Presentación de la tabla y sus referencias. No cambia el cálculo del impuesto.",
+      "sources": "SII, tablas mensuales de diciembre de 2026 (https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm) y enero de 2027 (https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2027.htm).",
+      "prevention": "Pruebas de cambio de año y de precisión del límite exento y la primera rebaja."
+    },
+    {
       "id": "auditoria-independiente-credito-y-leyes-financieras",
       "date": "2026-12-25",
       "title": "Desglose de intereses en crédito de consumo, prepago en UF y citas legales de crédito",

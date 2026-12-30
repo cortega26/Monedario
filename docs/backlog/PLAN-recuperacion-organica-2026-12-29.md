@@ -196,3 +196,19 @@ En filas visibles de consulta y página de Search Console web W49–W52, todos l
 No mezclar con la ventana de evaluación de 3I. Si se publica después, comparar facilidad de uso y eventos de inicio y finalización por vista, sin atribuir a estos controles un cambio de CTR. Revertir retirando el grupo de botones y su controlador.
 
 Comprobación local del 30 de diciembre. La primera prueba reutilizó un servidor que devolvía 404. Con el build aislado y un puerto exclusivo pasaron nueve pruebas Playwright de navegación y conversión, con Chromium local 1260. El build verificó 9955 enlaces sin roturas. check:ci completó 2747 pruebas con una omitida y dos avisos previos. Datos y procedimiento local en output/validation/geo-20261230/3j/.
+
+## 3K. Impuesto único de segunda categoría, 30 de diciembre
+
+Por solicitud de mejoras verificables, corregir la presentación del período y precisión de la tabla mensual conforme a NORMA_YMYL §5.4. Mantener motor, snapshot y fechas de verificación independientes del período. La interfaz, el título, las preguntas y los enlaces del SII siguen la fecha efectiva de la UTM. La tabla conserva centavos sin modificar el redondeo del resultado final. Sin despliegue ni aprobación editorial. Reversión conjunta de presentación y registro.
+
+En las filas visibles consulta-página web de la calculadora, W45–W48 frente a W49–W52, los clics pasaron de 75 a 40 y las impresiones de 5584 a 5098. «calculo impuesto unico» pasó de 25 a 10 clics. W51 coincide con el incidente 403 y W52 recuperó impresiones. Sin atribución causal ni desglose de consultas generativas.
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| pnpm exec vitest run tests/utils/secondCategoryPresentation.test.ts | Diciembre y enero según las tablas del SII, incluso con medio peso |
+| pnpm run check:correcciones y pnpm run check:ci | Registro y controles válidos |
+| pnpm run build y pnpm exec playwright test calculator-iusc | Página actual de diciembre, tabla, fuentes y cálculo funcionales |
+
+Fuentes consultadas el 30 de diciembre, tablas mensuales del SII de diciembre de 2026 y enero de 2027 y UTM de enero de 2027. La simulación de enero es una prueba de presentación. No valida otros parámetros previsionales de enero ni sustituye revisión independiente.
+
+Resultados locales. Las tres pruebas cubren el límite y la primera rebaja de ambos meses y las siete rebajas de enero. El build aislado de 3K conserva diciembre de 2026 y pasó los controles de rutas, RSS y 9955 enlaces. Cinco pruebas de navegador aprobadas sobre dist con Chromium 1260, incluidas navegación y selección de tramo. check:ci con 3J y 3K pasó con 2750 pruebas y una omitida, con dos advertencias previas. El análisis de demanda se conserva en output/validation/geo-20261230/3k/demanda.md. Antes de publicar, revisar de manera independiente la presentación del umbral y el cambio anual. Tras la actualización real de la UTM, verificar período, fuentes y parámetros previsionales por separado.
