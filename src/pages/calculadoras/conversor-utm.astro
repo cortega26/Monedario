@@ -218,8 +218,26 @@ const conversorUtmFaqs = [
           placeholder="Ej: 2,5"
           hint="Puedes escribir 1500,5 o 1.500,5. Para decimales, usa coma."
           inputClass="text-lg font-semibold"
-          wrapperClass="mb-5"
+          wrapperClass="mb-2"
         />
+
+        <div id="utm-quick-amounts" hidden>
+          <div
+            class="mb-5 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Montos frecuentes en UTM"
+          >
+            {["0,5", "1,5", "6,2"].map(amount => (
+              <button
+                type="button"
+                value={amount}
+                class="min-h-11 rounded-lg border border-accent/40 px-3 text-sm font-semibold text-accent tabular-nums hover:bg-accent/10"
+              >
+                {amount} UTM
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div class="mb-5 flex items-center gap-3">
           <div class="h-px flex-1 bg-border"></div>
@@ -580,6 +598,15 @@ const conversorUtmFaqs = [
       resultado.classList.add("hidden");
     }
   });
+
+  const quickAmounts = document.getElementById("utm-quick-amounts")!;
+  for (const button of quickAmounts.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      utmInput.value = button.value;
+      utmInput.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  quickAmounts.hidden = false;
 
   pesosInput.addEventListener("input", () => {
     const pesos = readAmount(pesosInput);
