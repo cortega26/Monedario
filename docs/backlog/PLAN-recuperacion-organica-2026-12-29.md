@@ -278,3 +278,5 @@ Aplicar el intervalo declarado de la cotización adicional solo en Isapre, omiti
 | pnpm exec playwright test calculator-states.test.ts -g "APV" | Rechazo, foco, límites, recuperación y equivalencia en Fonasa |
 | pnpm run check:correcciones | Registro válido |
 | pnpm run check:ci y pnpm run build | Sin regresiones |
+
+Resultado local. Las tres pruebas nuevas fallaron en el build anterior y pasaron en el candidato junto a dos pruebas de APV existentes, en escritorio y móvil de 375 px. Se usó Chromium 1260 y servidor aislado. Pasaron 15 pruebas de privacidad y una comprobación de error y recuperación con el transporte interceptado. El registro contiene 105 entradas válidas. check:ci pasó con 2760 pruebas y una omitida. Build con 28 controles y 9955 enlaces internos sin roturas. [Revisión independiente y paquete](../../artifacts/editorial/apv/20261231-1510-1e1e1f2e/07-publish-packet.md). Aprobación escrita registrada para la [PR #1011](https://github.com/cortega26/Monedario/pull/1011). Consultar esa PR para el estado de integración.
