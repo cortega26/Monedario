@@ -256,3 +256,15 @@ Reutilizar el histórico y convertUf sin alterar el motor, los datos, el título
 Verificación. `pnpm run build`, `pnpm run check:ci` y `pnpm exec playwright test calculator-states.test.ts -g "Chilean converter inputs"` deben comprobar conversión bidireccional, tabla y leyenda, vuelta al valor vigente, errores y concurrencia. Revisar móvil y teclado. Para revertir, retirar solo la conexión entre consulta y conversor y restaurar el bloque de consulta anterior. Pendiente de publicación.
 
 Resultado local del 31 de diciembre. Build aislado con 28 controles sobre 334 páginas y 9955 enlaces internos sin roturas. Pasó check:ci con dos advertencias de small-details ajenas a UF. Chromium 1260 pasó las nueve pruebas de conversores y las quince de privacidad sobre el sitio estático. Con 375 px de ancho, al ingresar 91736251 pesos, aplicar el 01/01/2020 y volver a hoy, se observó una sola solicitud tras la carga, con la fecha como único parámetro. La prueba de fecha anterior utiliza un histórico simulado con un día ausente. Tras publicar, registrar la fecha y comparar clics, impresiones y CTR de la URL en Search Console durante cuatro semanas frente a las cuatro anteriores, separando consultas históricas de «uf hoy».
+
+## 6A. Respaldo de la frecuencia del monitor, 31 de diciembre de 2026
+
+Objetivo. Detectar desde el escritorio un retraso superior a 75 minutos en la creación de cachés del monitor de main. Comprobar cada 15 minutos, evitar duplicados y avisar si la recuperación falla. Conservar el observador local horario independiente y el cron remoto. Sin cambios de permisos, workflow o sitio público. Decisión y reversión en ADR-20261231-respaldo-rastreo.
+
+| Verificación | Resultado esperado |
+| --- | --- |
+| uv run pytest tests/test_crawler_health.py tests/test_crawler_watchdog.py | Sin disparos prematuros, repetidos ni con estado ilegible |
+| uv run ruff check scripts/crawler_watchdog.py tests/test_crawler_watchdog.py | Sin infracciones |
+| systemctl --user start monedario-crawler-watchdog.service | Comprobar el último cursor sin duplicar el muestreo |
+
+Verificación local. El servicio horario instalado aún consultaba una ventana fija de dos horas. Se respaldó y actualizó su copia a la versión de main con cursor. Consultó de 15:00:02 a 15:35:26 UTC con diez solicitudes verificadas sin 403, 429 ni 5xx. El respaldo quedó habilitado y se activó automáticamente a las 15:50 UTC. Reconoció la caché de la ejecución 52990909095 creada a las 15:30:02 UTC sin duplicar el trabajo. La recuperación por retraso se probó con dobles de GitHub. Falta observar un retraso real que la active. Pasaron 29 pruebas específicas, 122 de Python con una omitida, Ruff, verificación de systemd y estructura de documentación. Este respaldo depende del equipo local y de la sesión de gh. No se ha determinado la causa del retraso del programador remoto.

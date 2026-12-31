@@ -1,0 +1,11 @@
+[Unit]
+Description=Monedario - respaldo del horario de rastreo en GitHub
+
+[Service]
+Type=oneshot
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+Environment=GH_PROMPT_DISABLED=1
+ExecStart=/usr/bin/python3 -I %h/.local/share/monedario/crawler_watchdog.py
+TimeoutStartSec=60
+NoNewPrivileges=yes
+UMask=0077
