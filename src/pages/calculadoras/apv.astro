@@ -539,11 +539,7 @@ const calculatorNextStepItems = [
 </Layout>
 
 <script>
-  import {
-    fieldValue,
-    invalidFieldMessage,
-    parseFieldValue,
-  } from "@/utils/calculatorFieldValue";
+  import { parseFieldValue } from "@/utils/calculatorFieldValue";
   import "@/scripts/calculator-prefill";
   import { calculateApvComparison } from "@/application/use-cases/CalculateApvComparison";
   import { parseContractType } from "@/utils/contractType";
@@ -641,27 +637,33 @@ const calculatorNextStepItems = [
     ].some(Number.isNaN);
     const imponible = imponibleRaw > 0 ? imponibleRaw : undefined;
 
-    const tasaInvalida = invalidFieldMessage();
-    const imponibleMayorQueBruto = imponible !== undefined && imponible > bruto;
-
-    if (
-      tasaInvalida ||
-      montosInvalidos ||
-      imponibleMayorQueBruto ||
-      bruto <= 0 ||
-      ahorro + aporteDirectoAnual <= 0
-    ) {
-      showFormError(
-        tasaInvalida
-          ? tasaInvalida
-          : montosInvalidos
-            ? "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
-            : imponibleMayorQueBruto
-              ? "El sueldo imponible no puede ser mayor que el sueldo bruto."
-              : "Ingresa tu sueldo y al menos un aporte APV: mensual por planilla o directo anual."
-      );
+    const rejectInput = (message: string, id?: string) => {
+      showFormError(message);
       emitApvError("validation");
-      return;
+      if (id) document.getElementById(id)?.focus();
+    };
+    if (montosInvalidos) {
+      return rejectInput(
+        "Revisa los montos: escribe solo pesos, por ejemplo 1.500.000."
+      );
+    }
+    if (bruto <= 0) {
+      return rejectInput(
+        "Ingresa un sueldo bruto mensual mayor que cero.",
+        "sueldo"
+      );
+    }
+    if (imponible !== undefined && imponible > bruto) {
+      return rejectInput(
+        "El sueldo imponible no puede ser mayor que el sueldo bruto.",
+        "sueldo-imponible"
+      );
+    }
+    if (ahorro + aporteDirectoAnual <= 0) {
+      return rejectInput(
+        "Ingresa al menos un aporte APV: mensual por planilla o directo anual.",
+        "ahorro"
+      );
     }
 
     const afpSelect = document.getElementById("afp-tasa") as HTMLSelectElement;
@@ -683,8 +685,24 @@ const calculatorNextStepItems = [
         ) as HTMLInputElement
       )?.value
     );
-    const isapreAdicionalPercent =
-      parseFloat(fieldValue("isapre-adicional")) || 0;
+    let isapreAdicionalPercent = 0;
+    if (healthSystem === "isapre") {
+      const field =
+        document.querySelector<HTMLInputElement>("#isapre-adicional")!;
+      const rate =
+        field.value.trim() === "" ? 0 : parseFieldValue(field.value, "decimal");
+      if (
+        rate === undefined ||
+        rate < Number(field.min) ||
+        rate > Number(field.max)
+      ) {
+        return rejectInput(
+          `Ingresa una cotización adicional de Isapre entre ${field.min} y ${field.max} %, por ejemplo 2,5.`,
+          field.id
+        );
+      }
+      isapreAdicionalPercent = rate;
+    }
 
     let resultado;
     try {

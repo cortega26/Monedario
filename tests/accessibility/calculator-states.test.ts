@@ -544,3 +544,78 @@ test.describe("Calculator result states (Plan 114)", () => {
     });
   });
 });
+
+test.describe("APV · validación del formulario", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/calculadoras/apv/");
+    await page.waitForLoadState("networkidle");
+    await page.locator("#ahorro").fill("100000");
+  });
+
+  test("pide el bruto antes de comparar el imponible", async ({ page }) => {
+    await page.locator("#sueldo-imponible").fill("1000000");
+    const gross = page.locator("#sueldo");
+    const error = page.locator("#form-error");
+    const submit = page.locator("#calcBtn");
+    await submit.click();
+    await expect(error).toHaveText(
+      "Ingresa un sueldo bruto mensual mayor que cero."
+    );
+    await expect(gross).toBeFocused();
+    await gross.fill("900000");
+    await submit.click();
+    await expect(error).toContainText("no puede ser mayor");
+    await gross.fill("1500000");
+    await submit.click();
+    await expect(error).toBeHidden();
+  });
+
+  test("acepta los extremos y decimales, rechaza porcentajes fuera de rango", async ({
+    page,
+  }) => {
+    await page.locator("#sueldo").fill("1500000");
+    await page.getByRole("radio", { name: "Isapre (7%+)" }).check();
+    const rate = page.locator("#isapre-adicional");
+    const result = page.locator("#resultado-contenido");
+    for (const value of [
+      "0",
+      "20",
+      "2,5",
+      "20,1",
+      "-1",
+      "25",
+      "abc",
+      "",
+      "2.5",
+    ]) {
+      await rate.fill(value);
+      await page.locator("#calcBtn").click();
+      const invalid = ["20,1", "-1", "25", "abc"].includes(value);
+      await expect(result).toHaveAttribute(
+        "data-result-state",
+        invalid ? "invalid" : "result"
+      );
+      if (invalid) {
+        await expect(page.locator("#form-error")).toContainText("entre 0 y 20");
+        await expect(rate).toBeFocused();
+      } else {
+        await expect(page.locator("#form-error")).toBeHidden();
+      }
+    }
+  });
+
+  test("Fonasa ignora un valor inválido oculto de Isapre", async ({ page }) => {
+    await page.locator("#sueldo").fill("1500000");
+    const submit = page.locator("#calcBtn");
+    const result = page.locator("#resultado-contenido");
+    await submit.click();
+    await expect(result).toHaveAttribute("data-result-state", "result");
+    const original = await result.innerText();
+    await page.getByRole("radio", { name: "Isapre (7%+)" }).check();
+    await page.locator("#isapre-adicional").fill("-1");
+    await page.getByRole("radio", { name: "Fonasa (7%)" }).check();
+    await submit.click();
+    await expect(page.locator("#form-error")).toBeHidden();
+    expect(await result.innerText()).toBe(original);
+  });
+});
