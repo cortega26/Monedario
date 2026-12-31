@@ -152,6 +152,13 @@ const structuredData = !pubDatetime
   data-analytics-transport={
     !privacyMode && SITE.analyticsTransport ? "enabled" : undefined
   }
+  data-calculator-acquisition={
+    !privacyMode &&
+    SITE.analyticsTransport &&
+    import.meta.env.PUBLIC_CALCULATOR_ACQUISITION === "true"
+      ? "enabled"
+      : undefined
+  }
   data-private-compute={privacyMode ? "true" : undefined}
   data-app-version={packageInfo.version}
 >

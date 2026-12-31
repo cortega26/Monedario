@@ -84,3 +84,38 @@ test("el cálculo no crea cookies ni identificadores persistentes", async ({
   );
   expect(trackingLike).toEqual([]);
 });
+
+for (const [slug, alertId] of [
+  ["operacion-renta", "form-error"],
+  ["seguro-cesantia", "cesantia-error"],
+  ["prepago-credito", "prepago-error"],
+]) {
+  test(`${slug} reports a visible validation failure without sending the message`, async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as Record<string, unknown>).__monedarioAnalyticsTransport = true;
+    });
+    await page.route("**/api/analytics/event", route => route.fulfill({ status: 202 }));
+    const captured = startRequestCapture(page);
+    await page.goto(`/calculadoras/${slug}/`, {
+      referer: "https://www.google.cl/search?q=private-canary",
+    });
+    const enabled = await page.locator("html").getAttribute("data-calculator-acquisition");
+    await page.locator("#calcBtn").click();
+    await expect(page.locator("#" + alertId)).toBeVisible();
+    const events = () => captured
+      .filter(r => r.url.endsWith("/api/analytics/event") && r.body)
+      .map(r => JSON.parse(r.body!));
+    await expect.poll(() => events().filter(e => e.event === "calculator_error")).toEqual([{
+      event: "calculator_error",
+      params: {
+        calculator_id: slug,
+        page_type: "calculator",
+        error_category: "validation",
+        app_version: expect.any(String),
+        ...(enabled === "enabled" ? { acquisition: "search" } : {}),
+      },
+    }]);
+    expect(events().some(e => e.event === "calculator_complete")).toBe(false);
+    expect(JSON.stringify(events())).not.toMatch(/private-canary|google\.cl/);
+  });
+}

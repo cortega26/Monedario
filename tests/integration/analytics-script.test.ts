@@ -39,6 +39,7 @@ describe("analytics browser script", () => {
   });
 
   afterEach(() => {
+    delete document.documentElement.dataset.calculatorAcquisition;
     vi.useRealTimers();
     vi.restoreAllMocks();
     document.documentElement.dataset.analyticsTransport = undefined;
@@ -46,6 +47,61 @@ describe("analytics browser script", () => {
       .__monedarioAnalyticsTransport;
     delete (window as unknown as { requestIdleCallback?: unknown })
       .requestIdleCallback;
+  });
+
+  it.each([
+    ["https://www.google.cl/search?q=secret", "search"],
+    ["https://chatgpt.com/c/secret", "assistant"],
+    ["https://monedario.cl/posts/", "internal"],
+    ["https://google.cl.example.org/", "other"],
+    ["", "unknown"],
+    ["invalid", "unknown"],
+  ])("classifies %s locally and forgets the entry on navigation", async (url, channel) => {
+    vi.spyOn(document, "referrer", "get").mockReturnValue(url);
+    document.documentElement.dataset.calculatorAcquisition = "enabled";
+    await import("../../src/scripts/analytics");
+    const send = () => window.monedarioAnalytics?.track("calculator_start", {
+      calculator_id: "apv",
+    });
+    send();
+    document.dispatchEvent(new Event("astro:after-swap"));
+    send();
+    const bodies = vi.mocked(window.fetch).mock.calls.map(call =>
+      JSON.parse(String(call[1]?.body))
+    );
+    expect(bodies.map(body => body.params.acquisition)).toEqual([channel, "internal"]);
+    expect(JSON.stringify(bodies)).not.toMatch(/secret|google|chatgpt/);
+  });
+
+  it("captures the first calculator interaction before idle without duplicates", async () => {
+    document.body.innerHTML = `
+      <main data-analytics-calculator="conversor-utm">
+        <button>Convertir</button><input />
+      </main>
+    `;
+    await import("../../src/scripts/analytics");
+    const button = document.querySelector("button")!;
+    button.addEventListener("click", () => {
+      window.monedarioAnalytics?.track("calculator_complete", {
+        calculator_id: "conversor-utm",
+        outcome: "success",
+      });
+    });
+    button.click();
+
+    const events = () =>
+      vi.mocked(window.fetch).mock.calls.map(call =>
+        JSON.parse(String(call[1]?.body)).event
+      );
+    const expected = [
+      "calculator_view",
+      "calculator_start",
+      "calculator_complete",
+    ];
+    expect(events()).toEqual(expected);
+    await vi.runOnlyPendingTimersAsync();
+    document.querySelector("input")!.focus();
+    expect(events()).toEqual(expected);
   });
 
   it("sends one calculator_view event when a calculator page initializes", async () => {

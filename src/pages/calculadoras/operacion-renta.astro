@@ -738,12 +738,19 @@ const operacionRentaFaqs = [
     return (n * 100).toFixed(1) + "%";
   }
 
-  function showFormError(message: string): void {
+  function showFormError(
+    message: string,
+    category: "validation" | "calculation" = "validation"
+  ): void {
     renderInvalidResultState();
     const el = document.getElementById("form-error");
     if (!el) return;
     el.textContent = message;
     el.classList.remove("hidden");
+    trackAnalyticsEvent("calculator_error", {
+      calculator_id: "operacion-renta",
+      error_category: category,
+    });
   }
 
   function clearFormError(): void {
@@ -896,7 +903,8 @@ const operacionRentaFaqs = [
         showFormError(
           error instanceof Error
             ? error.message
-            : "No se pudo calcular la Operación Renta."
+            : "No se pudo calcular la Operación Renta.",
+          "calculation"
         );
       }
       return;

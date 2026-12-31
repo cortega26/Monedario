@@ -484,7 +484,12 @@ function durableCounterFromEvent(
             `${escapeDimensionPart(key)}=${escapeDimensionPart(String(value))}`
         )
         .join(":")
-    : entries.map(([, value]) => String(value)).join(":");
+    : entries
+        // Keep the old positional fields intact and distinguish unmeasured rows.
+        .map(([key, value]) =>
+          key === "acquisition" ? `acquisition=${value}` : String(value)
+        )
+        .join(":");
 
   return {
     date: calendarDateInTimeZone(new Date(), timeZone),

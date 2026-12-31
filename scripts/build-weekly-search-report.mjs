@@ -880,6 +880,35 @@ function readGscJson(gscJsonDir, week) {
   };
 }
 
+function groupCalculatorAcquisition(data, analyticsPath) {
+  const metrics = new Map([
+    ["calculator_view", "views"],
+    ["calculator_start", "starts"],
+    ["calculator_complete", "completes"],
+    ["calculator_error", "errors"],
+  ]);
+  const groups = new Map();
+  for (const row of data) {
+    const metric = metrics.get(row.event_name);
+    if (!metric) continue;
+    const slug = row.calculator_id ?? row.calculator_slug;
+    const dimensions = row.dimensions ?? "";
+    const tag = /^acquisition=(search|assistant|internal|other|unknown)(?=:|$)/.exec(dimensions);
+    if (String(dimensions).startsWith("acquisition=") && !tag) {
+      invalidArtifact(analyticsPath, "invalid calculator acquisition");
+    }
+    const channel = tag?.[1] ?? "unmeasured";
+    const key = JSON.stringify([slug, channel]);
+    if (!groups.has(key)) {
+      groups.set(key, { slug, channel, views: 0, starts: 0, completes: 0, errors: 0 });
+    }
+    groups.get(key)[metric] += row.count;
+  }
+  return [...groups.values()].sort((a, b) =>
+    a.slug.localeCompare(b.slug) || a.channel.localeCompare(b.channel)
+  );
+}
+
 function readAnalyticsJson(analyticsJsonDir, week) {
   const analyticsPath = path.join(analyticsJsonDir, `${week}.json`);
   if (!existsSync(analyticsPath)) {
@@ -1066,6 +1095,7 @@ function readAnalyticsJson(analyticsJsonDir, week) {
       window: doc.window,
       totals,
       bySlug: bySlugObj,
+      byAcquisition: groupCalculatorAcquisition(data, analyticsPath),
       data,
     },
   };
@@ -1304,6 +1334,30 @@ function buildSourceSummary(analyticsJson, cloudflarePerf) {
   }
 
   return sources.join(" · ");
+}
+
+function acquisitionTable(groups) {
+  if (!groups.some(row => row.channel !== "unmeasured")) {
+    return "Procedencia de calculadoras sin medir en este período.";
+  }
+  const labels = {
+    search: "Buscador",
+    assistant: "Asistente",
+    internal: "Interno",
+    other: "Otro sitio",
+    unknown: "Desconocida",
+    unmeasured: "Sin medir",
+  };
+  return [
+    "### Procedencia de la página de cálculo",
+    "Eventos agregados. Una referencia de buscador no distingue publicidad, resultados orgánicos ni respuestas de IA. Sin medir indica eventos sin dimensión.",
+    table(
+      ["Calculadora", "Procedencia", "Vistas", "Inicios", "Finalizaciones", "Errores"],
+      groups.map(row => [
+        row.slug, labels[row.channel], row.views, row.starts, row.completes, row.errors,
+      ]),
+    ),
+  ].join("\n\n");
 }
 
 function buildCalculatorFunnelSection(analyticsJson, cloudflarePerf) {
@@ -2288,6 +2342,8 @@ ${
 }
 ${buildPerformanceSection(summary.cloudflarePerf, summary.weekLabel)}
 ${buildCalculatorFunnelSection(summary.analyticsJson, summary.cloudflarePerf)}
+
+${summary.analyticsJson?.available ? acquisitionTable(summary.analyticsJson.byAcquisition) : ""}
 
 ## Utility-led operating gate
 
