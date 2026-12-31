@@ -162,6 +162,70 @@ const ufFaqs = [
         title="Convierte al instante"
         subtitle="Escribe en UF o en pesos chilenos: el otro campo se calcula automáticamente."
       >
+        <div class="mb-5 rounded-xl border border-border p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="fecha-historica" class="font-semibold">
+              Fecha de conversión
+            </label>
+            <button
+              type="button"
+              id="uf-hoy"
+              class="min-h-10 text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              Volver a hoy
+            </button>
+          </div>
+          <p id="uf-ayuda" class="mb-2 text-sm text-secondary">
+            Consulta la UF desde el {formatEconomicDate(ufFirstDate)} y aplica
+            el valor al conversor y a la tabla.
+          </p>
+          <input
+            type="date"
+            id="fecha-historica"
+            min={ufFirstDate}
+            max={ufLastDate}
+            data-historico-endpoint={ufHistoricoEndpoint}
+            aria-describedby="uf-ayuda uf-aplicada"
+            class="w-full min-w-0 rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-accent focus:ring-1 focus:ring-accent"
+          />
+          <p
+            id="uf-aplicada"
+            role="status"
+            class="mt-2 text-sm font-medium tabular-nums"
+          >
+            En uso: {ufDateDisplay} · ${ufDisplay} por UF
+          </p>
+          <p
+            id="uf-cargando"
+            role="status"
+            class="hidden text-sm text-secondary"
+          >
+            Consultando la UF…
+          </p>
+          <div
+            id="resultado-historico"
+            class="mt-3 hidden border-t border-border pt-3"
+            aria-live="polite"
+          >
+            <p
+              id="resultado-historico-valor"
+              class="font-semibold tabular-nums"
+            ></p>
+            <p id="resultado-historico-sub" class="text-sm text-secondary"></p>
+            <p id="resultado-historico-nota" class="text-sm text-secondary"></p>
+            <button
+              type="button"
+              id="uf-aplicar"
+              class="mt-3 min-h-11 w-full rounded-lg bg-accent px-3 py-2 font-semibold text-background"
+            ></button>
+          </div>
+          <p
+            id="resultado-historico-error"
+            role="alert"
+            class="mt-2 hidden text-sm text-danger"
+          ></p>
+        </div>
+
         <!-- UF → Pesos -->
         <CalculatorField
           id="uf-input"
@@ -231,7 +295,7 @@ const ufFaqs = [
       <CalculatorResultPanel
         id="uf-referencia-panel"
         headingId="resultado-heading"
-        title="Valor UF hoy y tabla rápida"
+        title="Valor UF y tabla rápida"
       >
         <!-- VALOR DEL DÍA -->
         <div
@@ -239,7 +303,10 @@ const ufFaqs = [
           class="mb-5 flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-[var(--calc-result-tint)] p-4"
         >
           <div>
-            <p class="mb-0.5 text-xs font-bold tracking-widest text-accent uppercase">
+            <p
+              id="uf-etiqueta"
+              class="mb-0.5 text-xs font-bold tracking-widest text-accent uppercase"
+            >
               Valor UF hoy
             </p>
             <p
@@ -259,13 +326,13 @@ const ufFaqs = [
 
         <!-- TABLA DE REFERENCIA RÁPIDA -->
         <div>
-          <p class="mb-3 text-sm text-secondary">
+          <p id="uf-resumen" class="mb-3 text-sm text-secondary">
             Al {ufDateDisplay}, 1 UF = ${ufDisplay}; 10 UF = {ufToClp(10)}; 600
             UF = {ufToClp(600)}.
           </p>
-          <table class="w-full text-sm">
+          <table id="uf-tabla" class="w-full text-sm">
             <caption class="sr-only">
-              Conversión de UF a pesos chilenos al{ufDateDisplay}
+              {`Conversión de UF a pesos chilenos al ${ufDateDisplay}`}
             </caption>
             <thead>
               <tr class="border-b border-border text-xs font-semibold text-muted uppercase">
@@ -279,7 +346,10 @@ const ufFaqs = [
             </thead>
             <tbody>
               {ufRefs.map(reference => (
-                <tr class="border-b border-border/60 transition-colors last:border-0 hover:bg-accent/5">
+                <tr
+                  data-uf-amount={reference.uf}
+                  class="border-b border-border/60 transition-colors last:border-0 hover:bg-accent/5"
+                >
                   <th
                     scope="row"
                     class="py-2 text-left font-normal text-secondary"
@@ -293,10 +363,12 @@ const ufFaqs = [
               ))}
             </tbody>
           </table>
-          <CalculatorDataFreshness
-            source={economicParameters.source}
-            updatedDate={ufDateDisplay}
-          />
+          <div id="uf-fuente-actual">
+            <CalculatorDataFreshness
+              source={economicParameters.source}
+              updatedDate={ufDateDisplay}
+            />
+          </div>
         </div>
       </CalculatorResultPanel>
     </section>
@@ -324,8 +396,8 @@ const ufFaqs = [
         </li>
       </ul>
       <p class="text-sm text-muted">
-        ⚠️ El valor de la UF en este conversor usa la última actualización
-        disponible en la fuente. Para revisar el dato oficial consulta el{" "}
+        ⚠️ Por defecto, el conversor usa la última actualización disponible en
+        la fuente. Para revisar el dato oficial consulta el{" "}
         <a
           href="https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
           target="_blank"
@@ -382,50 +454,6 @@ const ufFaqs = [
       </dl>
     </section>
 
-    <!-- LOOKUP HISTÓRICO UF -->
-    <section class="border-t border-border py-8">
-      <h2 class="mb-2 text-xl font-semibold">
-        ¿Cuánto valía la UF en una fecha pasada?
-      </h2>
-      <p class="mb-6 text-sm text-secondary">
-        Consulta el valor oficial de la UF en cualquier fecha desde el 1 de
-        enero de 2000. Útil para contratos, finiquitos, reliquidaciones y
-        demandas. Fuente: Banco Central de Chile.
-      </p>
-      <div class="max-w-sm">
-        <label
-          for="fecha-historica"
-          class="mb-1 block text-sm font-medium text-secondary"
-        >
-          Selecciona una fecha
-        </label>
-        <input
-          type="date"
-          id="fecha-historica"
-          min={ufFirstDate}
-          max={ufLastDate}
-          data-historico-endpoint={ufHistoricoEndpoint}
-          class="w-full rounded-lg border border-border bg-background px-3 py-2 text-lg text-foreground focus:border-accent focus:outline-none"
-        />
-        <div
-          id="resultado-historico"
-          class="mt-4 hidden rounded-lg bg-foreground/5 p-4"
-          aria-live="polite"
-        >
-          <p id="resultado-historico-valor" class="text-2xl font-bold"></p>
-          <p id="resultado-historico-sub" class="mt-1 text-sm text-muted"></p>
-          <p
-            id="resultado-historico-nota"
-            class="mt-2 text-xs text-secondary"
-          ></p>
-        </div>
-        <p
-          id="resultado-historico-error"
-          class="mt-3 hidden text-sm text-danger"
-        ></p>
-      </div>
-    </section>
-
     <PrimaryCTA
       text="¿Qué es la UF y cómo se calcula? →"
       href="/posts/que-es-la-uf/"
@@ -470,6 +498,7 @@ const ufFaqs = [
 </Layout>
 
 <script>
+  import { formatEconomicDate } from "@/domain/economic/economicSourcePresentation";
   import { convertUf } from "@/application/use-cases/ConvertUf";
   import { fetchHistoricalUf } from "@/application/use-cases/FetchHistoricalUf";
   import { trackAnalyticsEvent } from "@/utils/analytics";
@@ -495,7 +524,9 @@ const ufFaqs = [
     return { uf, lastUpdated };
   }
 
-  const economicContext = readEconomicContext();
+  const current = readEconomicContext();
+  let economicContext = current;
+  let lastEdited: HTMLInputElement | undefined;
 
   const fmt = formatCLP;
   const fmtUF = (n: number) =>
@@ -542,7 +573,7 @@ const ufFaqs = [
     }
   }
 
-  ufInput.addEventListener("input", () => {
+  function convertFromUf() {
     const uf = readAmount(ufInput);
     if (uf > 0) {
       const conversion = convertUf({
@@ -559,9 +590,9 @@ const ufFaqs = [
       pesosInput.value = "";
       resultado.classList.add("hidden");
     }
-  });
+  }
 
-  pesosInput.addEventListener("input", () => {
+  function convertFromPesos() {
     const pesos = readAmount(pesosInput);
     if (pesos > 0) {
       const conversion = convertUf({
@@ -578,6 +609,15 @@ const ufFaqs = [
       ufInput.value = "";
       resultado.classList.add("hidden");
     }
+  }
+
+  ufInput.addEventListener("input", () => {
+    lastEdited = ufInput;
+    convertFromUf();
+  });
+  pesosInput.addEventListener("input", () => {
+    lastEdited = pesosInput;
+    convertFromPesos();
   });
 
   // El historial se consulta al elegir una fecha.
@@ -599,6 +639,52 @@ const ufFaqs = [
   const historicoFirst = fechaInput?.min ?? "";
   const historicoLast = fechaInput?.max ?? "";
   let ultimaConsulta = 0;
+  const aplicar = document.getElementById("uf-aplicar") as HTMLButtonElement;
+  const cargando = document.getElementById("uf-cargando")!;
+  const tabla = document.querySelector<HTMLTableElement>("#uf-tabla")!;
+  const filas = Array.from(tabla.tBodies[0].rows, row => ({
+    row,
+    amount: Number(row.dataset.ufAmount),
+    label: row.cells[0].textContent,
+  }));
+  const formatRate = (value: number) =>
+    "$" +
+    value.toLocaleString("es-CL", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
+  function applyRate(rate: typeof current) {
+    economicContext = rate;
+    const date = formatEconomicDate(rate.lastUpdated);
+    const value = formatRate(rate.uf);
+    const clp = (amount: number) =>
+      fmt(
+        convertUf({
+          amount,
+          ufValue: rate.uf,
+          direction: "uf_to_clp",
+        }).clpAmount
+      );
+    document.getElementById("uf-aplicada")!.textContent =
+      `En uso: ${date} · ${value} por UF`;
+    document.getElementById("uf-etiqueta")!.textContent =
+      rate === current ? "Valor UF hoy" : "UF seleccionada";
+    document.getElementById("uf-display")!.textContent = value;
+    document.getElementById("uf-fecha")!.textContent =
+      `${date} · Fuente: Banco Central de Chile`;
+    document.getElementById("uf-fuente-actual")!.hidden = rate !== current;
+    document.getElementById("uf-resumen")!.textContent =
+      `Al ${date}, 1 UF = ${value}; 10 UF = ${clp(10)}; 600 UF = ${clp(600)}.`;
+    tabla.caption!.textContent = `Conversión de UF a pesos chilenos al ${date}`;
+    for (const { row, amount, label } of filas) {
+      row.cells[0].textContent =
+        rate === current ? label : `${amount.toLocaleString("es-CL")} UF`;
+      row.cells[1].textContent = clp(amount);
+    }
+    if (lastEdited === ufInput) convertFromUf();
+    if (lastEdited === pesosInput) convertFromPesos();
+  }
 
   function fmtDate(iso: string): string {
     const [y, m, d] = iso.split("-");
@@ -615,7 +701,12 @@ const ufFaqs = [
     const consulta = ++ultimaConsulta;
     resHistoricoError.classList.add("hidden");
     resHistorico.classList.add("hidden");
-    if (!date) return;
+    aplicar.onclick = null;
+    cargando.classList.add("hidden");
+    if (!date) {
+      applyRate(current);
+      return;
+    }
 
     if (!historicoEndpoint || !historicoFirst || !historicoLast) {
       mostrarErrorHistorico(
@@ -624,6 +715,7 @@ const ufFaqs = [
       return;
     }
 
+    cargando.classList.remove("hidden");
     const resultado = await fetchHistoricalUf(
       url => fetch(url),
       historicoEndpoint,
@@ -632,6 +724,7 @@ const ufFaqs = [
       historicoLast
     );
     if (consulta !== ultimaConsulta) return;
+    cargando.classList.add("hidden");
 
     if (!resultado.found) {
       if (resultado.reason === "before_range") {
@@ -655,19 +748,30 @@ const ufFaqs = [
     }
 
     const { resolvedDate, value: valor } = resultado;
-    const valorFmt =
-      "$" +
-      valor.toLocaleString("es-CL", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    resHistoricoValor.textContent = `UF el ${fmtDate(resolvedDate)}: ${valorFmt}`;
-    resHistoricoSub.textContent = `Hoy (${economicContext.lastUpdated}): $${economicContext.uf.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const pctChange = ((economicContext.uf - valor) / valor) * 100;
-    const pctSign = pctChange >= 0 ? "+" : "";
-    resHistoricoNota.textContent = `Variación acumulada desde esa fecha: ${pctSign}${pctChange.toFixed(1)}%${resolvedDate !== date ? ` · Fecha más cercana disponible: ${fmtDate(resolvedDate)}` : ""}`;
+    resHistoricoValor.textContent = `UF el ${fmtDate(resolvedDate)}: ${formatRate(valor)}`;
+    resHistoricoSub.textContent = `Hoy (${fmtDate(current.lastUpdated)}): ${formatRate(current.uf)}`;
+    const pctChange = ((current.uf - valor) / valor) * 100;
+    resHistoricoNota.textContent =
+      resolvedDate !== date
+        ? `Sin dato exacto. Fecha anterior disponible: ${fmtDate(resolvedDate)}.`
+        : resolvedDate < current.lastUpdated
+          ? `Variación hasta hoy: ${pctChange >= 0 ? "+" : ""}${pctChange.toFixed(1)}%`
+          : "";
+    aplicar.textContent = `Usar UF del ${fmtDate(resolvedDate)}`;
+    aplicar.onclick = () => {
+      if (consulta !== ultimaConsulta || fechaInput?.value !== date) return;
+      fechaInput.value = resolvedDate;
+      applyRate({ uf: valor, lastUpdated: resolvedDate });
+      resHistorico.classList.add("hidden");
+      (lastEdited ?? ufInput).focus();
+    };
     resHistorico.classList.remove("hidden");
   }
+
+  document.getElementById("uf-hoy")!.addEventListener("click", () => {
+    if (fechaInput) fechaInput.value = "";
+    void buscarUfHistorica("");
+  });
 
   fechaInput?.addEventListener("change", () => {
     void buscarUfHistorica(fechaInput.value);

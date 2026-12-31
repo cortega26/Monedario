@@ -247,6 +247,18 @@ test.describe("Chilean converter inputs", () => {
     });
   }
 
+  for (const unit of ["uf", "utm"]) {
+    test(`conversor-${unit}: conversion table caption separates the date`, async ({
+      page,
+    }) => {
+      await page.goto(`/calculadoras/conversor-${unit}/`);
+      const [date] = (await page.locator(`#${unit}-fecha`).innerText()).split(" · ");
+      await expect(
+        page.locator("caption").filter({ hasText: "Conversión de" })
+      ).toHaveText(`Conversión de ${unit.toUpperCase()} a pesos chilenos al ${date}`);
+    });
+  }
+
   test("conversor-uf: accepts grouped pesos and plain pesos with the same value", async ({
     page,
   }) => {
@@ -283,6 +295,80 @@ test.describe("Chilean converter inputs", () => {
     await expect(result).toBeVisible();
     await date.clear();
     await expect(result).toBeHidden();
+  });
+
+  test("conversor-uf: applies a date by keyboard and restores today's table on mobile", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/calculadoras/conversor-uf/");
+    await page.waitForLoadState("networkidle");
+    const uf = page.locator("#uf-input");
+    const pesos = page.locator("#pesos-input");
+    const table = page.locator("#uf-tabla");
+    const original = await table.innerText();
+    await uf.fill("10");
+    const today = await pesos.inputValue();
+    await page.locator("#fecha-historica").fill("2020-01-01");
+    const apply = page.locator("#uf-aplicar");
+    await expect(apply).toBeVisible();
+    await expect(pesos).toHaveValue(today);
+    await apply.press("Enter");
+    await expect(uf).toBeFocused();
+    await expect(uf).toHaveValue("10");
+    await expect(pesos).toHaveValue("283109");
+    await expect(page.locator("#resultado-sub")).toContainText("2020-01-01");
+    await expect(table.locator("caption")).toContainText("1 de enero de 2020");
+    await expect(table.locator('[data-uf-amount="10"] td')).toHaveText(
+      "$283.109"
+    );
+    await expect(table.locator('[data-uf-amount="600"] th')).toHaveText(
+      "600 UF"
+    );
+    await expect(page.locator("#uf-fuente-actual")).toBeHidden();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(375);
+    await page.locator("#uf-hoy").click();
+    await expect(pesos).toHaveValue(today);
+    expect(await table.innerText()).toBe(original);
+    await expect(page.locator("#uf-fuente-actual")).toBeVisible();
+  });
+
+  test("conversor-uf: preserves pesos and confirms the effective date before fallback", async ({
+    page,
+  }) => {
+    await page.route("**/api/uf-historico-lookup.json?date=2020-01-02", route =>
+      route.fulfill({
+        json: {
+          first: "2020-01-01",
+          last: "2020-01-03",
+          lookup: { "2020-01-01": 28310.86 },
+        },
+      })
+    );
+    await page.goto("/calculadoras/conversor-uf/");
+    await page.waitForLoadState("networkidle");
+    const date = page.locator("#fecha-historica");
+    const uf = page.locator("#uf-input");
+    const pesos = page.locator("#pesos-input");
+    await pesos.fill("100000");
+    const today = await uf.inputValue();
+    await date.fill("2020-01-02");
+    await page.getByRole("button", { name: "Usar UF del 01/01/2020" }).click();
+    await expect(date).toHaveValue("2020-01-01");
+    await expect(uf).toHaveValue(
+      (100000 / 28310.86).toFixed(4).replace(".", ",")
+    );
+    await date.fill("1999-12-31");
+    await expect(page.locator("#resultado-historico-error")).toBeVisible();
+    await expect(page.locator("#uf-aplicar")).toBeHidden();
+    await expect(page.locator("#uf-aplicada")).toContainText(
+      "1 de enero de 2020"
+    );
+    await date.clear();
+    await expect(uf).toHaveValue(today);
+    await expect(pesos).toHaveValue("100000");
   });
 
   test("conversor-uf: an older failed request cannot replace the same date selected again", async ({
