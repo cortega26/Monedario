@@ -58,13 +58,15 @@
  */
 
 import { fileURLToPath } from "node:url";
-import { isoWeekToDateRange, previousCompleteISOWeek } from "./gsc-utils.mjs";
+import { previousCompleteISOWeek } from "./gsc-utils.mjs";
+import { exportCron, exportRunAtForWeek } from "./analytics-schedule.mjs";
+export { exportRunAtForWeek };
 
 const CF_API = "https://api.cloudflare.com/client/v4";
 export const WORKER_NAME = "monedario-analytics-collector";
 export const R2_BUCKET = "monedario-analytics-exports";
 export const DEFAULT_EXPORT_URL = "https://monedario.cl/api/analytics/export";
-export const EXPECTED_CRONS = ["30 5 * * MON"];
+export const EXPECTED_CRONS = [exportCron];
 export const POLL_INTERVAL_MS = 20_000;
 export const MAX_WAIT_MS = 15 * 60_000;
 export const VERSION_SLACK_MS = 15 * 60_000;
@@ -76,18 +78,6 @@ export const R2_REFERENCE_SKEW_MS = 2_000;
 export const QUERY_STRING_DECOY = "query-string-decoy-not-a-credential";
 
 // ── Helpers puros ────────────────────────────────────────────────────────────
-
-/**
- * Instante (Date) en que el cron de la semana `week` debió ejecutar el export:
- * el lunes 07:57 UTC siguiente al domingo final de la semana ISO.
- */
-export function exportRunAtForWeek(week) {
-  const range = isoWeekToDateRange(week);
-  const sunday = Date.parse(`${range.to}T00:00:00Z`);
-  return new Date(
-    sunday + 24 * 60 * 60 * 1000 + (7 * 60 + 57) * 60 * 1000,
-  );
-}
 
 /** Toma el deployment activo (primero de la lista) y su version_id. */
 export function activeDeployment(deployments) {
@@ -465,7 +455,8 @@ export async function verifyDeploymentParity(deps, config) {
           config.accountId,
           config.token,
           config.week,
-          exportRunAtForWeek(config.week),
+          // If-Modified-Since is strict. Accept writes in the first scheduled second.
+          new Date(exportRunAtForWeek(config.week).getTime() - 1000),
           now,
         ),
       ),

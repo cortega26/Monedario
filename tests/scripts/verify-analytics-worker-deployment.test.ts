@@ -6,6 +6,7 @@
  * y propagación del cron con polling. La red se reemplaza con un fetch fake.
  */
 import { describe, expect, it, vi } from "vitest";
+import { assertWeeklyExport } from "../../scripts/data-signals/analytics-schedule.mjs";
 
 import {
   activeDeployment,
@@ -15,6 +16,7 @@ import {
   checkQueryStringRejected,
   checkR2Freshness,
   EXPECTED_CRONS,
+  exportRunAtForWeek,
   MAX_WAIT_MS,
   parseArgs,
   QUERY_STRING_DECOY,
@@ -355,7 +357,7 @@ describe("checkAuthenticatedExport", () => {
 });
 
 describe("checkR2Freshness", () => {
-  const referenceTime = new Date("2026-08-03T07:57:00Z");
+  const referenceTime = new Date("2026-08-03T05:30:00Z");
 
   it("pasa (200) cuando el objeto fue re-escrito después del instante de referencia", async () => {
     const fetch = makeFakeFetch([
@@ -418,7 +420,7 @@ describe("checkR2Freshness", () => {
       ACCOUNT_ID,
       TOKEN,
       WEEK,
-      new Date("2026-08-10T07:57:00Z"),
+      new Date("2026-08-10T05:30:00Z"),
       () => new Date("2026-08-03T12:00:00Z"),
     );
     expect(result.ok).toBe(true);
@@ -567,6 +569,25 @@ describe("verifyDeploymentParity — escenarios completos", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("incluye los objetos guardados en el primer segundo del cron", async () => {
+    const fetch = makeFakeFetch([
+      { match: u => u.pathname.endsWith("/deployments"), handler: () => deploymentsResponse("2026-08-03T11:00:00Z") },
+      { match: u => u.pathname.endsWith("/schedules"), handler: () => schedulesResponse(EXPECTED_CRONS) },
+      { match: u => u.searchParams.has("secret"), handler: () => jsonResponse(401, { error: "missing_secret" }) },
+      {
+        match: u => u.pathname.includes("/r2/buckets/"),
+        handler: (_u, init) => {
+          expect((init?.headers as Record<string, string>)["If-Modified-Since"]).toBe(
+            "Mon, 03 Aug 2026 05:29:59 GMT"
+          );
+          return r2Response(200, { "last-modified": "Mon, 03 Aug 2026 05:30:00 GMT" });
+        },
+      },
+    ]);
+    const result = await verifyDeploymentParity(makeDeps(fetch), baseConfig({}));
+    expect(result.ok).toBe(true);
+  });
+
   it("falla el smoke sin EXPORT_SECRET", async () => {
     const fetch = makeFakeFetch([
       { match: () => true, handler: () => deploymentsResponse("2026-08-03T11:00:00Z") },
@@ -593,5 +614,22 @@ describe("verifyDeploymentParity — escenarios completos", () => {
     expect(result.ok).toBe(false);
     const auth = result.results.find((r) => r.check === "auth-rechaza-query-string");
     expect(auth?.ok).toBe(false);
+  });
+});
+
+describe("cierre semanal del Worker", () => {
+  it.each([null, "invalid", "Thu, 31 Dec 2026 15:09:52 GMT", "Mon, 04 Jan 2027 05:29:59 GMT"])(
+    "rechaza una fecha ausente, inválida o anterior al cierre (%s)",
+    value => expect(() => assertWeeklyExport("2026-W53", value)).toThrow(/Unverified/)
+  );
+
+  it("acepta el cierre desde el segundo programado", () => {
+    expect(() => assertWeeklyExport("2026-W53", "Mon, 04 Jan 2027 05:30:00 GMT")).not.toThrow();
+  });
+
+  it("usa el lunes a las 05:30 UTC también al cruzar el año", () => {
+    expect(exportRunAtForWeek("2026-W53").toISOString()).toBe(
+      "2027-01-04T05:30:00.000Z"
+    );
   });
 });
