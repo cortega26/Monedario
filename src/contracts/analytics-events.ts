@@ -17,8 +17,15 @@ export const ANALYTICS_EVENT_ALLOWLIST = {
     "page_type",
     "app_version",
   ],
-  calculator_view: ["calculator_id", "page_type", "cluster", "app_version"],
+  calculator_view: [
+    "acquisition",
+    "calculator_id",
+    "page_type",
+    "cluster",
+    "app_version",
+  ],
   calculator_start: [
+    "acquisition",
     "calculator_id",
     "page_type",
     "cluster",
@@ -26,6 +33,7 @@ export const ANALYTICS_EVENT_ALLOWLIST = {
     "app_version",
   ],
   calculator_complete: [
+    "acquisition",
     "calculator_id",
     "page_type",
     "cluster",
@@ -34,6 +42,7 @@ export const ANALYTICS_EVENT_ALLOWLIST = {
     "app_version",
   ],
   calculator_error: [
+    "acquisition",
     "calculator_id",
     "page_type",
     "cluster",
@@ -186,6 +195,7 @@ export type AnalyticsPropertyName =
   (typeof ANALYTICS_EVENT_ALLOWLIST)[AnalyticsEventName][number];
 
 export const ANALYTICS_ALLOWED_PROPERTIES = [
+  "acquisition",
   "calculator_id",
   "page_type",
   "cluster",
@@ -218,6 +228,7 @@ export const ANALYTICS_ALLOWED_PROPERTIES = [
 ] as const satisfies readonly AnalyticsPropertyName[];
 
 const ENUM_VALUES: Readonly<Record<string, ReadonlySet<string>>> = {
+  acquisition: new Set(["search", "assistant", "internal", "other", "unknown"]),
   image_surface: new Set(["article_card", "related_posts", "article_hero"]),
   device_class: new Set(["mobile", "tablet", "desktop"]),
   // "article" lo emite PostDetails.astro y "calculator-index" lo emite el

@@ -373,9 +373,13 @@ import { SITE } from "@/config";
             apoyo) y dimensiones acotadas predefinidas: identificador de
             calculadora, tipo de página, cluster, variante, siguiente paso, tipo
             de fuente/error/compartición, ubicación del apoyo, etiquetas UTM
-            propias y versión de la aplicación. La lista completa se mantiene
-            como contrato de datos versionado y se verifica automáticamente en
-            cada cambio del sitio.
+            propias y versión de la aplicación. Para las vistas, inicios,
+            finalizaciones y errores, el navegador puede indicar una categoría
+            de procedencia (buscador, asistente, enlace interno, otro sitio o
+            desconocida). El evento no incluye la dirección de referencia ni los
+            términos de búsqueda. La lista completa se mantiene como contrato de
+            datos versionado y se verifica automáticamente en cada cambio del
+            sitio.
           </li>
           <li>
             <strong class="text-foreground">Qué NO se transmite:</strong> ningún

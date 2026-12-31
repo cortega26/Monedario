@@ -124,6 +124,46 @@ function makeWatchlist(root: string) {
 }
 
 describe("analytics scorecard integration", () => {
+  it("separates unknown, unmeasured and search without double counting", () => {
+    const root = createTempRoot();
+    const week = "2026-W26";
+    const input = path.join(root, week);
+    makeMinimalBundle(input, week);
+    const dir = path.join(root, "analytics");
+    const file = path.join(dir, week + ".json");
+    const row = { date: "2026-06-22", calculator_id: "tool-a", event_name: "calculator_view", count: 2 };
+    makeAnalyticsJson(dir, week, [
+      { ...row, dimensions: "5.5.1" },
+      { ...row, dimensions: "acquisition=unknown" },
+      { ...row, dimensions: "acquisition=search:5.5.1" },
+      { ...row, dimensions: "acquisition=search:5.5.2" },
+      { ...row, dimensions: "acquisition=search:input", event_name: "calculator_start" },
+      { ...row, dimensions: "acquisition=search:success", event_name: "calculator_complete" },
+      { ...row, dimensions: "acquisition=assistant:validation", event_name: "calculator_error", calculator_id: "tool-b" },
+    ]);
+    const doc = JSON.parse(readFileSync(file, "utf8"));
+    doc.schemaVersion = 2;
+    writeFileSync(file, JSON.stringify(doc));
+    const markdown = path.join(input, "report.md");
+    const json = path.join(input, "report.json");
+    const run = () => runScript(["--input", input, "--watchlist", makeWatchlist(root),
+      "--out", markdown, "--json-out", json, "--analytics-json-dir", dir]);
+    expect(run().status).toBe(0);
+    const result = JSON.parse(readFileSync(json, "utf8")).analyticsJson;
+    expect(result.totals.views).toBe(8);
+    expect(result.byAcquisition).toHaveLength(4);
+    expect(result.byAcquisition[0]).toEqual({
+      slug: "tool-a", channel: "search", views: 4, starts: 2, completes: 2, errors: 0,
+    });
+    const report = readFileSync(markdown, "utf8");
+    expect(report).toContain("tool-b | Asistente | 0 | 0 | 0 | 2");
+    expect(report).toContain("tool-a | Sin medir | 2");
+    expect(report).toContain("tool-a | Desconocida | 2");
+    doc.data[0].dimensions = "acquisition=invalid";
+    writeFileSync(file, JSON.stringify(doc));
+    expect(run().status).not.toBe(0);
+  });
+
   it("reads first-party analytics JSON and shows funnel metrics", () => {
     const root = createTempRoot();
     const week = "2026-W26";

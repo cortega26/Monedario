@@ -58,6 +58,7 @@ describe("analytics v2 contract", () => {
     expect([...ANALYTICS_ALLOWED_PROPERTIES].sort()).toEqual(
       [
         "calculator_id",
+        "acquisition",
         "page_type",
         "cluster",
         "interaction_variant",
@@ -782,4 +783,15 @@ describe("editorial image analytics privacy contract", () => {
     }
     expect(validateEventPayload({ event: "editorial_image_click", params: { ...params, image_surface: "article_hero" } }).valid).toBe(false);
   });
+});
+
+it("restricts acquisition to bounded calculator funnel categories", () => {
+  for (const event of ["calculator_view", "calculator_start", "calculator_complete", "calculator_error"]) {
+    for (const acquisition of ["search", "assistant", "internal", "other", "unknown"]) {
+      const params = { calculator_id: "apv", acquisition };
+      expect(validateEventPayload({ event, params }).valid).toBe(true);
+    }
+    expect(validateEventPayload({ event, params: { acquisition: "google.cl" } }).valid).toBe(false);
+  }
+  expect(validateEventPayload({ event: "share_attempt", params: { acquisition: "search" } }).valid).toBe(false);
 });

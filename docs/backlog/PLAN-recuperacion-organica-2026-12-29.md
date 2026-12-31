@@ -212,3 +212,31 @@ En las filas visibles consulta-página web de la calculadora, W45–W48 frente a
 Fuentes consultadas el 30 de diciembre, tablas mensuales del SII de diciembre de 2026 y enero de 2027 y UTM de enero de 2027. La simulación de enero es una prueba de presentación. No valida otros parámetros previsionales de enero ni sustituye revisión independiente.
 
 Resultados locales. Las tres pruebas cubren el límite y la primera rebaja de ambos meses y las siete rebajas de enero. El build aislado de 3K conserva diciembre de 2026 y pasó los controles de rutas, RSS y 9955 enlaces. Cinco pruebas de navegador aprobadas sobre dist con Chromium 1260, incluidas navegación y selección de tramo. check:ci con 3J y 3K pasó con 2750 pruebas y una omitida, con dos advertencias previas. El análisis de demanda se conserva en output/validation/geo-20261230/3k/demanda.md. Antes de publicar, revisar de manera independiente la presentación del umbral y el cambio anual. Tras la actualización real de la UTM, verificar período, fuentes y parámetros previsionales por separado.
+
+## 4A. Medición de la primera interacción, 30 de diciembre de 2026
+
+Objetivo. Registrar vista e inicio aunque el usuario interactúe antes del tiempo ocioso del navegador. Conservar una vista y un inicio por montaje, limpiar al navegar y mantener el contrato y la privacidad. Sin inferir origen a partir de sesiones ni modificar el colector.
+
+Prueba de aceptación. `pnpm exec vitest run tests/integration/analytics-script.test.ts` debe registrar vista, inicio y finalización en orden antes de ejecutar las tareas diferidas y sin duplicación posterior. Contrastar las cuatro semanas completas W49–W52 con los artefactos de eventos.
+
+Resultado local. Se reprodujeron dos fallos. Antes de la inicialización diferida solo se enviaba la finalización y, con un botón de cálculo inmediato, la finalización precedía al inicio. Inicializar el seguimiento de página al detectar calculadora y escuchar en captura resolvió ambos. Mantener la eliminación de listeners en la misma fase. Si hay regresión, revertir el cambio de analytics.ts y su prueba.
+
+En Chromium local, con tiempo ocioso suspendido y POST interceptados, las 22 calculadoras emitieron una vista y un inicio con el identificador correcto a 375 px. El botón UTM y el recálculo a 375 y 1280 px emitieron vista, inicio y finalización una vez, en orden, sin consulta ni monto en el cuerpo. Se simuló origen Google. No hubo escritura en producción. En copia aislada pasaron check:ci (2751 pruebas, una omitida) y build (9955 enlaces internos, 28 controles posteriores).
+
+W49–W52 de 2026, artefactos propios v2 de 22 calculadoras. 2651 vistas, 1456 inicios y 1141 finalizaciones. Solo un evento de error. El foco cuenta como inicio. El contrato carece de dimensión de adquisición, por lo que el 78,4 % es una relación de eventos de todos los canales. No reconstruir sesiones ni inferir conversiones orgánicas de los clics de Search Console. Priorizar el recorrido de Operación Renta (113 finalizaciones y 192 inicios), cesantía (115 y 159) y prepago (39 y 82). Evidencia local en output/validation/atribucion-20261230/. Una futura dimensión agregada de origen requiere ADR, revisión de privacidad y compatibilidad del colector y el informe.
+
+## 4B. Procedencia agregada en calculadoras, 30 de diciembre de 2026
+
+Objetivo. Separar referencias de buscadores y asistentes del resto en vista, inicio, finalización y error. Diferenciar filas históricas sin dimensión del origen desconocido. No unir eventos ni prometer atribución orgánica. Contrato y despliegue en ADR-20261230-procedencia-calculadoras. Mantener los totales del informe.
+
+Verificación. `pnpm run check:ci` debe cubrir clasificador, rechazo de valores libres, agregación mixta y totales previos. `PUBLIC_CALCULATOR_ACQUISITION=true pnpm run build` y `pnpm run test:privacy` deben pasar sin exponer consultas, identificadores ni montos. Verificar también el build por defecto sin la dimensión.
+
+## 4C. Errores visibles de tres calculadoras
+
+En W49–W52, el foco inició 175 de 192 interacciones en Operación Renta, 156 de 159 en cesantía y 69 de 82 en prepago. Las 115 finalizaciones de cesantía incluyen 14 resultados de mínimo no alcanzado. Ninguna de las tres emitió errores en la muestra. Chromium reprodujo en las tres el envío vacío con alerta visible y sin evento de error. No es posible reconstruir abandonos históricos.
+
+Objetivo y prueba. Medir cada alerta de cálculo visible mediante calculator_error, sin mensajes ni campos y sin contar recálculos silenciosos. Distinguir validación previa de fallo durante el cálculo. Ejecutar la suite de privacidad con y sin procedencia y probar la recuperación tras entrada inválida. Los recuentos de errores anteriores a esta entrega no son comparables.
+
+Verificación local 4B y 4C. Ambos builds comprobaron 9955 enlaces y 28 controles posteriores. Las 15 pruebas de privacidad pasaron en cada modo sobre dist servido en puerto exclusivo con Chromium 1260, en lugar de la revisión 1259 ausente. En las tres páginas, una entrada vacía seguida de datos válidos emitió vista, inicio, error de validación y finalización, con search al activar la opción y sin el campo al apagarla. Ningún evento real enviado. Se comprobó ingestión y exportación con dobles de Worker y R2. Las semanas 51 y 52 conservaron los totales globales y por slug y todas sus filas de cálculo quedaron sin medir. Evidencia en output/validation/atribucion-20261230/.
+
+Riesgo de discontinuidad al activar el nuevo registro de errores y la captura temprana. Anotar el despliegue antes de comparar. Para revertir 4C retirar la emisión en los tres avisos y sus pruebas. Para 4B seguir el orden del ADR. Pendientes despliegue y primera exportación real.

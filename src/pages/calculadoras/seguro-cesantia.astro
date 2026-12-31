@@ -525,12 +525,19 @@ const seguroCesantiaFaqs = [
     return badgeElement;
   }
 
-  function showInlineError(message: string) {
+  function showInlineError(
+    message: string,
+    category: "validation" | "calculation" = "validation"
+  ) {
     renderInvalidResultState();
     const errorBox = document.getElementById("cesantia-error");
     if (!errorBox) return;
     errorBox.textContent = message;
     errorBox.classList.remove("hidden");
+    trackAnalyticsEvent("calculator_error", {
+      calculator_id: "seguro-cesantia",
+      error_category: category,
+    });
   }
 
   function clearInlineError() {
@@ -658,7 +665,8 @@ const seguroCesantiaFaqs = [
       showInlineError(
         error instanceof RangeError
           ? "Revisa el sueldo y el saldo: ese saldo es demasiado alto para el sueldo ingresado."
-          : "No se pudo calcular con estos datos. Revisa los campos e intenta de nuevo."
+          : "No se pudo calcular con estos datos. Revisa los campos e intenta de nuevo.",
+        error instanceof RangeError ? "validation" : "calculation"
       );
       return;
     }

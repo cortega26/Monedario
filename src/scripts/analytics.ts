@@ -108,6 +108,48 @@ function isTransportEnabled(): boolean {
   return PRODUCTION_HOSTS.has(window.location.hostname.toLowerCase());
 }
 
+let internalNavigation = false;
+
+function calculatorAcquisition() {
+  if (document.documentElement.dataset.calculatorAcquisition !== "enabled") {
+    return undefined;
+  }
+  if (internalNavigation) return "internal";
+  if (!document.referrer) return "unknown";
+  try {
+    const { protocol, hostname } = new URL(document.referrer);
+    if (protocol !== "https:" && protocol !== "http:") return "unknown";
+    const host = hostname.replace(/^www\./, "");
+    if (host === "monedario.cl") return "internal";
+    if (
+      [
+        "google.cl",
+        "google.com",
+        "bing.com",
+        "duckduckgo.com",
+        "search.yahoo.com",
+      ].includes(host)
+    ) {
+      return "search";
+    }
+    if (
+      [
+        "chatgpt.com",
+        "chat.openai.com",
+        "claude.ai",
+        "perplexity.ai",
+        "gemini.google.com",
+        "copilot.microsoft.com",
+      ].includes(host)
+    ) {
+      return "assistant";
+    }
+    return "other";
+  } catch {
+    return "unknown";
+  }
+}
+
 function sendAnalyticsEvent(
   eventName: string,
   params: AnalyticsEventParams
@@ -135,6 +177,9 @@ function sendAnalyticsEvent(
     page_type: getCurrentPageType(),
     app_version: document.documentElement.dataset.appVersion,
     ...params,
+    acquisition: eventName.startsWith("calculator_")
+      ? calculatorAcquisition()
+      : undefined,
   } as Record<string, unknown>);
   if (!sanitized) return;
 
@@ -412,14 +457,15 @@ function initCalculatorStartTracking(): Cleanup {
     }
   };
 
-  calculatorRoot.addEventListener("focusin", handleFocusIn);
-  calculatorRoot.addEventListener("input", handleInput);
-  calculatorRoot.addEventListener("click", handleClick);
+  // Capture before calculator handlers can synchronously emit completion.
+  calculatorRoot.addEventListener("focusin", handleFocusIn, true);
+  calculatorRoot.addEventListener("input", handleInput, true);
+  calculatorRoot.addEventListener("click", handleClick, true);
 
   return () => {
-    calculatorRoot.removeEventListener("focusin", handleFocusIn);
-    calculatorRoot.removeEventListener("input", handleInput);
-    calculatorRoot.removeEventListener("click", handleClick);
+    calculatorRoot.removeEventListener("focusin", handleFocusIn, true);
+    calculatorRoot.removeEventListener("input", handleInput, true);
+    calculatorRoot.removeEventListener("click", handleClick, true);
   };
 }
 
@@ -446,6 +492,10 @@ function initNonCriticalAnalytics() {
 }
 
 function scheduleAnalyticsInit() {
+  // A quick calculation can finish before the browser first becomes idle.
+  if (document.querySelector("[data-analytics-calculator]")) {
+    initPageTracking();
+  }
   if (pendingAnalyticsInit !== null) return;
 
   // Defers non-critical listeners until after the browser gets a chance to paint.
@@ -465,6 +515,7 @@ document.addEventListener("astro:page-load", () => {
   scheduleAnalyticsInit();
 });
 document.addEventListener("astro:after-swap", () => {
+  internalNavigation = true;
   resetOncePerViewDedup();
   scheduleAnalyticsInit();
 });

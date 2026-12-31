@@ -872,6 +872,34 @@ describe("plan 099: analytics export hardening", () => {
     expect(options?.httpMetadata?.contentType).toBe("application/json");
   });
 
+  it("labels acquisition without changing the existing positional fields", async () => {
+    const counters = new MockCounterStub();
+    const env = makeEnv({ kv: new MockKV(), counters });
+    const request = validEvent();
+    const body = await request.clone().json();
+    body.params.acquisition = "search";
+    body.params.app_version = "5.5.1";
+    const response = await analyticsWorker.fetch(
+      new Request(request, { body: JSON.stringify(body) }), env
+    );
+    expect(response.status).toBe(202);
+    const [stored] = counters.counters.values();
+    expect(stored.dimensions).toBe("acquisition=search:5.5.1:input");
+
+    counters.counters.clear();
+    counters.seed({ ...stored, date: "2026-07-27" });
+    await runExportV2(env, "2026-W31");
+    const r2 = env.ANALYTICS_EXPORTS as unknown as MockR2;
+    const artifact = JSON.parse(r2.objects.get("analytics-exports/2026-W31.json")!);
+    expect(artifact.data).toEqual([{
+      date: "2026-07-27",
+      event_name: "calculator_start",
+      calculator_id: "sueldo-liquido",
+      dimensions: stored.dimensions,
+      count: 1,
+    }]);
+  });
+
   it("keeps the legacy dimensions join for enum-only events", async () => {
     const counters = new MockCounterStub();
     const env = makeEnv({ kv: new MockKV(), counters });

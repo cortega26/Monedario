@@ -620,12 +620,19 @@ const calculatorNextStepItems = [
     return line;
   }
 
-  function showInlineError(message: string): void {
+  function showInlineError(
+    message: string,
+    category: "validation" | "calculation" = "validation"
+  ): void {
     renderInvalidResultState();
     const errorBox = document.getElementById("prepago-error");
     if (!errorBox) return;
     errorBox.textContent = message;
     errorBox.classList.remove("hidden");
+    trackAnalyticsEvent("calculator_error", {
+      calculator_id: "prepago-credito",
+      error_category: category,
+    });
   }
 
   function clearInlineError(): void {
@@ -724,7 +731,8 @@ const calculatorNextStepItems = [
         showInlineError(
           error instanceof Error
             ? error.message
-            : "No se pudo simular el prepago."
+            : "No se pudo simular el prepago.",
+          "calculation"
         );
       }
       return;
