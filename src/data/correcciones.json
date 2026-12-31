@@ -1,6 +1,26 @@
 {
   "corrections": [
     {
+      "id": "apv-validacion-salud-y-sueldo",
+      "date": "2026-12-31",
+      "title": "Validación de la cotización de Isapre y del sueldo en APV",
+      "pages": [
+        {
+          "href": "/calculadoras/apv/",
+          "label": "Calculadora de APV"
+        }
+      ],
+      "wrong": [
+        "Un porcentaje negativo de Isapre podía bloquear el cálculo al cambiar a Fonasa. El formulario aceptaba porcentajes superiores a su máximo y podía comparar el sueldo imponible con un sueldo bruto vacío."
+      ],
+      "fixed": [
+        "Fonasa ignora el porcentaje adicional de Isapre. Al seleccionar Isapre se comprueba el rango del formulario, de 0 a 20 %. Si falta el sueldo bruto, se solicita antes de comparar los sueldos."
+      ],
+      "affected": "Validación de entradas en el comparador APV. Se mantienen las fórmulas.",
+      "sources": "Formulario del comparador APV y reproducción en navegador con ambos sistemas de salud.",
+      "prevention": "Pruebas de cambio de sistema, límites del porcentaje y recuperación tras ingresar el sueldo."
+    },
+    {
       "id": "precision-tabla-impuesto-segunda-categoria",
       "date": "2026-12-30",
       "title": "Precisión de la tabla mensual del impuesto único de segunda categoría",

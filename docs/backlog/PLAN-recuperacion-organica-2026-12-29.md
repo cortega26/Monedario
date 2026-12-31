@@ -268,3 +268,15 @@ Objetivo. Detectar desde el escritorio un retraso superior a 75 minutos en la cr
 | systemctl --user start monedario-crawler-watchdog.service | Comprobar el último cursor sin duplicar el muestreo |
 
 Verificación local. El servicio horario instalado aún consultaba una ventana fija de dos horas. Se respaldó y actualizó su copia a la versión de main con cursor. Consultó de 15:00:02 a 15:35:26 UTC con diez solicitudes verificadas sin 403, 429 ni 5xx. El respaldo quedó habilitado y se activó automáticamente a las 15:50 UTC. Reconoció la caché de la ejecución 52990909095 creada a las 15:30:02 UTC sin duplicar el trabajo. La recuperación por retraso se probó con dobles de GitHub. Falta observar un retraso real que la active. Pasaron 29 pruebas específicas, 122 de Python con una omitida, Ruff, verificación de systemd y estructura de documentación. Este respaldo depende del equipo local y de la sesión de gh. No se ha determinado la causa del retraso del programador remoto.
+
+## 6B. Validación del formulario APV, 31 de diciembre de 2026
+
+Aplicar el intervalo declarado de la cotización adicional solo en Isapre, omitir el porcentaje inactivo en Fonasa y solicitar el bruto antes de comparar sueldos. Mantener motor, telemetría y rutas. Registrar el cambio por NORMA_YMYL §5.4. Los dos eventos agregados de validación no permiten conocer su causa individual.
+
+| Verificación | Resultado esperado |
+| --- | --- |
+| pnpm exec playwright test calculator-states.test.ts -g "APV" | Rechazo, foco, límites, recuperación y equivalencia en Fonasa |
+| pnpm run check:correcciones | Registro válido |
+| pnpm run check:ci y pnpm run build | Sin regresiones |
+
+Resultado local. Las tres pruebas nuevas fallaron en el build anterior y pasaron en el candidato junto a dos pruebas de APV existentes, en escritorio y móvil de 375 px. Se usó Chromium 1260 y servidor aislado. Pasaron 15 pruebas de privacidad y una comprobación de error y recuperación con el transporte interceptado. El registro contiene 105 entradas válidas. check:ci pasó con 2760 pruebas y una omitida. Build con 28 controles y 9955 enlaces internos sin roturas. [Revisión independiente y paquete](../../artifacts/editorial/apv/20261231-1510-1e1e1f2e/07-publish-packet.md). Aprobación escrita registrada para la [PR #1011](https://github.com/cortega26/Monedario/pull/1011). Consultar esa PR para el estado de integración.
