@@ -21,6 +21,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { assertWeeklyExport, exportRunAtForWeek } from "./analytics-schedule.mjs";
 import {
   isExportOverdue,
   isoWeekToDateRange,
@@ -150,7 +151,7 @@ async function fetchFromR2(token, objectKey) {
   }
 
   const body = await res.text();
-  return { found: true, body };
+  return { found: true, body, lastModified: res.headers.get("last-modified") };
 }
 
 // ── Validation ───────────────────────────────────────────────────────────────
@@ -247,22 +248,24 @@ async function main() {
 
   console.error(`[fetch-analytics-export] week=${week} key=${objectKey}`);
 
-  const { found, body } = await fetchFromR2(token, objectKey);
+  const { found, body, lastModified } = await fetchFromR2(token, objectKey);
 
   if (!found) {
     if (isExportOverdue(week)) {
       console.error(
         `[fetch-analytics-export] OVERDUE: no export in R2 for ${week} past the grace window. ` +
-        `The worker cron (Monday 07:57 UTC) likely did not run or failed. Investigate the worker.`
+        `The worker cron (${exportRunAtForWeek(week).toISOString()}) likely did not run or failed. Investigate the worker.`
       );
       process.exit(1);
     }
     console.error(
       `[fetch-analytics-export] Export not yet available in R2 for ${week}. ` +
-      `The worker cron runs Monday 07:57 UTC. If today is Monday/Tuesday, the export may still be pending.`
+      `The worker cron is scheduled for ${exportRunAtForWeek(week).toISOString()}. If today is Monday/Tuesday, the export may still be pending.`
     );
     process.exit(0);
   }
+
+  assertWeeklyExport(week, lastModified);
 
   let json;
   try {

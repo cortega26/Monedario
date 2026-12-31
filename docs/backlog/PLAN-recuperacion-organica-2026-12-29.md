@@ -280,3 +280,26 @@ Aplicar el intervalo declarado de la cotización adicional solo en Isapre, omiti
 | pnpm run check:ci y pnpm run build | Sin regresiones |
 
 Resultado local. Las tres pruebas nuevas fallaron en el build anterior y pasaron en el candidato junto a dos pruebas de APV existentes, en escritorio y móvil de 375 px. Se usó Chromium 1260 y servidor aislado. Pasaron 15 pruebas de privacidad y una comprobación de error y recuperación con el transporte interceptado. El registro contiene 105 entradas válidas. check:ci pasó con 2760 pruebas y una omitida. Build con 28 controles y 9955 enlaces internos sin roturas. [Revisión independiente y paquete](../../artifacts/editorial/apv/20261231-1510-1e1e1f2e/07-publish-packet.md). Aprobación escrita registrada para la [PR #1011](https://github.com/cortega26/Monedario/pull/1011). Consultar esa PR para el estado de integración.
+
+## 6C. Cierre de analítica, 31 de diciembre de 2026
+
+La exportación manual parcial de W53 ya existe en R2. Impedir que se incorpore al informe semanal si el cierre falla. Compartir el horario real del Worker entre verificación y descarga, conservar la espera ante ausencia y rechazar una respuesta sin fecha válida. No cambiar el cron ni reescribir R2.
+
+| Verificación | Resultado esperado |
+| --- | --- |
+| pnpm exec vitest run tests/scripts/verify-analytics-worker-deployment.test.ts | Lunes 05:30 UTC, incluido el cruce de año |
+| node scripts/data-signals/fetch-analytics-export.mjs --week=2026-W52 --dry-run | Exportación previa válida |
+| node scripts/data-signals/fetch-analytics-export.mjs --week=2026-W53 --dry-run | Rechazar el corte parcial del 31 de diciembre |
+
+Resultado. El caso de cambio de año reprodujo el desfase de 147 minutos. Pasaron 40 pruebas específicas. La lectura real en modo dry-run aceptó W52 (838 filas y 2107 eventos) y rechazó la copia parcial de W53 escrita el 31 de diciembre a las 15:09:30 UTC. El primer instante aceptable de W53 es el 4 de enero de 2027 a las 05:30 UTC. La fecha de escritura evita reutilizar un corte anterior, pero no demuestra integridad de la ingesta. Si falta Last-Modified o falla la exportación, investigar el Worker antes de consumir el archivo. Para revertir, restaurar juntos ambos scripts y retirar el módulo de horario y sus pruebas nuevas.
+
+Base previa de Google Search Console. Cuatro semanas ISO completas del 30 de noviembre al 27 de diciembre de 2026, agrupando por URL canónica exacta y dividiendo la suma de clics por la suma de impresiones. Excluir la semana de despliegue. Comparar con el 4 al 31 de enero de 2027 cuando se disponga de los cuatro cierres. Separar estacionalidad de fin de año y cambios de posición antes de interpretar el CTR.
+
+| Calculadora | Clics | Impresiones | CTR |
+| --- | ---: | ---: | ---: |
+| UTM | 361 | 251020 | 0,144 % |
+| UF | 27 | 154657 | 0,017 % |
+| APV | 12 | 1345 | 0,892 % |
+| Impuesto de segunda categoría | 118 | 9010 | 1,310 % |
+
+Solo W52 incluye el desglose generativo de Chile en esta serie, con 54 clics y 4191 impresiones. No sumar al total WEB ni tratar semanas sin desglose como ceros. Los campos económicos contrastados en ocho rutas públicas coincidieron con el despliegue 812e214f. La portada y UTM mostraron Age de 1720 segundos. El detalle de las reglas de zona sigue inaccesible (HTTP 403).
