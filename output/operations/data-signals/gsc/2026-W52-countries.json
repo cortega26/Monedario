@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T15:31:01Z",
+  "fetchedAt": "2026-12-31T13:51:53Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W52",
@@ -9,60 +9,67 @@
   },
   "data": [
     {
-      "clicks": 225,
+      "clicks": 261,
       "ctr": 0.0022,
-      "impressions": 102679,
+      "impressions": 119035,
       "key": "chl",
-      "position": 9.12
+      "position": 9.15
     },
     {
       "clicks": 2,
-      "ctr": 0.009,
-      "impressions": 221,
+      "ctr": 0.0074,
+      "impressions": 269,
       "key": "arg",
-      "position": 11.09
+      "position": 11.03
     },
     {
       "clicks": 2,
-      "ctr": 0.0417,
-      "impressions": 48,
+      "ctr": 0.0385,
+      "impressions": 52,
       "key": "ven",
-      "position": 8.15
+      "position": 7.83
     },
     {
       "clicks": 1,
-      "ctr": 0.0227,
-      "impressions": 44,
+      "ctr": 0.0103,
+      "impressions": 97,
+      "key": "can",
+      "position": 9.03
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.0179,
+      "impressions": 56,
       "key": "deu",
-      "position": 8.11
+      "position": 8.2
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.0833,
+      "impressions": 12,
+      "key": "irl",
+      "position": 7.08
+    },
+    {
+      "clicks": 1,
+      "ctr": 0.0053,
+      "impressions": 187,
+      "key": "mex",
+      "position": 11.27
     },
     {
       "clicks": 1,
       "ctr": 0.0909,
       "impressions": 11,
-      "key": "irl",
-      "position": 6.73
-    },
-    {
-      "clicks": 1,
-      "ctr": 0.0061,
-      "impressions": 164,
-      "key": "mex",
-      "position": 10.59
-    },
-    {
-      "clicks": 1,
-      "ctr": 0.1111,
-      "impressions": 9,
       "key": "nzl",
-      "position": 5.67
+      "position": 6.55
     },
     {
       "clicks": 1,
-      "ctr": 0.0012,
-      "impressions": 854,
+      "ctr": 0.001,
+      "impressions": 981,
       "key": "usa",
-      "position": 9.87
+      "position": 10
     },
     {
       "clicks": 0,
@@ -95,9 +102,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 33,
+      "impressions": 40,
       "key": "aus",
-      "position": 8.21
+      "position": 8.2
     },
     {
       "clicks": 0,
@@ -116,9 +123,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 8,
       "key": "bel",
-      "position": 9.29
+      "position": 9.13
     },
     {
       "clicks": 0,
@@ -151,58 +158,51 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 44,
+      "impressions": 47,
       "key": "bol",
-      "position": 8.66
+      "position": 9.4
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 112,
+      "impressions": 125,
       "key": "bra",
-      "position": 6.38
+      "position": 6.91
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 83,
-      "key": "can",
-      "position": 9.25
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 10,
+      "impressions": 14,
       "key": "che",
-      "position": 7.3
+      "position": 7.5
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 12,
       "key": "chn",
-      "position": 4.9
+      "position": 5.33
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 106,
+      "impressions": 115,
       "key": "col",
-      "position": 12.07
+      "position": 12.34
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 9,
       "key": "cri",
-      "position": 8
+      "position": 8.33
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 4,
+      "impressions": 5,
       "key": "cub",
-      "position": 5.5
+      "position": 6
     },
     {
       "clicks": 0,
@@ -242,16 +242,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 26,
+      "impressions": 30,
       "key": "ecu",
-      "position": 9.92
+      "position": 10
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 231,
+      "impressions": 266,
       "key": "esp",
-      "position": 9.57
+      "position": 9.61
     },
     {
       "clicks": 0,
@@ -263,23 +263,23 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 22,
+      "impressions": 23,
       "key": "fra",
-      "position": 7.91
+      "position": 7.83
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 52,
+      "impressions": 58,
       "key": "gbr",
-      "position": 13.46
+      "position": 12.72
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "key": "gin",
-      "position": 12
+      "position": 11.5
     },
     {
       "clicks": 0,
@@ -319,16 +319,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 5,
       "key": "idn",
-      "position": 13.33
+      "position": 11.6
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 16,
+      "impressions": 17,
       "key": "ind",
-      "position": 8.56
+      "position": 8.59
     },
     {
       "clicks": 0,
@@ -347,16 +347,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "key": "isr",
-      "position": 27.5
+      "position": 20
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 22,
+      "impressions": 30,
       "key": "ita",
-      "position": 8.73
+      "position": 8.77
     },
     {
       "clicks": 0,
@@ -368,9 +368,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 5,
+      "impressions": 8,
       "key": "jpn",
-      "position": 5
+      "position": 6.75
     },
     {
       "clicks": 0,
@@ -417,9 +417,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 1,
+      "impressions": 2,
       "key": "mar",
-      "position": 12
+      "position": 15
     },
     {
       "clicks": 0,
@@ -445,9 +445,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
+      "impressions": 11,
       "key": "mys",
-      "position": 6.7
+      "position": 7.27
     },
     {
       "clicks": 0,
@@ -466,9 +466,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 11,
+      "impressions": 14,
       "key": "nld",
-      "position": 8.64
+      "position": 8
     },
     {
       "clicks": 0,
@@ -501,44 +501,51 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 10,
-      "key": "pan",
-      "position": 8.1
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
-      "impressions": 146,
-      "key": "per",
-      "position": 12.01
-    },
-    {
-      "clicks": 0,
-      "ctr": 0,
       "impressions": 11,
+      "key": "pan",
+      "position": 8.36
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 159,
+      "key": "per",
+      "position": 12.11
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 14,
       "key": "phl",
-      "position": 5.18
+      "position": 7.43
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "key": "pol",
-      "position": 6.67
+      "position": 10.5
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 3,
+      "impressions": 4,
       "key": "prt",
-      "position": 5.67
+      "position": 6
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 13,
+      "impressions": 18,
       "key": "pry",
-      "position": 10.15
+      "position": 10.5
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "key": "qat",
+      "position": 11
     },
     {
       "clicks": 0,
@@ -557,9 +564,16 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "key": "sau",
-      "position": 10.5
+      "position": 9.67
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
+      "key": "sen",
+      "position": 8
     },
     {
       "clicks": 0,
@@ -571,9 +585,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 9,
+      "impressions": 12,
       "key": "slv",
-      "position": 16.67
+      "position": 16.83
     },
     {
       "clicks": 0,
@@ -592,9 +606,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 17,
       "key": "swe",
-      "position": 7.53
+      "position": 7.71
     },
     {
       "clicks": 0,
@@ -606,9 +620,9 @@
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 7,
+      "impressions": 9,
       "key": "tha",
-      "position": 10.14
+      "position": 9.89
     },
     {
       "clicks": 0,
@@ -628,36 +642,43 @@
       "clicks": 0,
       "ctr": 0,
       "impressions": 1,
+      "key": "tur",
+      "position": 9
+    },
+    {
+      "clicks": 0,
+      "ctr": 0,
+      "impressions": 1,
       "key": "uga",
       "position": 7
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 2,
+      "impressions": 3,
       "key": "ukr",
       "position": 11
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 15,
+      "impressions": 16,
       "key": "ury",
-      "position": 8.27
+      "position": 8.31
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 14,
+      "impressions": 20,
       "key": "vnm",
-      "position": 7.29
+      "position": 7.65
     },
     {
       "clicks": 0,
       "ctr": 0,
-      "impressions": 8,
+      "impressions": 11,
       "key": "zaf",
-      "position": 13.75
+      "position": 14.55
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T15:35:15Z",
+  "fetchedAt": "2026-12-31T13:56:02Z",
   "schemaVersion": 1,
   "source": "gsc-url-inspection",
   "week": "2026-W52",
@@ -9,13 +9,13 @@
   },
   "summary": {
     "total": 186,
-    "indexed": 172,
-    "notIndexed": 9,
+    "indexed": 170,
+    "notIndexed": 11,
     "other": 5,
-    "indexedPct": 92,
+    "indexedPct": 91,
     "byCoverage": {
-      "Submitted and indexed": 172,
-      "Crawled - currently not indexed": 9,
+      "Submitted and indexed": 170,
+      "Crawled - currently not indexed": 11,
       "Blocked due to access forbidden (403)": 3,
       "Discovered - currently not indexed": 2
     }
@@ -25,7 +25,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-28",
+      "lastCrawl": "2026-12-31",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/",
       "verdict": "PASS"
@@ -81,7 +81,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-26",
+      "lastCrawl": "2026-12-28",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/actualizador-inflacion/",
       "verdict": "PASS"
@@ -105,7 +105,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/comisiones-afp/",
       "verdict": "PASS"
@@ -113,7 +113,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/conversor-uf/",
       "verdict": "PASS"
@@ -121,7 +121,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/conversor-utm/",
       "verdict": "PASS"
@@ -129,7 +129,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-25",
+      "lastCrawl": "2026-12-29",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/credito-consumo/",
       "verdict": "PASS"
@@ -137,7 +137,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-28",
+      "lastCrawl": "2026-12-31",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/deposito-a-plazo/",
       "verdict": "PASS"
@@ -169,7 +169,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-26",
+      "lastCrawl": "2026-12-31",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
       "verdict": "PASS"
@@ -193,7 +193,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/operacion-renta/",
       "verdict": "PASS"
@@ -201,7 +201,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-28",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/prepago-credito/",
       "verdict": "PASS"
@@ -209,7 +209,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-25",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/reajuste-arriendo/",
       "verdict": "PASS"
@@ -225,7 +225,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-29",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/simulador-jubilacion/",
       "verdict": "PASS"
@@ -241,7 +241,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-27",
+      "lastCrawl": "2026-12-31",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/calculadoras/sueldo-liquido/",
       "verdict": "PASS"
@@ -465,7 +465,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-08-22",
+      "lastCrawl": "2026-12-31",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/glosario/fonasa/",
       "verdict": "PASS"
@@ -897,7 +897,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-06",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/dl-830-codigo-tributario/",
       "verdict": "PASS"
@@ -927,12 +927,12 @@
       "verdict": "NEUTRAL"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
+      "coverageState": "Crawled - currently not indexed",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "lastCrawl": "2026-08-22",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/ley-19496-proteccion-consumidor/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -943,12 +943,12 @@
       "verdict": "PASS"
     },
     {
-      "coverageState": "Submitted and indexed",
-      "indexingState": "INDEXING_ALLOWED",
+      "coverageState": "Crawled - currently not indexed",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "lastCrawl": "2026-08-22",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/leyes/ley-19728-seguro-cesantia/",
-      "verdict": "PASS"
+      "verdict": "NEUTRAL"
     },
     {
       "coverageState": "Submitted and indexed",
@@ -1209,7 +1209,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-19",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
       "verdict": "PASS"
@@ -1297,7 +1297,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-20",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
       "verdict": "PASS"
@@ -1321,7 +1321,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-19",
+      "lastCrawl": "2026-12-27",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/licencia-medica-desde-que-dia-pagan/",
       "verdict": "PASS"
@@ -1409,7 +1409,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-19",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/",
       "verdict": "PASS"
@@ -1457,7 +1457,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-09-13",
+      "lastCrawl": "2026-12-28",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/sueldo-imponible-chile/",
       "verdict": "PASS"
@@ -1465,7 +1465,7 @@
     {
       "coverageState": "Submitted and indexed",
       "indexingState": "INDEXING_ALLOWED",
-      "lastCrawl": "2026-12-20",
+      "lastCrawl": "2026-12-30",
       "robotsTxtState": "ALLOWED",
       "url": "https://monedario.cl/posts/suplantacion-identidad-creditos-no-reconocidos/",
       "verdict": "PASS"

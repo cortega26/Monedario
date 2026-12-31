@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T15:31:01Z",
+  "fetchedAt": "2026-12-31T13:51:53Z",
   "schemaVersion": 1,
   "source": "gsc",
   "week": "2026-W52",
@@ -7,279 +7,831 @@
     "from": "2026-12-21",
     "to": "2026-12-27"
   },
+  "propertyDaily": [
+    {
+      "date": "2026-12-21",
+      "clicks": 43,
+      "impressions": 22137
+    },
+    {
+      "date": "2026-12-22",
+      "clicks": 45,
+      "impressions": 20695
+    },
+    {
+      "date": "2026-12-23",
+      "clicks": 38,
+      "impressions": 17740
+    },
+    {
+      "date": "2026-12-24",
+      "clicks": 16,
+      "impressions": 14128
+    },
+    {
+      "date": "2026-12-25",
+      "clicks": 48,
+      "impressions": 13729
+    },
+    {
+      "date": "2026-12-26",
+      "clicks": 44,
+      "impressions": 16821
+    },
+    {
+      "date": "2026-12-27",
+      "clicks": 37,
+      "impressions": 16741
+    }
+  ],
+  "generativeChile": {
+    "daily": [
+      {
+        "date": "2026-12-21",
+        "clicks": 8,
+        "impressions": 772
+      },
+      {
+        "date": "2026-12-22",
+        "clicks": 12,
+        "impressions": 736
+      },
+      {
+        "date": "2026-12-23",
+        "clicks": 8,
+        "impressions": 702
+      },
+      {
+        "date": "2026-12-24",
+        "clicks": 3,
+        "impressions": 428
+      },
+      {
+        "date": "2026-12-25",
+        "clicks": 7,
+        "impressions": 421
+      },
+      {
+        "date": "2026-12-26",
+        "clicks": 7,
+        "impressions": 523
+      },
+      {
+        "date": "2026-12-27",
+        "clicks": 9,
+        "impressions": 609
+      }
+    ],
+    "webDaily": [
+      {
+        "date": "2026-12-21",
+        "clicks": 41,
+        "impressions": 21758
+      },
+      {
+        "date": "2026-12-22",
+        "clicks": 42,
+        "impressions": 20284
+      },
+      {
+        "date": "2026-12-23",
+        "clicks": 38,
+        "impressions": 17389
+      },
+      {
+        "date": "2026-12-24",
+        "clicks": 16,
+        "impressions": 13576
+      },
+      {
+        "date": "2026-12-25",
+        "clicks": 46,
+        "impressions": 13439
+      },
+      {
+        "date": "2026-12-26",
+        "clicks": 42,
+        "impressions": 16233
+      },
+      {
+        "date": "2026-12-27",
+        "clicks": 36,
+        "impressions": 16356
+      }
+    ],
+    "pages": [
+      {
+        "page": "/calculadoras/prepago-credito/",
+        "clicks": 10,
+        "impressions": 176
+      },
+      {
+        "page": "/calculadoras/operacion-renta/",
+        "clicks": 9,
+        "impressions": 219
+      },
+      {
+        "page": "/calculadoras/deposito-a-plazo/",
+        "clicks": 6,
+        "impressions": 649
+      },
+      {
+        "page": "/calculadoras/impuesto-segunda-categoria/",
+        "clicks": 5,
+        "impressions": 532
+      },
+      {
+        "page": "/calculadoras/actualizador-inflacion/",
+        "clicks": 3,
+        "impressions": 165
+      },
+      {
+        "page": "/calculadoras/credito-consumo/",
+        "clicks": 3,
+        "impressions": 126
+      },
+      {
+        "page": "/calculadoras/simulador-renegociacion/",
+        "clicks": 3,
+        "impressions": 29
+      },
+      {
+        "page": "/calculadoras/apv/",
+        "clicks": 2,
+        "impressions": 111
+      },
+      {
+        "page": "/calculadoras/seguro-cesantia/",
+        "clicks": 2,
+        "impressions": 166
+      },
+      {
+        "page": "/calculadoras/comisiones-afp/",
+        "clicks": 1,
+        "impressions": 103
+      },
+      {
+        "page": "/calculadoras/conversor-uf/",
+        "clicks": 1,
+        "impressions": 113
+      },
+      {
+        "page": "/calculadoras/dividendo-hipotecario/",
+        "clicks": 1,
+        "impressions": 41
+      },
+      {
+        "page": "/calculadoras/reajuste-arriendo/",
+        "clicks": 1,
+        "impressions": 52
+      },
+      {
+        "page": "/glosario/cuenta-rut/",
+        "clicks": 1,
+        "impressions": 10
+      },
+      {
+        "page": "/posts/como-salir-boletin-comercial-chile/",
+        "clicks": 1,
+        "impressions": 57
+      },
+      {
+        "page": "/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
+        "clicks": 1,
+        "impressions": 35
+      },
+      {
+        "page": "/posts/deposito-a-plazo-uf-vs-pesos/",
+        "clicks": 1,
+        "impressions": 72
+      },
+      {
+        "page": "/posts/descuentos-de-sueldo/",
+        "clicks": 1,
+        "impressions": 13
+      },
+      {
+        "page": "/posts/primer-empleo-chile-guia-completa/",
+        "clicks": 1,
+        "impressions": 9
+      },
+      {
+        "page": "/posts/que-es-la-uf/",
+        "clicks": 1,
+        "impressions": 2
+      },
+      {
+        "page": "/",
+        "clicks": 0,
+        "impressions": 5
+      },
+      {
+        "page": "/apoyar/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/calculadoras/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/calculadoras/boleta-honorarios-liquido/",
+        "clicks": 0,
+        "impressions": 13
+      },
+      {
+        "page": "/calculadoras/conversor-utm/",
+        "clicks": 0,
+        "impressions": 697
+      },
+      {
+        "page": "/calculadoras/finiquito-indemnizacion/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/calculadoras/gratificacion-legal/",
+        "clicks": 0,
+        "impressions": 25
+      },
+      {
+        "page": "/calculadoras/interes-compuesto/",
+        "clicks": 0,
+        "impressions": 31
+      },
+      {
+        "page": "/calculadoras/iva/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/calculadoras/simulador-jubilacion/",
+        "clicks": 0,
+        "impressions": 31
+      },
+      {
+        "page": "/calculadoras/sueldo-liquido/",
+        "clicks": 0,
+        "impressions": 92
+      },
+      {
+        "page": "/calculadoras/tarjeta-credito/",
+        "clicks": 0,
+        "impressions": 28
+      },
+      {
+        "page": "/calendario/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/como-usamos-los-datos/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/glosario/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/cmf/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/credito-hipotecario/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/ctc/",
+        "clicks": 0,
+        "impressions": 35
+      },
+      {
+        "page": "/glosario/custodia/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/dicom/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/isapre/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/lpc/",
+        "clicks": 0,
+        "impressions": 7
+      },
+      {
+        "page": "/glosario/renta-imponible/",
+        "clicks": 0,
+        "impressions": 8
+      },
+      {
+        "page": "/glosario/sernac/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/spread/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/tmc/",
+        "clicks": 0,
+        "impressions": 4
+      },
+      {
+        "page": "/glosario/tope-imponible/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/glosario/uta/",
+        "clicks": 0,
+        "impressions": 13
+      },
+      {
+        "page": "/glosario/utm/",
+        "clicks": 0,
+        "impressions": 3
+      },
+      {
+        "page": "/guias/ahorro-e-inversion/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/guias/finanzas-migrantes/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/guias/pensiones-afp/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/guias/presupuesto-control-financiero/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/guias/seguridad-financiera/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/guias/uf-costo-de-vida/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/leyes/ley-18469-fonasa/",
+        "clicks": 0,
+        "impressions": 7
+      },
+      {
+        "page": "/leyes/ley-20027-credito-aval-estado/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/leyes/ley-20555-sernac-financiero/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/leyes/ley-21521-fintech/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/metodologia/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
+        "clicks": 0,
+        "impressions": 9
+      },
+      {
+        "page": "/posts/bancos-y-fintech-chile/",
+        "clicks": 0,
+        "impressions": 21
+      },
+      {
+        "page": "/posts/cae-costo-real-credito-chile/",
+        "clicks": 0,
+        "impressions": 7
+      },
+      {
+        "page": "/posts/como-calcular-sueldo-liquido/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/posts/como-cambiarse-de-afp/",
+        "clicks": 0,
+        "impressions": 16
+      },
+      {
+        "page": "/posts/como-invertir-en-etfs-desde-chile/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/posts/como-leer-cartola-afp-chile/",
+        "clicks": 0,
+        "impressions": 5
+      },
+      {
+        "page": "/posts/cotizacion-voluntaria-afp-independiente/",
+        "clicks": 0,
+        "impressions": 3
+      },
+      {
+        "page": "/posts/credito-hipotecario-chile-guia-completa/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/posts/donde-ver-si-estoy-en-dicom-gratis/",
+        "clicks": 0,
+        "impressions": 3
+      },
+      {
+        "page": "/posts/finanzas-para-migrantes-chile/",
+        "clicks": 0,
+        "impressions": 5
+      },
+      {
+        "page": "/posts/fonasa-vs-isapre-comparativa/",
+        "clicks": 0,
+        "impressions": 6
+      },
+      {
+        "page": "/posts/fondo-emergencia-chile/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/posts/fondos-afp-a-b-c-d-e/",
+        "clicks": 0,
+        "impressions": 4
+      },
+      {
+        "page": "/posts/fondos-mutuos-comisiones-rescate-impuestos/",
+        "clicks": 0,
+        "impressions": 11
+      },
+      {
+        "page": "/posts/fraude-tarjeta-que-hacer/",
+        "clicks": 0,
+        "impressions": 187
+      },
+      {
+        "page": "/posts/impuesto-global-complementario-chile/",
+        "clicks": 0,
+        "impressions": 29
+      },
+      {
+        "page": "/posts/informe-deudas-cmf-vs-dicom/",
+        "clicks": 0,
+        "impressions": 76
+      },
+      {
+        "page": "/posts/liquidacion-de-sueldo/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/posts/que-es-el-ipc-chile-como-se-calcula/",
+        "clicks": 0,
+        "impressions": 2
+      },
+      {
+        "page": "/posts/que-es-la-cuenta-2-afp/",
+        "clicks": 0,
+        "impressions": 5
+      },
+      {
+        "page": "/posts/reajuste-arriendo-uf-ipc-chile/",
+        "clicks": 0,
+        "impressions": 15
+      },
+      {
+        "page": "/posts/suplantacion-identidad-creditos-no-reconocidos/",
+        "clicks": 0,
+        "impressions": 9
+      },
+      {
+        "page": "/posts/tarjeta-credito-costo-real-chile/",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "page": "/posts/utm-chile-que-es-como-funciona/",
+        "clicks": 0,
+        "impressions": 63
+      },
+      {
+        "page": "/uf-hoy/",
+        "clicks": 0,
+        "impressions": 1
+      }
+    ]
+  },
   "data": [
     {
       "page": "https://monedario.cl/calculadoras/conversor-utm/",
-      "clicks": 58,
-      "impressions": 54865,
+      "clicks": 66,
+      "impressions": 61746,
       "ctr": 0.0011,
       "position": 7.87
     },
     {
       "page": "https://monedario.cl/calculadoras/operacion-renta/",
-      "clicks": 42,
-      "impressions": 681,
-      "ctr": 0.0617,
-      "position": 5.58
+      "clicks": 47,
+      "impressions": 771,
+      "ctr": 0.061,
+      "position": 5.57
     },
     {
       "page": "https://monedario.cl/calculadoras/seguro-cesantia/",
-      "clicks": 25,
-      "impressions": 1818,
-      "ctr": 0.0138,
-      "position": 7.27
+      "clicks": 30,
+      "impressions": 2092,
+      "ctr": 0.0143,
+      "position": 7.25
     },
     {
       "page": "https://monedario.cl/calculadoras/impuesto-segunda-categoria/",
-      "clicks": 21,
-      "impressions": 2503,
-      "ctr": 0.0084,
-      "position": 6.38
+      "clicks": 25,
+      "impressions": 2603,
+      "ctr": 0.0096,
+      "position": 6.43
     },
     {
       "page": "https://monedario.cl/calculadoras/credito-consumo/",
-      "clicks": 18,
-      "impressions": 768,
-      "ctr": 0.0234,
-      "position": 7.98
-    },
-    {
-      "page": "https://monedario.cl/calculadoras/prepago-credito/",
-      "clicks": 14,
-      "impressions": 409,
-      "ctr": 0.0342,
-      "position": 6.26
+      "clicks": 19,
+      "impressions": 902,
+      "ctr": 0.0211,
+      "position": 7.8
     },
     {
       "page": "https://monedario.cl/calculadoras/actualizador-inflacion/",
-      "clicks": 13,
-      "impressions": 3679,
+      "clicks": 15,
+      "impressions": 4289,
       "ctr": 0.0035,
-      "position": 7.78
+      "position": 7.75
+    },
+    {
+      "page": "https://monedario.cl/calculadoras/prepago-credito/",
+      "clicks": 15,
+      "impressions": 483,
+      "ctr": 0.0311,
+      "position": 5.97
     },
     {
       "page": "https://monedario.cl/calculadoras/deposito-a-plazo/",
-      "clicks": 11,
-      "impressions": 2853,
-      "ctr": 0.0039,
-      "position": 10.08
-    },
-    {
-      "page": "https://monedario.cl/calculadoras/reajuste-arriendo/",
-      "clicks": 4,
-      "impressions": 433,
-      "ctr": 0.0092,
-      "position": 8.78
+      "clicks": 13,
+      "impressions": 3492,
+      "ctr": 0.0037,
+      "position": 9.96
     },
     {
       "page": "https://monedario.cl/calculadoras/simulador-renegociacion/",
-      "clicks": 4,
-      "impressions": 72,
-      "ctr": 0.0556,
-      "position": 6.39
+      "clicks": 6,
+      "impressions": 90,
+      "ctr": 0.0667,
+      "position": 6.31
+    },
+    {
+      "page": "https://monedario.cl/calculadoras/reajuste-arriendo/",
+      "clicks": 5,
+      "impressions": 579,
+      "ctr": 0.0086,
+      "position": 8.56
     },
     {
       "page": "https://monedario.cl/calculadoras/apv/",
-      "clicks": 3,
-      "impressions": 371,
-      "ctr": 0.0081,
-      "position": 12.01
+      "clicks": 4,
+      "impressions": 466,
+      "ctr": 0.0086,
+      "position": 11.24
     },
     {
       "page": "https://monedario.cl/calculadoras/conversor-uf/",
-      "clicks": 3,
-      "impressions": 25808,
+      "clicks": 4,
+      "impressions": 31911,
       "ctr": 0.0001,
-      "position": 10.62
+      "position": 10.59
     },
     {
       "page": "https://monedario.cl/posts/deposito-a-plazo-uf-vs-pesos/",
       "clicks": 3,
-      "impressions": 115,
-      "ctr": 0.0261,
-      "position": 6.46
+      "impressions": 132,
+      "ctr": 0.0227,
+      "position": 6.45
+    },
+    {
+      "page": "https://monedario.cl/",
+      "clicks": 2,
+      "impressions": 43,
+      "ctr": 0.0465,
+      "position": 14.28
     },
     {
       "page": "https://monedario.cl/glosario/cuenta-rut/",
       "clicks": 2,
-      "impressions": 1237,
-      "ctr": 0.0016,
-      "position": 7.53
+      "impressions": 1429,
+      "ctr": 0.0014,
+      "position": 7.74
     },
     {
       "page": "https://monedario.cl/glosario/uta/",
       "clicks": 2,
-      "impressions": 829,
-      "ctr": 0.0024,
-      "position": 7.26
+      "impressions": 918,
+      "ctr": 0.0022,
+      "position": 7.21
+    },
+    {
+      "page": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
+      "clicks": 2,
+      "impressions": 345,
+      "ctr": 0.0058,
+      "position": 3.41
     },
     {
       "page": "https://monedario.cl/calculadoras/comisiones-afp/",
       "clicks": 1,
-      "impressions": 727,
-      "ctr": 0.0014,
-      "position": 15.16
+      "impressions": 816,
+      "ctr": 0.0012,
+      "position": 14.95
+    },
+    {
+      "page": "https://monedario.cl/calculadoras/dividendo-hipotecario/",
+      "clicks": 1,
+      "impressions": 360,
+      "ctr": 0.0028,
+      "position": 8.05
     },
     {
       "page": "https://monedario.cl/calculadoras/simulador-jubilacion/",
       "clicks": 1,
-      "impressions": 763,
-      "ctr": 0.0013,
-      "position": 12.81
+      "impressions": 865,
+      "ctr": 0.0012,
+      "position": 12.91
     },
     {
       "page": "https://monedario.cl/calculadoras/sueldo-liquido/",
       "clicks": 1,
-      "impressions": 820,
-      "ctr": 0.0012,
-      "position": 11.62
+      "impressions": 954,
+      "ctr": 0.001,
+      "position": 11.55
     },
     {
       "page": "https://monedario.cl/posts/como-salir-boletin-comercial-chile/",
       "clicks": 1,
-      "impressions": 146,
-      "ctr": 0.0068,
-      "position": 12.6
+      "impressions": 162,
+      "ctr": 0.0062,
+      "position": 16.76
     },
     {
       "page": "https://monedario.cl/posts/cuanto-descuenta-la-afp-de-tu-sueldo/",
       "clicks": 1,
-      "impressions": 204,
-      "ctr": 0.0049,
-      "position": 14.53
+      "impressions": 223,
+      "ctr": 0.0045,
+      "position": 14.57
     },
     {
       "page": "https://monedario.cl/posts/descuentos-de-sueldo/",
       "clicks": 1,
-      "impressions": 61,
-      "ctr": 0.0164,
-      "position": 33.13
+      "impressions": 68,
+      "ctr": 0.0147,
+      "position": 34.44
     },
     {
       "page": "https://monedario.cl/posts/impuesto-global-complementario-chile/",
       "clicks": 1,
-      "impressions": 215,
-      "ctr": 0.0047,
-      "position": 12.14
-    },
-    {
-      "page": "https://monedario.cl/posts/informe-deudas-cmf-vs-dicom/",
-      "clicks": 1,
-      "impressions": 294,
-      "ctr": 0.0034,
-      "position": 3.64
+      "impressions": 263,
+      "ctr": 0.0038,
+      "position": 12.3
     },
     {
       "page": "https://monedario.cl/posts/primer-empleo-chile-guia-completa/",
       "clicks": 1,
-      "impressions": 36,
-      "ctr": 0.0278,
-      "position": 12.47
+      "impressions": 41,
+      "ctr": 0.0244,
+      "position": 13.51
     },
     {
       "page": "https://monedario.cl/posts/que-es-la-uf/",
       "clicks": 1,
-      "impressions": 25,
-      "ctr": 0.04,
-      "position": 20.48
+      "impressions": 33,
+      "ctr": 0.0303,
+      "position": 21.88
     },
     {
       "page": "https://monedario.cl/posts/suplantacion-identidad-creditos-no-reconocidos/",
       "clicks": 1,
-      "impressions": 33,
-      "ctr": 0.0303,
-      "position": 6.61
-    },
-    {
-      "page": "https://monedario.cl/",
-      "clicks": 0,
-      "impressions": 29,
-      "ctr": 0,
-      "position": 11.69
+      "impressions": 38,
+      "ctr": 0.0263,
+      "position": 6.63
     },
     {
       "page": "https://monedario.cl/acerca-de/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 4,
       "ctr": 0,
       "position": 1
     },
     {
       "page": "https://monedario.cl/apoyar/",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 6,
       "ctr": 0,
-      "position": 4.67
+      "position": 2.83
+    },
+    {
+      "page": "https://monedario.cl/autor/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
     },
     {
       "page": "https://monedario.cl/calculadoras/",
       "clicks": 0,
-      "impressions": 64,
+      "impressions": 82,
       "ctr": 0,
-      "position": 10.66
+      "position": 13.85
     },
     {
       "page": "https://monedario.cl/calculadoras/boleta-honorarios-liquido/",
       "clicks": 0,
-      "impressions": 113,
+      "impressions": 127,
       "ctr": 0,
-      "position": 8.73
-    },
-    {
-      "page": "https://monedario.cl/calculadoras/dividendo-hipotecario/",
-      "clicks": 0,
-      "impressions": 293,
-      "ctr": 0,
-      "position": 7.96
+      "position": 8.62
     },
     {
       "page": "https://monedario.cl/calculadoras/finiquito-indemnizacion/",
       "clicks": 0,
-      "impressions": 69,
+      "impressions": 84,
       "ctr": 0,
-      "position": 34.06
+      "position": 31.7
     },
     {
       "page": "https://monedario.cl/calculadoras/gratificacion-legal/",
       "clicks": 0,
-      "impressions": 175,
+      "impressions": 184,
       "ctr": 0,
-      "position": 10.83
+      "position": 10.84
     },
     {
       "page": "https://monedario.cl/calculadoras/interes-compuesto/",
       "clicks": 0,
-      "impressions": 414,
+      "impressions": 531,
       "ctr": 0,
-      "position": 8.37
+      "position": 8.1
     },
     {
       "page": "https://monedario.cl/calculadoras/iva/",
       "clicks": 0,
-      "impressions": 159,
+      "impressions": 166,
       "ctr": 0,
-      "position": 9.36
+      "position": 9.35
     },
     {
       "page": "https://monedario.cl/calculadoras/tarjeta-credito/",
       "clicks": 0,
-      "impressions": 235,
+      "impressions": 292,
       "ctr": 0,
-      "position": 9.59
+      "position": 9.13
     },
     {
       "page": "https://monedario.cl/calendario/",
       "clicks": 0,
-      "impressions": 48,
+      "impressions": 60,
       "ctr": 0,
-      "position": 49.75
+      "position": 50.63
     },
     {
       "page": "https://monedario.cl/como-usamos-los-datos/",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 15,
       "ctr": 0,
-      "position": 8.71
+      "position": 8.67
     },
     {
       "page": "https://monedario.cl/correcciones/",
@@ -291,16 +843,16 @@
     {
       "page": "https://monedario.cl/glosario/",
       "clicks": 0,
-      "impressions": 29,
+      "impressions": 31,
       "ctr": 0,
-      "position": 52.03
+      "position": 50.87
     },
     {
       "page": "https://monedario.cl/glosario/afc/",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 29,
       "ctr": 0,
-      "position": 12.83
+      "position": 13.52
     },
     {
       "page": "https://monedario.cl/glosario/apv/",
@@ -319,9 +871,9 @@
     {
       "page": "https://monedario.cl/glosario/cic/",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 26,
       "ctr": 0,
-      "position": 9.79
+      "position": 10.15
     },
     {
       "page": "https://monedario.cl/glosario/clave-unica/",
@@ -333,9 +885,9 @@
     {
       "page": "https://monedario.cl/glosario/cmf/",
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 27,
       "ctr": 0,
-      "position": 20.64
+      "position": 20.56
     },
     {
       "page": "https://monedario.cl/glosario/copago/",
@@ -347,9 +899,9 @@
     {
       "page": "https://monedario.cl/glosario/corredor-bolsa/",
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 52,
       "ctr": 0,
-      "position": 28.38
+      "position": 28.29
     },
     {
       "page": "https://monedario.cl/glosario/credito-aval-estado/",
@@ -368,37 +920,37 @@
     {
       "page": "https://monedario.cl/glosario/ctc/",
       "clicks": 0,
-      "impressions": 237,
+      "impressions": 270,
       "ctr": 0,
-      "position": 6.59
+      "position": 6.73
     },
     {
       "page": "https://monedario.cl/glosario/custodia/",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 21,
       "ctr": 0,
-      "position": 22.19
+      "position": 19.52
     },
     {
       "page": "https://monedario.cl/glosario/dicom/",
       "clicks": 0,
-      "impressions": 57,
+      "impressions": 64,
       "ctr": 0,
-      "position": 13.84
+      "position": 14.11
     },
     {
       "page": "https://monedario.cl/glosario/etf/",
       "clicks": 0,
-      "impressions": 86,
+      "impressions": 97,
       "ctr": 0,
-      "position": 24.37
+      "position": 25.62
     },
     {
       "page": "https://monedario.cl/glosario/fondo-emergencia/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 10
+      "position": 7.33
     },
     {
       "page": "https://monedario.cl/glosario/ges/",
@@ -410,16 +962,16 @@
     {
       "page": "https://monedario.cl/glosario/global-complementario/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 5,
       "ctr": 0,
-      "position": 5
+      "position": 6.6
     },
     {
       "page": "https://monedario.cl/glosario/impuesto-unico/",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 14,
       "ctr": 0,
-      "position": 15.33
+      "position": 15.14
     },
     {
       "page": "https://monedario.cl/glosario/ipc/",
@@ -438,58 +990,58 @@
     {
       "page": "https://monedario.cl/glosario/iva/",
       "clicks": 0,
-      "impressions": 60,
+      "impressions": 75,
       "ctr": 0,
-      "position": 24.68
+      "position": 25.63
     },
     {
       "page": "https://monedario.cl/glosario/liquidez/",
       "clicks": 0,
-      "impressions": 42,
+      "impressions": 45,
       "ctr": 0,
-      "position": 12.95
+      "position": 13.31
     },
     {
       "page": "https://monedario.cl/glosario/lpc/",
       "clicks": 0,
-      "impressions": 62,
+      "impressions": 68,
       "ctr": 0,
-      "position": 9.73
+      "position": 9.49
     },
     {
       "page": "https://monedario.cl/glosario/renta-imponible/",
       "clicks": 0,
-      "impressions": 180,
+      "impressions": 200,
       "ctr": 0,
-      "position": 21.06
+      "position": 20.85
     },
     {
       "page": "https://monedario.cl/glosario/rescate/",
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 36,
       "ctr": 0,
-      "position": 10.17
+      "position": 10.19
     },
     {
       "page": "https://monedario.cl/glosario/sbif/",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 5,
       "ctr": 0,
-      "position": 9.75
+      "position": 10
     },
     {
       "page": "https://monedario.cl/glosario/seguro-cesantia/",
       "clicks": 0,
-      "impressions": 90,
+      "impressions": 106,
       "ctr": 0,
-      "position": 28.18
+      "position": 26.91
     },
     {
       "page": "https://monedario.cl/glosario/sernac/",
       "clicks": 0,
-      "impressions": 86,
+      "impressions": 93,
       "ctr": 0,
-      "position": 9.77
+      "position": 9.71
     },
     {
       "page": "https://monedario.cl/glosario/sii/",
@@ -501,9 +1053,9 @@
     {
       "page": "https://monedario.cl/glosario/spread/",
       "clicks": 0,
-      "impressions": 85,
+      "impressions": 109,
       "ctr": 0,
-      "position": 24.56
+      "position": 25.12
     },
     {
       "page": "https://monedario.cl/glosario/sueldo-bruto/",
@@ -515,16 +1067,16 @@
     {
       "page": "https://monedario.cl/glosario/tmc/",
       "clicks": 0,
-      "impressions": 38,
+      "impressions": 45,
       "ctr": 0,
-      "position": 11.21
+      "position": 10.22
     },
     {
       "page": "https://monedario.cl/glosario/tope-imponible/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 10,
       "ctr": 0,
-      "position": 8.38
+      "position": 9
     },
     {
       "page": "https://monedario.cl/glosario/uf/",
@@ -536,23 +1088,23 @@
     {
       "page": "https://monedario.cl/glosario/utm/",
       "clicks": 0,
-      "impressions": 28,
+      "impressions": 31,
       "ctr": 0,
-      "position": 38.14
+      "position": 36.94
     },
     {
       "page": "https://monedario.cl/guias/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 11,
       "ctr": 0,
-      "position": 8.22
+      "position": 6.91
     },
     {
       "page": "https://monedario.cl/guias/ahorro-e-inversion/",
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 28,
       "ctr": 0,
-      "position": 53.64
+      "position": 53.39
     },
     {
       "page": "https://monedario.cl/guias/bancos-fintech/",
@@ -564,9 +1116,9 @@
     {
       "page": "https://monedario.cl/guias/deuda-credito/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 21,
       "ctr": 0,
-      "position": 49.05
+      "position": 48.81
     },
     {
       "page": "https://monedario.cl/guias/empleo-ingresos/",
@@ -585,44 +1137,44 @@
     {
       "page": "https://monedario.cl/guias/finanzas-migrantes/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 10
+      "position": 13.33
     },
     {
       "page": "https://monedario.cl/guias/impuestos-personas/",
       "clicks": 0,
-      "impressions": 32,
+      "impressions": 38,
       "ctr": 0,
-      "position": 53.25
+      "position": 52.79
     },
     {
       "page": "https://monedario.cl/guias/impuestos-personas/operacion-renta/",
       "clicks": 0,
-      "impressions": 55,
+      "impressions": 61,
       "ctr": 0,
-      "position": 14.82
+      "position": 15.15
     },
     {
       "page": "https://monedario.cl/guias/pensiones-afp/",
       "clicks": 0,
-      "impressions": 97,
+      "impressions": 111,
       "ctr": 0,
-      "position": 27.77
+      "position": 27.53
     },
     {
       "page": "https://monedario.cl/guias/presupuesto-control-financiero/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 5,
       "ctr": 0,
-      "position": 6
+      "position": 16
     },
     {
       "page": "https://monedario.cl/guias/seguridad-financiera/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 11,
       "ctr": 0,
-      "position": 14.88
+      "position": 12.09
     },
     {
       "page": "https://monedario.cl/guias/seguridad-financiera/fraude-cargo-no-reconocido/",
@@ -634,23 +1186,23 @@
     {
       "page": "https://monedario.cl/guias/sueldo-remuneraciones/",
       "clicks": 0,
-      "impressions": 93,
+      "impressions": 112,
       "ctr": 0,
-      "position": 43.4
+      "position": 44.37
     },
     {
       "page": "https://monedario.cl/guias/uf-costo-de-vida/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 10,
       "ctr": 0,
-      "position": 23.56
+      "position": 26.6
     },
     {
       "page": "https://monedario.cl/leyes/",
       "clicks": 0,
-      "impressions": 18,
+      "impressions": 22,
       "ctr": 0,
-      "position": 28
+      "position": 26.23
     },
     {
       "page": "https://monedario.cl/leyes/codigo-del-trabajo/",
@@ -669,9 +1221,9 @@
     {
       "page": "https://monedario.cl/leyes/dl-830-codigo-tributario/",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
-      "position": 40.33
+      "position": 40.29
     },
     {
       "page": "https://monedario.cl/leyes/ley-18010-credito-dinero/",
@@ -683,9 +1235,9 @@
     {
       "page": "https://monedario.cl/leyes/ley-18469-fonasa/",
       "clicks": 0,
-      "impressions": 37,
+      "impressions": 39,
       "ctr": 0,
-      "position": 7.41
+      "position": 7.46
     },
     {
       "page": "https://monedario.cl/leyes/ley-19628-proteccion-datos/",
@@ -697,16 +1249,16 @@
     {
       "page": "https://monedario.cl/leyes/ley-20009-tarjetas-fraude/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 9.5
+      "position": 9.33
     },
     {
       "page": "https://monedario.cl/leyes/ley-20027-credito-aval-estado/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 20,
       "ctr": 0,
-      "position": 17.58
+      "position": 17.15
     },
     {
       "page": "https://monedario.cl/leyes/ley-20555-sernac-financiero/",
@@ -718,9 +1270,9 @@
     {
       "page": "https://monedario.cl/leyes/ley-21130-modernizacion-bancaria/",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 6,
       "ctr": 0,
-      "position": 8
+      "position": 8.67
     },
     {
       "page": "https://monedario.cl/leyes/ley-21133-honorarios-retencion/",
@@ -732,9 +1284,9 @@
     {
       "page": "https://monedario.cl/leyes/ley-21521-fintech/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 10,
       "ctr": 0,
-      "position": 22.11
+      "position": 24.2
     },
     {
       "page": "https://monedario.cl/leyes/ley-21561-reduccion-jornada/",
@@ -746,9 +1298,9 @@
     {
       "page": "https://monedario.cl/leyes/proyecto-reforma-previsional-2025/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 4
+      "position": 3
     },
     {
       "page": "https://monedario.cl/metodologia/",
@@ -760,23 +1312,23 @@
     {
       "page": "https://monedario.cl/posts/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 10,
       "ctr": 0,
-      "position": 73.25
+      "position": 58.8
     },
     {
       "page": "https://monedario.cl/posts/ahorro-e-inversion-en-chile-instrumentos-costos-impuestos-2026/",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 18,
       "ctr": 0,
-      "position": 6.93
+      "position": 6.44
     },
     {
       "page": "https://monedario.cl/posts/bancos-y-fintech-chile/",
       "clicks": 0,
-      "impressions": 254,
+      "impressions": 281,
       "ctr": 0,
-      "position": 14.04
+      "position": 14.33
     },
     {
       "page": "https://monedario.cl/posts/boleta-honorarios-2026-retencion-cobertura/",
@@ -788,44 +1340,44 @@
     {
       "page": "https://monedario.cl/posts/cae-costo-real-credito-chile/",
       "clicks": 0,
-      "impressions": 59,
+      "impressions": 64,
       "ctr": 0,
-      "position": 22.71
+      "position": 24.55
     },
     {
       "page": "https://monedario.cl/posts/como-calcular-sueldo-liquido/",
       "clicks": 0,
-      "impressions": 45,
+      "impressions": 47,
       "ctr": 0,
-      "position": 51.22
+      "position": 50.94
     },
     {
       "page": "https://monedario.cl/posts/como-cambiarse-de-afp/",
       "clicks": 0,
-      "impressions": 321,
+      "impressions": 358,
       "ctr": 0,
-      "position": 25.32
+      "position": 25.28
     },
     {
       "page": "https://monedario.cl/posts/como-elegir-inversion-segun-plazo-riesgo-objetivos/",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 23,
       "ctr": 0,
-      "position": 13.67
+      "position": 13.91
     },
     {
       "page": "https://monedario.cl/posts/como-invertir-en-etfs-desde-chile/",
       "clicks": 0,
-      "impressions": 41,
+      "impressions": 49,
       "ctr": 0,
-      "position": 18.59
+      "position": 18.35
     },
     {
       "page": "https://monedario.cl/posts/como-leer-cartola-afp-chile/",
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 31,
       "ctr": 0,
-      "position": 13.52
+      "position": 12.94
     },
     {
       "page": "https://monedario.cl/posts/contribuciones-bienes-raices-chile/",
@@ -837,23 +1389,23 @@
     {
       "page": "https://monedario.cl/posts/cotizacion-voluntaria-afp-independiente/",
       "clicks": 0,
-      "impressions": 39,
+      "impressions": 41,
       "ctr": 0,
-      "position": 17.56
+      "position": 17.59
     },
     {
       "page": "https://monedario.cl/posts/credito-hipotecario-chile-guia-completa/",
       "clicks": 0,
-      "impressions": 77,
+      "impressions": 81,
       "ctr": 0,
-      "position": 17.29
+      "position": 17.05
     },
     {
       "page": "https://monedario.cl/posts/donde-ver-si-estoy-en-dicom-gratis/",
       "clicks": 0,
-      "impressions": 141,
+      "impressions": 163,
       "ctr": 0,
-      "position": 27.26
+      "position": 26.81
     },
     {
       "page": "https://monedario.cl/posts/el-poder-del-interes-compuesto/",
@@ -865,58 +1417,58 @@
     {
       "page": "https://monedario.cl/posts/estafas-financieras-chile-vishing-smishing-marketplace/",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 8,
       "ctr": 0,
-      "position": 14.86
+      "position": 13.75
     },
     {
       "page": "https://monedario.cl/posts/finanzas-para-migrantes-chile/",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 29,
       "ctr": 0,
-      "position": 17.21
+      "position": 16.17
     },
     {
       "page": "https://monedario.cl/posts/fonasa-vs-isapre-comparativa/",
       "clicks": 0,
-      "impressions": 34,
+      "impressions": 37,
       "ctr": 0,
-      "position": 20.74
+      "position": 21.92
     },
     {
       "page": "https://monedario.cl/posts/fondo-emergencia-chile/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 9,
       "ctr": 0,
-      "position": 18.25
+      "position": 17.44
     },
     {
       "page": "https://monedario.cl/posts/fondos-afp-a-b-c-d-e/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 22,
       "ctr": 0,
-      "position": 6.74
+      "position": 6.18
     },
     {
       "page": "https://monedario.cl/posts/fondos-mutuos-comisiones-rescate-impuestos/",
       "clicks": 0,
-      "impressions": 33,
+      "impressions": 38,
       "ctr": 0,
-      "position": 7.58
+      "position": 7.42
     },
     {
       "page": "https://monedario.cl/posts/fraude-tarjeta-que-hacer/",
       "clicks": 0,
-      "impressions": 366,
+      "impressions": 436,
       "ctr": 0,
-      "position": 6.07
+      "position": 5.69
     },
     {
       "page": "https://monedario.cl/posts/gratificacion-legal-chile/",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 15,
       "ctr": 0,
-      "position": 36.29
+      "position": 37.47
     },
     {
       "page": "https://monedario.cl/posts/indemnizacion-anos-de-servicio-chile/",
@@ -928,16 +1480,16 @@
     {
       "page": "https://monedario.cl/posts/licencia-medica-desde-que-dia-pagan/",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 25,
       "ctr": 0,
-      "position": 54.92
+      "position": 52.96
     },
     {
       "page": "https://monedario.cl/posts/liquidacion-de-sueldo/",
       "clicks": 0,
-      "impressions": 38,
+      "impressions": 40,
       "ctr": 0,
-      "position": 21.47
+      "position": 22.08
     },
     {
       "page": "https://monedario.cl/posts/operacion-renta-centro/",
@@ -949,37 +1501,37 @@
     {
       "page": "https://monedario.cl/posts/operacion-renta-f22-checklist/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 5,
       "ctr": 0,
-      "position": 52.5
+      "position": 46.8
     },
     {
       "page": "https://monedario.cl/posts/que-es-el-ipc-chile-como-se-calcula/",
       "clicks": 0,
-      "impressions": 86,
+      "impressions": 100,
       "ctr": 0,
-      "position": 29.78
+      "position": 29.06
     },
     {
       "page": "https://monedario.cl/posts/que-es-la-cuenta-2-afp/",
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 75,
       "ctr": 0,
-      "position": 28.87
+      "position": 30.2
     },
     {
       "page": "https://monedario.cl/posts/reajuste-arriendo-uf-ipc-chile/",
       "clicks": 0,
-      "impressions": 97,
+      "impressions": 100,
       "ctr": 0,
-      "position": 8.86
+      "position": 8.76
     },
     {
       "page": "https://monedario.cl/posts/renegociacion-superir/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 12,
       "ctr": 0,
-      "position": 9.11
+      "position": 14.42
     },
     {
       "page": "https://monedario.cl/posts/sueldo-imponible-chile/",
@@ -998,16 +1550,16 @@
     {
       "page": "https://monedario.cl/posts/utm-chile-que-es-como-funciona/",
       "clicks": 0,
-      "impressions": 362,
+      "impressions": 396,
       "ctr": 0,
-      "position": 11.9
+      "position": 11.75
     },
     {
       "page": "https://monedario.cl/privacidad/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 17.5
+      "position": 21.67
     },
     {
       "page": "https://monedario.cl/terminos/",
@@ -1019,9 +1571,9 @@
     {
       "page": "https://monedario.cl/uf-hoy/",
       "clicks": 0,
-      "impressions": 130,
+      "impressions": 139,
       "ctr": 0,
-      "position": 18.44
+      "position": 18.24
     }
   ]
 }
