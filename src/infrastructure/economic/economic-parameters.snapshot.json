@@ -1,7 +1,7 @@
 {
-  "uf": 41678.5,
-  "utm": 72802,
-  "uta": 834504,
+  "uf": 41686.55,
+  "utm": 73239,
+  "uta": 873624,
   "ipc": 0.6,
   "tmc": 3.49,
   "dolar": 1021.95,
@@ -14,26 +14,26 @@
     "pensionAndHealthMonthlyTaxableCapUf": 90
   },
   "indicatorUpdatedAt": {
-    "uf": "2026-12-31",
-    "utm": "2026-12-01",
-    "uta": "2025-12-01",
+    "uf": "2027-01-01",
+    "utm": "2027-01-01",
+    "uta": "2026-12-01",
     "ipc": "2026-11-01",
     "dolar": "2026-12-30"
   },
-  "lastUpdated": "2026-12-31",
-  "capturedAt": "2026-12-31T10:15:28.875Z",
+  "lastUpdated": "2027-01-01",
+  "capturedAt": "2027-01-01T10:15:28.975Z",
   "source": "mindicador.cl/api",
   "provenance": {
     "utm": {
       "primarySource": "BCCh",
       "sourceUrl": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx?function=GetSeries&timeseries=F073.UTR.PRE.Z.M",
       "status": "primary",
-      "verifiedAt": "2026-12-31T10:15:28.875Z"
+      "verifiedAt": "2027-01-01T10:15:28.975Z"
     },
     "uta": {
       "status": "primary",
-      "referenceYear": 2025,
-      "referenceDate": "2025-12-01"
+      "referenceYear": 2026,
+      "referenceDate": "2026-12-01"
     },
     "uf": {
       "primarySource": "BCCh",
@@ -48,12 +48,12 @@
   },
   "prev": {
     "uf": {
-      "valor": 41670.46,
-      "fecha": "2026-12-30"
+      "valor": 41678.5,
+      "fecha": "2026-12-31"
     },
     "utm": {
-      "valor": 72440,
-      "fecha": "2026-11-01"
+      "valor": 72802,
+      "fecha": "2026-12-01"
     },
     "dolar": {
       "valor": 1019.27,
